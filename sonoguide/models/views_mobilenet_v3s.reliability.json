@@ -1,0 +1,9 @@
+{
+  "thresholds": {
+    "energy": -1.9421465396881104,
+    "mahalanobis": 5063.149487127506
+  },
+  "min_confidence": 0.6,
+  "calibrated_on": "validation split (patient-level), 95th percentile of in-distribution scores",
+  "run": "views_mobilenet_v3s"
+}
