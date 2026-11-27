@@ -10,6 +10,7 @@ sessions/
 models/*
 !models/views_mobilenet_v3s.pt
 !models/views_mobilenet_v3s.reliability.json
+!models/views_mobilenet_v3s.ood.npz
 !models/seg_hc18_unet.pt
 !models/simnet/
 models/simnet/*
