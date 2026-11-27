@@ -191,7 +191,7 @@ function renderSimPanels(p, gEl, gtEl, showGT = true) {
   if (!showGT) { gtEl.innerHTML = '<span class="muted">Hidden during exercise.</span>'; return; }
   gtEl.innerHTML = `<div class="kv"><div>Plane angle error</div><div class="mono">${fmt(p.errors.plane_angle_deg, 1)}°</div><div>Out-of-plane offset</div><div class="mono">${fmt(p.errors.plane_offset_mm, 1)} mm</div>
     <div>Adequate (GT)</div><div>${p.adequate ? chip("pass", "yes") : chip("fail", "no")}</div><div>Step</div><div>${p.step}</div></div>
-    <table style="margin-top:6px">${Object.entries(p.criteria).map(([k, v]) => `<tr><td>${chip(v ? "pass" : "fail")}</td><td>${esc(k.replace(/_/g, " "))}</td></tr>`).join("")}</table>
+    <table style="margin-top:6px">${p.guidance.messages.length && Object.entries(p.criteria).map(([k, v]) => `<tr><td>${chip(v ? "pass" : "fail")}</td><td>${esc(({plane_angle_ok: "Plane within 8° of TT", plane_offset_ok: "Offset within 3 mm", head_fully_in_fov: "Whole skull in view", thalami_visible: "Thalami visible", csp_visible: "CSP visible", cerebellum_absent: "Cerebellum not visible"})[k] || k.replace(/_/g, " "))}</td></tr>`).join("")}</table>
     ${p.policy && p.policy.estimate ? `<div class="muted small" style="margin-top:6px">Policy (${esc(p.policy_name)}) estimate: ${esc(JSON.stringify(p.policy.estimate, (k, v) => typeof v === "number" ? +v.toFixed(2) : v)).slice(0, 260)}</div>` : ""}`;
 }
 function actionButtons(el, p, cb) {

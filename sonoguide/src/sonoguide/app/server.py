@@ -333,7 +333,10 @@ def sim_payload(sid: str, st: SimState, policy_out=None) -> Dict:
     gt = o.gt
     s = st.env.phantom.subject
     trend = relative_trend(st.scores, window=4, min_delta=0.3) if st.scores else None
-    adequacy = {"adequate": gt.adequate, "criteria": [{"key": k, "description": k.replace("_", " "), "status": "pass" if v else "fail"}
+    desc = {"plane_angle_ok": "Imaging plane within 8° of the TT plane", "plane_offset_ok": "Out-of-plane offset within 3 mm",
+            "head_fully_in_fov": "Whole skull inside the field of view", "thalami_visible": "Thalami visible",
+            "csp_visible": "Cavum septi pellucidi visible", "cerebellum_absent": "Cerebellum not visible"}
+    adequacy = {"adequate": gt.adequate, "criteria": [{"key": k, "description": desc.get(k, k.replace("_", " ")), "status": "pass" if v else "fail"}
                                                       for k, v in gt.criteria.items()], "visible": [k for k, v in gt.visible.items() if v > 0.001],
                 "missing": [k for k in ("thalamus", "csp") if gt.visible[k] <= 0.001]}
     g = build_guidance(AcquisitionMode.SIMULATION, adequacy, trend, False, [], policy_out)
