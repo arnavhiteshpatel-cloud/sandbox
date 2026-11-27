@@ -100,9 +100,14 @@ class AnalysisEngine:
         reasons: List[str] = []
         iv = input_validity(img, fov if fov.method.startswith("intensity") else None)
         out["input_validity"] = iv
-        unsupported = not iv["valid"]
+        # Decision rule chosen from results/views/abstention_rules_raw_inputs.json: blank/tiny inputs are
+        # hard rejects; a missing FOV layout (tightly cropped exports also lack it) only causes abstention
+        # when the view model is not highly confident (< 0.9).
+        hard = [r for r in iv["reasons"] if not r.startswith("no ultrasound field-of-view")]
+        soft = [r for r in iv["reasons"] if r.startswith("no ultrasound field-of-view")]
+        unsupported = bool(hard)
         if unsupported:
-            reasons += ["unsupported input: " + r for r in iv["reasons"]]
+            reasons += ["unsupported input: " + r for r in hard]
         vp = None
         if self.view is not None and not unsupported:
             t1 = time.perf_counter()
@@ -110,6 +115,8 @@ class AnalysisEngine:
             timings["view_ms"] = (time.perf_counter() - t1) * 1000
             out["view"] = vp.to_dict()
             reasons += vp.abstain_reasons
+            if soft and vp.top_prob < 0.9:
+                reasons += ["input may not be an ultrasound frame: " + r for r in soft]
         seg = None
         if self.seg is not None and vp is not None and vp.plane_probs.get("Fetal brain", 0) > 0.3:
             t1 = time.perf_counter()
