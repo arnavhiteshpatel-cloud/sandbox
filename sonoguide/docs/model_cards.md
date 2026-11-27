@@ -26,7 +26,7 @@ All models: **research use only**; not for clinical use; no regulatory clearance
 |---|---|
 | `baseline_handcrafted` | intensity histogram + LBP + GLCM + HOG → logistic regression: tests whether deep models are needed |
 | `views_smallcnn` | compact CNN from scratch (96 px, width 24): tests value of ImageNet pre-training |
-| `views_resnet18` | larger pretrained backbone (112 px): tests capacity |
+| `views_resnet18` | larger pretrained backbone (112 px): tests capacity — same plane accuracy as MobileNetV3 (0.938) but better TT/TC/TV sub-planes (0.839 vs 0.797) and external data (0.882 vs 0.868): the weakest component appears capacity-limited |
 | `views_mobilenet_v3s_no_aloka` | same as default but no Aloka images in training/validation: device-shift experiment |
 
 ## 3. `seg_hc18_unet` — fetal skull segmentation and ellipse biometry
@@ -48,6 +48,8 @@ All models: **research use only**; not for clinical use; no regulatory clearance
 |---|---|
 | Task | from a *synthetic* B-mode image: 5-DoF pose correction to the nearest TT target pose (step units) with heteroscedastic variance, P(adequate), broad view score, oracle action (11-way) |
 | Data | 19,200 rendered images from 64 synthetic training subjects (seeds 0–63); half rendered with randomised imaging settings; validation = held-out training subjects |
+| Training | member 0: 6 epochs; members 1–2: 4 epochs (the first run hit a compute time limit; training was made resumable) — a heterogeneous ensemble |
+| Key property | lateral-slide and rock direction identifiable (sign accuracy 0.88 / 1.00 on held-out subjects); elevational slide, rotation, tilt at chance (≈0.50); adequacy AUROC 0.936 |
 | Use | navigation policies (regression, sequential Kalman fusion, behaviour cloning, learned hill climbing) in simulation only |
 | Results | `models/simnet/simnet_training.json`, `results/nav/*.json` |
 | Hard limitation | trained on synthetic images; outputs are meaningless on real ultrasound. The UI only uses it in simulation mode. |

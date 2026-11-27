@@ -76,8 +76,10 @@ def shadow_fraction(a: np.ndarray, mask: np.ndarray) -> float:
     if cols.size < 10:
         return 0.0
     med = np.median(a[mask]) + 1e-3
-    shallow = np.array([a[y0:mid, c][mask[y0:mid, c]].mean() if mask[y0:mid, c].any() else 0 for c in cols])
-    deep = np.array([a[mid:y1, c][mask[mid:y1, c]].mean() if mask[mid:y1, c].any() else 0 for c in cols])
+    def colmean(y_a, y_b):
+        m = mask[y_a:y_b][:, cols]; v = a[y_a:y_b][:, cols] * m; n = m.sum(0)
+        return np.where(n > 0, v.sum(0) / np.maximum(n, 1), 0.0)
+    shallow, deep = colmean(y0, mid), colmean(mid, y1)
     s = (deep < 0.25 * med) & (shallow > 0.5 * med)
     # require contiguity ≥ 3% of width
     run, best_runs = 0, 0
@@ -94,7 +96,23 @@ def shadow_fraction(a: np.ndarray, mask: np.ndarray) -> float:
     return float(total / cols.size)
 
 
+WORK_SIZE = 256   # metrics are computed at a standard working resolution (long side), for speed and cross-device comparability
+
+
+def _to_work(x: np.ndarray, interp) -> np.ndarray:
+    h, w = x.shape
+    sc = WORK_SIZE / max(h, w)
+    if sc >= 1.0:
+        return x
+    return cv2.resize(x, (max(1, int(round(w * sc))), max(1, int(round(h * sc)))), interpolation=interp)
+
+
 def technical_quality(img: np.ndarray, fov_mask: Optional[np.ndarray] = None, prev: Optional[np.ndarray] = None) -> TechnicalQuality:
+    img = _to_work(img, cv2.INTER_AREA)
+    if fov_mask is not None:
+        fov_mask = _to_work(fov_mask.astype(np.uint8), cv2.INTER_NEAREST) > 0
+    if prev is not None:
+        prev = _to_work(prev, cv2.INTER_AREA)
     a = img.astype(np.float32)
     mask = fov_mask if fov_mask is not None else (cv2.GaussianBlur(img, (0, 0), 2) > 4)
     if mask.sum() < 50:
@@ -110,7 +128,8 @@ def technical_quality(img: np.ndarray, fov_mask: Optional[np.ndarray] = None, pr
     sharp = float(np.mean((lap[mask] / 255.0) ** 2))
     noise = _noise_residual(a, mask)
     rows = np.where(mask.any(1))[0]
-    rm = np.array([a[r][mask[r]].mean() for r in rows])
+    cnt = mask.sum(1)
+    rm = ((a * mask).sum(1)[rows] / cnt[rows])
     good = rm > max(th["visibility_floor"], 0.15 * (np.percentile(rm, 90) if rm.size else 0))
     penetration = float((np.where(good)[0].max() + 1) / len(rows)) if good.any() else 0.0
     shadow = shadow_fraction(a, mask)

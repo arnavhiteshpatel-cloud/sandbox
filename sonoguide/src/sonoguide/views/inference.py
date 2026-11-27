@@ -68,9 +68,9 @@ class ViewRecognizer:
         else:
             self.model = model_from_checkpoint(ck)
 
-    def prepare(self, img: np.ndarray, already_cropped: bool = False) -> np.ndarray:
+    def prepare(self, img: np.ndarray, already_cropped: bool = False, fov=None) -> np.ndarray:
         if not already_cropped:
-            fov = estimate_fov(img)
+            fov = fov if fov is not None else estimate_fov(img)
             img = crop_resize(np.where(fov.mask, img, 0).astype(np.uint8), 160, fov)
         return to_input(img, self.size)
 
@@ -91,11 +91,11 @@ class ViewRecognizer:
         maha = np.einsum("nkd,de,nke->nk", d, self.prec, d).min(1)
         return {"energy": energy, "mahalanobis": maha}
 
-    def predict(self, img: np.ndarray, already_cropped: bool = False) -> ViewPrediction:
-        return self.predict_batch([img], already_cropped)[0]
+    def predict(self, img: np.ndarray, already_cropped: bool = False, fov=None) -> ViewPrediction:
+        return self.predict_batch([img], already_cropped, [fov] if fov is not None else None)[0]
 
-    def predict_batch(self, imgs: List[np.ndarray], already_cropped: bool = False) -> List[ViewPrediction]:
-        x = np.stack([self.prepare(i, already_cropped) for i in imgs])
+    def predict_batch(self, imgs: List[np.ndarray], already_cropped: bool = False, fovs=None) -> List[ViewPrediction]:
+        x = np.stack([self.prepare(im, already_cropped, fovs[k] if fovs else None) for k, im in enumerate(imgs)])
         out = self.raw(x)
         P = softmax(out["plane"], self.T); Pb = softmax(out["brain"], self.Tb)
         sc = self.scores(out)

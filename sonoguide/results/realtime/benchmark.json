@@ -1,0 +1,178 @@
+{
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "logical_cpus": "4",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "torch": "2.15.0+cpu",
+  "torch_threads": "4",
+  "mps_available": "False"
+ },
+ "model": "views_mobilenet_v3s",
+ "note": "Measured in a Linux cloud container (x86-64 CPU, no GPU/NPU). NOT measured on Apple Silicon or mobile devices.",
+ "model_sizes_mb": {
+  "pytorch_ckpt": 7.892815,
+  "onnx_fp32": 3.743152,
+  "onnx_int8": 1.288813
+ },
+ "single_frame_inference": {
+  "onnx_fp32": {
+   "p50_ms": 1.0277725014020689,
+   "p95_ms": 1.1684775990943308,
+   "balanced_accuracy_1000": 0.9455296939136465,
+   "agreement_with_torch": 1.0
+  },
+  "onnx_int8": {
+   "p50_ms": 1.0782029985421104,
+   "p95_ms": 1.2196865485748276,
+   "balanced_accuracy_1000": 0.3176451864730328,
+   "agreement_with_torch": 0.536
+  },
+  "pytorch_fp32": {
+   "p50_ms": 4.561293499136809,
+   "p95_ms": 6.847324500449757,
+   "balanced_accuracy_1000": 0.9455296939136465
+  }
+ },
+ "replay_torch_15fps": {
+  "source_fps": 15,
+  "duration_s": 20.027517509999598,
+  "frames_emitted": 300,
+  "frames_processed": 300,
+  "frames_dropped": 0,
+  "processed_fps": 14.97939022398618,
+  "analysis_ms_p50": 31.312840999817126,
+  "analysis_ms_p95": 44.252747750397255,
+  "e2e_latency_ms_p50": 31.735637168821995,
+  "e2e_latency_ms_p95": 45.45221901698824,
+  "e2e_latency_ms_max": 116.49531399962143,
+  "rss_mb_start": 1067.36328125,
+  "rss_mb_peak": 1074.1796875,
+  "cpu_utilisation_cores": 0.563478621669682,
+  "per_stage_ms_mean": {
+   "technical_ms": 4.85776459997093,
+   "view_ms": 19.817430076570115,
+   "total_ms": 32.65033570006684
+  },
+  "hardware": {
+   "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "python": "3.13.18",
+   "logical_cpus": "4",
+   "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "torch": "2.15.0+cpu",
+   "torch_threads": "4",
+   "mps_available": "False"
+  }
+ },
+ "replay_torch_30fps": {
+  "source_fps": 30,
+  "duration_s": 20.03885369999989,
+  "frames_emitted": 600,
+  "frames_processed": 587,
+  "frames_dropped": 13,
+  "processed_fps": 29.293092748114788,
+  "analysis_ms_p50": 28.683642998657888,
+  "analysis_ms_p95": 43.42960170033621,
+  "e2e_latency_ms_p50": 31.21289433329366,
+  "e2e_latency_ms_p95": 62.92299333508702,
+  "e2e_latency_ms_max": 80.3692189983849,
+  "rss_mb_start": 1074.12109375,
+  "rss_mb_peak": 1076.91015625,
+  "cpu_utilisation_cores": 1.0530129674533288,
+  "per_stage_ms_mean": {
+   "technical_ms": 4.341373993147298,
+   "view_ms": 18.386664836452994,
+   "total_ms": 30.707080037437883
+  },
+  "hardware": {
+   "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "python": "3.13.18",
+   "logical_cpus": "4",
+   "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "torch": "2.15.0+cpu",
+   "torch_threads": "4",
+   "mps_available": "False"
+  }
+ },
+ "replay_onnx_15fps": {
+  "source_fps": 15,
+  "duration_s": 20.044139105000795,
+  "frames_emitted": 300,
+  "frames_processed": 300,
+  "frames_dropped": 0,
+  "processed_fps": 14.966968570136956,
+  "analysis_ms_p50": 15.824422498553758,
+  "analysis_ms_p95": 22.19520155031205,
+  "e2e_latency_ms_p50": 16.160975334059913,
+  "e2e_latency_ms_p95": 22.556063565934892,
+  "e2e_latency_ms_max": 30.222780667827465,
+  "rss_mb_start": 1076.7734375,
+  "rss_mb_peak": 1079.578125,
+  "cpu_utilisation_cores": 1.8015803523829403,
+  "per_stage_ms_mean": {
+   "technical_ms": 4.797432383347768,
+   "view_ms": 4.982636226644293,
+   "total_ms": 16.792083156603137
+  },
+  "hardware": {
+   "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "python": "3.13.18",
+   "logical_cpus": "4",
+   "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "torch": "2.15.0+cpu",
+   "torch_threads": "4",
+   "mps_available": "False"
+  }
+ },
+ "replay_onnx_30fps": {
+  "source_fps": 30,
+  "duration_s": 20.017886738001835,
+  "frames_emitted": 600,
+  "frames_processed": 600,
+  "frames_dropped": 0,
+  "processed_fps": 29.973193866711398,
+  "analysis_ms_p50": 15.189965999525157,
+  "analysis_ms_p95": 24.062639699695865,
+  "e2e_latency_ms_p50": 15.403445164338336,
+  "e2e_latency_ms_p95": 24.365425515497915,
+  "e2e_latency_ms_max": 47.313303333794465,
+  "rss_mb_start": 1079.55859375,
+  "rss_mb_peak": 1081.7890625,
+  "cpu_utilisation_cores": 3.3377289443425697,
+  "per_stage_ms_mean": {
+   "technical_ms": 4.365830276589501,
+   "view_ms": 4.9909208600668835,
+   "total_ms": 16.51218296334264
+  },
+  "hardware": {
+   "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "python": "3.13.18",
+   "logical_cpus": "4",
+   "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "torch": "2.15.0+cpu",
+   "torch_threads": "4",
+   "mps_available": "False"
+  }
+ },
+ "int8_status": "REJECTED: static QDQ INT8 (per-channel, 200 calibration images) collapsed balanced accuracy to 0.318 (54% agreement with FP32) and was not faster on this CPU; not used. Candidate fixes: exclude depthwise/hard-swish layers, quantization-aware training, dynamic quantization of linear heads only.",
+ "brain_frames_with_segmentation_before_optimisation": {
+  "seg_ms_p50": 25.807101001191768,
+  "seg_ms_p95": 31.452787000307556,
+  "pipeline_brain_frames_onnx_total_ms_p50": 315.3678395010502,
+  "pipeline_brain_frames_onnx_total_ms_p95": 383.36209709814284,
+  "n": 60,
+  "note": "Brain (head) frames trigger segmentation; measured on raw FETAL_PLANES test brain images (full-resolution inputs), same machine."
+ },
+ "brain_frames_with_segmentation_after_optimisation": {
+  "pipeline_brain_frames_onnx_total_ms_p50": 91.26965250106878,
+  "pipeline_brain_frames_onnx_total_ms_p95": 124.32607060000008,
+  "n": 60,
+  "raw_path_balanced_accuracy_600": 0.950569624473959,
+  "note": "After optimisation (FOV at <=256 px with contour hull, single FOV per frame, vectorised technical metrics). Full-resolution FETAL_PLANES head frames incl. segmentation, ONNX view model, same machine."
+ }
+}

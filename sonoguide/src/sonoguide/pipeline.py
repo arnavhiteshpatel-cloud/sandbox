@@ -111,7 +111,7 @@ class AnalysisEngine:
         vp = None
         if self.view is not None and not unsupported:
             t1 = time.perf_counter()
-            vp = self.view.predict(img)
+            vp = self.view.predict(img, fov=fov)
             timings["view_ms"] = (time.perf_counter() - t1) * 1000
             out["view"] = vp.to_dict()
             reasons += vp.abstain_reasons

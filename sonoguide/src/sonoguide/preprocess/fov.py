@@ -36,6 +36,13 @@ def estimate_fov(img: np.ndarray, frames: Optional[np.ndarray] = None, thresh: i
     * With a single frame: non-background pixels, morphologically closed, largest
       connected component, holes filled, convex hull.
     """
+    H0, W0 = img.shape
+    # work at reduced resolution (≤256 px on the long side) for speed; upsample the mask at the end
+    sc = min(1.0, 256.0 / max(H0, W0))
+    if sc < 1.0:
+        img = cv2.resize(img, (max(1, int(W0 * sc)), max(1, int(H0 * sc))), interpolation=cv2.INTER_AREA)
+        if frames is not None:
+            frames = np.stack([cv2.resize(f, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_AREA) for f in frames])
     h, w = img.shape
     if frames is not None and len(frames) >= 4:
         sd = np.std(np.asarray(frames, np.float32), axis=0)
@@ -49,14 +56,16 @@ def estimate_fov(img: np.ndarray, frames: Optional[np.ndarray] = None, thresh: i
     cand = cv2.morphologyEx(cand.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8)) > 0
     lab, n = ndi.label(cand)
     if n == 0:
-        return FOVEstimate(np.ones_like(img, bool), (0, h, 0, w), 1.0, False, method + " (none found: full frame)")
+        return FOVEstimate(np.ones((H0, W0), bool), (0, H0, 0, W0), 1.0, False, method + " (none found: full frame)")
     sizes = ndi.sum(cand, lab, range(1, n + 1))
     comp = lab == (int(np.argmax(sizes)) + 1)
     comp = ndi.binary_fill_holes(comp)
-    pts = cv2.findNonZero(comp.astype(np.uint8))
-    hull = cv2.convexHull(pts)
+    cnts, _ = cv2.findContours(comp.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    hull = cv2.convexHull(np.concatenate(cnts))           # hull of contour points (not every pixel)
     mask = np.zeros((h, w), np.uint8)
     cv2.fillConvexPoly(mask, hull, 1)
+    if sc < 1.0:
+        mask = cv2.resize(mask, (W0, H0), interpolation=cv2.INTER_NEAREST)
     mask = mask > 0
     ys, xs = np.where(mask)
     bbox = (int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1)

@@ -317,9 +317,10 @@ if NAVN:
                    f"random {pct(g('random').get('success_rate'))}.")
 if RT:
     rp = RT.get("replay_onnx_30fps") or RT.get("replay_torch_30fps") or {}
-    bullets.append(f"<b>Real time</b> (development container CPU): single-frame view inference p50 {f2(RT['single_frame_inference']['onnx_fp32']['p50_ms'])} ms (ONNX FP32), "
-                   f"{f2(RT['single_frame_inference']['onnx_int8']['p50_ms'])} ms (INT8); full pipeline at 30 fps processed {f2(rp.get('processed_fps'), 1)} fps with p95 end-to-end latency "
-                   f"{f2(rp.get('e2e_latency_ms_p95'), 0)} ms. Not measured on Apple Silicon or mobile.")
+    ba = RT.get("brain_frames_with_segmentation_after_optimisation") or {}
+    bullets.append(f"<b>Real time</b> (4-vCPU Linux cloud CPU, not Apple Silicon/mobile): view inference p50 {f2(RT['single_frame_inference']['onnx_fp32']['p50_ms'])} ms (ONNX FP32); "
+                   f"pipeline without segmentation sustained {f2(rp.get('processed_fps'), 1)} fps at 30 fps input (p95 latency {f2(rp.get('e2e_latency_ms_p95'), 0)} ms, 0 dropped); "
+                   f"full-resolution head frames with segmentation {f2(ba.get('pipeline_brain_frames_onnx_total_ms_p50'), 0)} ms median (~11 fps). Static INT8 quantisation collapsed accuracy and was rejected.")
 for b in bullets:
     P("• " + b)
 P("Directional guidance is withheld for real images by design. The simulation experiments support that design: even with an idealised synthetic phantom, "
@@ -486,6 +487,14 @@ if RT:
         if k.startswith("replay"):
             rows.append([k, f2(v["processed_fps"], 1), f"{v['frames_dropped']} / {v['frames_emitted']}", f2(v["e2e_latency_ms_p50"], 1), f2(v["e2e_latency_ms_p95"], 1), f2(v["rss_mb_peak"], 0), f2(v["cpu_utilisation_cores"], 2)])
     tbl(rows, [35, 22, 28, 22, 22, 22, 18])
+    bb, ba = RT.get("brain_frames_with_segmentation_before_optimisation"), RT.get("brain_frames_with_segmentation_after_optimisation")
+    if ba:
+        P(f"<b>Full-resolution head frames</b> (segmentation runs on head views): pipeline latency median {f2(ba['pipeline_brain_frames_onnx_total_ms_p50'], 0)} ms, "
+          f"95th percentile {f2(ba['pipeline_brain_frames_onnx_total_ms_p95'], 0)} ms after optimisation (before: {f2(bb['pipeline_brain_frames_onnx_total_ms_p50'], 0) if bb else '–'} ms; "
+          f"segmentation alone {f2(bb['seg_ms_p50'], 0) if bb else '–'} ms) — about 11 analysed frames/s on this CPU; with the drop-oldest buffer the displayed analysis stays current "
+          f"but is not every frame. Raw-path balanced accuracy after the FOV optimisation: {pct(ba['raw_path_balanced_accuracy_600'])} (600 test images).")
+    if RT.get("int8_status"):
+        P("<b>INT8 quantisation:</b> " + RT["int8_status"])
     P(f"Hardware: {RT['hardware'].get('cpu_model', RT['hardware'].get('machine'))}, {RT['hardware'].get('logical_cpus')} logical CPUs, {RT['hardware'].get('platform')}. {RT['note']} "
       f"Model sizes (MB): {json.dumps({k: round(v, 2) for k, v in RT['model_sizes_mb'].items()})}.")
 
