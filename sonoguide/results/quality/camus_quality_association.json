@@ -1,0 +1,78 @@
+{
+  "licence": "CC BY-NC-SA 4.0 \u2014 non-commercial research use only (Leclerc et al., IEEE TMI 2019)",
+  "n_images": 1000,
+  "n_patients": 500,
+  "quality_counts": {
+    "Poor": 116,
+    "Medium": 379,
+    "Good": 505
+  },
+  "per_metric": {
+    "echo_fill": {
+      "spearman_with_quality": -0.1428372352048836,
+      "auroc_good_vs_poor": 0.3896210310686241
+    },
+    "median_level": {
+      "spearman_with_quality": 0.08317035781758027,
+      "auroc_good_vs_poor": 0.5679242062137249
+    },
+    "saturation": {
+      "spearman_with_quality": 0.20811560189902362,
+      "auroc_good_vs_poor": 0.6337657903721408
+    },
+    "contrast": {
+      "spearman_with_quality": 0.3499777137711835,
+      "auroc_good_vs_poor": 0.7783287811539774
+    },
+    "sharpness": {
+      "spearman_with_quality": 0.16648392062259523,
+      "auroc_good_vs_poor": 0.6155001707067258
+    },
+    "noise": {
+      "spearman_with_quality": 0.022168746345439316,
+      "auroc_good_vs_poor": 0.5047285763059065
+    },
+    "penetration": {
+      "spearman_with_quality": 0.02189444774985801,
+      "auroc_good_vs_poor": 0.5338682144076476
+    },
+    "shadow_fraction": {
+      "spearman_with_quality": NaN,
+      "auroc_good_vs_poor": 0.5
+    }
+  },
+  "combined_logistic_acceptable_vs_poor": {
+    "cv_auroc_patient_grouped_5fold": 0.7129281089093462,
+    "weights_standardised": {
+      "echo_fill": -0.509,
+      "median_level": 0.203,
+      "saturation": 0.007,
+      "contrast": 1.305,
+      "sharpness": -0.625,
+      "noise": 0.107,
+      "penetration": 0.223,
+      "shadow_fraction": 0.0
+    },
+    "note": "Learned weighting for an aggregate score; one device (GE Vivid E95), cardiac; does not transfer automatically to other exams/devices."
+  },
+  "fetal_model_on_cardiac": {
+    "n": 400,
+    "abstain_rate": 0.95,
+    "ood_flag_rate_mahalanobis": 0.6725,
+    "top_predictions": {
+      "Fetal abdomen": 50,
+      "Fetal brain": 104,
+      "Fetal thorax": 19,
+      "Maternal cervix": 8,
+      "Other": 219
+    }
+  },
+  "summary": {
+    "n": 1000,
+    "best_single_metric_auroc_good_vs_poor": [
+      0.7783287811539774,
+      "contrast"
+    ],
+    "combined_cv_auroc": 0.7129281089093462
+  }
+}

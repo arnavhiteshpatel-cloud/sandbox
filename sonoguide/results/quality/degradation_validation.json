@@ -1,0 +1,172 @@
+{
+  "monotonicity": {
+    "noise \u2192 noise": {
+      "expected": "increase",
+      "spearman_mean": 0.9999999999999998,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": 0.9933333333333333,
+      "n_images": 300
+    },
+    "gain_low \u2192 median_level": {
+      "expected": "decrease",
+      "spearman_mean": -0.9999999999999998,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": null,
+      "n_images": 300
+    },
+    "gain_low \u2192 echo_fill": {
+      "expected": "decrease",
+      "spearman_mean": -0.9992961812733324,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": 0.9866666666666667,
+      "n_images": 300
+    },
+    "gain_high \u2192 median_level": {
+      "expected": "increase",
+      "spearman_mean": 0.9973406360937891,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": null,
+      "n_images": 300
+    },
+    "gain_high \u2192 saturation": {
+      "expected": "increase",
+      "spearman_mean": 0.9998311962298726,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": 0.99,
+      "n_images": 300
+    },
+    "blur \u2192 sharpness": {
+      "expected": "decrease",
+      "spearman_mean": -0.9999999999999998,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": 1.0,
+      "n_images": 300
+    },
+    "blur \u2192 noise": {
+      "expected": "decrease",
+      "spearman_mean": -0.87,
+      "frac_images_correct_direction": 0.99,
+      "flag_rate_at_max": 0.0,
+      "n_images": 300
+    },
+    "shadow \u2192 shadow_fraction": {
+      "expected": "increase",
+      "spearman_mean": 0.4423679794141298,
+      "frac_images_correct_direction": 0.7166666666666667,
+      "flag_rate_at_max": 0.08666666666666667,
+      "n_images": 300
+    },
+    "contact_loss \u2192 echo_fill": {
+      "expected": "decrease",
+      "spearman_mean": -0.9987928122708415,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": 1.0,
+      "n_images": 300
+    },
+    "contact_loss \u2192 penetration": {
+      "expected": "decrease",
+      "spearman_mean": -0.9964831058249266,
+      "frac_images_correct_direction": 1.0,
+      "flag_rate_at_max": 1.0,
+      "n_images": 300
+    }
+  },
+  "flags_on_undegraded_test_images": {
+    "low_sharpness": 0.6233333333333333,
+    "possible_undergain": 0.18333333333333332,
+    "low_contrast": 0.016666666666666666,
+    "low_signal_fill": 0.0033333333333333335,
+    "potential_shadowing": 0.006666666666666667,
+    "limited_penetration": 0.006666666666666667
+  },
+  "note": "Undegraded flag rates are not 'false' per se \u2014 clinical images can be genuinely suboptimal \u2014 but high rates indicate thresholds need calibration.",
+  "simulator_gain_sweep": {
+    "gains_db": [
+      -12,
+      -6,
+      0,
+      6,
+      12
+    ],
+    "spearman_median_level_mean": 0.715812239890857,
+    "n_subjects": 20
+  },
+  "camus": {
+    "licence": "CC BY-NC-SA 4.0 \u2014 non-commercial research use only (Leclerc et al., IEEE TMI 2019)",
+    "n_images": 1000,
+    "n_patients": 500,
+    "quality_counts": {
+      "Poor": 116,
+      "Medium": 379,
+      "Good": 505
+    },
+    "per_metric": {
+      "echo_fill": {
+        "spearman_with_quality": -0.1428372352048836,
+        "auroc_good_vs_poor": 0.3896210310686241
+      },
+      "median_level": {
+        "spearman_with_quality": 0.08317035781758027,
+        "auroc_good_vs_poor": 0.5679242062137249
+      },
+      "saturation": {
+        "spearman_with_quality": 0.20811560189902362,
+        "auroc_good_vs_poor": 0.6337657903721408
+      },
+      "contrast": {
+        "spearman_with_quality": 0.3499777137711835,
+        "auroc_good_vs_poor": 0.7783287811539774
+      },
+      "sharpness": {
+        "spearman_with_quality": 0.16648392062259523,
+        "auroc_good_vs_poor": 0.6155001707067258
+      },
+      "noise": {
+        "spearman_with_quality": 0.022168746345439316,
+        "auroc_good_vs_poor": 0.5047285763059065
+      },
+      "penetration": {
+        "spearman_with_quality": 0.02189444774985801,
+        "auroc_good_vs_poor": 0.5338682144076476
+      },
+      "shadow_fraction": {
+        "spearman_with_quality": NaN,
+        "auroc_good_vs_poor": 0.5
+      }
+    },
+    "combined_logistic_acceptable_vs_poor": {
+      "cv_auroc_patient_grouped_5fold": 0.7129281089093462,
+      "weights_standardised": {
+        "echo_fill": -0.509,
+        "median_level": 0.203,
+        "saturation": 0.007,
+        "contrast": 1.305,
+        "sharpness": -0.625,
+        "noise": 0.107,
+        "penetration": 0.223,
+        "shadow_fraction": 0.0
+      },
+      "note": "Learned weighting for an aggregate score; one device (GE Vivid E95), cardiac; does not transfer automatically to other exams/devices."
+    },
+    "fetal_model_on_cardiac": {
+      "n": 400,
+      "abstain_rate": 0.95,
+      "ood_flag_rate_mahalanobis": 0.6725,
+      "top_predictions": {
+        "Fetal abdomen": 50,
+        "Fetal brain": 104,
+        "Fetal thorax": 19,
+        "Maternal cervix": 8,
+        "Other": 219
+      }
+    },
+    "summary": {
+      "n": 1000,
+      "best_single_metric_auroc_good_vs_poor": [
+        0.7783287811539774,
+        "contrast"
+      ],
+      "combined_cv_auroc": 0.7129281089093462
+    }
+  }
+}
