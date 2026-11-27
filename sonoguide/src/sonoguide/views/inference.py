@@ -16,7 +16,7 @@ import torch
 from ..eval.metrics import softmax
 from ..preprocess.augment import to_input
 from ..preprocess.fov import crop_resize, estimate_fov
-from .models import build_model
+from .models import model_from_checkpoint
 
 
 @dataclass
@@ -44,6 +44,11 @@ class ViewRecognizer:
         self.T, self.Tb = ck["temperature_plane"], ck["temperature_brain"]
         self.classes, self.brain_classes = ck["plane_classes"], ck["brain_classes"]
         self.mu, self.prec = ck["maha_means"], ck["maha_prec"]
+        self.pca_mean = self.pca_comp = None
+        ood_path = ckpt_path.replace(".pt", ".ood.npz")
+        if os.path.exists(ood_path):   # robust stats: PCA + Ledoit–Wolf shrinkage (scripts/fit_ood_stats.py)
+            z = np.load(ood_path)
+            self.pca_mean, self.pca_comp, self.mu, self.prec = z["pca_mean"], z["pca_comp"], z["mu"], z["prec"]
         self.name = os.path.splitext(os.path.basename(ckpt_path))[0]
         self.version = f"{self.name}@{ck.get('version', '0')}"
         self.min_confidence = min_confidence
@@ -61,9 +66,7 @@ class ViewRecognizer:
             so = ort.SessionOptions(); so.intra_op_num_threads = 4
             self.sess = ort.InferenceSession(onnx_path, so, providers=["CPUExecutionProvider"])
         else:
-            self.model = build_model(ck["arch"], pretrained=False)
-            self.model.load_state_dict(ck["state_dict"])
-            self.model.eval()
+            self.model = model_from_checkpoint(ck)
 
     def prepare(self, img: np.ndarray, already_cropped: bool = False) -> np.ndarray:
         if not already_cropped:
@@ -83,7 +86,8 @@ class ViewRecognizer:
     def scores(self, out: Dict[str, np.ndarray]) -> Dict[str, np.ndarray]:
         lg = out["plane"] / self.T
         energy = -np.log(np.sum(np.exp(lg - lg.max(1, keepdims=True)), 1)) - lg.max(1)
-        d = out["feat"][:, None, :] - self.mu[None]
+        f = out["feat"] if self.pca_comp is None else (out["feat"] - self.pca_mean) @ self.pca_comp.T
+        d = f[:, None, :] - self.mu[None]
         maha = np.einsum("nkd,de,nke->nk", d, self.prec, d).min(1)
         return {"energy": energy, "mahalanobis": maha}
 

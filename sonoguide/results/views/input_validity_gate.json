@@ -1,0 +1,54 @@
+{
+ "description": "Input-validity gate evaluation (complements classifier-based OOD scores).\n\nHypothesis: exported ultrasound frames contain an imaging FOV (sector/rectangle) inside a\ndark canvas; photographs, screenshots and noise usually do not. The gate rejects a frame when\nthe FOV estimate is unreliable (FOV area fraction outside 0.15\u20130.98) or the echo-fill inside\nthe FOV is implausible. Evaluated on RAW (uncropped) frames from every source.\nNote: a tightly-cropped ultrasound export (no border) would be rejected \u2014 reported as a limitation.\n",
+ "results": {
+  "FETAL_PLANES test (raw exports)": {
+   "n": 400,
+   "accepted_rate": 0.8025,
+   "rejection_reasons": {
+    "no ultrasound field-of-view layout detected (FOV fraction 1.00)": 71,
+    "no ultrasound field-of-view layout detected (FOV fraction 0.99)": 6,
+    "no ultrasound field-of-view layout detected (FOV fraction 0.98)": 2
+   }
+  },
+  "African planes (raw)": {
+   "n": 450,
+   "accepted_rate": 0.9488888888888889,
+   "rejection_reasons": {
+    "no ultrasound field-of-view layout detected (FOV fraction 0.99)": 18,
+    "no ultrasound field-of-view layout detected (FOV fraction 1.00)": 5
+   }
+  },
+  "HC18 (raw)": {
+   "n": 202,
+   "accepted_rate": 1.0,
+   "rejection_reasons": {}
+  },
+  "CAMUS cardiac (raw, out-of-scope exam)": {
+   "n": 200,
+   "accepted_rate": 1.0,
+   "rejection_reasons": {}
+  },
+  "natural images (far OOD)": {
+   "n": 200,
+   "accepted_rate": 0.125,
+   "rejection_reasons": {
+    "no ultrasound field-of-view layout detected (FOV fraction 1.00)": 170,
+    "no ultrasound field-of-view layout detected (FOV fraction 0.98)": 3,
+    "no ultrasound field-of-view layout detected (FOV fraction 0.99)": 2
+   }
+  },
+  "noise / gradients / blank": {
+   "n": 70,
+   "accepted_rate": 0.07142857142857142,
+   "rejection_reasons": {
+    "no ultrasound field-of-view layout detected (FOV fraction 1.00)": 65,
+    "no echo signal inside field of view": 5
+   }
+  },
+  "simulator frames (synthetic US)": {
+   "n": 60,
+   "accepted_rate": 1.0,
+   "rejection_reasons": {}
+  }
+ }
+}

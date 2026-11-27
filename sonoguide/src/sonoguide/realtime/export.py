@@ -12,7 +12,7 @@ from typing import Optional
 import numpy as np
 import torch
 
-from ..views.models import build_model
+from ..views.models import model_from_checkpoint
 
 
 class _Wrap(torch.nn.Module):
@@ -26,7 +26,7 @@ class _Wrap(torch.nn.Module):
 
 def export_onnx(ckpt_path: str, out_path: Optional[str] = None) -> str:
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    m = build_model(ck["arch"], pretrained=False); m.load_state_dict(ck["state_dict"]); m.eval()
+    m = model_from_checkpoint(ck)
     s = ck["input_size"]
     out_path = out_path or ckpt_path.replace(".pt", ".onnx")
     torch.onnx.export(_Wrap(m), torch.zeros(1, 1, s, s), out_path, input_names=["image"],
@@ -60,7 +60,7 @@ def export_coreml(ckpt_path: str, out_path: str):  # pragma: no cover - requires
     """Untested here. Requires `pip install coremltools` on macOS."""
     import coremltools as ct
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    m = build_model(ck["arch"], pretrained=False); m.load_state_dict(ck["state_dict"]); m.eval()
+    m = model_from_checkpoint(ck)
     s = ck["input_size"]
     tr = torch.jit.trace(_Wrap(m), torch.zeros(1, 1, s, s))
     ml = ct.convert(tr, inputs=[ct.TensorType(name="image", shape=(1, 1, s, s))], compute_units=ct.ComputeUnit.ALL)

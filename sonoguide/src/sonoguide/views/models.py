@@ -62,7 +62,12 @@ def _first_conv_to_gray(conv: nn.Conv2d) -> nn.Conv2d:
     return new
 
 
-def build_model(arch: str, pretrained: bool = True) -> MultiHead:
+def build_model(arch: str, pretrained: bool = True, imagenet_norm=None) -> MultiHead:
+    """``pretrained`` controls weight download; ``imagenet_norm`` controls input normalisation
+    and defaults to ``pretrained``. When re-building a trained checkpoint for inference pass
+    ``pretrained=False, imagenet_norm=<value used in training>`` — otherwise inputs are not
+    normalised as in training (a bug found and fixed in v0.1; see docs/execution_log.md)."""
+    norm = pretrained if imagenet_norm is None else imagenet_norm
     if arch == "smallcnn":
         b = SmallCNN(24)
         return MultiHead(b, b.out_dim)
@@ -71,21 +76,29 @@ def build_model(arch: str, pretrained: bool = True) -> MultiHead:
         m = torchvision.models.mobilenet_v3_small(weights=w)
         m.features[0][0] = _first_conv_to_gray(m.features[0][0])
         b = nn.Sequential(m.features, nn.AdaptiveAvgPool2d(1), nn.Flatten())
-        return MultiHead(b, 576, normalize_imagenet=pretrained)
+        return MultiHead(b, 576, normalize_imagenet=norm)
     if arch == "resnet18":
         w = torchvision.models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
         m = torchvision.models.resnet18(weights=w)
         m.conv1 = _first_conv_to_gray(m.conv1)
         m.fc = nn.Identity()
-        return MultiHead(m, 512, normalize_imagenet=pretrained)
+        return MultiHead(m, 512, normalize_imagenet=norm)
     if arch == "efficientnet_b0":
         w = torchvision.models.EfficientNet_B0_Weights.IMAGENET1K_V1 if pretrained else None
         m = torchvision.models.efficientnet_b0(weights=w)
         m.features[0][0] = _first_conv_to_gray(m.features[0][0])
         b = nn.Sequential(m.features, nn.AdaptiveAvgPool2d(1), nn.Flatten())
-        return MultiHead(b, 1280, normalize_imagenet=pretrained)
+        return MultiHead(b, 1280, normalize_imagenet=norm)
     raise ValueError(arch)
 
 
 def count_params(m: nn.Module) -> int:
     return sum(p.numel() for p in m.parameters())
+
+
+def model_from_checkpoint(ck) -> MultiHead:
+    """Rebuild a trained view model exactly as it was trained (incl. input normalisation)."""
+    m = build_model(ck["arch"], pretrained=False, imagenet_norm=bool((ck.get("config") or {}).get("pretrained", False)))
+    m.load_state_dict(ck["state_dict"])
+    m.eval()
+    return m

@@ -25,6 +25,22 @@ DEFAULT_VIEW_MODEL = os.path.join(ROOT, "models", "views_mobilenet_v3s.pt")
 DEFAULT_SEG_MODEL = os.path.join(ROOT, "models", "seg_hc18_unet.pt")
 
 
+def input_validity(img: np.ndarray, fov=None) -> Dict:
+    """Acquisition-geometry gate: does this look like an exported ultrasound frame?
+    Rejects frames without a plausible FOV-inside-dark-canvas layout, blank frames and
+    tiny inputs. Complements (does not replace) classifier-based OOD scores."""
+    reasons = []
+    if min(img.shape) < 64:
+        reasons.append("image too small")
+    f = fov if fov is not None else estimate_fov(img)
+    if not f.reliable:
+        reasons.append(f"no ultrasound field-of-view layout detected (FOV fraction {f.area_fraction:.2f})")
+    inside = img[f.mask] if f.mask.any() else img.ravel()
+    if inside.size and float((inside > 18).mean()) < 0.05:
+        reasons.append("no echo signal inside field of view")
+    return {"valid": not reasons, "reasons": reasons, "fov_fraction": f.area_fraction}
+
+
 class AnalysisEngine:
     """Stateful per-session analyser (temporal state persists across frames)."""
 
@@ -82,9 +98,11 @@ class AnalysisEngine:
                      "fov": {"area_fraction": fov.area_fraction, "reliable": fov.reliable, "method": fov.method},
                      "technical": tq.to_dict()}
         reasons: List[str] = []
-        unsupported = tq.echo_fill < 0.05 or min(img.shape) < 64
+        iv = input_validity(img, fov if fov.method.startswith("intensity") else None)
+        out["input_validity"] = iv
+        unsupported = not iv["valid"]
         if unsupported:
-            reasons.append("unsupported input (blank / too small / no echo signal)")
+            reasons += ["unsupported input: " + r for r in iv["reasons"]]
         vp = None
         if self.view is not None and not unsupported:
             t1 = time.perf_counter()

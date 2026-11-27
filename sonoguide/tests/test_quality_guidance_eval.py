@@ -127,3 +127,35 @@ def test_ellipse_fit_and_circumference():
     assert e.circumference == pytest.approx(ramanujan(120, 80), rel=0.02)
     e2 = fit_ellipse(m[::2, ::2], sx=2, sy=2)
     assert e2.circumference == pytest.approx(e.circumference, rel=0.03)
+
+
+def test_checkpoint_rebuild_preserves_input_normalisation(tmp_path):
+    """Regression test for the v0.1 bug: inference must normalise inputs exactly as training did."""
+    import torch
+    from sonoguide.views.models import build_model, model_from_checkpoint
+    m = build_model("mobilenet_v3_small", pretrained=False, imagenet_norm=True)
+    ck = {"arch": "mobilenet_v3_small", "state_dict": m.state_dict(), "config": {"pretrained": True}}
+    r = model_from_checkpoint(ck)
+    assert r.normalize_imagenet is True
+    m.eval()
+    x = torch.rand(2, 1, 96, 96)
+    with torch.no_grad():
+        assert torch.allclose(m(x)["plane"], r(x)["plane"], atol=1e-5)
+    assert model_from_checkpoint({"arch": "smallcnn", "state_dict": build_model("smallcnn", False).state_dict(), "config": {"pretrained": False}}).normalize_imagenet is False
+
+
+def test_view_checkpoint_reproduces_reported_accuracy():
+    """End-to-end: the shipped checkpoint, through the inference path, matches its reported test accuracy."""
+    import json, os
+    from sonoguide import datasets as D
+    from sonoguide.views.inference import ViewRecognizer
+    ck = os.path.join(D.ROOT, "models", "views_mobilenet_v3s.pt")
+    if not (os.path.exists(ck) and os.path.exists(os.path.join(D.PROC, "fetal_planes_160.npz"))):
+        pytest.skip("checkpoint or processed data not available")
+    arr, df = D.load_processed("fetal_planes", "160")
+    te = np.where(df.split == "test")[0][:400]
+    vr = ViewRecognizer(ck)
+    P = M.softmax(vr.raw(np.stack([vr.prepare(arr["images"][i], True) for i in te]))["plane"], vr.T)
+    acc = float((P.argmax(1) == df.y_plane.to_numpy()[te]).mean())
+    reported = json.load(open(os.path.join(D.ROOT, "results", "views", "views_mobilenet_v3s", "metrics.json")))["test_plane"]["accuracy"]
+    assert abs(acc - reported) < 0.05
