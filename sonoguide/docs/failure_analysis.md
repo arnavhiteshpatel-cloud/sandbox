@@ -26,7 +26,9 @@
   *Consequence:* the anatomical-adequacy criterion "TT level" inherits ~20% error; SonoGuide therefore reports it with explicit probabilities and an UNCERTAIN band, and never as a structure-level finding.
 
 ### 1.2 Device and operator
-Balanced accuracy per device: Aloka 0.953 (n = 1,737), Voluson E6 0.873 (n = 2,406), Voluson S10 0.935 (n = 1,071), "Other" devices 0.772 (n = 57, wide uncertainty). Per operator 0.86–0.95. Device-level differences are confounded with class mix (e.g., Aloka contributes most "Other" images), so they are *descriptive*, not causal. The leave-one-device-out experiment (`views_mobilenet_v3s_no_aloka`) isolates device shift; see results summary.
+Balanced accuracy per device: Aloka 0.953 (n = 1,737), Voluson E6 0.873 (n = 2,406), Voluson S10 0.935 (n = 1,071), "Other" devices 0.772 (n = 57, wide uncertainty). Per operator 0.86–0.95. Device-level differences are confounded with class mix (e.g., Aloka contributes most "Other" images), so they are *descriptive*, not causal.
+
+**Leave-one-vendor-out (`views_mobilenet_v3s_no_aloka`):** trained without any Aloka images, the same Aloka test images drop from 0.953 to **0.891** balanced accuracy — an unseen-vendor penalty of ~6 points. Overall test balanced accuracy 0.897 (CI 0.887–0.907). *Confound:* excluding Aloka removed ~41% of training images, and Voluson S10 (still in training) also dropped (0.935→0.887), so part of the penalty is reduced data rather than device shift alone. A size-matched control (random 41% removal) is the next experiment to separate the two.
 
 ### 1.3 External data (five African countries)
 4-way balanced accuracy 0.868 vs internal 0.94; 6-way accuracy 0.76 — under shift the model often predicts "Other" (25/125 abdomen and 40/125 femur images). Per centre 4-way accuracy ranged from 0.83 (Egypt) to 0.97 (Uganda). Abstention partly helps: accepted images 0.917 accuracy vs 0.804 for the 148 abstained ones — errors are concentrated but not eliminated.
