@@ -54,7 +54,7 @@ def level1(adequacy: Optional[Dict], reliability_abstain: bool, reasons: List[st
     if adequacy["adequate"] is True:
         txt = "Target-view criteria assessed by SonoGuide are met (structure-level criteria not assessed)."
     elif failed:
-        txt = "Not yet the target view: " + "; ".join(c["description"] for c in failed[:3]) + " — not met."
+        txt = "Not yet the target view. Unmet: " + "; ".join(c["description"].rstrip(".") for c in failed[:3]) + "."
     else:
         txt = "Uncertain: " + "; ".join(c["description"] for c in unc[:3]) + "."
     return GuidanceMessage(1, txt, False, evidence={"failed": [c["key"] for c in failed], "uncertain": [c["key"] for c in unc],

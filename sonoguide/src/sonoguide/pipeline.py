@@ -139,6 +139,10 @@ class AnalysisEngine:
         out["adequacy"] = adequacy
         # target score for temporal tracking: P(brain) × P(TT | brain)
         target_p = (vp.plane_probs["Fetal brain"] * vp.brain_probs["Trans-thalamic"]) if vp is not None else 0.0
+        # failed geometric criteria (truncated skull, insufficient magnification) cap the target score so the
+        # temporal 'acquired' state cannot contradict the Level-1 adequacy report
+        if adequacy and any(c["status"] == "fail" and c["key"] in ("head_in_fov", "magnification") for c in adequacy["criteria"]):
+            target_p = min(target_p, 0.4)
         if abstain:
             target_p = min(target_p, 0.5)
         self.scores.append(target_p)
