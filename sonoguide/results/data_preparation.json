@@ -1,0 +1,41 @@
+{
+  "fetal_planes": {
+    "n": 12400,
+    "split_counts": {
+      "train": 6131,
+      "test": 5271,
+      "val": 998
+    },
+    "patient_leakage": {
+      "n_groups": 1792,
+      "n_leaked_groups": 0,
+      "leaked_examples": [],
+      "ok": true
+    },
+    "official_split_leakage": {
+      "n_groups": 1792,
+      "n_leaked_groups": 0,
+      "leaked_examples": [],
+      "ok": true
+    }
+  },
+  "african": {
+    "n": 450
+  },
+  "hc18": {
+    "n": 999,
+    "subjects": 806,
+    "split_counts": {
+      "train": 695,
+      "test": 159,
+      "val": 145
+    },
+    "subject_leakage": {
+      "n_groups": 806,
+      "n_leaked_groups": 0,
+      "leaked_examples": [],
+      "ok": true
+    }
+  },
+  "seconds": 229.8
+}

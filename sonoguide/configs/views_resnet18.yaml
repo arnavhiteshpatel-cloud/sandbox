@@ -1,0 +1,8 @@
+run: views_resnet18
+arch: resnet18
+pretrained: true
+input_size: 112
+epochs: 5
+batch_size: 64
+lr: 0.0008
+seed: 0

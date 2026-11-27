@@ -1,0 +1,10 @@
+# Device-shift experiment: train/validate without Aloka images; evaluate on all test devices.
+run: views_mobilenet_v3s_no_aloka
+arch: mobilenet_v3_small
+pretrained: true
+input_size: 128
+epochs: 12
+batch_size: 64
+lr: 0.002
+seed: 0
+train_machines: ["Voluson E6", "Voluson S10", "Other"]

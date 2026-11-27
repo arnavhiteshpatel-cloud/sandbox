@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonoguide"
+version = "0.1.0"
+description = "SonoGuide: experimental ultrasound acquisition assessment and guidance research platform (research use only, not for clinical use)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Proprietary - research prototype"}
+dependencies = [
+  "numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.8", "scikit-learn>=1.3",
+  "scikit-image>=0.22", "pandas>=2.0", "matplotlib>=3.8", "pyyaml>=6", "pydicom>=2.4",
+  "fastapi>=0.110", "uvicorn>=0.27", "torch>=2.2", "torchvision>=0.17",
+  "onnx>=1.15", "onnxruntime>=1.17", "reportlab>=4.0", "openpyxl>=3.1", "pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+sonoguide = "sonoguide.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sonoguide = ["app/static/*", "app/static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+run: views_mobilenet_v3s
+arch: mobilenet_v3_small
+pretrained: true
+input_size: 128
+epochs: 12
+batch_size: 64
+lr: 0.002
+seed: 0

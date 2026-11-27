@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonoGuide Research Workstation</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="banner" role="alert">EXPERIMENTAL RESEARCH SOFTWARE — NOT FOR CLINICAL USE. Not for patient assessment, triage, diagnosis or live clinical guidance. No regulatory clearance.</div>
+<header>
+  <div class="brand"><span class="logo">◖</span> SonoGuide <span class="ver" id="ver"></span></div>
+  <div id="modeBadge" class="mode recorded">RECORDED</div>
+</header>
+<div class="layout">
+<nav id="nav">
+  <a data-tab="acq" class="active">Acquisition workspace</a>
+  <a data-tab="sim">Navigation simulator</a>
+  <a data-tab="train">Training</a>
+  <a data-tab="data">Datasets</a>
+  <a data-tab="exp">Models &amp; experiments</a>
+  <a data-tab="fail">Failure review</a>
+  <a data-tab="sess">Session history</a>
+  <a data-tab="hw">Hardware integration</a>
+  <a data-tab="about">Limitations &amp; status</a>
+</nav>
+<main>
+
+<!-- ============================ ACQUISITION ============================ -->
+<section id="tab-acq" class="tab active">
+  <div class="toolbar">
+    <select id="srcSel"></select>
+    <button id="openSrc">Open</button>
+    <label class="btn"><input type="file" id="upFile" hidden>Upload…</label>
+    <span class="sep"></span>
+    <button id="playBtn" disabled>▶ Play</button>
+    <button id="prevBtn" disabled>◀</button><button id="nextBtn" disabled>▶|</button>
+    <input type="range" id="frameSlider" min="0" max="0" value="0" disabled>
+    <span id="frameLbl" class="mono">–</span>
+    <select id="speedSel"><option value="1">1×</option><option value="0.5">0.5×</option><option value="2">2×</option></select>
+    <label><input type="checkbox" id="ovSeg" checked> overlays</label>
+    <span class="sep"></span>
+    <button id="exportBtn" disabled>Export JSON</button>
+    <button id="reportBtn" disabled>PDF report</button>
+  </div>
+  <div class="grid acq">
+    <div class="panel imgpanel">
+      <div class="ptitle">Ultrasound frame <span id="srcInfo" class="muted"></span></div>
+      <canvas id="acqCanvas" width="640" height="480"></canvas>
+      <div class="ptitle">Acquisition timeline <span class="muted">target-view probability (raw · smoothed) · acquired band · abstentions</span></div>
+      <canvas id="timeline" width="640" height="120"></canvas>
+    </div>
+    <div class="side">
+      <div class="panel"><div class="ptitle">Research guidance</div><div id="guidance"></div></div>
+      <div class="panel"><div class="ptitle">View recognition <span class="muted" id="modelVer"></span></div><div id="viewBars"></div></div>
+      <div class="panel"><div class="ptitle">Model reliability</div><div id="reliab"></div></div>
+      <div class="panel"><div class="ptitle">Anatomical adequacy — TT plane</div><div id="adequacy"></div></div>
+      <div class="panel"><div class="ptitle">Technical quality <span class="muted">heuristic, not clinically validated</span></div><div id="tech"></div></div>
+      <div class="panel"><div class="ptitle">Temporal quality</div><div id="temporal"></div></div>
+      <div class="panel"><div class="ptitle">Acquisition metadata <span class="muted">provenance</span></div><div id="meta"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SIMULATOR ============================ -->
+<section id="tab-sim" class="tab">
+  <div class="toolbar">
+    <button id="simNew">New synthetic subject</button>
+    <select id="simPolicy"><option value="sequential_kf">Policy: sequential Kalman fusion</option><option value="regression">Policy: single-frame regression</option><option value="behavior_cloning">Policy: behaviour cloning</option></select>
+    <button id="simAuto1">Execute guidance (1 step)</button>
+    <button id="simAuto10">Closed loop ×10 (Level 4)</button>
+    <label><input type="checkbox" id="simOv" checked> ground-truth structure contours</label>
+    <span class="muted">Keys: A/D slide lateral · W/S slide elevational · Q/E rotate · R/F tilt · Z/C rock</span>
+  </div>
+  <div class="disclaimer">SIMULATION MODE — synthetic fetal-head phantom with a ray-based B-mode renderer. No tissue deformation, fetal motion or probe pressure. Results are simulation results only.</div>
+  <div class="grid sim">
+    <div class="panel"><div class="ptitle">Simulated B-mode</div><canvas id="simCanvas" width="512" height="512"></canvas></div>
+    <div class="panel"><div class="ptitle">Virtual probe (top view, maternal abdomen)</div><canvas id="probeCanvas" width="420" height="420"></canvas>
+      <div id="simActions" class="actions"></div></div>
+    <div class="side">
+      <div class="panel"><div class="ptitle">Guidance (Levels 1–3)</div><div id="simGuidance"></div></div>
+      <div class="panel"><div class="ptitle">Simulator ground truth</div><div id="simGT"></div></div>
+      <div class="panel"><div class="ptitle">Pose error history</div><canvas id="simChart" width="360" height="140"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TRAINING ============================ -->
+<section id="tab-train" class="tab">
+  <div class="toolbar">
+    <input id="learner" placeholder="Learner ID (pseudonym)">
+    <select id="exSel"></select>
+    <button id="trStart">Start exercise</button>
+    <button id="trSubmit" disabled>Submit view</button>
+    <span id="trStatus" class="muted"></span>
+  </div>
+  <div class="disclaimer">Training exercises use the synthetic simulator. Scores measure simulator performance only and have not been validated as measures of real scanning skill.</div>
+  <div class="grid sim">
+    <div class="panel"><div class="ptitle">Exercise view</div><canvas id="trCanvas" width="512" height="512"></canvas>
+      <div id="trActions" class="actions"></div></div>
+    <div class="side">
+      <div class="panel"><div class="ptitle">Target-view example (simulated TT plane)</div><canvas id="trTarget" width="256" height="256"></canvas>
+        <div class="muted small">Required: thalami and cavum septi pellucidi in an axial section; cerebellum not visible; whole skull in view.</div></div>
+      <div class="panel"><div class="ptitle">Feedback</div><div id="trGuidance"></div></div>
+      <div class="panel"><div class="ptitle">Result</div><div id="trResult"></div></div>
+    </div>
+    <div class="panel wide"><div class="ptitle">Progress &amp; instructor review</div><canvas id="trProgress" width="700" height="140"></canvas><div id="trTable"></div></div>
+  </div>
+</section>
+
+<!-- ============================ DATASETS ============================ -->
+<section id="tab-data" class="tab">
+  <div id="dataCards" class="cards"></div>
+  <div class="panel"><div class="ptitle">Sample explorer</div>
+    <div class="toolbar"><select id="dsSel"><option value="fetal_planes">FETAL_PLANES_DB</option><option value="african_planes">African fetal planes</option><option value="hc18">HC18</option></select>
+      <select id="dsCls"><option value="">all classes</option><option>Fetal brain</option><option>Fetal abdomen</option><option>Fetal femur</option><option>Fetal thorax</option><option>Maternal cervix</option><option>Other</option></select>
+      <button id="dsLoad">Load samples</button></div>
+    <div id="dsGallery" class="gallery"></div></div>
+  <div class="panel"><div class="ptitle">Public dataset survey (licence · access · pose information)</div><div id="dsSurvey" class="tablewrap"></div></div>
+</section>
+
+<!-- ============================ EXPERIMENTS ============================ -->
+<section id="tab-exp" class="tab">
+  <div class="disclaimer">Evidence levels differ: <b>offline retrospective</b> (view recognition, segmentation), <b>simulation</b> (navigation), <b>bench</b> (latency on the measurement machine). None of these is phantom, human-acquisition or clinical evidence.</div>
+  <div class="panel"><div class="ptitle">View recognition — FETAL_PLANES_DB official test split (patient-level)</div><div id="expViews" class="tablewrap"></div></div>
+  <div class="grid two">
+    <div class="panel"><div class="ptitle">Confusion matrix <select id="cmSel"></select></div><canvas id="cmCanvas" width="460" height="400"></canvas></div>
+    <div class="panel"><div class="ptitle">Abstention vs coverage (risk–coverage)</div><canvas id="rcCanvas" width="460" height="400"></canvas></div>
+  </div>
+  <div class="panel"><div class="ptitle">Out-of-distribution detection &amp; external data</div><div id="expOOD" class="tablewrap"></div></div>
+  <div class="panel"><div class="ptitle">Robustness to controlled degradation (accuracy · abstention rate)</div><canvas id="degCanvas" width="980" height="220"></canvas></div>
+  <div class="panel"><div class="ptitle">Head segmentation &amp; biometry (HC18 held-out subjects)</div><div id="expSeg"></div></div>
+  <div class="panel"><div class="ptitle">Technical-quality metric validation</div><div id="expQual" class="tablewrap"></div></div>
+  <div class="panel"><div class="ptitle">Navigation benchmark — SIMULATION (held-out synthetic subjects)</div><div id="expNav" class="tablewrap"></div></div>
+  <div class="panel"><div class="ptitle">Real-time performance (measured hardware shown)</div><div id="expRT" class="tablewrap"></div></div>
+</section>
+
+<!-- ============================ FAILURES ============================ -->
+<section id="tab-fail" class="tab">
+  <div class="panel"><div class="ptitle">Highest-confidence view-recognition errors (test split)</div><div id="failSummary"></div><div id="failGallery" class="gallery"></div></div>
+  <div class="panel"><div class="ptitle">Worst head-circumference errors (HC18 test)</div><div id="failSeg" class="tablewrap"></div></div>
+</section>
+
+<section id="tab-sess" class="tab"><div class="panel"><div class="ptitle">Analysis sessions (this server run)</div><div id="sessList" class="tablewrap"></div></div></section>
+
+<section id="tab-hw" class="tab">
+  <div class="panel"><div class="ptitle">Acquisition adapters (hardware abstraction layer)</div><div id="hwAdapters" class="tablewrap"></div></div>
+  <div class="panel"><div class="ptitle">OpenIGTLink / PLUS connection test</div>
+    <div class="toolbar"><input id="igtlHost" value="127.0.0.1"><input id="igtlPort" value="18944" size="6"><button id="igtlTest">Test</button><span id="igtlRes"></span></div></div>
+  <div class="panel"><div class="ptitle">Hardware options survey (prices as sourced; verify before purchase — nothing is purchased without approval)</div><div id="hwTable" class="tablewrap"></div></div>
+</section>
+
+<section id="tab-about" class="tab"><div class="panel prose" id="about"></div></section>
+</main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
