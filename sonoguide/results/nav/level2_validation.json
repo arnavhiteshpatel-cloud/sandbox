@@ -1,0 +1,13 @@
+{
+  "disclaimer": "SIMULATION ONLY",
+  "n_windows": 1470,
+  "true_change_threshold_logscore": 0.05,
+  "fraction_reported": 0.5170068027210885,
+  "precision_improving": 0.9200819672131147,
+  "precision_worsening": 0.8492647058823529,
+  "n_improving": 488,
+  "n_worsening": 272,
+  "recall_improving": 0.679144385026738,
+  "recall_worsening": 0.5353846153846153,
+  "wrong_direction_rate": 0.030612244897959183
+}
