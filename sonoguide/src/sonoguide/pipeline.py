@@ -51,13 +51,26 @@ class AnalysisEngine:
         self.tracker.reset(); self.scores.clear(); self.prev_img = None; self.fov = None; self.fov_frames = []
 
     def _fov(self, img):
-        # FOV re-estimated from accumulated frames (temporal variance) once enough are available
-        if len(self.fov_frames) < 8:
-            self.fov_frames.append(img)
-            self.fov = estimate_fov(img, np.stack(self.fov_frames) if len(self.fov_frames) >= 8 else None)
+        """FOV estimation. Temporal-variance estimation is used only for a genuine cine (8
+        consecutive same-shape frames that resemble each other); otherwise (still-image folders,
+        shape changes) the FOV is estimated per frame from intensity."""
+        if self.fov_frames and self.fov_frames[-1].shape != img.shape:
+            self.fov_frames, self.fov = [], None
+        if self.fov is not None and self.fov.method.startswith("temporal"):
+            return self.fov
+        self.fov_frames = (self.fov_frames + [img])[-8:]
+        if len(self.fov_frames) == 8:
+            diffs = [np.mean(np.abs(a.astype(np.int16) - b.astype(np.int16))) for a, b in zip(self.fov_frames[:-1], self.fov_frames[1:])]
+            if max(diffs) < 25:
+                self.fov = estimate_fov(img, np.stack(self.fov_frames))
+                return self.fov
+        self.fov = estimate_fov(img)
         return self.fov
 
-    def process(self, frame: Frame, pixel_spacing_mm: Optional[float] = None, policy_output: Optional[Dict] = None) -> Dict:
+    def process(self, frame: Frame, pixel_spacing_mm=None, policy_output: Optional[Dict] = None) -> Dict:
+        """pixel_spacing_mm: (row_mm, col_mm) tuple, a scalar (isotropic) or None (unknown)."""
+        if pixel_spacing_mm is not None and not isinstance(pixel_spacing_mm, (tuple, list)):
+            pixel_spacing_mm = (float(pixel_spacing_mm), float(pixel_spacing_mm))
         t0 = time.perf_counter()
         img = frame.image
         fov = self._fov(img)
@@ -82,14 +95,16 @@ class AnalysisEngine:
         seg = None
         if self.seg is not None and vp is not None and vp.plane_probs.get("Fetal brain", 0) > 0.3:
             t1 = time.perf_counter()
-            seg = self.seg.predict(img)
+            seg = self.seg.predict(img, spacing_mm=pixel_spacing_mm)
             timings["seg_ms"] = (time.perf_counter() - t1) * 1000
             from .seg.unet import ellipse_landmarks
             e = seg["ellipse"]
             sd = {"ellipse": e.to_dict(), "landmarks": ellipse_landmarks(e), "mean_confidence": seg["mean_confidence"]}
-            if pixel_spacing_mm and e.ok:
-                sd["biometry_mm"] = {"hc": e.circumference * pixel_spacing_mm, "bpd_outer_outer": e.minor * pixel_spacing_mm,
-                                     "ofd": e.major * pixel_spacing_mm, "provenance": "estimated (research; not for clinical measurement)"}
+            em = seg.get("ellipse_mm")
+            if em is not None and em.ok:
+                sd["biometry_mm"] = {"hc": em.circumference, "bpd_outer_outer": em.minor, "ofd": em.major,
+                                     "pixel_spacing_mm": list(pixel_spacing_mm),
+                                     "provenance": "estimated (research; not for clinical measurement)"}
             else:
                 sd["biometry_mm"] = None
                 sd["biometry_note"] = "pixel spacing unavailable — physical measurements not computed"

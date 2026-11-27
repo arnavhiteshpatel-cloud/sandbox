@@ -76,3 +76,52 @@ def test_api_smoke():
     assert p2["step"] == 1
     assert c.get("/api/hardware").status_code == 200
     assert c.post("/api/session", json={"source": "/etc/passwd"}).status_code == 400
+
+
+def test_api_rejects_unsafe_sources_and_bad_actions():
+    from fastapi.testclient import TestClient
+    from sonoguide.app.server import app, ROOT
+    c = TestClient(app)
+    for bad in ("igtl://203.0.113.5:80", "capture:0", ROOT + "_evil/x.png", os.path.join(ROOT, "src", "sonoguide", "cli.py")):
+        assert c.post("/api/session", json={"source": bad}).status_code == 400
+    p = c.post("/api/sim/new", json={"subject_seed": 1001, "seed": 2}).json()
+    assert c.post(f"/api/sim/{p['id']}/action", json={"action": 10}).status_code == 422
+    assert c.post(f"/api/sim/{p['id']}/action", json={"action": -1}).status_code == 422
+    assert c.post("/api/sim/new", json={"policy": "nope"}).status_code == 422
+    assert c.post("/api/hardware/test-igtl", json={"host": "8.8.8.8", "port": 1}).status_code == 400
+    assert c.get("/api/status", headers={"host": "evil.example.com"}).status_code == 403
+
+
+def test_tilt_text_matches_geometry():
+    from sonoguide.sim.probe import ACTION_TEXT
+    p = ProbePose(0, 0, 0, 0, 0)
+    q = apply_action(p, 6)  # tilt+
+    assert q.R[:, 2] @ p.R[:, 1] < 0 and "−elevation" in ACTION_TEXT["tilt+"]
+
+
+def test_relative_correction_exact_with_tilt_and_rock():
+    cur = ProbePose(0, 0, 10, 35, 35)
+    R = cur.R
+    u = R[:2, 0] / np.linalg.norm(R[:2, 0]); e = R[:2, 1] / np.linalg.norm(R[:2, 1])
+    tgt = ProbePose(*(10 * u + 6 * e), 10, 35, 35)
+    c = relative_correction(cur, tgt)
+    assert np.allclose(c[:2], [10, 6], atol=1e-6)
+    after = apply_action(cur, 0)  # one lateral slide step
+    assert np.allclose(relative_correction(after, tgt)[:2], [8, 6], atol=1e-6)
+
+
+def test_start_poses_show_skull_and_are_not_adequate():
+    env = NavigationEnv(NAV_GEOMETRY)
+    for s in range(8):
+        o = env.reset(s, subject_seed=1000 + s)
+        assert not o.gt.adequate and o.gt.visible["skull"] > 0.002
+
+
+def test_engine_handles_changing_frame_sizes():
+    from sonoguide.core.types import Frame, MetaField
+    from sonoguide.pipeline import AnalysisEngine
+    eng = AnalysisEngine(view_ckpt=None, seg_ckpt=None)
+    rng = np.random.default_rng(0)
+    for i in range(12):
+        h = 120 if i % 2 else 140
+        eng.process(Frame(i, MetaField.unavailable(), rng.integers(0, 255, (h, 160)).astype(np.uint8)))

@@ -49,7 +49,9 @@ class ViewRecognizer:
         self.min_confidence = min_confidence
         self.backend = backend
         self.thresholds = {"energy": np.inf, "mahalanobis": np.inf}
+        self.ood_calibrated = False
         if reliability_path and os.path.exists(reliability_path):
+            self.ood_calibrated = True
             rel = json.load(open(reliability_path))
             self.thresholds.update(rel.get("thresholds", {}))
             self.min_confidence = rel.get("min_confidence", min_confidence)
@@ -97,6 +99,8 @@ class ViewRecognizer:
         for k in range(len(imgs)):
             flags = {n: bool(sc[n][k] > self.thresholds[n]) for n in sc}
             reasons = []
+            if not self.ood_calibrated:
+                reasons.append("OOD thresholds not calibrated (reliability file missing) — cannot screen unsupported input")
             if flags["mahalanobis"]:
                 reasons.append("input differs from training distribution (Mahalanobis OOD)")
             if flags["energy"]:

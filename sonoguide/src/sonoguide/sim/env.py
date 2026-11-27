@@ -104,8 +104,9 @@ class NavigationEnv:
         _, _, n_w, p_w = plane_errors(self.phantom, ProbePose(), "TT")
         tgt = target_poses(n_w, p_w)[int(rng.integers(0, 2))]
         r = self.start_range
-        # random start: perturb the target in probe-relative coordinates, ensure head at least partly visible
-        for _ in range(50):
+        # random start: perturb the target in probe-relative coordinates; accept only starts where the
+        # skull is at least partly in view and the start is NOT already adequate
+        for _ in range(200):
             R = tgt.R
             du, de = rng.uniform(-r["x"], r["x"]), rng.uniform(-r["e"], r["e"])
             ax_u = R[:2, 0] / (np.linalg.norm(R[:2, 0]) + 1e-9); ax_e = R[:2, 1] / (np.linalg.norm(R[:2, 1]) + 1e-9)
@@ -114,8 +115,13 @@ class NavigationEnv:
                           float(np.clip(tgt.phi + rng.uniform(-r["phi"], r["phi"]), -40, 40)),
                           float(np.clip(tgt.rho + rng.uniform(-r["rho"], r["rho"]), -40, 40)))
             ang, dist, _, _ = plane_errors(self.phantom, p)
-            if ang > SUCCESS_ANGLE_DEG or dist > SUCCESS_DIST_MM:
+            if ang <= SUCCESS_ANGLE_DEG and dist <= SUCCESS_DIST_MM:
+                continue
+            rr = self.renderer.render(self.phantom, p)
+            if (rr.structures == SID["skull"]).mean() > 0.002:
                 break
+        else:
+            raise RuntimeError("could not sample a valid start pose")
         self.pose = p
         self.t = 0
         self.history = []

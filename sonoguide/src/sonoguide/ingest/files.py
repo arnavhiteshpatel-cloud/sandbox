@@ -161,7 +161,7 @@ class DicomSource(AcquisitionSource):
         ft = getattr(ds, "FrameTime", None)
         ftv = getattr(ds, "FrameTimeVector", None)
         self._times = None
-        if ftv is not None and len(ftv) == nframes:
+        if ftv is not None and not isinstance(ftv, (int, float)) and len(ftv) == nframes and nframes > 1:
             self._times = np.cumsum(np.asarray(ftv, float)) / 1000.0
             md.frame_rate = MetaField.estimated(float(1000.0 / np.mean(np.asarray(ftv, float)[1:])) if nframes > 1 else None,
                                                 "mean of FrameTimeVector (0018,1065)", "Hz")
@@ -173,7 +173,14 @@ class DicomSource(AcquisitionSource):
             md.frame_rate = MetaField.unavailable("no timing tags")
         regions = getattr(ds, "SequenceOfUltrasoundRegions", None)
         if regions:
-            r = regions[0]
+            # choose the 2-D tissue region (RegionSpatialFormat 1) with the largest area
+            def _area(rr):
+                try:
+                    return (int(rr.RegionLocationMaxX1) - int(rr.RegionLocationMinX0)) * (int(rr.RegionLocationMaxY1) - int(rr.RegionLocationMinY0))
+                except AttributeError:
+                    return 0
+            two_d = [rr for rr in regions if int(getattr(rr, "RegionSpatialFormat", 1)) == 1] or list(regions)
+            r = max(two_d, key=_area)
             dx, dy = getattr(r, "PhysicalDeltaX", None), getattr(r, "PhysicalDeltaY", None)
             ux, uy = getattr(r, "PhysicalUnitsXDirection", None), getattr(r, "PhysicalUnitsYDirection", None)
             if dx and dy and ux == 3 and uy == 3:  # 3 == cm
@@ -225,6 +232,8 @@ def apply_sidecar(md, sidecar: dict) -> None:
     """Apply user-supplied metadata (e.g. JSON next to a video). Marked KNOWN with source 'sidecar'."""
     units = {"imaging_depth": "mm", "frame_rate": "Hz", "pixel_spacing": "mm/px"}
     for k, v in sidecar.items():
+        if k == "pixel_spacing" and not isinstance(v, (list, tuple)):
+            v = (float(v), float(v))   # scalar → isotropic (row, col)
         if hasattr(md, k) and k != "extra":
             setattr(md, k, MetaField.known(v, "user sidecar metadata", units.get(k, "")))
         else:

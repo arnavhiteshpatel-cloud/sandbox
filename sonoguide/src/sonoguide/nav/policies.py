@@ -27,9 +27,14 @@ from .data import DOF_ACTIONS, STEP_VEC, STOP, oracle_action, view_score
 OPPOSITE = {i: (i ^ 1) for i in range(10)}
 
 
-def _out(action=None, stop=False, abstain=False, reason="", est=None):
-    txt = "Hold — target view reached" if stop else (ACTION_TEXT[ACTION_NAMES[action]] if action is not None else "No directional guidance")
-    return {"action": action, "stop": stop, "abstain": abstain, "reason": reason, "text": txt, "estimate": est}
+def _out(action=None, stop=False, abstain=False, reason="", est=None, hold=False):
+    if stop:
+        txt = "Hold — target view reached"
+    elif hold:
+        txt = "Hold still — confirming target view"
+    else:
+        txt = ACTION_TEXT[ACTION_NAMES[action]] if action is not None else "No directional guidance"
+    return {"action": action, "stop": stop, "abstain": abstain, "hold": hold, "reason": reason, "text": txt, "estimate": est}
 
 
 class Policy:
@@ -84,10 +89,8 @@ class HillClimbPolicy(Policy):
         s = self.score_fn(img, gt)
         if self.stop_fn(img, gt, s):
             self.stop_count += 1
-            if self.stop_count >= 2:
-                return _out(stop=True)
-        else:
-            self.stop_count = 0
+            return _out(stop=True) if self.stop_count >= 2 else _out(hold=True, est={"score": s})
+        self.stop_count = 0
         if self.pending is not None and self.last_score is not None:
             a = self.pending; self.pending = None
             if s > self.last_score + self.tol:
@@ -155,10 +158,8 @@ class RegressionPolicy(Policy):
         pa = float(o["p_adequate"][0])
         if pa >= self.p_stop:
             self.stop_count += 1
-            if self.stop_count >= 2:
-                return _out(stop=True, est={"p_adequate": pa})
-        else:
-            self.stop_count = 0
+            return _out(stop=True, est={"p_adequate": pa}) if self.stop_count >= 2 else _out(hold=True, est={"p_adequate": pa})
+        self.stop_count = 0
         m = o["corr_mean"][0]; s = np.sqrt(o["corr_epistemic_std"][0] ** 2 + o["corr_aleatoric_std"][0] ** 2)
         z = np.abs(m) / (s + 1e-6)
         cand = np.where((np.abs(m) >= 0.5) & (z >= self.z_min))[0]
@@ -171,7 +172,10 @@ class RegressionPolicy(Policy):
 
 class SequentialKFPolicy(RegressionPolicy):
     """Per-DoF Kalman filter over the correction (step units). Prediction uses the *known*
-    commanded action (odometry); measurement = ensemble regression with its variance."""
+    commanded action (odometry); measurement = ensemble regression with its variance.
+    Odometry is exact for slide/tilt/rock steps; for rotate steps the translation
+    coefficients are rotated as if the skin-projected axes were orthogonal (exact at zero
+    tilt/rock, approximate otherwise — error ≈0.1 step at 30°/30°)."""
     name = "sequential_kf"
 
     def __init__(self, nets, z_min: float = 1.0, p_stop: float = 0.8, q: float = 0.15):
@@ -204,10 +208,8 @@ class SequentialKFPolicy(RegressionPolicy):
         est = {"state_steps": self.x.tolist(), "state_std": np.sqrt(self.P).tolist(), "p_adequate": pa}
         if pa >= self.p_stop:
             self.stop_count += 1
-            if self.stop_count >= 2:
-                return _out(stop=True, est=est)
-        else:
-            self.stop_count = 0
+            return _out(stop=True, est=est) if self.stop_count >= 2 else _out(hold=True, est=est)
+        self.stop_count = 0
         z = np.abs(self.x) / np.sqrt(self.P)
         cand = np.where((np.abs(self.x) >= 0.5) & (z >= self.z_min))[0]
         if cand.size == 0:
@@ -228,11 +230,8 @@ class BehaviorCloningPolicy(RegressionPolicy):
         est = {"action_prob": float(p[a]), "p_adequate": float(o["p_adequate"][0])}
         if a == STOP:
             self.stop_count += 1
-            if self.stop_count >= 2:
-                return _out(stop=True, est=est)
-            p2 = p.copy(); p2[STOP] = 0; a = int(p2.argmax())
-        else:
-            self.stop_count = 0
+            return _out(stop=True, est=est) if self.stop_count >= 2 else _out(hold=True, est=est)
+        self.stop_count = 0
         if p[a] < self.p_min:
             return _out(abstain=True, reason=f"action probability {p[a]:.2f} < {self.p_min}", est=est)
         return _out(a, est=est)
@@ -240,8 +239,15 @@ class BehaviorCloningPolicy(RegressionPolicy):
 
 def build_policies(nets, train_data: Optional[Dict] = None) -> List[Policy]:
     from .models import run_nets
-    learned_close = lambda img, gt: float(run_nets(nets, img[None])["close"][0])
-    learned_stop = lambda img, gt, s: float(run_nets(nets, img[None])["p_adequate"][0]) >= 0.8
+    cache = {}
+
+    def _run(img):
+        k = id(img)
+        if cache.get("k") != k:
+            cache["k"], cache["o"] = k, run_nets(nets, img[None])
+        return cache["o"]
+    learned_close = lambda img, gt: float(_run(img)["close"][0])
+    learned_stop = lambda img, gt, s: float(_run(img)["p_adequate"][0]) >= 0.8
     P: List[Policy] = [RandomPolicy(), OraclePosePolicy(),
                        HillClimbPolicy(lambda i, g: view_score(g.plane_angle_deg, g.plane_dist_mm), lambda i, g, s: g.adequate,
                                        "hc_oracle_close", True),

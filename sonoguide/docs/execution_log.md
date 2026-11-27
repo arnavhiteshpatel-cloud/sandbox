@@ -37,3 +37,25 @@ Chronological record of decisions, experiments, failures and fixes. Times are UT
 
 ## Running notes / open issues
 - CPU oversubscription (several torch jobs × 4 threads) slowed all jobs; queue restructured so segmentation (needed by the app) is not blocked by the optional CNN comparisons.
+
+## Independent review pass #1 (code + claims) and fixes
+An independent reviewer agent read the code (not my conclusions) and confirmed several defects by running code. All confirmed items were fixed and covered by regression tests (31 tests passing after fixes):
+
+| Finding | Severity | Fix |
+|---|---|---|
+| `/api/session` path guard bypassable (URI schemes, prefix match), unbounded frame read | high (security) | realpath + commonpath against `data/demo` and `sessions/uploads` only; no URIs/devices via web API; 3,000-frame cap; Host-header check; upload size limit; bounded session stores; lock on simulator state |
+| `tilt±` action text pointed the wrong way | high (training module would teach the opposite motion) | strings swapped; geometric unit test |
+| `relative_correction` projected onto non-orthogonal skin axes → biased oracle/regression labels when tilted and rocked | high (labels) | solve the 2×2 system; slide steps now change exactly one coefficient (test) |
+| Renderer applied two-way *intensity* transmission to amplitude; TGC docstring/user-TGC inconsistent; speckle grid period 44.8 mm < head | medium (physics) | amplitude factor (1−r²); documented auto-TGC; user TGC slope semantics fixed; 76.8 mm speckle period |
+| `env.reset` did not ensure skull visibility; could start already adequate | medium | rejection sampling: skull visible and not adequate (test) |
+| "Domain-shifted" benchmark used the training randomisation distribution | high (overclaim) | test now uses imaging settings *outside* training ranges; wording changed |
+| Held-out subjects shared one exact anatomy (only scale/pose varied) | medium (overclaim) | per-structure anatomical jitter per subject; claim narrowed in docs |
+| Policies moved the probe between their two stop votes | medium (biased comparison) | explicit "hold" output; benchmark counts holds separately |
+| Benchmark details: shared RNG for exploration and tremor; commanded vs executed path; spurious-move count | low | separate RNGs; executed path; all post-stop steps counted |
+| FOV estimation crashed on changing frame sizes; temporal-variance FOV applied to unrelated stills | medium | per-shape reset; temporal FOV only for a genuine cine (test) |
+| Anisotropic pixel spacing ignored; DICOM first region used blindly; scalar sidecar spacing crashed | medium | (row, col) spacing carried through; ellipse refit in mm space; largest 2-D tissue region chosen |
+| Level-2 trend used an i.i.d. bootstrap on autocorrelated frames; wording implied known probe motion | medium (overclaim) | moving-block bootstrap; neutral wording ("evidence increased/decreased; cause unknown") |
+| Missing reliability file silently disabled OOD | low | explicit reason added to every prediction |
+| Segmentation CIs resampled images though subjects repeat | low | subject-grouped bootstrap |
+
+Additional finding during the fixes: at the ideal TT pose, 2/62 synthetic subjects had the skull truncated by the 130 mm field of view (deep + large heads), making those episodes unwinnable. Head depth is now capped as a function of head size; all 448 target poses across 224 subjects verified adequate. All simulator data were regenerated and the simulator ensemble retrained after these fixes; earlier smoke-test numbers are superseded.

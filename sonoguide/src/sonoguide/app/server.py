@@ -22,7 +22,9 @@ import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Literal
+from collections import OrderedDict
 
 from .. import RESEARCH_USE_NOTICE, __version__
 from ..core.types import AcquisitionMode, Frame, MetaField
@@ -37,7 +39,35 @@ os.makedirs(UPLOADS, exist_ok=True)
 
 app = FastAPI(title="SonoGuide Research Workstation", version=__version__)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-_lock = threading.Lock()
+_lock = threading.RLock()
+ALLOWED_SOURCE_DIRS = [os.path.realpath(DEMO_DIR), os.path.realpath(UPLOADS)]
+MAX_FRAMES = 3000
+MAX_UPLOAD_BYTES = 500 * 1024 * 1024
+ALLOWED_HOSTS = {"127.0.0.1", "localhost", "::1", "testserver"}
+
+
+@app.middleware("http")
+async def host_check(request, call_next):
+    """Reject non-local Host headers (mitigates DNS rebinding against a localhost server)."""
+    h = request.headers.get("host") or ""
+    host = h[1:h.index("]")] if h.startswith("[") and "]" in h else h.rsplit(":", 1)[0]
+    if host not in ALLOWED_HOSTS and not os.environ.get("SONOGUIDE_ALLOW_ANY_HOST"):
+        return JSONResponse({"detail": "host not allowed"}, status_code=403)
+    return await call_next(request)
+
+
+def _bounded_put(store, key, value, limit: int = 50):
+    store[key] = value
+    while len(store) > limit:
+        store.popitem(last=False)
+
+
+def _allowed_source(uri: str) -> bool:
+    if "://" in uri or uri.startswith("capture:"):
+        return False
+    rp = os.path.realpath(uri)
+    inside = any(os.path.commonpath([rp, d]) == d for d in ALLOWED_SOURCE_DIRS)
+    return inside and os.path.exists(rp)
 
 
 def b64png(img: np.ndarray) -> str:
@@ -79,14 +109,19 @@ class Session:
         self.source_uri = source_uri
         self.label = label
         self.src = open_source(source_uri)
-        self.frames: List[Frame] = list(self.src.frames())
+        self.frames: List[Frame] = []
+        for f in self.src.frames():
+            self.frames.append(f)
+            if len(self.frames) >= MAX_FRAMES:
+                break
         if not self.frames:
             raise ValueError("source has no frames")
         self.engine = get_engine()
         self.results: List[Dict] = []
         self.created = time.time()
         sp = self.src.metadata.pixel_spacing
-        self.pixel_spacing = float(sp.value[0]) if sp.is_known and sp.value else None
+        v = sp.value if sp.is_known else None
+        self.pixel_spacing = (tuple(float(x) for x in v) if isinstance(v, (list, tuple)) else (float(v), float(v))) if v else None
 
     def analyse_upto(self, i: int):
         while len(self.results) <= i:
@@ -103,7 +138,7 @@ class Session:
                 "metadata": self.src.metadata.to_dict()}
 
 
-SESSIONS: Dict[str, Session] = {}
+SESSIONS = OrderedDict()
 
 
 class NewSession(BaseModel):
@@ -144,21 +179,27 @@ def sources():
 async def upload(file: UploadFile = File(...)):
     name = os.path.basename(file.filename or "upload.bin").replace(" ", "_")
     dst = os.path.join(UPLOADS, f"{uuid.uuid4().hex[:6]}_{name}")
+    n = 0
     with open(dst, "wb") as fh:
-        shutil.copyfileobj(file.file, fh)
+        while chunk := file.file.read(1 << 20):
+            n += len(chunk)
+            if n > MAX_UPLOAD_BYTES:
+                fh.close(); os.remove(dst)
+                raise HTTPException(413, "upload too large")
+            fh.write(chunk)
     return {"uri": dst, "name": os.path.basename(dst)}
 
 
 @app.post("/api/session")
 def new_session(req: NewSession):
     uri = req.source
-    if not os.path.abspath(uri).startswith(ROOT):
-        raise HTTPException(400, "source must be inside the SonoGuide data/sessions directories")
+    if not _allowed_source(uri):
+        raise HTTPException(400, "source must be a file inside data/demo or sessions/uploads (no URLs or devices via the web API)")
     try:
         s = Session(uri, req.label or os.path.basename(uri))
     except Exception as e:
         raise HTTPException(400, f"could not open source: {e}")
-    SESSIONS[s.id] = s
+    _bounded_put(SESSIONS, s.id, s, 20)
     return _jsonable({"id": s.id, "n_frames": len(s.frames), "describe": s.src.describe()})
 
 
@@ -270,17 +311,17 @@ def _simnets():
     return _SIMNETS
 
 
-SIMS: Dict[str, SimState] = {}
+SIMS = OrderedDict()
 
 
 class NewSim(BaseModel):
     subject_seed: Optional[int] = None
     seed: Optional[int] = None
-    policy: str = "sequential_kf"
+    policy: Literal["sequential_kf", "regression", "behavior_cloning"] = "sequential_kf"
 
 
 class SimAction(BaseModel):
-    action: int
+    action: int = Field(ge=0, le=9)
 
 
 def sim_payload(sid: str, st: SimState, policy_out=None) -> Dict:
@@ -322,9 +363,10 @@ def sim_new(req: NewSim):
     subj = req.subject_seed if req.subject_seed is not None else int(rng.integers(1000, 1500))
     seed = req.seed if req.seed is not None else int(rng.integers(0, 10**6))
     sid = uuid.uuid4().hex[:8]
-    st = SimState(subj, seed, req.policy)
-    SIMS[sid] = st
-    return sim_payload(sid, st, st.policy_step())
+    with _lock:
+        st = SimState(subj, seed, req.policy)
+        _bounded_put(SIMS, sid, st, 50)
+        return sim_payload(sid, st, st.policy_step())
 
 
 @app.post("/api/sim/{sid}/action")
@@ -332,10 +374,11 @@ def sim_action(sid: str, req: SimAction):
     st = SIMS.get(sid)
     if st is None:
         raise HTTPException(404)
-    if st.policy is not None:
-        st.policy.observe_action(req.action)
-    st.obs, *_ = st.env.step(req.action)
-    return sim_payload(sid, st, st.policy_step())
+    with _lock:
+        if st.policy is not None:
+            st.policy.observe_action(req.action)
+        st.obs, *_ = st.env.step(req.action)
+        return sim_payload(sid, st, st.policy_step())
 
 
 @app.post("/api/sim/{sid}/auto")
@@ -344,26 +387,30 @@ def sim_auto(sid: str, steps: int = 1):
     st = SIMS.get(sid)
     if st is None:
         raise HTTPException(404)
-    out = st.last_policy or st.policy_step()
-    for _ in range(max(1, min(steps, 50))):
-        if out is None or out.get("stop"):
-            break
-        a = out["action"] if not out.get("abstain") else int(np.random.default_rng().integers(0, 10))
-        st.policy.observe_action(a)
-        st.obs, *_ = st.env.step(a)
-        out = st.policy_step()
-    return sim_payload(sid, st, out)
+    with _lock:
+        out = st.last_policy or st.policy_step()
+        for _ in range(max(1, min(steps, 50))):
+            if out is None or out.get("stop"):
+                break
+            if out.get("hold"):
+                out = st.policy_step()
+                continue
+            a = out["action"] if not out.get("abstain") else int(np.random.default_rng().integers(0, 10))
+            st.policy.observe_action(a)
+            st.obs, *_ = st.env.step(a)
+            out = st.policy_step()
+        return sim_payload(sid, st, out)
 
 
 # ---------------------------------------------------------------------------- training
 from ..training.module import EXERCISES, TrainingStore, score_attempt  # noqa: E402
 
 TSTORE = TrainingStore()
-TRAIN_SIMS: Dict[str, SimState] = {}
+TRAIN_SIMS = OrderedDict()
 
 
 class StartTraining(BaseModel):
-    learner: str
+    learner: str = Field(max_length=40)
     exercise: str = "tt_standard"
 
 
@@ -378,7 +425,7 @@ def training_start(req: StartTraining):
         raise HTTPException(400, "unknown exercise")
     a = TSTORE.new(req.learner.strip()[:40] or "anonymous", req.exercise)
     st = SimState(a.subject_seed, a.seed, start_range=EXERCISES[req.exercise]["start_range"])
-    TRAIN_SIMS[a.attempt_id] = st
+    _bounded_put(TRAIN_SIMS, a.attempt_id, st, 50)
     p = sim_payload(a.attempt_id, st, st.policy_step())
     p["exercise"] = EXERCISES[req.exercise]
     return p
@@ -386,7 +433,7 @@ def training_start(req: StartTraining):
 
 @app.post("/api/training/{aid}/move")
 def training_move(aid: str, req: SimAction):
-    st = TRAIN_SIMS.get(aid)
+    st = TRAIN_SIMS.get(aid) if aid.isalnum() else None
     if st is None:
         raise HTTPException(404)
     a = TSTORE.load(aid)
@@ -415,12 +462,14 @@ def training_submit(aid: str):
 
 
 class Note(BaseModel):
-    author: str
-    text: str
+    author: str = Field(max_length=40)
+    text: str = Field(max_length=2000)
 
 
 @app.post("/api/training/{aid}/note")
 def training_note(aid: str, n: Note):
+    if not aid.isalnum():
+        raise HTTPException(400)
     a = TSTORE.load(aid)
     a.instructor_notes.append({"author": n.author, "text": n.text, "t": time.time()})
     TSTORE.save(a)
@@ -545,9 +594,14 @@ class IGTLTest(BaseModel):
 
 @app.post("/api/hardware/test-igtl")
 def test_igtl(req: IGTLTest):
+    import ipaddress
     import socket
-    if req.host not in ("127.0.0.1", "localhost") and not req.host.startswith(("192.168.", "10.")):
-        raise HTTPException(400, "only local/private network hosts allowed")
+    try:
+        ip = ipaddress.ip_address("127.0.0.1" if req.host == "localhost" else req.host)
+    except ValueError:
+        raise HTTPException(400, "give an IP address (loopback or private network only)")
+    if not (ip.is_loopback or ip.is_private):
+        raise HTTPException(400, "only loopback/private network addresses allowed")
     try:
         s = socket.create_connection((req.host, req.port), timeout=2); s.close()
         return {"reachable": True}

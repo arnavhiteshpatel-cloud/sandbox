@@ -4,17 +4,17 @@ Per scan line of a curvilinear transducer, along depth:
   * Specular reflection at impedance boundaries: amplitude coefficient
     r = (Z2 − Z1)/(Z2 + Z1); skull echoes are weighted by beam incidence angle
     (lateral skull walls appear weaker — the familiar 'drop-out').
-  * Transmission loss across interfaces: two-way factor (1 − r²)².
+  * Transmission loss across interfaces: two-way *amplitude* factor t12·t21 = (1 − r²).
   * Frequency-dependent attenuation: α [dB/cm/MHz] × f × 2·path.
   * Diffuse scattering × fully-developed speckle: a complex Gaussian random field
     fixed to the anatomy (so speckle moves coherently with probe motion), blurred
     by an axial/lateral PSF whose lateral width grows with depth; envelope = |·|.
   * Reverberation: attenuated copies of strong near-field echoes at 2× and 3× depth.
-  * Electronic noise, TGC compensating average soft-tissue loss, gain, 60 dB log
-    compression, scan conversion to a sector image.
+  * Electronic noise floor, auto-TGC (assumes 0.25 dB/cm/MHz: the beam path is largely
+    low-attenuation amniotic fluid), gain, 60 dB log compression, scan conversion.
 Consequences that emerge (rather than being painted): acoustic shadowing behind
 bone (spine, skull), enhancement behind fluid (amniotic fluid has ~no attenuation
-while TGC assumes soft tissue), and depth-dependent resolution.
+while TGC assumes some), and depth-dependent resolution.
 
 Not modelled: diffraction, refraction/aberration, side lobes, harmonic imaging,
 speed-of-sound errors, tissue deformation, probe pressure, motion blur.
@@ -48,7 +48,7 @@ class ProbeGeometry:
 class ImagingSettings:
     gain_db: float = 0.0
     dynamic_range_db: float = 60.0
-    tgc_db_per_cm: Optional[float] = None   # None = auto (assumes 0.5 dB/cm/MHz soft tissue)
+    tgc_db_per_cm: Optional[float] = None   # two-way TGC slope in dB/cm; None = auto (0.25 dB/cm/MHz × 2 × f)
     noise_level: float = 0.0012
     reverb: float = 0.22
     speckle: bool = True
@@ -63,10 +63,10 @@ class RenderResult:
     mm_per_px: float
 
 
-_NOISE_N = 64
+_NOISE_N = 128   # 128 × 0.6 mm = 76.8 mm period (> fetal head size)
 DIFFUSE_LEVEL = 0.06   # diffuse scatter relative to a strong specular echo (≈ −30 dB for soft tissue)
 TGC_AUTO = 0.25        # dB/cm/MHz assumed by auto-TGC (path is largely low-attenuation fluid)
-_NOISE_SPACING = 0.7  # mm
+_NOISE_SPACING = 0.6  # mm
 
 
 @lru_cache(maxsize=8)
@@ -153,7 +153,7 @@ class Renderer:
             inc[skull_edge] = 0.15 + 0.85 * np.abs(np.sum(nrm_w * beam_w[skull_edge], axis=1)) ** 2
         spec = np.abs(r) * inc.reshape(L, N)
         # two-way transmission & attenuation (cumulative along depth)
-        trans_if = (1 - r ** 2) ** 2
+        trans_if = 1 - r ** 2   # two-way amplitude transmission t12·t21
         att_db = 2.0 * att * g.freq_mhz * dr_cm
         log_T = np.cumsum(np.log(np.clip(trans_if, 1e-6, 1)) - att_db * np.log(10) / 20.0, axis=1)
         T = np.exp(log_T)
@@ -187,7 +187,8 @@ class Renderer:
                 idx = np.arange(N) // k
                 rev += a * near[:, idx] * (idx < int(N * 0.2))
             echo = echo + rev * T.mean(axis=1, keepdims=True) ** 0  # reverberation not shadowed (heuristic)
-        tgc = (TGC_AUTO if s.tgc_db_per_cm is None else s.tgc_db_per_cm / g.freq_mhz) * 2 * g.freq_mhz * (self._depth.reshape(L, N) / 10.0)
+        slope = TGC_AUTO * 2 * g.freq_mhz if s.tgc_db_per_cm is None else s.tgc_db_per_cm   # dB per cm depth (two-way)
+        tgc = slope * (self._depth.reshape(L, N) / 10.0)
         echo = echo * 10 ** ((tgc + s.gain_db) / 20.0)
         # electronic noise floor (added after TGC: approximates a display-referred noise floor)
         rng = np.random.default_rng((phantom.subject.seed * 31 + seed_offset + 17) % (2 ** 31))
@@ -205,6 +206,15 @@ class Renderer:
 
 
 def domain_shifted(settings: ImagingSettings, rng: np.random.Generator) -> ImagingSettings:
-    """Random imaging-setting perturbation used for robustness experiments."""
+    """Random imaging-setting perturbation used for TRAINING-time domain randomisation."""
     return replace(settings, gain_db=float(rng.uniform(-8, 8)), dynamic_range_db=float(rng.uniform(48, 72)),
                    noise_level=float(rng.uniform(0.0006, 0.006)), reverb=float(rng.uniform(0.05, 0.45)))
+
+
+def out_of_range_imaging(settings: ImagingSettings, rng: np.random.Generator) -> ImagingSettings:
+    """Imaging settings OUTSIDE the training randomisation ranges (used only for testing):
+    |gain| 9–13 dB, dynamic range 40–46 or 74–80 dB, noise 2–3× the training maximum,
+    strong reverberation 0.5–0.7."""
+    return replace(settings, gain_db=float(rng.choice([-1, 1]) * rng.uniform(9, 13)),
+                   dynamic_range_db=float(rng.choice([rng.uniform(40, 46), rng.uniform(74, 80)])),
+                   noise_level=float(rng.uniform(0.012, 0.018)), reverb=float(rng.uniform(0.5, 0.7)))

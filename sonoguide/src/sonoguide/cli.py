@@ -32,7 +32,7 @@ def main(argv=None):
         src = open_source(args.source)
         eng = AnalysisEngine(backend=args.backend)
         sp = src.metadata.pixel_spacing
-        px = float(sp.value[0]) if sp.is_known and sp.value else None
+        px = tuple(sp.value) if sp.is_known and sp.value else None
         res = []
         for k, f in enumerate(src.frames()):
             if args.max_frames and k >= args.max_frames:

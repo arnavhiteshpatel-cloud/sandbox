@@ -85,10 +85,10 @@ def encode_image(img: np.ndarray, spacing_mm=(1.0, 1.0, 1.0), device="Image_Refe
     if a.ndim == 2:
         a = a[None]  # (z, y, x)
     nz, ny, nx = a.shape
-    st = _SCALAR_INV[a.dtype]
+    st = _SCALAR_INV[np.dtype(a.dtype.type)]
     sx, sy, sz = spacing_mm
     t = (sx, 0.0, 0.0); s = (0.0, sy, 0.0); n = (0.0, 0.0, sz)
-    hdr = struct.pack(">HBBBB3H12f3H3H", 1, 1, st, 1 if a.dtype.byteorder != "<" else 2, 1,
+    hdr = struct.pack(">HBBBB3H12f3H3H", 1, 1, st, 1, 1,   # endian flag 1 = big: data are always written big-endian
                       nx, ny, nz, *t, *s, *n, *origin_mm, 0, 0, 0, nx, ny, nz)
     data = a.astype(a.dtype.newbyteorder(">")).tobytes()
     return encode_message("IMAGE", device, hdr + data, timestamp)

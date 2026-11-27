@@ -88,7 +88,7 @@ ACTION_TEXT = {
     "slide_elevational+": "Slide the probe across the beam plane (toward +elevation)",
     "slide_elevational-": "Slide the probe across the beam plane (toward −elevation)",
     "rotate+": "Rotate clockwise (viewed from above)", "rotate-": "Rotate counter-clockwise (viewed from above)",
-    "tilt+": "Fan/tilt the beam toward +elevation", "tilt-": "Fan/tilt the beam toward −elevation",
+    "tilt+": "Fan/tilt the beam toward −elevation", "tilt-": "Fan/tilt the beam toward +elevation",  # verified: tilt+ moves the beam toward −e
     "rock+": "Rock toward the probe marker", "rock-": "Rock away from the probe marker",
 }
 
@@ -134,15 +134,25 @@ def target_poses(plane_n_w: np.ndarray, plane_p_w: np.ndarray):
 
 
 def relative_correction(cur: ProbePose, tgt: ProbePose) -> np.ndarray:
-    """Correction (du, de, dpsi, dphi, drho) expressed in the action vocabulary:
-    translation expressed along the current probe's skin-projected u/e axes (mm),
-    angle differences in degrees (wrapped)."""
+    """Correction (du, de, dpsi, dphi, drho) expressed in the action vocabulary.
+
+    Translation: coefficients (du, de) such that d = du·û + de·ê, where û, ê are the
+    *unit skin projections* of the probe's u and e axes — exactly the directions the
+    slide actions move along. With tilt and rock these projections are not orthogonal
+    (û·ê = sinφ·sinρ / norms), so the 2×2 system is solved rather than projected.
+    A slide action therefore changes only its own coefficient by one step.
+    Angles: differences in degrees (ψ wrapped to ±180)."""
     R = cur.R
     du_ax = np.array([R[0, 0], R[1, 0]]); du_ax /= (np.linalg.norm(du_ax) + 1e-9)
     de_ax = np.array([R[0, 1], R[1, 1]]); de_ax /= (np.linalg.norm(de_ax) + 1e-9)
     d = np.array([tgt.x - cur.x, tgt.y - cur.y])
+    B = np.stack([du_ax, de_ax], axis=1)
+    if abs(np.linalg.det(B)) > 1e-3:
+        cu, ce = np.linalg.solve(B, d)
+    else:  # degenerate (axes nearly parallel): fall back to projection
+        cu, ce = d @ du_ax, d @ de_ax
     dpsi = (tgt.psi - cur.psi + 180) % 360 - 180
-    return np.array([d @ du_ax, d @ de_ax, dpsi, tgt.phi - cur.phi, tgt.rho - cur.rho])
+    return np.array([cu, ce, dpsi, tgt.phi - cur.phi, tgt.rho - cur.rho])
 
 
 def nearest_target(cur: ProbePose, targets) -> Tuple[ProbePose, np.ndarray]:

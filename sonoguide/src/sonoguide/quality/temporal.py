@@ -46,8 +46,9 @@ class TemporalTracker:
         self.run_start_t: Optional[float] = None
         self.longest = 0.0
         self.hist: Deque[float] = deque(maxlen=self.window)
-        self.times: List[Optional[float]] = []
-        self.flags: List[bool] = []
+        self.t_first: Optional[float] = None
+        self.n = 0
+        self.n_acquired = 0
         self.transitions = 0
 
     def update(self, target_prob: float, t: Optional[float]) -> TemporalState:
@@ -72,26 +73,37 @@ class TemporalTracker:
         if run_s is not None:
             self.longest = max(self.longest, run_s)
         self.hist.append(sp)
-        self.times.append(t); self.flags.append(self.acquired)
-        dur = (self.times[-1] - self.times[0]) if (t is not None and self.times[0] is not None) else None
+        if self.n == 0:
+            self.t_first = t
+        self.n += 1; self.n_acquired += int(self.acquired)
+        dur = (t - self.t_first) if (t is not None and self.t_first is not None) else None
         return TemporalState(sp, self.acquired, self.run, run_s, self.longest if t is not None else None,
-                             float(np.mean(self.flags)), (self.transitions / dur) if dur else None,
+                             self.n_acquired / self.n, (self.transitions / dur) if dur else None,
                              float(1 - min(1.0, 2 * np.std(self.hist))) if len(self.hist) > 1 else 1.0,
-                             self.acquired and self.run >= self.min_persist, len(self.flags))
+                             self.acquired and self.run >= self.min_persist, self.n)
 
 
-def relative_trend(scores: List[float], window: int = 8, min_delta: float = 0.5, n_boot: int = 200, seed: int = 0) -> Dict:
+def relative_trend(scores: List[float], window: int = 8, min_delta: float = 0.5, n_boot: int = 200, seed: int = 0,
+                   block: int = 4) -> Dict:
     """Level-2 'relative improvement' estimate: compare the mean log-odds of the last
     ``window`` scores with the preceding ``window``. Reports improving/worsening only
-    if the bootstrap 90% CI of the difference excludes 0 and |Δ| ≥ min_delta;
-    otherwise 'no reliable change' (an explicit abstention)."""
+    if a *moving-block* bootstrap 90% CI of the difference excludes 0 (blocks of
+    ``block`` consecutive frames, because consecutive video frames are autocorrelated)
+    and |Δ| ≥ min_delta; otherwise 'no reliable change' (an explicit abstention).
+    The trend says the *evidence* changed; it cannot say why (probe vs subject motion)."""
     s = np.clip(np.asarray(scores, float), 1e-4, 1 - 1e-4)
     if len(s) < 2 * window:
         return {"trend": "insufficient_history", "delta_logodds": None, "ci90": None, "n": int(len(s))}
     lo = np.log(s / (1 - s))
     a, b = lo[-2 * window:-window], lo[-window:]
     rng = np.random.default_rng(seed)
-    d = [rng.choice(b, window).mean() - rng.choice(a, window).mean() for _ in range(n_boot)]
+    blk = max(1, min(block, window))
+    nb = int(np.ceil(window / blk))
+
+    def resample(x):
+        starts = rng.integers(0, len(x) - blk + 1, nb)
+        return np.concatenate([x[s:s + blk] for s in starts])[:window].mean()
+    d = [resample(b) - resample(a) for _ in range(n_boot)]
     ci = (float(np.quantile(d, 0.05)), float(np.quantile(d, 0.95)))
     delta = float(b.mean() - a.mean())
     if ci[0] > 0 and delta >= min_delta:

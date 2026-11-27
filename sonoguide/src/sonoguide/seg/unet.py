@@ -111,7 +111,9 @@ class HeadSegmenter:
         self.meta = {k: v for k, v in ck.items() if k != "state_dict"}
 
     @torch.no_grad()
-    def predict(self, img: np.ndarray, mc_samples: int = 0) -> Dict:
+    def predict(self, img: np.ndarray, mc_samples: int = 0, spacing_mm=None) -> Dict:
+        """spacing_mm: optional (row_mm, col_mm). If given, the ellipse is also fitted in
+        millimetre space (handles anisotropic pixels) and returned as ``ellipse_mm``."""
         h0, w0 = img.shape
         x = torch.from_numpy(cv2.resize(img, (self.W, self.H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0)[None, None]
         p = torch.sigmoid(self.model(x))[0, 0].numpy()
@@ -125,6 +127,7 @@ class HeadSegmenter:
             unc = float(ps.std(0)[p > 0.5].mean()) if (p > 0.5).any() else None
         mask_small = p > 0.5
         e = fit_ellipse(mask_small, w0 / self.W, h0 / self.H)
+        e_mm = fit_ellipse(mask_small, w0 / self.W * spacing_mm[1], h0 / self.H * spacing_mm[0]) if spacing_mm else None
         prob_full = cv2.resize(p, (w0, h0), interpolation=cv2.INTER_LINEAR)
-        return {"prob": prob_full, "mask": prob_full > 0.5, "ellipse": e, "mc_uncertainty": unc,
+        return {"prob": prob_full, "mask": prob_full > 0.5, "ellipse": e, "ellipse_mm": e_mm, "mc_uncertainty": unc,
                 "mean_confidence": float(np.mean(np.maximum(p, 1 - p)))}

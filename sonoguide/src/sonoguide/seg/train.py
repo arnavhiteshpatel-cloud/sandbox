@@ -112,14 +112,16 @@ def run(epochs=40, bs=16, lr=2e-3, base=16, seed=0, threads=4, out="seg_hc18_une
                      "mc_uncertainty": float(mcs[k][pm].mean()) if pm.any() else 1.0})
     import pandas as pd
     rd = pd.DataFrame(rows)
+    subj_te = df.subject.iloc[te].to_numpy()
     err = rd.hc_abs_err_mm.to_numpy()
     q = rd.mc_uncertainty.quantile(0.8)
     res = {"run": out, "n_test": int(len(te)), "n_test_subjects": int(df.subject.iloc[te].nunique()), "train_time_s": train_time,
            "best_val_dice": best[0], "test_dice_mean": float(rd.dice.mean()), "test_dice_median": float(rd.dice.median()),
-           "test_dice_ci": M.bootstrap_ci(lambda i: float(rd.dice.to_numpy()[i].mean()), len(rd)),
+           "test_dice_ci": M.bootstrap_ci(lambda i: float(rd.dice.to_numpy()[i].mean()), len(rd), groups=subj_te),
            "test_iou_mean": float(rd.iou.mean()), "test_hd95_mm_median": float(rd.hd95_mm.median()),
            "hc_abs_err_mm_mean": float(np.nanmean(err)), "hc_abs_err_mm_median": float(np.nanmedian(err)),
-           "hc_abs_err_mm_ci": M.bootstrap_ci(lambda i: float(np.nanmean(err[i])), len(err)),
+           "hc_abs_err_mm_ci": M.bootstrap_ci(lambda i: float(np.nanmean(err[i])), len(err), groups=subj_te),
+           "ci_method": "percentile bootstrap resampling subjects (several HC18 subjects contribute multiple images)",
            "hc_abs_err_mm_p90": float(np.nanpercentile(err, 90)),
            "hc_gt_mask_refit_err_mm_mean": float(rd.hc_gtmask_fit_err_mm.mean()),
            "frac_hc_err_gt_5mm": float(np.mean(err > 5)),
@@ -142,3 +144,17 @@ if __name__ == "__main__":
     a = ap.parse_args()
     r = run(a.epochs)
     print(json.dumps({k: v for k, v in r.items() if k != "log"}, indent=1))
+
+
+def regroup_cis(metrics_path: str, cases_csv: str) -> dict:
+    """Recompute Dice / HC-error CIs with subject-level resampling from the per-case CSV."""
+    import pandas as pd
+    rd = pd.read_csv(cases_csv)
+    subj = rd.filename.str.extract(r"(\d+)_")[0].astype(int).to_numpy()
+    m = json.load(open(metrics_path))
+    err = rd.hc_abs_err_mm.to_numpy()
+    m["test_dice_ci"] = M.bootstrap_ci(lambda i: float(rd.dice.to_numpy()[i].mean()), len(rd), groups=subj)
+    m["hc_abs_err_mm_ci"] = M.bootstrap_ci(lambda i: float(np.nanmean(err[i])), len(err), groups=subj)
+    m["ci_method"] = "percentile bootstrap resampling subjects (several HC18 subjects contribute multiple images)"
+    json.dump(m, open(metrics_path, "w"), indent=2)
+    return m

@@ -19,7 +19,7 @@ left, +c = toward the vertex (superior). Origin = centre of the skull ellipsoid.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -68,11 +68,24 @@ class Shape:
     extra: Dict[str, float] = field(default_factory=dict)
 
 
-def head_shapes(scale: float = 1.0) -> List[Shape]:
-    """Fetal-head-frame shapes in painting order (later shapes overwrite earlier)."""
+def head_shapes(scale: float = 1.0, jitter_seed: Optional[int] = None) -> List[Shape]:
+    """Fetal-head-frame shapes in painting order (later shapes overwrite earlier).
+
+    With ``jitter_seed`` each internal structure gets an independent per-subject
+    variation (centre offsets ±1.2 mm, semi-axes ×0.88–1.12, after global scaling) so
+    held-out subjects differ in anatomy, not only in size/pose. The skull, brain, body
+    and the TT/TV/TC plane definitions are not jittered; the jitter is small enough that
+    TT-plane content (thalami + CSP, no cerebellum) is preserved — checked by unit tests
+    and by the ground-truth criteria at runtime. All subjects still share ONE template."""
     s = scale
     S: List[Shape] = []
-    E = lambda st, ti, c, ax, **kw: S.append(Shape(st, ti, "ellipsoid", tuple(np.multiply(c, s)), tuple(np.multiply(ax, s)), kw))
+    rj = np.random.default_rng(jitter_seed) if jitter_seed is not None else None
+
+    def E(st, ti, c, ax, **kw):
+        c = np.multiply(c, s); ax = np.multiply(ax, s)
+        if rj is not None and st not in ("skull", "brain", "fetal_body"):
+            c = c + rj.uniform(-1.2, 1.2, 3); ax = ax * rj.uniform(0.88, 1.12, 3)
+        S.append(Shape(st, ti, "ellipsoid", tuple(c), tuple(ax), kw))
     E("fetal_body", "fetal_soft", (-5, 0, -78), (28, 24, 46))
     S.append(Shape("spine", "spine", "cylinder_c", (-24 * s, 0, 0), (3.2 * s, 3.2 * s, 0), {"c0": -122 * s, "c1": -36 * s}))
     E("skull", "skull", (0, 0, 0), (35, 27, 31))
@@ -155,7 +168,7 @@ def make_subject(seed: int) -> Subject:
     a = rot_axis(c, rng.uniform(0, 2 * np.pi)) @ a0
     b = np.cross(c, a)
     R = np.stack([a, b, c], axis=1)
-    depth = rng.uniform(62, 95)
+    depth = rng.uniform(62, min(88.0, 118.0 - 35.0 * scale))   # keep the whole skull inside the 130 mm FOV at the target pose
     center = np.array([rng.uniform(-25, 25), rng.uniform(-25, 25), depth])
     jit = {k: float(rng.uniform(0.8, 1.25)) for k in TISSUES}
     return Subject(seed, center, R, scale, rng.uniform(6, 22), rng.uniform(5, 12),
@@ -168,7 +181,7 @@ class Phantom:
 
     def __init__(self, subject: Subject):
         self.subject = subject
-        self.shapes = head_shapes(subject.scale)
+        self.shapes = head_shapes(subject.scale, jitter_seed=subject.seed + 7_000_000)
         self.planes = standard_planes(subject.scale)
         t = TISSUES
         self.Z = np.array([t[n]["Z"] for n in TISSUE_NAMES])

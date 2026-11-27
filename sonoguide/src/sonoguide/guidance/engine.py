@@ -5,9 +5,9 @@ Level 1 — acquisition feedback: which criteria/structures are met or missing, 
 Level 2 — relative improvement: are recent changes improving or worsening the
           target-view evidence? Source: temporal trend with a bootstrap CI.
 Level 3 — directional probe guidance: which movement is likely to improve the view.
-          ONLY issued when a validated source of spatial information exists for the
-          current mode: in SonoGuide v0.1 that is the simulator (known pose /
-          simulator-trained policy). For recorded or live data without validated
+          ONLY issued in a mode where spatial ground truth exists to evaluate it: in
+          SonoGuide v0.1 that is the simulator (policies trained and benchmarked against
+          known simulator pose). Not validated on any real data. For recorded or live data without validated
           pose information Level 3 ABSTAINS — an image classifier alone does not
           reveal which physical movement corrects a view.
 Level 4 — closed-loop navigation: Level 3 updated every step (simulation only).
@@ -67,8 +67,8 @@ def level2(trend: Optional[Dict], reliability_abstain: bool) -> GuidanceMessage:
     if trend is None or trend["trend"] == "insufficient_history":
         return GuidanceMessage(2, "Collecting history…", True, "insufficient frames for a trend estimate")
     t = trend["trend"]
-    txt = {"improving": "Target-view evidence is improving with recent movement — continue.",
-           "worsening": "Target-view evidence is worsening — consider reversing the last movement.",
+    txt = {"improving": "Target-view evidence increased over recent frames.",
+           "worsening": "Target-view evidence decreased over recent frames (cause unknown: probe or subject motion).",
            "no_reliable_change": "No reliable change in target-view evidence."}[t]
     return GuidanceMessage(2, txt, t == "no_reliable_change", "" if t != "no_reliable_change" else "change within uncertainty",
                            evidence=trend)
