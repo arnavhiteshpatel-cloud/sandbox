@@ -1,0 +1,13 @@
+{
+ "n": 1440,
+ "spearman_pred_vs_true_view_score": 0.8766000843621806,
+ "adequacy_auroc_heldout": 0.9358539923954373,
+ "frac_adequate": 0.08680555555555555,
+ "spearman_near_target": 0.5996234307808991,
+ "n_near": 472,
+ "sign_acc_heldout_du": 0.8832360300250208,
+ "sign_acc_heldout_de": 0.48,
+ "sign_acc_heldout_dpsi": 0.4890829694323144,
+ "sign_acc_heldout_dphi": 0.49952516619183285,
+ "sign_acc_heldout_drho": 1.0
+}
