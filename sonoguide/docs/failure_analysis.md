@@ -56,9 +56,35 @@ Balanced accuracy per device: Aloka 0.953 (n = 1,737), Voluson E6 0.873 (n = 2,4
 - **Against expert quality labels** (CAMUS: 1,000 images, 500 patients, one device, cardiac): the best single metric is contrast (AUROC 0.778 good vs poor); several metrics carry no signal (noise 0.505, penetration 0.534, echo-fill 0.39 — i.e., *inversely* related). A patient-grouped cross-validated logistic combination reaches AUROC 0.713 for acceptable-vs-poor. Expert quality depends on anatomical visibility (e.g., endocardial border definition) that global pixel statistics cannot capture — the anatomical-adequacy dimension is essential, and it needs structure-level annotations SonoGuide does not yet have.
 - **Out-of-scope exam**: the fetal view model abstained on 95% of CAMUS cardiac frames (Mahalanobis flag 67%); the remaining 5% received a confident fetal label — a residual risk if an operator ran the wrong protocol.
 
-## 5. Navigation (simulation)
+## 5. Navigation (simulation only)
 
-*Filled in from `results/nav/` — see the following section.*
+**Task:** reach the trans-thalamic plane (≤ 8° plane angle, ≤ 3 mm offset, skull fully in view) from random perturbations, on 30 held-out synthetic subjects × 2 starts, ≤ 80 decisions, success = *declared* stop while adequate.
+
+**Result: no deployable (image-only) policy solved the task.** Oracle pose 100%; hill climbing with a *perfect* view-quality signal 28%; with *perfect* structure visibility 13%; behaviour cloning 1.7%; random, learned-score hill climbing, pixel retrieval, single-frame regression, Kalman fusion and the hybrid policy 0% (`results/nav/benchmark_nominal.json`).
+
+### 5.1 Why — an identifiability failure, not a training failure
+Held-out perception check (1,440 images, 12 unseen subjects; `results/nav/perception_heldout_check.json`):
+
+| Quantity | Value | Meaning |
+|---|---|---|
+| Adequacy AUROC | 0.936 | the network can tell *whether* the view is right |
+| View score Spearman (global / near target) | 0.88 / 0.60 | it knows roughly *how far*, but coarsely near the target |
+| Direction sign accuracy: lateral slide / rock | 0.88 / 1.00 | in-plane corrections are visible in the image |
+| Direction sign accuracy: elevational slide / rotation / tilt | 0.48 / 0.49 / 0.50 | **chance** — out-of-plane and orientation corrections are not identifiable from one frame |
+
+The same pattern appeared in all three ensemble members and on validation subjects. The phantom is left–right symmetric and the fetal lie is randomised, so a single slice does not reveal which side of the target plane the probe is on relative to the probe's own elevational axis. This mirrors real practice: sonographers establish fetal position first, and move-and-observe to resolve out-of-plane direction.
+
+### 5.2 Consequences of each policy's failure mode
+- **Sequential Kalman fusion** could not help: fusing chance-level direction measurements with exact odometry still yields chance-level direction. Odometry helps only when measurements carry directional information.
+- **Hill climbing** (Level-2-style "better/worse" navigation) is limited even with a perfect signal (28%) because tilt and rotation are coupled — coordinate-wise improvement stalls in angle (median 11° final). With the *learned* score it fails (0%) because near-target score resolution (ρ 0.60) is below single-step changes.
+- **The hybrid policy** (regression for identifiable DoFs + trial-and-observe for ambiguous ones) ended closest in offset among deployable policies (median 3.0 mm) but inherited the learned-score resolution problem.
+- **Safety behaviour differs sharply.** Regression and Kalman policies abstained on ~46–54% of steps and made **no false stops**. Behaviour cloning (no uncertainty model) made **27% false stops** — confidently declaring a wrong view acquired. Pixel retrieval made 8% false stops. Uncertainty-aware abstention is therefore not optional for any future Level-3 product.
+
+### 5.3 What this means for the product and the research plan
+1. Directional (Level-3) guidance for plane finding needs **information beyond a single frame**: probe pose (optical/EM tracking or IMU + speckle-based relative motion), an established fetal orientation, or active move-and-observe with a near-target score far more precise than v0.1's.
+2. Level-1 feedback (is it the view? what is missing?) and honest Level-2 trend reporting are supported by the evidence; directional advice is not — consistent with SonoGuide's architectural gate that abstains on Level 3 outside simulation.
+3. The most promising research levers, in order: (a) a precise near-target quality regressor (pairwise/ranking training on adjacent poses); (b) explicit fetal-orientation estimation as a prior that resolves the symmetry; (c) IMU-assisted relative motion; (d) tracked phantom data to test all of the above on real images.
+4. Caveat: everything here is synthetic. A more realistic simulator could make some directions *more* identifiable (asymmetric anatomy, maternal landmarks) or *less* (noise, motion). The finding to carry forward is methodological: **test identifiability of each degree of freedom before building a navigation product on it.**
 
 ## 6. Systematic risks not yet testable
 

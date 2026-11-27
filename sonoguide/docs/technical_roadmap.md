@@ -8,6 +8,7 @@
 |---|---|---|---|
 | 1 | **Expert calibration of quality thresholds.** Have ≥2 sonographers rate a stratified sample (≈300 frames) of FETAL_PLANES_DB TT/TC/TV images on ISUOG criteria; fit thresholds; measure inter-rater agreement. | Technical/anatomical flags currently use engineering defaults. | Thresholds with documented agreement (κ/ICC) and calibration curves. |
 | 2 | **Structure-level annotations for the TT plane** (thalami, CSP, cerebellum, falx) on ~500 images via a collaborator or annotated by the founder under expert review. Train a small detector. | Converts NOT_ASSESSED criteria into assessed ones; the core of defensible "anatomical adequacy". | Per-structure AP/Dice with CIs on held-out patients. |
+| 2b | **Identifiability-first navigation research**: (i) ranking-trained near-target quality regressor on adjacent poses; (ii) explicit fetal-orientation estimation as a symmetry-breaking prior; (iii) re-measure per-DoF sign accuracy before any policy work. | v0.1 found elevational/rotation/tilt direction at chance from single frames; all image-only policies failed. | Per-DoF sign accuracy > 0.8 on held-out subjects, then navigation success with CIs. |
 | 3 | **Improve TT/TC/TV sub-plane discrimination** (currently the weakest real-data component): higher input resolution for brain crops, cascade (head crop from segmentation → sub-plane classifier), class-balanced sampling. | Sub-plane errors drive anatomical-adequacy errors. | Balanced accuracy improvement with non-overlapping CIs vs v0.1. |
 | 4 | **Simulator realism v2**: curved abdominal surface, probe-pressure deformation of the abdominal wall, fetal head motion, side-lobe/haze model, and a learned image-translation layer (synthetic → real appearance) evaluated with held-out real images. | Shrink the sim→real gap before phantom work; test whether sim-trained policies survive realism changes. | Navigation results reported across ≥3 realism settings. |
 | 5 | **Open benchmark release**: package the simulator, task definitions, metrics and baselines as a pip-installable benchmark with a leaderboard format. | Publishable contribution and community credibility independent of commercial outcome. | Public repo + preprint draft. |
@@ -32,7 +33,7 @@
 ## Explicit non-goals for now
 
 - No live clinical use; no diagnostic outputs; no pressure guidance.
-- No reinforcement learning until a simulator with realism variation exists and simple policies plateau (current evidence: supervised regression + sequential fusion already captures most of the oracle's performance in simulation — see results).
+- No reinforcement learning yet: the simulation results show the bottleneck is *identifiability* of out-of-plane direction from single frames (chance-level for 3 of 5 DoF), not policy optimisation. RL over an uninformative observation cannot fix that; first add information (orientation prior, IMU/tracking, precise near-target scoring), then revisit RL.
 - No large foundation-model training (compute and licensed-data constraints); evaluate existing ultrasound foundation models as feature extractors only where licences permit.
 
 ## Gates

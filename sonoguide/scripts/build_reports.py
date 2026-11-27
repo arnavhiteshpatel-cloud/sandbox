@@ -322,8 +322,9 @@ if RT:
                    f"{f2(rp.get('e2e_latency_ms_p95'), 0)} ms. Not measured on Apple Silicon or mobile.")
 for b in bullets:
     P("• " + b)
-P("Directional guidance is withheld for real images by design: SonoGuide abstains from Level-3 advice whenever validated spatial information is unavailable, "
-  "and never produces pressure guidance.")
+P("Directional guidance is withheld for real images by design. The simulation experiments support that design: even with an idealised synthetic phantom, "
+  "single-frame direction was identifiable for only 2 of 5 probe degrees of freedom and no image-only policy reached the target plane, while uncertainty-aware "
+  "policies abstained rather than mislead. SonoGuide never produces pressure guidance.")
 
 # ---- physics
 E.append(Paragraph("2. Ultrasound physics relevant to acquisition guidance", H1))
@@ -490,11 +491,15 @@ if RT:
 
 # ---- feasibility, limitations
 E.append(Paragraph("9. Navigation feasibility", H1))
-P("What the simulation supports: (1) the TT target is reachable from realistic perturbations with known geometry; (2) a broad scalar quality signal alone (Level 2, hill climbing) "
-  "is an inefficient and unreliable navigation strategy even when the signal is perfect, because coupled degrees of freedom create local optima — so Level-2 feedback should be "
-  "presented as feedback, not as a navigation method; (3) image-based regression of the pose correction, especially when fused over time with known motion (odometry), approaches "
-  "the oracle in simulation, and abstaining when uncertain is cheap. What it does not support: any claim about real probes, real fetuses or real operators. The renderer ignores "
-  "refraction, aberration, deformation, pressure and fetal motion; skin is flat; anatomy is analytic and symmetric. The decisive next test is real tracked phantom data (docs/technical_roadmap.md, Gate B).")
+P("What the simulation supports: (1) the TT target is always reachable when pose is known (oracle 100%); (2) a scalar 'better/worse' signal is a poor "
+  "navigation method even when perfect (28% success) because coupled tilt/rotation create local optima — Level-2 feedback must be presented as feedback, not navigation; "
+  "(3) <b>from a single synthetic frame, the correction direction is identifiable only for lateral slide (88%) and rock (100%); for elevational slide, rotation and tilt it is "
+  "at chance (48–50%)</b> on held-out subjects, because the anatomy is left–right symmetric and fetal lie is unknown from one slice; consequently no image-only policy "
+  "(regression, Kalman fusion with odometry, behaviour cloning, retrieval, hybrid) solved the task. (4) Uncertainty-aware policies abstained instead of misleading "
+  "(no false stops), whereas behaviour cloning made 27% false stops. Directional guidance therefore requires information beyond a single frame — probe pose tracking, an "
+  "established fetal orientation, or a far more precise near-target quality signal for move-and-observe strategies. What the simulation does not support: any claim about "
+  "real probes, fetuses or operators; the renderer ignores refraction, aberration, deformation, pressure and fetal motion. The decisive next tests are an identifiability "
+  "analysis on tracked phantom data and orientation-aware perception (docs/technical_roadmap.md, Gate B).")
 E.append(Paragraph("10. Scientific limitations and failure analysis", H1))
 P("• Still images only for the target exam: temporal smoothing, hysteresis and the Level-2 trend are validated in simulation, not on real obstetric video. "
   "• Structure-level criteria (thalami, CSP, cerebellum) are NOT assessed; TT-level adequacy relies on a sub-plane classifier with ≈80% balanced accuracy. "

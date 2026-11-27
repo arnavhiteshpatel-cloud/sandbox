@@ -18,7 +18,7 @@ First experimental target: the **fetal trans-thalamic (TT) head plane** (second-
 | Quality engine | technical / anatomical-adequacy / temporal / model-reliability dimensions, no hidden aggregate | controlled-degradation validation; association with CAMUS expert quality labels (research-only data) |
 | Guidance | L1 feedback, L2 relative-improvement trend (abstains inside noise), L3/L4 directional & closed-loop **simulation only** | L2 validated in simulation |
 | Simulator | synthetic fetal-head phantom, ray-based B-mode renderer (reflection, attenuation, shadowing, speckle, reverberation), 5-DoF probe | synthetic — not a clinical simulator |
-| Navigation research | 9 policies incl. oracle bounds, hill climbing, kNN retrieval, regression with abstention, Kalman fusion, behaviour cloning; held-out subjects; domain shift | simulation results |
+| Navigation research | 10 policies incl. oracle bounds, hill climbing, kNN retrieval, regression with abstention, Kalman fusion, behaviour cloning, hybrid; held-out subjects; out-of-range imaging. Key finding: single-frame direction is identifiable for only 2 of 5 DoF; no image-only policy solved the task | simulation results |
 | Real time | ONNX FP32/INT8, asynchronous replay with latency/drop/memory/CPU measurement | measured on the dev container only |
 | Workstation UI | acquisition workspace, simulator with virtual probe, training module, datasets, experiments, failure review, sessions, hardware | — |
 
