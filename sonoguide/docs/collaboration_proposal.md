@@ -1,4 +1,6 @@
 # SonoGuide Collaboration Proposal
+
+> **Results update (2026-11-27, v0.1).** The `[see results/…]` placeholders below are now filled by `docs/results_summary.md` (auto-generated from `results/`) and the PDF report. Key facts for this document: view recognition balanced accuracy 0.941 (95% CI 0.933–0.948, unseen patients) and 0.868 on the external African set; TT/TC/TV sub-plane 0.80; skull-segmentation HC error mean 2.40 mm (median 1.48 mm); technical-quality metrics only partly track expert quality (best AUROC 0.78 on CAMUS); **in simulation, single-frame probe-direction was identifiable for only 2 of 5 degrees of freedom and no image-only navigation policy reached the target plane** (oracle-pose bound 100%; perfect-quality hill climbing 28%), while windowed Level-2 trend feedback was 85–92% precise. Real-time numbers were measured on a Linux cloud CPU, not on Apple Silicon. These are offline-retrospective and simulation results only.
 ## Open tools for measuring and improving ultrasound acquisition: phantom and simulation-centre research partnership
 
 | Field | Value |
@@ -31,7 +33,7 @@
 - Skull segmentation and ellipse biometry (HC18).
 - A **four-dimension quality report** (technical / anatomical adequacy / temporal / model reliability) with no hidden aggregate score.
 - Guidance levels L1–L2 on real images, and L3–L4 **only in a synthetic simulator**.
-- A **9-policy navigation benchmark** with oracle bounds.
+- A **10-policy navigation benchmark** with oracle bounds.
 - A training module.
 - A real-time ONNX/INT8 pipeline.
 - Results: `[see results/…]`.
@@ -140,7 +142,7 @@ The tiers follow `collaborators.md`. Asks are deliberately small and staged: **f
 ## Part D: What SonoGuide offers partners
 
 1. **Open assessment toolkit.** Vendor-neutral ingestion (video, frame grabber, DICOM, Clarius Cast, OpenIGTLink). It produces per-criterion, explainable adequacy reports plus technical, temporal and model-reliability dimensions, **with abstention instead of forced answers**. Licensed permissively for partner use (exact licence to be decided with OTM; see Part F).
-2. **Navigation benchmark and simulator.** 9 reference policies, from random to oracle bounds, including hill-climbing on quality signals, kNN retrieval, single-frame regression with abstention, Kalman fusion and behaviour cloning, on a synthetic fetal-head phantom. **Simulation-only results are labelled as such.**
+2. **Navigation benchmark and simulator.** 10 reference policies, from random to oracle bounds, including hill-climbing on quality signals, kNN retrieval, single-frame regression with abstention, Kalman fusion and behaviour cloning, on a synthetic fetal-head phantom. **Simulation-only results are labelled as such.**
 3. **Training module.** Simulated exercises, objective scoring, progress tracking and instructor notes, for formative use.
 4. **Study infrastructure.**
    - A draft staged protocol (`clinical_research_protocol.md`) with a worked power calculation.
@@ -220,7 +222,7 @@ Each slips the plan rather than being worked around.
 
 Each item states its evidence tier. None has been peer reviewed. Candidate venues include MICCAI workshops on ultrasound (e.g., ASMUS), IEEE IUS, and simulation or medical-education journals (e.g., *Advances in Simulation*, *BMC Medical Education*).
 
-1. **Open TT-plane navigation benchmark (T0-sim).** A standardised task, simulator, metrics and 9 baselines including oracle bounds. Reports how far each policy class is from the bounds, and how results degrade under renderer and domain randomisation. Contribution: a reproducible yardstick. Inter-patient generalisation gaps are known to be large (92% → 46% in prior RL work) [28].
+1. **Open TT-plane navigation benchmark (T0-sim).** A standardised task, simulator, metrics and 10 baselines including oracle bounds. Reports how far each policy class is from the bounds, and how results degrade under renderer and domain randomisation. Contribution: a reproducible yardstick. Inter-patient generalisation gaps are known to be large (92% → 46% in prior RL work) [28].
 2. **Abstention-aware, multi-dimensional acquisition assessment (T0-retro → T1-tech).** Calibrated view recognition with OOD detection and selective prediction, externally validated across 5 countries and devices [29]. Per-criterion adequacy with `NOT_ASSESSED`/`UNCERTAIN` states and no hidden aggregate. Risk–coverage analysis. Then agreement with blinded experts on phantom images.
 3. **Level-2 vs Level-3 guidance analysis.** In simulation: when does relative-improvement feedback (L2) suffice, and when do directional cues (L3) add value, as a function of state-estimation error? On phantom: directional-cue correctness against tracked ground truth. Possibly a small human comparison if the gates are met.
 4. **Licence-clean tracked phantom dataset with expert ratings (T1-tech).** `datasets.md` found open per-frame 6-DoF tracked ultrasound only for forearms, phantoms and intra-operative settings, with **no fetal tracked data with expert quality labels** [25].

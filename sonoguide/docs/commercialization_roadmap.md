@@ -1,4 +1,6 @@
 # SonoGuide Commercialization Roadmap
+
+> **Results update (2026-11-27, v0.1).** The `[see results/…]` placeholders below are now filled by `docs/results_summary.md` (auto-generated from `results/`) and the PDF report. Key facts for this document: view recognition balanced accuracy 0.941 (95% CI 0.933–0.948, unseen patients) and 0.868 on the external African set; TT/TC/TV sub-plane 0.80; skull-segmentation HC error mean 2.40 mm (median 1.48 mm); technical-quality metrics only partly track expert quality (best AUROC 0.78 on CAMUS); **in simulation, single-frame probe-direction was identifiable for only 2 of 5 degrees of freedom and no image-only navigation policy reached the target plane** (oracle-pose bound 100%; perfect-quality hill climbing 28%), while windowed Level-2 trend feedback was 85–92% precise. Real-time numbers were measured on a Linux cloud CPU, not on Apple Silicon. These are offline-retrospective and simulation results only.
 ## A skeptical evaluation of six directions, a ranked recommendation, and a 24-month plan with kill criteria
 
 | Field | Value |
