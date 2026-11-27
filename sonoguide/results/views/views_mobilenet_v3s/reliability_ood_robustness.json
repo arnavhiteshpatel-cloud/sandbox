@@ -1,0 +1,346 @@
+{
+ "reliability_thresholds": {
+  "energy": -3.5281691551208496,
+  "mahalanobis": 122.97113800048828
+ },
+ "ood": {
+  "in_distribution_test_flag_rate": {
+   "energy": 0.09125403149307532,
+   "mahalanobis": 0.08954657560235249
+  },
+  "far_natural_images": {
+   "n": 200,
+   "energy_auroc_vs_test": 0.8682157085941946,
+   "energy_flag_rate": 0.585,
+   "mahalanobis_auroc_vs_test": 0.9884225004742934,
+   "mahalanobis_flag_rate": 0.985,
+   "msp_auroc_vs_test": 0.878875,
+   "any_flag_or_lowconf_rate": 0.985,
+   "predicted_class_distribution": {
+    "Fetal abdomen": 9,
+    "Fetal thorax": 1,
+    "Maternal cervix": 154,
+    "Other": 36
+   }
+  },
+  "synthetic_simulator_images": {
+   "n": 150,
+   "energy_auroc_vs_test": 0.9572060962499209,
+   "energy_flag_rate": 0.88,
+   "mahalanobis_auroc_vs_test": 0.9882274078290014,
+   "mahalanobis_flag_rate": 0.9933333333333333,
+   "msp_auroc_vs_test": 0.9493533333333333,
+   "any_flag_or_lowconf_rate": 1.0,
+   "predicted_class_distribution": {
+    "Fetal brain": 25,
+    "Fetal femur": 55,
+    "Fetal thorax": 15,
+    "Maternal cervix": 50,
+    "Other": 5
+   }
+  },
+  "noise_and_gradients": {
+   "n": 65,
+   "energy_auroc_vs_test": 0.9093472264787006,
+   "energy_flag_rate": 0.6307692307692307,
+   "mahalanobis_auroc_vs_test": 0.9958787560381186,
+   "mahalanobis_flag_rate": 1.0,
+   "msp_auroc_vs_test": 0.886223076923077,
+   "any_flag_or_lowconf_rate": 1.0,
+   "predicted_class_distribution": {
+    "Maternal cervix": 65
+   }
+  },
+  "hc18_external_brain": {
+   "n": 250,
+   "energy_auroc_vs_test": 0.4700368051603111,
+   "energy_flag_rate": 0.144,
+   "mahalanobis_auroc_vs_test": 0.6161335609941188,
+   "mahalanobis_flag_rate": 0.176,
+   "msp_auroc_vs_test": 0.489914,
+   "any_flag_or_lowconf_rate": 0.268,
+   "predicted_class_distribution": {
+    "Fetal abdomen": 4,
+    "Fetal brain": 228,
+    "Fetal femur": 2,
+    "Fetal thorax": 4,
+    "Other": 12
+   },
+   "predicted_brain_rate": 0.912
+  },
+  "african_external": {
+   "n": 450,
+   "energy_auroc_vs_test": 0.6159023166592889,
+   "energy_flag_rate": 0.27111111111111114,
+   "mahalanobis_auroc_vs_test": 0.711477054743987,
+   "mahalanobis_flag_rate": 0.29555555555555557,
+   "msp_auroc_vs_test": 0.6698555555555555,
+   "any_flag_or_lowconf_rate": 0.41333333333333333,
+   "predicted_class_distribution": {
+    "Fetal abdomen": 96,
+    "Fetal brain": 128,
+    "Fetal femur": 81,
+    "Fetal thorax": 59,
+    "Maternal cervix": 2,
+    "Other": 84
+   },
+   "acc_4way_unflagged": 0.9172185430463576,
+   "acc_4way_flagged": 0.8040540540540541,
+   "n_flagged": 148
+  }
+ },
+ "degradation": {
+  "noise": [
+   {
+    "severity": 0.0,
+    "balanced_accuracy": 0.928453589649299,
+    "accuracy": 0.92,
+    "abstain_rate": 0.16,
+    "accuracy_on_accepted": 0.9583333333333334,
+    "accuracy_on_abstained": 0.71875
+   },
+   {
+    "severity": 0.25,
+    "balanced_accuracy": 0.9229784398439009,
+    "accuracy": 0.9083333333333333,
+    "abstain_rate": 0.23166666666666666,
+    "accuracy_on_accepted": 0.9501084598698482,
+    "accuracy_on_abstained": 0.7697841726618705
+   },
+   {
+    "severity": 0.5,
+    "balanced_accuracy": 0.8776416294211605,
+    "accuracy": 0.88,
+    "abstain_rate": 0.3016666666666667,
+    "accuracy_on_accepted": 0.9379474940334129,
+    "accuracy_on_abstained": 0.7458563535911602
+   },
+   {
+    "severity": 0.75,
+    "balanced_accuracy": 0.8332461794565552,
+    "accuracy": 0.8533333333333334,
+    "abstain_rate": 0.37666666666666665,
+    "accuracy_on_accepted": 0.9358288770053476,
+    "accuracy_on_abstained": 0.7168141592920354
+   },
+   {
+    "severity": 1.0,
+    "balanced_accuracy": 0.7327564291786421,
+    "accuracy": 0.7916666666666666,
+    "abstain_rate": 0.45666666666666667,
+    "accuracy_on_accepted": 0.9263803680981595,
+    "accuracy_on_abstained": 0.6313868613138686
+   }
+  ],
+  "gain_low": [
+   {
+    "severity": 0.0,
+    "balanced_accuracy": 0.928453589649299,
+    "accuracy": 0.92,
+    "abstain_rate": 0.16,
+    "accuracy_on_accepted": 0.9583333333333334,
+    "accuracy_on_abstained": 0.71875
+   },
+   {
+    "severity": 0.25,
+    "balanced_accuracy": 0.928651918024423,
+    "accuracy": 0.9233333333333333,
+    "abstain_rate": 0.15666666666666668,
+    "accuracy_on_accepted": 0.9565217391304348,
+    "accuracy_on_abstained": 0.7446808510638298
+   },
+   {
+    "severity": 0.5,
+    "balanced_accuracy": 0.923940169346405,
+    "accuracy": 0.915,
+    "abstain_rate": 0.15666666666666668,
+    "accuracy_on_accepted": 0.9486166007905138,
+    "accuracy_on_abstained": 0.7340425531914894
+   },
+   {
+    "severity": 0.75,
+    "balanced_accuracy": 0.9141180279490356,
+    "accuracy": 0.9033333333333333,
+    "abstain_rate": 0.19333333333333333,
+    "accuracy_on_accepted": 0.9504132231404959,
+    "accuracy_on_abstained": 0.7068965517241379
+   },
+   {
+    "severity": 1.0,
+    "balanced_accuracy": 0.8540686215614564,
+    "accuracy": 0.8566666666666667,
+    "abstain_rate": 0.3933333333333333,
+    "accuracy_on_accepted": 0.9505494505494505,
+    "accuracy_on_abstained": 0.711864406779661
+   }
+  ],
+  "gain_high": [
+   {
+    "severity": 0.0,
+    "balanced_accuracy": 0.928453589649299,
+    "accuracy": 0.92,
+    "abstain_rate": 0.16,
+    "accuracy_on_accepted": 0.9583333333333334,
+    "accuracy_on_abstained": 0.71875
+   },
+   {
+    "severity": 0.25,
+    "balanced_accuracy": 0.9129546168851667,
+    "accuracy": 0.9166666666666666,
+    "abstain_rate": 0.20166666666666666,
+    "accuracy_on_accepted": 0.954070981210856,
+    "accuracy_on_abstained": 0.768595041322314
+   },
+   {
+    "severity": 0.5,
+    "balanced_accuracy": 0.8769755816405257,
+    "accuracy": 0.885,
+    "abstain_rate": 0.30333333333333334,
+    "accuracy_on_accepted": 0.9593301435406698,
+    "accuracy_on_abstained": 0.7142857142857143
+   },
+   {
+    "severity": 0.75,
+    "balanced_accuracy": 0.8535886575303654,
+    "accuracy": 0.855,
+    "abstain_rate": 0.38166666666666665,
+    "accuracy_on_accepted": 0.9380053908355795,
+    "accuracy_on_abstained": 0.7205240174672489
+   },
+   {
+    "severity": 1.0,
+    "balanced_accuracy": 0.8036794140220495,
+    "accuracy": 0.805,
+    "abstain_rate": 0.4866666666666667,
+    "accuracy_on_accepted": 0.9188311688311688,
+    "accuracy_on_abstained": 0.684931506849315
+   }
+  ],
+  "blur": [
+   {
+    "severity": 0.0,
+    "balanced_accuracy": 0.928453589649299,
+    "accuracy": 0.92,
+    "abstain_rate": 0.16,
+    "accuracy_on_accepted": 0.9583333333333334,
+    "accuracy_on_abstained": 0.71875
+   },
+   {
+    "severity": 0.25,
+    "balanced_accuracy": 0.9205091050255473,
+    "accuracy": 0.9116666666666666,
+    "abstain_rate": 0.18,
+    "accuracy_on_accepted": 0.9532520325203252,
+    "accuracy_on_abstained": 0.7222222222222222
+   },
+   {
+    "severity": 0.5,
+    "balanced_accuracy": 0.8978583426653503,
+    "accuracy": 0.89,
+    "abstain_rate": 0.24666666666666667,
+    "accuracy_on_accepted": 0.9358407079646017,
+    "accuracy_on_abstained": 0.75
+   },
+   {
+    "severity": 0.75,
+    "balanced_accuracy": 0.8077412605840939,
+    "accuracy": 0.82,
+    "abstain_rate": 0.48833333333333334,
+    "accuracy_on_accepted": 0.8957654723127035,
+    "accuracy_on_abstained": 0.7406143344709898
+   },
+   {
+    "severity": 1.0,
+    "balanced_accuracy": 0.6489610347734166,
+    "accuracy": 0.715,
+    "abstain_rate": 0.755,
+    "accuracy_on_accepted": 0.8979591836734694,
+    "accuracy_on_abstained": 0.6556291390728477
+   }
+  ],
+  "shadow": [
+   {
+    "severity": 0.0,
+    "balanced_accuracy": 0.928453589649299,
+    "accuracy": 0.92,
+    "abstain_rate": 0.16,
+    "accuracy_on_accepted": 0.9583333333333334,
+    "accuracy_on_abstained": 0.71875
+   },
+   {
+    "severity": 0.25,
+    "balanced_accuracy": 0.9257931232152236,
+    "accuracy": 0.92,
+    "abstain_rate": 0.155,
+    "accuracy_on_accepted": 0.9526627218934911,
+    "accuracy_on_abstained": 0.7419354838709677
+   },
+   {
+    "severity": 0.5,
+    "balanced_accuracy": 0.8303786861340634,
+    "accuracy": 0.8583333333333333,
+    "abstain_rate": 0.255,
+    "accuracy_on_accepted": 0.9217002237136466,
+    "accuracy_on_abstained": 0.673202614379085
+   },
+   {
+    "severity": 0.75,
+    "balanced_accuracy": 0.5109950158691738,
+    "accuracy": 0.6116666666666667,
+    "abstain_rate": 0.4866666666666667,
+    "accuracy_on_accepted": 0.6623376623376623,
+    "accuracy_on_abstained": 0.5582191780821918
+   },
+   {
+    "severity": 1.0,
+    "balanced_accuracy": 0.4135913466497389,
+    "accuracy": 0.52,
+    "abstain_rate": 0.5983333333333334,
+    "accuracy_on_accepted": 0.5726141078838174,
+    "accuracy_on_abstained": 0.48467966573816157
+   }
+  ],
+  "contact_loss": [
+   {
+    "severity": 0.0,
+    "balanced_accuracy": 0.928453589649299,
+    "accuracy": 0.92,
+    "abstain_rate": 0.16,
+    "accuracy_on_accepted": 0.9583333333333334,
+    "accuracy_on_abstained": 0.71875
+   },
+   {
+    "severity": 0.25,
+    "balanced_accuracy": 0.9184511625147284,
+    "accuracy": 0.91,
+    "abstain_rate": 0.18,
+    "accuracy_on_accepted": 0.9573170731707317,
+    "accuracy_on_abstained": 0.6944444444444444
+   },
+   {
+    "severity": 0.5,
+    "balanced_accuracy": 0.7065564286834388,
+    "accuracy": 0.7716666666666666,
+    "abstain_rate": 0.5916666666666667,
+    "accuracy_on_accepted": 0.8857142857142857,
+    "accuracy_on_abstained": 0.6929577464788732
+   },
+   {
+    "severity": 0.75,
+    "balanced_accuracy": 0.29630471359197214,
+    "accuracy": 0.33666666666666667,
+    "abstain_rate": 0.9983333333333333,
+    "accuracy_on_accepted": 0.0,
+    "accuracy_on_abstained": 0.337228714524207
+   },
+   {
+    "severity": 1.0,
+    "balanced_accuracy": 0.16666666666666666,
+    "accuracy": 0.09666666666666666,
+    "abstain_rate": 1.0,
+    "accuracy_on_accepted": null,
+    "accuracy_on_abstained": 0.09666666666666666
+   }
+  ]
+ }
+}

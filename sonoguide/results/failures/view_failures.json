@@ -1,0 +1,508 @@
+{
+ "run": "views_mobilenet_v3s",
+ "n_errors": 370,
+ "n_test": 5271,
+ "error_pairs": {
+  "Fetal abdomen->Fetal femur": 1,
+  "Fetal abdomen->Fetal thorax": 5,
+  "Fetal abdomen->Other": 15,
+  "Fetal brain->Fetal abdomen": 3,
+  "Fetal brain->Fetal femur": 1,
+  "Fetal brain->Fetal thorax": 4,
+  "Fetal brain->Other": 5,
+  "Fetal femur->Fetal brain": 2,
+  "Fetal femur->Other": 29,
+  "Fetal thorax->Fetal abdomen": 3,
+  "Fetal thorax->Fetal brain": 2,
+  "Fetal thorax->Other": 35,
+  "Maternal cervix->Fetal abdomen": 1,
+  "Maternal cervix->Other": 1,
+  "Other->Fetal abdomen": 67,
+  "Other->Fetal brain": 25,
+  "Other->Fetal femur": 105,
+  "Other->Fetal thorax": 58,
+  "Other->Maternal cervix": 8
+ },
+ "highest_confidence_errors": [
+  {
+   "file": "fail_Patient01254_Plane1_1_of_1.png",
+   "image_name": "Patient01254_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9978236556247242,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01394_Plane1_1_of_1.png",
+   "image_name": "Patient01394_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9971404530002127,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient00648_Plane1_1_of_1.png",
+   "image_name": "Patient00648_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9965949087831325,
+   "machine": "Other",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01456_Plane1_1_of_3.png",
+   "image_name": "Patient01456_Plane1_1_of_3",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9963421072923179,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01450_Plane6_1_of_1.png",
+   "image_name": "Patient01450_Plane6_1_of_1",
+   "true": "Fetal thorax",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9963337636243181,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01517_Plane1_6_of_20.png",
+   "image_name": "Patient01517_Plane1_6_of_20",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9963032737471528,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient00658_Plane1_1_of_1.png",
+   "image_name": "Patient00658_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9959317672284863,
+   "machine": "Other",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01473_Plane1_22_of_30.png",
+   "image_name": "Patient01473_Plane1_22_of_30",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9956709088246651,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01272_Plane3_3_of_3.png",
+   "image_name": "Patient01272_Plane3_3_of_3",
+   "true": "Fetal brain",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9956491721876034,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Other"
+  },
+  {
+   "file": "fail_Patient01304_Plane3_4_of_6.png",
+   "image_name": "Patient01304_Plane3_4_of_6",
+   "true": "Fetal brain",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9954816586379277,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Other"
+  },
+  {
+   "file": "fail_Patient01717_Plane6_1_of_1.png",
+   "image_name": "Patient01717_Plane6_1_of_1",
+   "true": "Fetal thorax",
+   "pred": "Other",
+   "confidence": 0.9949143303710318,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01476_Plane1_1_of_1.png",
+   "image_name": "Patient01476_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.994333926249172,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01259_Plane1_1_of_7.png",
+   "image_name": "Patient01259_Plane1_1_of_7",
+   "true": "Other",
+   "pred": "Maternal cervix",
+   "confidence": 0.993738929423589,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01551_Plane1_1_of_22.png",
+   "image_name": "Patient01551_Plane1_1_of_22",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9936347856562652,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01323_Plane1_1_of_1.png",
+   "image_name": "Patient01323_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.99311419410824,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient00653_Plane1_1_of_1.png",
+   "image_name": "Patient00653_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9929542418322495,
+   "machine": "Other",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01356_Plane1_1_of_1.png",
+   "image_name": "Patient01356_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9928603231911648,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01648_Plane1_1_of_1.png",
+   "image_name": "Patient01648_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9927465201091424,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01515_Plane1_3_of_8.png",
+   "image_name": "Patient01515_Plane1_3_of_8",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9927224274610608,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01646_Plane3_3_of_3.png",
+   "image_name": "Patient01646_Plane3_3_of_3",
+   "true": "Fetal brain",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9922879593579138,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Other"
+  },
+  {
+   "file": "fail_Patient01296_Plane1_1_of_1.png",
+   "image_name": "Patient01296_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal brain",
+   "confidence": 0.992184452769696,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient00655_Plane1_1_of_1.png",
+   "image_name": "Patient00655_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9908901819824333,
+   "machine": "Other",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01582_Plane6_1_of_5.png",
+   "image_name": "Patient01582_Plane6_1_of_5",
+   "true": "Fetal thorax",
+   "pred": "Other",
+   "confidence": 0.990875174528006,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01620_Plane1_1_of_1.png",
+   "image_name": "Patient01620_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9904076480617817,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01400_Plane1_1_of_1.png",
+   "image_name": "Patient01400_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.990030356011365,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01230_Plane1_1_of_1.png",
+   "image_name": "Patient01230_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9894088004991592,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01612_Plane3_1_of_3.png",
+   "image_name": "Patient01612_Plane3_1_of_3",
+   "true": "Fetal brain",
+   "pred": "Other",
+   "confidence": 0.9892362863527662,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Other"
+  },
+  {
+   "file": "fail_Patient01592_Plane1_1_of_1.png",
+   "image_name": "Patient01592_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9886669495181861,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient00660_Plane1_1_of_1.png",
+   "image_name": "Patient00660_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9879146576632284,
+   "machine": "Other",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01680_Plane1_1_of_1.png",
+   "image_name": "Patient01680_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal brain",
+   "confidence": 0.9874925301136835,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01362_Plane1_1_of_1.png",
+   "image_name": "Patient01362_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9865543521671216,
+   "machine": "Voluson E6",
+   "operator": "Op. 1",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01253_Plane1_1_of_1.png",
+   "image_name": "Patient01253_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9861412393895295,
+   "machine": "Voluson E6",
+   "operator": "Op. 1",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient00644_Plane1_1_of_1.png",
+   "image_name": "Patient00644_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9858266199219948,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01348_Plane1_1_of_8.png",
+   "image_name": "Patient01348_Plane1_1_of_8",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9856957815641423,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01790_Plane1_1_of_1.png",
+   "image_name": "Patient01790_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal brain",
+   "confidence": 0.9846656047437553,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01670_Plane2_5_of_6.png",
+   "image_name": "Patient01670_Plane2_5_of_6",
+   "true": "Fetal abdomen",
+   "pred": "Fetal thorax",
+   "confidence": 0.9846626532916226,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01370_Plane1_1_of_1.png",
+   "image_name": "Patient01370_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9841173757391773,
+   "machine": "Voluson E6",
+   "operator": "Op. 1",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01612_Plane1_8_of_21.png",
+   "image_name": "Patient01612_Plane1_8_of_21",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9836142963317503,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01612_Plane1_16_of_21.png",
+   "image_name": "Patient01612_Plane1_16_of_21",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9836142963317503,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01292_Plane1_1_of_1.png",
+   "image_name": "Patient01292_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9832542339369945,
+   "machine": "Voluson E6",
+   "operator": "Op. 2",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01240_Plane1_1_of_1.png",
+   "image_name": "Patient01240_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Maternal cervix",
+   "confidence": 0.9830893076079422,
+   "machine": "Voluson E6",
+   "operator": "Op. 1",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01347_Plane1_1_of_24.png",
+   "image_name": "Patient01347_Plane1_1_of_24",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9828578273253865,
+   "machine": "Aloka",
+   "operator": "Op. 3",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01385_Plane1_1_of_1.png",
+   "image_name": "Patient01385_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9828398126030549,
+   "machine": "Voluson E6",
+   "operator": "Op. 1",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01567_Plane1_1_of_1.png",
+   "image_name": "Patient01567_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9825812199543211,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01543_Plane1_8_of_10.png",
+   "image_name": "Patient01543_Plane1_8_of_10",
+   "true": "Other",
+   "pred": "Fetal abdomen",
+   "confidence": 0.9825358146893602,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01763_Plane1_1_of_1.png",
+   "image_name": "Patient01763_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9824938420135813,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01653_Plane1_1_of_1.png",
+   "image_name": "Patient01653_Plane1_1_of_1",
+   "true": "Other",
+   "pred": "Fetal femur",
+   "confidence": 0.9823619659932311,
+   "machine": "Voluson E6",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  },
+  {
+   "file": "fail_Patient01275_Plane1_1_of_9.png",
+   "image_name": "Patient01275_Plane1_1_of_9",
+   "true": "Other",
+   "pred": "Fetal thorax",
+   "confidence": 0.9821600816968418,
+   "machine": "Voluson S10",
+   "operator": "Other",
+   "brain_plane": "Not A Brain"
+  }
+ ]
+}
