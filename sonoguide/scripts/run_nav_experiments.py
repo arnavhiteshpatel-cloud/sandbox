@@ -36,6 +36,17 @@ if a.stage in ("all", "data"):
     da, db = np.load("data/processed/sim_nav_a.npz"), np.load("data/processed/sim_nav_b.npz")
     np.savez_compressed(dpath, **{k: np.concatenate([da[k], db[k]]) for k in da.files})
     print("data", time.time() - t0, flush=True)
+if a.stage == "train_resume":
+    # member 0 was recorded by the interrupted run; train the remaining members
+    import json as _j
+    rec = "models/simnet/simnet_training.json"
+    if not os.path.exists(rec):   # the interrupted run wrote no record: reconstruct member 0's from its log line
+        line = [l for l in open("results/logs/nav.log") if l.startswith('{"corr_mae')][0]
+        d0 = np.load(dpath); _s = d0["subject"]; _us = np.unique(_s); _vs = set(_us[: max(1, len(_us) // 8)])
+        _j.dump({"n_train": int((~np.isin(_s, list(_vs))).sum()), "n_val": int(np.isin(_s, list(_vs)).sum()),
+                 "val_subjects": sorted(int(x) for x in _vs), "members": [{**_j.loads(line), "epochs": 6}]}, open(rec, "w"), indent=2)
+    train_ensemble(dpath, "models/simnet", n_members=3, epochs=a.epochs, members=[1, 2])
+    print("train", time.time() - t0, flush=True)
 if a.stage in ("all", "train"):
     train_ensemble(dpath, "models/simnet", n_members=3, epochs=a.epochs)
     print("train", time.time() - t0, flush=True)

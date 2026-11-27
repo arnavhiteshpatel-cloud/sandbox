@@ -45,7 +45,7 @@ def _aug(x: np.ndarray, rng) -> np.ndarray:
     return a
 
 
-def train_ensemble(data_path: str, out_dir: str, n_members: int = 3, epochs: int = 12, bs: int = 128, threads: int = 4) -> Dict:
+def train_ensemble(data_path: str, out_dir: str, n_members: int = 3, epochs: int = 12, bs: int = 128, threads: int = 4, members=None) -> Dict:
     torch.set_num_threads(threads)
     d = np.load(data_path)
     X = d["img"]; C = d["corr"] / STEP_VEC; A = d["adequate"].astype(np.float32); Q = d["close"].astype(np.float32); Y = d["action"]
@@ -53,8 +53,11 @@ def train_ensemble(data_path: str, out_dir: str, n_members: int = 3, epochs: int
     val_s = set(us[: max(1, len(us) // 8)])
     va = np.where(np.isin(subj, list(val_s)))[0]; tr = np.where(~np.isin(subj, list(val_s)))[0]
     os.makedirs(out_dir, exist_ok=True)
+    rp = os.path.join(out_dir, "simnet_training.json")
     report = {"n_train": int(len(tr)), "n_val": int(len(va)), "val_subjects": sorted(int(s) for s in val_s), "members": []}
-    for m in range(n_members):
+    if members is not None and os.path.exists(rp):   # resume: keep already-trained members' records
+        report["members"] = [x for x in json.load(open(rp))["members"] if x["member"] not in members]
+    for m in (members if members is not None else range(n_members)):
         torch.manual_seed(m); rng = np.random.default_rng(m)
         net = SimNet()
         opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-4)
@@ -74,11 +77,11 @@ def train_ensemble(data_path: str, out_dir: str, n_members: int = 3, epochs: int
                     + F.mse_loss(o["close"], torch.from_numpy(Q[b])) * 5 + F.cross_entropy(o["act"], torch.from_numpy(Y[b]).long())
                 opt.zero_grad(); loss.backward(); opt.step(); sch.step()
         ev = evaluate_net(net, X[va], C[va], A[va], Y[va])
-        ev.update({"member": m, "train_time_s": time.time() - t0})
-        report["members"].append(ev)
+        ev.update({"member": m, "train_time_s": time.time() - t0, "epochs": epochs})
         print(json.dumps(ev), flush=True)
         torch.save(net.state_dict(), os.path.join(out_dir, f"simnet_{m}.pt"))
-    json.dump(report, open(os.path.join(out_dir, "simnet_training.json"), "w"), indent=2)
+        report["members"].append(ev) if ev not in report["members"] else None
+        json.dump(report, open(rp, "w"), indent=2)   # written after every member (survives interruption)
     return report
 
 

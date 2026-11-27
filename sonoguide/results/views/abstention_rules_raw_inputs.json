@@ -1,0 +1,85 @@
+{
+ "FETAL_PLANES test (raw)": {
+  "n": 400,
+  "classifier_only": {
+   "abstain_rate": 0.18,
+   "acc_accepted": 0.9725609756097561
+  },
+  "gate_only": {
+   "abstain_rate": 0.1975,
+   "acc_accepted": 0.9595015576323987
+  },
+  "gate_or_classifier": {
+   "abstain_rate": 0.325,
+   "acc_accepted": 0.9777777777777777
+  },
+  "classifier_or_(gate_and_conf<0.9)": {
+   "abstain_rate": 0.185,
+   "acc_accepted": 0.9754601226993865
+  }
+ },
+ "African (raw)": {
+  "n": 450,
+  "classifier_only": {
+   "abstain_rate": 0.41333333333333333,
+   "acc_accepted": 0.8939393939393939
+  },
+  "gate_only": {
+   "abstain_rate": 0.051111111111111114,
+   "acc_accepted": 0.7587822014051522
+  },
+  "gate_or_classifier": {
+   "abstain_rate": 0.4288888888888889,
+   "acc_accepted": 0.8910505836575876
+  },
+  "classifier_or_(gate_and_conf<0.9)": {
+   "abstain_rate": 0.41333333333333333,
+   "acc_accepted": 0.8939393939393939
+  }
+ },
+ "CAMUS cardiac (out-of-scope)": {
+  "n": 200,
+  "classifier_only": {
+   "abstain_rate": 0.935
+  },
+  "gate_only": {
+   "abstain_rate": 0.0
+  },
+  "gate_or_classifier": {
+   "abstain_rate": 0.935
+  },
+  "classifier_or_(gate_and_conf<0.9)": {
+   "abstain_rate": 0.935
+  }
+ },
+ "natural images": {
+  "n": 200,
+  "classifier_only": {
+   "abstain_rate": 0.98
+  },
+  "gate_only": {
+   "abstain_rate": 0.875
+  },
+  "gate_or_classifier": {
+   "abstain_rate": 0.985
+  },
+  "classifier_or_(gate_and_conf<0.9)": {
+   "abstain_rate": 0.98
+  }
+ },
+ "noise/gradients/blank": {
+  "n": 60,
+  "classifier_only": {
+   "abstain_rate": 0.9833333333333333
+  },
+  "gate_only": {
+   "abstain_rate": 1.0
+  },
+  "gate_or_classifier": {
+   "abstain_rate": 1.0
+  },
+  "classifier_or_(gate_and_conf<0.9)": {
+   "abstain_rate": 0.9833333333333333
+  }
+ }
+}
