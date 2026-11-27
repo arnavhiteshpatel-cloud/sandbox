@@ -14,6 +14,7 @@ Every policy returns a dict: {action: int|None, stop: bool, abstain: bool, reaso
                          ensemble is unsure of the sign
   sequential_kf       — fuses per-frame regressions with known action odometry (Kalman filter)
   behavior_cloning    — learned action policy imitating the oracle's action labels
+  hybrid_regress_explore — regression for single-frame-identifiable DoFs + trial-and-observe for ambiguous DoFs
 """
 from __future__ import annotations
 
@@ -237,6 +238,53 @@ class BehaviorCloningPolicy(RegressionPolicy):
         return _out(a, est=est)
 
 
+class HybridPolicy(RegressionPolicy):
+    """Designed from the simulation finding that single-frame direction is identifiable for lateral
+    slide and rock but at chance for elevational slide, rotation and tilt (out-of-plane / symmetry
+    ambiguity). Regression drives the identifiable DoFs; the ambiguous DoFs are explored by
+    trial-and-revert on the learned view score (observe the consequence of a move instead of
+    guessing its direction)."""
+    name = "hybrid_regress_explore"
+    IDENTIFIABLE = (0, 4)                  # du (lateral slide), drho (rock)
+    AMBIGUOUS_ACTIONS = (2, 3, 4, 5, 6, 7)  # slide-elevational ±, rotate ±, tilt ±
+
+    def reset(self, rng):
+        super().reset(rng); self.last_score = None; self.pending = None; self.good = None; self.cands = []
+
+    def act(self, img, gt=None):
+        o = self._measure(img)
+        pa = float(o["p_adequate"][0]); sc = float(o["close"][0])
+        est = {"p_adequate": pa, "view_score": sc}
+        if pa >= self.p_stop:
+            self.stop_count += 1
+            return _out(stop=True, est=est) if self.stop_count >= 2 else _out(hold=True, est=est)
+        self.stop_count = 0
+        # 1) resolve a pending exploratory move (keep if the view score improved, else undo)
+        if self.pending is not None and self.last_score is not None:
+            a = self.pending; self.pending = None
+            if sc > self.last_score + 0.01:
+                self.good, self.last_score = a, sc
+                self.pending = a
+                return _out(a, est={**est, "mode": "explore-keep"})
+            self.good = None; self.last_score = None
+            return _out(a ^ 1, est={**est, "mode": "explore-undo"})
+        # 2) identifiable DoFs from single-frame regression
+        m = o["corr_mean"][0]; s = np.sqrt(o["corr_epistemic_std"][0] ** 2 + o["corr_aleatoric_std"][0] ** 2)
+        for k in sorted(self.IDENTIFIABLE, key=lambda k: -abs(m[k])):
+            if abs(m[k]) >= 0.5 and abs(m[k]) / (s[k] + 1e-6) >= self.z_min:
+                return _out(DOF_ACTIONS[k][0] if m[k] > 0 else DOF_ACTIONS[k][1], est={**est, "mode": "regress", "corr_steps": m.tolist()})
+        # 3) ambiguous DoFs: trial-and-observe
+        self.last_score = sc
+        if self.good is not None:
+            a = self.good
+        else:
+            if not self.cands:
+                self.cands = list(self.rng.permutation(self.AMBIGUOUS_ACTIONS))
+            a = int(self.cands.pop())
+        self.pending = a
+        return _out(a, est={**est, "mode": "explore-try"})
+
+
 def build_policies(nets, train_data: Optional[Dict] = None) -> List[Policy]:
     from .models import run_nets
     cache = {}
@@ -255,5 +303,5 @@ def build_policies(nets, train_data: Optional[Dict] = None) -> List[Policy]:
                        HillClimbPolicy(learned_close, learned_stop, "hc_learned", False, tol=0.01)]
     if train_data is not None:
         P.append(RetrievalPolicy(train_data["img"], train_data["corr"], train_data["adequate"]))
-    P += [RegressionPolicy(nets), SequentialKFPolicy(nets), BehaviorCloningPolicy(nets)]
+    P += [RegressionPolicy(nets), SequentialKFPolicy(nets), BehaviorCloningPolicy(nets), HybridPolicy(nets)]
     return P
