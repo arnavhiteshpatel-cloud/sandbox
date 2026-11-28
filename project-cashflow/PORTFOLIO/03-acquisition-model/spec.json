@@ -1,0 +1,359 @@
+{
+ "meta": {
+  "title": "Acquisition Screening Memo: Sunbelt Comfort Plumbing & Air (fictional)",
+  "subtitle": "Can an SBA-financed purchase of a $2.4M-revenue plumbing and HVAC contractor in Arizona service its debt, and what would break it?",
+  "doc_type": "Financial model + screening memo",
+  "prepared_for": "Sample deliverable (portfolio)",
+  "prepared_by": "Project Cashflow research desk",
+  "date": "November 2026",
+  "scope": "Companion workbook: Acquisition_Screening_Model_SAMPLE.xlsx (177 live formulas)",
+  "banner": "SAMPLE DELIVERABLE: fictional company and illustrative operating figures; financing context from public sources. Not investment, lending or valuation advice.",
+  "accent": "#1f3a5f",
+  "model_outputs": true,
+  "cover_footer": "All numbers in this memo are read directly from the recalculated companion workbook. Change any blue input there and the model updates."
+ },
+ "summary": {
+  "headline": "At 3.00x SDE ($1,440,000), the illustrative deal covers year-1 debt service 1.62x, comfortably above a 1.25x lender threshold. Coverage falls to 1.09x at 4.0x with a 16% margin.",
+  "bullets": [
+   "Structure: 80.0% SBA 7(a) loan ($1,152,000 at 9.8% over 10 years), 10.0% seller note, 10.0% buyer equity. The buyer puts in $293,560 including costs and working capital.",
+   "Year 1: cash flow available for debt service $356,200 against debt service of $219,659, leaving $136,541 to the buyer (46.5% cash-on-cash).",
+   "Cumulative cash to the buyer turns positive in year 3. The pre-tax 5-year equity IRR of 69.3% (6.89x MOIC) reflects high leverage and an exit at the entry multiple. Treat it as an upper bound, not a forecast.",
+   "Coverage falls below the 1.25x threshold in 6 of 35 sensitivity cases (3.50x with margins of 16% or less; 3.75x with margins of 18% or less; 4.00x with margins of 20% or less). If the seller's SDE is overstated by 4 points and the price was set on it, year-1 DSCR drops from 1.62x to 1.16x. Verifying SDE is the most important diligence task."
+  ],
+  "kpis": [
+   {
+    "label": "Purchase price",
+    "value": "$1,440k",
+    "note": "3.00x trailing SDE of $480k"
+   },
+   {
+    "label": "Year-1 DSCR",
+    "value": "1.62x",
+    "note": "threshold 1.25x (assumed)"
+   },
+   {
+    "label": "Year-1 cash to buyer",
+    "value": "$137k",
+    "note": "after all debt service"
+   },
+   {
+    "label": "Buyer cash at close",
+    "value": "$294k",
+    "note": "equity + costs + working capital"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "title": "Deal and financing structure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The target is a fictional Arizona plumbing and HVAC contractor with $2,400,000 of trailing revenue and a 20.0% SDE margin. Arizona was chosen because it ranks second on the state scorecard in our market sample, with employment in the industry up 36.9% from 2017 to 2022 [S5]. The purchase multiple of 3.00x sits slightly above the 2.7x average cash-flow multiple BizBuySell reported for all small businesses sold in Q2 2026 [S1]. Trades with recurring maintenance revenue often command more."
+    },
+    {
+     "type": "two_col",
+     "left": [
+      {
+       "type": "table",
+       "columns": [
+        "Uses",
+        "$"
+       ],
+       "rows": [
+        [
+         "Purchase price",
+         "$1,440,000"
+        ],
+        [
+         "SBA guarantee + closing costs (assumed)",
+         "$34,560"
+        ],
+        [
+         "Working-capital injection",
+         "$75,000"
+        ],
+        [
+         "Other transaction costs (legal, QoE)",
+         "$40,000"
+        ],
+        [
+         "**Total uses**",
+         "**$1,589,560**"
+        ]
+       ],
+       "align": [
+        "l",
+        "r"
+       ],
+       "caption": "Uses of funds",
+       "sheet": "Uses"
+      }
+     ],
+     "right": [
+      {
+       "type": "table",
+       "columns": [
+        "Sources",
+        "$",
+        "Note"
+       ],
+       "rows": [
+        [
+         "SBA 7(a) loan",
+         "$1,152,000",
+         "80.0% of price"
+        ],
+        [
+         "Seller note",
+         "$144,000",
+         "10.0% of price"
+        ],
+        [
+         "Buyer cash (equity + costs)",
+         "$293,560",
+         "equity $144,000 + costs"
+        ],
+        [
+         "**Total sources**",
+         "**$1,589,560**",
+         ""
+        ]
+       ],
+       "align": [
+        "l",
+        "r",
+        "l"
+       ],
+       "caption": "Sources of funds",
+       "sheet": "Sources of funds"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": "The SBA rate is assumed at prime (7.0%) plus 2.8%. SBA caps variable-rate 7(a) loans above $350,000 at base rate + 3.0% [S2, S3, S4]. Guarantee fees, closing costs and the 10-year term are assumptions to confirm with a lender."
+    }
+   ]
+  },
+  {
+   "title": "Debt service coverage over five years",
+   "blocks": [
+    {
+     "type": "chart",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 230\" width=\"640\" height=\"230\" role=\"img\"><rect x=\"70.0\" y=\"9.0\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#257de0\"/><text x=\"85.0\" y=\"14.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">Cash flow available for debt service</text><rect x=\"333.4\" y=\"9.0\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#f47230\"/><text x=\"348.4\" y=\"14.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">Total debt service</text><line x1=\"70.0\" y1=\"24\" x2=\"70.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"70.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$0k</text><line x1=\"155.0\" y1=\"24\" x2=\"155.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"155.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$100k</text><line x1=\"240.0\" y1=\"24\" x2=\"240.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"240.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$200k</text><line x1=\"325.0\" y1=\"24\" x2=\"325.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"325.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$300k</text><line x1=\"410.0\" y1=\"24\" x2=\"410.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"410.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$400k</text><line x1=\"495.0\" y1=\"24\" x2=\"495.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"495.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$500k</text><line x1=\"580.0\" y1=\"24\" x2=\"580.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"580.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$600k</text><text x=\"60.0\" y=\"37.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Year 1</text><path d=\"M70.0,26.0 H369.8 Q372.8,26.0 372.8,29.0 V33.0 Q372.8,36.0 369.8,36.0 H70.0 Z\" fill=\"#257de0\"/><text x=\"377.8\" y=\"31.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$356k</text><path d=\"M70.0,38.0 H253.7 Q256.7,38.0 256.7,41.0 V45.0 Q256.7,48.0 253.7,48.0 H70.0 Z\" fill=\"#f47230\"/><text x=\"261.7\" y=\"43.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$220k</text><text x=\"60.0\" y=\"73.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Year 2</text><path d=\"M70.0,62.0 H386.8 Q389.8,62.0 389.8,65.0 V69.0 Q389.8,72.0 386.8,72.0 H70.0 Z\" fill=\"#257de0\"/><text x=\"394.8\" y=\"67.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$376k</text><path d=\"M70.0,74.0 H253.7 Q256.7,74.0 256.7,77.0 V81.0 Q256.7,84.0 253.7,84.0 H70.0 Z\" fill=\"#f47230\"/><text x=\"261.7\" y=\"79.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$220k</text><text x=\"60.0\" y=\"109.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Year 3</text><path d=\"M70.0,98.0 H404.7 Q407.7,98.0 407.7,101.0 V105.0 Q407.7,108.0 404.7,108.0 H70.0 Z\" fill=\"#257de0\"/><text x=\"412.7\" y=\"103.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$397k</text><path d=\"M70.0,110.0 H253.7 Q256.7,110.0 256.7,113.0 V117.0 Q256.7,120.0 253.7,120.0 H70.0 Z\" fill=\"#f47230\"/><text x=\"261.7\" y=\"115.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$220k</text><text x=\"60.0\" y=\"145.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Year 4</text><path d=\"M70.0,134.0 H423.6 Q426.6,134.0 426.6,137.0 V141.0 Q426.6,144.0 423.6,144.0 H70.0 Z\" fill=\"#257de0\"/><text x=\"431.6\" y=\"139.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$419k</text><path d=\"M70.0,146.0 H253.7 Q256.7,146.0 256.7,149.0 V153.0 Q256.7,156.0 253.7,156.0 H70.0 Z\" fill=\"#f47230\"/><text x=\"261.7\" y=\"151.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$220k</text><text x=\"60.0\" y=\"181.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Year 5</text><path d=\"M70.0,170.0 H443.4 Q446.4,170.0 446.4,173.0 V177.0 Q446.4,180.0 443.4,180.0 H70.0 Z\" fill=\"#257de0\"/><text x=\"451.4\" y=\"175.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$443k</text><path d=\"M70.0,182.0 H253.7 Q256.7,182.0 256.7,185.0 V189.0 Q256.7,192.0 253.7,192.0 H70.0 Z\" fill=\"#f47230\"/><text x=\"261.7\" y=\"187.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">$220k</text><line x1=\"70\" y1=\"24\" x2=\"70\" y2=\"210\" stroke=\"#c2c2c2\" stroke-width=\"1\"/></svg>",
+     "caption": "Cash flow available for debt service vs total debt service, years 1\u20135",
+     "source": "Companion workbook, Model sheet. Revenue +5% a year, GM cost +3% a year, capex 1.5% of revenue (illustrative inputs)."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "",
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5"
+     ],
+     "rows": [
+      [
+       "Cash flow available for debt service",
+       "$356k",
+       "$376k",
+       "$397k",
+       "$419k",
+       "$443k"
+      ],
+      [
+       "Total debt service",
+       "$220k",
+       "$220k",
+       "$220k",
+       "$220k",
+       "$220k"
+      ],
+      [
+       "DSCR",
+       "1.62x",
+       "1.71x",
+       "1.81x",
+       "1.91x",
+       "2.02x"
+      ],
+      [
+       "Cash to buyer after debt service",
+       "$137k",
+       "$157k",
+       "$178k",
+       "$200k",
+       "$223k"
+      ]
+     ],
+     "align": [
+      "l",
+      "r",
+      "r",
+      "r",
+      "r",
+      "r"
+     ],
+     "caption": "Five-year coverage summary",
+     "source": "Companion workbook, Model sheet.",
+     "sheet": "Coverage"
+    }
+   ]
+  },
+  {
+   "title": "What breaks the deal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The grid below recomputes price, loan and year-1 debt service for every combination of purchase multiple and SDE margin. Bold cells fall below the 1.25x threshold."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Multiple \\ SDE margin",
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ],
+     "rows": [
+      [
+       "2.50x",
+       "1.74x",
+       "1.86x",
+       "1.95x",
+       "2.02x",
+       "2.08x"
+      ],
+      [
+       "2.75x",
+       "1.59x",
+       "1.69x",
+       "1.77x",
+       "1.84x",
+       "1.89x"
+      ],
+      [
+       "3.00x",
+       "1.45x",
+       "1.55x",
+       "1.62x",
+       "1.68x",
+       "1.73x"
+      ],
+      [
+       "3.25x",
+       "1.34x",
+       "1.43x",
+       "1.50x",
+       "1.55x",
+       "1.60x"
+      ],
+      [
+       "3.50x",
+       "**1.25x**",
+       "1.33x",
+       "1.39x",
+       "1.44x",
+       "1.49x"
+      ],
+      [
+       "3.75x",
+       "**1.16x**",
+       "**1.24x**",
+       "1.30x",
+       "1.35x",
+       "1.39x"
+      ],
+      [
+       "4.00x",
+       "**1.09x**",
+       "**1.16x**",
+       "**1.22x**",
+       "1.26x",
+       "1.30x"
+      ]
+     ],
+     "align": [
+      "l",
+      "r",
+      "r",
+      "r",
+      "r",
+      "r"
+     ],
+     "caption": "Year-1 DSCR sensitivity",
+     "source": "Companion workbook, Sensitivity sheet.",
+     "sheet": "DSCR sensitivity"
+    },
+    {
+     "type": "callout",
+     "title": "So what",
+     "text": "At 3.00x, each 2-point drop in SDE margin removes about 0.09x of coverage, and each extra 0.25x of price removes about 0.12x. The dangerous case is both at once: a price set on an overstated SDE. If true SDE is 4 points below the reported figure, year-1 DSCR falls to 1.16x even at the agreed price. Rebuild SDE from bank statements and tax returns before negotiating price."
+    }
+   ]
+  },
+  {
+   "title": "Diligence questions this model raises",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      "**Earnings quality:** Do tax returns and bank deposits support the SDE? Which add-backs are owner perks versus real operating costs?",
+      "**Recurring revenue:** How many active maintenance agreements are there, at what renewal rate and price? This drives both risk and the defensible multiple.",
+      "**People:** Who holds the contractor license, and how does it transfer on a change of ownership? What are technician tenure and pay relative to the state's payroll per employee (Arizona: $67,984 in 2022) [S5]?",
+      "**Customer concentration:** What share of revenue comes from builders or property managers rather than homeowners?",
+      "**Seller transition:** What length of seller transition and what seller-note terms (standby, subordination) will the lender accept?"
+     ]
+    }
+   ]
+  }
+ ],
+ "methodology": [
+  "A five-year annual projection: revenue \u00d7 SDE margin, less a general-manager cost (the buyer is not assumed to work in the business) and maintenance capex, gives cash flow available for debt service. SBA and seller-note payments use level annual amortisation. Equity cash flows include exit proceeds at the entry multiple, net of remaining debt. Taxes are excluded."
+ ],
+ "limitations": [
+  "The company and all operating figures are fictional. Financing terms are simplified (annual rather than monthly amortisation; fees paid in cash). IRR is pre-tax and very sensitive to the exit multiple and leverage. This sample illustrates a screening workflow and is not investment, lending or valuation advice."
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "publisher": "BizBuySell",
+   "title": "Insight Report (Q2 2026 average cash-flow multiple 2.7; median cash flow $155,921)",
+   "url": "https://www.bizbuysell.com/insight-report/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S2",
+   "publisher": "Bankrate",
+   "title": "SBA loan rates: maximum 7(a) spreads by loan size",
+   "url": "https://www.bankrate.com/loans/small-business/sba-loan-rates/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S3",
+   "publisher": "Federal Register",
+   "title": "SBA 7(a) alternative base rates (Feb 10, 2026; doc. 2026-02660)",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-10/html/2026-02660.htm",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S4",
+   "publisher": "NerdWallet",
+   "title": "SBA loan rates (prime rate used: 7.00%)",
+   "url": "https://nerdwallet.com/business/loans/learn/sba-loan-rates",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S5",
+   "publisher": "U.S. Census Bureau",
+   "title": "County Business Patterns 2017 and 2022, NAICS 238220, Arizona (see Sample 2)",
+   "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22st.zip",
+   "accessed": "2026-11-28"
+  }
+ ]
+}

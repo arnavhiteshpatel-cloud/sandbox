@@ -1,23 +1,33 @@
-# Project Cashflow
+# Project Cashflow: monetising existing AI capacity
 
-An evidence-driven test of whether Claude-assisted paid work can cover a $200/month Claude plan, decided on **Dec 5, 2026**.
+**Goal:** `revenue − fees − expenses − $200 Claude − $15 × your hours > 0`, ideally $600–1,000+/month for 5–15 hours.
 
-**Start here:** [`reports/EXECUTIVE_ACTION_PLAN.md`](reports/EXECUTIVE_ACTION_PLAN.md) → your action queue.
+**Start here:** [`EXECUTIVE_ACTION_PLAN.md`](EXECUTIVE_ACTION_PLAN.md), your tasks in order, with prepared messages.
+**The decision and why:** [`FINAL_MONETIZATION_RECOMMENDATION.md`](FINAL_MONETIZATION_RECOMMENDATION.md).
 **Resuming in a new session:** [`HANDOFF.md`](HANDOFF.md).
 
-| # | Deliverable | Location |
-|---|-------------|----------|
-| 1 | Executive action plan | `reports/EXECUTIVE_ACTION_PLAN.md` |
-| 2 | Opportunity database (ranked, with evidence confidence) | `opportunities/opportunity_database.xlsx` (+ `.csv`, raw scans `*_scan.jsonl`) |
-| 3 | Recurring income shortlist | `reports/RECURRING_INCOME_SHORTLIST.md` |
-| 4 | Agency partner database | `agencies/agency_partner_database.xlsx` |
-| 5 | Application queue (ready for approval) | `applications/` (profiles, Upwork playbook, queue, agency outreach) |
-| 6 | Portfolio (synthetic-data demos) | `portfolio/` |
-| 7 | Fulfilment toolkit | `toolkit/` (see its README; tests in `toolkit/tests`) |
-| 8 | Income tracker | `tracking/cashflow_tracker.xlsx` → Income / Expenses / Time Log / Dashboard |
-| 9 | Commercial pipeline | `tracking/cashflow_tracker.xlsx` → Pipeline (seeded with the queue) |
-| 10 | Renewal decision report | `reports/RENEWAL_DECISION_REPORT.md` |
-| 11 | Continuity handoff | `HANDOFF.md` |
-| — | Research notes and sources | `reports/RESEARCH_SUMMARY.md`, `research/raw/` |
+| Deliverable | File |
+|---|---|
+| Executive action plan | `EXECUTIVE_ACTION_PLAN.md` |
+| Final recommendation (primary + fallback, red team, decision framework) | `FINAL_MONETIZATION_RECOMMENDATION.md` |
+| Business model comparison (12 models, weighted scores, 5-horizon economics) | `BUSINESS_MODEL_COMPARISON.xlsx` |
+| Immediate paid opportunities (current + historical) | `IMMEDIATE_PAID_OPPORTUNITIES.xlsx` |
+| White-label / partner prospects (150+, evidence-classed, drafts) | `WHITE_LABEL_AGENCY_PROSPECTS.xlsx` |
+| Monetisation channels (44 platforms ranked) | `MONETIZATION_CHANNELS.xlsx` |
+| Service offerings | `SERVICE_OFFERINGS.md` |
+| Pricing and unit economics | `PRICING_AND_UNIT_ECONOMICS.xlsx` |
+| Personal time requirements (responsibility matrix) | `PERSONAL_TIME_REQUIREMENTS.xlsx` |
+| Customer acquisition playbook | `CUSTOMER_ACQUISITION_PLAYBOOK.md` |
+| Outreach approval queue | `OUTREACH_APPROVAL_QUEUE.md` |
+| Marketplace application queue | `MARKETPLACE_APPLICATION_QUEUE.md` |
+| Recurring revenue strategy | `RECURRING_REVENUE_STRATEGY.md` |
+| Portfolio (4 samples + v1 demos) | `PORTFOLIO/` |
+| Fulfilment toolkit (990-PF pipeline, report engine, monitor, builders) | `FULFILLMENT_TOOLKIT/` |
+| Quality control (automated QC, independent review prompt, human gates) | `QUALITY_CONTROL/` |
+| Client intake (form, scope confirmation, data and AI policy) | `CLIENT_INTAKE/` |
+| Research sources (973 URLs) | `RESEARCH_SOURCES.xlsx` (raw notes in `research/`) |
+| 14-day validation plan | `FOURTEEN_DAY_VALIDATION_PLAN.md` |
+| Profitability tracker (operating ledger) | `PROFITABILITY_TRACKER.xlsx` |
+| Continuity handoff | `HANDOFF.md` |
 
-Nothing in this workspace has been sent, submitted, published or paid for. Every external action waits for approval.
+**Local only.** Nothing has been sent, submitted, purchased or published. Every external action needs your approval. Don't push this folder to the public `sandbox` repository.

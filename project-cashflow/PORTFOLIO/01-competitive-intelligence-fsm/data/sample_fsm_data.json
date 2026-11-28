@@ -1,0 +1,3343 @@
+{
+  "retrieved": "2026-11-28",
+  "scope": "Field-service-management (FSM) software for small home-service contractors (HVAC, plumbing, electrical, cleaning) in the US/Canada.",
+  "method_summary": "Vendor pages fetched directly (curl with browser UA; WebFetch where blocked), Capterra review pages parsed from HTML, Apple ratings from the iTunes Search API, Google Play ratings from JSON-LD, press releases from vendor newsrooms/PR Newswire, BLS OEWS via api.bls.gov. All values as displayed on the retrieval date. \"unknown\" means not verifiable from accessible sources.",
+  "competitors": [
+    {
+      "name": "Jobber",
+      "website": "https://www.getjobber.com/",
+      "company_facts": [
+        {
+          "fact": "Customers / users",
+          "value": "\"surpassed 100,000 customers, with more than 400,000 service professionals using it daily\"",
+          "date": "2026-05-12",
+          "url": "https://www.prnewswire.com/news-releases/jobber-surpasses-100-000-customers-cementing-its-position-as-the-market-leading-platform-for-home-and-commercial-service-businesses-302768759.html"
+        },
+        {
+          "fact": "Homepage claims",
+          "value": "\"100K+ Businesses that use Jobber\"; \"Join over 400,000 service pros who trust Jobber\"; \"92 million+ Jobs completed by Jobber-powered businesses\"; \"50+ Field service industries use Jobber\"",
+          "date": "2026-11-28",
+          "url": "https://www.getjobber.com/",
+          "note": "Retrieved via WebFetch (site blocks scripted requests)."
+        },
+        {
+          "fact": "HQ / dateline",
+          "value": "Press releases datelined TORONTO",
+          "date": "2026-11-24",
+          "url": "https://www.prnewswire.com/news-releases/home-service-revenue-grows-in-every-segment-in-q3-2026-as-homeowners-spend-more-on-the-homes-they-own-302948788.html"
+        }
+      ],
+      "positioning": {
+        "text": "Run a stronger service business. From first quote to final payment, Jobber keeps your work, team, and revenue moving forward from one powerful platform.",
+        "url": "https://www.getjobber.com/",
+        "retrieved": "2026-11-28",
+        "secondary": [
+          {
+            "text": "The award-winning platform that puts blue collar first.",
+            "url": "https://www.getjobber.com/llm-info/"
+          },
+          {
+            "text": "AI built for blue collar businesses",
+            "url": "https://www.getjobber.com/"
+          }
+        ],
+        "note": "Homepage H1 + sub-headline, extracted via WebFetch."
+      },
+      "segments": {
+        "summary": "Solo operators through multi-crew home and commercial service businesses (50+ industries, incl. cleaning, HVAC, plumbing, electrical, landscaping). Plan sizes run 1 user (Core) up to 15 users; larger teams go to sales.",
+        "evidence": [
+          {
+            "text": "field service management software for service businesses—from solo operators to multi-crew operations",
+            "url": "https://www.getjobber.com/llm-info/"
+          },
+          {
+            "text": "Core plan offered only for 1 user; Connect and Grow for 1, 5, 10 or 15 users; Plus for 5, 10 or 15 users; team-size selector option \"16 or more\" leads to Contact Sales (\"Built for your team size\").",
+            "url": "https://www.getjobber.com/pricing/",
+            "type": "summary of page"
+          },
+          {
+            "text": "Industries listed on homepage: Cleaning, Construction & Contracting, Electrical, HVAC, Handyman, Landscaping, Lawn Care, Painting, Plumbing, Pressure Washing, Roofing, Tree Care",
+            "url": "https://www.getjobber.com/",
+            "type": "summary of page"
+          }
+        ],
+        "size_band": "micro/small (1-15 users self-serve)"
+      },
+      "pricing": {
+        "tiers": [
+          {
+            "name": "Core",
+            "users_included": 1,
+            "price_monthly_usd": 49,
+            "price_monthly_1yr_commit_usd": 39,
+            "price_annual_monthly_usd": 29,
+            "basis": "flat per month for the listed team size (team-size-based, not strictly per user); three billing options: monthly no commitment, monthly with 1-year commitment, annual prepaid",
+            "includes": [
+              "Book and schedule jobs online",
+              "Send professional quotes",
+              "Send invoices and receive online payments",
+              "Create a professional website",
+              "Track performance with built-in reporting",
+              "Connect 100+ tools through the app marketplace"
+            ],
+            "promo_on_retrieval_date": "Monthly no-commit $30/mo for 3 months then $49; 1-yr commit $20 for 3 months then $39; annual $21/mo for 12 months then $29",
+            "source_url": "https://www.getjobber.com/pricing/",
+            "quote": "For the pro who wants to build and grow their business on one easy-to-use platform."
+          },
+          {
+            "name": "Connect",
+            "users_included": "1 / 5 / 10 / 15 (selectable)",
+            "price_monthly_usd": {
+              "1_user": 139,
+              "5_users": 199,
+              "10_users": 299,
+              "15_users": 399
+            },
+            "price_monthly_1yr_commit_usd": {
+              "1_user": 119,
+              "5_users": 169,
+              "10_users": 259,
+              "15_users": 339
+            },
+            "price_annual_monthly_usd": {
+              "1_user": 99,
+              "5_users": 149,
+              "10_users": 229,
+              "15_users": 299
+            },
+            "basis": "flat per month by team-size bracket",
+            "includes": [
+              "Everything in Core",
+              "Send automated client reminders",
+              "Collect payments automatically",
+              "Standardize job documentation with checklists",
+              "Automate quote and invoice follow-ups",
+              "Sync with QuickBooks Online",
+              "Track time and expenses"
+            ],
+            "source_url": "https://www.getjobber.com/pricing/",
+            "quote": "For pros who want to automate tasks and turn repeat work into more 5-star visits."
+          },
+          {
+            "name": "Grow",
+            "users_included": "1 / 5 / 10 / 15 (selectable)",
+            "price_monthly_usd": {
+              "1_user": 199,
+              "5_users": 299,
+              "10_users": 399,
+              "15_users": 499
+            },
+            "price_monthly_1yr_commit_usd": {
+              "1_user": 169,
+              "5_users": 259,
+              "10_users": 349,
+              "15_users": 429
+            },
+            "price_annual_monthly_usd": {
+              "1_user": 149,
+              "5_users": 229,
+              "10_users": 299,
+              "15_users": 399
+            },
+            "basis": "flat per month by team-size bracket",
+            "includes": [
+              "Everything in Connect",
+              "Customize quotes with rich visuals and reviews",
+              "Upsell services with optional line items",
+              "Track time automatically",
+              "Track profitability with job costing",
+              "Connect with customers through two-way SMS",
+              "Build custom workflow automations"
+            ],
+            "source_url": "https://www.getjobber.com/pricing/",
+            "quote": "For contractors who want to win bigger jobs and grow more profitably."
+          },
+          {
+            "name": "Plus",
+            "users_included": "5 / 10 / 15 (selectable)",
+            "price_monthly_usd": {
+              "5_users": 499,
+              "10_users": 599,
+              "15_users": 699
+            },
+            "price_monthly_1yr_commit_usd": {
+              "5_users": 439,
+              "10_users": 499,
+              "15_users": 599
+            },
+            "price_annual_monthly_usd": {
+              "5_users": 399,
+              "10_users": 449,
+              "15_users": 529
+            },
+            "basis": "flat per month by team-size bracket",
+            "includes": [
+              "Everything in Grow",
+              "Store and organize unlimited photos and videos from every job",
+              "Coordinate your team with crew scheduling and team @mentions",
+              "Automate expense capture and get alerted when profitability slips",
+              "Get a deeper view of your business with custom reports",
+              "Track every lead with Pipeline",
+              "Re-engage customers with Marketing Suite",
+              "Never miss a lead with an AI-powered Receptionist",
+              "Get dedicated onboarding and Premium Support"
+            ],
+            "source_url": "https://www.getjobber.com/pricing/",
+            "quote": "For teams who want to scale complex operations with greater control across jobs, crews, and revenue."
+          }
+        ],
+        "per_user_addon": {
+          "text": "Add users for $29/mo each.",
+          "url": "https://www.getjobber.com/pricing/",
+          "retrieved": "2026-11-28"
+        },
+        "paid_addons": [
+          {
+            "name": "Marketing Suite",
+            "price": "$99/mo",
+            "url": "https://www.getjobber.com/pricing/"
+          },
+          {
+            "name": "Receptionist (Jobber AI)",
+            "price": "$99/mo",
+            "url": "https://www.getjobber.com/pricing/"
+          },
+          {
+            "name": "Pipeline",
+            "price": "$49/mo",
+            "url": "https://www.getjobber.com/pricing/"
+          },
+          {
+            "name": "Jobber Bookkeeping",
+            "price": "unknown (described as separate subscription, US only)",
+            "url": "https://www.getjobber.com/llm-info/"
+          }
+        ],
+        "notes": [
+          "All Jobber prices were extracted with the WebFetch tool because getjobber.com returns a Cloudflare challenge (HTTP 403) to scripted requests. The tier table was returned consistently across three separate extractions on 2026-11-28 and is corroborated by Capterra's own summary (\"Jobber offers plans from $39 per month for Core Individual (one user) to Plus Teams at 599 per month for up to 15 users ... Connect Individual costs 119 and Grow Teams 349\", https://www.capterra.com/p/127994/Jobber/). Spot-check manually before publishing.",
+          "Page footnote: \"All prices in USD. Subscription plan prices exclude sales tax where applicable.\"",
+          "Active promotion on retrieval date: \"Save up to 50% Offer ends Nov 30\"; \"Promotional savings is based on total savings over 12 months when prepaid compared to monthly (no commitment) list price.\"",
+          "Plus \"Includes 5 users\" at minimum; annual \"$280/mo\" \"For 12 months, then $399/mo\" (promo), monthly no-commit \"$300/mo\" \"For 3 months, then $499/mo\"."
+        ],
+        "trial": {
+          "text": "For 14 days you get full access to all of Jobber's features on the Grow plan—no credit card required.",
+          "url": "https://www.getjobber.com/pricing/",
+          "retrieved": "2026-11-28"
+        },
+        "pricing_history": {
+          "source": "Wayback Machine availability API (https://archive.org/wayback/available?url=<url>&timestamp=YYYYMMDD)",
+          "snapshots_found": [
+            {
+              "timestamp": "20250115041530",
+              "url": "http://web.archive.org/web/20250115041530/https://www.getjobber.com/pricing/"
+            },
+            {
+              "timestamp": "20250523024805",
+              "url": "http://web.archive.org/web/20250523024805/https://www.getjobber.com/pricing/"
+            },
+            {
+              "timestamp": "20260521203138",
+              "url": "http://web.archive.org/web/20260521203138/https://www.getjobber.com/pricing/"
+            },
+            {
+              "timestamp": "20261126145357",
+              "url": "http://web.archive.org/web/20261126145357/https://www.getjobber.com/pricing/"
+            }
+          ],
+          "content_retrieved": false,
+          "note": "Snapshot URLs exist but web.archive.org could not be reached from this environment (Bash: TLS connection reset; WebFetch: domain refused), so archived prices were NOT verified. Fetch these snapshot URLs manually to build a dated price history."
+        }
+      },
+      "payments": {
+        "processor": "Jobber Payments",
+        "card_online": "2.9% + 30¢",
+        "tap_to_pay": "2.7% + 30¢",
+        "ach_bank": "1% (US only)",
+        "instant_payout": "additional 1% fee",
+        "quote": "Credit card processing ... 2.9% + 30¢ ... Tap to Pay 2.7% + 30¢ ... Bank payments (ACH) 1%",
+        "other": "Customers can pay their invoice online using any major credit card. Available in the US, Canada & UK.",
+        "source_url": "https://www.getjobber.com/pricing/",
+        "retrieved": "2026-11-28",
+        "note": "Rates as shown on pricing page via WebFetch extraction; quote is abbreviated from separate page elements."
+      },
+      "features": {
+        "scheduling_dispatch": {
+          "value": true,
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Core: \"Book and schedule jobs online\""
+        },
+        "quoting_estimates": {
+          "value": true,
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Core: \"Send professional quotes\""
+        },
+        "invoicing": {
+          "value": true,
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Core: \"Send invoices and receive online payments\""
+        },
+        "online_payments": {
+          "value": true,
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Card 2.9% + 30¢; Tap to Pay; ACH"
+        },
+        "online_booking": {
+          "value": true,
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Core: \"Book and schedule jobs online\""
+        },
+        "website_builder": {
+          "value": true,
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Core: \"Create a professional website\""
+        },
+        "automated_reminders_followups": {
+          "value": "Connect+",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Connect: \"Send automated client reminders\"; \"Automate quote and invoice follow-ups\""
+        },
+        "quickbooks_integration": {
+          "value": "Connect+",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Connect: \"Sync with QuickBooks Online\""
+        },
+        "other_integrations": {
+          "value": true,
+          "source": "https://www.prnewswire.com/news-releases/jobber-reaches-100-app-integrations-advancing-its-role-as-the-operating-system-for-modern-service-businesses-302779546.html",
+          "evidence": "Core: \"Connect 100+ tools through the app marketplace\"; press release title \"Jobber Reaches 100 App Integrations\" (May 26, 2026). llm-info lists \"QuickBooks Online, Xero, Zapier, Gusto, and others.\""
+        },
+        "two_way_sms": {
+          "value": "Grow+",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Grow: \"Connect with customers through two-way SMS\""
+        },
+        "job_costing": {
+          "value": "Grow+",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Grow: \"Track profitability with job costing\""
+        },
+        "crm_pipeline": {
+          "value": "addon",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Pipeline add-on $49/mo; included in Plus (\"Track every lead with Pipeline\")"
+        },
+        "marketing_campaigns": {
+          "value": "addon",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Marketing Suite add-on $99/mo; included in Plus (\"Re-engage customers with Marketing Suite\")"
+        },
+        "ai_call_answering": {
+          "value": "addon",
+          "source": "https://www.getjobber.com/pricing/",
+          "evidence": "Receptionist $99/mo; included in Plus (\"Never miss a lead with an AI-powered Receptionist\")"
+        },
+        "ai_assistant_agent": {
+          "value": true,
+          "source": "https://www.prnewswire.com/news-releases/jobber-unveils-jobber-teammate-the-first-ai-agent-for-home-and-commercial-service-businesses-to-plan-act-and-learn-like-a-real-team-member-302886414.html",
+          "evidence": "Jobber AI built in; Jobber Teammate AI agent \"is in beta, with early access opening to Jobber customers\" (Sep 23, 2026)"
+        },
+        "mobile_app": {
+          "value": true,
+          "source": "https://apps.apple.com/us/app/jobber-field-service-software/id1014146758",
+          "evidence": "iOS app \"Jobber Field Service Software\" (seller Octopusapp Inc); Android com.getjobber.jobber"
+        },
+        "tap_to_pay": {
+          "value": true,
+          "source": "https://www.prnewswire.com/news-releases/jobber-empowers-home-service-pros-to-get-paid-on-their-terms-with-tap-to-pay-and-progress-invoicing-302601389.html",
+          "evidence": "\"Tap to Pay is available to U.S. and Canadian users on all membership plans\""
+        },
+        "route_optimization": {
+          "value": "unknown",
+          "source": null,
+          "evidence": "Not confirmed from vendor pages; several Capterra reviewers say the map shows stops as dots rather than street routes."
+        },
+        "gps_tracking": {
+          "value": "unknown",
+          "source": null,
+          "evidence": "Not confirmed from vendor pages fetched."
+        },
+        "consumer_financing": {
+          "value": "unknown",
+          "source": null,
+          "evidence": "Not confirmed from vendor pages fetched."
+        },
+        "service_plans_memberships": {
+          "value": "unknown",
+          "source": null,
+          "evidence": "Not confirmed; one reviewer requests \"built-in service contract templates for recurring maintenance agreements\"."
+        }
+      },
+      "ratings": [
+        {
+          "platform": "Capterra",
+          "rating": 4.6,
+          "count": 1512,
+          "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+          "date": "2026-11-28",
+          "note": "JSON-LD aggregateRating; page \"Last updated November 24th, 2026\""
+        },
+        {
+          "platform": "Apple App Store (US)",
+          "rating": 4.81,
+          "count": 21768,
+          "url": "https://apps.apple.com/us/app/jobber-field-service-software/id1014146758",
+          "date": "2026-11-28",
+          "note": "averageUserRating 4.80834 / userRatingCount via iTunes Search API (ratings, not written reviews)"
+        },
+        {
+          "platform": "Google Play (US)",
+          "rating": 4.43,
+          "count": 7025,
+          "url": "https://play.google.com/store/apps/details?id=com.getjobber.jobber",
+          "date": "2026-11-28",
+          "note": "JSON-LD ratingValue 4.4270 / ratingCount"
+        },
+        {
+          "platform": "Vendor-reported (homepage)",
+          "rating": "4.8 App Store / 4.5 Google Play",
+          "count": "13,861 App Store reviews / 4,883 Google Play Reviews",
+          "url": "https://www.getjobber.com/",
+          "date": "2026-11-28",
+          "note": "Self-reported by vendor; differs from store API counts (ratings vs reviews)."
+        },
+        {
+          "platform": "G2",
+          "rating": "unknown",
+          "count": "unknown",
+          "url": "https://www.g2.com/products/jobber/reviews",
+          "date": "2026-11-28",
+          "note": "HTTP 403 from both Bash and WebFetch"
+        }
+      ],
+      "review_sample": {
+        "platform": "Capterra",
+        "pages": [
+          "https://www.capterra.com/p/127994/Jobber/reviews/",
+          "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+          "https://www.capterra.com/p/127994/Jobber/reviews/?page=3",
+          "https://www.capterra.com/p/127994/Jobber/reviews/?page=4"
+        ],
+        "method": "Full-text reviews parsed from Capterra review listing pages 1-4 (default \"Most Helpful\" sort, as served without login on retrieval date). Locked/AI-summary reviews excluded. Keyword counts use simple case-insensitive regexes over the \"like best\" and \"dislike\" answers; they are approximate indicators, not sentiment scoring.",
+        "retrieved": "2026-11-28",
+        "reviews_in_sample": 84,
+        "reviews_by_year": {
+          "2025": 17,
+          "2026": 67
+        },
+        "keyword_mentions": {
+          "price/cost": {
+            "in_likes": 17,
+            "in_dislikes": 17
+          },
+          "support": {
+            "in_likes": 23,
+            "in_dislikes": 5
+          },
+          "bugs/glitches/slowness": {
+            "in_likes": 10,
+            "in_dislikes": 11
+          },
+          "ease of use": {
+            "in_likes": 44,
+            "in_dislikes": 9
+          },
+          "mobile app": {
+            "in_likes": 16,
+            "in_dislikes": 14
+          },
+          "reporting": {
+            "in_likes": 2,
+            "in_dislikes": 16
+          },
+          "customization": {
+            "in_likes": 3,
+            "in_dislikes": 13
+          },
+          "learning curve/complexity": {
+            "in_likes": 4,
+            "in_dislikes": 1
+          },
+          "QuickBooks/integrations": {
+            "in_likes": 14,
+            "in_dislikes": 9
+          }
+        }
+      },
+      "review_themes": [
+        {
+          "theme": "Easy to learn and use",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "It is user friendly and easy to navigate.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+              "platform": "Capterra",
+              "review_title": "User-Friendly and Easy to Navigate",
+              "review_date": "November 23, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Jobber is super easy to use.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Our small business relies heavily on Jobber",
+              "review_date": "March 3, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Jobber is easy to use and works well for small to medium-sized businesses.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Great tool ",
+              "review_date": "August 29, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Scheduling, quoting and invoicing in one connected workflow",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "The scheduling, quoting, invoicing, and client communication tools all work well together, which saves our team time and reduces paperwork.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Excellent Job Management, Limited Business Reporting",
+              "review_date": "May 6, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "I like how easy Jobber is to use for scheduling jobs and sending quotes to customers.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+              "platform": "Capterra",
+              "review_title": "Easy Scheduling and Quotes, but the Calendar Needs Clarity",
+              "review_date": "November 13, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "The calendar is so easy to read and organize, the map view makes things seamless for scheduling purposes, and the fact that we can schedule, service, bill and collect reviews all in one place is great.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+              "platform": "Capterra",
+              "review_title": "All-in-One System with Jobber",
+              "review_date": "November 13, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Price and feature-gating behind higher tiers/add-ons",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "I find Jobber’s prices high, and it would be nice if it cost less each month.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+              "platform": "Capterra",
+              "review_title": "Efficient Job Management, Though Monthly Pricing Feels High",
+              "review_date": "November 22, 2026",
+              "review_rating": 4.5,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "The biggest downside I noticed with Jobber is that some key features feel locked behind higher-tier plans or add-ons, which can drive up the cost quickly.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=3",
+              "platform": "Capterra",
+              "review_title": "Simple and Effective Field Service Management Tool",
+              "review_date": "May 7, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Some features are locked behind higher-tier plans, which can be tough for smaller businesses just starting out.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=3",
+              "platform": "Capterra",
+              "review_title": "The Best Investment We’ve Made for Our Service Business",
+              "review_date": "March 13, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Reporting and customization feel basic",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "While Jobber does a lot well operationally, the reporting side has been frustrating.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Excellent Job Management, Limited Business Reporting",
+              "review_date": "May 6, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Reporting and financial tracking are basic.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Great for operations and closing jobs, limited flexibility after approval",
+              "review_date": "April 24, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "The biggest limitations for us are customization boundaries inside the quote templates and certain workflow areas that don’t go as deep as larger field-service CRMs.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Reliable, Easy to Use, and Core to Our Daily Operations",
+              "review_date": "November 25, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Mobile app and routing gaps",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "Not everything is available in the app version.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+              "platform": "Capterra",
+              "review_title": "Simple to Use and Makes Work Easier",
+              "review_date": "November 14, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Also, the mobile app lags when loading large client lists, which is kind of annoying.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Jobber Keeps Our Scheduling Simple",
+              "review_date": "September 14, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "The mapping/routing tool also just shows stops as dots rather than an actual street-by-street route, so it misses one-ways, bridges, and faster paths between jobs.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "All-in-one field service tool that's easy for teams to adopt",
+              "review_date": "September 14, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Responsive support",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "On the few occasions I’ve reached out for support, the help has been responsive and knowledgeable.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+              "platform": "Capterra",
+              "review_title": "Full Schedule Visibility, Easy Billing, and Responsive Support",
+              "review_date": "November 22, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Customer support has been great for any questions we have had.",
+              "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Our small business relies heavily on Jobber",
+              "review_date": "March 3, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        }
+      ],
+      "recent_moves": [
+        {
+          "date": "2025-08-18",
+          "event": "General availability of Receptionist, an AI virtual assistant answering calls and texts 24/7 (\"handled more than 200,000 conversations\" to date).",
+          "type": "AI launch",
+          "url": "https://www.prnewswire.com/news-releases/jobber-launches-ai-powered-receptionist-to-answer-calls-and-texts-for-busy-home-service-businesses-302531125.html"
+        },
+        {
+          "date": "2025-09-25",
+          "event": "New AI offerings announced (press release headline: \"Industry Leader Jobber Unveils Exciting New AI Offerings for Home Service Businesses\"; summary mentions voice control). Body not verified.",
+          "type": "AI launch",
+          "url": "https://www.prnewswire.com/news-releases/industry-leader-jobber-unveils-exciting-new-ai-offerings-for-home-service-businesses-302567290.html"
+        },
+        {
+          "date": "2025-11-03",
+          "event": "Launched Tap to Pay in the mobile app and progress invoicing.",
+          "type": "payments launch",
+          "url": "https://www.prnewswire.com/news-releases/jobber-empowers-home-service-pros-to-get-paid-on-their-terms-with-tap-to-pay-and-progress-invoicing-302601389.html"
+        },
+        {
+          "date": "2026-02-11",
+          "event": "Named Matt Kaplan Chief Product Officer (headline only verified).",
+          "type": "leadership",
+          "url": "https://www.prnewswire.com/news-releases/jobber-names-matt-kaplan-chief-product-officer-to-accelerate-product-innovation-for-blue-collar-businesses-302684394.html"
+        },
+        {
+          "date": "2026-05-12",
+          "event": "Surpassed 100,000 customers and 400,000+ daily users; says customers delivered \"over $100 billion in services\"; states ambition to reach one million service professionals.",
+          "type": "milestone",
+          "url": "https://www.prnewswire.com/news-releases/jobber-surpasses-100-000-customers-cementing-its-position-as-the-market-leading-platform-for-home-and-commercial-service-businesses-302768759.html"
+        },
+        {
+          "date": "2026-05-26",
+          "event": "Reached 100 app integrations (headline only verified).",
+          "type": "integrations",
+          "url": "https://www.prnewswire.com/news-releases/jobber-reaches-100-app-integrations-advancing-its-role-as-the-operating-system-for-modern-service-businesses-302779546.html"
+        },
+        {
+          "date": "2026-09-23",
+          "event": "Unveiled Jobber Teammate, an AI agent that gives a morning briefing and prepares work for owner approval; in beta with early access, announced at first in-person conference Jobber Now.",
+          "type": "AI launch",
+          "url": "https://www.prnewswire.com/news-releases/jobber-unveils-jobber-teammate-the-first-ai-agent-for-home-and-commercial-service-businesses-to-plan-act-and-learn-like-a-real-team-member-302886414.html"
+        },
+        {
+          "date": "2026-09-25",
+          "event": "Launched an MCP connection bringing Jobber data and workflows into ChatGPT and Claude (headline only verified).",
+          "type": "AI/integration",
+          "url": "https://www.prnewswire.com/news-releases/jobber-launches-mcp-bringing-home-and-commercial-service-data-and-workflows-directly-into-chatgpt-and-claude-302890385.html"
+        },
+        {
+          "date": "2026-11-04",
+          "event": "Integration with AI Mode in Google Search so eligible US pros can be discovered and booked; requests flow into Jobber \"without lead fees\".",
+          "type": "AI/distribution",
+          "url": "https://www.prnewswire.com/news-releases/jobber-integrates-with-ai-mode-in-google-search-opening-a-new-customer-acquisition-channel-for-home-and-commercial-service-businesses-302926881.html"
+        }
+      ]
+    },
+    {
+      "name": "Housecall Pro",
+      "website": "https://www.housecallpro.com/",
+      "company_facts": [
+        {
+          "fact": "Users claimed",
+          "value": "\"Trusted by 250K+ pros.\" (homepage) vs \"Trusted by 200,000+ Pros\" (pricing page) vs \"more than 200,000\" (Nov 4, 2026 release) and \"more than 250,000\" (Oct 28, 2026 release)",
+          "date": "2026-11-28",
+          "url": "https://www.housecallpro.com/",
+          "note": "Vendor figures are inconsistent across its own pages."
+        },
+        {
+          "fact": "Reach claim",
+          "value": "\"home service professionals who have served 1 in 4 American homes\"",
+          "date": "2026-10-28",
+          "url": "https://www.housecallpro.com/resources/housecall-pro-new-cfo-anan-kashyap/"
+        },
+        {
+          "fact": "Legal entity",
+          "value": "Codefied Inc. (site footer; App Store seller)",
+          "date": "2026-11-28",
+          "url": "https://www.housecallpro.com/pricing/"
+        },
+        {
+          "fact": "Jobs claim",
+          "value": "\"100M+ pro jobs completed\"",
+          "date": "2026-11-28",
+          "url": "https://www.housecallpro.com/"
+        }
+      ],
+      "positioning": {
+        "text": "Everything to run and grow your business",
+        "url": "https://www.housecallpro.com/",
+        "retrieved": "2026-11-28",
+        "secondary": [
+          {
+            "text": "Trusted by 250K+ pros. Tailored for teams of 1 to 100+.",
+            "url": "https://www.housecallpro.com/"
+          },
+          {
+            "text": "The all-in-one platform built for Home Service Professionals.",
+            "url": "https://www.housecallpro.com/pricing/"
+          },
+          {
+            "text": "a leading AI field service platform",
+            "url": "https://www.housecallpro.com/resources/housecall-pro-google-ai-mode-integration/"
+          }
+        ]
+      },
+      "segments": {
+        "summary": "Residential home service businesses from solo operators to ~100+ person teams; 50+ industries; franchise offers via sales.",
+        "evidence": [
+          {
+            "text": "Housecall Pro is designed for home service businesses like HVAC, plumbing, electrical, cleaning, landscaping, and others. Whether you’re a solo operator or have a growing team, our platform has the features to support your success.",
+            "url": "https://www.housecallpro.com/pricing/"
+          },
+          {
+            "text": "Tailored for teams of 1 to 100+.",
+            "url": "https://www.housecallpro.com/"
+          },
+          {
+            "text": "We have special offers designed for franchises and businesses with multiple locations.",
+            "url": "https://www.housecallpro.com/pricing/"
+          }
+        ],
+        "size_band": "micro/small to lower mid-market"
+      },
+      "pricing": {
+        "tiers": [
+          {
+            "name": "Basic",
+            "users_included": 1,
+            "price_monthly_usd": 79,
+            "price_annual_monthly_usd": 59,
+            "basis": "flat per month; annual billing shown as per-month equivalent (\"Billed annually\")",
+            "includes": [
+              "Online booking",
+              "Scheduling & dispatch",
+              "Estimates & invoicing",
+              "Payments & consumer financing",
+              "Price book",
+              "Job costing",
+              "Review management"
+            ],
+            "promo_on_retrieval_date": "\"50% off for 3 months\" on monthly: $79 -> $39.50/mo",
+            "source_url": "https://www.housecallpro.com/pricing/",
+            "quote": "For getting started with tools to run your business right. ... $59 /mo ... $79 /mo ... 1 user included"
+          },
+          {
+            "name": "Essentials",
+            "users_included": 5,
+            "price_monthly_usd": 189,
+            "price_annual_monthly_usd": 149,
+            "basis": "flat per month",
+            "includes": [
+              "All Basic features",
+              "Routes",
+              "Flat-rate pricing",
+              "Checklist automations",
+              "Photo reports & annotations",
+              "Employee GPS tracking",
+              "Commissions",
+              "QuickBooks Online sync"
+            ],
+            "promo_on_retrieval_date": "\"50% off for 3 months\" on monthly: $189 -> $94.50/mo",
+            "source_url": "https://www.housecallpro.com/pricing/",
+            "quote": "For teams managing more jobs, customers, and moving parts. ... $149 /mo ... $189 /mo ... 5 users included"
+          },
+          {
+            "name": "MAX",
+            "users_included": 8,
+            "price_monthly_usd": 329,
+            "price_annual_monthly_usd": 299,
+            "basis": "flat per month for 8 users, plus per-user add-on",
+            "includes": [
+              "Everything in Essentials",
+              "Sales proposal tool ($40/mo value)",
+              "Recurring Service Plans",
+              "Route optimization",
+              "Open API access",
+              "Dedicated onboarding specialist",
+              "Escalated phone support"
+            ],
+            "promo_on_retrieval_date": "\"50% off for 3 months\" on monthly: $329 -> $164.50/mo",
+            "source_url": "https://www.housecallpro.com/pricing/",
+            "quote": "For scaling businesses that need advanced tools and support. ... $299 /mo ... $329 /mo ... 8 users included *$35/mo per additional user"
+          }
+        ],
+        "per_user_addon": {
+          "text": "*$35/mo per additional user",
+          "url": "https://www.housecallpro.com/pricing/",
+          "retrieved": "2026-11-28",
+          "note": "Shown on the MAX card; page JSON lists \"Additional users ($35/mo each)\" under MAX. Additional-user pricing on Basic/Essentials not stated."
+        },
+        "paid_addons": [
+          {
+            "name": "CSR AI (24/7 AI call answering)",
+            "price": "unknown (not published)",
+            "quote": "CSR AI 24/7 call answering is a paid feature that can be enabled",
+            "url": "https://www.housecallpro.com/features/ai-team/"
+          },
+          {
+            "name": "Others listed under \"Get more done with Housecall Pro\"",
+            "price": "unknown (not published)",
+            "quote": "CSR AI, Sales Proposal Tool, Pipeline, Payroll, Accounting, Business Coaching, Voice, Campaigns, VGPS/Dashcams, Tap to Pay, Websites",
+            "url": "https://www.housecallpro.com/pricing/"
+          }
+        ],
+        "notes": [
+          "All prices are in USD and are exclusive of sales tax. Sales tax may apply depending on your state of residence.",
+          "Plan structure confirmed in page JSON: {\"plan_name\":\"Basic\",\"price\":\"$59/mo\"}, {\"plan_name\":\"Essentials\",\"price\":\"$149/mo\"}, {\"plan_name\":\"MAX\",\"price\":\"$299/mo\"}.",
+          "A \"Teams / Individual\" seat toggle renders \"$XX /mo\" placeholders in the static HTML, so any separate individual-seat pricing is not published in the page source.",
+          "Basic covers the essentials, Essentials adds tools for growing teams, and MAX is built to scale. Add-ons and extra users are optional, so you only pay for what you need.",
+          "No, unlike some other field service management software, Housecall Pro does not require long-term contracts.",
+          "Black Friday banner on retrieval date: \"Black Friday: 50% off your first 3 months.\""
+        ],
+        "trial": {
+          "text": "Enjoy full access to all Housecall Pro features on our MAX plan for 14 days, absolutely free—no credit card needed to start!",
+          "url": "https://www.housecallpro.com/pricing/",
+          "retrieved": "2026-11-28"
+        },
+        "pricing_history": {
+          "source": "Wayback Machine availability API (https://archive.org/wayback/available?url=<url>&timestamp=YYYYMMDD)",
+          "snapshots_found": [
+            {
+              "timestamp": "20241230022336",
+              "url": "http://web.archive.org/web/20241230022336/https://www.housecallpro.com/pricing/"
+            },
+            {
+              "timestamp": "20250613154258",
+              "url": "http://web.archive.org/web/20250613154258/https://www.housecallpro.com/pricing/"
+            },
+            {
+              "timestamp": "20260112203257",
+              "url": "http://web.archive.org/web/20260112203257/https://www.housecallpro.com/pricing/"
+            },
+            {
+              "timestamp": "20260604001813",
+              "url": "http://web.archive.org/web/20260604001813/https://www.housecallpro.com/pricing/"
+            },
+            {
+              "timestamp": "20261127151922",
+              "url": "http://web.archive.org/web/20261127151922/https://www.housecallpro.com/pricing/"
+            }
+          ],
+          "content_retrieved": false,
+          "note": "Snapshot URLs exist but web.archive.org could not be reached from this environment (Bash: TLS connection reset; WebFetch: domain refused), so archived prices were NOT verified. Fetch these snapshot URLs manually to build a dated price history."
+        }
+      },
+      "payments": {
+        "processor": "Housecall Pro Payments",
+        "card": "starts at 2.59% (\"Card processing rates as low as 2.59%\")",
+        "ach_bank": "1%",
+        "checks": "no fee to deposit checks via mobile app",
+        "payout_speed": "Typically 30 minutes for Instapay. Two business days for standard card payments.",
+        "instapay_fee": "unknown",
+        "quote": "There is no fee to deposit checks. A 1% fee is applied to bank payments, and card processing fees start at 2.59%.",
+        "source_url": "https://www.housecallpro.com/features/payments/",
+        "secondary_url": "https://www.housecallpro.com/pricing/",
+        "retrieved": "2026-11-28",
+        "consumer_financing_example": "a $1,200 purchase could cost $104.89 a month for 12 months, based on an 8.9% APR ... Offers range from 0-35.9% APR based on creditworthiness.",
+        "note": "Only the floor rate (\"starts at\", \"as low as\") is published; per-transaction fixed fee not stated."
+      },
+      "features": {
+        "scheduling_dispatch": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Scheduling & dispatch\""
+        },
+        "quoting_estimates": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Estimates & invoicing\""
+        },
+        "invoicing": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Estimates & invoicing\""
+        },
+        "online_payments": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Payments & consumer financing\"; card from 2.59%"
+        },
+        "consumer_financing": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Payments & consumer financing\""
+        },
+        "online_booking": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Online booking ... directly from Google or your website\""
+        },
+        "review_management": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Review management\""
+        },
+        "price_book": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Price book\""
+        },
+        "job_costing": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Basic: \"Job costing\""
+        },
+        "routing": {
+          "value": "Essentials+",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Essentials: \"Routes\"; MAX: \"Route optimization\""
+        },
+        "gps_tracking": {
+          "value": "Essentials+",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Essentials: \"Employee GPS tracking\"; VGPS/Dashcams listed as extra product"
+        },
+        "quickbooks_integration": {
+          "value": "Essentials+",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Essentials: \"QuickBooks Online sync\"; page JSON: \"QuickBooks online and desktop\""
+        },
+        "zapier_open_api": {
+          "value": "MAX",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "our MAX plan offers access to Zapier and our open API"
+        },
+        "service_plans_memberships": {
+          "value": "MAX",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "MAX: \"Recurring Service Plans\""
+        },
+        "crm_pipeline": {
+          "value": "addon",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "\"Pipeline\" listed under \"Get more done with Housecall Pro\""
+        },
+        "marketing_campaigns": {
+          "value": "addon",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "\"Campaigns\" listed as extra product; AI team page says \"Marketing AI ... included ... for all plans\""
+        },
+        "ai_assistant": {
+          "value": true,
+          "source": "https://www.housecallpro.com/features/ai-team/",
+          "evidence": "Marketing AI, CSR AI (chat), Analyst AI, Coach AI, and Help AI are always on and included in Housecall Pro for all plans"
+        },
+        "ai_call_answering": {
+          "value": "addon",
+          "source": "https://www.housecallpro.com/features/ai-team/",
+          "evidence": "CSR AI 24/7 call answering is a paid feature that can be enabled"
+        },
+        "phone_system": {
+          "value": "addon",
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "\"Voice\" listed as extra product"
+        },
+        "mobile_app": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "Free mobile app for iOS and Android; App available in English and Spanish"
+        },
+        "tap_to_pay": {
+          "value": true,
+          "source": "https://www.housecallpro.com/features/payments/",
+          "evidence": "Yes, you can accept contactless payment in the field with our Tap to Pay on Mobile feature."
+        },
+        "other_integrations": {
+          "value": true,
+          "source": "https://www.housecallpro.com/pricing/",
+          "evidence": "integrates with popular business tools such as QuickBooks, Google, and Thumbtack, among others"
+        }
+      },
+      "ratings": [
+        {
+          "platform": "Capterra",
+          "rating": 4.7,
+          "count": 2750,
+          "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+          "date": "2026-11-28",
+          "note": "JSON-LD aggregateRating"
+        },
+        {
+          "platform": "Apple App Store (US)",
+          "rating": 4.65,
+          "count": 32316,
+          "url": "https://apps.apple.com/us/app/housecall-pro-field-service/id692833651",
+          "date": "2026-11-28",
+          "note": "iTunes Search API averageUserRating 4.65209"
+        },
+        {
+          "platform": "Google Play (US)",
+          "rating": 4.53,
+          "count": 7045,
+          "url": "https://play.google.com/store/apps/details?id=housecall.pros",
+          "date": "2026-11-28",
+          "note": "JSON-LD ratingValue 4.5339"
+        },
+        {
+          "platform": "Vendor-reported",
+          "rating": 4.7,
+          "count": "2,700+ (Capterra)",
+          "url": "https://www.housecallpro.com/pricing/",
+          "date": "2026-11-28",
+          "note": "Footer: \"Housecall Pro is rated 4.7 stars for field service management software based on 2,700+ reviews on Capterra.com\""
+        },
+        {
+          "platform": "G2",
+          "rating": "unknown",
+          "count": "unknown",
+          "url": null,
+          "date": "2026-11-28",
+          "note": "G2 blocked (HTTP 403)"
+        }
+      ],
+      "review_sample": {
+        "platform": "Capterra",
+        "pages": [
+          "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+          "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/?page=2",
+          "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/?page=3",
+          "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/?page=4"
+        ],
+        "method": "Full-text reviews parsed from Capterra review listing pages 1-4 (default \"Most Helpful\" sort, as served without login on retrieval date). Locked/AI-summary reviews excluded. Keyword counts use simple case-insensitive regexes over the \"like best\" and \"dislike\" answers; they are approximate indicators, not sentiment scoring.",
+        "retrieved": "2026-11-28",
+        "reviews_in_sample": 99,
+        "reviews_by_year": {
+          "2016": 1,
+          "2017": 1,
+          "2019": 5,
+          "2020": 5,
+          "2021": 2,
+          "2022": 21,
+          "2023": 13,
+          "2024": 10,
+          "2025": 26,
+          "2026": 15
+        },
+        "keyword_mentions": {
+          "price/cost": {
+            "in_likes": 19,
+            "in_dislikes": 22
+          },
+          "support": {
+            "in_likes": 21,
+            "in_dislikes": 14
+          },
+          "bugs/glitches/slowness": {
+            "in_likes": 9,
+            "in_dislikes": 13
+          },
+          "ease of use": {
+            "in_likes": 42,
+            "in_dislikes": 6
+          },
+          "mobile app": {
+            "in_likes": 24,
+            "in_dislikes": 18
+          },
+          "reporting": {
+            "in_likes": 5,
+            "in_dislikes": 6
+          },
+          "customization": {
+            "in_likes": 5,
+            "in_dislikes": 12
+          },
+          "learning curve/complexity": {
+            "in_likes": 4,
+            "in_dislikes": 5
+          },
+          "QuickBooks/integrations": {
+            "in_likes": 9,
+            "in_dislikes": 9
+          }
+        }
+      },
+      "review_themes": [
+        {
+          "theme": "Easy to use for scheduling, invoicing and customer records",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "Housecall Pro is easy to use and helps streamline scheduling, invoicing, and customer management.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Easy to Use and Time-Saving",
+              "review_date": "September 24, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            },
+            {
+              "text": "The interface is easy to use, allowing service providers to manage schedules and customer info efficiently.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Efficient and Reliable App for Service Professionals",
+              "review_date": "November 28, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "The scheduling feature is very intuitive and makes managing jobs and technicians straightforward and efficient.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "“Efficient Scheduling and Invoicing with Room for Improvement”",
+              "review_date": "April 14, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Invoicing and payments in one place",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "What I liked most about Housecall Pro is how seamlessly it handles scheduling, invoicing, and payments all in one place.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "“Efficient Scheduling and Invoicing with Room for Improvement”",
+              "review_date": "April 14, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "I love the way that you can process payments easily through the app.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Housecall Pro for the Pros!",
+              "review_date": "January 16, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "It is so easy to do invoicing and to schedule payments.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Housecall Pro is top of the line!",
+              "review_date": "June 4, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Paid add-ons and price creep",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "Most \"features\" are an additional cost, which should be included in the standard pricing.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Save yourself a headache and don't do it!",
+              "review_date": "September 2, 2026",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Their prices are a little bit to high compared to other softwares and they charge for every extra thing on top of that",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Did not work for us ",
+              "review_date": "October 8, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            },
+            {
+              "text": "Some features can take a little time to learn, and the pricing can feel high for smaller businesses.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Easy to Use and Time-Saving",
+              "review_date": "September 24, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Customer support is inconsistent",
+          "sentiment": "mixed",
+          "quotes": [
+            {
+              "text": "Hard to reach anyone for customer service questions.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Highly Recommend",
+              "review_date": "September 30, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "The customer support is almost non-existent.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Save yourself a headache and don't do it!",
+              "review_date": "September 2, 2026",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Their customer service is great and timely as well as being a good value for the cost.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Best Service Scheduling Software",
+              "review_date": "July 31, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Lag, bugs and QuickBooks sync glitches",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "One of the main drawbacks of Housecall Pro is the occasional system lag and bugs, especially when managing multiple jobs or making updates in real time.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "“Efficient Scheduling and Invoicing with Room for Improvement”",
+              "review_date": "April 14, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "What I liked least is that the integration with Quickbooks glitches at times and you have to manually push the invoices to QBO.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "HouseCall Pro",
+              "review_date": "August 9, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Their phone system (Voice) has too many glitches, bugs, and malfunctions to list.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Save yourself a headache and don't do it!",
+              "review_date": "September 2, 2026",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Limited workflow and reporting customization",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "I would also like more flexibility when customizing certain workflows.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Keeps client information organized",
+              "review_date": "September 9, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            },
+            {
+              "text": "You cannot color customize the schedule or change the workflow.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "Save yourself a headache and don't do it!",
+              "review_date": "September 2, 2026",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Additionally, some features—particularly around reporting and customization—feel somewhat limited and could be more flexible to better suit different business needs.",
+              "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+              "platform": "Capterra",
+              "review_title": "“Efficient Scheduling and Invoicing with Room for Improvement”",
+              "review_date": "April 14, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        }
+      ],
+      "recent_moves": [
+        {
+          "date": "2026-06-15",
+          "event": "Appointed Stan Chia (ex-CEO of Vivid Seats, ex-COO Grubhub) as CEO; Michael Beaudoin becomes Chairman.",
+          "type": "leadership",
+          "url": "https://www.housecallpro.com/resources/housecall-pro-names-new-ceo-stan-chia/"
+        },
+        {
+          "date": "2026-07-24",
+          "event": "Launched HVAC, Plumbing and Electrical packages, its \"first industry-specific software packages\", incl. mechanical KPI dashboard, membership plans on jobs/estimates, AI-driven price book benchmarks, credit card surcharging; \"Available in multiple pricing tiers\" (prices not stated).",
+          "type": "product/packaging",
+          "url": "https://www.housecallpro.com/resources/trade-specific-software-hvac-plumbing-electrical/"
+        },
+        {
+          "date": "2026-10-28",
+          "event": "Named Anan Kashyap (ex-Hippocratic AI CFO, ex-Xero Deputy CFO) as CFO \"to support next phase of growth\".",
+          "type": "leadership",
+          "url": "https://www.housecallpro.com/resources/housecall-pro-new-cfo-anan-kashyap/"
+        },
+        {
+          "date": "2026-11-04",
+          "event": "Announced integration with AI Mode in Google Search: all users eligible \"at no additional cost\", \"no associated lead fees or bidding\"; \"coming soon to eligible US customers\".",
+          "type": "AI/distribution",
+          "url": "https://www.housecallpro.com/resources/housecall-pro-google-ai-mode-integration/"
+        },
+        {
+          "date": "2026 (undated on page)",
+          "event": "AI Team: Marketing AI, CSR AI (chat), Analyst AI, Coach AI and Help AI included on all plans; CSR AI 24/7 call answering paid.",
+          "type": "AI packaging",
+          "url": "https://www.housecallpro.com/features/ai-team/"
+        }
+      ]
+    },
+    {
+      "name": "ServiceTitan",
+      "website": "https://www.servicetitan.com/",
+      "company_facts": [
+        {
+          "fact": "Public company",
+          "value": "Nasdaq: TTAN",
+          "date": "2026-10-06",
+          "url": "https://www.servicetitan.com/press/servicetitan-announcing-new-and-expanded-capabilities-at-pantheon-2026"
+        },
+        {
+          "fact": "Users claimed",
+          "value": "\"Trusted by more than 100,000 service professionals\"",
+          "date": "2026-11-28",
+          "url": "https://www.servicetitan.com/"
+        },
+        {
+          "fact": "Q2 FY2027 (qtr ended Jul 31, 2026) results",
+          "value": "Total revenue $292.8M (+21% YoY); platform revenue $284.5M (+22%); GTV $26.8B (+17%); net dollar retention > 110%; FY2027 revenue outlook $1,139-$1,144M",
+          "date": "2026-09-08",
+          "url": "https://finviz.com/news/389815/servicetitan-announces-fiscal-second-quarter-financial-results",
+          "note": "Copy of the company press release hosted by finviz; official IR site (investors.servicetitan.com / servicetitan.gcs-web.com) returned 403."
+        }
+      ],
+      "positioning": {
+        "text": "AI software for commercial and residential trades",
+        "url": "https://www.servicetitan.com/",
+        "retrieved": "2026-11-28",
+        "secondary": [
+          {
+            "text": "The #1 software for commercial and residential trades",
+            "url": "https://www.servicetitan.com/"
+          },
+          {
+            "text": "The agentic OS for the trades",
+            "url": "https://www.servicetitan.com/pricing"
+          },
+          {
+            "text": "ServiceTitan is AI for the trades — a purpose-built agentic operating system designed to automate the workflows that run a contracting business",
+            "url": "https://www.servicetitan.com/press/servicetitan-report-finds-contractors-shifting-focus-from-ai-adoption-to-implementation-and-productivity"
+          }
+        ]
+      },
+      "segments": {
+        "summary": "Upmarket: residential and commercial contractors, construction, enterprise, private-equity roll-ups and franchises; demo-led sales. Less targeted at solo operators than Jobber/HCP (inference from positioning and sales motion, not a stated minimum).",
+        "evidence": [
+          {
+            "text": "Navigation segments: Residential, Service & Replacement, Construction, Enterprise, Private Equity, Franchise",
+            "url": "https://www.servicetitan.com/pricing",
+            "type": "summary of page"
+          },
+          {
+            "text": "Demo form annual-revenue options range from \"<$250K\" to \"$100M+\"",
+            "url": "https://www.servicetitan.com/pricing",
+            "type": "summary of page source"
+          },
+          {
+            "text": "All packages are now available for in-home Residential customers; Max pilots are actively launching for other business types.",
+            "url": "https://www.servicetitan.com/pricing"
+          }
+        ],
+        "size_band": "small-to-enterprise; minimum size not published"
+      },
+      "pricing": {
+        "tiers": [
+          {
+            "name": "Core",
+            "price_monthly_usd": "contact sales",
+            "price_annual_monthly_usd": "contact sales",
+            "basis": "not published (meta description says \"per-technician pricing\")",
+            "includes": [
+              "Scheduling, dispatching, call booking, invoicing, pricebook, reporting, mobile estimates, configurable payroll, commission tracking, and customizable memberships"
+            ],
+            "source_url": "https://www.servicetitan.com/pricing",
+            "quote": "Core Platform: Scheduling, dispatching, call booking, invoicing, pricebook, reporting, mobile estimates, configurable payroll, commission tracking, and customizable memberships."
+          },
+          {
+            "name": "Demand AI",
+            "price_monthly_usd": "contact sales",
+            "price_annual_monthly_usd": "contact sales",
+            "basis": "not published",
+            "includes": [
+              "AI targeting + spend allocation, campaign automation, online scheduling, voice + SMS agents, and smart dispatching"
+            ],
+            "source_url": "https://www.servicetitan.com/pricing",
+            "quote": "Demand Automation: AI targeting + spend allocation, campaign automation, online scheduling, voice + SMS agents, and smart dispatching."
+          },
+          {
+            "name": "Field AI",
+            "price_monthly_usd": "contact sales",
+            "price_annual_monthly_usd": "contact sales",
+            "basis": "not published",
+            "includes": [
+              "AI sales coaching, equipment intelligence, AI estimates and presentations, multi-modal job assistance, and AI job prep"
+            ],
+            "source_url": "https://www.servicetitan.com/pricing",
+            "quote": "Field Automations: AI sales coaching, equipment intelligence, AI estimates and presentations, multi-modal job assistance, and AI job prep."
+          },
+          {
+            "name": "MAX",
+            "price_monthly_usd": "contact sales",
+            "price_annual_monthly_usd": "contact sales",
+            "basis": "not published",
+            "includes": [
+              "Office Automation: AI payments collections, AP approvals, and advanced business owner analytics (plus the other packages per press materials: \"fully loaded version\")"
+            ],
+            "source_url": "https://www.servicetitan.com/pricing",
+            "quote": "Office Automation: AI payments collections, AP approvals, and advanced business owner analytics."
+          }
+        ],
+        "per_user_addon": {
+          "text": "unknown (not published)",
+          "url": "https://www.servicetitan.com/pricing"
+        },
+        "notes": [
+          "Pricing page shows packages Core / Demand AI / Field AI / MAX with \"Get Demo\" CTA and no list prices.",
+          "The page's own meta description still reads: \"Compare ServiceTitan packages (Starter, Essentials, and The Works) with per-technician pricing built to fit your business. Request pricing for your team.\" — evidence that the package line-up changed from Starter/Essentials/The Works to the AI-tiered packages.",
+          "Separately sold \"Pro\" products listed in navigation: AI Virtual Agent, Marketing Pro, Contact Center Pro, Pricebook Pro, Fleet Pro, Scheduling Pro, Dispatch Pro, Field Pro (formerly Sales Pro).",
+          "Capterra lists ServiceTitan as \"Contact vendor for pricing\", \"Free trial not available\" (https://www.capterra.com/p/150053/ServiceTitan/)."
+        ],
+        "trial": {
+          "text": "No free trial advertised; pricing page CTA is \"Get Demo\". Capterra: \"Free trial not available\".",
+          "url": "https://www.servicetitan.com/pricing",
+          "retrieved": "2026-11-28"
+        },
+        "pricing_history": {
+          "source": "Wayback Machine availability API (https://archive.org/wayback/available?url=<url>&timestamp=YYYYMMDD)",
+          "snapshots_found": [
+            {
+              "timestamp": "20250108125014",
+              "url": "http://web.archive.org/web/20250108125014/https://www.servicetitan.com/pricing"
+            },
+            {
+              "timestamp": "20250523024800",
+              "url": "http://web.archive.org/web/20250523024800/https://www.servicetitan.com/pricing"
+            },
+            {
+              "timestamp": "20251228025622",
+              "url": "http://web.archive.org/web/20251228025622/https://www.servicetitan.com/pricing"
+            },
+            {
+              "timestamp": "20260521044334",
+              "url": "http://web.archive.org/web/20260521044334/https://www.servicetitan.com/pricing"
+            },
+            {
+              "timestamp": "20261031075101",
+              "url": "http://web.archive.org/web/20261031075101/https://www.servicetitan.com/pricing"
+            }
+          ],
+          "content_retrieved": false,
+          "note": "Snapshot URLs exist but web.archive.org could not be reached from this environment (Bash: TLS connection reset; WebFetch: domain refused), so archived prices were NOT verified. Fetch these snapshot URLs manually to build a dated price history."
+        }
+      },
+      "payments": {
+        "processor": "ServiceTitan Payments",
+        "rates": "not published",
+        "quote": "Payment processing fees vary based on the payment method, transaction type, and your specific agreement with ServiceTitan Payments.",
+        "source_url": "https://www.servicetitan.com/features/payments",
+        "retrieved": "2026-11-28"
+      },
+      "features": {
+        "scheduling_dispatch": {
+          "value": true,
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Core: \"Scheduling, dispatching, call booking\""
+        },
+        "quoting_estimates": {
+          "value": true,
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Core: \"mobile estimates\"; Field AI: \"AI estimates and presentations\""
+        },
+        "invoicing": {
+          "value": true,
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Core: \"invoicing\""
+        },
+        "online_payments": {
+          "value": true,
+          "source": "https://www.servicetitan.com/features/payments",
+          "evidence": "ServiceTitan Payments; rates not published"
+        },
+        "consumer_financing": {
+          "value": true,
+          "source": "https://www.servicetitan.com/press/servicetitan-announcing-new-and-expanded-capabilities-at-pantheon-2026",
+          "evidence": "\"Integrated Financing\" in navigation; Financing Preapprovals with GreenSky and Synchrony announced Oct 6, 2026"
+        },
+        "online_booking": {
+          "value": "package: Demand AI",
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Demand Automation includes \"online scheduling\""
+        },
+        "price_book": {
+          "value": true,
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Core: \"pricebook\"; Pricebook Pro sold separately"
+        },
+        "service_plans_memberships": {
+          "value": true,
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Core: \"customizable memberships\""
+        },
+        "payroll_commissions": {
+          "value": true,
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Core: \"configurable payroll, commission tracking\""
+        },
+        "marketing_campaigns": {
+          "value": "package/addon",
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Demand AI: \"campaign automation\"; Marketing Pro listed as separate Pro product"
+        },
+        "ai_call_answering": {
+          "value": "package/addon",
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "Demand AI: \"voice + SMS agents\"; \"AI Virtual Agent\" listed as Pro product"
+        },
+        "ai_assistant_agent": {
+          "value": true,
+          "source": "https://www.servicetitan.com/press/servicetitan-announcing-new-and-expanded-capabilities-at-pantheon-2026",
+          "evidence": "Atlas (AI assistant) and Max \"Agentic Operating System\""
+        },
+        "quickbooks_integration": {
+          "value": true,
+          "source": "https://www.servicetitan.com/features/accounting/integrations",
+          "evidence": "Accounting integrations page lists QuickBooks Online and QuickBooks Desktop (also Sage Intacct, Viewpoint Vista/Spectrum, Sage 50)"
+        },
+        "other_integrations": {
+          "value": true,
+          "source": "https://www.servicetitan.com/",
+          "evidence": "ServiceTitan has over 70+ pre-built integrations"
+        },
+        "mobile_app": {
+          "value": true,
+          "source": "https://apps.apple.com/us/app/servicetitan-field/id1629928933",
+          "evidence": "ServiceTitan Field (technician app) and ServiceTitan Mobile on iOS/Android"
+        },
+        "fleet_gps": {
+          "value": "addon",
+          "source": "https://www.servicetitan.com/pricing",
+          "evidence": "\"Fleet Pro\" listed as Pro product"
+        }
+      },
+      "ratings": [
+        {
+          "platform": "Capterra",
+          "rating": 4.3,
+          "count": 347,
+          "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+          "date": "2026-11-28",
+          "note": "JSON-LD aggregateRating"
+        },
+        {
+          "platform": "Apple App Store (US) - ServiceTitan Field",
+          "rating": 3.49,
+          "count": 5836,
+          "url": "https://apps.apple.com/us/app/servicetitan-field/id1629928933",
+          "date": "2026-11-28",
+          "note": "iTunes Search API 3.48766"
+        },
+        {
+          "platform": "Apple App Store (US) - ServiceTitan Mobile",
+          "rating": 2.94,
+          "count": 1670,
+          "url": "https://apps.apple.com/us/app/servicetitan-mobile/id1037989976",
+          "date": "2026-11-28",
+          "note": "iTunes Search API 2.94251"
+        },
+        {
+          "platform": "Google Play (US) - ServiceTitan Mobile",
+          "rating": 2.45,
+          "count": 1049,
+          "url": "https://play.google.com/store/apps/details?id=com.servicetitan.mobile",
+          "date": "2026-11-28",
+          "note": "JSON-LD; ServiceTitan Field Android listing not located"
+        },
+        {
+          "platform": "Vendor-reported",
+          "rating": 4.5,
+          "count": "679 (SoftwareAdvice and Capterra)",
+          "url": "https://www.servicetitan.com/pricing",
+          "date": "2026-11-28",
+          "note": "Pricing page: \"4.5 out of 5 Based on 679 reviews on SoftwareAdvice and Capterra\""
+        },
+        {
+          "platform": "G2",
+          "rating": "unknown",
+          "count": "unknown",
+          "url": null,
+          "date": "2026-11-28",
+          "note": "G2 blocked (HTTP 403)"
+        }
+      ],
+      "review_sample": {
+        "platform": "Capterra",
+        "pages": [
+          "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+          "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=2",
+          "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=3",
+          "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=4"
+        ],
+        "method": "Full-text reviews parsed from Capterra review listing pages 1-4 (default \"Most Helpful\" sort, as served without login on retrieval date). Locked/AI-summary reviews excluded. Keyword counts use simple case-insensitive regexes over the \"like best\" and \"dislike\" answers; they are approximate indicators, not sentiment scoring.",
+        "retrieved": "2026-11-28",
+        "reviews_in_sample": 97,
+        "reviews_by_year": {
+          "2023": 1,
+          "2024": 30,
+          "2025": 26,
+          "2026": 40
+        },
+        "keyword_mentions": {
+          "price/cost": {
+            "in_likes": 8,
+            "in_dislikes": 22
+          },
+          "support": {
+            "in_likes": 21,
+            "in_dislikes": 27
+          },
+          "bugs/glitches/slowness": {
+            "in_likes": 4,
+            "in_dislikes": 15
+          },
+          "ease of use": {
+            "in_likes": 20,
+            "in_dislikes": 8
+          },
+          "mobile app": {
+            "in_likes": 5,
+            "in_dislikes": 5
+          },
+          "reporting": {
+            "in_likes": 16,
+            "in_dislikes": 10
+          },
+          "customization": {
+            "in_likes": 2,
+            "in_dislikes": 5
+          },
+          "learning curve/complexity": {
+            "in_likes": 3,
+            "in_dislikes": 16
+          },
+          "QuickBooks/integrations": {
+            "in_likes": 5,
+            "in_dislikes": 6
+          }
+        }
+      },
+      "review_themes": [
+        {
+          "theme": "Comprehensive all-in-one platform",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "ServiceTitan is a beast in that it encompasses everything you could need for your business - customer communication, invoicing, inventory, scheduling, etc.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Very powerful software!",
+              "review_date": "June 29, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "I use ServiceTitan for everything from taking the phone call to creating the job to dispatching my techs to accepting payments and batching over to QBO.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "The Titan of Service, ServiceTitan",
+              "review_date": "February 27, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Scheduling, dispatching, invoicing, customer management, reporting, and technician tracking are all integrated and easy to use.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Comprehensive Field Service Management Platform for Growing Businesses",
+              "review_date": "September 9, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Deep reporting and KPIs",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "It gives you all the bells and whistles you need while also executing good reports and controls.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Cadillac of Field Software",
+              "review_date": "September 21, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Data Insights: ServiceTitan provides extensive reporting capabilities, allowing us to analyze call center metrics in real-time.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Best Decision We Made!",
+              "review_date": "March 24, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Their reports also help to keep me updated on unsold estimates and sales for my techs.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "The Titan of Service, ServiceTitan",
+              "review_date": "February 27, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "High price",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "The price is extremely high and the training support is absolutely horrible.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Good system but horrible training",
+              "review_date": "August 5, 2026",
+              "review_rating": 3.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Customer service is a main issue along with the high prices.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Gets the job done, but at a cost.",
+              "review_date": "June 17, 2026",
+              "review_rating": 3.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "ServiceTitan has numerous bugs and system flaws, making it making it not worth five times the cost of Housecall Pro.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Not worth the money and headaches",
+              "review_date": "March 10, 2026",
+              "review_rating": 2.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Steep learning curve and hard onboarding",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "There are so many moving parts that it can feel overwhelming in the beginning, especially when you’re still learning how your company specifically operates within the system.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "SERVICE TITAN",
+              "review_date": "May 18, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "I found onboarding to be challenging and wish I would have known more about what to expect",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "[sensitive content hidden] is the GOAT :)",
+              "review_date": "March 3, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Onboarding and technical support leave much to be desired.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Could be better, definitely could be worse",
+              "review_date": "May 9, 2025",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Support quality drops after the sale",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "After the initial wooing period was over, the customer service has been non existent.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Overpriced for Small Businesses: Vague Billing, Poor Support, and Auto-Renewal Dispute",
+              "review_date": "November 6, 2026",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "The support team struggles with minimally complex tasks, often requiring me to troubleshoot and explain the underlying problems.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Not worth the money and headaches",
+              "review_date": "March 10, 2026",
+              "review_rating": 2.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Them lying to us about the ability to cancel.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "If you don't like it for any reason the only way to get out is pay roughly 22k.",
+              "review_date": "July 12, 2026",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Bugs after releases / lag",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "When there is a new software release, there tend to be a lot of bugs and issues that follow it - both in the office and on the mobile app.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "Very powerful software!",
+              "review_date": "June 29, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "The biggest issue I have with ST is that some of thier features are very laggy, and are not able to be changed.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+              "platform": "Capterra",
+              "review_title": "ST- Honest review",
+              "review_date": "October 7, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "Sometimes, updates get sent through and some features on the program start to glitch.",
+              "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=3",
+              "platform": "Capterra",
+              "review_title": "Service Titan Review",
+              "review_date": "May 14, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            }
+          ]
+        }
+      ],
+      "recent_moves": [
+        {
+          "date": "2026-06-24",
+          "event": "Released Max performance data; \"Locations on Max more than doubled in ServiceTitan’s first fiscal quarter ended April 30, 2026\"; Max then in limited release.",
+          "type": "AI launch",
+          "url": "https://www.servicetitan.com/press/servicetitans-max-drives-ai-powered-growth-for-contractors"
+        },
+        {
+          "date": "2026-09-08",
+          "event": "Q2 FY2027 results: revenue $292.8M (+21%), GTV $26.8B (+17%); expects \"over 700 enrolled Max locations\" by fiscal year-end; Rikus Pretorius named next CRO.",
+          "type": "financials",
+          "url": "https://finviz.com/news/389815/servicetitan-announces-fiscal-second-quarter-financial-results"
+        },
+        {
+          "date": "2026-09-30",
+          "event": "Strategic partnership with Ramp for AI-powered financial workflows (headline verified).",
+          "type": "partnership",
+          "url": "https://www.servicetitan.com/press/servicetitan-announces-strategic-partnership-with-ramp-to-automate-financial-workflows-for-contractors-with-ai-powered-tools"
+        },
+        {
+          "date": "2026-10-06",
+          "event": "Pantheon 2026: Max made available to every residential in-home contractor; limited Max pilot for commercial and roofing; launched Atlas mobile app and Homh consumer demand platform that works with ChatGPT, Gemini and Claude.",
+          "type": "AI launch / packaging",
+          "url": "https://www.servicetitan.com/press/servicetitan-announcing-new-and-expanded-capabilities-at-pantheon-2026"
+        },
+        {
+          "date": "2026-10-13",
+          "event": "Launched ServiceTitan for Property Care (enterprise pest control, lawn care, pool & spa) (headline/teaser verified).",
+          "type": "market expansion",
+          "url": "https://www.servicetitan.com/press/servicetitan-expands-into-enterprise-pest-control-lawn-care-and-pool-spa-markets"
+        },
+        {
+          "date": "before 2026-11-28 (exact date unknown)",
+          "event": "Pricing page re-packaged into Core / Demand AI / Field AI / MAX; meta description still references former Starter / Essentials / The Works packages.",
+          "type": "pricing/packaging change",
+          "url": "https://www.servicetitan.com/pricing"
+        }
+      ]
+    },
+    {
+      "name": "Workiz",
+      "website": "https://www.workiz.com/",
+      "company_facts": [
+        {
+          "fact": "Users claimed",
+          "value": "\"Trusted by 120K+ home service pros in US and Canada\"; llms.txt: \"Trusted by 120,000+ field service pros and 5,000+ businesses across the U.S. and Canada.\"",
+          "date": "2026-11-28",
+          "url": "https://www.workiz.com/llms.txt"
+        },
+        {
+          "fact": "Funding (historic)",
+          "value": "Press page lists \"Workiz Raises $40 Million Series C\" (Nov 17, 2021)",
+          "date": "2021-11-17",
+          "url": "https://www.workiz.com/press/"
+        },
+        {
+          "fact": "Offices",
+          "value": "San Diego, CA and Austin, TX (llms.txt)",
+          "date": "2026-11-28",
+          "url": "https://www.workiz.com/llms.txt"
+        }
+      ],
+      "positioning": {
+        "text": "AI growth engine for home service businesses",
+        "url": "https://www.workiz.com/",
+        "retrieved": "2026-11-28",
+        "secondary": [
+          {
+            "text": "Your team handles the work. Workiz handles the calls, fills the board, sends the invoices, and collects the payments. AI and communication, built in at every step.",
+            "url": "https://www.workiz.com/"
+          },
+          {
+            "text": "Finally, a field service software that’s easy, powerful & fairly priced",
+            "url": "https://www.workiz.com/pricing-plans/"
+          }
+        ]
+      },
+      "segments": {
+        "summary": "US/Canada home service trades with a call-heavy workflow (HVAC, plumbing, electrical, garage door, locksmith, appliance repair, junk removal); plans framed for growing teams through multi-location/franchise.",
+        "evidence": [
+          {
+            "text": "Best for — Standard: Growing teams; Pro: Mid size team; Ultimate: Multi-location larger team & franchises",
+            "url": "https://www.workiz.com/pricing-plans/",
+            "type": "table rows"
+          },
+          {
+            "text": "Workiz is built for field service businesses of every size",
+            "url": "https://www.workiz.com/pricing-plans/"
+          }
+        ],
+        "size_band": "small to mid-size; multi-location/franchise on top tier"
+      },
+      "pricing": {
+        "tiers": [
+          {
+            "name": "Standard",
+            "price_monthly_usd": "contact sales (\"Request pricing\")",
+            "price_annual_monthly_usd": "contact sales (\"Request pricing\")",
+            "basis": "not published on page",
+            "includes": [
+              "Scheduling, invoices, jobs & estimates",
+              "Total of 5 Automations",
+              "Online payments",
+              "Service areas",
+              "Built-in reports",
+              "Client management",
+              "Custom fields",
+              "Subcontractors management",
+              "Quickbooks integration"
+            ],
+            "source_url": "https://www.workiz.com/pricing-plans/",
+            "quote": "Core tools to keep jobs moving and cash coming in. ... Request pricing"
+          },
+          {
+            "name": "Pro",
+            "price_monthly_usd": "contact sales (\"Request pricing\")",
+            "price_annual_monthly_usd": "contact sales (\"Request pricing\")",
+            "basis": "not published on page",
+            "includes": [
+              "Everything in Standard",
+              "Performance pay",
+              "A total of 10 Automations",
+              "Genius leads",
+              "Genius scheduling",
+              "Custom reports"
+            ],
+            "source_url": "https://www.workiz.com/pricing-plans/",
+            "quote": "The step up – AI tools and stronger automations. ... Request pricing"
+          },
+          {
+            "name": "Ultimate",
+            "price_monthly_usd": "contact sales (\"Request pricing\")",
+            "price_annual_monthly_usd": "contact sales (\"Request pricing\")",
+            "basis": "not published on page",
+            "includes": [
+              "Everything in Pro",
+              "Service plans",
+              "A total of 30 Automations",
+              "Sales proposals",
+              "Inventory management",
+              "Flat rate",
+              "Checklists",
+              "Multi-day jobs",
+              "Franchise management",
+              "Open API",
+              "Equipment tracking",
+              "Purchase orders"
+            ],
+            "source_url": "https://www.workiz.com/pricing-plans/",
+            "quote": "Profit more from your existing team and grow more efficiently. ... Request pricing"
+          }
+        ],
+        "per_user_addon": {
+          "text": "unknown (not published)",
+          "url": "https://www.workiz.com/pricing-plans/"
+        },
+        "paid_addons": [
+          {
+            "name": "Genius Phone",
+            "price": "unknown",
+            "quote": "Genius Phone ( sold separately )",
+            "url": "https://www.workiz.com/pricing-plans/"
+          },
+          {
+            "name": "Genius Answering (AI answering)",
+            "price": "unknown",
+            "quote": "Genius Answering ( sold separately )",
+            "url": "https://www.workiz.com/pricing-plans/"
+          },
+          {
+            "name": "Genius Marketing",
+            "price": "unknown",
+            "quote": "Genius Marketing ( sold separately )",
+            "url": "https://www.workiz.com/pricing-plans/"
+          }
+        ],
+        "notes": [
+          "Pricing page shows \"Request pricing\" for all three plans (no list prices).",
+          "CONFLICT: the vendor's own llms.txt (retrieved same day) states \"Standard ($275/mo annual, 5 users), Pro ($325/mo annual, 5 users, adds AI tools), Ultimate (custom). ... Communications (phone system) and Workiz Pay sold separately as add-ons.\" (https://www.workiz.com/llms.txt). Treat as a possibly stale vendor statement, not current list price.",
+          "Annual discount: \"By choosing an annual plan, you can save $400+\".",
+          "Promotion on retrieval date: \"New customers only. 90% off your Workiz plan subscription fee for the first 3 months of a 12‑month plan; standard price applies from month 4. Excludes add‑ons, usage fees and taxes. Applied by your sales rep when you subscribe by Nov 30, 2026, 11:59 pm PT.\"",
+          "Capterra product page: \"Starting price Contact vendor for pricing\", \"Free trial available\" (https://www.capterra.com/p/147525/Workiz/)."
+        ],
+        "trial": {
+          "text": "Workiz offers a 7 days free trial that allows you to explore all the features of the platform without any commitment. ... No credit card is required for the trial period",
+          "url": "https://www.workiz.com/pricing-plans/",
+          "retrieved": "2026-11-28"
+        },
+        "pricing_history": {
+          "source": "Wayback Machine availability API (https://archive.org/wayback/available?url=<url>&timestamp=YYYYMMDD)",
+          "snapshots_found": [
+            {
+              "timestamp": "20240521033920",
+              "url": "http://web.archive.org/web/20240521033920/https://www.workiz.com/pricing-plans/"
+            },
+            {
+              "timestamp": "20250523024805",
+              "url": "http://web.archive.org/web/20250523024805/https://www.workiz.com/pricing-plans"
+            },
+            {
+              "timestamp": "20260326133826",
+              "url": "http://web.archive.org/web/20260326133826/https://www.workiz.com/pricing-plans/"
+            },
+            {
+              "timestamp": "20260611222652",
+              "url": "http://web.archive.org/web/20260611222652/https://www.workiz.com/pricing-plans/"
+            },
+            {
+              "timestamp": "20261107143714",
+              "url": "http://web.archive.org/web/20261107143714/https://www.workiz.com/pricing-plans/"
+            }
+          ],
+          "content_retrieved": false,
+          "note": "Snapshot URLs exist but web.archive.org could not be reached from this environment (Bash: TLS connection reset; WebFetch: domain refused), so archived prices were NOT verified. Fetch these snapshot URLs manually to build a dated price history."
+        }
+      },
+      "payments": {
+        "processor": "Workiz Pay",
+        "rates": "not published on pages fetched",
+        "methods": "They can pay instantly using credit cards, debit cards, digital wallets, ACH, or various consumer financing options—no account setup or login required.",
+        "source_url": "https://www.workiz.com/features/online-payments/",
+        "retrieved": "2026-11-28",
+        "note": "Pricing matrix marks Online payments, Estimate deposits, Consumer financing, Card readers*, Workiz Charge Card and Tap to pay as included on all plans; llms.txt says Workiz Pay is \"sold separately as add-ons\". Rates unknown."
+      },
+      "features": {
+        "scheduling_dispatch": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Standard: \"Scheduling, invoices, jobs & estimates\""
+        },
+        "quoting_estimates": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Estimates: Unlimited on all plans"
+        },
+        "invoicing": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Invoices: Unlimited on all plans"
+        },
+        "online_payments": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Workiz Pay — Online payments — included all plans"
+        },
+        "consumer_financing": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Workiz Pay — Consumer financing — included all plans"
+        },
+        "tap_to_pay": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Workiz Pay — Tap to pay — included all plans"
+        },
+        "online_booking": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Online Booking with optional checkout — included all plans"
+        },
+        "client_portal": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Client portal — included all plans"
+        },
+        "price_book": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Price book — included all plans; Flat rate Ultimate only"
+        },
+        "mobile_app": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Mobile application — included all plans"
+        },
+        "quickbooks_integration": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "QuickBooks online sync — included all plans"
+        },
+        "zapier_open_api": {
+          "value": "Ultimate",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Open API and Zapier integration — Ultimate only"
+        },
+        "phone_system_two_way_sms": {
+          "value": "addon",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Genius Phone (sold separately): integrated phone system, 2-way texting, call masking, ad tracking"
+        },
+        "ai_call_answering": {
+          "value": "addon",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Genius Answering (sold separately): answers calls and inbox messages; English, Spanish & French"
+        },
+        "marketing_campaigns": {
+          "value": "addon",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Genius Marketing (sold separately): blast/automated campaigns, Reputation Manager"
+        },
+        "ai_lead_scheduling": {
+          "value": "Pro+",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Genius Leads and Genius Scheduling — Pro and Ultimate"
+        },
+        "fleet_gps": {
+          "value": true,
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Fleet tracking and Team location tracking — included all plans"
+        },
+        "service_plans_memberships": {
+          "value": "Ultimate",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Service plans — Ultimate only"
+        },
+        "inventory": {
+          "value": "Ultimate",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Inventory management — Ultimate only"
+        },
+        "custom_reports": {
+          "value": "Pro+",
+          "source": "https://www.workiz.com/pricing-plans/",
+          "evidence": "Custom reports — Pro and Ultimate"
+        }
+      },
+      "ratings": [
+        {
+          "platform": "Capterra",
+          "rating": 4.4,
+          "count": 222,
+          "url": "https://www.capterra.com/p/147525/Workiz/reviews/",
+          "date": "2026-11-28",
+          "note": "JSON-LD aggregateRating"
+        },
+        {
+          "platform": "Apple App Store (US)",
+          "rating": 4.58,
+          "count": 2229,
+          "url": "https://apps.apple.com/us/app/workiz-field-service-software/id1469769810",
+          "date": "2026-11-28",
+          "note": "iTunes Search API 4.57873 (seller Send A Job Inc)"
+        },
+        {
+          "platform": "Google Play (US)",
+          "rating": 2.64,
+          "count": 428,
+          "url": "https://play.google.com/store/apps/details?id=com.workiz",
+          "date": "2026-11-28",
+          "note": "JSON-LD ratingValue 2.64 (developer Workiz Inc)"
+        },
+        {
+          "platform": "G2",
+          "rating": "unknown",
+          "count": "unknown",
+          "url": null,
+          "date": "2026-11-28",
+          "note": "G2 blocked (HTTP 403)"
+        }
+      ],
+      "review_sample": {
+        "platform": "Capterra",
+        "pages": [
+          "https://www.capterra.com/p/147525/Workiz/reviews/",
+          "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+          "https://www.capterra.com/p/147525/Workiz/reviews/?page=3",
+          "https://www.capterra.com/p/147525/Workiz/reviews/?page=4"
+        ],
+        "method": "Full-text reviews parsed from Capterra review listing pages 1-4 (default \"Most Helpful\" sort, as served without login on retrieval date). Locked/AI-summary reviews excluded. Keyword counts use simple case-insensitive regexes over the \"like best\" and \"dislike\" answers; they are approximate indicators, not sentiment scoring.",
+        "retrieved": "2026-11-28",
+        "reviews_in_sample": 98,
+        "reviews_by_year": {
+          "2017": 1,
+          "2018": 2,
+          "2019": 6,
+          "2020": 17,
+          "2021": 33,
+          "2022": 11,
+          "2023": 9,
+          "2024": 9,
+          "2025": 8,
+          "2026": 2
+        },
+        "keyword_mentions": {
+          "price/cost": {
+            "in_likes": 7,
+            "in_dislikes": 19
+          },
+          "support": {
+            "in_likes": 6,
+            "in_dislikes": 17
+          },
+          "bugs/glitches/slowness": {
+            "in_likes": 4,
+            "in_dislikes": 24
+          },
+          "ease of use": {
+            "in_likes": 47,
+            "in_dislikes": 2
+          },
+          "mobile app": {
+            "in_likes": 15,
+            "in_dislikes": 24
+          },
+          "reporting": {
+            "in_likes": 8,
+            "in_dislikes": 8
+          },
+          "customization": {
+            "in_likes": 7,
+            "in_dislikes": 1
+          },
+          "learning curve/complexity": {
+            "in_likes": 5,
+            "in_dislikes": 1
+          },
+          "QuickBooks/integrations": {
+            "in_likes": 9,
+            "in_dislikes": 5
+          }
+        }
+      },
+      "review_themes": [
+        {
+          "theme": "Simple to learn and use",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "Workiz is really simple to use and the learning curve is not very long.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Great Option for Home Services!",
+              "review_date": "August 4, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            },
+            {
+              "text": "Very easy to use when creating invocie and estimate",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Workiz 10/10",
+              "review_date": "February 14, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "The intuitive dashboard made it easy to schedule jobs, track technicians, and handle customer communication all in one place.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Would recommend ",
+              "review_date": "January 21, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "All-in-one with built-in phone and automations",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "From taking the call to inventory, scheduling, invoicing and reports, Workiz handles it all seamlessly.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/",
+              "platform": "Capterra",
+              "review_title": "Workiz Is the Heartbeat of My Locksmith Workflow",
+              "review_date": "November 27, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "It offers multiple features helpful to all businesses such as phone service as well as CRM services, which include automations- super helpful for any business!",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Functional But Newer",
+              "review_date": "December 20, 2024",
+              "review_rating": 3.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Hard-to-reach or unhelpful support",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "It is difficult to get a hold of customer support, and when you do, they are limited to what they can help you with.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Workiz – Poor Experience, Lacking Support",
+              "review_date": "May 21, 2025",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Software Advice.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "non existent customer service, glitchy, lack organization, no dedicated account representative",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "USE ANY OTHER CRM ",
+              "review_date": "March 26, 2025",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Software Advice.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Customer service is the absolute worst.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Greedy and not user friendly",
+              "review_date": "October 7, 2024",
+              "review_rating": 2.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Software Advice.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Expensive for solo operators; fee/contract frustration",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "Monthly fee expensive for a small business or sole proprietor.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/",
+              "platform": "Capterra",
+              "review_title": "Workiz great fit for a larger business",
+              "review_date": "February 10, 2025",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            },
+            {
+              "text": "A little pricey for a one-man operation.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/",
+              "platform": "Capterra",
+              "review_title": "Workiz Is the Heartbeat of My Locksmith Workflow",
+              "review_date": "November 27, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Deceptive pricing, poor automation, lack of customer support, hidden fees at every step, and an overpriced, useless AI assistant.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Workiz – Deceptive, Inconvenient, and Full of Hidden Fees",
+              "review_date": "February 3, 2025",
+              "review_rating": 1.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Software Advice.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "They still charged me $3000+ for the yearly plan.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Customer support isn't too responsive. Impossible to get a refund. ",
+              "review_date": "July 6, 2024",
+              "review_rating": 3.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Mobile app and phone reliability",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "The mobile app, although useful, can occasionally be glitchy, leading to delays in updates or missed notifications.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Would recommend ",
+              "review_date": "January 21, 2025",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received a gift card."
+            },
+            {
+              "text": "The phone service is only web based- so you’re relying on an app for all calls and we have experienced several dysfunctions using the app for this.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Functional But Newer",
+              "review_date": "December 20, 2024",
+              "review_rating": 3.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "Calls continue to drop, get lost, not go through.",
+              "url": "https://www.capterra.com/p/147525/Workiz/reviews/",
+              "platform": "Capterra",
+              "review_title": "Calls dropping ",
+              "review_date": "January 23, 2024",
+              "review_rating": 3.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Software Advice.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        }
+      ],
+      "recent_moves": [
+        {
+          "date": "2025-02-20",
+          "event": "Announced collaboration with Trane and American Standard Heating and Air Conditioning (per Workiz press page, linking ACHR News).",
+          "type": "partnership",
+          "url": "https://www.achrnews.com/articles/164163-workiz-partners-with-trane-american-standard"
+        },
+        {
+          "date": "2025-07-09",
+          "event": "Integration with JB Warranties letting HVAC/plumbing users sell extended service contracts (per Workiz press page).",
+          "type": "integration",
+          "url": "https://finance.yahoo.com/news/workiz-connects-millions-households-jb-130000181.html"
+        },
+        {
+          "date": "before 2026-11-28 (exact date unknown)",
+          "event": "Pricing page shows \"Request pricing\" for all plans while the vendor llms.txt still lists $275/$325 per month (annual) — indicates a move from published to sales-quoted pricing; not dated.",
+          "type": "pricing change (unconfirmed timing)",
+          "url": "https://www.workiz.com/pricing-plans/"
+        },
+        {
+          "date": "2026-11 (offer ends 2026-11-30)",
+          "event": "\"90% off your first 3 months\" promotion on 12-month plans, applied by sales rep.",
+          "type": "promotion",
+          "url": "https://www.workiz.com/pricing-plans/"
+        },
+        {
+          "date": "2024-12-03 (context, pre-2025)",
+          "event": "Launched Genius Answering AI dispatcher (\"Jessica\").",
+          "type": "AI launch",
+          "url": "https://www.prnewswire.com/news-releases/workiz-launches-innovative-genius-answering-to-help-transform-field-service-management-302319751.html"
+        }
+      ]
+    },
+    {
+      "name": "FieldPulse",
+      "website": "https://www.fieldpulse.com/",
+      "selection_note": "FieldPulse retained (not swapped for FieldEdge): positioning, features, review data and app data are public; only pricing is quote-based.",
+      "company_facts": [
+        {
+          "fact": "HQ",
+          "value": "8350 North Central Expy, Dallas, TX 75206 (\"Proudly built in Dallas, Texas\")",
+          "date": "2026-11-28",
+          "url": "https://www.fieldpulse.com/pricing"
+        },
+        {
+          "fact": "Legal entity",
+          "value": "Flicent Inc (App Store / Google Play developer)",
+          "date": "2026-11-28",
+          "url": "https://play.google.com/store/apps/details?id=com.fieldpulse.app"
+        }
+      ],
+      "positioning": {
+        "text": "Turn Chaos into Predictable Growth. FieldPulse partners with growing field service businesses to turn chaos into predictable growth with clear processes and tailored workflows.",
+        "url": "https://www.fieldpulse.com/",
+        "retrieved": "2026-11-28",
+        "secondary": [
+          {
+            "text": "FieldPulse was built for teams ready to scale, going beyond basic features so you’ll never outgrow your software",
+            "url": "https://www.fieldpulse.com/"
+          },
+          {
+            "text": "The Home of Maniacal Support",
+            "url": "https://www.fieldpulse.com/"
+          }
+        ]
+      },
+      "segments": {
+        "summary": "Growing trade contractors (HVAC-R, electrical, plumbing, garage door, locksmith, property management, commercial equipment, fire & security, septic) across residential, commercial and franchise; demo-led, seat-based contracts.",
+        "evidence": [
+          {
+            "text": "Segments listed: Residential, Commercial, Franchises; industries incl. HVAC-R, Electrical, Plumbing, Garage Door, Locksmith, Property Management, Appliance Repair, Commercial Equipment, Fire and Security, Contractors, Septic, A/V Installation",
+            "url": "https://www.fieldpulse.com/pricing",
+            "type": "summary of page"
+          },
+          {
+            "text": "Quote form employee bands: 1-2, 3-5, 6-10, 11-20, 21-30, 31-50, 51+",
+            "url": "https://www.fieldpulse.com/pricing",
+            "type": "summary of page"
+          }
+        ],
+        "size_band": "small to mid-size (seat-based contracts)"
+      },
+      "pricing": {
+        "tiers": [
+          {
+            "name": "Core platform (custom quote)",
+            "price_monthly_usd": "contact sales",
+            "price_annual_monthly_usd": "contact sales",
+            "basis": "seat-based; seats purchased upfront for contract term; rate varies by seat type",
+            "includes": [
+              "Full job lifecycle (scheduling/dispatch, estimates/invoices, customer management, mobile app, booking portal, QuickBooks Online sync, Maverick AI assistant)"
+            ],
+            "source_url": "https://www.fieldpulse.com/pricing",
+            "quote": "FieldPulse is seat-based. You purchase a set number of seats upfront for your contract term, and the rate depends on what each seat needs access to.   Pricing is customized to your team size and setup. Contact us for a quote."
+          }
+        ],
+        "per_user_addon": {
+          "text": "As your team grows, you can add seats. Contact our team for a quote based on your headcount.",
+          "url": "https://www.fieldpulse.com/pricing",
+          "retrieved": "2026-11-28",
+          "price": "unknown"
+        },
+        "paid_addons": [
+          {
+            "name": "Operator AI, Chat AI, Engage VoIP, Fleet Tracking, Pricebook, Dynamic Proposals, Custom Forms",
+            "price": "unknown",
+            "quote": "Pricing for add-ons varies; some are flat-rate, some are consumption-based, and others are seat-based.",
+            "url": "https://www.fieldpulse.com/pricing"
+          },
+          {
+            "name": "Engage (phone system)",
+            "price": "unknown",
+            "quote": "Line and license-based pricing. Ask our team for details.",
+            "url": "https://www.fieldpulse.com/pricing"
+          }
+        ],
+        "notes": [
+          "FieldPulse explicitly disclaims third-party price estimates: \"No. Several sites publish estimated FieldPulse pricing that hasn't been verified by us.\"",
+          "\"Are there hidden fees with FieldPulse?\" — \"No. Your seat count, the rate for each seat type, and premium products are optional and will be laid out before you sign anything.\"",
+          "Capterra product page: \"Contact vendor for pricing\", \"Free trial not available\" (https://www.capterra.com/p/153475/FieldPulse/)."
+        ],
+        "trial": {
+          "text": "No, and we're not going to pretend otherwise. What we offer instead is a real demo built around your specific trade, team size, and workflows.",
+          "url": "https://www.fieldpulse.com/pricing",
+          "retrieved": "2026-11-28"
+        },
+        "pricing_history": {
+          "source": "Wayback Machine availability API (https://archive.org/wayback/available?url=<url>&timestamp=YYYYMMDD)",
+          "snapshots_found": [
+            {
+              "timestamp": "20241205100027",
+              "url": "http://web.archive.org/web/20241205100027/https://www.fieldpulse.com/pricing"
+            },
+            {
+              "timestamp": "20250621232522",
+              "url": "http://web.archive.org/web/20250621232522/https://www.fieldpulse.com/pricing"
+            },
+            {
+              "timestamp": "20251206183443",
+              "url": "http://web.archive.org/web/20251206183443/https://www.fieldpulse.com/pricing"
+            },
+            {
+              "timestamp": "20260521185026",
+              "url": "http://web.archive.org/web/20260521185026/https://www.fieldpulse.com/pricing"
+            },
+            {
+              "timestamp": "20261026222249",
+              "url": "http://web.archive.org/web/20261026222249/https://www.fieldpulse.com/pricing"
+            }
+          ],
+          "content_retrieved": false,
+          "note": "Snapshot URLs exist but web.archive.org could not be reached from this environment (Bash: TLS connection reset; WebFetch: domain refused), so archived prices were NOT verified. Fetch these snapshot URLs manually to build a dated price history."
+        }
+      },
+      "payments": {
+        "processor": "FieldPulse Payments",
+        "rates": "not published",
+        "details": [
+          "Accept credit cards, ACH, and mobile payments—no delays, no waiting.",
+          "Collect card and mobile wallet payments in the field with Tap to Pay for iPhone — no extra hardware required.",
+          "Give customers the choice of ACH or card pricing, so you can recover card fees with clarity and compliance.",
+          "Get paid faster with deposits arriving as soon as the next business day—for both card transactions and validated ACH payments."
+        ],
+        "source_url": "https://www.fieldpulse.com/features/fieldpulse-payments",
+        "retrieved": "2026-11-28",
+        "note": "FieldPulse Payments and FieldPulse Financing are listed among \"premium capabilities\" on the pricing page."
+      },
+      "features": {
+        "scheduling_dispatch": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/",
+          "evidence": "Feature list: \"Scheduling and Dispatching\""
+        },
+        "quoting_estimates": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/",
+          "evidence": "Feature list: \"Estimates & Invoices\""
+        },
+        "invoicing": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/",
+          "evidence": "Feature list: \"Estimates & Invoices\""
+        },
+        "online_payments": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/features/fieldpulse-payments",
+          "evidence": "Integrated card/ACH/Tap to Pay; listed as premium capability"
+        },
+        "consumer_financing": {
+          "value": "addon",
+          "source": "https://www.fieldpulse.com/pricing",
+          "evidence": "\"FieldPulse Financing\" listed among premium capabilities"
+        },
+        "online_booking": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/",
+          "evidence": "Feature list: \"Booking Portal\"; \"Customer Portal\""
+        },
+        "crm_customer_management": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/",
+          "evidence": "Feature list: \"Customer Management\", \"Customer Communication\""
+        },
+        "service_plans_memberships": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/pricing",
+          "evidence": "Feature list: \"Maintenance Agreements\""
+        },
+        "quickbooks_integration": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/company/partners/quickbooks",
+          "evidence": "FieldPulse syncs with QuickBooks Online"
+        },
+        "mobile_app": {
+          "value": true,
+          "source": "https://play.google.com/store/apps/details?id=com.fieldpulse.app",
+          "evidence": "iOS and Android apps (Flicent Inc)"
+        },
+        "workflow_automation": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/features/clearpath",
+          "evidence": "ClearPath custom status workflows and Status Action Flows (marked NEW)"
+        },
+        "ai_assistant": {
+          "value": true,
+          "source": "https://www.fieldpulse.com/features/maverick",
+          "evidence": "Maverick ... Included on every plan."
+        },
+        "ai_call_answering": {
+          "value": "addon",
+          "source": "https://www.fieldpulse.com/pricing",
+          "evidence": "Operator AI (\"your 24/7 AI dispatcher\") listed as add-on"
+        },
+        "phone_system": {
+          "value": "addon",
+          "source": "https://www.fieldpulse.com/pricing",
+          "evidence": "Engage VoIP — \"Line and license-based pricing\""
+        },
+        "price_book": {
+          "value": "addon",
+          "source": "https://www.fieldpulse.com/pricing",
+          "evidence": "Pricebook listed as add-on"
+        },
+        "fleet_gps": {
+          "value": "addon",
+          "source": "https://www.fieldpulse.com/pricing",
+          "evidence": "Fleet Tracking listed as add-on"
+        },
+        "marketing_campaigns": {
+          "value": "unknown",
+          "source": null,
+          "evidence": "No dedicated marketing-campaign product identified on pages fetched"
+        }
+      },
+      "ratings": [
+        {
+          "platform": "Capterra",
+          "rating": 4.6,
+          "count": 534,
+          "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/",
+          "date": "2026-11-28",
+          "note": "JSON-LD aggregateRating"
+        },
+        {
+          "platform": "Apple App Store (US)",
+          "rating": 3.98,
+          "count": 117,
+          "url": "https://apps.apple.com/us/app/fieldpulse/id1575955293",
+          "date": "2026-11-28",
+          "note": "iTunes Search API 3.98291 (seller Flicent Inc); separate \"Engage by FieldPulse\" app 3.61 (18)"
+        },
+        {
+          "platform": "Google Play (US)",
+          "rating": 3.04,
+          "count": 78,
+          "url": "https://play.google.com/store/apps/details?id=com.fieldpulse.app",
+          "date": "2026-11-28",
+          "note": "JSON-LD ratingValue 3.0441"
+        },
+        {
+          "platform": "Vendor-reported (homepage)",
+          "rating": 4.8,
+          "count": 2537,
+          "url": "https://www.fieldpulse.com/",
+          "date": "2026-11-28",
+          "note": "\"Rated 4.8/5.0 | 2537 reviews\" — platform(s) not stated"
+        },
+        {
+          "platform": "G2",
+          "rating": "unknown",
+          "count": "unknown",
+          "url": null,
+          "date": "2026-11-28",
+          "note": "G2 blocked (HTTP 403)"
+        }
+      ],
+      "review_sample": {
+        "platform": "Capterra",
+        "pages": [
+          "https://www.capterra.com/p/153475/FieldPulse/reviews/",
+          "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+          "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=3",
+          "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=4"
+        ],
+        "method": "Full-text reviews parsed from Capterra review listing pages 1-4 (default \"Most Helpful\" sort, as served without login on retrieval date). Locked/AI-summary reviews excluded. Keyword counts use simple case-insensitive regexes over the \"like best\" and \"dislike\" answers; they are approximate indicators, not sentiment scoring.",
+        "retrieved": "2026-11-28",
+        "reviews_in_sample": 84,
+        "reviews_by_year": {
+          "2025": 2,
+          "2026": 82
+        },
+        "keyword_mentions": {
+          "price/cost": {
+            "in_likes": 14,
+            "in_dislikes": 28
+          },
+          "support": {
+            "in_likes": 38,
+            "in_dislikes": 11
+          },
+          "bugs/glitches/slowness": {
+            "in_likes": 11,
+            "in_dislikes": 32
+          },
+          "ease of use": {
+            "in_likes": 29,
+            "in_dislikes": 11
+          },
+          "mobile app": {
+            "in_likes": 10,
+            "in_dislikes": 13
+          },
+          "reporting": {
+            "in_likes": 6,
+            "in_dislikes": 11
+          },
+          "customization": {
+            "in_likes": 10,
+            "in_dislikes": 12
+          },
+          "learning curve/complexity": {
+            "in_likes": 1,
+            "in_dislikes": 10
+          },
+          "QuickBooks/integrations": {
+            "in_likes": 12,
+            "in_dislikes": 14
+          }
+        }
+      },
+      "review_themes": [
+        {
+          "theme": "Responsive, hands-on support and onboarding",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "Great customer service - super responsive!",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Track your jobs all in one platform",
+              "review_date": "September 8, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            },
+            {
+              "text": "The customer support is great!",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Great Support!",
+              "review_date": "February 19, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            },
+            {
+              "text": "FieldPulse is the best CRM system we’ve ever had, and its implementation was the easiest, with the best support of any competitor we’ve tried.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/",
+              "platform": "Capterra",
+              "review_title": "Easy-to-Use Field Management with Standout Estimates and Support",
+              "review_date": "November 16, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on G2.",
+              "incentive_note": "The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Customizable workflows and automation",
+          "sentiment": "positive",
+          "quotes": [
+            {
+              "text": "There is a lot of customization you can set up to eliminate/automate tedious tasks or make routines that are consistent.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Definitely Worth Considering for Field Service Companies",
+              "review_date": "July 2, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "workflow automation eliminates repetitive processes and saves time and the sales process becomes simplified when estimates and invoices are linked.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=3",
+              "platform": "Capterra",
+              "review_title": "Reliable tool for managing daily work field.",
+              "review_date": "August 3, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you like best",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Bugs and slowness",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "One of the things I like least about field pulse is that right now there are quite a few glitches- such as line items and customers randomly getting deleted, long processing times, and work orders not showing on calendars.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Give it a chance!",
+              "review_date": "May 15, 2026",
+              "review_rating": 3.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "The software is riddled with bugs - including customer-facing ones that involve real dollars.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Worse Than Vaporware - It's a Vortex of Pain",
+              "review_date": "March 30, 2026",
+              "review_rating": 2.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer received no incentive."
+            },
+            {
+              "text": "It seems to be slow moving recently and this causes a lot of frustration when trying to complete information on our jobs.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Office Manager scheduler",
+              "review_date": "March 27, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "Opaque pricing and costly add-ons",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "It would be better if pricing information was just published and readily available upfront instead of having to call a sales team.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Track your jobs all in one platform",
+              "review_date": "September 8, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            },
+            {
+              "text": "There are lots of add-ons, which is nice, but it gets really pricey if I was to truly want everything that I think I need",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Great service",
+              "review_date": "August 12, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            },
+            {
+              "text": "The only issue with Fieldpuse, I would say, is the pricing.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "A must have for every Field Service business",
+              "review_date": "June 3, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received a gift card."
+            }
+          ]
+        },
+        {
+          "theme": "QuickBooks sync friction",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "The QuickBooks sync can also be a little finicky at times and create duplicate entries if you aren't watching it closely.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Good Software, Needs Polish",
+              "review_date": "August 11, 2026",
+              "review_rating": 4.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            },
+            {
+              "text": "I think the toughest thing we've struggled with has been the Quickbooks integration.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=3",
+              "platform": "Capterra",
+              "review_title": "An honest, complete and unbiased review",
+              "review_date": "September 21, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            }
+          ]
+        },
+        {
+          "theme": "Setup time and learning curve",
+          "sentiment": "negative",
+          "quotes": [
+            {
+              "text": "The initial setup and configuration also takes more time than expected.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+              "platform": "Capterra",
+              "review_title": "Centralized Scheduling and Status Tracking That Brought Order to Our Plant Field Operations",
+              "review_date": "May 5, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            },
+            {
+              "text": "There is a bit of a learning curve at the beginning because of how many features it has, which can overwhelm the team at first.",
+              "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=3",
+              "platform": "Capterra",
+              "review_title": "Perfect for shift scheduling and reducing paperwork. ",
+              "review_date": "June 9, 2026",
+              "review_rating": 5.0,
+              "answer_field": "What do you dislike",
+              "origin_note": "Originally submitted on Capterra.",
+              "incentive_note": "The reviewer was invited by the vendor. The reviewer received no incentive."
+            }
+          ]
+        }
+      ],
+      "recent_moves": [
+        {
+          "date": "2026-05-03 (page publish date in metadata)",
+          "event": "ClearPath workflow builder (custom status workflows, status action flows) — labelled \"ClearPath (NEW)\" in site nav.",
+          "type": "product launch",
+          "url": "https://www.fieldpulse.com/features/clearpath"
+        },
+        {
+          "date": "2026-10-14 (page publish date in metadata)",
+          "event": "Maverick, an AI assistant for the back office that answers from the company's own data and drafts records; \"Included on every plan.\"",
+          "type": "AI launch",
+          "url": "https://www.fieldpulse.com/features/maverick"
+        },
+        {
+          "date": "undated",
+          "event": "Operator AI: \"your 24/7 AI dispatcher, answering after-hours, declined, or overloaded calls and booking jobs directly into FieldPulse\" (paid add-on).",
+          "type": "AI product",
+          "url": "https://www.fieldpulse.com/"
+        },
+        {
+          "date": "undated (as of 2026-11-28)",
+          "event": "Pricing page states no free trial and custom seat-based quotes; explicitly disputes third-party price estimates.",
+          "type": "pricing policy",
+          "url": "https://www.fieldpulse.com/pricing"
+        }
+      ]
+    }
+  ],
+  "market_context": [
+    {
+      "fact": "US wage-and-salary employment, Electricians (SOC 47-2111), May 2025 OEWS",
+      "value": 757220,
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/OEUN000000000000047211101",
+      "retrieved": "2026-11-28",
+      "note": "BLS OEWS via public API; excludes self-employed owner-operators."
+    },
+    {
+      "fact": "US wage-and-salary employment, Plumbers, Pipefitters & Steamfitters (47-2152), May 2025 OEWS",
+      "value": 465840,
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/OEUN000000000000047215201",
+      "retrieved": "2026-11-28",
+      "note": "Excludes self-employed."
+    },
+    {
+      "fact": "US wage-and-salary employment, HVAC & Refrigeration Mechanics/Installers (49-9021), May 2025 OEWS",
+      "value": 409670,
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/OEUN000000000000049902101",
+      "retrieved": "2026-11-28",
+      "note": "Excludes self-employed. Annual mean wage series (…04): $64,780."
+    },
+    {
+      "fact": "US wage-and-salary employment, Maids & Housekeeping Cleaners (37-2012), May 2025 OEWS",
+      "value": 860670,
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/OEUN000000000000037201201",
+      "retrieved": "2026-11-28",
+      "note": "Includes hotel/hospital housekeeping, not only residential cleaning businesses; excludes self-employed."
+    },
+    {
+      "fact": "ServiceTitan gross transaction volume (dollars invoiced by its customers) in fiscal Q2 2027 (May-Jul 2026)",
+      "value": "$26.8 billion, +17% YoY (vs $22.9B)",
+      "url": "https://finviz.com/news/389815/servicetitan-announces-fiscal-second-quarter-financial-results",
+      "retrieved": "2026-11-28",
+      "note": "Proxy for revenue flowing through the largest FSM platform."
+    },
+    {
+      "fact": "ServiceTitan FY2027 revenue outlook (fiscal year ending Jan 31, 2027)",
+      "value": "$1,139M - $1,144M",
+      "url": "https://finviz.com/news/389815/servicetitan-announces-fiscal-second-quarter-financial-results",
+      "retrieved": "2026-11-28"
+    },
+    {
+      "fact": "Jobber Home Service Economic Report Q3 2026: median revenue trend",
+      "value": "New bookings softened in three of four segments, yet median revenue grew in every one (data from 100,000+ businesses)",
+      "url": "https://www.prnewswire.com/news-releases/home-service-revenue-grows-in-every-segment-in-q3-2026-as-homeowners-spend-more-on-the-homes-they-own-302948788.html",
+      "retrieved": "2026-11-28",
+      "note": "Vendor proprietary data; segments are landscaping, cleaning, contracting, construction."
+    },
+    {
+      "fact": "Remodeling spending outlook cited by Jobber CSO",
+      "value": "\"Remodeling spending is expected to hold near $525 billion through late 2027\"",
+      "url": "https://www.prnewswire.com/news-releases/home-service-revenue-grows-in-every-segment-in-q3-2026-as-homeowners-spend-more-on-the-homes-they-own-302948788.html",
+      "retrieved": "2026-11-28",
+      "note": "Quoted executive statement; underlying source not named in release."
+    },
+    {
+      "fact": "AI usage among contractors (ServiceTitan 2026 State of AI in the Trades, n=1,017, fielded May 26-Jun 15, 2026)",
+      "value": "66% of AI users save at least 3 hours/week; 47% report improved profitability; only 11% place high or complete trust in AI tools; 61% of users prefer AI built into their core platform",
+      "url": "https://www.servicetitan.com/press/servicetitan-report-finds-contractors-shifting-focus-from-ai-adoption-to-implementation-and-productivity",
+      "retrieved": "2026-11-28",
+      "note": "Vendor-commissioned survey (Thrive Analytics), MoE +/-3.7 pts."
+    },
+    {
+      "fact": "AI adoption among home service pros (Housecall Pro AI in the trades report, as featured by CNN)",
+      "value": "more than 70% of home service Pros have tried AI, and nearly 40% are actively using it on the job",
+      "url": "https://www.housecallpro.com/about/newsroom/",
+      "retrieved": "2026-11-28",
+      "note": "Vendor report; survey method/date not shown on the page fetched."
+    },
+    {
+      "fact": "Category trend: AI search as booking channel",
+      "value": "Both Jobber and Housecall Pro announced Google AI Mode booking integrations on Nov 4, 2026; ServiceTitan launched Homh (works with ChatGPT, Gemini, Claude) on Oct 6, 2026",
+      "url": "https://www.prnewswire.com/news-releases/jobber-integrates-with-ai-mode-in-google-search-opening-a-new-customer-acquisition-channel-for-home-and-commercial-service-businesses-302926881.html",
+      "retrieved": "2026-11-28",
+      "other_urls": [
+        "https://www.housecallpro.com/resources/housecall-pro-google-ai-mode-integration/",
+        "https://www.servicetitan.com/press/servicetitan-announcing-new-and-expanded-capabilities-at-pantheon-2026"
+      ]
+    },
+    {
+      "fact": "Category trend: AI call answering is now a standard (usually paid) add-on",
+      "value": "Jobber Receptionist $99/mo add-on (included in Plus); Housecall Pro CSR AI call answering paid; Workiz Genius Answering sold separately; FieldPulse Operator AI add-on; ServiceTitan voice agents in Demand AI package",
+      "url": "https://www.getjobber.com/pricing/",
+      "retrieved": "2026-11-28",
+      "other_urls": [
+        "https://www.housecallpro.com/features/ai-team/",
+        "https://www.workiz.com/pricing-plans/",
+        "https://www.fieldpulse.com/pricing",
+        "https://www.servicetitan.com/pricing"
+      ]
+    },
+    {
+      "fact": "Category trend: published vs quote-only pricing",
+      "value": "Jobber and Housecall Pro publish list prices; ServiceTitan, Workiz and FieldPulse require a sales conversation (as of 2026-11-28)",
+      "url": "https://www.housecallpro.com/pricing/",
+      "retrieved": "2026-11-28",
+      "other_urls": [
+        "https://www.getjobber.com/pricing/",
+        "https://www.servicetitan.com/pricing",
+        "https://www.workiz.com/pricing-plans/",
+        "https://www.fieldpulse.com/pricing"
+      ]
+    }
+  ],
+  "gaps_and_caveats": [
+    "G2 ratings could not be collected: g2.com returned HTTP 403 to both Bash and WebFetch.",
+    "Pricing history NOT verified: the Wayback availability API returned snapshot timestamps (recorded per competitor), but web.archive.org itself was unreachable (Bash: TLS connection reset; WebFetch: domain refused). archive.ph and mementoweb were also unreachable. Only indirect evidence of pricing changes is recorded (ServiceTitan meta description naming old packages; Workiz llms.txt listing $275/$325 while the page says \"Request pricing\").",
+    "Jobber (getjobber.com, help.getjobber.com) blocks scripted requests with a Cloudflare challenge; all Jobber pricing/feature text came from the WebFetch tool, which returns model-extracted text rather than raw HTML. Figures were consistent across three extractions and with Capterra's summary, but should be spot-checked in a browser before the report is published.",
+    "Prices observed during Black Friday promotions (Jobber \"Save up to 50%\" ends Nov 30; Housecall Pro \"50% off your first 3 months\"; Workiz \"90% off your first 3 months\" ends Nov 30, 2026). List prices are recorded separately from promo prices; promo terms expire within days of retrieval.",
+    "ServiceTitan, Workiz and FieldPulse publish no list prices; marked \"contact sales\". No third-party price estimates were used (FieldPulse explicitly says such estimates are unverified).",
+    "Housecall Pro: the \"Individual\" seat toggle shows \"$XX\" placeholders in page source, so individual-seat pricing (if different) is unknown; the $35/mo additional-user price is shown only on the MAX card.",
+    "Payment-processing rates are published only by Jobber (2.9% + 30¢ card) and Housecall Pro (cards \"start at 2.59%\", ACH 1%). ServiceTitan says fees vary by agreement; Workiz and FieldPulse rates not found.",
+    "Review quotes come from Capterra listing pages 1-4 (default \"Most Helpful\" order) — a non-random sample of ~84-99 full reviews per vendor. Capterra syndicates reviews from G2 and Software Advice; many G2-origin reviews were vendor-invited and gift-card incentivized (see origin_note / incentive_note on each quote). Housecall Pro and Workiz samples include older reviews (2016-2023); quotes chosen for themes favour 2024-2026 where available, but Workiz has few recent full-text reviews on Capterra.",
+    "Capterra has no per-review permalinks; each quote URL is the listing page (with ?page=N) where it appeared on 2026-11-28. Page order can change over time.",
+    "Theme keyword counts (review_sample.keyword_mentions) are simple regex matches, not human-coded sentiment; use as directional only.",
+    "App-store figures: Apple counts are rating counts from the iTunes Search API (US storefront), which differ from vendor-claimed \"review\" counts. ServiceTitan has several apps (Field, Mobile, Inventory); FieldPulse's current app listing has few ratings (117 iOS / 78 Android). The ServiceTitan Field Android listing was not located.",
+    "Customer-count claims are vendor self-reported and sometimes inconsistent (Housecall Pro: 200,000+ vs 250K+ on different pages the same day). Vendor outcome claims (e.g., revenue growth %, hours saved) are marketing statements, not independently verified.",
+    "Market size: no third-party FSM market-size figure is included because analyst estimates could not be verified from primary sources. US Census CBP/Nonemployer data (establishment counts for NAICS 238210/238220/561720) was not retrieved because the Census API now requires a key. BLS OEWS counts exclude self-employed owner-operators, who are a core segment for these products.",
+    "ServiceTitan financials were taken from a finviz-hosted copy of the company press release because investors.servicetitan.com and servicetitan.gcs-web.com returned 403.",
+    "Some 2025-2026 events are verified by headline only (noted in each entry); dates for FieldPulse launches are page-metadata publish dates, not announcement dates.",
+    "Jobber features marked \"unknown\" (route optimization, GPS, consumer financing, service plans) were not confirmed on vendor pages fetched — absence of evidence, not evidence of absence."
+  ]
+}

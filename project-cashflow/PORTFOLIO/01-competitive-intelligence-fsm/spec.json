@@ -1,0 +1,985 @@
+{
+ "meta": {
+  "title": "Field Service Software for Small Contractors: Competitive Intelligence Pack",
+  "subtitle": "Jobber, Housecall Pro, ServiceTitan, Workiz and FieldPulse compared on positioning, pricing, features, customer voice and 2025\u201326 moves, for a challenger (or the agency pitching one) targeting 1\u201315-person HVAC, plumbing and electrical shops.",
+  "doc_type": "Competitor intelligence pack",
+  "prepared_for": "Sample deliverable (portfolio)",
+  "prepared_by": "Project Cashflow research desk",
+  "date": "November 2026",
+  "scope": "5 competitors \u00b7 public sources only \u00b7 retrieved 28 Nov 2026",
+  "banner": "SAMPLE DELIVERABLE: public sources only, not a client engagement. Prices are list prices on the retrieval date; Black Friday promotions are noted separately.",
+  "accent": "#1f3a5f"
+ },
+ "summary": {
+  "headline": "Only 2 of these 5 widely used FSM vendors publish prices, and the two that do now push small contractors toward paid add-ons. Transparent, all-in pricing and real support are the clearest openings for a challenger.",
+  "bullets": [
+   "Jobber's entry plan starts at $29/month billed annually [S2], and Housecall Pro's at $59 [S4]. ServiceTitan, Workiz and FieldPulse quote through sales only [S6].",
+   "Customers praise ease of use but complain about add-ons and price creep. A Housecall Pro reviewer: \u201cMost \"features\" are an additional cost, which should be included in the standard pricing.\u201d [S13].",
+   "ServiceTitan wins on depth but loses small shops on price and onboarding. Support after the sale is a recurring complaint [S15].",
+   "AI is now table stakes: 4 of 5 vendors launched AI receptionists or assistants in 2025\u201326 (see Section 6).",
+   "Openings: published all-in pricing, a free trial with no card, QuickBooks sync that works, and named-human support for 1\u201315-person shops."
+  ],
+  "kpis": [
+   {
+    "label": "Vendors publishing prices",
+    "value": "2 of 5",
+    "note": "list prices on pricing pages"
+   },
+   {
+    "label": "Lowest entry price (annual)",
+    "value": "$29/mo",
+    "note": "Jobber Core, 1 user"
+   },
+   {
+    "label": "Capterra rating range",
+    "value": "4.3\u20134.7",
+    "note": "on 222\u20132,750 reviews"
+   },
+   {
+    "label": "Vendors with AI launches",
+    "value": "4 of 5",
+    "note": "2025\u201326 announcements"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "title": "Positioning and target customers",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Vendor",
+      "Headline claim (verbatim)",
+      "Who it targets",
+      "Prices public?",
+      "Trial"
+     ],
+     "rows": [
+      [
+       "**Jobber**",
+       "\u201cRun a stronger service business. From first quote to final payment, Jobber keeps your work, team, and\u2026\u201d [S1]",
+       "Solo operators through multi-crew home and commercial service businesses (50+ industries, incl. cleaning,\u2026",
+       "Yes",
+       "For 14 days you get full access to all of Jobber's features on the\u2026 [S2]"
+      ],
+      [
+       "**Housecall Pro**",
+       "\u201cEverything to run and grow your business\u201d [S3]",
+       "Residential home service businesses from solo operators to ~100+ person teams; 50+ industries; franchise\u2026",
+       "Yes",
+       "Enjoy full access to all Housecall Pro features on our MAX plan for\u2026 [S4]"
+      ],
+      [
+       "**ServiceTitan**",
+       "\u201cAI software for commercial and residential trades\u201d [S5]",
+       "Upmarket: residential and commercial contractors, construction, enterprise, private-equity roll-ups and\u2026",
+       "No (sales quote)",
+       "No free trial advertised; pricing page CTA is \"Get Demo\". Capterra:\u2026 [S6]"
+      ],
+      [
+       "**Workiz**",
+       "\u201cAI growth engine for home service businesses\u201d [S7]",
+       "US/Canada home service trades with a call-heavy workflow (HVAC, plumbing, electrical, garage door,\u2026",
+       "No (sales quote)",
+       "Workiz offers a 7 days free trial that allows you to explore all the\u2026 [S8]"
+      ],
+      [
+       "**FieldPulse**",
+       "\u201cTurn Chaos into Predictable Growth. FieldPulse partners with growing field service businesses to turn chaos\u2026\u201d [S9]",
+       "Growing trade contractors (HVAC-R, electrical, plumbing, garage door, locksmith, property management,\u2026",
+       "No (sales quote)",
+       "No, and we're not going to pretend otherwise. What we offer instead\u2026 [S10]"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "l",
+      "l",
+      "l"
+     ],
+     "widths": [
+      "11%",
+      "31%",
+      "26%",
+      "11%",
+      "21%"
+     ],
+     "caption": "How each vendor positions itself",
+     "sheet": "Positioning"
+    },
+    {
+     "type": "callout",
+     "title": "What this means",
+     "text": "Jobber and Housecall Pro sell simplicity to small owner-operators. ServiceTitan, Workiz and FieldPulse sell growth and AI to teams that will sit through a demo. The 1\u20135-person shop that wants a price and a trial without a sales call is served by only two vendors."
+    }
+   ]
+  },
+  {
+   "title": "Pricing",
+   "new_page": true,
+   "blocks": [
+    {
+     "type": "chart",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 190\" width=\"640\" height=\"190\" role=\"img\"><line x1=\"120.0\" y1=\"8\" x2=\"120.0\" y2=\"168\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"120.0\" y=\"180.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$0</text><line x1=\"240.0\" y1=\"8\" x2=\"240.0\" y2=\"168\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"240.0\" y=\"180.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$100</text><line x1=\"360.0\" y1=\"8\" x2=\"360.0\" y2=\"168\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"360.0\" y=\"180.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$200</text><line x1=\"480.0\" y1=\"8\" x2=\"480.0\" y2=\"168\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"480.0\" y=\"180.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$300</text><line x1=\"600.0\" y1=\"8\" x2=\"600.0\" y2=\"168\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"600.0\" y=\"180.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$400</text><text x=\"110.0\" y=\"29.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"500\" dominant-baseline=\"middle\">Jobber</text><line x1=\"154.8\" y1=\"29.0\" x2=\"598.8\" y2=\"29.0\" stroke=\"#257de0\" stroke-width=\"2\" stroke-opacity=\"0.35\"/><circle cx=\"154.8\" cy=\"29.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"154.8\" y=\"18.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">Core $29</text><circle cx=\"238.8\" cy=\"29.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"238.8\" y=\"41.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">Connect $99</text><circle cx=\"298.8\" cy=\"29.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"298.8\" y=\"18.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">Grow $149</text><circle cx=\"598.8\" cy=\"29.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"598.8\" y=\"41.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">Plus $399</text><text x=\"110.0\" y=\"59.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"500\" dominant-baseline=\"middle\">Housecall Pro</text><line x1=\"190.8\" y1=\"59.0\" x2=\"478.8\" y2=\"59.0\" stroke=\"#257de0\" stroke-width=\"2\" stroke-opacity=\"0.35\"/><circle cx=\"190.8\" cy=\"59.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"190.8\" y=\"48.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">Basic $59</text><circle cx=\"298.8\" cy=\"59.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"298.8\" y=\"71.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">Essentials $149</text><circle cx=\"478.8\" cy=\"59.0\" r=\"4.5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"478.8\" y=\"48.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"8.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">MAX $299</text><text x=\"110.0\" y=\"89.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"500\" dominant-baseline=\"middle\">ServiceTitan</text><text x=\"124.0\" y=\"89.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10\" fill=\"#666666\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">no public list price</text><text x=\"110.0\" y=\"119.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"500\" dominant-baseline=\"middle\">Workiz</text><text x=\"124.0\" y=\"119.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10\" fill=\"#666666\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">no public list price</text><text x=\"110.0\" y=\"149.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"500\" dominant-baseline=\"middle\">FieldPulse</text><text x=\"124.0\" y=\"149.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10\" fill=\"#666666\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">no public list price</text></svg>",
+     "caption": "Published price ladders (per month, billed annually; 1-user price where tiered by team size)",
+     "source": "Vendor pricing pages, list prices excluding promotions [S2] [S4]."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Vendor",
+      "Plan",
+      "Monthly",
+      "Annual (per month)",
+      "Source"
+     ],
+     "rows": [
+      [
+       "Jobber",
+       "Core",
+       "$49",
+       "$29",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Connect (1 user)",
+       "$139",
+       "$99",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Connect (5 users)",
+       "$199",
+       "$149",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Connect (15 users)",
+       "$399",
+       "$299",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Grow (1 user)",
+       "$199",
+       "$149",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Grow (5 users)",
+       "$299",
+       "$229",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Grow (15 users)",
+       "$499",
+       "$399",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Plus (5 users)",
+       "$499",
+       "$399",
+       "[S2]"
+      ],
+      [
+       "Jobber",
+       "Plus (15 users)",
+       "$699",
+       "$529",
+       "[S2]"
+      ],
+      [
+       "Housecall Pro",
+       "Basic",
+       "$79",
+       "$59",
+       "[S4]"
+      ],
+      [
+       "Housecall Pro",
+       "Essentials",
+       "$189",
+       "$149",
+       "[S4]"
+      ],
+      [
+       "Housecall Pro",
+       "MAX",
+       "$329",
+       "$299",
+       "[S4]"
+      ],
+      [
+       "ServiceTitan",
+       "All plans (Core, Demand AI, Field AI, MAX)",
+       "Sales quote only",
+       "Sales quote only",
+       "[S6]"
+      ],
+      [
+       "Workiz",
+       "All plans (Standard, Pro, Ultimate)",
+       "Sales quote only",
+       "Sales quote only",
+       "[S8]"
+      ],
+      [
+       "FieldPulse",
+       "All plans (Core platform (custom quote))",
+       "Sales quote only",
+       "Sales quote only",
+       "[S10]"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "r",
+      "r",
+      "l"
+     ],
+     "caption": "Published list prices (USD per month)",
+     "sheet": "Pricing"
+    },
+    {
+     "type": "note",
+     "text": "Workiz's pricing page says \u201cRequest pricing\u201d, but the vendor's own machine-readable summary file lists Standard at $275/mo and Pro at $325/mo (annual, 5 users) [S38]. We treat that as a possibly stale vendor statement, not a current list price. Promotions on the retrieval date (e.g. Housecall Pro 50% off for 3 months, Workiz 90% off for 3 months) are excluded [S4]."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Vendor",
+      "Card processing (as published)",
+      "ACH / bank"
+     ],
+     "rows": [
+      [
+       "Jobber",
+       "2.9% + 30\u00a2",
+       "1% (US only)"
+      ],
+      [
+       "Housecall Pro",
+       "starts at 2.59% (\"Card processing rates as low as 2.59%\")",
+       "1%"
+      ],
+      [
+       "ServiceTitan",
+       "not published",
+       "\u2014"
+      ],
+      [
+       "Workiz",
+       "not published on pages fetched",
+       "\u2014"
+      ],
+      [
+       "FieldPulse",
+       "not published",
+       "\u2014"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "l"
+     ],
+     "caption": "Payment-processing rates",
+     "source": "Vendor payments pages [S2] [S4]. Rates not published are marked as such."
+    }
+   ]
+  },
+  {
+   "title": "Feature coverage for small contractors",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Feature",
+      "Jobber",
+      "Housecall Pro",
+      "ServiceTitan",
+      "Workiz",
+      "FieldPulse"
+     ],
+     "rows": [
+      [
+       "Scheduling & dispatch",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713"
+      ],
+      [
+       "Quotes / estimates",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713"
+      ],
+      [
+       "Online payments",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713"
+      ],
+      [
+       "Online booking",
+       "\u2713",
+       "\u2713",
+       "n/a",
+       "\u2713",
+       "\u2713"
+      ],
+      [
+       "Consumer financing",
+       "n/a",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "add-on"
+      ],
+      [
+       "Price book",
+       "n/a",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "add-on"
+      ],
+      [
+       "Memberships / service plans",
+       "n/a",
+       "n/a",
+       "\u2713",
+       "n/a",
+       "\u2713"
+      ],
+      [
+       "QuickBooks integration",
+       "n/a",
+       "n/a",
+       "\u2713",
+       "\u2713",
+       "\u2713"
+      ]
+     ],
+     "align": [
+      "l",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c"
+     ],
+     "caption": "Feature availability (\u2713 included in at least one plan \u00b7 add-on = paid extra \u00b7 \u2014 = not offered \u00b7 n/a = not verifiable from public pages)",
+     "source": "Vendor feature and pricing pages; per-cell source URLs are in the workbook.",
+     "sheet": "Features"
+    }
+   ]
+  },
+  {
+   "title": "Customer voice",
+   "blocks": [
+    {
+     "type": "chart",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 230\" width=\"640\" height=\"230\" role=\"img\"><rect x=\"110.0\" y=\"9.0\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#257de0\"/><text x=\"125.0\" y=\"14.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">Capterra</text><rect x=\"194.2\" y=\"9.0\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#f47230\"/><text x=\"209.2\" y=\"14.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">Apple App Store (US)</text><line x1=\"110.0\" y1=\"24\" x2=\"110.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"110.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">0.0</text><line x1=\"204.0\" y1=\"24\" x2=\"204.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"204.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">1.0</text><line x1=\"298.0\" y1=\"24\" x2=\"298.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"298.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">2.0</text><line x1=\"392.0\" y1=\"24\" x2=\"392.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"392.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">3.0</text><line x1=\"486.0\" y1=\"24\" x2=\"486.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"486.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">4.0</text><line x1=\"580.0\" y1=\"24\" x2=\"580.0\" y2=\"210\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"580.0\" y=\"222.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">5.0</text><text x=\"100.0\" y=\"37.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Jobber</text><path d=\"M110.0,26.0 H539.4 Q542.4,26.0 542.4,29.0 V33.0 Q542.4,36.0 539.4,36.0 H110.0 Z\" fill=\"#257de0\"/><text x=\"547.4\" y=\"31.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.6</text><path d=\"M110.0,38.0 H559.1 Q562.1,38.0 562.1,41.0 V45.0 Q562.1,48.0 559.1,48.0 H110.0 Z\" fill=\"#f47230\"/><text x=\"567.1\" y=\"43.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.8</text><text x=\"100.0\" y=\"73.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Housecall Pro</text><path d=\"M110.0,62.0 H548.8 Q551.8,62.0 551.8,65.0 V69.0 Q551.8,72.0 548.8,72.0 H110.0 Z\" fill=\"#257de0\"/><text x=\"556.8\" y=\"67.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.7</text><path d=\"M110.0,74.0 H544.1 Q547.1,74.0 547.1,77.0 V81.0 Q547.1,84.0 544.1,84.0 H110.0 Z\" fill=\"#f47230\"/><text x=\"552.1\" y=\"79.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.7</text><text x=\"100.0\" y=\"109.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">ServiceTitan</text><path d=\"M110.0,98.0 H511.2 Q514.2,98.0 514.2,101.0 V105.0 Q514.2,108.0 511.2,108.0 H110.0 Z\" fill=\"#257de0\"/><text x=\"519.2\" y=\"103.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.3</text><path d=\"M110.0,110.0 H435.1 Q438.1,110.0 438.1,113.0 V117.0 Q438.1,120.0 435.1,120.0 H110.0 Z\" fill=\"#f47230\"/><text x=\"443.1\" y=\"115.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">3.5</text><text x=\"100.0\" y=\"145.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Workiz</text><path d=\"M110.0,134.0 H520.6 Q523.6,134.0 523.6,137.0 V141.0 Q523.6,144.0 520.6,144.0 H110.0 Z\" fill=\"#257de0\"/><text x=\"528.6\" y=\"139.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.4</text><path d=\"M110.0,146.0 H537.5 Q540.5,146.0 540.5,149.0 V153.0 Q540.5,156.0 537.5,156.0 H110.0 Z\" fill=\"#f47230\"/><text x=\"545.5\" y=\"151.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.6</text><text x=\"100.0\" y=\"181.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">FieldPulse</text><path d=\"M110.0,170.0 H539.4 Q542.4,170.0 542.4,173.0 V177.0 Q542.4,180.0 539.4,180.0 H110.0 Z\" fill=\"#257de0\"/><text x=\"547.4\" y=\"175.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.6</text><path d=\"M110.0,182.0 H481.1 Q484.1,182.0 484.1,185.0 V189.0 Q484.1,192.0 481.1,192.0 H110.0 Z\" fill=\"#f47230\"/><text x=\"489.1\" y=\"187.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"400\" dominant-baseline=\"middle\">4.0</text><line x1=\"110\" y1=\"24\" x2=\"110\" y2=\"210\" stroke=\"#c2c2c2\" stroke-width=\"1\"/></svg>",
+     "caption": "Average ratings: Capterra vs Apple App Store (US)",
+     "source": "Capterra and App Store listings, 28 Nov 2026 (see Table 5 for review counts)."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Vendor",
+      "Capterra rating (reviews)",
+      "App Store rating (reviews)"
+     ],
+     "rows": [
+      [
+       "Jobber",
+       "4.6 (1,512) [S11]",
+       "4.81 (21,768) [S12]"
+      ],
+      [
+       "Housecall Pro",
+       "4.7 (2,750) [S13]",
+       "4.65 (32,316) [S14]"
+      ],
+      [
+       "ServiceTitan",
+       "4.3 (347) [S15]",
+       "3.49 (5,836) [S16]"
+      ],
+      [
+       "Workiz",
+       "4.4 (222) [S17]",
+       "4.58 (2,229) [S18]"
+      ],
+      [
+       "FieldPulse",
+       "4.6 (534) [S19]",
+       "3.98 (117) [S20]"
+      ]
+     ],
+     "align": [
+      "l",
+      "r",
+      "r"
+     ],
+     "caption": "Ratings and review counts",
+     "sheet": "Ratings"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Vendor",
+      "Theme",
+      "Tone",
+      "Representative review (verbatim)"
+     ],
+     "rows": [
+      [
+       "Jobber",
+       "Easy to learn and use",
+       "positive",
+       "\u201cIt is user friendly and easy to navigate.\u201d [S11]"
+      ],
+      [
+       "Jobber",
+       "Scheduling, quoting and invoicing in one connected workflow",
+       "positive",
+       "\u201cThe scheduling, quoting, invoicing, and client communication tools all work well together, which saves our team time\u2026\u201d [S21]"
+      ],
+      [
+       "Jobber",
+       "Price and feature-gating behind higher tiers/add-ons",
+       "negative",
+       "\u201cI find Jobber\u2019s prices high, and it would be nice if it cost less each month.\u201d [S11]"
+      ],
+      [
+       "Jobber",
+       "Reporting and customization feel basic",
+       "negative",
+       "\u201cWhile Jobber does a lot well operationally, the reporting side has been frustrating.\u201d [S21]"
+      ],
+      [
+       "Housecall Pro",
+       "Easy to use for scheduling, invoicing and customer records",
+       "positive",
+       "\u201cHousecall Pro is easy to use and helps streamline scheduling, invoicing, and customer management.\u201d [S13]"
+      ],
+      [
+       "Housecall Pro",
+       "Invoicing and payments in one place",
+       "positive",
+       "\u201cWhat I liked most about Housecall Pro is how seamlessly it handles scheduling, invoicing, and payments all in one place.\u201d [S13]"
+      ],
+      [
+       "Housecall Pro",
+       "Paid add-ons and price creep",
+       "negative",
+       "\u201cMost \"features\" are an additional cost, which should be included in the standard pricing.\u201d [S13]"
+      ],
+      [
+       "Housecall Pro",
+       "Customer support is inconsistent",
+       "mixed",
+       "\u201cHard to reach anyone for customer service questions.\u201d [S13]"
+      ],
+      [
+       "ServiceTitan",
+       "Comprehensive all-in-one platform",
+       "positive",
+       "\u201cServiceTitan is a beast in that it encompasses everything you could need for your business - customer communication,\u2026\u201d [S15]"
+      ],
+      [
+       "ServiceTitan",
+       "Deep reporting and KPIs",
+       "positive",
+       "\u201cIt gives you all the bells and whistles you need while also executing good reports and controls.\u201d [S15]"
+      ],
+      [
+       "ServiceTitan",
+       "High price",
+       "negative",
+       "\u201cThe price is extremely high and the training support is absolutely horrible.\u201d [S15]"
+      ],
+      [
+       "ServiceTitan",
+       "Steep learning curve and hard onboarding",
+       "negative",
+       "\u201cThere are so many moving parts that it can feel overwhelming in the beginning, especially when you\u2019re still learning\u2026\u201d [S22]"
+      ],
+      [
+       "Workiz",
+       "Simple to learn and use",
+       "positive",
+       "\u201cWorkiz is really simple to use and the learning curve is not very long.\u201d [S23]"
+      ],
+      [
+       "Workiz",
+       "All-in-one with built-in phone and automations",
+       "positive",
+       "\u201cFrom taking the call to inventory, scheduling, invoicing and reports, Workiz handles it all seamlessly.\u201d [S17]"
+      ],
+      [
+       "Workiz",
+       "Hard-to-reach or unhelpful support",
+       "negative",
+       "\u201cIt is difficult to get a hold of customer support, and when you do, they are limited to what they can help you with.\u201d [S23]"
+      ],
+      [
+       "Workiz",
+       "Expensive for solo operators; fee/contract frustration",
+       "negative",
+       "\u201cMonthly fee expensive for a small business or sole proprietor.\u201d [S17]"
+      ],
+      [
+       "FieldPulse",
+       "Responsive, hands-on support and onboarding",
+       "positive",
+       "\u201cGreat customer service - super responsive!\u201d [S24]"
+      ],
+      [
+       "FieldPulse",
+       "Customizable workflows and automation",
+       "positive",
+       "\u201cThere is a lot of customization you can set up to eliminate/automate tedious tasks or make routines that are consistent.\u201d [S24]"
+      ],
+      [
+       "FieldPulse",
+       "Bugs and slowness",
+       "negative",
+       "\u201cOne of the things I like least about field pulse is that right now there are quite a few glitches- such as line items\u2026\u201d [S24]"
+      ],
+      [
+       "FieldPulse",
+       "Opaque pricing and costly add-ons",
+       "negative",
+       "\u201cIt would be better if pricing information was just published and readily available upfront instead of having to call a\u2026\u201d [S24]"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "l",
+      "l"
+     ],
+     "widths": [
+      "12%",
+      "24%",
+      "9%",
+      "55%"
+     ],
+     "caption": "Recurring review themes (4 per vendor; all quotes in the workbook)",
+     "sheet": "Review themes"
+    },
+    {
+     "type": "note",
+     "text": "Review samples are not random. Many Capterra reviewers received incentives (flagged per quote in the workbook). Themes show patterns, not prevalence."
+    }
+   ]
+  },
+  {
+   "title": "Openings for a challenger",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      "**Publish one all-in price.** 3 of 5 hide prices, and the two that publish attract add-on complaints: \u201cI find Jobber\u2019s prices high, and it would be nice if it cost less each month.\u201d [S11]. A simple per-user price with no paid add-ons is a credible differentiator.",
+      "**Trial without a sales call.** ServiceTitan offers a demo instead of a trial, and FieldPulse states plainly that it has no free trial [S10]. Small shops can't evaluate either without talking to sales.",
+      "**Support as a product.** Support quality is a negative theme for ServiceTitan and Workiz [S15]. A named-human support promise for small accounts directly answers that.",
+      "**QuickBooks that just works.** Sync friction appears in reviews of Housecall Pro and FieldPulse (Section 4). For owner-operators, bookkeeping reliability can tip the decision.",
+      "**Don't compete on 'AI' alone.** With AI receptionists and assistants now announced across the category, AI is expected, not a differentiator."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recent moves (2025\u20132026)",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Date",
+      "Vendor",
+      "Move"
+     ],
+     "rows": [
+      [
+       "2026-11-04",
+       "Jobber",
+       "Integration with AI Mode in Google Search so eligible US pros can be discovered and booked; requests flow into Jobber \"without lead fees\". [S25]"
+      ],
+      [
+       "2026-11-04",
+       "Housecall Pro",
+       "Announced integration with AI Mode in Google Search: all users eligible \"at no additional cost\", \"no associated lead fees or bidding\"; \"coming soon\u2026 [S26]"
+      ],
+      [
+       "2026-11",
+       "Workiz",
+       "\"90% off your first 3 months\" promotion on 12-month plans, applied by sales rep. [S8]"
+      ],
+      [
+       "2026-10-28",
+       "Housecall Pro",
+       "Named Anan Kashyap (ex-Hippocratic AI CFO, ex-Xero Deputy CFO) as CFO \"to support next phase of growth\". [S27]"
+      ],
+      [
+       "2026-10-14",
+       "FieldPulse",
+       "Maverick, an AI assistant for the back office that answers from the company's own data and drafts records; \"Included on every plan.\" [S28]"
+      ],
+      [
+       "2026-10-13",
+       "ServiceTitan",
+       "Launched ServiceTitan for Property Care (enterprise pest control, lawn care, pool & spa) (headline/teaser verified). [S29]"
+      ],
+      [
+       "2026-10-06",
+       "ServiceTitan",
+       "Pantheon 2026: Max made available to every residential in-home contractor; limited Max pilot for commercial and roofing; launched Atlas mobile app\u2026 [S30]"
+      ],
+      [
+       "2026-09-30",
+       "ServiceTitan",
+       "Strategic partnership with Ramp for AI-powered financial workflows (headline verified). [S31]"
+      ],
+      [
+       "2026-09-25",
+       "Jobber",
+       "Launched an MCP connection bringing Jobber data and workflows into ChatGPT and Claude (headline only verified). [S32]"
+      ],
+      [
+       "2026-09-23",
+       "Jobber",
+       "Unveiled Jobber Teammate, an AI agent that gives a morning briefing and prepares work for owner approval; in beta with early access, announced at\u2026 [S33]"
+      ],
+      [
+       "2026-07-24",
+       "Housecall Pro",
+       "Launched HVAC, Plumbing and Electrical packages, its \"first industry-specific software packages\", incl. mechanical KPI dashboard, membership plans\u2026 [S34]"
+      ],
+      [
+       "2026-05-03",
+       "FieldPulse",
+       "ClearPath workflow builder (custom status workflows, status action flows) \u2014 labelled \"ClearPath (NEW)\" in site nav. [S35]"
+      ],
+      [
+       "2025-07-09",
+       "Workiz",
+       "Integration with JB Warranties letting HVAC/plumbing users sell extended service contracts (per Workiz press page). [S36]"
+      ],
+      [
+       "2025-02-20",
+       "Workiz",
+       "Announced collaboration with Trane and American Standard Heating and Air Conditioning (per Workiz press page, linking ACHR News). [S37]"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "l"
+     ],
+     "widths": [
+      "12%",
+      "14%",
+      "74%"
+     ],
+     "caption": "Product, pricing, leadership and partnership moves",
+     "sheet": "Recent moves"
+    }
+   ]
+  }
+ ],
+ "methodology": [
+  "Facts were collected from each vendor's own website (positioning, pricing, trial, features, announcements), review platforms (Capterra; Apple App Store and Google Play via public listings), and the vendors' press releases. Every fact carries its URL and the retrieval date of 28 November 2026. Review themes were identified from the retrieved review text, and each quote was matched verbatim against it."
+ ],
+ "limitations": [
+  "G2 ratings could not be retrieved (access blocked). Pricing history could not be verified because archived snapshots were unreachable. Jobber's pages block scripted access, so its prices were extracted with a reading tool and cross-checked against Capterra. Spot-check in a browser before relying on exact figures. Prices change frequently, and the promotions observed expired on 30 November 2026."
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "publisher": "Jobber",
+   "title": "Homepage positioning",
+   "url": "https://www.getjobber.com/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S2",
+   "publisher": "Jobber",
+   "title": "Trial terms",
+   "url": "https://www.getjobber.com/pricing/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S3",
+   "publisher": "Housecall Pro",
+   "title": "Homepage positioning",
+   "url": "https://www.housecallpro.com/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S4",
+   "publisher": "Housecall Pro",
+   "title": "Trial terms",
+   "url": "https://www.housecallpro.com/pricing/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S5",
+   "publisher": "ServiceTitan",
+   "title": "Homepage positioning",
+   "url": "https://www.servicetitan.com/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S6",
+   "publisher": "ServiceTitan",
+   "title": "Trial terms",
+   "url": "https://www.servicetitan.com/pricing",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S7",
+   "publisher": "Workiz",
+   "title": "Homepage positioning",
+   "url": "https://www.workiz.com/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S8",
+   "publisher": "Workiz",
+   "title": "Trial terms",
+   "url": "https://www.workiz.com/pricing-plans/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S9",
+   "publisher": "FieldPulse",
+   "title": "Homepage positioning",
+   "url": "https://www.fieldpulse.com/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S10",
+   "publisher": "FieldPulse",
+   "title": "Trial terms",
+   "url": "https://www.fieldpulse.com/pricing",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S11",
+   "publisher": "Capterra",
+   "title": "Capterra reviews",
+   "url": "https://www.capterra.com/p/127994/Jobber/reviews/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S12",
+   "publisher": "Apple",
+   "title": "App Store listing",
+   "url": "https://apps.apple.com/us/app/jobber-field-service-software/id1014146758",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S13",
+   "publisher": "Capterra",
+   "title": "Capterra reviews",
+   "url": "https://www.capterra.com/p/140363/HouseCall-Pro/reviews/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S14",
+   "publisher": "Apple",
+   "title": "App Store listing",
+   "url": "https://apps.apple.com/us/app/housecall-pro-field-service/id692833651",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S15",
+   "publisher": "Capterra",
+   "title": "Capterra reviews",
+   "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S16",
+   "publisher": "Apple",
+   "title": "App Store listing",
+   "url": "https://apps.apple.com/us/app/servicetitan-field/id1629928933",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S17",
+   "publisher": "Capterra",
+   "title": "Capterra reviews",
+   "url": "https://www.capterra.com/p/147525/Workiz/reviews/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S18",
+   "publisher": "Apple",
+   "title": "App Store listing",
+   "url": "https://apps.apple.com/us/app/workiz-field-service-software/id1469769810",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S19",
+   "publisher": "Capterra",
+   "title": "Capterra reviews",
+   "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S20",
+   "publisher": "Apple",
+   "title": "App Store listing",
+   "url": "https://apps.apple.com/us/app/fieldpulse/id1575955293",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S21",
+   "publisher": "Capterra",
+   "title": "Reviews",
+   "url": "https://www.capterra.com/p/127994/Jobber/reviews/?page=2",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S22",
+   "publisher": "Capterra",
+   "title": "Reviews",
+   "url": "https://www.capterra.com/p/150053/ServiceTitan/reviews/?page=2",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S23",
+   "publisher": "Capterra",
+   "title": "Reviews",
+   "url": "https://www.capterra.com/p/147525/Workiz/reviews/?page=2",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S24",
+   "publisher": "Capterra",
+   "title": "Reviews",
+   "url": "https://www.capterra.com/p/153475/FieldPulse/reviews/?page=2",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S25",
+   "publisher": "Jobber",
+   "title": "Announcement",
+   "url": "https://www.prnewswire.com/news-releases/jobber-integrates-with-ai-mode-in-google-search-opening-a-new-customer-acquisition-channel-for-home-and-commercial-service-businesses-302926881.html",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S26",
+   "publisher": "Housecall Pro",
+   "title": "Announcement",
+   "url": "https://www.housecallpro.com/resources/housecall-pro-google-ai-mode-integration/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S27",
+   "publisher": "Housecall Pro",
+   "title": "Announcement",
+   "url": "https://www.housecallpro.com/resources/housecall-pro-new-cfo-anan-kashyap/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S28",
+   "publisher": "FieldPulse",
+   "title": "Announcement",
+   "url": "https://www.fieldpulse.com/features/maverick",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S29",
+   "publisher": "ServiceTitan",
+   "title": "Announcement",
+   "url": "https://www.servicetitan.com/press/servicetitan-expands-into-enterprise-pest-control-lawn-care-and-pool-spa-markets",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S30",
+   "publisher": "ServiceTitan",
+   "title": "Announcement",
+   "url": "https://www.servicetitan.com/press/servicetitan-announcing-new-and-expanded-capabilities-at-pantheon-2026",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S31",
+   "publisher": "ServiceTitan",
+   "title": "Announcement",
+   "url": "https://www.servicetitan.com/press/servicetitan-announces-strategic-partnership-with-ramp-to-automate-financial-workflows-for-contractors-with-ai-powered-tools",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S32",
+   "publisher": "Jobber",
+   "title": "Announcement",
+   "url": "https://www.prnewswire.com/news-releases/jobber-launches-mcp-bringing-home-and-commercial-service-data-and-workflows-directly-into-chatgpt-and-claude-302890385.html",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S33",
+   "publisher": "Jobber",
+   "title": "Announcement",
+   "url": "https://www.prnewswire.com/news-releases/jobber-unveils-jobber-teammate-the-first-ai-agent-for-home-and-commercial-service-businesses-to-plan-act-and-learn-like-a-real-team-member-302886414.html",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S34",
+   "publisher": "Housecall Pro",
+   "title": "Announcement",
+   "url": "https://www.housecallpro.com/resources/trade-specific-software-hvac-plumbing-electrical/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S35",
+   "publisher": "FieldPulse",
+   "title": "Announcement",
+   "url": "https://www.fieldpulse.com/features/clearpath",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S36",
+   "publisher": "Workiz",
+   "title": "Announcement",
+   "url": "https://finance.yahoo.com/news/workiz-connects-millions-households-jb-130000181.html",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S37",
+   "publisher": "Workiz",
+   "title": "Announcement",
+   "url": "https://www.achrnews.com/articles/164163-workiz-partners-with-trane-american-standard",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S38",
+   "publisher": "Workiz",
+   "title": "Vendor llms.txt (machine-readable summary)",
+   "url": "https://www.workiz.com/llms.txt",
+   "accessed": "2026-11-28"
+  }
+ ]
+}

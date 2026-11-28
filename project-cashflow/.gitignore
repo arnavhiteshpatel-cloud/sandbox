@@ -4,3 +4,10 @@ jobs/*/work/
 __pycache__/
 *.pyc
 .pytest_cache/
+# large re-downloadable public raw data (see build scripts for URLs)
+PORTFOLIO/02-market-opportunity-hvac/data_raw/*.zip
+PORTFOLIO/02-market-opportunity-hvac/data_raw/susb21.xlsx
+FULFILLMENT_TOOLKIT/monitor/monitor_data/
+jobs/
+*.html
+!PORTFOLIO/data-services-v1/**/*.html

@@ -1,0 +1,7 @@
+{"client": "Example - FSM software watchlist", "cadence": "monthly",
+ "watch": [
+  {"entity": "Housecall Pro", "label": "pricing", "url": "https://www.housecallpro.com/pricing/", "keywords": ["$", "month", "user", "plan"]},
+  {"entity": "Jobber", "label": "pricing", "url": "https://www.getjobber.com/pricing/", "keywords": ["$", "month", "user", "plan"]},
+  {"entity": "Workiz", "label": "pricing", "url": "https://www.workiz.com/pricing/", "keywords": ["$", "month", "user", "plan"]}
+ ],
+ "notes": "Demonstration config. Real client configs live in this folder, one file per client."}

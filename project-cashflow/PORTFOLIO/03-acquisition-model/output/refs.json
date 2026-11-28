@@ -1,0 +1,29 @@
+{
+ "rows": {
+  "rev": 5,
+  "sde": 6,
+  "gm": 7,
+  "capex": 8,
+  "cfads": 9,
+  "sba_pay": 10,
+  "sn_pay": 11,
+  "ds": 12,
+  "dscr": 13,
+  "cash": 14,
+  "cum": 15,
+  "sba_bal": 16,
+  "sn_bal": 17,
+  "ev": 18,
+  "eq_exit": 19,
+  "eq_cf": 20
+ },
+ "results": {
+  "irr": "Model!$C$23",
+  "moic": "Model!$C$24",
+  "dscr1": "Model!$C$25",
+  "cash1": "Model!$C$26",
+  "equity_in": "Model!$C$27",
+  "coc1": "Model!$C$28",
+  "payback": "Model!$C$29"
+ }
+}
