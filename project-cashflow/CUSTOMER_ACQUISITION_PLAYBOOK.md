@@ -1,5 +1,7 @@
 # Customer acquisition playbook
 
+> **Current plan (Nov 28): Upwork research contracts only.** Follow `QUICK_START_GUIDE.pdf` (5 pages). Fiverr, PeoplePerHour, Project Catalog and email outreach are parked; the documents below are kept for reference.
+
 Acquisition sank earlier projects, so it starts on day 1. All production infrastructure is already built.
 
 ## Channel plan (evidence-ranked)

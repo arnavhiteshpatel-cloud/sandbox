@@ -1,5 +1,7 @@
 # 14-day validation plan
 
+> **Current plan (Nov 28): Upwork research contracts only.** Follow `QUICK_START_GUIDE.pdf` (5 pages). Fiverr, PeoplePerHour, Project Catalog and email outreach are parked; the documents below are kept for reference.
+
 **Purpose:** paying customers and measurable evidence, not more infrastructure. Built and ready: 4 samples, report engine, QC, 990-PF + Grants.gov pipelines, tracker.
 
 **Spend cap:** ≤ $50 (Connects only if Upwork requires it; any ID fee). **Your time cap:** ≤ 12 hours over 14 days without a win.

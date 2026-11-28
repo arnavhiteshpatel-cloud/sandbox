@@ -1,5 +1,7 @@
 # Marketplace application queue (ready for your approval)
 
+> **Current plan (Nov 28): Upwork research contracts only.** Follow `QUICK_START_GUIDE.pdf` (5 pages). Fiverr, PeoplePerHour, Project Catalog and email outreach are parked; the documents below are kept for reference.
+
 Nothing has been submitted, published or purchased. Upwork requires a human to submit proposals. The official Upwork connector in Claude drafts them, and you confirm each one. All copy is honest: you're a new provider, the work is AI-assisted and human-reviewed, and there are no claimed clients or credentials.
 
 **Showing samples without publishing anything:** upload `PORTFOLIO/*/previews/*.png` as Upwork portfolio items, and attach the relevant sample PDF to proposals. No public URL is needed.

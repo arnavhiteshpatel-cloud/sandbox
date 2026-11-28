@@ -1,5 +1,7 @@
 # Outreach approval queue
 
+> **Current plan (Nov 28): Upwork research contracts only.** Follow `QUICK_START_GUIDE.pdf` (5 pages). Fiverr, PeoplePerHour, Project Catalog and email outreach are parked; the documents below are kept for reference.
+
 **Nothing has been sent.** The red team limits outreach in the test to **5 or fewer** emails, each to a firm with **public evidence of buying this kind of work** (contractor or research postings). Mass outreach was rejected (0.5–3.4% reply benchmarks, and no evidence of agency demand).
 
 **To send:** edit `[NAME]`, `[POSTAL ADDRESS]` and `[SAMPLE]`. Send from your own email, or the channel the firm published. Log each one in PROFITABILITY_TRACKER.xlsx → Pipeline. One follow-up after 5–7 days, then stop.

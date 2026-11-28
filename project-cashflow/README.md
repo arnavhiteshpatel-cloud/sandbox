@@ -1,5 +1,7 @@
 # Project Cashflow: monetising existing AI capacity
 
+> **Current plan (Nov 28): Upwork research contracts only.** Follow `QUICK_START_GUIDE.pdf` (5 pages). Fiverr, PeoplePerHour, Project Catalog and email outreach are parked; the documents below are kept for reference.
+
 **Goal:** `revenue − fees − expenses − $200 Claude − $15 × your hours > 0`, ideally $600–1,000+/month for 5–15 hours.
 
 **Start here:** [`EXECUTIVE_ACTION_PLAN.md`](EXECUTIVE_ACTION_PLAN.md), your tasks in order, with prepared messages.

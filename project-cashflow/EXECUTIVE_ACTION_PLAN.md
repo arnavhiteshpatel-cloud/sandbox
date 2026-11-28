@@ -1,5 +1,7 @@
 # Executive action plan: only what you need to do, in order
 
+> **Current plan (Nov 28): Upwork research contracts only.** Follow `QUICK_START_GUIDE.pdf` (5 pages). Fiverr, PeoplePerHour, Project Catalog and email outreach are parked; the documents below are kept for reference.
+
 **Strategy:** sell verified, source-linked business research on Upwork (primary). Run grant funder research on the same engine at ~30% effort (fallback). Why: FINAL_MONETIZATION_RECOMMENDATION.md.
 
 **Everything is built:** 4 sample reports, production engine, QC, data pipelines, tracker, templates. Nothing has been sent, bought or published.

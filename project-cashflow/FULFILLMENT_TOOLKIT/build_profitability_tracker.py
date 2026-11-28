@@ -28,8 +28,7 @@ B = Font(name=F, bold=True); N = Font(name=F); BLUE = Font(name=F, color="0000FF
 S = Font(name=F, size=9, italic=True, color="666666"); Y = PatternFill("solid", fgColor="FFF9DB")
 USD = '$#,##0.00;($#,##0.00);"-"'; USD0 = '$#,##0;($#,##0);"-"'; HRS = '0.0'; PCT = '0.0%;(0.0%);"-"'
 
-CHANNELS = ["PPH Offer", "PPH proposal", "Upwork proposal", "Upwork Project Catalog", "Fiverr gig", "Agency outreach",
-            "Advisor/broker outreach", "Referral", "Direct inbound", "Other"]
+CHANNELS = ["Upwork proposal", "Upwork invitation", "Upwork repeat client", "Other"]
 STAGES = ["Identified", "Drafted", "Approved", "Sent/Submitted", "Replied (L1)", "Qualified (L2)", "Paid order/funded (L3)",
           "Delivered", "Paid (L4)", "Repeat/recurring (L5)", "Lost", "Withdrawn"]
 ACTIVITIES = ["Prospecting/review", "Approving outreach", "Proposal/application", "Client communication", "Scoping",
@@ -60,8 +59,8 @@ def main() -> None:
     dv = DataValidation(type="list", formula1="=Lists!$A$1:$A$10"); pipe.add_data_validation(dv); dv.add("B2:B1000")
     dv2 = DataValidation(type="list", formula1="=Lists!$B$1:$B$12"); pipe.add_data_validation(dv2); dv2.add("G2:G1000")
     dv3 = DataValidation(type="whole", operator="between", formula1="0", formula2="5"); pipe.add_data_validation(dv3); dv3.add("H2:H1000")
-    pipe.cell(2, 1, "2026-11-28"); pipe.cell(2, 2, "PPH Offer"); pipe.cell(2, 3, "EXAMPLE ROW — delete me"); pipe.cell(2, 5, "Competitor Pack")
-    pipe.cell(2, 6, 149); pipe.cell(2, 7, "Identified"); pipe.cell(2, 8, 0); pipe.cell(2, 9, "Publish offer")
+    pipe.cell(2, 1, "2026-11-28"); pipe.cell(2, 2, "Upwork proposal"); pipe.cell(2, 3, "EXAMPLE ROW — delete me"); pipe.cell(2, 5, "Competitor analysis report")
+    pipe.cell(2, 6, 350); pipe.cell(2, 7, "Identified"); pipe.cell(2, 8, 0); pipe.cell(2, 9, "Submit proposal")
     for c in range(1, 12): pipe.cell(2, c).font = S
     pipe.freeze_panes = "A2"
 

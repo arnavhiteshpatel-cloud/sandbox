@@ -5,6 +5,7 @@
 `revenue − platform/processing fees − expenses − $200 Claude − $15 × personal hours > 0`, preferably $600–1,000+/month in 5–15 h. The $200 plan is kept regardless, so don't recommend downgrading.
 
 ## Decision
+- **Nov 28 update: the owner narrowed the plan to Upwork research contracts only.** The operating manual is `QUICK_START_GUIDE.pdf` (built by `REPORTS/quick-start/build_quickstart.py`, which checks every file it links). All other channels and the E1–E5 emails are parked.
 - **Primary: verified business research desk on Upwork.** Competitor packs at $149 → $199, local or industry briefs at $249–349, and custom jobs quoted to the post's budget.
 - **Fallback: Peer Funder Map (grant research).** $149 / $249 / $399, at about 30% of proposal effort.
 - Day-14 switch rules are in FOURTEEN_DAY_VALIDATION_PLAN.md. Full reasoning is in FINAL_MONETIZATION_RECOMMENDATION.md.
@@ -28,7 +29,7 @@
 
 ## Open items and known gaps
 - **Not yet built (by design, waits for demand):** 990 Schedule I parsing for community-foundation/public-charity funders, needed only for Peer Funder Map Standard; about 1–2 h when the first order arrives.
-- **Time-sensitive:** outreach E5 (fundRISING) responds to a posting that closes **Dec 11, 2026**. Approve or skip it before then.
+- Outreach E1–E5 (including fundRISING, closes Dec 11) is parked under the Upwork-only plan.
 - The grant-consultant drafts originally priced a $99/$150 wholesale tier. `build_databases.py` rewrites them to the $149 Starter price (3 prepaid for $357), per SERVICE_OFFERINGS.md. The raw JSONL is left as the agent wrote it.
 - Upwork listings in the queues are search-indexed and their availability is unverified. Verify via the connector.
 - The funder report's keyword classification needs a human relevance check for each new cause. Grants.gov keyword matches are broad, so filter in review.
