@@ -1,0 +1,24 @@
+# Opportunity JSONL schema (one JSON object per line)
+Fields (use null when unknown — never guess or invent):
+- id: short unique string, e.g. "algora-cal-1234"
+- source_platform: e.g. "Algora", "Upwork", "Freelancer", "HN Seeking Freelancer"
+- title
+- url: direct URL to the opportunity
+- posted_date: ISO date if known
+- budget_min, budget_max: numbers (in listed currency)
+- currency: "USD" etc.
+- payment_type: "fixed" | "hourly" | "bounty" | "prize" | "salary-contract"
+- deliverable: 1-2 sentence summary of what must be delivered
+- buyer_info: payment verified? history/spend/rating/hire rate, company name if public
+- competition: proposals count / attempts / competing PRs / applicants, as shown
+- experience_requirements
+- ai_policy_notes: anything about AI use allowed/banned (platform or buyer)
+- est_claude_hours: rough
+- est_personal_hours: rough (review, QA, communication)
+- application_cost: e.g. "16 Connects (~$2.40)", "free", "1 bid"
+- platform_fee_pct
+- recurring_potential: "none" | "low" | "medium" | "high"
+- category: e.g. "data-extraction", "spreadsheet-automation", "python-script", "web-fix", "scraping", "oss-bounty", "shopify", "research", "agency"
+- evidence_confidence: "verified-live" (you fetched the page and it shows open/active) | "indexed" (seen only in search results/snippets; may be stale) | "secondhand"
+- checked_at: ISO timestamp
+- notes

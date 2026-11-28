@@ -1,0 +1,480 @@
+[
+  {
+    "file": "bluekettle_01.pdf",
+    "vendor": "Blue Kettle Catering Co. (DEMO)",
+    "invoice_number": "BK5501",
+    "invoice_date": "2026-10-05",
+    "due_date": "2026-11-04",
+    "due_date_derived": true,
+    "currency": "USD",
+    "subtotal": 675.0,
+    "tax": 42.19,
+    "total": 717.19,
+    "lines": [
+      {
+        "description": "Coffee service, half day",
+        "quantity": 4.0,
+        "unit_price": 60.0,
+        "amount": 240.0
+      },
+      {
+        "description": "Lunch platter (serves 10)",
+        "quantity": 3.0,
+        "unit_price": 145.0,
+        "amount": 435.0
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "due_date",
+        "No due date printed; derived from 'Net 30' terms"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "bluekettle_02.pdf",
+    "vendor": "Blue Kettle Catering Co. (DEMO)",
+    "invoice_number": "BK5502",
+    "invoice_date": "2026-10-14",
+    "due_date": "2026-11-13",
+    "due_date_derived": true,
+    "currency": "USD",
+    "subtotal": 765.5,
+    "tax": 47.84,
+    "total": 813.34,
+    "lines": [
+      {
+        "description": "Pastry tray",
+        "quantity": 3.0,
+        "unit_price": 38.5,
+        "amount": 115.5
+      },
+      {
+        "description": "Lunch platter (serves 10)",
+        "quantity": 2.0,
+        "unit_price": 145.0,
+        "amount": 290.0
+      },
+      {
+        "description": "Coffee service, half day",
+        "quantity": 6.0,
+        "unit_price": 60.0,
+        "amount": 360.0
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "due_date",
+        "No due date printed; derived from 'Net 30' terms"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "bluekettle_03.pdf",
+    "vendor": "Blue Kettle Catering Co. (DEMO)",
+    "invoice_number": "BK5503",
+    "invoice_date": "2026-10-23",
+    "due_date": "2026-11-22",
+    "due_date_derived": true,
+    "currency": "USD",
+    "subtotal": 1006.0,
+    "tax": 62.88,
+    "total": 1068.88,
+    "lines": [
+      {
+        "description": "Lunch platter (serves 10)",
+        "quantity": 5.0,
+        "unit_price": 145.0,
+        "amount": 725.0
+      },
+      {
+        "description": "Pastry tray",
+        "quantity": 6.0,
+        "unit_price": 38.5,
+        "amount": 231.0
+      },
+      {
+        "description": "Delivery & setup",
+        "quantity": 2.0,
+        "unit_price": 25.0,
+        "amount": 50.0
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "due_date",
+        "No due date printed; derived from 'Net 30' terms"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "harborpine_01.pdf",
+    "vendor": "Harbor & Pine Facilities Ltd (DEMO)",
+    "invoice_number": "HP/26/311",
+    "invoice_date": "2026-10-03",
+    "due_date": "2026-10-17",
+    "due_date_derived": false,
+    "currency": "GBP",
+    "subtotal": 280.0,
+    "tax": 56.0,
+    "total": 336.0,
+    "lines": [
+      {
+        "description": "Window cleaning (external)",
+        "quantity": 1.0,
+        "unit_price": 185.0,
+        "amount": 185.0
+      },
+      {
+        "description": "Carpet spot treatment",
+        "quantity": 1.0,
+        "unit_price": 95.0,
+        "amount": 95.0
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "invoice_date",
+        "'03/10/2026' is ambiguous; read as day-first from currency/locale"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "harborpine_02.pdf",
+    "vendor": "Harbor & Pine Facilities Ltd (DEMO)",
+    "invoice_number": "HP/26/312",
+    "invoice_date": "2026-10-10",
+    "due_date": "2026-10-24",
+    "due_date_derived": false,
+    "currency": "GBP",
+    "subtotal": 2719.8,
+    "tax": 543.96,
+    "total": 3263.76,
+    "lines": [
+      {
+        "description": "Monthly cleaning service",
+        "quantity": 5.0,
+        "unit_price": 420.0,
+        "amount": 2100.0
+      },
+      {
+        "description": "Window cleaning (external)",
+        "quantity": 3.0,
+        "unit_price": 185.0,
+        "amount": 555.0
+      },
+      {
+        "description": "Consumables restock",
+        "quantity": 1.0,
+        "unit_price": 64.8,
+        "amount": 64.8
+      }
+    ],
+    "issues": [],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "harborpine_03.pdf",
+    "vendor": "Harbor & Pine Facilities Ltd (DEMO)",
+    "invoice_number": "HP/26/313",
+    "invoice_date": "2026-10-17",
+    "due_date": "2026-10-31",
+    "due_date_derived": false,
+    "currency": "GBP",
+    "subtotal": 2789.0,
+    "tax": 557.8,
+    "total": 3346.8,
+    "lines": [
+      {
+        "description": "Carpet spot treatment",
+        "quantity": 1.0,
+        "unit_price": 95.0,
+        "amount": 95.0
+      },
+      {
+        "description": "Consumables restock",
+        "quantity": 5.0,
+        "unit_price": 64.8,
+        "amount": 324.0
+      },
+      {
+        "description": "Monthly cleaning service",
+        "quantity": 3.0,
+        "unit_price": 420.0,
+        "amount": 1260.0
+      },
+      {
+        "description": "Window cleaning (external)",
+        "quantity": 6.0,
+        "unit_price": 185.0,
+        "amount": 1110.0
+      }
+    ],
+    "issues": [],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "harborpine_04.pdf",
+    "vendor": "Harbor & Pine Facilities Ltd (DEMO)",
+    "invoice_number": "HP/26/312",
+    "invoice_date": "2026-10-24",
+    "due_date": "2026-11-07",
+    "due_date_derived": false,
+    "currency": "GBP",
+    "subtotal": 2029.8,
+    "tax": 405.96,
+    "total": 2435.76,
+    "lines": [
+      {
+        "description": "Consumables restock",
+        "quantity": 1.0,
+        "unit_price": 64.8,
+        "amount": 64.8
+      },
+      {
+        "description": "Carpet spot treatment",
+        "quantity": 6.0,
+        "unit_price": 95.0,
+        "amount": 570.0
+      },
+      {
+        "description": "Monthly cleaning service",
+        "quantity": 2.0,
+        "unit_price": 420.0,
+        "amount": 840.0
+      },
+      {
+        "description": "Window cleaning (external)",
+        "quantity": 3.0,
+        "unit_price": 185.0,
+        "amount": 555.0
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "due_date",
+        "'07/11/2026' is ambiguous; read as day-first from currency/locale"
+      ],
+      [
+        "ERROR",
+        "invoice_number",
+        "Duplicate of harborpine_02.pdf (same vendor + number) \u2014 possible double billing"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "REVIEW"
+  },
+  {
+    "file": "northwind_01.pdf",
+    "vendor": "Northwind Office Supply (DEMO)",
+    "invoice_number": "NW-2026100",
+    "invoice_date": "2026-10-01",
+    "due_date": "2026-10-31",
+    "due_date_derived": false,
+    "currency": "USD",
+    "subtotal": 101.5,
+    "tax": 8.37,
+    "total": 109.87,
+    "lines": [
+      {
+        "description": "Copy paper, A4, 5-ream box",
+        "quantity": 2.0,
+        "unit_price": 32.5,
+        "amount": 65.0
+      },
+      {
+        "description": "Desk organizer",
+        "quantity": 2.0,
+        "unit_price": 18.25,
+        "amount": 36.5
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "invoice_date",
+        "'10/01/2026' is ambiguous; read as month-first from currency/locale"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "northwind_02.pdf",
+    "vendor": "Northwind Office Supply (DEMO)",
+    "invoice_number": "NW-2026101",
+    "invoice_date": "2026-10-07",
+    "due_date": "2026-11-06",
+    "due_date_derived": false,
+    "currency": "USD",
+    "subtotal": 178.2,
+    "tax": 14.7,
+    "total": 192.9,
+    "lines": [
+      {
+        "description": "Copy paper, A4, 5-ream box",
+        "quantity": 4.0,
+        "unit_price": 32.5,
+        "amount": 130.0
+      },
+      {
+        "description": "Ergonomic mouse",
+        "quantity": 1.0,
+        "unit_price": 29.95,
+        "amount": 29.95
+      },
+      {
+        "description": "Desk organizer",
+        "quantity": 1.0,
+        "unit_price": 18.25,
+        "amount": 18.25
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "due_date",
+        "'11/06/2026' is ambiguous; read as month-first from currency/locale"
+      ],
+      [
+        "INFO",
+        "invoice_date",
+        "'10/07/2026' is ambiguous; read as month-first from currency/locale"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "northwind_03.pdf",
+    "vendor": "Northwind Office Supply (DEMO)",
+    "invoice_number": "NW-2026102",
+    "invoice_date": "2026-10-13",
+    "due_date": "2026-11-12",
+    "due_date_derived": false,
+    "currency": "USD",
+    "subtotal": 524.7,
+    "tax": 43.29,
+    "total": 567.99,
+    "lines": [
+      {
+        "description": "Toner cartridge TN-660",
+        "quantity": 5.0,
+        "unit_price": 74.99,
+        "amount": 374.95
+      },
+      {
+        "description": "Ergonomic mouse",
+        "quantity": 5.0,
+        "unit_price": 29.95,
+        "amount": 149.75
+      }
+    ],
+    "issues": [
+      [
+        "INFO",
+        "due_date",
+        "'11/12/2026' is ambiguous; read as month-first from currency/locale"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "OK"
+  },
+  {
+    "file": "northwind_04.pdf",
+    "vendor": "Northwind Office Supply (DEMO)",
+    "invoice_number": "NW-2026103",
+    "invoice_date": "2026-10-19",
+    "due_date": "2026-11-18",
+    "due_date_derived": false,
+    "currency": "USD",
+    "subtotal": 629.64,
+    "tax": 51.95,
+    "total": 691.59,
+    "lines": [
+      {
+        "description": "Ergonomic mouse",
+        "quantity": 6.0,
+        "unit_price": 29.95,
+        "amount": 179.7
+      },
+      {
+        "description": "Toner cartridge TN-660",
+        "quantity": 6.0,
+        "unit_price": 74.99,
+        "amount": 449.94
+      }
+    ],
+    "issues": [
+      [
+        "ERROR",
+        "total",
+        "Subtotal + tax = 681.59 but stated total is 691.59 (difference +10.00)"
+      ]
+    ],
+    "extractor": "deterministic",
+    "status": "REVIEW"
+  },
+  {
+    "file": "northwind_05.pdf",
+    "vendor": "Northwind Office Supply (DEMO)",
+    "invoice_number": "NW-2026104",
+    "invoice_date": "2026-10-25",
+    "due_date": "2026-11-24",
+    "due_date_derived": false,
+    "currency": "USD",
+    "subtotal": 478.73,
+    "tax": 39.5,
+    "total": 518.23,
+    "lines": [
+      {
+        "description": "Toner cartridge TN-660",
+        "quantity": 2.0,
+        "unit_price": 74.99,
+        "amount": 149.98
+      },
+      {
+        "description": "Whiteboard markers (12)",
+        "quantity": 6.0,
+        "unit_price": 11.4,
+        "amount": 68.4
+      },
+      {
+        "description": "Desk organizer",
+        "quantity": 4.0,
+        "unit_price": 18.25,
+        "amount": 73.0
+      },
+      {
+        "description": "Ergonomic mouse",
+        "quantity": 3.0,
+        "unit_price": 29.95,
+        "amount": 89.85
+      },
+      {
+        "description": "Copy paper, A4, 5-ream box",
+        "quantity": 3.0,
+        "unit_price": 32.5,
+        "amount": 97.5
+      }
+    ],
+    "issues": [],
+    "extractor": "deterministic",
+    "status": "OK"
+  }
+]

@@ -1,0 +1,6 @@
+# client data never enters git
+jobs/*/input/
+jobs/*/work/
+__pycache__/
+*.pyc
+.pytest_cache/
