@@ -12,8 +12,8 @@
 ## What exists
 | Area | Status |
 |---|---|
-| Research | 7 parallel workstreams + red team. Files in `research/v2/`: pricing 90 price points, 44 channels, 27 models, 55 opportunities, 124 prospects + grant-consultant search, red-team review. v1 is in `research/raw/` |
-| Databases | IMMEDIATE_PAID_OPPORTUNITIES.xlsx (66 current/possible + 23 historical), WHITE_LABEL_AGENCY_PROSPECTS.xlsx (150+), MONETIZATION_CHANNELS.xlsx (44), RESEARCH_SOURCES.xlsx (973 URLs). Rebuild with `FULFILLMENT_TOOLKIT/build_databases.py` |
+| Research | 7 parallel workstreams + red team. Files in `research/v2/`: pricing 90 price points, 44 channels, 27 models, 55 opportunities, 124 prospects + 37 grant consultancies (prospects_grants.jsonl), red-team review. v1 is in `research/raw/` |
+| Databases | IMMEDIATE_PAID_OPPORTUNITIES.xlsx (66 current/possible + 23 historical), WHITE_LABEL_AGENCY_PROSPECTS.xlsx (187, incl. 45 grant consultancies), MONETIZATION_CHANNELS.xlsx (44), RESEARCH_SOURCES.xlsx (1,078 URLs). Rebuild with `FULFILLMENT_TOOLKIT/build_databases.py` |
 | Economics | BUSINESS_MODEL_COMPARISON.xlsx (12 models, weighted, 3 scenarios × 5 horizons), PRICING_AND_UNIT_ECONOMICS.xlsx, PERSONAL_TIME_REQUIREMENTS.xlsx. Rebuild with `build_strategy_workbooks.py` (all recalculated, 0 errors) |
 | Samples | `PORTFOLIO/01–04`, all QC'd with 0 blockers and live-checked sources. Previews in `*/previews/` |
 | Production | `FULFILLMENT_TOOLKIT/` covers: report engine (spec → PDF + XLSX), SVG charts, research-job scaffold + workflow, 990-PF fetch/parse, funder report generator (parameterised; reproduces Sample 04 exactly), Grants.gov scanner, page monitor (tested), marketplace scanners |
@@ -28,6 +28,8 @@
 
 ## Open items and known gaps
 - **Not yet built (by design, waits for demand):** 990 Schedule I parsing for community-foundation/public-charity funders, needed only for Peer Funder Map Standard; about 1–2 h when the first order arrives.
+- **Time-sensitive:** outreach E5 (fundRISING) responds to a posting that closes **Dec 11, 2026**. Approve or skip it before then.
+- The grant-consultant drafts originally priced a $99/$150 wholesale tier. `build_databases.py` rewrites them to the $149 Starter price (3 prepaid for $357), per SERVICE_OFFERINGS.md. The raw JSONL is left as the agent wrote it.
 - Upwork listings in the queues are search-indexed and their availability is unverified. Verify via the connector.
 - The funder report's keyword classification needs a human relevance check for each new cause. Grants.gov keyword matches are broad, so filter in review.
 - Win rates, hours and month-6 economics are **assumptions**. Replace them with tracker actuals after day 14.

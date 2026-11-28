@@ -12,7 +12,7 @@
 | Final recommendation (primary + fallback, red team, decision framework) | `FINAL_MONETIZATION_RECOMMENDATION.md` |
 | Business model comparison (12 models, weighted scores, 5-horizon economics) | `BUSINESS_MODEL_COMPARISON.xlsx` |
 | Immediate paid opportunities (current + historical) | `IMMEDIATE_PAID_OPPORTUNITIES.xlsx` |
-| White-label / partner prospects (150+, evidence-classed, drafts) | `WHITE_LABEL_AGENCY_PROSPECTS.xlsx` |
+| White-label / partner prospects (187, incl. 45 grant consultancies; evidence-classed, drafts) | `WHITE_LABEL_AGENCY_PROSPECTS.xlsx` |
 | Monetisation channels (44 platforms ranked) | `MONETIZATION_CHANNELS.xlsx` |
 | Service offerings | `SERVICE_OFFERINGS.md` |
 | Pricing and unit economics | `PRICING_AND_UNIT_ECONOMICS.xlsx` |
@@ -25,7 +25,7 @@
 | Fulfilment toolkit (990-PF pipeline, report engine, monitor, builders) | `FULFILLMENT_TOOLKIT/` |
 | Quality control (automated QC, independent review prompt, human gates) | `QUALITY_CONTROL/` |
 | Client intake (form, scope confirmation, data and AI policy) | `CLIENT_INTAKE/` |
-| Research sources (973 URLs) | `RESEARCH_SOURCES.xlsx` (raw notes in `research/`) |
+| Research sources (1,078 URLs) | `RESEARCH_SOURCES.xlsx` (raw notes in `research/`) |
 | 14-day validation plan | `FOURTEEN_DAY_VALIDATION_PLAN.md` |
 | Profitability tracker (operating ledger) | `PROFITABILITY_TRACKER.xlsx` |
 | Continuity handoff | `HANDOFF.md` |

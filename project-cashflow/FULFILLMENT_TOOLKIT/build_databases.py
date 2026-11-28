@@ -98,8 +98,8 @@ def immediate():
     b.sheet("Immediate queue", cols, [row(r, i) for i, r in enumerate(live, 1)], w,
             note="Open or possibly-open paid assignments (checked 2026-11-28). Upwork blocks automated access: 'open-indexed' = seen in search results only; verify each via the Upwork connector before applying. Kolabtree jobs require credentials the owner may not have.")
     b.sheet("Grant research (verify)", ["#", "Title (as indexed)", "URL", "Line", "Status"],
-            [[i, t, u, "PRIMARY", "Indexed Sep–Nov 2026; availability unverified"] for i, (t, u) in enumerate(grant_seen, 1)], [4, 70, 70, 10, 36],
-            note="Grant-research jobs seen in search indexes on 2026-11-28 — demand evidence for the primary line; check live status via the Upwork connector.")
+            [[i, t, u, "Fallback (grant)", "Indexed Sep–Nov 2026; availability unverified"] for i, (t, u) in enumerate(grant_seen, 1)], [4, 70, 70, 10, 36],
+            note="Grant-research jobs seen in search indexes on 2026-11-28 — demand evidence for the fallback line; check live status via the Upwork connector.")
     b.sheet("Freelancer.com research (live)", ["ID", "Title", "URL", "Budget (USD est.)", "Bids", "Age (h)", "Client location", "Category", "Description"],
             [[r["id"], r["title"], r["url"], f"{r.get('budget_min_usd') or 0:.0f}–{r.get('budget_max_usd') or 0:.0f} ({r.get('currency')}, {r.get('payment_type')})",
               r.get("bid_count"), r.get("age_hours"), r.get("client_location"), r.get("category"), (r.get("description") or "")[:600]] for r in sorted(fl, key=lambda r: r.get("bid_count") or 0)],
@@ -108,6 +108,11 @@ def immediate():
             note="Expired assignments kept as evidence of what buyers pay for (not for applying).")
     b.close()
     return len(live), len(grant_seen), len(fl), len(hist)
+
+
+def fix_price(t: str) -> str:
+    t = re.sub(r",? then \$150( each)?", " (or three prepaid for $357)", t)
+    return t.replace("$99", "$149")
 
 
 def prospects():
@@ -121,6 +126,9 @@ def prospects():
         r["evidence_of_client_work"] = r.get("evidence_prospect_research")
         r["evidence_of_outsourcing"] = r.get("evidence_outsourcing_or_hiring")
         r["industry"] = r.get("industry") or "Grant consulting"
+        for k in ("pilot_project", "outreach_draft"):  # align the agent's $99/$150 wholesale idea with SERVICE_OFFERINGS.md (no wholesale tier)
+            if r.get(k):
+                r[k] = fix_price(r[k])
     allp = grants + jl(V2 / "prospects_advisory.jsonl") + jl(V2 / "prospects_marketing.jsonl") + v1
     seen, uniq = set(), []
     for r in allp:
@@ -135,20 +143,20 @@ def prospects():
     w = [7, 28, 26, 14, 16, 30, 36, 36, 16, 30, 16, 32, 22, 26, 12, 18, 60, 6, 14, 9]
     rows = []
     for i, r in enumerate(uniq, 1):
-        line = "PRIMARY" if r.get("segment") == "grant-consulting" else "fallback"
+        line = "Fallback (grant)" if r.get("segment") == "grant-consulting" else "Primary (inbound only)"
         rows.append([i, r.get("company"), r.get("website"), r.get("segment"), r.get("industry"), r.get("services"), r.get("evidence_of_client_work"),
                      r.get("evidence_of_outsourcing"), r.get("evidence_class"), r.get("public_contact"), r.get("decision_maker_role"), r.get("why_need"),
                      r.get("best_deliverable"), r.get("pilot_project"), r.get("potential_recurring_usd_month"), r.get("outreach_channel"), r.get("outreach_draft"),
                      r.get("fit_score"), r.get("evidence_confidence"), line])
     b = Book(ROOT / "WHITE_LABEL_AGENCY_PROSPECTS.xlsx")
-    b.sheet("All prospects", cols, rows, w, note=f"{len(rows)} organisations with public evidence (checked 2026-11-28). Grant consultancies (PRIMARY line) first, then by fit. Contacts copied exactly as published; nothing sent. Evidence classes distinguish hiring/outsourcing evidence from mere prospects.")
+    b.sheet("All prospects", cols, rows, w, note=f"{len(rows)} organisations with public evidence (checked 2026-11-28). Grant consultancies (fallback line, the only segment with outreach evidence) first, then by fit. Pilot prices aligned to SERVICE_OFFERINGS.md: $149 per client map, white-label, or 3 prepaid for $357. Contacts copied exactly as published; nothing sent. Evidence classes distinguish hiring/outsourcing evidence from mere prospects.")
     best = [r for r in rows if r[17] and float(r[17]) >= 4][:30] if any(r[17] for r in rows) else rows[:30]
     b.sheet("Top 30", cols, best[:30], w)
     from collections import Counter
     cnt = Counter((r[3], r[8]) for r in rows)
     b.sheet("Evidence summary", ["Segment", "Evidence class", "Count"], [[s, e, n] for (s, e), n in sorted(cnt.items())], [22, 30, 8])
     b.close()
-    return len(rows), sum(1 for r in rows if r[19] == "PRIMARY")
+    return len(rows), sum(1 for r in rows if r[19].startswith("Fallback"))
 
 
 def channels():

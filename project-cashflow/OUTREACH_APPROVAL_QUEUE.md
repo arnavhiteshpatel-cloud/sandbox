@@ -43,15 +43,26 @@ Don't attach files to a first email. Offer the sample instead.
 >
 > AI-assisted, with every funder checked against its filing. NDA welcome; nothing reused.
 
-## E5. The Wilkinson Firm (grant line, fit 4)
-- **Evidence:** grant-writer posting that mentions building "the grant pipeline tracker as the firm's non-dilutive capital memory": https://careers-page.com/thewilkinsonfirm/job/7XV5YR63
-- **To:** contactus@thewilkinsonfirm.com (as published)
-- **Caution:** their posting offers contingency pay (5–10% of awards). **Don't accept contingency terms** (professional fundraising codes discourage it). Offer fixed price only.
-> Hello, your grant-writer posting mentions building "the grant pipeline tracker as the firm's non-dilutive capital memory". I could build that as a fixed-price deliverable.
+## E5. fundRISING (grant line, fit 5) · time-sensitive: their posting closes Dec 11, 2026
+- **Evidence:** open Idealist contract role ("Research and Grant Support Associate", $50/hour) to "manage and maintain funding pipelines for approximately 8-12 nonprofit clients" and "research and evaluate foundation, corporate, and government funding opportunities": https://www.idealist.org/en/consultant-job/9e7a6df38db54163978d5ba78a718b13-research-and-grant-support-associate-fundrising-silver-spring. Services page lists "Prospect research and qualification": https://www.fundrising.us/menu-of-services
+- **To:** hiring@fundrising.us (published for that posting; https://www.fundrising.us/our-team). The firm has no general email, only a consultation booking link.
+- **Why not apply for the role itself:** it guarantees 100–120 h/month of your time, which breaks your 15 h cap, and billing hourly for AI-produced work would misstate hours. Offer the deliverable instead and say plainly that it isn't an application.
+- **Subject:** Re: Research and Grant Support Associate (a fixed-price alternative, not an application)
+> Hello fundRISING team, your Research and Grant Support Associate posting describes funding pipelines for 8–12 clients. I'm not applying for the hourly role, but I can offer one piece of it as a fixed-price deliverable.
 >
-> Pilot: 25 current federal (Grants.gov), state and foundation opportunities, each screened for whether a for-profit staffing firm is eligible, with deadlines, award ranges, matching requirements and source links, in a sortable workbook. $249 fixed; no contingency. AI-assisted, with eligibility checked by me against each notice. I don't give legal advice.
+> Per-client funder maps built from foundations' own IRS 990-PF grant records: who funded similar organisations, how much and when, and whether each foundation accepts applications or is invitation-only. Delivered as a sortable workbook plus a 2-page summary, white-label, in five business days. $149 for one client, or three prepaid for $357.
+>
+> I'm a new provider without references. The research is AI-assisted and I check every funder against its filing. It's research, not a funding guarantee. Happy to send an Arizona sample.
 
 ---
 
 ## Held back (evidence exists, but the red team caps the test at 5)
-`WHITE_LABEL_AGENCY_PROSPECTS.xlsx` lists 150+ organisations, with draft messages for the top 30+. Use them only after the day-14 review, and only on the track that wins. Grant-consultant prospects from the dedicated search are added there automatically when `build_databases.py` is re-run.
+**First reserves.** Swap one in if you skip an email above, all at $149 per client map, white-label:
+| Firm | Why | Channel (as published) |
+|---|---|---|
+| Summit Grant Strategies (CO) | Expanding into Arizona; every engagement starts with funder research, so it matches Sample 04 exactly | admin@summitgrantstrategies.com |
+| Aurora Grants (Houston) | Writers are independent contractors; researches funders for clients | contact form, auroragrants.com/contact |
+| HC Growth Strategies (NV/NM) | Recruits grant-research talent | info@hozhonigo.com |
+| The Wilkinson Firm | Grant-writer posting mentions a pipeline tracker. Moved out of E5: for-profit staffing client, and the posting offers contingency pay | contactus@thewilkinsonfirm.com (fixed price only, no contingency) |
+
+`WHITE_LABEL_AGENCY_PROSPECTS.xlsx` lists 187 organisations, including 45 grant consultancies (37 from the dedicated search, checked 2026-11-28). Drafts are prepared for the best 20, with prices aligned to SERVICE_OFFERINGS.md. Use the rest only after the day-14 review, and only if the grant track wins. Price evidence from that search: consultants charge their own clients $500–800 for a research report. That is why $149 leaves them a healthy resale margin (`research/v2/prospects_grants_notes.md`).
