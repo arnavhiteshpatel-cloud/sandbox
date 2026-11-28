@@ -12,7 +12,7 @@
 | # | Action | Where | Prepared material | Min |
 |---|---|---|---|---:|
 | 1 | Skim the 4 samples so you can talk about them | `PORTFOLIO/*/output/*.pdf` | PORTFOLIO/README.md | 25 |
-| 2 | Update your Upwork profile: title, overview, skills, 8 portfolio images | upwork.com → Profile | MARKETPLACE_APPLICATION_QUEUE.md §A1; images in `PORTFOLIO/*/previews/` | 30 |
+| 2 | Create your Upwork freelancer account (legal name, ID check, W-9), then the profile: title, overview, skills, 8 portfolio images | upwork.com → Sign up → Freelancer | MARKETPLACE_APPLICATION_QUEUE.md §A1; images in `PORTFOLIO/*/previews/` | 30 |
 | 3 | Connect Upwork to Claude | claude.ai/directory/upwork → Connect | — | 5 |
 | 4 | Submit 2 Project Catalog listings | Upwork → Project Catalog → Create | §B1, §B2 | 25 |
 | 5 | Run the daily routine once. Open D1–D7, submit 3–4 proposals (say "submit #n") | claude.ai chat with the Upwork connector | §E prompt; templates C1/C2; attach the matching sample PDF | 30 |
@@ -24,7 +24,7 @@
 |---|---|---|---|---:|
 | 8 | Create 2 Fiverr gigs | fiverr.com → Become a seller | §A2 | 30 |
 | 9 | Create a PPH profile + 1 Offer (business pack) | peopleperhour.com | §A3 | 15 |
-| 10 | Approve or skip emails E1–E5. Send the approved ones yourself | Your email / their contact forms | OUTREACH_APPROVAL_QUEUE.md (prepared texts + published contacts) | 20 |
+| 10 | Approve or skip emails E1–E5 (E5 by Mon Nov 30). Send the approved ones yourself | Your email / their contact forms | `PRIVATE/OUTREACH_READY_TO_SEND.md` (filled in with your name and address) | 20 |
 
 ### Days 3–14 (≈ 20 min/day + jobs)
 | # | Action | Min |
@@ -36,9 +36,13 @@
 | 15 | **Day 7:** review metrics with Claude (≥ 8 proposals, ≥ 1 reply?) | 10 |
 | 16 | **Day 14:** apply the decision rules in FOURTEEN_DAY_VALIDATION_PLAN.md with Claude | 20 |
 
-### Decisions only you can make (answer in one message whenever convenient)
-1. **Country / time zone and legal name for platforms:** needed for Upwork ID checks and tax forms.
-2. **Do you already have Upwork, Fiverr or PPH accounts?** If so, I adapt the profile text instead of a new setup.
-3. **Postal address for email signatures** (CAN-SPAM). A business address or PO box is fine.
-4. **Conflict boundary:** confirm we decline acquisition-research jobs in sectors or regions your acquisition initiative targets. Tell me which, and I'll add them to the screening prompt.
-5. **Publishing:** this workspace stays local. Tell me if you want a private repository or another destination for backup. The current git remote is the public `sandbox` repo, so I won't push there.
+### Your answers (Nov 28) and what changed
+| # | Your answer | What it changes |
+|---|---|---|
+| 1 | Legal name and location: Illinois, US, Central time | Use your legal name on every platform. Upwork asks for a US W-9 and photo ID. Proposal reply windows are in Central time |
+| 2 | No existing accounts | Steps 2, 8 and 9 are new sign-ups, not updates. Allow about 15 extra minutes on Upwork for ID verification. New profiles can wait days for approval, which is why Gate 0 is on day 5 |
+| 3 | Postal address given | Filled into the ready-to-send emails in `PRIVATE/OUTREACH_READY_TO_SEND.md`. That folder is git-ignored so your home address never reaches the public repo. Every recipient sees the address, so consider a PO box or virtual mailbox (CAN-SPAM accepts both) |
+| 4 | "Whatever makes money" | No sector or region exclusions. Acquisition-research jobs are allowed. Two rules still apply: no sell-side documents built from confidential seller data, and no reuse of one client's findings for another client or your own deals |
+| 5 | Back up to the public repo | Pushed to `claude/cashflow-income-validation-5u63xl` on `sandbox`. Prospect databases and drafts contain only contacts the firms published themselves. Your name and address stay in `PRIVATE/` |
+
+**Time-sensitive:** send or skip email E5 (fundRISING) by **Mon Nov 30**, when their priority review closes. The post closes Dec 11.

@@ -25,9 +25,11 @@
 | Fulfilment toolkit (990-PF pipeline, report engine, monitor, builders) | `FULFILLMENT_TOOLKIT/` |
 | Quality control (automated QC, independent review prompt, human gates) | `QUALITY_CONTROL/` |
 | Client intake (form, scope confirmation, data and AI policy) | `CLIENT_INTAKE/` |
+| Grant-consultant search findings (PDF) | `REPORTS/grant-consultant-search/output/` |
+| Your details + filled-in emails (git-ignored, local only) | `PRIVATE/` |
 | Research sources (1,078 URLs) | `RESEARCH_SOURCES.xlsx` (raw notes in `research/`) |
 | 14-day validation plan | `FOURTEEN_DAY_VALIDATION_PLAN.md` |
 | Profitability tracker (operating ledger) | `PROFITABILITY_TRACKER.xlsx` |
 | Continuity handoff | `HANDOFF.md` |
 
-**Local only.** Nothing has been sent, submitted, purchased or published. Every external action needs your approval. Don't push this folder to the public `sandbox` repository.
+**Backed up to the public repo by your choice; `PRIVATE/` stays local.** Nothing has been sent, submitted, purchased or published. Every external action needs your approval.

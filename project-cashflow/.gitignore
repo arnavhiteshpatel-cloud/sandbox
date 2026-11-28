@@ -11,3 +11,6 @@ FULFILLMENT_TOOLKIT/monitor/monitor_data/
 jobs/
 *.html
 !PORTFOLIO/data-services-v1/**/*.html
+
+# owner personal details (name, postal address) and filled-in emails: never committed
+PRIVATE/

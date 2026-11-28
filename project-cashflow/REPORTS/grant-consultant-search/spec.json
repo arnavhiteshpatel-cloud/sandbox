@@ -1,0 +1,898 @@
+{
+ "meta": {
+  "title": "Grant Consultant Prospects: What the Search Found",
+  "subtitle": "37 small US grant consultancies that sell funder research to nonprofits, checked against their own websites and postings on 28 November 2026. Who they are, how strong the evidence is, what they charge, and what it means for the white-label funder-map offer.",
+  "doc_type": "Prospect research findings",
+  "prepared_for": "Project Cashflow (internal)",
+  "prepared_by": "Project Cashflow research desk",
+  "date": "November 2026",
+  "scope": "37 firms \u00b7 public sources only \u00b7 checked 28 Nov 2026",
+  "banner": "INTERNAL: research only. No firm has been contacted. Contacts are as published by each firm; nothing here is a commitment to buy.",
+  "accent": "#1f3a5f"
+ },
+ "summary": {
+  "headline": "The search found 37 new grant consultancies, 15 of them strong fits. Only 5 show public evidence of hiring outside help for this work. They charge their own clients $500\u2013800 for a research report, so a $149 white-label funder map leaves room to resell. No firm has yet shown it will buy one.",
+  "bullets": [
+   "**Best lead: fundRISING.** It is recruiting a $50/hour contractor to research funding for 8\u201312 nonprofit clients [S1]. Priority review closes 30 November and the post closes 11 December 2026.",
+   "**Price room is real.** Published prices for a research report run from $500 [S12] to $800 [S9]. Retainers that include prospecting run $2,000\u20136,000 a month [S13].",
+   "**Wholesale demand is unproven.** No firm publishes what it would pay a data supplier. Treat the 5 test emails as the experiment, not as a sales channel.",
+   "**Contact is reachable.** 32 of 37 firms publish a channel on their own site: 19 an email, 13 a form or booking link.",
+   "**Arizona and Illinois overlap.** 5 firms are in Arizona and one more is expanding there, which matches the Arizona sample. Krista Kurlinkus is in northern Illinois, near you."
+  ],
+  "kpis": [
+   {
+    "label": "New firms found",
+    "value": "37",
+    "note": "none overlap the 8 already on file"
+   },
+   {
+    "label": "Strong fits (4\u20135)",
+    "value": "15",
+    "note": "of 37"
+   },
+   {
+    "label": "Hiring or buying evidence",
+    "value": "9",
+    "note": "contractor posts or outside partners"
+   },
+   {
+    "label": "Their price for a report",
+    "value": "$500\u2013800",
+    "note": "published retail prices"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "title": "What we looked for",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The search targeted small US grant consultancies (solo to about 20 staff) that sell funder research, prospect lists or 12-month grant calendars to nonprofits. These are the firms most likely to resell a white-label funder map built from foundations' IRS 990-PF grant records."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "**Discovery:** about 25 web searches, consultant directories (AFP Greater Arizona, City of Boulder, Santa Barbara, NIU Illinois, Association of Consultants to Nonprofits Chicago), Idealist postings and Thumbtack listings.",
+      "**Verification:** each firm's own pages were fetched and quotes copied from the fetched text. Contacts come only from the firm's own site, never guessed from patterns or taken from third-party lists.",
+      "**Excluded:** the 8 grant consultancies already on file, and large firms (Smarter Good, Hanover Research, Grants Office), which are used only as price evidence."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How strong the evidence is",
+   "blocks": [
+    {
+     "type": "chart",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 146\" width=\"640\" height=\"146\" role=\"img\"><line x1=\"250.0\" y1=\"4\" x2=\"250.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"250.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">0</text><line x1=\"303.3\" y1=\"4\" x2=\"303.3\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"303.3\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">5</text><line x1=\"356.7\" y1=\"4\" x2=\"356.7\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"356.7\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">10</text><line x1=\"410.0\" y1=\"4\" x2=\"410.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"410.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">15</text><line x1=\"463.3\" y1=\"4\" x2=\"463.3\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"463.3\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">20</text><line x1=\"516.7\" y1=\"4\" x2=\"516.7\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"516.7\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">25</text><line x1=\"570.0\" y1=\"4\" x2=\"570.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"570.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">30</text><text x=\"240.0\" y=\"16.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Hires contractors for this work</text><path d=\"M250.0,8.0 H299.3 Q303.3,8.0 303.3,12.0 V20.0 Q303.3,24.0 299.3,24.0 H250.0 Z\" fill=\"#257de0\"/><text x=\"309.3\" y=\"16.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">5</text><text x=\"240.0\" y=\"44.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Already buys outside help</text><path d=\"M250.0,36.0 H288.7 Q292.7,36.0 292.7,40.0 V48.0 Q292.7,52.0 288.7,52.0 H250.0 Z\" fill=\"#257de0\"/><text x=\"298.7\" y=\"44.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">4</text><text x=\"240.0\" y=\"72.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Does the work in-house (credible prospect)</text><path d=\"M250.0,64.0 H502.0 Q506.0,64.0 506.0,68.0 V76.0 Q506.0,80.0 502.0,80.0 H250.0 Z\" fill=\"#b9b9b9\"/><text x=\"512.0\" y=\"72.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">24</text><text x=\"240.0\" y=\"100.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Speculative</text><path d=\"M250.0,92.0 H288.7 Q292.7,92.0 292.7,96.0 V104.0 Q292.7,108.0 288.7,108.0 H250.0 Z\" fill=\"#b9b9b9\"/><text x=\"298.7\" y=\"100.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">4</text><line x1=\"250\" y1=\"4\" x2=\"250\" y2=\"124\" stroke=\"#c2c2c2\" stroke-width=\"1\"/></svg>",
+     "caption": "Firms by evidence class (highlighted: evidence of paying for outside help)",
+     "source": "Project Cashflow prospect dataset, 37 firms, checked 28 Nov 2026."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Evidence class",
+      "Firms",
+      "What it means"
+     ],
+     "rows": [
+      [
+       "Hires contractors for this work",
+       5,
+       "Public posting or careers page recruiting contractors for grant research or writing"
+      ],
+      [
+       "Already buys outside help",
+       4,
+       "Site says it uses contract writers, partner firms or paid funder databases"
+      ],
+      [
+       "Does the work in-house (credible prospect)",
+       24,
+       "Sells funder research to clients but shows no outside purchasing"
+      ],
+      [
+       "Speculative",
+       4,
+       "Plausible fit, thin evidence"
+      ]
+     ],
+     "align": [
+      "l",
+      "r",
+      "l"
+     ],
+     "widths": [
+      "32%",
+      "8%",
+      "60%"
+     ],
+     "caption": "Evidence classes",
+     "sheet": "Evidence classes"
+    },
+    {
+     "type": "callout",
+     "title": "What this means",
+     "text": "Most firms do this research themselves and bill for it. That makes them potential buyers of a faster input, not proven ones. The 9 firms with hiring or outside-partner evidence are the ones to try first."
+    }
+   ]
+  },
+  {
+   "title": "The ten best leads",
+   "new_page": true,
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "#",
+      "Firm",
+      "Location",
+      "Why it fits",
+      "Channel",
+      "Fit"
+     ],
+     "rows": [
+      [
+       1,
+       "**fundRISING LLC**",
+       "Washington, DC metro",
+       "Open $50/h contract role to research funding for 8\u201312 clients. Priority review Nov 30, deadline Dec 11, 2026 [S1]",
+       "Booking link",
+       5
+      ],
+      [
+       2,
+       "**Summit Grant Strategies, LLC**",
+       "Colorado",
+       "Expanding into Arizona; every engagement starts with funder research. Our Arizona sample fits exactly [S2]",
+       "admin@summitgrantstrategies.com",
+       5
+      ],
+      [
+       3,
+       "**Fund It Forward**",
+       "Atlanta-area",
+       "Sells a standalone Grants Research Report whose fields are 990-PF fields [S3]",
+       "Chris@FunditForwardGrants.com",
+       5
+      ],
+      [
+       4,
+       "**Aurora Grants & Consulting**",
+       "Houston, TX",
+       "Writers are independent contractors, so it already buys outside labour [S4]",
+       "Contact form",
+       5
+      ],
+      [
+       5,
+       "**Boyd Grants**",
+       "Conroe, TX",
+       "Productised prospect research (about 8 weeks); runs a collective of grant writers [S5]",
+       "info@boydgrants.com",
+       4
+      ],
+      [
+       6,
+       "**Raise the Bar Consulting**",
+       "Tucson, AZ",
+       "Prospecting is bundled into $2k\u20136k/month retainers, so research time is unbilled overhead [S6]",
+       "Booking link",
+       4
+      ],
+      [
+       7,
+       "**JAM Nonprofit Consulting LLC**",
+       "Phoenix, AZ",
+       "Solo consultant whose first-listed service is grant prospect research; Phoenix-based [S7]",
+       "jennie@jamnonprofitconsulting.com",
+       4
+      ],
+      [
+       8,
+       "**HC Growth Strategies**",
+       "Remote",
+       "Recruits contractors for grant research; delivers prioritised opportunity lists [S8]",
+       "info@hozhonigo.com",
+       4
+      ],
+      [
+       9,
+       "**Get Fully Funded**",
+       "Alcoa, TN",
+       "Published $800 research report (about 10 foundation matches) [S9]",
+       "support@getfullyfunded.com",
+       4
+      ],
+      [
+       10,
+       "**Krista Kurlinkus, LLC**",
+       "Northern Illinois",
+       "Northern Illinois. 4-day funder search pre-qualifies funders by past recipients, which is our method [S10]",
+       "info@kristakurlinkus.com",
+       4
+      ]
+     ],
+     "align": [
+      "r",
+      "l",
+      "l",
+      "l",
+      "l",
+      "r"
+     ],
+     "widths": [
+      "4%",
+      "17%",
+      "13%",
+      "42%",
+      "18%",
+      "6%"
+     ],
+     "caption": "Top 10 by fit and evidence (all 37 firms are in the workbook)",
+     "sheet": "Top 10",
+     "xlsx_columns": [
+      "Firm",
+      "Location",
+      "Evidence class",
+      "Fit (1\u20135)",
+      "Public contact (as published)",
+      "Contact source",
+      "Research evidence URL",
+      "Hiring / outsourcing evidence URL",
+      "Published prices",
+      "Suggested pilot"
+     ],
+     "xlsx_rows": [
+      [
+       "fundRISING LLC",
+       "Washington, DC metro (Idealist listing: Silver Spring, MD)",
+       "explicit-contractor-hiring",
+       5,
+       "Schedule a Free Consultation: https://calendar.app.google/N3hUu7A8kNV6mFKv7 (also LinkedIn https://www.linkedin.com/company/fundrising-llc/); hiring@fundrising.us is published for job applications only",
+       "https://www.fundrising.us/our-team",
+       "https://www.fundrising.us/menu-of-services",
+       "https://www.idealist.org/en/consultant-job/9e7a6df38db54163978d5ba78a718b13-research-and-grant-support-associate-fundrising-silver-spring",
+       "Pays contractor USD $50/hour, guaranteed 100-120 hours/month for research + pipeline work (\u2248$5,000-6,000/month)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Summit Grant Strategies, LLC",
+       "Colorado (expanding into Arizona)",
+       "credible-prospect",
+       5,
+       "admin@summitgrantstrategies.com",
+       "https://www.summitgrantstrategies.com/contact",
+       "https://www.summitgrantstrategies.com/about",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Fund It Forward",
+       "Atlanta-area phone (470); team member based in northeast Ohio",
+       "credible-prospect",
+       5,
+       "Chris@FunditForwardGrants.com (founder's business email as published on the firm's team page; phone (470) 632-1828); client intake Google Form linked from /ourservices",
+       "https://www.funditforwardgrants.com/our-team",
+       "https://www.funditforwardgrants.com/grant-research-services",
+       null,
+       "'project-based, one-time fee for the Grants Research Report service, determined by the customized scope of work' (amount not published)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Aurora Grants & Consulting",
+       "Houston, TX",
+       "established-purchasing-behavior",
+       5,
+       "Contact form (intake questionnaire) at https://auroragrants.com/contact",
+       "https://auroragrants.com/contact",
+       "https://auroragrants.com/grant-services",
+       "https://auroragrants.com/team",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Boyd Grants",
+       "Conroe, TX",
+       "credible-prospect",
+       4,
+       "info@boydgrants.com",
+       "https://www.boydgrants.com/ (site is a JavaScript app; address appears in the site's published script bundle and footer)",
+       "https://www.boydgrants.com/services (JavaScript site; text read from its published bundle https://www.boydgrants.com/assets/index-CCYQpdZE.js)",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Raise the Bar Consulting",
+       "Tucson, AZ (Southern Arizona; serves nationwide)",
+       "credible-prospect",
+       4,
+       "Free 20-minute consultation booking calendar on the contact page",
+       "https://raisethebarllc.com/contact/",
+       "https://raisethebarllc.com/grant-writing/",
+       null,
+       "Grant writing 'typically ranges from $2,000 to $6,000 per month' and 'include[s] prospecting and the creation of a 12-month calendar of leads'; project-based services '$2,500 to $25,000 or more' (https://raisethebarllc.com/pricing/, read via WebFetch 2026-11-28)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "JAM Nonprofit Consulting LLC",
+       "Phoenix, AZ",
+       "credible-prospect",
+       4,
+       "jennie@jamnonprofitconsulting.com (the business address published on the firm's home page)",
+       "https://jamnonprofitconsulting.com",
+       "https://jamnonprofitconsulting.com",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "HC Growth Strategies (formerly Hozhonigo Consulting LLC)",
+       "Remote; work across Nevada and New Mexico (Native-led firm)",
+       "explicit-contractor-hiring",
+       4,
+       "info@hozhonigo.com; contact form at https://www.hozhonigo.com/contact",
+       "https://www.hozhonigo.com/contact",
+       "https://www.hozhonigo.com/grant-writing-services",
+       "https://www.hozhonigo.com/join-our-team",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "DH Leonard Consulting & Grant Writing Services, LLC",
+       "Fully remote team (no office location on site)",
+       "established-purchasing-behavior",
+       4,
+       "'Work with Us' contact form at https://www.dhleonardconsulting.com/contact-us/ (form also adds you to their #GrantNews newsletter)",
+       "https://www.dhleonardconsulting.com/contact-us/",
+       "https://www.dhleonardconsulting.com/grant-writing-services/",
+       "https://www.dhleonardconsulting.com/careers/",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Get Fully Funded",
+       "Alcoa, TN",
+       "credible-prospect",
+       4,
+       "Contact form at https://getfullyfunded.com/contact/ ; support@getfullyfunded.com (shown via Cloudflare email protection on the same page); 865-657-9915",
+       "https://getfullyfunded.com/contact/",
+       "https://getfullyfunded.com/wp-content/uploads/2019/11/Grant-Research-Service.pdf",
+       null,
+       "'Our fee for grant research is $800. We ask that you make a $200 deposit.' 'Typically, we find about 10 good potential foundation matches' (PDF uploaded Nov 2019; current price not confirmed)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "The Write Team",
+       "Santa Barbara, CA",
+       "credible-prospect",
+       4,
+       "Contact form at http://www.thewriteteam.net/contact",
+       "http://www.thewriteteam.net/contact",
+       "http://www.thewriteteam.net/grant-writing",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Hayse Group, Inc.",
+       "Pleasanton, CA",
+       "explicit-contractor-hiring",
+       4,
+       "Contact form at https://www.haysegroup.com/contact-us",
+       "https://www.haysegroup.com/contact-us",
+       "https://www.haysegroup.com/",
+       "https://www.idealist.org/en/consultant-job/cafea5680b6f434c807468a018ccbc37-contract-grant-writer-hayse-group-inc-pleasanton",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Krista Kurlinkus, LLC (Grant Writing Made Easy)",
+       "Northern Illinois (Rockford area; NIU NICNE consultant)",
+       "credible-prospect",
+       4,
+       "info@kristakurlinkus.com",
+       "https://www.kristakurlinkus.com/",
+       "https://www.kristakurlinkus.com/searchandevaluation",
+       null,
+       "Price for the intensive is not in the page's static HTML",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Communication Mark",
+       "Arden, NC (Asheville area)",
+       "credible-prospect",
+       4,
+       "info@communicationmark.com",
+       "https://communicationmark.com/work-with-us/",
+       "https://communicationmark.com/what-we-do/",
+       null,
+       "Short-term services start with a 50-minute strategic consulting call (price not shown in fetched text); 'Targeted Prospect Research' offered as a short-term service",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Joyful Grant Consulting",
+       null,
+       "established-purchasing-behavior",
+       4,
+       "joy@joyfulgrants.com",
+       "https://sites.google.com/view/joyful-grant-consulting/about",
+       "https://sites.google.com/view/joyful-grant-consulting/home",
+       "https://sites.google.com/view/joyful-grant-consulting/about",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Granting Growth LLC (a Jedi Jax LLC series company)",
+       "Delaware ('Operating in the State of Delaware')",
+       "credible-prospect",
+       3,
+       "info@grantinggrowthLLC.org",
+       "https://sites.google.com/view/jedijaxllc/services-available",
+       "https://sites.google.com/view/jedijaxllc/services-available",
+       null,
+       "Prospect research report (5-10 opportunities) from $500; prospect research/editing/consulting $100/hour with optional not-to-exceed; writing $100/hour",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Santicola & Company",
+       "Pittsburgh, PA",
+       "established-purchasing-behavior",
+       3,
+       "bevsanticola@outlook.com (published on the firm's About and Contact pages); contact form at https://www.santicola.com/contact-general",
+       "https://www.santicola.com/contact-general",
+       "https://www.santicola.com/about",
+       "https://www.santicola.com/about",
+       "'Our fees are 25% less than most of our competitors' (no amounts)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "The Word Woman LLC",
+       "Frederick, MD",
+       "explicit-contractor-hiring",
+       3,
+       "Contact form at https://thewordwomanllc.com/contact-us",
+       "https://thewordwomanllc.com/contact-us",
+       "https://thewordwomanllc.com/our-services",
+       "https://www.idealist.org/en/consultant-job/79432dadb4474f6eb3893e13e4967d38-contractual-grant-writer-remote-part-time-the-word-woman-llc-frederick",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Edry and Associates",
+       "Camarillo, CA",
+       "credible-prospect",
+       3,
+       "info@edryandassociates.com",
+       "https://edryandassociates.com/contact",
+       "https://edryandassociates.com",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Mockingbird Analytics",
+       "Los Angeles, CA",
+       "credible-prospect",
+       3,
+       "info@mockingbirdanalytics.com",
+       "https://www.mockingbirdanalytics.com/nonprofit-grant-writing-services",
+       "https://www.mockingbirdanalytics.com/nonprofit-grant-writing-services",
+       "https://www.mockingbirdanalytics.com/about",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Ringwood Grant Writers",
+       "Agoura Hills, CA",
+       "credible-prospect",
+       3,
+       "RFCFundraising@gmail.com",
+       "http://www.ringwoodgrantwriters.com/Page6ContactUs.html",
+       "http://www.ringwoodgrantwriters.com/Page2Services.html",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Conrad Collective",
+       "Santa Barbara, CA (works remote)",
+       "credible-prospect",
+       3,
+       "conradcollectivesb@gmail.com",
+       "http://www.conradcollective.net/",
+       "http://www.conradcollective.net/",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Owen Consulting Inc.",
+       "New York, NY",
+       "credible-prospect",
+       3,
+       "dave.owen.consulting@gmail.com; +1 646 242 6592",
+       "http://owenconsulting.com/grant-writing",
+       "http://owenconsulting.com/grant-writing",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Future Funding",
+       "Minneapolis, MN",
+       "credible-prospect",
+       3,
+       "Contact form at https://www.futurefundingconsulting.com/contact-us",
+       "https://www.futurefundingconsulting.com/contact-us",
+       "https://www.futurefundingconsulting.com/services",
+       null,
+       "'We provide services on a project fee basis.' (no amounts)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Capacita Consulting",
+       null,
+       "credible-prospect",
+       3,
+       "Contact form at https://www.capacitaconsulting.com/contact",
+       "https://www.capacitaconsulting.com/contact",
+       "https://www.capacitaconsulting.com/grantseeking",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "The Grants Collective",
+       null,
+       "credible-prospect",
+       3,
+       "Contact form at https://thegrantscollective.com/contact",
+       "https://thegrantscollective.com/contact",
+       "https://thegrantscollective.com/",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "GrantWin Consulting (formerly Grants Works; GoodNews Media Works dba GrantWin Consulting)",
+       null,
+       "credible-prospect",
+       3,
+       "Contact form at https://grantwinconsulting.com/contact/",
+       "https://grantwinconsulting.com/contact/",
+       "https://grantwinconsulting.com/grant-research/",
+       "https://jobs.gusto.com/postings/goodnews-media-works-dba-grantwin-consulting-remote-part-time-grant-writer-d700e8a3-1086-435b-b786-601cf8183099",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Fox Advancement (Fox Grants)",
+       "Minneapolis, MN (national)",
+       "explicit-contractor-hiring",
+       3,
+       "Contact form at https://www.foxadvancement.com/contact-us-form",
+       "https://www.foxadvancement.com/",
+       "https://www.foxadvancement.com/",
+       "https://www.foxadvancement.com/careers?hsLang=en",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Wide Sky Consulting, Inc.",
+       "Los Angeles, CA",
+       "credible-prospect",
+       3,
+       null,
+       "https://www.idealist.org/en/recruiter/62d010eb35b941119f4f94961d1c1237-wide-sky-consulting-inc-los-angeles",
+       "https://www.idealist.org/en/recruiter/62d010eb35b941119f4f94961d1c1237-wide-sky-consulting-inc-los-angeles",
+       "https://www.idealist.org/en/recruiter/62d010eb35b941119f4f94961d1c1237-wide-sky-consulting-inc-los-angeles",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Bookworm Services - grant writing and research",
+       "Tucson, AZ",
+       "credible-prospect",
+       3,
+       null,
+       "https://www.idealist.org/en/consultant/5a879b4a8a1c43b4a1a3d8a7e8b23ff2-bookworm-services-grant-writing-and-research-tucson",
+       "https://www.idealist.org/en/consultant/5a879b4a8a1c43b4a1a3d8a7e8b23ff2-bookworm-services-grant-writing-and-research-tucson",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Remote Professional Grant Writers",
+       "Frisco, TX",
+       "credible-prospect",
+       3,
+       null,
+       "https://thumbtack.com/tx/frisco/writers/remote-professional-grant-writers/service/534286131382517761",
+       "https://thumbtack.com/tx/frisco/writers/remote-professional-grant-writers/service/534286131382517761",
+       null,
+       "Grant research packages from $750; full proposals from $1,000; review & editing from $500; $150 consultation fee credited to project",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Grants Plus",
+       "Chicago, IL (national, remote team)",
+       "credible-prospect",
+       2,
+       "Contact form at https://grantsplus.com/contact-us/",
+       "https://grantsplus.com/contact-us/",
+       "https://grantsplus.com/",
+       "https://grantsplus.com/about/people/",
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Kim Joyce & Associates",
+       "Scottsdale, AZ",
+       "credible-prospect",
+       2,
+       "info@kimjoyceandassociates.com",
+       "https://kimjoyceandassociates.com/contact/",
+       "https://kimjoyceandassociates.com/services/grant-research-management/",
+       "https://kimjoyceandassociates.com/career-opportunities/",
+       "Monthly retainer for 12+ month clients, or per-project/hourly (no amounts)",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Cascalote Philanthropic Consulting",
+       "Tempe, AZ",
+       "speculative-target",
+       2,
+       "cascalote.consulting@gmail.com",
+       "https://cascalote-consulting.com",
+       "https://cascalote-consulting.com",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Purple Mama Educational Consulting, LLC",
+       "West Texas (432 area code; city not stated)",
+       "speculative-target",
+       2,
+       "susanm89@gmail.com; 432-664-4059",
+       "https://sites.google.com/view/wwwpmedconsultingcom/grant-writing-services",
+       "https://sites.google.com/view/wwwpmedconsultingcom/grant-writing-services/fee-schedule-estimates",
+       null,
+       "Short foundation grants $350-600; longer foundation grants $650-2,000; government grants $1,000-10,000; research/consulting $75/hour; LOI $300+",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Theresa G. Lipo (independent grant consultant)",
+       "Chicago, IL",
+       "speculative-target",
+       2,
+       null,
+       "https://acn.wildapricot.org/Sys/PublicProfile/32767541/5034174",
+       "https://acn.wildapricot.org/Sys/PublicProfile/32767541/5034174",
+       null,
+       null,
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ],
+      [
+       "Revelation Sovereign Services",
+       "Clifton Heights, PA",
+       "speculative-target",
+       1,
+       null,
+       "https://www.thumbtack.com/pa/clifton-heights/writers/revelation-sovereign-services/service/566889973453201414",
+       "https://www.thumbtack.com/pa/clifton-heights/writers/revelation-sovereign-services/service/566889973453201414",
+       null,
+       "Quote-based",
+       "First white-label funder report for one of your clients at $149 (40 best-fit private foundations from IRS 990-PF grant records: grants to similar organisations, amounts, accepts-applications flag, filing links; PDF + Excel, unbranded or your branding, 5 business days); $150 per report after that."
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Honourable mentions: DH Leonard (pays for Foundation Directory Online and GrantStation), The Write Team (built a 34-funder tracker for Santa Barbara), Hayse Group (hired a contract writer whose duties included prospect research) and Communication Mark (sells targeted prospect research)."
+    }
+   ]
+  },
+  {
+   "title": "What consultants charge",
+   "blocks": [
+    {
+     "type": "chart",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 146\" width=\"640\" height=\"146\" role=\"img\"><line x1=\"210.0\" y1=\"4\" x2=\"210.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"210.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$0</text><line x1=\"300.0\" y1=\"4\" x2=\"300.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"300.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$200</text><line x1=\"390.0\" y1=\"4\" x2=\"390.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"390.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$400</text><line x1=\"480.0\" y1=\"4\" x2=\"480.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"480.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$600</text><line x1=\"570.0\" y1=\"4\" x2=\"570.0\" y2=\"124\" stroke=\"#e7e7e7\" stroke-width=\"1\"/><text x=\"570.0\" y=\"136.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"9.5\" fill=\"#666666\" text-anchor=\"middle\" font-weight=\"400\" dominant-baseline=\"middle\">$800</text><text x=\"200.0\" y=\"16.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Our client map (Starter)</text><path d=\"M210.0,8.0 H273.1 Q277.1,8.0 277.1,12.0 V20.0 Q277.1,24.0 273.1,24.0 H210.0 Z\" fill=\"#257de0\"/><text x=\"283.1\" y=\"16.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">$149</text><text x=\"200.0\" y=\"44.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Granting Growth (from)</text><path d=\"M210.0,36.0 H431.0 Q435.0,36.0 435.0,40.0 V48.0 Q435.0,52.0 431.0,52.0 H210.0 Z\" fill=\"#b9b9b9\"/><text x=\"441.0\" y=\"44.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">$500</text><text x=\"200.0\" y=\"72.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Remote Professional GW (from)</text><path d=\"M210.0,64.0 H543.5 Q547.5,64.0 547.5,68.0 V76.0 Q547.5,80.0 543.5,80.0 H210.0 Z\" fill=\"#b9b9b9\"/><text x=\"553.5\" y=\"72.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">$750</text><text x=\"200.0\" y=\"100.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#191919\" text-anchor=\"end\" font-weight=\"400\" dominant-baseline=\"middle\">Get Fully Funded</text><path d=\"M210.0,92.0 H566.0 Q570.0,92.0 570.0,96.0 V104.0 Q570.0,108.0 566.0,108.0 H210.0 Z\" fill=\"#b9b9b9\"/><text x=\"576.0\" y=\"100.0\" font-family=\"Inter, 'Segoe UI', Arial, sans-serif\" font-size=\"10.5\" fill=\"#191919\" text-anchor=\"start\" font-weight=\"500\" dominant-baseline=\"middle\">$800</text><line x1=\"210\" y1=\"4\" x2=\"210\" y2=\"124\" stroke=\"#c2c2c2\" stroke-width=\"1\"/></svg>",
+     "caption": "Price for one research report: our white-label map vs consultants' published prices",
+     "source": "Firm pricing pages [S12] [S11] [S9]; our price from SERVICE_OFFERINGS.md."
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Seller",
+      "What",
+      "Price",
+      "Source"
+     ],
+     "rows": [
+      [
+       "Get Fully Funded (TN)",
+       "Written research report, about 10 foundation matches",
+       "$800",
+       "[S9] (2019, may be dated)"
+      ],
+      [
+       "Remote Professional Grant Writers (TX)",
+       "Grant research package",
+       "from $750",
+       "[S11]"
+      ],
+      [
+       "Granting Growth (DE)",
+       "Prospect research report, 5\u201310 opportunities",
+       "from $500",
+       "[S12]"
+      ],
+      [
+       "Raise the Bar (AZ)",
+       "Retainer that includes prospecting and a 12-month calendar",
+       "$2,000\u20136,000/month",
+       "[S13]"
+      ],
+      [
+       "Purple Mama (TX)",
+       "Research and consulting",
+       "$75/hour",
+       "[S14]"
+      ],
+      [
+       "fundRISING (DC/MD)",
+       "What it pays a contractor for funding research",
+       "$50/hour",
+       "[S1]"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "r",
+      "l"
+     ],
+     "widths": [
+      "24%",
+      "44%",
+      "14%",
+      "18%"
+     ],
+     "caption": "Published prices for funder research",
+     "sheet": "Prices"
+    },
+    {
+     "type": "p",
+     "text": "A consultant who resells a $149 map inside a $500\u2013800 report keeps most of the fee and saves the 5\u201310 hours the research usually takes. That is the pitch. It is also untested: none of these firms states a supplier budget."
+    }
+   ]
+  },
+  {
+   "title": "What this means for you",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      "**Decide on email E5 (fundRISING) by 30 November** to land in priority review. The post closes 11 December [S1]. The draft in OUTREACH_APPROVAL_QUEUE.md offers fixed-price maps and says it is not an application. The hourly role would need 100\u2013120 hours a month of your time.",
+      "**Keep the test to 5 emails.** Reserves if you skip one: Summit Grant Strategies, Aurora Grants and HC Growth Strategies.",
+      "**Price at $149 per client map, or 3 prepaid for $357.** The search's drafts priced a $99 first report. They were rewritten to match the offer sheet, because the published prices show no need to discount.",
+      "**Count it as a pass** if 1 of the 5 grant-line emails gets a paid pilot, or 2 get interested replies, by day 14. Otherwise drop wholesale outreach and keep grants as listings only.",
+      "**Illinois angle:** Krista Kurlinkus LLC is a reasonable sixth contact after the test. Being local is a natural opener."
+     ]
+    }
+   ]
+  }
+ ],
+ "methodology": [
+  "The search agent compiled 37 firm records, each with a quoted evidence passage, its URL and the date checked (28 Nov 2026). Fit (1\u20135) weighs whether the firm sells funder research, buys outside help, publishes a reachable channel, and works in a state covered by an existing sample. This report reads those records directly. Counts are reproducible from research/v2/prospects_grants.jsonl with this build script."
+ ],
+ "limitations": [
+  "Hiring evidence for Hayse Group, The Word Woman and GrantWin comes from search snippets of listings that are now unpublished. Team size is unverified for most firms. Get Fully Funded's $800 price is from a 2019 document. The GPA consultant directory, BBB and Gusto pages were blocked, and the Puget Sound Grantwriters directory was not scraped. Several firms have their own research staff or AI tools and may build this in-house."
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "publisher": "fundRISING LLC",
+   "title": "Firm page or posting",
+   "url": "https://www.idealist.org/en/consultant-job/9e7a6df38db54163978d5ba78a718b13-research-and-grant-support-associate-fundrising-silver-spring",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S2",
+   "publisher": "Summit Grant Strategies, LLC",
+   "title": "Firm page or posting",
+   "url": "https://www.summitgrantstrategies.com/about",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S3",
+   "publisher": "Fund It Forward",
+   "title": "Firm page or posting",
+   "url": "https://www.funditforwardgrants.com/grant-research-services",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S4",
+   "publisher": "Aurora Grants & Consulting",
+   "title": "Firm page or posting",
+   "url": "https://auroragrants.com/team",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S5",
+   "publisher": "Boyd Grants",
+   "title": "Firm page or posting",
+   "url": "https://www.boydgrants.com/services",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S6",
+   "publisher": "Raise the Bar Consulting",
+   "title": "Firm page or posting",
+   "url": "https://raisethebarllc.com/grant-writing/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S7",
+   "publisher": "JAM Nonprofit Consulting LLC",
+   "title": "Firm page or posting",
+   "url": "https://jamnonprofitconsulting.com",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S8",
+   "publisher": "HC Growth Strategies\u2026",
+   "title": "Firm page or posting",
+   "url": "https://www.hozhonigo.com/join-our-team",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S9",
+   "publisher": "Get Fully Funded",
+   "title": "Firm page or posting",
+   "url": "https://getfullyfunded.com/wp-content/uploads/2019/11/Grant-Research-Service.pdf",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S10",
+   "publisher": "Krista Kurlinkus, LLC (Grant\u2026",
+   "title": "Firm page or posting",
+   "url": "https://www.kristakurlinkus.com/searchandevaluation",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S11",
+   "publisher": "Thumbtack",
+   "title": "Thumbtack listing",
+   "url": "https://thumbtack.com/tx/frisco/writers/remote-professional-grant-writers/service/534286131382517761",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S12",
+   "publisher": "Granting Growth",
+   "title": "Services available",
+   "url": "https://sites.google.com/view/jedijaxllc/services-available",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S13",
+   "publisher": "Raise the Bar Consulting",
+   "title": "Pricing",
+   "url": "https://raisethebarllc.com/pricing/",
+   "accessed": "2026-11-28"
+  },
+  {
+   "id": "S14",
+   "publisher": "Purple Mama Educational Consulting",
+   "title": "Fee schedule",
+   "url": "https://sites.google.com/view/wwwpmedconsultingcom/grant-writing-services/fee-schedule-estimates",
+   "accessed": "2026-11-28"
+  }
+ ]
+}

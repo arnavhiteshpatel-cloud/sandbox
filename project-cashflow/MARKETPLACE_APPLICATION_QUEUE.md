@@ -8,7 +8,9 @@ Nothing has been submitted, published or purchased. Upwork requires a human to s
 
 ## A. Profiles (one-time)
 
-### A1. Upwork profile (~30 min)
+### A1. Upwork account and profile (~45 min; new account)
+Sign up as a freelancer under your legal name, with location United States (Illinois) and Central time. Complete ID verification and the W-9 tax form. Upwork reviews new profiles, and approval can take a few days.
+
 **Title:** `Verified Market & Competitor Research | Source-Linked Reports + Excel`
 
 **Overview:**
@@ -26,14 +28,14 @@ Nothing has been submitted, published or purchased. Upwork requires a human to s
 
 **Portfolio items:** 01 Competitive Intelligence (cover + key page), 02 Market & Acquisition Landscape, 04 Grant Funder Map, 03 Acquisition Model. Title each "Sample (public data): …".
 
-### A2. Fiverr (passive, ~30 min; red-team recommendation)
+### A2. Fiverr (new seller account, passive, ~30 min; red-team recommendation)
 Two gigs:
 - "I will create a sourced 5-competitor intelligence report with Excel": $79 / $149 / $249.
 - "I will find which foundations funded your peers and whether they accept applications": $149 / $249 / $399.
 
 The description of each gig states the AI-assisted, human-verified workflow. Fiverr requires honouring a client's request for non-AI work, so decline those.
 
-### A3. PeoplePerHour (business line only)
+### A3. PeoplePerHour (new account, business line only)
 Offer: "Competitor intelligence pack: 5 competitors, every fact sourced" at $149. Its text includes the PPH-required statement that the deliverable is primarily produced with AI and checked by a person.
 
 ---
