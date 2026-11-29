@@ -151,14 +151,17 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
         // ⌥ + scroll over an app row adjusts that app.
         scrollMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { [weak self] event in
-            MainActor.assumeIsolated {
-                guard let self, self.isShown, self.model.settings.preferences.scrollToAdjust,
-                      event.modifierFlags.contains(.option), let id = self.model.hoveredRowID else { return event }
-                let raw = event.hasPreciseScrollingDeltas ? event.scrollingDeltaY / 300 : event.scrollingDeltaY * 0.02
-                let delta = event.isDirectionInvertedFromDevice ? -raw : raw
-                self.model.nudgeVolume(id, by: Double(-delta))
-                return nil
+            // Read everything from the event first; only plain values cross into the main-actor block.
+            let optionHeld = event.modifierFlags.contains(.option)
+            let raw = event.hasPreciseScrollingDeltas ? event.scrollingDeltaY / 300 : event.scrollingDeltaY * 0.02
+            let delta = Double(event.isDirectionInvertedFromDevice ? -raw : raw)
+            let handled = MainActor.assumeIsolated { () -> Bool in
+                guard let self, optionHeld, self.isShown, self.model.settings.preferences.scrollToAdjust,
+                      let id = self.model.hoveredRowID else { return false }
+                self.model.nudgeVolume(id, by: -delta)
+                return true
             }
+            return handled ? nil : event
         }
     }
 

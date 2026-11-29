@@ -56,7 +56,8 @@ enum CA {
         var a = address
         var value = initial
         var size = UInt32(MemoryLayout<T>.size)
-        try check(AudioObjectGetPropertyData(object, &a, 0, nil, &size, &value),
+        let status = withUnsafeMutablePointer(to: &value) { AudioObjectGetPropertyData(object, &a, 0, nil, &size, $0) }
+        try check(status,
                   "Reading \(CoreAudioError.fourCC(OSStatus(bitPattern: address.mSelector)))")
         return value
     }
@@ -64,7 +65,8 @@ enum CA {
     static func set<T>(_ object: AudioObjectID, _ address: AudioObjectPropertyAddress, _ value: T) throws {
         var a = address
         var v = value
-        try check(AudioObjectSetPropertyData(object, &a, 0, nil, UInt32(MemoryLayout<T>.size), &v),
+        let status = withUnsafeMutablePointer(to: &v) { AudioObjectSetPropertyData(object, &a, 0, nil, UInt32(MemoryLayout<T>.size), $0) }
+        try check(status,
                   "Writing \(CoreAudioError.fourCC(OSStatus(bitPattern: address.mSelector)))")
     }
 
