@@ -559,3 +559,38 @@ def test_source_card_labels_read_naturally(lib):
         "Bhagavad Gītā 16.21–22 (Śaṅkara, tr. Mahadeva Sastri)"
     gp = "mahabharata.en.ganguli"
     assert g._source_card(1, [f"{gp}:6.25.p6", f"{gp}:6.26.p2"])["label"] == "Mahābhārata (Ganguli) 6.25 ¶6–6.26 ¶2"
+
+
+def test_ordinary_speech_in_quotes_is_not_labelled_but_scripture_like_words_are():
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    src = [{"text": "You have a right to action alone, never to its fruits.", "label": "Gita 2.47"}]
+    out, rep = verify('Your brother may say "I told you so", but that is his fear speaking.', src, {})
+    assert UNVERIFIED_LABEL not in out and rep.get("quotes_speech") == ["I told you so"], out
+    for text in ['Remember: "thou art that which never dies, O Arjuna."',
+                 'As the sages say, "the river never returns to its source."',
+                 'Krishna says "a calm mind wins every battle".']:
+        out, _ = verify(text, src, {})
+        assert UNVERIFIED_LABEL in out, (text, out)
+
+
+@needs_library
+def test_a_persons_everyday_quotation_is_not_checked_as_scripture(lib):
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide
+    g = Guide(lib, _NoRetriever(), _FailingLLM(), Knowledge())
+    _, notes = g.pinned_from_user("My father only said 'koi baat nahi beta' and hung up.")
+    assert not notes, notes
+    _, notes = g.pinned_from_user("The Gita says 'you have a right to the fruits of your work' - right?")
+    assert notes and "not found" in notes[0]
+
+
+@needs_library
+def test_concept_key_verse_cards(lib):
+    from ananta.guide.pipeline import Guide
+    g = Guide.__new__(Guide)
+    g.lib = lib
+    c = g._locus_card(1, {"work": "Bhagavad Gītā", "ref": "2.47–50"})
+    assert c["pids"] == ["bhagavad-gita.en.besant:2.47", "bhagavad-gita.en.besant:2.48"], c["pids"]
+    assert g._locus_card(1, {"work": "Bhagavad Gītā", "ref": "13.8"}) is None          # 700/701 numbering differs
+    assert g._locus_card(1, {"work": "Mahābhārata Āraṇyakaparvan", "ref": "3.29"}) is None   # BORI ≠ Ganguli
+    assert g._locus_card(1, {"work": "Bhagavad Gītā", "ref": "3.3–9; 3.19"})["pids"][0].endswith(":3.3")

@@ -137,8 +137,10 @@ class Knowledge:
         scored.sort(key=lambda x: -x[0])
         return [n for _, n in scored[:k]]
 
-    def match_concepts(self, themes: list[str], text: str, k: int = 2, qvec=None) -> list[dict]:
-        sem = self._semantic("C", self.concepts, [set() for _ in self.concepts], themes, qvec, k, floor=0.845)
+    def match_concepts(self, themes: list[str], text: str, k: int = 2, qvec=None, floor: float = 0.845) -> list[dict]:
+        """floor 0.845 for the concept notes shown to the model; the guide uses a looser floor (0.81) only to pick
+        the concepts whose key verses become source cards (eval/retrieval/eval_pipeline_retrieval.py)."""
+        sem = self._semantic("C", self.concepts, [set() for _ in self.concepts], themes, qvec, k, floor=floor)
         if sem is not None:
             return sem
         tw = _words(text) | {t.lower() for t in themes}

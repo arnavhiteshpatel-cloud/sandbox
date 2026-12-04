@@ -42,6 +42,15 @@ _SCRIPTURE_VOICE = re.compile(
     r"(?i)\b(?:k[rṛ]i?[sṣ]h?[nṇ]a|arjuna|the\s+lord|bhagavan|bhagwan|god|g[iī]t[aā]|upani[sṣ]h?ads?|scriptures?|"
     r"vedas?|r[aā]ma|[sś]iva|shiva|vy[aā]sa|sanjaya|the\s+(?:verse|text|sloka|shloka|sutra))\b")
 USER_WORDS_LABEL = " (these are your words, not the scripture's)"
+# words that present a quotation as coming from a tradition, even without naming a text ("the ancient teaching",
+# "as the sages say", "an old saying")
+_SOURCE_CUE = re.compile(r"(?i)\b(?:teach(?:ing|ings|es)|tradition(?:al)?|sages?|r[sṣ]is?|rishis?|seers?|wisdom|"
+                         r"saying|proverb|[sś][aā]stras?|shastras?|sm[rṛ]ti|[sś]ruti|shruti|pur[aā][nṇ]as?|"
+                         r"s[uū]tras?|mantras?|commentar(?:y|ies)|[aā]c[aā]ryas?|acharyas?|ancient|holy|sacred|"
+                         r"written|it\s+is\s+said)\b")
+# archaic translation English ("thou", "thy") marks a quotation as scripture-like, whatever the sentence says
+_ARCHAIC = re.compile(r"(?i)\b(?:thou|thy|thee|thine|ye|hath|doth|art\s+thou|o\s+(?:arjuna|partha|bharata))\b")
+SPEECH_MAX_WORDS = 12
 # words offered for the person to say ("ask him: "Papa, are you all right?""): quoted, but not a quotation of a
 # source. Only a second-person speech cue just before the quotation counts, and never in a sentence that names
 # scripture (then the words are checked as usual).
@@ -294,13 +303,19 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
         if ok and (where is None or where >= 0):
             continue
         if not ok and not marks:
-            # words suggested for the person to say, not presented as a source (no marker, no reference, a
-            # second-person speech cue just before, and no scripture named in the sentence)
+            # words suggested for the person to say, or ordinary speech ("I told you so"), not presented as a
+            # source: no marker, no reference, and nothing in the sentence ties them to scripture
             lead = text[max(sa, m.start() - 120):m.start()]
-            if _SUGGEST.search(lead) and not _SCRIPTURE_VOICE.search(text[sa:m.start()] + text[m.end():sb]):
-                report["quotes_checked"] -= 1
-                report.setdefault("quotes_suggested", []).append(q)
-                continue
+            ctx = text[sa:m.start()] + text[m.end():sb]
+            if not _SCRIPTURE_VOICE.search(ctx) and not _SOURCE_CUE.search(ctx):
+                if _SUGGEST.search(lead):
+                    report["quotes_checked"] -= 1
+                    report.setdefault("quotes_suggested", []).append(q)
+                    continue
+                if len(re.findall(r"\w+", q)) <= SPEECH_MAX_WORDS and not _ARCHAIC.search(q):
+                    report["quotes_checked"] -= 1
+                    report.setdefault("quotes_speech", []).append(q)
+                    continue
         out.append(text[last:m.start()])
         if ok:                                           # re-point the marker to the source that has the words
             real = -1 - where

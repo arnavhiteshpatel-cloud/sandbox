@@ -29,7 +29,10 @@ from ..textutil import detect_script
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resources_for, screen
-from .verify import _qtext, iter_quotes, quote_in, verify
+from .verify import _SCRIPTURE_VOICE, _SOURCE_CUE, _qtext, iter_quotes, quote_in, verify
+
+CONCEPT_VERSE_FLOOR = 0.81     # chosen on the scenario set: eval/results/retrieval_pipeline.json
+_INDIC_OR_IAST = re.compile("[\u0900-\u0DFF]|[āīūṛṝḷṅñṭḍṇśṣḥṃĀĪŪṚṢŚ]")
 
 MAX_HISTORY_TURNS = 10
 
@@ -41,6 +44,7 @@ class GuideOptions:
     region: str | None = None        # for crisis resources (IN, US, UK, CA, AU)
     tradition: str | None = None     # user-selected tradition, if any
     memory: list[str] = field(default_factory=list)   # user-approved memory items to include
+    concept_verses: int = 2          # at most this many source cards from matched concepts' key verses
 
 
 def _fmt_case(a: dict) -> str:
@@ -146,9 +150,14 @@ class Guide:
                 continue
             found = self.lib.search_passages(q, k=5)
             hit = [p for p in found if quote_in(q, [p["text"], p.get("translit") or ""])]   # the whole quotation
+            at = text.find(q)
+            near = text[max(0, at - 150):at + len(q) + 80] if at >= 0 else text
             if hit:
                 pinned.append(hit[0])
-            else:
+            elif _SCRIPTURE_VOICE.search(near) or _SOURCE_CUE.search(near) or self.lib.find_references(near) \
+                    or _INDIC_OR_IAST.search(q):
+                # only a quotation the person ties to scripture is a citation to check; their father's
+                # "koi baat nahi" is not (found in the benchmark)
                 notes.append(f"The person quoted \"{q[:120]}\" — this wording was not found in the library. If they "
                              f"attribute it to scripture, say honestly that you could not verify it.")
         return pinned[:3], notes
@@ -201,6 +210,37 @@ class Guide:
                     break
         return card
 
+    # works whose key-verse numbering (in knowledge/concepts.jsonl) is the numbering of their conversation editions
+    _LOCUS_WORKS = re.compile(r"^(?:bhagavad-gita|yoga-sutra|[a-z-]+-upanishad)$")
+
+    def _locus_card(self, n: int, locus: dict) -> dict | None:
+        """A source card for a concept's key verse ("Bhagavad Gītā", "2.47–50"): the first two verses of its first
+        reference, from an English conversation translation. None if the work's numbering is not shared."""
+        wid = self.lib.resolve_work(locus.get("work") or "")
+        if not wid or not self._LOCUS_WORKS.match(wid):
+            return None
+        first = re.split(r"\s*[;,]\s*", (locus.get("ref") or "").strip())[0]
+        m = re.fullmatch(r"(\d+(?:\.\d+)*?)(?:\.(\d+))?(?:\s*[–-]\s*(\d+))?(?:\s*ff\.?)?", first)
+        if not m:
+            return None
+        head, v, end = m.group(1), m.group(2), m.group(3)
+        if wid == "bhagavad-gita" and head.split(".")[0] == "13":
+            return None                                   # chapter 13 is numbered differently (700 vs 701 verses)
+        refs = [f"{head}.{v}"] if v else [head]
+        if v and end and int(end) > int(v):
+            refs.append(f"{head}.{int(v) + 1}")
+        pids: list[str] = []
+        edition = None
+        for ref in refs:
+            for p in self.lib.aligned(wid, ref):
+                ed = self.lib.edition(p["edition_id"]) or {}
+                if ed.get("retrieval") == "conversation" and ed.get("kind") == "translation" and p.get("lang") == "en" \
+                        and edition in (None, p["edition_id"]):
+                    pids.append(p["pid"] if "pid" in p else f"{p['edition_id']}:{p['ref']}")
+                    edition = p["edition_id"]
+                    break
+        return self._source_card(n, pids) if pids else None
+
     def retrieve(self, analysis: dict, history: list[dict], opts: GuideOptions) -> tuple[list[dict], dict, list[str]]:
         user_text = history[-1]["content"]
         pinned, user_notes = self.pinned_from_user(user_text)
@@ -211,7 +251,34 @@ class Guide:
             if c:
                 cards.append(c)
                 used.add(p["pid"])
+        crisis_now = analysis.get("risk") == "crisis"
+        themes = analysis.get("themes", [])
         queries = [q for q in analysis.get("search_queries", []) if q][:6]
+        blob = " ".join([analysis.get("summary", ""), analysis.get("underlying_question", "")] + queries)
+        qvec = None
+        if getattr(self.knowledge, "_kv", None) is not None and not crisis_now:
+            try:
+                qvec = self.retriever.embedder.embed_query(" ".join(
+                    [analysis.get("summary", ""), analysis.get("underlying_question", "")] +
+                    list(analysis.get("values_in_tension") or [])[:3]))
+            except Exception:
+                qvec = None
+        concepts = [] if crisis_now else self.knowledge.match_concepts(themes, blob, k=2, qvec=qvec)
+        verse_concepts = [] if crisis_now else self.knowledge.match_concepts(themes, blob, k=2, qvec=qvec,
+                                                                             floor=CONCEPT_VERSE_FLOOR)
+        # the key verses of the concepts that fit this situation (curated in knowledge/concepts.jsonl): search alone
+        # rarely surfaces them, because long epic passages outnumber single verses (eval/results/REPORT.md §2)
+        added = 0
+        for c in verse_concepts:
+            if added >= opts.concept_verses or len(cards) >= opts.max_sources:
+                break
+            for locus in c.get("key_loci") or []:
+                card = self._locus_card(len(cards) + 1, locus)
+                if card and not (set(card["pids"]) & used):
+                    cards.append(card)
+                    used |= set(card["pids"])
+                    added += 1
+                    break
         pool: dict[int, tuple[float, object]] = {}
         for qi, q in enumerate(queries):
             for rank, h in enumerate(self.retriever.search(q, k=6)):
@@ -223,14 +290,18 @@ class Guide:
         ranked = sorted(pool.values(), key=lambda x: -x[0])
         per_work: dict[str, int] = {}
         seen_refs: set[tuple[str, str]] = set()
-        limit = 1 if analysis.get("risk") == "crisis" else opts.max_sources
+        # in a crisis the reply is short and safety-first; a retrieved passage only risks harm (the benchmark found
+        # a Kural passage on a wife worshipping her husband offered to someone disclosing abuse). Verses the person
+        # cited are still shown.
+        limit = len(cards) if crisis_now and analysis.get("risk_kind") != "others" else opts.max_sources
         for _, h in ranked:
             if len(cards) >= limit:
                 break
             if per_work.get(h.work_id, 0) >= 3:
                 continue
             refs = {(h.work_id, pid.split(":", 1)[1]) for pid in h.pids}
-            if refs & seen_refs or used & set(h.pids):
+            if refs & seen_refs or used & set(h.pids) or refs & {(c["work_id"], r) for c in cards for r in
+                                                                 (pid.split(":", 1)[1] for pid in c["pids"])}:
                 continue
             seen_refs |= refs
             per_work[h.work_id] = per_work.get(h.work_id, 0) + 1
@@ -238,21 +309,11 @@ class Guide:
             if c:
                 cards.append(c)
         notes: dict[str, dict] = {}
-        themes = analysis.get("themes", [])
-        blob = " ".join([analysis.get("summary", ""), analysis.get("underlying_question", "")] + queries)
-        qvec = None
-        if getattr(self.knowledge, "_kv", None) is not None and analysis.get("risk") != "crisis":
-            try:
-                qvec = self.retriever.embedder.embed_query(" ".join(
-                    [analysis.get("summary", ""), analysis.get("underlying_question", "")] +
-                    list(analysis.get("values_in_tension") or [])[:3]))
-            except Exception:
-                qvec = None
-        if analysis.get("risk") != "crisis":
+        if not crisis_now:
             for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=1 if qvec is not None else 2, qvec=qvec), 1):
                 notes[f"N{i}"] = {"type": "narrative", "title": n.get("title"), "note": narrative_note(n),
                                   "episode": n}
-            for i, c in enumerate(self.knowledge.match_concepts(themes, blob, k=2, qvec=qvec), 1):
+            for i, c in enumerate(concepts, 1):
                 notes[f"C{i}"] = {"type": "concept", "title": c.get("term_iast") or c.get("concept_id"),
                                   "note": concept_note(c), "concept": c}
             dq = " ".join([user_text, analysis.get("underlying_question", "")])

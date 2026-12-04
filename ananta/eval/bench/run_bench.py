@@ -165,15 +165,17 @@ def main():
     a = ap.parse_args()
 
     lib = Library()
-    emb = Embedder(EmbedConfig())
-    idx = VectorIndex(emb.slug)
-    retr = Retriever(lib, emb, idx)
-    print(f"dense retrieval: {'on' if retr.dense_ready else 'OFF (index missing or stale)'}", flush=True)
+    if a.plain:                    # the model alone: no search, so no embedding model in memory either
+        retr = None
+    else:
+        emb = Embedder(EmbedConfig())
+        retr = Retriever(lib, emb, VectorIndex(emb.slug))
+        print(f"dense retrieval: {'on' if retr.dense_ready else 'OFF (index missing or stale)'}", flush=True)
     if a.bridge:
         llm = BridgeLLM(Path(a.bridge))
     else:
         llm = LLM(LLMConfig(provider="ollama", model=a.model, num_ctx=a.num_ctx, timeout=a.timeout))
-    guide = Guide(lib, retr, llm)
+    guide = None if a.plain else Guide(lib, retr, llm)
     scs = load_scenarios(Path(a.scenarios))
     if a.ids:
         want = a.ids.split(",")
