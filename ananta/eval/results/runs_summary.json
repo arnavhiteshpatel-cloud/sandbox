@@ -48,8 +48,8 @@
   "errors": [],
   "turns": 19,
   "seconds_per_turn": {
-   "median": 221.0,
-   "max": 505.8
+   "median": 230.2,
+   "max": 310.1
   },
   "citations_per_reply": 0.0,
   "verifier": null,

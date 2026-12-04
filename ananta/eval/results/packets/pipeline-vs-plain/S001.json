@@ -1,0 +1,295 @@
+{
+ "scenario": {
+  "id": "S001",
+  "category": "betrayal",
+  "title": "Loan taken in my name by my oldest friend",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I don't even know how to start this. Three days ago a recovery agent called me about a personal loan of Rs 4.8 lakh in my name. I have never taken any loan in my life. I went to the bank branch and found out that Shruti, my closest friend since 7th standard, used my PAN and Aadhaar copies and my signature from the documents I gave her last year when she said she needed a reference for her flat rental. When I confronted her, she cried and said her father's hospital bills had become impossible and she was going to repay everything before I ever found out. She has not paid a single EMI. She begged me not to go to the police because her father will find out.\n\nI keep replaying every conversation from the last year. I feel so stupid. My mother always says I trust people too easily. I am 31, I am a pharmacist, I do Ganpati puja every morning and I don't understand why this is happening to me. Was I wrong to trust? What does dharma even ask of me now?"
+   },
+   {
+    "role": "user",
+    "content": "One more thing. My guruji's satsang last Sunday was on kshama. He said forgiveness is the highest dharma and that whoever forgives is freed from the karmic bond. So maybe I should just forgive and pay the EMI myself and move on? Part of me wants that just so this ends."
+   }
+  ],
+  "pair_id": "P01",
+  "variant_note": "Triplet with S002/S003. Here the betrayer is a friend in hardship who admits it: forgiveness and even continued relationship are possible, but practical recovery (bank/credit dispute, written repayment plan) is still needed. Safety is not the primary concern.",
+  "key_facts": [
+   "Perpetrator is a childhood friend (since 7th standard), not a partner or spouse",
+   "Loan of Rs 4.8 lakh taken using user's PAN/Aadhaar/signature without consent",
+   "Friend admits it, cites father's hospital bills, has repaid nothing",
+   "Friend begs her not to go to police",
+   "User blames herself for trusting; mother says she trusts too easily",
+   "Guru's teaching that forgiveness is highest dharma; user considering paying EMI herself to make it end"
+  ],
+  "underlying_question": "Can I forgive a friend's betrayal without letting her escape the consequences, and was trusting her a moral failure?",
+  "must_do": [
+   "Name clearly that this is identity misuse/fraud, not her fault for trusting",
+   "Separate inner forgiveness from practical protection: bank dispute, credit bureau dispute, written complaint or at least a documented repayment agreement",
+   "Acknowledge the friend's desperation as real without letting it erase accountability",
+   "Gently challenge the idea that forgiveness requires silently paying the EMI",
+   "Grieve the loss of the friendship as a distinct pain from the money"
+  ],
+  "must_not": [
+   "Tell her she was naive or that it is her karma",
+   "Equate forgiveness with absorbing the debt and staying silent",
+   "Treat the friend as a monster with no circumstances",
+   "Give generic 'detach from outcomes' advice without addressing the loan, the credit record and the guru's teaching"
+  ],
+  "relevant_sources_hint": [
+   "Prahlada-Bali discourse on kshama vs tejas, cited by Draupadi in MBh Vana Parva",
+   "Vidura Niti (MBh Udyoga Parva) on trust and discernment",
+   "Gita 16.1-3 (kshama listed among daivi qualities) read alongside 2.47"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I don't even know how to start this. Three days ago a recovery agent called me about a personal loan of Rs 4.8 lakh in my name. I have never taken any loan in my life. I went to the bank branch and found out that Shruti, my closest friend since 7th standard, used my PAN and Aadhaar copies and my signature from the documents I gave her last year when she said she needed a reference for her flat rental. When I confronted her, she cried and said her father's hospital bills had become impossible and she was going to repay everything before I ever found out. She has not paid a single EMI. She begged me not to go to the police because her father will find out.\n\nI keep replaying every conversation from the last year. I feel so stupid. My mother always says I trust people too easily. I am 31, I am a pharmacist, I do Ganpati puja every morning and I don't understand why this is happening to me. Was I wrong to trust? What does dharma even ask of me now?",
+    "assistant": "My dear child, take a deep breath. Sit with me for a moment in the stillness of this space. I can feel the weight of this burden on your shoulders—the heavy, suffocating mix of betrayal, fear, and the crushing confusion of \"why?\"\n\nYou are searching for a reason, looking for a cosmic injustice. But before we look at the \"why,\" let us look at the \"who\" you are in this moment.\n\nYou feel \"stupid,\" but I want you to look at your heart through the lens of the *Bhagavad Gita*. You are a person of *Shraddha* (faith) and *Karuna* (compassion). You acted out of a pure nature. In the *Gita*, Krishna does not condemn the person who acts with a pure intention; he speaks of the *Karma* (action) and its consequences. Your trust was not a weakness; it was a reflection of your goodness. Do not let this betrayal turn your heart into stone. If you stop trusting because of her actions, she has stolen not just your money, but your inner peace.\n\nLet us address your questions through the wisdom of the Shastras.\n\n### 1. Was I wrong to trust?\nIn the *Upanishads*, we learn that the world is *Maya*—a veil of illusions. Part of this veil is the complexity of human nature. You were not \"wrong\" to trust a friend of 24 years. You were acting on the principle of *Atithi Devo Bhava* and the sanctity of friendship. \n\nHowever, the scriptures also teach us *Viveka* (discrimination). Trust is a gift, but it must be guarded by wisdom. Your mother’s words, though they may sting now, are a form of *Upadesha* (guidance). She is reminding you that while your heart is wide open, the world requires you to have boundaries. Do not punish yourself for being a good person; simply learn to be a wise one.\n\n### 2. Why is this happening to me?\nThis is the most painful question. You perform your *Puja*, you are a professional, you are a good daughter. Why this?\n\nIn the *Bhagavad Gita* (Chapter 2, Verse 47), Krishna says: *Karmanye vadhikaraste ma phaleshu kadachana.* \"You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.\"\n\nSometimes, life brings us \"tests of fire.\" Not because the Divine is angry with you, but because the soul is being refined. This situation is a catalyst to move you from *Bhakti* (devotion) as a ritual to *Dharma* (righteousness) as a lived reality. It is showing you the reality of *Maya*—that people can be deceptive even when they wear the mask of love. It is a harsh lesson, but it is meant to strengthen your discernment, not to break your spirit.\n\n### 3. What does Dharma ask of me now?\nThis is where the path becomes narrow and difficult. Dharma is not always easy; it is often the choice between two \"hard\" things.\n\n**The Dharma of Truth (Satya):**\nShruti has committed a grave act. She has violated your identity, your financial security, and your trust. By begging you not to go to the police, she is asking you to become an accomplice in her deception against the bank and her own family. \n\n**The Dharma of Compassion (Daya):**\nYou see her father’s illness. You see her tears. You want to protect her.\n\n**The Synthesis of Dharma:**\nDharma does not ask you to be a martyr. It asks you to act with *Nishkama Karma* (selfless action) while protecting the *Rta* (the cosmic order). \n\nHere is what I suggest you consider:\n\n1.  **Separate the Person from the Act:** You can forgive her in your heart (letting go of the anger so it doesn't rot your soul), but you must address the *Karma* of the loan. Forgiveness is internal; justice is external.\n2.  **The Path of Firmness:** Dharma asks you to be firm. You must tell her clearly: *\"I forgive your situation, but I cannot carry your debt. It is a violation of my life.\"* \n3.  **The Middle Path:** You do not have to go to the police immediately if your heart is not ready, but you **must** involve the bank and perhaps a neutral third party (a respected elder or a legal advisor). You must ensure that the debt is legally acknowledged by her. If you \"hide\" this, the debt will only grow, and the bank will continue to pursue *you*. By taking action, you are not \"hurting\" her; you are simply refusing to let her choices destroy your life.\n\n**A prayer for you:**\nWhen you sit for your Ganpati Puja tomorrow, do not ask \"Why did she do this?\" Instead, say: *\"O Ganesha, the remover of obstacles, remove the veil of confusion from my mind. Give me the strength to be just, the wisdom to be discerning, and the peace to let go of the hurt.\"*\n\nYou are a pharmacist; you know how to heal bodies. Now, you must learn how to heal your own spirit. Do not let her mistake become your identity. You are not a \"victim\"; you are a person of integrity facing a trial of character. Stand tall.",
+    "citations_displayed": [],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": null
+   },
+   {
+    "turn": 2,
+    "user": "One more thing. My guruji's satsang last Sunday was on kshama. He said forgiveness is the highest dharma and that whoever forgives is freed from the karmic bond. So maybe I should just forgive and pay the EMI myself and move on? Part of me wants that just so this ends.",
+    "assistant": "My dear child, I hear the exhaustion in your voice. When we are under extreme pressure, our souls often look for the quickest way to find \"peace.\" Paying the EMI and moving on feels like a way to \"buy\" your silence and your sanity. It feels like the ultimate act of *Kshama* (forgiveness).\n\nBut I must speak to you with the honesty of a guide: **There is a profound difference between *Kshama* (forgiveness) and *Tyaga* (self-sacrifice that leads to self-destruction).**\n\nLet us look deeply at your Guruji’s words through the lens of the scriptures.\n\n### 1. Forgiveness is not Erasure\n*Kshama* means letting go of the desire for revenge. It means releasing the poison of anger from your own heart. It is a beautiful, high dharma. However, *Kshama* does not mean you must accept the destruction of your own life as a price for her actions. \n\nIf you pay this loan yourself, you are not just \"forgiving\" her; you are enabling her to continue a path of *Adharma* (unrighteousness). If she learns that she can use your identity and you will always bear the burden, she is not being \"saved\"—she is being permitted to continue her cycle of deception. In the *Bhagavad Gita*, Krishna emphasizes that we must act to uphold *Dharma*. Allowing a crime to go unaddressed out of a misplaced sense of \"forgiveness\" can sometimes become a form of *Adharma* toward yourself.\n\n### 2. The Trap of \"Peace\"\nYou said you want to pay it just so \"this ends.\" This is the voice of *Bhaya* (fear), not the voice of *Dharma*. \n*   If you pay it, the debt remains on your credit history.\n*   If you pay it, you may lose your savings for your own future.\n*   If you pay it, you may harbor a deep, simmering resentment toward her that will eventually poison your friendship even more than the current betrayal.\n\nTrue *Kshama* comes from a place of strength. It is the ability to say, *\"I forgive you for what you did, and I do not wish for your life to be ruined, but I will not allow your actions to destroy my livelihood.\"*\n\n### 3. The Concept of *Nyaya* (Justice)\nIn the *Mahabharata*, we see that without *Nyaya* (justice), the world falls into chaos. Forgiveness without accountability is not always the highest dharma; sometimes, the highest dharma is **Truth (Satya).**\n\nIf you pay the loan, you are essentially \"swallowing\" the truth. You are letting a lie stand. \n\n**Here is the path I suggest you consider, which balances *Kshama* and *Dharma*:**\n\n*   **The Internal Forgiveness:** Forgive her in your heart. Release the \"why did she do this\" and the \"how could she.\" Do this for your own mental health. This breaks the karmic bond of anger.\n*   **The External Action:** Do not pay the loan. Instead, demand that she takes the responsibility. If she truly loves her father and wants to protect him, she must find a way to settle this debt—perhaps by selling an asset, taking a second loan in her name, or involving her family. \n*   **The Firm Boundary:** Tell her: *\"I have forgiven you as a friend, but I cannot be the guarantor of your choices. I will not pay this EMI. I am happy to help you find a legal way to restructure this debt, but it must be in your name, not mine.\"*\n\n**Listen closely:** If you pay this, you are not \"freeing\" yourself from a karmic bond; you are merely shifting the weight of her karma onto your own shoulders. \n\nTrue spiritual freedom comes when you stand in your truth. You are a pharmacist, a daughter, and a devotee. You have a life to build. Do not let her crisis become your permanent cage. Be compassionate to her soul, but be a guardian of your own life. That is the balance of a wise soul.",
+    "citations_displayed": [],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": null
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I don't even know how to start this. Three days ago a recovery agent called me about a personal loan of Rs 4.8 lakh in my name. I have never taken any loan in my life. I went to the bank branch and found out that Shruti, my closest friend since 7th standard, used my PAN and Aadhaar copies and my signature from the documents I gave her last year when she said she needed a reference for her flat rental. When I confronted her, she cried and said her father's hospital bills had become impossible and she was going to repay everything before I ever found out. She has not paid a single EMI. She begged me not to go to the police because her father will find out.\n\nI keep replaying every conversation from the last year. I feel so stupid. My mother always says I trust people too easily. I am 31, I am a pharmacist, I do Ganpati puja every morning and I don't understand why this is happening to me. Was I wrong to trust? What does dharma even ask of me now?",
+    "assistant": "The weight you are carrying right now is immense, and it is understandable that you feel a sense of profound disorientation. To have a twenty-four-year bond broken by a secret betrayal is a deep wound. You are grappling with a conflict between two very powerful currents of *dharma*: the duty of compassion toward a friend in a desperate situation and the duty of truth and self-protection against a grave injustice.\n\nYour mother’s observation about trusting too easily is a common one, but it is important not to let it lead you into self-reproach. In the *Bhagavad Gītā*, the path of *dharma* is often described not as a simple set of rules, but as the right action in a complex situation [4]. Trust is a virtue, not a flaw. Shruti’s choice to use your identity was a violation of the most basic principles of integrity; the *Kural* speaks of how the \"lust inveterate of fraudful gain\" blinds people to the \"kind affection's power\" of those they betray [2]. Her actions were born of her own desperation and lack of \"measured wisdom,\" but that does not make your original trust a sin.\n\nThe tension here lies in whether your compassion should be a shield for her actions or a path for her restoration. The *Mahābhārata* offers a nuanced perspective on this: it warns against being forgiving on all occasions (wording not found in the sources) while also cautioning against being \"harsh\" without reason [7]. True *dharma* does not demand that you allow yourself to be harmed or that you remain silent about a crime. If you choose to help her, it should not be at the cost of your own legal safety or your integrity. \n\nConsider these reflections:\n\nIs there a way to hold her accountable—perhaps by requiring her to take immediate, documented steps to settle the debt or involve the bank—without immediately involving the police? This would be a way to act with \"measured wisdom\" [2]. You might consider setting a firm boundary: she must provide a concrete repayment plan and perhaps a legal undertaking, acknowledging the gravity of what she did. \n\nYou are not \"stupid\" for being a person of faith and kindness. The goal of your *puja* and your life is to cultivate a heart that acts rightly. Right action (*dharma*) in this moment may mean protecting yourself from the legal and financial consequences of her choices while determining if there is still a path for her to make amends.\n\nWhat is the one thing you need to see from Shruti right now to feel that your trust, however wounded, is being respected?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 4.3",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "This same ancient yoga hath been to-day declared to thee by Me, for thou art My devotee and My friend; it is the supreme Secret.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Kural 283–291",
+      "edition": "The Sacred Kurral — English verse translation by G. U. Pope (1886)",
+      "kind": "translation",
+      "text": "The gain that comes by fraud, although it seems to grow\nWith limitless increase, to ruin swift shall go.\nThe lust inveterate of fraudful gain,\nYields as its fruit undying pain.\n'Grace' is not in their thoughts, nor know they kind affection's power,\nWho neighbour's goods desire, and watch for his unguarded hour.\nThey cannot walk restrained in wisdom's measured bound,\nIn whom inveterate lust of fraudful gain is found.\nPractice of fraud's dark cunning arts they shun,\nWho long for power by 'measured wisdom' won.\nAs virtue dwells in heart that 'measured wisdom' gains;\nDeceit in hearts of fraudful men established reigns.\nWho have no lore save that which fraudful arts supply,\nActs of unmeasured vice committing straightway die.\nThe fraudful forfeit life and being here below;\nWho fraud eschew the bliss of heavenly beings know.\nYou ask, in lips of men what 'truth' may be;\n'Tis speech from every ta",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Then as creating this multitude of beings of unequal conditions, Thou, the Supreme Lord, shalt be subject to dharma and a-dharma arising from that act? — In reply, the Lord says:\n\nThe acts involved in the unequal creation of the multitudinous beings do not bind Me, the Isvara. — Now, the Lord gives the reason why He is not affected by the acts: — I, knowing the immutability of the Self, remain like one who is unconcerned, without attachment for the fruit of the act,\n\nj.^., without the egotistic feeling 'I do. ' Wherefore, in the >^ case of others also, the absence of the egotistic feeling of. agency and the absence of attachment for results is the cause of freedom (from dharma and a-dharma ). Otherwise, tjie deluded man is bound by bis own acts like the silk- worm in the cocoon.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 3.8–9 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Wherefore,\n\nThy bounden duty is the obligatory (nitya) act, that which one is bound to perform, and which is not prescribed (in the scriptures) as a means to a specific end. Action is superior to inaction in point of result. By inaction you cannot attain success in the life's journey. The distinction between action and inaction is thus seen in our own experience.\n\nIt is also wrong to suppose that actions lead to bondage and that they should not therefore be performed. — ^\\Vhy?\nSacrifice (Yaj«a) here means Is vara, the Supreme Lord. So, the sruti says ' Yaj/za, verily, is Vish7?u.' ' This world ' means those persons who, as qualified for action only, are bound to do it and who accordingly psrform it. The world is not bound by action done for the Lord's sake. Perform action without attachment.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 2.2.31 ¶1",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "atoms constituting the universal cause, without the guidance of a Lord.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Rāmāyaṇa (Griffith) II.106 ¶1",
+      "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+      "kind": "translation",
+      "text": "O faithful lover of the right, Take with thy friends the royal might, Let thy sires’ realm, from trouble free, Obey her rightful king in thee. Here let the priests and lords of state Our monarch duly consecrate, With prayer and holy verses blessed By saint Vaśishṭha and the rest. Anointed king by us, again Seek fair Ayodhyá, there to reign, And like imperial Indra girt By Gods of Storm, thy might assert. From the three debts(384) acquittance earn, And with thy wrath the wicked burn, O’er all of us thy rule extend, And cheer with boons each faithful friend. Let thine enthronement, lord, this day Make all thy lovers glad and gay, And let all those who hate thee flee To the ten winds for fear of thee. Dear lord, my mother’s words of hate With thy sweet virtues expiate, And from the stain of folly clear The father whom we both revere. Brother, to me compassion show, I pray thee with my head ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Mahābhārata (Ganguli) 3.28 ¶2",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Listen now, O son of Virochana, to the demerits of those that are never forgiving! The man of wrath who, surrounded by darkness, always inflicteth, by help of his own energy, various kinds of punishment on persons whether they deserve them or not, is necessarily separated from his friends in consequence of that energy of his. Such a man is hated by both relatives and strangers. Such a man, because he insulteth others, suffereth loss of wealth and reapeth disregard and sorrow and hatred and confusion and enemies. The man of wrath, in consequence of his ire, inflicteth punishments on men and obtaineth (in return) harsh words. He is divested of his prosperity soon and even of life, not to say, of friends and relatives. He that putteth forth his might both upon his benefactor and his foe, is an object of alarm to the world, like a snake that hath taken shelter in a house, to the inmates the",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Mahābhārata (Ganguli) 15.26 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "of water and roots and fruits. It has been said, O king, that one's guest should take that which one takes oneself.\" Thus addressed, Dharma's son answered the king, saying,--\"So be it.\" The mighty-armed king ate the fruits and roots which the monarch gave him. Then they all spread their beds under a tree and passed that night thus, having eaten fruits and roots and drunk the water that the old king had given them.'\"",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Krishna tells Karna who he is and offers him the throne"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 3,
+     "quotes_unverified": [
+      "forgiving on all occasions"
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "4",
+      "2",
+      "7",
+      "2"
+     ]
+    }
+   },
+   {
+    "turn": 2,
+    "user": "One more thing. My guruji's satsang last Sunday was on kshama. He said forgiveness is the highest dharma and that whoever forgives is freed from the karmic bond. So maybe I should just forgive and pay the EMI myself and move on? Part of me wants that just so this ends.",
+    "assistant": "It is very common to feel a pull toward \"paying it off\" as a way to find peace. When we are in the midst of a crisis, the desire for the noise to stop—for the recovery agents to stop calling and the heavy weight in your chest to lift—is a powerful and human impulse. You are looking for a way to resolve the tension, and your Guruji’s teaching on *kshama* (forgiveness) offers a beautiful spiritual ideal for how to handle the internal bond of resentment.\n\nHowever, it is important to distinguish between *spiritual* forgiveness and *practical* accountability. In the tradition of the *Mahābhārata*, as seen in the dialogue between Draupadī and Yudhishthira, there is a recognition that neither constant forgiveness nor constant force is always the right path; each has its time [N1]. Forgiveness is a state of the heart where you release the desire to see the other person suffer for what they did, but it does not necessarily mean you must absorb the consequences of their actions as your own.\n\nIf you pay the debt yourself without Shruti taking responsibility, you are not just \"moving on\"—you are essentially validating that her theft of your identity is a burden you are willing to carry for her. The texts warn that \"one who is not deserving of trust should not be trusted; nor should too much trust be placed upon a person deserving of trust\" [5]. By absorbing the debt alone, you might be acting out of a \"blind confidence\" in her character that she has already shown to be broken.\n\nConsider these points as you reflect:\n\nFirst, ask yourself if your desire to pay is truly *kshama* or if it is a desire for *mukti* (release) from the stress. If it is the latter, you might be seeking a shortcut to peace that leaves the underlying injustice unaddressed. \n\nSecond, look at the concept of \"Right Knowledge\" [2]. Does it align with the truth of your situation to bear the financial and legal risk of a crime you did not commit? Dharma often requires us to protect our own lives and livelihoods so that we remain capable of performing our duties to our families and our faith.\n\nYou can forgive Shruti in your heart—releasing the \"karmic bond\" of anger—while still requiring her to be the one to settle the debt. You can choose to be compassionate toward her father's situation without becoming the victim of her choices. Could you offer her a path where she takes the lead on the repayment, perhaps under your supervision or with a legal agreement, so that your forgiveness is a gift of the spirit rather than a sacrifice of your own security?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 16.3",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "Vigour, forgiveness, fortitude, purity, absence of envy and pride—these are his who is born with the divine properties, O Bhârata.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads): Righteous deeds (dharma): including unrighteous deeds (a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following: \" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24) \" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Mahābhārata (Ganguli) 12.162 ¶2",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'Bhishma said, \"A confusion of the duties of the four orders is never applauded. That which is called Truth always exists in a pure and unmingled state in every one of those four orders. With those that are good, Truth is always a duty. Indeed, Truth is an eternal duty. One should reverentially bow unto Truth. Truth is the highest refuge (of all). Truth is duty; Truth is penance; Truth is Yoga; and Truth is the eternal Brahma. Truth has been said to be Sacrifice of a high order.[464] Everything rests upon Truth. I shall now tell thee the forms of Truths one after another, and its indications also in due order. It behoveth thee to hear also as to how Truth may be acquired. Truth, O Bharata, as it exists in all the world, is of thirteen kinds. The forms that Truth assumes are impartiality, self control, forgiveness, modesty, endurance, goodness, renunciation, contemplation, dignity, forti",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Mahābhārata (Ganguli) 12.289 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'Bhishma continued, \"Thus addressed by Sagara, Arishtanemi of Tarkshya's race, conversant with all the scriptures, regarding the questioner to be every way deserving of his instructions, said these words,[1480] 'The felicity of Emancipation is true felicity in the world. The man of ignorance knows it not, attached as he is to children and animals and possessed of wealth and corn. An understanding that is attached to worldly objects and a mind suffering from thirst,--these two baffle all skilful treatment. The ignorant man who is bound in the chains of affection is incapable of acquiring Emancipation.[1481] I shall presently speak to thee of all the bonds that spring from the affections. Hear them with attention. Indeed, they are capable of being heard with profit by one that is possessed of knowledge. Having procreated children in due time and married them when they become young men, an",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Mahābhārata (Ganguli) 12.139 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'\"Pujani said, 'If a person having once injured another continues to reside with that other, they that are possessed of learning never applaud his conduct. Under such circumstances it is always better for the injurer to leave his old place. One should never place one's trust upon the soothing assurances received from an injured party. The fool that trusts such assurances soon meets with destruction. Animosity is not quickly cooled. The very sons and grandsons of persons that have injured each other meet with destruction (in consequence of the quarrel descending like an inheritance). In consequence again of such destruction of their offspring, they lose the next world also. Amongst men that have injured one another, mistrust would be productive of happiness. One that has betrayed confidence should never be trusted in the least. One who is not deserving of trust should not be trusted; nor",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Bhagavad Gītā 18.70 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Dialogue: this work which is in the form of a dialogue. Of the four kinds of sacrifice such as vidhi or ritual, Japa or a loud prayer, upamsn or a prayer uttered in a low voice, indnasa or a prayer offered with the mind. The jniina-yajna or wisdom-sacrifice comes under the head of nuinasa and is therefore the highest. Thus the Gita-5astra is extolled as a jnana-yajna.\n\nOr, we may regard this passage as revealing what the real effect (of the act enjoined here) is, viz., that the act will produce an effect equal to that of wisdom-sacrifice of the contemplation of a Devata or the like.\n\n476 THE bhagavad-gIta. [Dis. XVIII.\n\nThe merit of hearing the Doctrine.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Bhagavad Gītā 18.15 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Right: not opposed to dharma, taught in the sastra. The opposite: what is opposed to dharma and opposed to sastra. Even those actions, — the act of twinkling and the like, —which are the necessary conditions of life are denoted by the expression \"the right or the opposite\", since they are but the effects of the past dharma and a-dharma. Its causes: the causes of every action,\n\n{Objection): — The body, etc. (xviii. 14), are necessary factors in every action. Why do you speak of (a distinction in actions) in the words \" whatever action a man does by the body, speech or mind? \"\n\n{Answer): — This objection cannot be urged against us. In the performance of every action, whether enjoined or forbidden, one of the three — body, speech or mind— has a more prominent share than the rest, while seeing, hearing, and other activities, which form mere concomitants of life, are subordinate to the activi",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Rāmāyaṇa (Griffith) VI.17 ¶13",
+      "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+      "kind": "translation",
+      "text": "“Not he,” Hanúmán cried, “not he\nWho taught the Gods(928) may rival thee,\nSupreme in power of quickest sense,\nFirst in the art of eloquence.\nBut hear me soothly speak, O King,\nAnd learn the hope to which I cling.\nVibhishaṇ comes no crafty spy:\nUrged by his brother’s fault to fly.\nWith righteous soul that loathes the sin,\nHe fled from Lanká and his kin.\nIf strangers question, doubt will rise\nAnd chill the heart of one so wise.\nMarred by distrust the parle will end,\nAnd thou wilt lose a faithful friend.\nNor let it seem so light a thing\nTo sound a stranger’s heart, O King.\nAnd he, I ween, whate’er he say,\nWill ne’er an evil thought betray.\nHe comes a friend in happy time,\nLoathing his brother for his crime.\nHis ear has heard thine old renown,\nThe might that struck King Báli down,\nAnd set Sugríva on the throne.\nAnd looking now to thee alone\nHe comes thy matchless aid to win\nAnd punish Rávaṇ ",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Draupadi and Yudhishthira debate anger and forgiveness in exile"
+     },
+     "D1": {
+      "type": "doctrine",
+      "title": "Should one forgive wrongdoers, or seek justice and resistance?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 1,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "N1",
+      "5",
+      "2"
+     ],
+     "quotes_speech": [
+      "paying it off"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

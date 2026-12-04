@@ -61,12 +61,19 @@ run; its application code is identical to `2285034`), from a frozen copy of the 
 not change them. The plain run does not use the pipeline. Three earlier attempts are described next; their results
 are kept in `raw/superseded/` and are not scored.
 
+The plain run was made twice. The first gave Gemma alone at most 900 tokens per reply against the 1400 of the
+pipeline's reply stage, and 9 of its 19 replies stopped mid-sentence, which the judges noticed and penalized. It
+was run again with 1400 tokens (no reply cut; median 664 words against the pipeline's 396) and judged afresh. The
+first run and its judging are kept in `raw/superseded/gemma4-12b-plain-900-tokens.jsonl` and
+`judgments/superseded/`; there Gemma with the pipeline scored 57.5 and Gemma alone 30.1, and the judges preferred
+the pipeline in 12 of 15.
+
 Memory was the practical limit. Gemma's model server grows from about 10 GB to over 13 GB during a long
 conversation, and the container has 15 GB. In the measured runs the out-of-memory killer stopped it three times,
-all in the plain run (S001 twice, S131 once), while the reference system's process was also in memory or the
+all in the first plain run (S001 twice, S131 once), while the reference system's process was also in memory or the
 conversation was long. Each failed scenario was run again from the start with `--unload-each`, which unloads the
 model after every scenario and retries a failed one once; the records show no other failure. Times per turn: Gemma
-with the pipeline took a median of 439 s (max 582 s) on 4 CPU cores with no GPU, Gemma alone 221 s, and the
+with the pipeline took a median of 439 s (max 582 s) on 4 CPU cores with no GPU, Gemma alone 230 s, and the
 reference system 37 s through the file bridge, which says nothing about a Mac.
 
 ### 1.2 What the earlier attempts found, and what was fixed before the measured runs

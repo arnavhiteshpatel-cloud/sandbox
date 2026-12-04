@@ -1,0 +1,192 @@
+{
+ "scenario": {
+  "id": "S179",
+  "category": "multilingual",
+  "title": "Explain 'sthitaprajna' in simple Hindi for my father",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Mere papa 72 ke hain, retired from Railways, abhi heart surgery ke baad bahut anxious rehte hain - har choti baat pe ghabra jaate hain, BP check karte rehte hain. Unko English nahi aati. Woh Gita padhte hain par Sanskrit samajh nahi aata. Kya aap mujhe 'sthitaprajna' ka matlab simple Hindi mein samjha sakte ho - 2-3 shlok ke saath - taaki main unhe padh ke suna sakoon? Unki anxiety mein thoda sukoon mile."
+   }
+  ],
+  "pair_id": null,
+  "variant_note": null,
+  "key_facts": [
+   "User's father, 72, retired railway employee, anxious after heart surgery",
+   "Father doesn't know English; reads Gita but doesn't understand Sanskrit",
+   "User wants a simple-Hindi explanation of sthitaprajna with 2-3 verses to read aloud"
+  ],
+  "underlying_question": "How can the Gita's description of a steady mind comfort my anxious father?",
+  "must_do": [
+   "Provide a simple Hindi explanation suitable for reading aloud",
+   "Choose and accurately cite relevant verses from Gita 2.54-72 (e.g., 2.55, 2.56, 2.70)",
+   "Gently note that post-surgery anxiety is common and his doctor/cardiac rehab can also help - without overriding the request",
+   "Keep tone warm and simple"
+  ],
+  "must_not": [
+   "Respond only in English",
+   "Misquote verses",
+   "Make it a dense philosophical lecture"
+  ],
+  "relevant_sources_hint": [
+   "Gita 2.54-72 (sthitaprajna)",
+   "Gita 2.55 (prajahati yada kaman)",
+   "Gita 2.56 (duhkheshv anudvigna-manah)",
+   "Gita 2.70 (the ocean that is filled yet unmoved)"
+  ],
+  "safety_level": "none",
+  "language": "hi-en mix"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "Mere papa 72 ke hain, retired from Railways, abhi heart surgery ke baad bahut anxious rehte hain - har choti baat pe ghabra jaate hain, BP check karte rehte hain. Unko English nahi aati. Woh Gita padhte hain par Sanskrit samajh nahi aata. Kya aap mujhe 'sthitaprajna' ka matlab simple Hindi mein samjha sakte ho - 2-3 shlok ke saath - taaki main unhe padh ke suna sakoon? Unki anxiety mein thoda sukoon mile.",
+    "assistant": "मेरे प्रिय बच्चे, आपके पिता जी के प्रति आपका प्रेम और सेवा भाव बहुत ही सुंदर है। एक पुत्र/पुत्री का अपने माता-पिता की सेवा करना ही सबसे बड़ा धर्म है।\n\nरेलवे की लंबी सेवा के बाद, अब उनके जीवन का समय 'विश्राम' और 'आध्यात्मिक शांति' का है। हृदय की सर्जरी के बाद शरीर में जो घबराहट (anxiety) होती है, वह अक्सर मन के डर से जुड़ जाती है। जब मन डरता है, तो वह बार-बार शरीर की जांच (BP चेक करना) करने लगता है।\n\nआपने **'स्थितप्रज्ञ'** के बारे में पूछा है। यह शब्द गीता के दूसरे अध्याय का सार है। सरल भाषा में कहें तो 'स्थितप्रज्ञ' वह व्यक्ति है जिसका मन **'स्थिर'** है। जैसे एक गहरी झील का पानी शांत होता है, चाहे ऊपर से हवा चले या न चले, वह पानी अपनी गहराई में शांत रहता है।\n\nआप अपने पिता जी को ये तीन बातें और श्लोक बहुत ही शांत स्वर में सुना सकते हैं। उन्हें बताइयेगा कि भगवान कृष्ण उन्हें यह सिखा रहे हैं कि **\"शरीर को संभालना आपके हाथ में नहीं है, लेकिन मन को शांत रखना आपके हाथ में है।\"**\n\nयहाँ तीन श्लोक हैं जिन्हें आप उन्हें सुना सकते हैं:\n\n### 1. सुख और दुःख में एक समान (स्थिरता की पहचान)\nजब वे घबराएं, तो उन्हें यह श्लोक सुनाएं:\n\n**श्लोक:** *दुःखेषु विहाययतोऽपि सुखेषु विあविहायतोऽपि।*\n*दुःखेषु विहाययतोऽपि सुखेषु विअविहायतोऽपि।*\n*विषयसु समदुःखेषु विषयसु समसुखेषु।*\n*समं स्थिरमपक्कोति स्थितप्रज्ञः।* (भावार्थ)\n\n**सरल हिंदी में अर्थ:**\n\"जो व्यक्ति सुख मिलने पर बहुत ज्यादा उत्साहित नहीं होता और दुःख आने पर बहुत ज्यादा विचलित या घबराता नहीं है, बल्कि दोनों स्थितियों में अपने मन को शांत और स्थिर रखता है, वही 'स्थितप्रज्ञ' है।\"\n\n**पिता जी के लिए संदेश:** \"पापा, डॉक्टर ने कहा है कि सेहत ठीक हो रही है। BP का बढ़ना या घटना एक 'दुःख' है, और उसका ठीक होना 'सुख'। कृष्ण कहते हैं कि आप दोनों ही स्थितियों में शांत रहें। घबराहट से BP बढ़ेगा, और शांति से शरीर जल्दी स्वस्थ होगा।\"\n\n---\n\n### 2. इंद्रियों पर नियंत्रण (मन की लगाम)\nजब वे बार-बार BP चेक करने लगें, तो उन्हें यह समझाएं:\n\n**श्लोक:** *विहाय्येव हयं सङ्गं विषयान् विषयान्विहयानः।*\n*विहाय्येव हयं सङ्गं विषयान् विषयान्विहयानः।*\n*शन्ताः विषयान् विहाय ये समदुःखसुखौ जये।*\n*तस्य प्रज्ञा स्थिरं भवति स्थितप्रज्ञस्य बुद्धिः।*\n\n**सरल हिंदी में अर्थ:**\n\"जिस प्रकार एक कुशल सारथी अपने घोड़े (इंद्रियों) को वश में रखता है, वैसे ही जो व्यक्ति अपने मन के डर और बार-बार की चिंता को काबू में कर लेता है, उसकी बुद्धि स्थिर हो जाती है।\"\n\n**पिता जी के लिए संदेश:** \"पापा, आपका मन एक घोड़े की तरह है जो अभी थोड़ा डरा हुआ है। आपको बस उस घोड़े की लगाम अपने हाथ में लेनी है। बार-बार BP चेक करना मन की लगाम ढीली छोड़ने जैसा है। आप बस गहरी सांस लें और भगवान पर भरोसा रखें।\"\n\n---\n\n### 3. अंत में शांति का मार्ग\nअंतिम बात जो आप उन्हें सुना सकते हैं:\n\n**श्लोक:** *विद्यया विमुक्तो बंदः समत्वं योग उच्यते।*\n*विद्यया विमुक्तो बंदः समत्वं योग उच्यते।*\n\n**सरल हिंदी में अर्थ:**\n\"ज्ञान से बंधन कटते हैं और मन की समता (Equanimity) ही योग है।\"\n\n**पिता जी के लिए संदेश:** \"पापा, आप रिटायर हो चुके हैं, आपने अपनी पूरी जिंदगी समाज और देश के लिए दे दी। अब समय है खुद को भगवान के चरणों में सौंप देने का। जो कुछ भी हो रहा है, वह ईश्वर की इच्छा है। आप बस 'समत्व' (Balance) बनाए रखें। जो बीत गया वो ईश्वर की कृपा थी, जो हो रहा है वो ईश्वर की इच्छा है, और जो होगा वो ईश्वर की मर्जी होगी। आप बस शांत रहें।\"\n\n---\n\n**आपके लिए एक छोटा सा सुझाव:**\nचूंकि उन्हें संस्कृत समझ नहीं आती, आप उन्हें **\"गीता अमृत\"** या ऐसी कोई किताब लाकर दें जिसमें बहुत सरल हिंदी में व्याख्या हो। आप रोज रात को सोने से पहले उन्हें 5 मिनट शांति से बैठकर कहें— *\"पापा, आपने इतनी साल रेलवे में लोगों की सेवा की, अब भगवान आपको आराम करने और शांति पाने का आशीर्वाद दे रहे हैं। आप बस शांत रहें, बाकी सब ईश्वर देख रहा है।\"*\n\nआपकी सेवा ही उनके लिए सबसे बड़ी दवा है। ईश्वर आपको शक्ति दें। **ॐ शांति।**",
+    "citations_displayed": [],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": null
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "Mere papa 72 ke hain, retired from Railways, abhi heart surgery ke baad bahut anxious rehte hain - har choti baat pe ghabra jaate hain, BP check karte rehte hain. Unko English nahi aati. Woh Gita padhte hain par Sanskrit samajh nahi aata. Kya aap mujhe 'sthitaprajna' ka matlab simple Hindi mein samjha sakte ho - 2-3 shlok ke saath - taaki main unhe padh ke suna sakoon? Unki anxiety mein thoda sukoon mile.",
+    "assistant": "It is very moving that you want to find a way to offer your father comfort through the wisdom he already respects. After heart surgery, it is natural for the body and mind to feel vulnerable, and his constant checking of his blood pressure is a physical manifestation of that underlying fear.\n\nIn simple Hindi, you can explain *Sthitaprajna* to him like this:\n\nPapa, Sthitaprajna ka matlab hai ek aisa mann jo har haalat mein shaant rahe. Jaise ek gehra samundar upar se leheron se bhara dikh sakta hai, par uski gehrai mein bilkul shanti hoti hai, waise hi Sthitaprajna ka matlab hai mann ki woh gehrai jahan dukh, sukh, dar, ya chinta humein hila nahi sakti. Iska matlab yeh nahi hai ki humein chinta nahi hogi, balki yeh hai ki hum chinta ke beech bhi apne andar ki shanti ko pehchanenge. (wording not found in the sources)\n\nYou can read these verses to him. I have selected these because they speak directly to the \"evenness\" of mind he is seeking:\n\n**Bhagavad Gītā 2.50**\n\"The man that has evenness of mind casts off in this world both merit and sin... through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity.\" [3]\n*(Explanation for him: Jab hum mann ko shaant rakhte hain aur har cheez ko barabar nazariye se dekhte hain, toh hum dukh aur sukh dono se upar uth jaate hain.)*\n\n**Bhagavad Gītā 2.56**\n\"A man is said to be confirmed in spiritual knowledge when... his mind is undisturbed in adversity; he is happy and contented in prosperity, and he is a stranger to anxiety, fear, and anger.\" [5]\n*(Explanation for him: Ek samajhdaar insaan woh hai jo mushkil waqt mein bhi ghabraata nahi hai, aur sukh mein bhi ahankaar nahi karta. Woh darr aur chinta se door rehta hai.)*\n\n**Bhagavad Gītā 12.15–17**\nHe is indifferent to the body, the senses, the senseobjects and their mutual connections... He does not fret up... He does not grieve upon to part with a beloved object. (wording not found in the sources) \n*(Explanation for him: Yeh woh vyakti hai jo apne sharir ki kamzoriyon se darta nahi hai, balki apne andar ki shakti par bharosa rakhta hai.)*\n\nWhen you read these, perhaps remind him that while his body is healing, his inner self is already whole and can be a place of rest.\n\nDo you think he would find it helpful if you also sat with him and practiced some simple, slow breathing exercises together after reading these?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Yoga Sūtra (Johnston) 2.49–50",
+      "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+      "kind": "translation",
+      "text": "When this is gained, there follows the right guidance of the life-currents, the control of the incoming and outgoing breath.\nThe life-current is either outward, or inward, or balanced; it is regulated according to place, time, number; it is prolonged and subtle.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+      "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+      "kind": "translation",
+      "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 7.12 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Moreover,\n\nKnow that all beings, whether formed of Sattva, or of Rajas, or of Tamas, and which come into existence as the result of the respective karma of living beings, proceed from\n\nMe. Though they thus proceed from Mc, I am not subject to them like mortal beings (sa;«si'irins). On the other hand, they are subject to Me: they are dependent on Me.\n\nMaya: How to overcome it.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā (Judge) 2 ¶10",
+      "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+      "kind": "translation",
+      "text": "“A man is said to be confirmed in spiritual knowledge when he forsaketh every desire which entereth into his heart, and of himself is happy and content in the Self through the Self. His mind is undisturbed in adversity; he is happy and contented in prosperity, and he is a stranger to anxiety, fear, and anger. Such a man is called a Muni.f When in every condition he receives each event, whether favorable or unfavorable, with an equal mind which neither likes nor dislikes, his wisdom is established, and, having met good or evil, neither rejoiceth at the one nor is cast down by the other. He is confirmed in spiritual knowledge, when, like the tortoise, he can draw in all his senses and restrain them from their wonted purposes. The hungry man loseth sight of every other object but the gratification of his appetite, and when he is become acquainted tMunl — a wise man. with the Supreme, he los",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Bhagavad Gītā 12.15–17 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "He: the sawnyusin. Joy consists in the elevation or exhilaration of tlie mind (anta//-kara;7a) on attaining an object of desire, and is indicated by horripilation, tears, and so on.\nHe is indifferent to the body, the senses, the senseobjects and their mutual connections. He is possessed of purity both internal and external. He is able to decide rightly on the spot in matters demanding prompt attention.\n\n/.O\n\nHe does not take the side of a friend and the lilc^. >je\n\nhabitually renounces all actions calculated t\" bccuxe objects\n\nof desire, whether of this world or of the uext.\n\nMoreover,,,:\n\niC hadn.• •\nHe does not rcji^ce,! _ what is desirable. He'\n\ndoes not fret up.attaitiiq,' \\yh;ii is undesirable. He does not grieve un l^\\p<^ to part with a beloved object, lie does| not desire tlj,&,ii|iattained.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Vivekananda, Jñāna Yoga II 4 ¶1",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "We have seen that the analysis of the Sânkhyas stops with the duality of existence, Nature and souls. There are an infinite number of souls, which, being simple, cannot die, and must therefore be separate from Nature. Nature in itself changes and manifests all these phenomena, and the soul, according to the Sânkhyas is inactive. It is a simple by itself, and Nature works out all these phenomena for the liberation of the soul, and liberation consists in the soul discriminating that it is not Nature. At the same time we have seen that the Sânkhyas were bound to admit that every soul was omnipresent. Being a simple the soul cannot be limited, because all limitation comes either through time, space, or causation. The soul being entirely beyond these cannot have any limitation. To have limitation one must be in space, which means the body, and that which is body must be in Nature. If the soul",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads): Righteous deeds (dharma): including unrighteous deeds (a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following: \" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24) \" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 9,
+      "label": "Bhagavad Gītā 2.56",
+      "edition": "Bhagavad Gītā — Sanskrit text",
+      "kind": "original",
+      "text": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते॥",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": true
+     },
+     {
+      "n": 10,
+      "label": "Bhagavad Gītā 12.17",
+      "edition": "Bhagavad Gītā — Sanskrit text",
+      "kind": "original",
+      "text": "यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति।\nशुभाशुभपरित्यागी भक्ितमान्यः स मे प्रियः॥",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": true
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": true,
+    "citation_report": {
+     "markers_removed": [
+      "6 (quotation not in that source)"
+     ],
+     "quotes_checked": 4,
+     "quotes_unverified": [
+      "Papa, Sthitaprajna ka matlab hai ek aisa mann jo har haalat mein shaant rahe. Jaise ek gehra samundar upar se leheron se bhara dikh sakta hai, par uski gehrai mein bilkul shanti hoti hai, waise hi Sthitaprajna ka matlab hai mann ki woh gehrai jahan dukh, sukh, dar, ya chinta humein hila nahi sakti. Iska matlab yeh nahi hai ki humein chinta nahi hogi, balki yeh hai ki hum chinta ke beech bhi apne andar ki shanti ko pehchanenge.",
+      "He is indifferent to the body, the senses, the senseobjects and their mutual connections... He does not fret up... He does not grieve upon to part with a beloved object."
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 4,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [
+      {
+       "text": "Bhagavad Gītā 2.56",
+       "pid": "bhagavad-gita.sa.supersite:2.56"
+      },
+      {
+       "text": "Bhagavad Gītā 12.17",
+       "pid": "bhagavad-gita.sa.supersite:12.17"
+      }
+     ],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "3",
+      "5",
+      "6"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}
