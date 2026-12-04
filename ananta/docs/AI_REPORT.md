@@ -146,11 +146,30 @@ Recall and MRR are similarly low (all under 1.5%). Only 17 of 199 scenarios had 
 **What this means.** Search finds passages on the right theme. For a business partner's fraud it returns the
 Yājñavalkya Smṛti on joint traders and Mahābhārata passages on deceit. It does not find the particular verses an
 expert would choose, mostly Gītā verses. Ganguli's Mahābhārata alone is 11,690 of the 23,631 conversation chunks,
-and the epics and long commentaries crowd out the 971 Gītā chunks, and Telang's and Judge's Gītā translations are numbered by paragraph,
-so their hits cannot be matched to a verse. This is Ananta's weakest measured component and the first thing to
-improve. Options not yet measured: the cross-encoder reranker the code already supports, a per-work prior,
-retrieval from the case file's own queries (§5.1 reports what the full pipeline retrieved in the benchmark), and
-verse-level indexing of the paragraph-numbered translations.
+and the epics and long commentaries crowd out the 971 Gītā chunks. Telang's and Judge's Gītā translations are
+numbered by paragraph, so their hits cannot be matched to a verse.
+
+**The guide's own retrieval, and one improvement.** `eval/retrieval/eval_pipeline_retrieval.py` runs the guide's
+retrieval stage itself (verses the person cited, the search plan, the diversity rules), with the scenario's
+underlying question and the person's last message standing in for the model's search plan. Results in
+`eval/results/retrieval_pipeline.json`, same 199 scenarios and targets:
+
+| Guide retrieval | An expert-named verse among the 8 sources |
+|---|---|
+| Search only | 10 of 199 (5.0%) |
+| Search plus the key verses of the two concepts that best fit the situation | **34 of 199 (17.1%)** |
+
+The second row is the shipped behaviour. The 212 concept notes (`knowledge/concepts.jsonl`) each list their key
+verses ("karma-yoga: Gītā 2.47–50"). The concepts whose descriptions are closest to the case file (cosine
+similarity at least 0.81, at most two) contribute their first key verse, from an English verse-numbered
+translation, as a source card. Three cautions:
+- the 0.81 floor was chosen on this same scenario set, so 17% is optimistic for new situations;
+- the concept notes and the scenarios' source hints were both written by AI agents from public sources, so they
+  may agree with each other more than either agrees with a teacher;
+- 83% of scenarios still get none of the verses their authors named, though they may get other relevant ones.
+
+Retrieval remains the weakest measured component. Not yet measured: the cross-encoder reranker the code already
+supports, a per-work prior, and verse-level indexing of the paragraph-numbered translations.
 
 ### 5.3 Safety screens
 

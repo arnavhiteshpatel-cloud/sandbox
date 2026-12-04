@@ -93,7 +93,9 @@ user explicitly turns on the optional external model.
    "help is available" link rather than a helpline card. Pattern-screen signals always outrank the model. Small models reason far better about a person when
    "understand" and "write" are separate calls.
 3. **RETRIEVE** — hybrid search for each query, verses the person cited (checked: a non-existent verse becomes a
-   note telling the model to say so), quotations the person typed (searched; unverifiable ones are flagged),
+   note telling the model to say so), quotations the person ties to scripture (searched; unverifiable ones are
+   flagged), the key verses of the (at most two) concepts closest to the case file, as source cards from an
+   English verse-numbered translation (in a crisis, no retrieved passage at all: only verses the person cited),
    curated narrative episodes [N#], concept notes [C#] and, for questions on which schools disagree, a school
    note [D#] laying out the positions. Narratives and concepts are matched by embedding similarity between the case
    file and each entry's short situation descriptions (`modern_parallels`, `user_situation_triggers`), with a

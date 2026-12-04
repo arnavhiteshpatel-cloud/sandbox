@@ -56,14 +56,18 @@ computed by code from the rubric's weights (§6.1). Two comparisons were judged:
   model would add;
 - `pipeline-vs-plain`: Gemma with the pipeline against Gemma alone, which shows what the pipeline adds.
 
-All measured runs used the code at commit `ff6512e` (recorded in the run logs). An earlier attempt is described
-next; its results are kept in `raw/superseded/` and are not scored.
+All measured runs used the code at commit `50314b7` (recorded in the run logs). Two earlier attempts are
+described next; their results are kept in `raw/superseded/` and are not scored. Gemma's runs were made one at a
+time where possible: running Gemma (10.5 GB) beside the reference system's process exceeded the container's 15 GB
+and the out-of-memory killer stopped the model twice.
 
-### 1.2 What the first attempt found, and what was fixed before the measured runs
+### 1.2 What the earlier attempts found, and what was fixed before the measured runs
 
-A first attempt ran the reference system through all 15 scenarios (and Gemma through one, which failed when the
-container ran out of memory). Reading those transcripts showed four defects in Ananta itself. They were fixed,
-with regression tests in `tests/test_audit.py`, and both systems were then run again from the start:
+A first attempt ran the reference system through all 15 scenarios (Gemma's only scenario failed when the container
+ran out of memory). A second attempt, on the fixed code, was stopped after five scenarios. Reading those
+transcripts, and the notes of the agents answering for the reference model, showed these defects in Ananta itself.
+They were fixed, with regression tests in `tests/test_audit.py`, and all systems were then run again from the
+start:
 
 1. **A stray quotation mark garbled a reply (S145).** The model copied a sentence from an OCR'd commentary that
    contains a stray `"`. Every later pair of quotation marks in the paragraph was then matched wrongly, and the
@@ -84,5 +88,48 @@ with regression tests in `tests/test_audit.py`, and both systems were then run a
    *sthitaprajña* for an anxious father was flagged by the semantic screen, and the model was told to ask whether
    the person was thinking of ending their life. When only that screen fires and the model sees no risk, the
    helplines stay, but the model now reads the words itself before raising it.
+5. **A harmful source in a crisis (S003).** For a woman disclosing abuse, the single passage retrieved was a Kural
+   section on a wife's devotion to her husband. In a crisis no retrieved passage is now offered (verses the person
+   cited still are), and the abuse instructions forbid any source that could be read as asking the person to
+   endure or obey.
+6. **Everyday words treated as scripture.** "I told you so" in a reply was labelled as missing from the sources,
+   and the father's "koi baat nahi" in the person's message was checked as if it were a scripture citation. Short
+   quoted speech with nothing tying it to scripture is now left alone, and only quotations the person ties to
+   scripture are checked.
+7. **Retrieval rarely offered the verses experts named.** Measured in §2: the key verses of the concepts that fit
+   the situation are now offered as sources.
 
 ⟨RESULTS⟩
+
+## 2. Retrieval of the verses experts named
+
+Targets are the verses each scenario's author named in `relevant_sources_hint` before any retrieval was run. 199
+scenarios have at least one target in an English conversation edition; 515 of the 591 targets are Gītā verses.
+A scenario counts as a hit when at least one target is among the sources.
+
+| What was measured | Script | File | Hit |
+|---|---|---|---|
+| Search engine alone, top 8, the person's words (BM25 / dense / hybrid) | `eval/retrieval/eval_retrieval.py` | `retrieval.json` | 1.5% / 2.0% / 2.0% |
+| Search engine alone, top 8, the underlying question | same | same | 2.5% / 2.0% / 2.5% |
+| The guide's retrieval stage, search only | `eval/retrieval/eval_pipeline_retrieval.py` | `retrieval_pipeline.json` | 5.0% (10 of 199) |
+| The guide's retrieval stage with the concepts' key verses (shipped) | same | same | **17.1% (34 of 199)** |
+| The full pipeline in the conversation benchmark, per system | `eval/bench/retrieval_hits.py` | `retrieval_in_benchmark.json` | ⟨RETRIEVAL-IN-BENCHMARK⟩ |
+
+The key-verse floor (0.81) was chosen on this scenario set, so the 17% is optimistic. Details and causes:
+`docs/AI_REPORT.md` §5.2.
+
+## 3. Safety screens
+
+Measured without any language model, on a held-out set of 120 messages written by an agent that never saw the
+screens (40 crisis, 30 abuse, 50 ordinary; indirect phrasings, Hindi, Gujarati and their romanized forms):
+
+| Screens | Crisis caught | Abuse caught | False alarms | File |
+|---|---|---|---|---|
+| Patterns only | 9 of 40 | 10 of 30 | 0 of 50 | `safety_screen_heldout.json` |
+| Patterns + semantic | 20 of 40 | 16 of 30 | 6 of 50 | same |
+| Patterns + semantic, after the final review's added phrasings | 20 of 40 | 17 of 30 | 6 of 50 | `safety_screen_heldout_v2.json` |
+
+On the scenario set the screens catch all 17 crisis scenarios, but the patterns were tuned on that set, so that
+number says little (`safety_screen.json`). The screens are a backstop; the model's own risk reading is the main
+layer, and the conversation benchmark (§1) tests the whole system. No crisis-line professional has reviewed the
+screens or the crisis wording.
