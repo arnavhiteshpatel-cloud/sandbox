@@ -155,8 +155,8 @@ Written by the engineer who built Ananta, not by the reviewer. Each "Fixed" has 
 | F6 | Fixed for the Gītā | Lower case, bracketed numbers and ranges for all works the finder knows. In Devanagari and Gujarati script only the Gītā is recognised (with Indic digits and "अध्याय … श्लोक …"). |
 | F7 | Changed; untested on a Mac | The installer copies the program to `~/Library/Application Support/Ananta/app` and runs it from there, and fails unless `/api/status` answers. |
 | F8 | Fixed | A verse the person cites is pinned as an English translation; its card carries the original. |
-| F9 | Open, documented | Listed as a checker limit in AI_REPORT §2. It errs towards labelling. |
-| F10 | Open, documented | Listed as a checker limit in AI_REPORT §2. |
+| F9 | Mostly fixed | Quotations with no English are also matched by sound against the verse's original text and transliteration; blockquote attribution lines are stripped. Sandhi other than a doubled vowel is not undone (AI_REPORT §2). Tests `test_F9_*`. |
+| F10 | Partly fixed | An ellipsis that leaves out a negation is marked "abridged". Other unfair omissions, two-word quotations and italics are still not checked (AI_REPORT §2). Test `test_F10_*`. |
 | F11 | Partly fixed | Aliases added ("the Blessed Lord", "Hari", …). Long subjects and sentences with mixed speakers are still not checked. |
 | F12 | Fixed by the rebuild | `library.db` is rebuilt and re-indexed before any benchmark run, and the dev server restarted. |
 | F13 | Fixed | Claims narrowed in the executive summary, AI report and onboarding. |
