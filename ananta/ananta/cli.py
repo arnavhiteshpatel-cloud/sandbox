@@ -242,6 +242,18 @@ def cmd_embed(a) -> None:
     seeds = [p.with_suffix("").with_suffix("") for p in (REPO_ROOT / "vectors").glob(f"{emb.slug}.keys.npy")]
     idx = build_index(connect(), emb, progress=lambda m: _say("  " + m), seeds=seeds)
     _say(f"  done: {idx.meta.get('count', '?')} passages indexed" if idx.meta else "  done")
+    embed_knowledge(emb)
+
+
+def embed_knowledge(emb) -> None:
+    """Vectors for the curated story and concept notes (a few hundred entries; cached, incremental)."""
+    from .guide.knowledge import Knowledge
+    k = Knowledge()
+    if k.attach_embedder(emb, build=False):
+        _say("Story and concept notes: index up to date.")
+        return
+    _say("Indexing story and concept notes…")
+    k.attach_embedder(emb, build=True, progress=_say)
 
 
 def cmd_model(a) -> None:
@@ -296,6 +308,7 @@ def cmd_setup(a) -> None:
         db = connect()
         if VectorIndex(emb.slug).matches(library_build_id(db)):
             _say("Meaning-search index is up to date.")
+            embed_knowledge(emb)
         else:
             cmd_embed(argparse.Namespace(backend="onnx", model=None))
     if not a.no_model:

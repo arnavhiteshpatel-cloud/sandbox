@@ -1,0 +1,42 @@
+{
+ "description": "English sentences containing Sanskrit / Hindu terms, for STT term-accuracy tests. Audio is SYNTHETIC (generated locally with Kokoro-82M via ananta.voice.tts), not human speech.",
+ "license": "Text written for Ananta (CC0). Synthetic audio: Kokoro-82M, Apache-2.0.",
+ "sentences": [
+  {"id": "t01", "text": "In the Bhagavad Gita, Krishna teaches Arjuna about dharma and karma.", "terms": ["Bhagavad Gita", "Krishna", "Arjuna", "dharma", "karma"]},
+  {"id": "t02", "text": "Yudhishthira was known for his devotion to truth and dharma.", "terms": ["Yudhishthira", "dharma"]},
+  {"id": "t03", "text": "Draupadi's courage in the Mahabharata still inspires many people.", "terms": ["Draupadi", "Mahabharata"]},
+  {"id": "t04", "text": "The Upanishads teach that Atman and Brahman are one.", "terms": ["Upanishads", "Atman", "Brahman"]},
+  {"id": "t05", "text": "Moksha is liberation from the cycle of samsara.", "terms": ["moksha", "samsara"]},
+  {"id": "t06", "text": "Bhakti is loving devotion to Shiva, Vishnu or the Devi.", "terms": ["bhakti", "Shiva", "Vishnu", "Devi"]},
+  {"id": "t07", "text": "Valmiki composed the Ramayana, the story of Rama and Sita.", "terms": ["Valmiki", "Ramayana", "Rama", "Sita"]},
+  {"id": "t08", "text": "Hanuman crossed the ocean to find Sita in Lanka.", "terms": ["Hanuman", "Sita", "Lanka"]},
+  {"id": "t09", "text": "Vyasa is said to have compiled the Vedas and written the Mahabharata.", "terms": ["Vyasa", "Vedas", "Mahabharata"]},
+  {"id": "t10", "text": "Bhishma lay on a bed of arrows at Kurukshetra.", "terms": ["Bhishma", "Kurukshetra"]},
+  {"id": "t11", "text": "Karna was the eldest son of Kunti, yet he fought for Duryodhana.", "terms": ["Karna", "Kunti", "Duryodhana"]},
+  {"id": "t12", "text": "Sanjaya described the battle to the blind king Dhritarashtra.", "terms": ["Sanjaya", "Dhritarashtra"]},
+  {"id": "t13", "text": "The Pandavas and the Kauravas were cousins.", "terms": ["Pandavas", "Kauravas"]},
+  {"id": "t14", "text": "Advaita Vedanta was taught by Shankara.", "terms": ["Advaita", "Vedanta", "Shankara"]},
+  {"id": "t15", "text": "Patanjali's Yoga Sutras describe the eight limbs of yoga.", "terms": ["Patanjali", "Yoga Sutras", "yoga"]},
+  {"id": "t16", "text": "Prakriti and purusha are the two principles of Samkhya.", "terms": ["prakriti", "purusha", "Samkhya"]},
+  {"id": "t17", "text": "The three gunas are sattva, rajas and tamas.", "terms": ["gunas", "sattva", "rajas", "tamas"]},
+  {"id": "t18", "text": "Ahimsa, or non-violence, is a central virtue.", "terms": ["ahimsa"]},
+  {"id": "t19", "text": "Jnana yoga is the path of knowledge.", "terms": ["jnana", "yoga"]},
+  {"id": "t20", "text": "Nachiketa questioned Yama about death in the Katha Upanishad.", "terms": ["Nachiketa", "Yama", "Katha", "Upanishad"]},
+  {"id": "t21", "text": "Lakshmana followed Rama into the forest.", "terms": ["Lakshmana", "Rama"]},
+  {"id": "t22", "text": "Ganesha, Lakshmi and Parvati are worshipped at Diwali.", "terms": ["Ganesha", "Lakshmi", "Parvati", "Diwali"]},
+  {"id": "t23", "text": "The Gayatri mantra comes from the Rig Veda.", "terms": ["Gayatri", "mantra", "Rig Veda"]},
+  {"id": "t24", "text": "The rishi Narada sang the name of Narayana.", "terms": ["rishi", "Narada", "Narayana"]}
+ ],
+ "roundtrip_iast": [
+  {"id": "r01", "text": "In the Bhagavad Gītā, Kṛṣṇa speaks to Arjuna on the field of Kurukṣetra.", "terms": ["Bhagavad Gita", "Krishna", "Arjuna", "Kurukshetra"]},
+  {"id": "r02", "text": "Yudhiṣṭhira answered every question of the Yakṣa.", "terms": ["Yudhishthira", "Yaksha"]},
+  {"id": "r03", "text": "Draupadī prayed to Kṛṣṇa in her hour of need.", "terms": ["Draupadi", "Krishna"]},
+  {"id": "r04", "text": "The Upaniṣads describe the Ātman as one with Brahman.", "terms": ["Upanishads", "Atman", "Brahman"]},
+  {"id": "r05", "text": "Mokṣa means release from saṃsāra.", "terms": ["moksha", "samsara"]},
+  {"id": "r06", "text": "Bhīṣma taught Yudhiṣṭhira about dharma.", "terms": ["Bhishma", "Yudhishthira", "dharma"]},
+  {"id": "r07", "text": "Vālmīki's Rāmāyaṇa tells the story of Rāma and Sītā.", "terms": ["Valmiki", "Ramayana", "Rama", "Sita"]},
+  {"id": "r08", "text": "Śiva and Pārvatī are the parents of Gaṇeśa.", "terms": ["Shiva", "Parvati", "Ganesha"]},
+  {"id": "r09", "text": "Patañjali defines yoga as the stilling of the mind.", "terms": ["Patanjali", "yoga"]},
+  {"id": "r10", "text": "Śaṅkara taught Advaita Vedānta.", "terms": ["Shankara", "Advaita", "Vedanta"]}
+ ]
+}

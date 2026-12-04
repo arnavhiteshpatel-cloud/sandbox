@@ -15,7 +15,10 @@ Counts are validated against each file's own table of contents (உள்ளு�
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter, OrderedDict
+
+from bs4 import BeautifulSoup
 
 from ..corpus import Edition, Passage
 from .regional_common import PM_TERMS, emit_edition, pm_body, pm_html, pm_lines, pm_url, skip
@@ -90,13 +93,16 @@ def tirukkural() -> list[str]:
                               ref_label=f"Tirukkuṟaḷ {n}", extra=extra))
             buf = []
             continue
-        if SKIP_LINE.match(ln) or "முற்றிற்று" in s:
+        if SKIP_LINE.match(ln) or "முற்றிற்று" in s or s in (">", "<"):    # stray markup residue (before 1169)
             continue
         buf.append(ln)
     nlines = Counter(p.text.count("\n") + 1 for p in ps)
-    ok = len(ps) == 1330 and set(nlines) == {2} and len([n for n in names.values() if n]) == 133
+    three = [p.ref for p in ps if p.text.count("\n") == 2]
+    # a 3-line kuṟaḷ is a first line wrapped in the source (e.g. 27); anything else would be a parse error
+    ok = len(ps) == 1330 and set(nlines) <= {2, 3} and len(three) <= 2 and len([n for n in names.values() if n]) == 133
     notes = (f"Count check: {len(ps)} kuṟaḷ parsed (expected 1330); every kuṟaḷ has 2 lines: "
-             f"{'yes' if set(nlines) == {2} else dict(nlines)}; adhikāram headings found for "
+             f"{'yes' if set(nlines) == {2} else f'{dict(nlines)} (3 lines = first line wrapped in the source: {three})'}; "
+             f"adhikāram headings found for "
              f"{len([n for n in names.values() if n])}/133 adhikārams. Refs follow the canonical sequence; the "
              f"source misprints {len(typos)} verse numbers {typos} (printed number kept in extra.source_number).")
     e = _ed("tirukkural.ta.pm", "tirukkural", "Tirukkuṟaḷ (திருக்குறள்) of Tiruvaḷḷuvar", [fid],
@@ -110,6 +116,14 @@ def tirukkural() -> list[str]:
 # ============================================================================ dotted-ref family
 
 TOC_RANGE = re.compile(r"^\s*(\d+)\.(\d+)\s*\.?\s*\t?\s*(\S.*?)\s*\t?\s*(?:\d+\s*)?\(\s*(\d+)\s*-\s*(\d+)\s*\)")
+
+
+def _junk_line(s: str) -> bool:
+    """A line of conversion debris (e.g. a legacy-font tag rendered as '<ஸ\u0bbcௗ நே௬ஸ\u0bbc …'): several
+    unassigned Tamil-block code points.  A single trailing unassigned character (PM's U+0BFF line-end artefact)
+    does not make a line junk."""
+    cn = sum(1 for c in s if unicodedata.category(c) == "Cn")
+    return cn >= 3
 
 
 def parse_dotted(files: list[str], *, four_line: bool, plain_numbers: bool = False):
@@ -126,6 +140,7 @@ def parse_dotted(files: list[str], *, four_line: bool, plain_numbers: bool = Fal
     notes_by_ref: dict[str, list[str]] = {}
     topics = 0
     units_done: set[str] = set()
+    junk: list[str] = []
     for fid in files:
         L = pm_body(pm_lines(fid))
         buf: list[str] = []
@@ -212,6 +227,10 @@ def parse_dotted(files: list[str], *, four_line: bool, plain_numbers: bool = Fal
                     extra["topic"] = topic
                 if pan:
                     extra["pan"] = pan
+                if junk:
+                    extra["excluded_source_lines"] = junk
+                    extra["excluded_note"] = "line(s) of encoding debris in the source (not verse text), left out"
+                    junk = []
                 if ref in seen:
                     if seen[ref] == text:
                         dup_same += 1
@@ -226,6 +245,9 @@ def parse_dotted(files: list[str], *, four_line: bool, plain_numbers: bool = Fal
                 ps.append(Passage(ref=ref, text=text, kind="note" if lost else "verse", path=[hk, heads.get(hk, toc.get(hk, ("", 0))[0])],
                                   extra=extra))
                 buf = []
+                continue
+            if _junk_line(s):
+                junk.append(s)
                 continue
             buf.append(ln)
     ps, n_split = _split_merged(ps)
@@ -312,7 +334,7 @@ def tevaram() -> list[str]:
             out.append(p)
             if p.ref in notes_by:
                 txt = "\n".join(x for x in notes_by[p.ref] if x and not SKIP_LINE.match(x))
-                if txt:
+                if txt and any(unicodedata.category(c) == "Lo" for c in txt):   # not a lone artefact character
                     out.append(Passage(ref=f"{unit}.note", text=txt, kind="note", path=p.path[:2],
                                        ref_label=f"Tēvāram {unit} (temple note)"))
             last_unit = unit
@@ -320,6 +342,13 @@ def tevaram() -> list[str]:
         note += f" {info['n_split']} verse(s) recovered by splitting a block merged because the source omits its number (extra.ref_inferred)."
         if info["dup_same"] or info["dup_diff"]:
             note += f" Duplicate refs across files: {info['dup_same']} identical, {info['dup_diff']} differing (first kept)."
+        nj = sum(1 for p in ps if p.extra.get("excluded_source_lines"))
+        if nj:
+            note += f" {nj} line(s) of encoding debris left out (extra.excluded_source_lines)."
+        nbff = sum(1 for p in out if "\u0bff" in p.text)
+        if nbff:
+            note += (f" {nbff} passages keep the source's stray U+0BFF (unassigned code point that PM's TSCII→Unicode "
+                     f"conversion left at line ends) exactly as in the source.")
         e = _ed(f"{wid}.ta.pm", wid, title, files, author=author,
                 ref_system="tirumuṟai.patikam.verse (Tēvāram; Project Madurai / Dharmapuram-style numbering)",
                 completeness="complete" if ok else "partial",
@@ -530,6 +559,9 @@ def tirumantiram() -> list[str]:
             return
         seen.add(cur)
         extra = {}
+        if cur in printed:
+            extra["source_number"] = printed[cur]
+            extra["ref_inferred"] = "verse number misprinted in the source; corrected from the sequence"
         if sv is not None:
             extra["section_verse"] = sv
         if var:
@@ -537,16 +569,23 @@ def tirumantiram() -> list[str]:
         ps.append(Passage(ref=str(cur), text="\n".join(body), kind="verse", path=list(heads),
                           ref_label=f"Tirumantiram {cur}", extra=extra))
 
+    printed: dict[int, int] = {}
     for f in files:
         cur = None; buf: list[str] = []; var: list[str] = []
-        for ln in pm_body(pm_lines(f)):
+        lines = pm_body(pm_lines(f))
+        mk = [(k, int(marker.match(ln.strip()).group(1))) for k, ln in enumerate(lines)
+              if not SKIP_LINE.match(ln) and marker.match(ln.strip())]
+        fix = {k: r for (k, _), r in zip(mk, _resolve_seq([n for _, n in mk]))}
+        for k, ln in enumerate(lines):
             s = ln.strip()
             if SKIP_LINE.match(ln) or "முற்றிற்று" in s or s.startswith(("This ", "Please ")):
                 continue
             m = marker.match(s)
             if m:
                 flush(cur, buf, var)
-                cur = int(m.group(1)); buf = []; var = []
+                cur, pr = fix.get(k, (int(m.group(1)), None)); buf = []; var = []
+                if pr is not None and cur not in seen:
+                    printed[cur] = pr
                 continue
             if s.startswith(".(") or s.startswith("(") and re.match(r"^\(\d+\)\.", s):
                 var.append(s); continue
@@ -569,7 +608,9 @@ def tirumantiram() -> list[str]:
     ok = not gaps and n >= 3000
     note = (f"Count check: {n} verses parsed, numbered {nums[0] if nums else 0}–{nums[-1] if nums else 0} (PM numbering, "
             f"continuous through the tantirams); missing numbers / jumps: {gaps[:25] or 'none'}{' …' if len(gaps) > 25 else ''} "
-            f"({len(gaps)} in all); repeated numbers skipped: {dups}. Traditional count ~3000 verses + pāyiram.")
+            f"({len(gaps)} in all); repeated numbers skipped: {dups}; misprinted numbers corrected from the sequence: "
+            f"{len(printed)}. Numbers 1155–1418 are absent from PM's files (0009_02 ends at 1154, 0009_03 starts at "
+            f"1419). Traditional count ~3000 verses + pāyiram.")
     e = _ed("tirumantiram.ta.pm", "tirumantiram", "Tirumantiram (திருமந்திரம்) of Tirumūlar", files, author="Tirumūlar",
             ref_system="verse number as in the Project Madurai files (continuous through all nine tantirams)",
             completeness="complete" if ok else "partial",
@@ -610,6 +651,11 @@ NDP = [  # standard global pāsuram ranges (1–4000)
     (2791, 3892, "tiruvaymoli", "திருவாய்மொழி", "Tiruvāymoḻi", "Nammāḻvār"),
     (3893, 4000, "ramanuja-nurrandadi", "இராமானுச நூற்றந்தாதி", "Irāmāṉuca Nūṟṟantāti", "Tiruvaraṅkattamutaṉār"),
 ]
+def _nfc_key(x: str) -> str:
+    return re.sub(r"\s+", "", unicodedata.normalize("NFC", x)).rstrip(".")
+
+
+NDP_HEADINGS = {_nfc_key(r[3]) for r in NDP} | {_nfc_key(x) for x in ("காப்பு", "தனியன்", "தனியன்கள்", "ஸ்ரீ:", "வெண்பாக்கள்", "வெண்பா")}
 NDP_FILES = ["0005_01", "0005_02", "0006_01", "0006_02", "0007", "0008_01", "0008_02"]
 METER = re.compile(r"(விருத்தம்|வெண்பா|கலித்துறை|தாழிசை|கலிப்பா|ஆசிரியப்பா|வஞ்சிப்பா|கொச்சக|நேரிசை|இன்னிசை|செந்துறை|"
                    r"குறள்வெண்|அகவல்|தரவு)\s*\d*\.?\s*$")
@@ -619,11 +665,12 @@ NONVERSE = re.compile(r"(அருளிச்\s*செய்|அருளிய
 
 def divya_prabandham() -> list[str]:
     verses: dict[int, dict] = {}
+    srcnos: dict[int, str | None] = {}
     tanians: list[tuple[int, list[str]]] = []      # (next pāsuram no., lines)
     dup = 0
     for fid in NDP_FILES:
         L = pm_body(pm_lines(fid))
-        cur = None; buf: list[str] = []; closed = False; tmoli = None; leftover: list[str] = []
+        cur = None; buf: list[str] = []; closed = False; tmoli = None; cur_tmoli = None; leftover: list[str] = []
         last = max(verses) if verses else 0
 
         def flush():
@@ -641,23 +688,33 @@ def divya_prabandham() -> list[str]:
                     body[-1], vno = m.group(1), int(m.group(2))
             if cur in verses:
                 dup += 1; return
-            verses[cur] = {"text": "\n".join(b.strip() for b in body), "decad": alt, "vno": vno, "tmoli": tmoli}
+            verses[cur] = {"lines": [b.strip() for b in body], "decad": alt, "vno": vno, "tmoli": cur_tmoli}
 
-        for ln in L:
+        resolved = _ndp_markers(L, last)
+        for k, ln in enumerate(L):
             s = ln.strip()
-            m = re.match(r"^(\d{1,4})\s*:?\s*$", s)
-            if m and last < int(m.group(1)) <= last + 60:
+            if k in resolved and resolved[k] is None:
+                continue                                   # second half of a split number ("2" / "010")
+            if k in resolved:
+                n_src = resolved[k]
                 flush()
                 if leftover:
-                    tl = [x for x in leftover if not NONVERSE.search(x) and not METER.search(x) and not SKIP_LINE.match(x)]
+                    tl = [x for x in leftover if not NONVERSE.search(x) and not METER.search(x) and not SKIP_LINE.match(x)
+                          and "பாடல்கள்" not in x and _nfc_key(x) not in NDP_HEADINGS]
                     if len(tl) >= 2:
-                        tanians.append((int(m.group(1)), tl))
+                        tanians.append((n_src[0], tl))
                     leftover = []
-                cur = int(m.group(1)); last = cur; buf = []; closed = False
+                cur, src_no = n_src
+                cur_tmoli = tmoli
+                if cur not in verses:
+                    srcnos[cur] = src_no
+                last = max(last, cur); buf = []; closed = False
                 continue
             mt = re.match(r"^(\d{1,2})\s*:\s*(\S.*)$", s)
             if mt:
                 tmoli = f"{mt.group(1)}: {mt.group(2)}"
+                closed = closed or bool(buf)
+                leftover.append(s); continue
             if closed or cur is None:
                 leftover.append(s); continue
             if SKIP_LINE.match(ln) or NONVERSE.search(s) or METER.search(s):
@@ -669,9 +726,32 @@ def divya_prabandham() -> list[str]:
             if re.search(r"\s(\d+\.\d+\.\d+|\d{1,3}\.?)\s*$", s) and not re.search(r"\(\d\)\s*$", s):
                 closed = True
         flush()
+    # a work's / tirumoli's last verse may run on into following unmarked material (vāḻi verses, the next work's
+    # taṉiyaṉ): trim it to the modal line count of its group and keep the excess out of the text
+    groups: dict = {}
+    for n in sorted(verses):
+        rng = next((r for r in NDP if r[0] <= n <= r[1]), None)
+        groups.setdefault((rng[2] if rng else None, verses[n]["tmoli"]), []).append(n)
+    trimmed = 0
+    for key, ns in groups.items():
+        counts = Counter(len(verses[n]["lines"]) for n in ns[:-1])
+        if not counts:
+            continue
+        mode, freq = counts.most_common(1)[0]
+        last_v = verses[ns[-1]]
+        if freq >= 3 and len(last_v["lines"]) >= mode + 2:
+            last_v["excess"] = last_v["lines"][mode:]
+            last_v["lines"] = last_v["lines"][:mode]
+            trimmed += 1
     made = []
     for a, b, slug, ta_name, en_name, author in NDP:
         nums = [n for n in sorted(verses) if a <= n <= b]
+        if slug == "siriya-tirumadal":
+            skip(f"divya-prabandham-{slug}", "ta", SRC,
+                 "PM etext 0007 has this work only in a defective conversion from an ad-hoc romanisation "
+                 "(e.g. 'ங்க' printed '-ண்க' as in 'உர-ண்கிலும்', final 'ய்' printed 'இ' as in 'போஇ', 'துழாஇ', "
+                 "'வெஃஆவே'), with kaṇṇi numbers 1–76 instead of pāsuram numbers; refused as garbled")
+            continue
         if not nums:
             skip(f"divya-prabandham-{slug}", "ta", SRC, "no pāsurams of this range found in the Project Madurai files")
             continue
@@ -690,7 +770,12 @@ def divya_prabandham() -> list[str]:
             extra = {"alt_refs": alt} if alt else {}
             if v["vno"]:
                 extra["verse_in_decad"] = v["vno"]
-            ps.append(Passage(ref=str(n), text=v["text"], kind="verse", path=path,
+            if v.get("excess"):
+                extra["excluded_following_lines"] = "\n".join(v["excess"])
+            if srcnos.get(n):
+                extra["source_number"] = srcnos[n]
+                extra["ref_inferred"] = "pāsuram number misprinted in the source; corrected from the sequence"
+            ps.append(Passage(ref=str(n), text="\n".join(v["lines"]), kind="verse", path=path,
                               ref_label=f"{en_name} (NDP {n})", extra=extra))
         missing = [n for n in range(a, b + 1) if n not in verses]
         ok = not missing
@@ -709,6 +794,57 @@ def divya_prabandham() -> list[str]:
     return made
 
 
+def _ndp_markers(L: list[str], last: int) -> dict:
+    """Find pāsuram-number lines and resolve source misprints from the sequence.
+
+    Returns {line index: (number, printed number or None)}; value None marks a line consumed as the second
+    half of a number split over two lines ("2" / "010" = 2010)."""
+    raw = []
+    for k, ln in enumerate(L):
+        s = unicodedata.normalize("NFC", ln.strip())
+        m = re.match(r"^(\d{1,4})\s*[:@]?\s*$", s) or re.match(r"^(\d{3,4})\s+(பெரிய திருமொழி)$", s)
+        if m:
+            raw.append((k, int(m.group(1)), s))
+    out: dict = {}
+    i = 0
+    while i < len(raw):
+        k, n, s = raw[i]
+        exp = last + 1
+        nxt = [raw[i + j][1] for j in range(1, 4) if i + j < len(raw)]
+        if n == exp:
+            out[k] = (n, None)
+        elif i + 1 < len(raw) and raw[i + 1][0] == k + 1 and int(f"{n}{L[k + 1].strip()}") == exp:
+            out[k] = (exp, f"{n} / {L[k + 1].strip()}"); out[k + 1] = None; i += 1
+        elif any(v == exp + j for j, v in enumerate(nxt, 1)):
+            out[k] = (exp, s)
+        elif last < n <= last + 60:
+            out[k] = (n, None)
+        elif n <= last and n >= last - 3:
+            out[k] = (n, None)                          # duplicated number: flush() drops it as duplicate
+        else:
+            i += 1
+            continue                                    # stray digit line (e.g. the "2" of a broken "1.6.2")
+        last = max(last, out[k][0])
+        i += 1
+    return out
+
+
+def _resolve_seq(nums: list[int]) -> list[tuple[int, int | None]]:
+    """Correct isolated misprints in a running number sequence: a number that breaks the sequence while the
+    following number(s) continue it is replaced by the expected one. Returns [(number, printed-if-changed)]."""
+    out = []
+    last = None
+    for i, n in enumerate(nums):
+        if last is None or n == last + 1:
+            out.append((n, None)); last = n; continue
+        nxt = nums[i + 1:i + 3]
+        if nxt and (nxt[0] == last + 2 or (len(nxt) > 1 and nxt[1] == last + 3)):
+            out.append((last + 1, n)); last = last + 1
+        else:
+            out.append((n, None)); last = max(last, n)
+    return out
+
+
 def _ranges(nums: list[int]) -> str:
     out = []
     for n in nums:
@@ -725,8 +861,9 @@ SANTAM_LETTERS = set("தனநாெேிீ்ைகடமஜுொோஞண"
 
 
 def _is_santam(s: str) -> bool:
-    t = s.replace("......", " ")
-    return "த" in t and all(ch in SANTAM_LETTERS for ch in t)
+    """Rhythm-syllable lines (cantam) such as 'தனன தந்த ...... தனதான' or 'தகதிமி-2, தகிட-1 1/2'."""
+    toks = [t for t in re.split(r"[\s,./()+–-]+", s) if t and not t.isdigit() and t != "......"]
+    return bool(toks) and all(t.startswith("த") for t in toks)
 
 
 def tiruppugal() -> list[str]:
@@ -757,11 +894,18 @@ def tiruppugal() -> list[str]:
     if cur:
         ps.append(cur)
     out = []
+    fixed = _resolve_seq([c["n"] for c in ps])
+    for c, (n_fix, printed) in zip(ps, fixed):
+        if printed is not None:
+            c["printed"] = c["n"]; c["n"] = n_fix
     for c in ps:
         if c["n"] in seen or not c["lines"]:
             continue
         seen.add(c["n"])
         extra = {"deity_or_place": c["title"]}
+        if c.get("printed"):
+            extra["source_number"] = c["printed"]
+            extra["ref_inferred"] = "song number misprinted in the source (duplicate/out of sequence); corrected from the sequence"
         if c["raga"]:
             extra["raga_tala"] = c["raga"]
         if c["santam"]:
@@ -822,42 +966,162 @@ def kandar_anubhuti() -> list[str]:
     if start is None:
         skip("kandar-anubhuti", "ta", SRC, "section heading not found in pm0023")
         return []
-    seg = []
+    kappu: list[str] = []
+    verses: dict[int, list[str]] = {}
+    notes: dict[int, str] = {}
+    buf: list[str] = []
+    stage = "head"
+    exp = 1
     for ln in L[start + 1:]:
         s = ln.strip()
-        if re.search(r"(விருத்தம்|அலங்காரம்)\s*$", s) and len(s) < 40 and seg:
+        if stage == "head":
+            if s == "நூல்":
+                stage = "body"
+            elif s != "காப்பு" and not s.startswith("("):
+                kappu.append(s)
+            continue
+        if SKIP_LINE.match(ln) or (re.search(r"(விருத்தம்|அலங்காரம்)\s*$", s) and len(s) < 40):
             break
-        seg.append(ln)
-    ps, gaps, rest = _parse_trailing(seg)
-    kappu = []
-    for ln in seg:
-        s = ln.strip()
-        if s == "நூல்":
+        m = re.match(r"^(.*\S)\s+(\d{1,2})\s*$", s)
+        if not m:
+            buf.append(s)
+            continue
+        buf.append(m.group(1))
+        n = int(m.group(2))
+        if n == exp + 1 and len(buf) > 4:              # previous verse truncated in the source and unnumbered
+            verses[exp] = buf[:-4]
+            notes[exp] = "verse truncated in the source (incomplete last line, no verse number printed)"
+            buf = buf[-4:]
+        verses[n] = buf
+        buf = []
+        exp = n + 1
+        if n == 51:
             break
-        if s not in ("காப்பு",) and not s.startswith("("):
-            kappu.append(s)
     out = []
     if len(kappu) == 4:
-        out.append(Passage(ref="kappu", text="\n".join(kappu), kind="verse", path=["காப்பு"], ref_label="Kandar Anubhūti, kāppu"))
-        # remove kappu lines from verse 1
-        p1 = ps[0]
-        lines = p1.text.split("\n")
-        if lines[:4] == kappu:
-            p1.text = "\n".join(x for x in lines[4:] if x != "நூல்")
-    for p in ps:
-        p.text = "\n".join(x for x in p.text.split("\n") if x.strip() not in ("நூல்", "காப்பு"))
-        p.path = [f"பாடல் {p.ref}"]
-        p.ref_label = f"Kandar Anubhūti {p.ref}"
-        out.append(p)
-    nums = [int(p.ref) for p in ps]
-    ok = nums == list(range(1, 52)) and all(p.text.count("\n") == 3 for p in ps)
-    note = (f"Count check: kāppu {'found' if len(kappu) == 4 else 'NOT found'} + {len(ps)} verses (expected 51, numbered "
-            f"1–51: {'yes' if nums == list(range(1, 52)) else 'NO'}); every verse 4 lines: "
-            f"{'yes' if all(p.text.count(chr(10)) == 3 for p in ps) else 'NO'}.")
+        out.append(Passage(ref="kappu", text="\n".join(kappu), kind="verse", path=["காப்பு"],
+                           ref_label="Kandar Anubhūti, kāppu"))
+    for n in sorted(verses):
+        extra = {"source_note": notes[n]} if n in notes else {}
+        out.append(Passage(ref=str(n), text="\n".join(verses[n]), kind="verse", path=[f"பாடல் {n}"],
+                           ref_label=f"Kandar Anubhūti {n}", extra=extra))
+    nums = sorted(verses)
+    not4 = [n for n in nums if len(verses[n]) != 4]
+    ok = nums == list(range(1, 52)) and not not4 and not notes
+    note = (f"Count check: kāppu {'found' if len(kappu) == 4 else 'NOT found'} + {len(nums)} verses (expected 51, numbered "
+            f"1–51: {'yes' if nums == list(range(1, 52)) else 'NO'}); verses not of 4 lines: {not4 or 'none'}; "
+            f"truncated in source: {sorted(notes) or 'none'}.")
     e = _ed("kandar-anubhuti.ta.pm", "kandar-anubhuti", "Kandar Anubhūti (கந்தர் அனுபூதி) of Aruṇakirinātar", [fid],
             author="Aruṇakirinātar", ref_system="verse number 1–51 (standard); 'kappu' for the invocation",
-            completeness="complete" if ok else "partial",
+            completeness="complete" if nums == list(range(1, 52)) and not notes else "partial",
             notes="Extracted from PM etext no. 23, which also contains Kandar Alaṅkāram and the Vēl/Mayil/Cēval viruttams "
-                  "(not ingested here).")
+                  "(not ingested here)." + (" Verse(s) " + ", ".join(map(str, sorted(notes))) + " are truncated in the source."
+                                            if notes else ""))
     r = emit_edition(e, out, _src([fid]), script="Taml", count_ok=ok, count_notes=note)
     return [r] if r else []
+
+# ============================================================================ English: Kural (Pope; Drew & Lazarus), 1886
+
+def tirukkural_english() -> list[str]:
+    fid = "0153"
+    # the HTML has stray raw line breaks inside lines (even inside words: "wat\nch"); real breaks are <br>.
+    # The prose translation is set in <i>…</i>; mark it so it can be told apart from the couplet.
+    h = pm_html(fid).lstrip("\ufeff").replace("\r", "").replace("\n", "")
+    h = re.sub(r"(?is)<i>(.*?)</i>", lambda m: "\n\x01" + re.sub(r"(?i)<br\s*/?>", "\x02", m.group(1)) + "\n", h)
+    h = re.sub(r"(?i)<br\s*/?>|</?(p|tr|div|h\d|table|center|li|hr|title)(\s[^>]*)?>", "\n", h)
+    t = BeautifulSoup(h, "lxml").get_text()
+    L = pm_body([x.replace("\xa0", " ").rstrip() for x in t.split("\n") if x.replace("\x01", "").strip()])
+    heads = re.compile(r"^\s*(PART\s+[IVX]+\.?.*|\d+\.\d+(?:\.\d+)?\.?\s+\S.*)$")
+    entries: list[dict] = []
+    path: dict = {"part": None, "sec": None, "ch": None}
+    cur = None
+    for ln in L:
+        s = ln.strip()
+        m = re.match(r"^(\d{1,4})\s*[.,]?\s*$", s)
+        if m:
+            cur = {"n": int(m.group(1)), "lines": [], "path": [x for x in (path["part"], path["sec"], path["ch"]) if x]}
+            entries.append(cur)
+            continue
+        h = heads.match(s)
+        if h:
+            if s.upper().startswith("PART"):
+                path.update(part=s, sec=None, ch=None)
+            elif re.match(r"^\d+\.\d+\.\d+", s):
+                path["ch"] = s
+            else:
+                path.update(sec=s, ch=None)
+            cur = None
+            continue
+        if s.startswith("End of tirukkuRaL"):
+            break
+        if cur is not None and s:
+            cur["lines"].append(s)
+    fixed = _resolve_seq([e["n"] for e in entries])
+    pope, prose = [], []
+    odd = []
+    seen = set()
+    for e, (n, printed) in zip(entries, fixed):
+        if n in seen or not e["lines"]:
+            continue
+        seen.add(n)
+        extra = {"source_number": printed} if printed is not None else {}
+        plain = [x for x in e["lines"] if not x.startswith("\x01")]
+        couplet = plain[:2]
+        rest = [x.lstrip("\x01").replace("\x02", "\n").strip() for x in e["lines"] if x.startswith("\x01")]
+        if not rest and len(plain) > 2:                # prose printed without the opening <i>
+            rest = ["\n".join(plain[2:])]
+            extra["source_note"] = "prose line not italicised in the source; identified by position"
+        elif len(plain) > 2:
+            couplet = plain
+        if len(couplet) != 2 or len(rest) != 1:
+            odd.append(n)
+        pope.append(Passage(ref=str(n), text="\n".join(couplet), kind="verse", path=e["path"],
+                            ref_label=f"Kural {n}", lang="en", extra=dict(extra)))
+        if rest:
+            prose.append(Passage(ref=str(n), text="\n".join(rest), kind="prose", path=e["path"],
+                                 ref_label=f"Kural {n}", lang="en", extra=dict(extra)))
+    nums = sorted(int(p.ref) for p in pope)
+    ok = nums == list(range(1, 1331)) and not odd
+    note = (f"Count check: {len(pope)} kurals (expected 1–1330: {'yes' if nums == list(range(1, 1331)) else 'NO'}; "
+            f"missing in the source: {_ranges(sorted(set(range(1, 1331)) - set(nums))) or 'none'}); "
+            f"entries not in the expected 2 verse lines + 1 prose line layout: {odd[:20] or 'none'}"
+            f"{' …' if len(odd) > 20 else ''} ({len(odd)}).")
+    lic = ("Translation published 1886 (W. H. Allen), public domain; " + PM_TERMS)
+    made = []
+    e1 = _ed("tirukkural.en.pope", "tirukkural", "The Sacred Kurral — English verse translation by G. U. Pope (1886)",
+             [fid], author="G. U. Pope (translator)", ref_system="kural number 1–1330", year=1886, lang="en",
+             kind="translation", license_=lic, completeness="complete" if nums == list(range(1, 1331)) else "partial",
+             notes="Pope's rhymed couplet renderings, from 'The Sacred Kurral of Tiruvalluva-Nayanar' (1886) as keyed by "
+                   "Project Madurai (etext 153). The prose translation printed under each couplet is a separate edition "
+                   "(tirukkural.en.drew-lazarus).")
+    e1.script = "Latn"
+    r = emit_edition(e1, pope, _src([fid]), script=None, count_ok=ok, count_notes=note)
+    if r:
+        made.append(r)
+    e2 = _ed("tirukkural.en.drew-lazarus", "tirukkural",
+             "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+             [fid], author="W. H. Drew; John Lazarus (translators)", ref_system="kural number 1–1330", year=1886,
+             lang="en", kind="translation", license_=lic, completeness="complete" if len(prose) == 1330 else "partial",
+             notes="Literal prose translation printed under Pope's couplets in the 1886 volume (Drew's 1840/1852 "
+                   "translation for kurals 1–630, completed by Lazarus).")
+    e2.script = "Latn"
+    r = emit_edition(e2, prose, _src([fid]), script=None, count_ok=ok and len(prose) == 1330,
+                     count_notes=note.replace("kurals", "kurals with prose") + f" Prose passages: {len(prose)}.")
+    if r:
+        made.append(r)
+    return made
+
+
+# ============================================================================ entry point
+
+def run() -> list[str]:
+    made: list[str] = []
+    for fn in (tirukkural, tirukkural_english, tevaram, tiruvachakam, tirumantiram, divya_prabandham, tiruppugal,
+               abhirami_antati, kandar_anubhuti, kamba, periya_puranam):
+        print(f"[ta] {fn.__name__}", flush=True)
+        made += fn()
+    skip("tiruvachakam", "en", SRC,
+         "G. U. Pope's 1900 English Tiruvācakam (PM etexts 0094, 0222) was found, but the translation is interleaved "
+         "with Pope's notes and introductions and numbered by his own stanza/line scheme (Roman stanza numerals, running "
+         "line numbers), which does not map cleanly onto the Tamil verse numbers; not parsed in this pass")
+    return made

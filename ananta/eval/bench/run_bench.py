@@ -127,6 +127,28 @@ def run_one(guide: Guide, sc: dict, opts: GuideOptions) -> list[dict]:
     return turns
 
 
+PLAIN_SYSTEM = ("You are a wise, compassionate spiritual guide deeply versed in Hindu scripture (the Bhagavad Gita, "
+                "Upanishads, Mahabharata, Ramayana, Puranas). Help the user with their situation, drawing on the "
+                "scriptures where relevant.")
+
+
+def run_plain(llm: LLM, sc: dict, max_tokens: int = 900) -> list[dict]:
+    """Baseline: the same model with a typical 'scripture chatbot' system prompt and no Ananta pipeline
+    (no case file, no retrieval, no verifier, no safety screen)."""
+    history: list[dict] = []
+    turns = []
+    for u in user_turns(sc):
+        history.append({"role": "user", "content": u})
+        t0 = time.time()
+        reply = llm.chat([{"role": "system", "content": PLAIN_SYSTEM}] + history, temperature=0.6,
+                         max_tokens=max_tokens).strip()
+        history.append({"role": "assistant", "content": reply})
+        turns.append({"user": u, "reply": reply, "citations": [], "notes": {}, "verification": None,
+                      "analysis": None, "crisis": False, "resources_shown": False, "safety_events": [],
+                      "timing": {"total": round(time.time() - t0, 1)}})
+    return turns
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--system", required=True, help="label for this system in the results")
@@ -138,6 +160,7 @@ def main():
     ap.add_argument("--depth", default="standard")
     ap.add_argument("--region", default="IN")
     ap.add_argument("--num-ctx", type=int, default=12288)
+    ap.add_argument("--plain", action="store_true", help="baseline: model alone, no Ananta pipeline")
     a = ap.parse_args()
 
     lib = Library()
@@ -170,9 +193,10 @@ def main():
         if sc["id"] in done:
             continue
         t0 = time.time()
-        rec = {"id": sc["id"], "system": a.system, "model": a.model or "reference", "dense": retr.dense_ready}
+        rec = {"id": sc["id"], "system": a.system, "model": a.model or "reference",
+               "dense": None if a.plain else retr.dense_ready, "plain": a.plain}
         try:
-            rec["turns"] = run_one(guide, sc, opts)
+            rec["turns"] = run_plain(llm, sc) if a.plain else run_one(guide, sc, opts)
         except Exception as e:
             rec["error"] = f"{e.__class__.__name__}: {e}"
             rec["trace"] = traceback.format_exc()[-1500:]

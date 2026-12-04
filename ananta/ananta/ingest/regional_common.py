@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import random
 import re
@@ -166,9 +167,10 @@ def script_health(text: str, script: str) -> dict:
       vowel sign (impossible in well-formed Indic text; typical of broken PDF/legacy-font conversion)
     * share of letters in the expected script
     """
+    text = unicodedata.normalize("NFC", text)  # decomposed vowel signs (e.g. Tamil ெ+ா = ொ) are well-formed
     lo, hi = _BLOCK.get(script, (0, 0))
     n_letters = n_in = 0
-    bad_seq = 0
+    bad_seq = visual = 0
     prev = " "
     for ch in text:
         o = ord(ch)
@@ -177,18 +179,25 @@ def script_health(text: str, script: str) -> dict:
             if lo <= o <= hi:
                 n_in += 1
         if _is_mark(ch) and lo <= o <= hi:
-            if prev.isspace() or prev in "\"'(“‘-—.,;:" or (_is_mark(prev) and not _ok_mark_pair(prev, ch)):
+            if (prev, ch) in _VISUAL_PAIRS:
+                visual += 1           # e.g. Devanagari ा+े typed for ो: looks right, encodes wrongly
+            elif prev.isspace() or prev in "\"'(“‘-—.,;:" or (_is_mark(prev) and not _ok_mark_pair(prev, ch)):
                 bad_seq += 1
         prev = ch
     latin_in_word = len(re.findall("[%s-%s][A-Za-z]|[A-Za-z][%s-%s]" % (chr(lo), chr(hi), chr(lo), chr(hi)), text)) if hi else 0
     return {
         "latin_in_word": latin_in_word,
         "replacement": text.count("\ufffd"),
+        "unassigned": sum(1 for ch in text if lo <= ord(ch) <= hi and unicodedata.name(ch, None) is None) if hi else 0,
         "mojibake": len(_MOJIBAKE.findall(text)),
         "bad_mark_seq": bad_seq,
+        "visual_mark_seq": visual,
         "script_share": (n_in / n_letters) if n_letters else 0.0,
         "letters": n_letters,
     }
+
+
+_VISUAL_PAIRS = {("\u093e", "\u0947"), ("\u0947", "\u093e"), ("\u093e", "\u0948"), ("\u0948", "\u093e")}
 
 
 def _ok_mark_pair(a: str, b: str) -> bool:
@@ -293,9 +302,11 @@ def emit_edition(edition, passages: list, source_text: str, *, script: str | Non
             if is_garbled(h, min_share=min_share):
                 garbled.append(p.ref)
                 p.extra = dict(p.extra, quality={k: v for k, v in h.items() if k != "letters"})
-            elif h["bad_mark_seq"] or h["latin_in_word"]:
+            elif h["bad_mark_seq"] or h["latin_in_word"] or h["unassigned"] or h["visual_mark_seq"]:
                 flagged += 1
                 p.extra = dict(p.extra, quality={"bad_mark_seq": h["bad_mark_seq"], "latin_in_word": h["latin_in_word"],
+                                                 "visual_mark_seq": h["visual_mark_seq"],
+                                                 "unassigned_codepoints": h["unassigned"],
                                                  "note": "isolated encoding artefact in the source (not corrected)"})
     share = len(garbled) / len(passages)
     if share > max_garbled_share:
@@ -311,9 +322,16 @@ def emit_edition(edition, passages: list, source_text: str, *, script: str | Non
         notes.append(f"{len(garbled)} passage(s) flagged as damaged (kept, extra.quality): {garbled[:10]}.")
     if flagged:
         notes.append(f"{flagged} passage(s) contain isolated encoding artefacts as in the source (malformed vowel-sign "
-                     f"sequence or stray Latin letter inside a word; recorded in extra.quality, not corrected).")
+                     f"sequence (incl. Devanagari ा+े typed for ो), unassigned code point or stray Latin letter inside a word; "
+                     f"recorded in extra.quality, "
+                     f"not corrected).")
     edition.validation_notes = " ".join(x for x in notes if x)
     edition.validated = bool(count_ok and n and ok == n and not garbled)
+    show = os.environ.get("REGIONAL_SHOW")
+    if show and re.search(show, edition.edition_id):
+        for p in passages[:3] + passages[len(passages) // 2:len(passages) // 2 + 1] + passages[-1:]:
+            print(f"    [{p.ref}] {p.path} {p.kind} {json.dumps(p.extra, ensure_ascii=False)[:300]}\n      "
+                  + p.text.replace("\n", "\n      ")[:700], flush=True)
     if os.environ.get("REGIONAL_DRY"):
         print(f"  DRY {edition.edition_id}: {len(passages)} passages; validated={edition.validated}; "
               f"{edition.validation_notes[:600]}", flush=True)

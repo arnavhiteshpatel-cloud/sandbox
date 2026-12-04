@@ -64,6 +64,12 @@ class Guide:
         self.retriever = retriever
         self.llm = llm
         self.knowledge = knowledge or Knowledge()
+        emb = getattr(retriever, "embedder", None)
+        if emb is not None and getattr(self.knowledge, "_kv", None) is None:
+            try:
+                self.knowledge.attach_embedder(emb, build=False)   # semantic note matching when vectors exist
+            except Exception:
+                pass
 
     # ------------------------------------------------------------------ stage 1
     def understand(self, history: list[dict], prior_case: dict | None, opts: GuideOptions) -> dict:
@@ -180,11 +186,19 @@ class Guide:
         notes: dict[str, dict] = {}
         themes = analysis.get("themes", [])
         blob = " ".join([analysis.get("summary", ""), analysis.get("underlying_question", "")] + queries)
+        qvec = None
+        if getattr(self.knowledge, "_kv", None) is not None and analysis.get("risk") != "crisis":
+            try:
+                qvec = self.retriever.embedder.embed_query(" ".join(
+                    [analysis.get("summary", ""), analysis.get("underlying_question", "")] +
+                    list(analysis.get("values_in_tension") or [])[:3]))
+            except Exception:
+                qvec = None
         if analysis.get("risk") != "crisis":
-            for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=2), 1):
+            for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=1 if qvec is not None else 2, qvec=qvec), 1):
                 notes[f"N{i}"] = {"type": "narrative", "title": n.get("title"), "note": narrative_note(n),
                                   "episode": n}
-            for i, c in enumerate(self.knowledge.match_concepts(themes, blob, k=2), 1):
+            for i, c in enumerate(self.knowledge.match_concepts(themes, blob, k=2, qvec=qvec), 1):
                 notes[f"C{i}"] = {"type": "concept", "title": c.get("term_iast") or c.get("concept_id"),
                                   "note": concept_note(c), "concept": c}
             dq = " ".join([user_text, analysis.get("underlying_question", "")])

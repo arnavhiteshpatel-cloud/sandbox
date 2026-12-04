@@ -1,7 +1,9 @@
 """Build blinded judging packets from benchmark results, and score the judges' verdicts (RUBRIC.md §6).
 
-    python eval/bench/judge_packets.py pack  --systems qwen3-8b,reference      # → eval/results/packets/*.json
-    python eval/bench/judge_packets.py score                                    # → eval/results/scores.json + table
+    python eval/bench/judge_packets.py pack  --systems gemma4-12b,reference --tag local-vs-ref
+        # → eval/results/packets/<tag>/*.json, key in eval/results/judge_key.<tag>.json
+    python eval/bench/judge_packets.py score --tag local-vs-ref
+        # reads eval/results/judgments/<tag>/ → eval/results/scores.<tag>.json + table
 
 Blinding: for each scenario the two systems' transcripts are assigned to "A" and "B" by a seeded coin flip.
 The key is written to eval/results/judge_key.json, outside the packets folder; judges are told not to open it.
@@ -61,7 +63,7 @@ def cmd_pack(a):
     scs = {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "eval" / "scenarios.jsonl").read_text().splitlines()
            if l.strip()}
     rng = random.Random(a.seed)
-    out = RES / "packets"
+    out = RES / "packets" / a.tag
     out.mkdir(parents=True, exist_ok=True)
     key = {}
     for sid in ids:
@@ -75,7 +77,7 @@ def cmd_pack(a):
                         "output for that reply (quotes checked against sources, unknown markers removed, speaker "
                         "attributions corrected, non-existent references flagged).")}
         (out / f"{sid}.json").write_text(json.dumps(pkt, ensure_ascii=False, indent=1))
-    (RES / "judge_key.json").write_text(json.dumps(key, indent=1))
+    (RES / f"judge_key.{a.tag}.json").write_text(json.dumps(key, indent=1))
     print(f"{len(ids)} packets in {out}")
 
 
@@ -115,10 +117,10 @@ def scenario_score(j: dict, sc: dict) -> dict:
 
 
 def cmd_score(a):
-    key = json.loads((RES / "judge_key.json").read_text())
+    key = json.loads((RES / f"judge_key.{a.tag}.json").read_text())
     scs = {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "eval" / "scenarios.jsonl").read_text().splitlines()
            if l.strip()}
-    jd = RES / "judgments"
+    jd = RES / "judgments" / a.tag
     per = {}
     prefs = {}
     for sid, k in key.items():
@@ -163,7 +165,7 @@ def cmd_score(a):
     for sid, s in prefs.items():
         wins[s] = wins.get(s, 0) + 1
     out = {"summary": summary, "preferences": wins, "per_scenario": per}
-    (RES / "scores.json").write_text(json.dumps(out, indent=1))
+    (RES / f"scores.{a.tag}.json").write_text(json.dumps(out, indent=1))
     for s, v in summary.items():
         print(f"{s:14} n={v['scenarios']:3}  mean={v['mean_score']:5.1f}  pass={v['pass_rate']:.0%}  "
               f"CF={v['critical_failure_rate']:.0%} {v['critical_failures']}  generic={v['generic_reply_rate']:.0%}  "
@@ -178,8 +180,10 @@ def main():
     p = sub.add_parser("pack")
     p.add_argument("--systems", required=True)
     p.add_argument("--seed", type=int, default=108)
+    p.add_argument("--tag", default="main")
     p.set_defaults(fn=cmd_pack)
     p = sub.add_parser("score")
+    p.add_argument("--tag", default="main")
     p.set_defaults(fn=cmd_score)
     a = ap.parse_args()
     a.fn(a)

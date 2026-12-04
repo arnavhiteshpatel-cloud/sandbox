@@ -80,16 +80,46 @@ def _load_catalog() -> dict[str, dict]:
             wid = w.get("work_id")
             if wid and wid not in works:
                 works[wid] = w
+    for corpus_wid, cat_wid in load_crosswalk().items():
+        if cat_wid in works and corpus_wid not in works:
+            works[corpus_wid] = works[cat_wid]
     return works
 
 
-def _retrieval_scope(meta: dict) -> str:
+def load_crosswalk() -> dict[str, str]:
+    """catalog/crosswalk.json: corpus work_id -> catalog work_id, for corpus works whose id differs from the
+    researched catalog entry (e.g. 'rigveda-shakala' -> 'rigveda-samhita-shakala')."""
+    p = REPO_ROOT / "catalog" / "crosswalk.json"
+    if not p.exists():
+        return {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return {k: v for k, v in (d.get("map") or {}).items() if isinstance(v, str) and v}
+
+
+# Story/nīti/kāvya collections that are not scripture: readable and searchable, never quoted as scripture in guidance.
+# (Fallback list; the catalog category "adjacent-literature" has the same effect.)
+ADJACENT_WORKS = {"kathasaritsagara", "vetala-panchavimshati", "hitopadesha", "panchatantra-tantrakhyayika",
+                  "shukasaptati", "brihatkatha-shlokasangraha", "kumarasambhava", "raghuvamsha", "kiratarjuniya",
+                  "natyashastra", "arthashastra"}
+
+
+def _retrieval_scope(meta: dict, work: dict | None = None) -> str:
     """'conversation' editions feed guidance retrieval; 'study' editions are library/search only."""
     notes = meta.get("notes") or ""
     if "retrieval=study" in notes:
         return "study"
+    if "retrieval=conversation" in notes:
+        return "conversation"
     if meta.get("kind") in ("summary", "word-meanings"):
         return "study"
+    # Guidance quotes only human translations/commentaries in the reply language. Untranslated originals (Sanskrit,
+    # Tamil, Marathi, …) stay fully readable and searchable in the library, but the model is not asked to render
+    # them into English itself — that would be an unverified AI translation presented next to scripture.
+    if (meta.get("lang") or "") != "en":
+        return "study"
+    if ((work or {}).get("category") == "adjacent-literature" or "adjacent-literature" in notes
+            or meta.get("work_id") in ADJACENT_WORKS):
+        return "study"   # secular kāvya/kathā/nīti: in the library, not quoted as scripture in guidance
     return "conversation"
 
 
@@ -141,15 +171,17 @@ def build(out: Path | None = None, verbose: bool = True) -> Path:
     for meta, path in iter_editions():
         eid = meta["edition_id"]
         wid = meta["work_id"]
-        scope = _retrieval_scope(meta)
+        scope = _retrieval_scope(meta, catalog.get(wid))
         rows = list(iter_passages(path))
         db.execute("INSERT INTO editions VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             eid, wid, meta.get("title"), meta.get("lang"), meta.get("kind"), meta.get("author"),
             meta.get("rights_class"), meta.get("license"), meta.get("attribution"), meta.get("ref_system"),
             meta.get("commentary_on"), meta.get("source_id"), meta.get("source_url"), meta.get("completeness"),
             1 if meta.get("validated") else 0, scope, len(rows), json.dumps(meta, ensure_ascii=False)))
-        if wid not in seen_works:
-            seen_works[wid] = {"title_hint": meta.get("title"), "lang": meta.get("lang")}
+        # title hint for works the catalog does not describe: prefer an original, then a translation
+        rank = {"original": 0, "translation": 1}.get(meta.get("kind"), 2)
+        if wid not in seen_works or rank < seen_works[wid]["rank"]:
+            seen_works[wid] = {"title_hint": meta.get("title") or wid, "lang": meta.get("lang"), "rank": rank}
         pid_to_id = {}
         for r in rows:
             cur = db.execute(
