@@ -160,17 +160,20 @@ underlying question and the person's last message standing in for the model's se
 
 | Guide retrieval | An expert-named verse among the 8 sources |
 |---|---|
-| Search only | 10 of 199 (5.0%) |
-| Search plus the key verses of the two concepts that best fit the situation | **34 of 199 (17.1%)** |
+| Search only | 15 of 199 (7.5%) |
+| Search plus the key verses of the two concepts that best fit the situation | **38 of 199 (19.1%)** |
+
+Measured on the final code. An earlier measurement, before a named text was searched for each query and before
+the commentary rule (findings 9 and 13 in §1.2 of `eval/results/REPORT.md`), gave 5.0% and 17.1%.
 
 The second row is the shipped behaviour. The 212 concept notes (`knowledge/concepts.jsonl`) each list their key
 verses ("karma-yoga: Gītā 2.47–50"). The concepts whose descriptions are closest to the case file (cosine
 similarity at least 0.81, at most two) contribute their first key verse, from an English verse-numbered
 translation, as a source card. Three cautions:
-- the 0.81 floor was chosen on this same scenario set, so 17% is optimistic for new situations;
+- the 0.81 floor was chosen on this same scenario set, so 19% is optimistic for new situations;
 - the concept notes and the scenarios' source hints were both written by AI agents from public sources, so they
   may agree with each other more than either agrees with a teacher;
-- 83% of scenarios still get none of the verses their authors named, though they may get other relevant ones.
+- 81% of scenarios still get none of the verses their authors named, though they may get other relevant ones.
 
 Retrieval remains the weakest measured component. Not yet measured: the cross-encoder reranker the code already
 supports, a per-work prior, and verse-level indexing of the paragraph-numbered translations.

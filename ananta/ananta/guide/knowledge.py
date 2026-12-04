@@ -137,7 +137,7 @@ class Knowledge:
         """Stories that fit the situation. With vectors: among the closest stories above the floor, only those that
         share at least two specific themes with the case file (not family, duty-conflict and the like, which most
         stories carry). In the reference system's benchmark transcripts, 7 of the 9 stories chosen by closeness alone
-        were off the point (Sati's self-immolation beside a quarrel over a daughter-in-law's salary). When any risk is
+        were off the point on reading (Sati's self-immolation beside a quarrel over a daughter-in-law's salary). When any risk is
         read, no story with content cautions or about death and self-sacrifice is offered."""
         sem = self._semantic("N", self.narratives, [nt for _, nt in self._nw], themes, qvec, max(k, 6), floor=0.835)
         if sem is not None:

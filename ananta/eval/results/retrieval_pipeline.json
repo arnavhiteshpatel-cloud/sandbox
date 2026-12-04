@@ -2,18 +2,18 @@
  "summary": {
   "concept_verses=0": {
    "scenarios": 199,
-   "hit": 10,
-   "hit_rate": 0.05,
-   "mean_gita_cards": 1.41
+   "hit": 15,
+   "hit_rate": 0.075,
+   "mean_gita_cards": 1.62
   },
   "concept_verses=2": {
    "scenarios": 199,
-   "hit": 34,
-   "hit_rate": 0.171,
-   "mean_gita_cards": 1.77
+   "hit": 38,
+   "hit_rate": 0.191,
+   "mean_gita_cards": 1.99
   }
  },
- "seconds": 101.2,
+ "seconds": 312.5,
  "per_scenario": [
   {
    "id": "S001",
@@ -140,31 +140,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 16.23–24 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 3.207 ¶1",
+     "Bhagavad Gītā (Judge) 12 ¶3",
      "Mahābhārata (Ganguli) 1.159 ¶5",
-     "Mahābhārata (Ganguli) 1.200 ¶1",
-     "Johnston, comment on the Yoga Sūtra 2.39 ¶1",
-     "Johnston, comment on the Yoga Sūtra 3.1 ¶1"
+     "Mahābhārata (Ganguli) 1.200 ¶1"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
      "Yoga Sūtra (Johnston) 1.27–28",
      "Bhagavad Gītā 16.23–24 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 3.207 ¶1",
-     "Mahābhārata (Ganguli) 1.159 ¶5",
-     "Mahābhārata (Ganguli) 1.200 ¶1",
-     "Johnston, comment on the Yoga Sūtra 2.39 ¶1"
+     "Bhagavad Gītā (Judge) 12 ¶3",
+     "Mahābhārata (Ganguli) 1.159 ¶5"
     ]
    }
   },
@@ -283,26 +283,16 @@
     ]
    ],
    "cv0": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 1,
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "3.35"
+     ]
+    ],
+    "gita_cards": 2,
     "cards": [
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.2.9 ¶1",
-     "Mahābhārata (Ganguli) 1.161 ¶1",
-     "Viṣṇu Purāṇa (Dutt) 6.6 ¶5",
-     "Mahābhārata (Ganguli) 1.159 ¶5",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.230 ¶3–1.231 ¶1",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 4.4.22 ¶1",
-     "Vivekananda, Jñāna Yoga II 2 ¶6"
-    ]
-   },
-   "cv2": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 1,
-    "cards": [
-     "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "Bhagavad Gītā 3.35",
      "Rāmānuja, Śrībhāṣya (Thibaut) 2.2.9 ¶1",
      "Mahābhārata (Ganguli) 1.161 ¶1",
      "Viṣṇu Purāṇa (Dutt) 6.6 ¶5",
@@ -310,6 +300,26 @@
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 1.230 ¶3–1.231 ¶1",
      "Rāmānuja, Śrībhāṣya (Thibaut) 4.4.22 ¶1"
+    ]
+   },
+   "cv2": {
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "3.35"
+     ]
+    ],
+    "gita_cards": 2,
+    "cards": [
+     "Bhagavad Gītā 3.35",
+     "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 2.2.9 ¶1",
+     "Mahābhārata (Ganguli) 1.161 ¶1",
+     "Viṣṇu Purāṇa (Dutt) 6.6 ¶5",
+     "Mahābhārata (Ganguli) 1.159 ¶5",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 1.230 ¶3–1.231 ¶1"
     ]
    }
   },
@@ -330,26 +340,16 @@
     ]
    ],
    "cv0": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 0,
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "3.35"
+     ]
+    ],
+    "gita_cards": 1,
     "cards": [
-     "Mahābhārata (Ganguli) 13.141 ¶12",
-     "Mahābhārata (Ganguli) 3.231 ¶2",
-     "Mahābhārata (Ganguli) 2.5 ¶2",
-     "Viṣṇu Purāṇa (Dutt) 3.10 ¶5",
-     "Rāmāyaṇa (Griffith) II.111 ¶1",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.0 ¶4",
-     "Rāmāyaṇa (Griffith) II.109 ¶1",
-     "Vivekananda, Jñāna Yoga II 6 ¶7"
-    ]
-   },
-   "cv2": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 0,
-    "cards": [
-     "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "Bhagavad Gītā 3.35",
      "Mahābhārata (Ganguli) 13.141 ¶12",
      "Mahābhārata (Ganguli) 3.231 ¶2",
      "Mahābhārata (Ganguli) 2.5 ¶2",
@@ -357,6 +357,26 @@
      "Rāmāyaṇa (Griffith) II.111 ¶1",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.0 ¶4",
      "Rāmāyaṇa (Griffith) II.109 ¶1"
+    ]
+   },
+   "cv2": {
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "3.35"
+     ]
+    ],
+    "gita_cards": 1,
+    "cards": [
+     "Bhagavad Gītā 3.35",
+     "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "Mahābhārata (Ganguli) 13.141 ¶12",
+     "Mahābhārata (Ganguli) 3.231 ¶2",
+     "Mahābhārata (Ganguli) 2.5 ¶2",
+     "Viṣṇu Purāṇa (Dutt) 3.10 ¶5",
+     "Rāmāyaṇa (Griffith) II.111 ¶1",
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.0 ¶4"
     ]
    }
   },
@@ -2024,31 +2044,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 0,
+    "gita_cards": 2,
     "cards": [
      "Mahābhārata (Ganguli) 12.308 ¶1",
      "Vivekananda, Jñāna Yoga II 7 ¶3",
      "Rāmāyaṇa (Griffith) II.108 ¶1",
+     "Bhagavad Gītā (Telang) 2 ¶5",
+     "Bhagavad Gītā 3.24 (Śaṅkara, tr. Mahadeva Sastri)",
      "Harivaṃśa (Dutt) 1.78 ¶2",
      "Mahābhārata (Ganguli) 14.19 ¶2",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.1 ¶4",
-     "Rāmāyaṇa (Dutt) 3.33 ¶1",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.3.8 ¶2"
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.1 ¶4"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 4,
     "cards": [
      "Bhagavad Gītā 4.13",
      "Bhagavad Gītā 5.18",
      "Mahābhārata (Ganguli) 12.308 ¶1",
      "Vivekananda, Jñāna Yoga II 7 ¶3",
      "Rāmāyaṇa (Griffith) II.108 ¶1",
-     "Harivaṃśa (Dutt) 1.78 ¶2",
-     "Mahābhārata (Ganguli) 14.19 ¶2",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.1 ¶4"
+     "Bhagavad Gītā (Telang) 2 ¶5",
+     "Bhagavad Gītā 3.24 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Harivaṃśa (Dutt) 1.78 ¶2"
     ]
    }
   },
@@ -2110,31 +2130,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 0,
+    "gita_cards": 2,
     "cards": [
      "Mahābhārata (Ganguli) 12.138 ¶5",
      "Kural 803–812",
+     "Bhagavad Gītā 3.24 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Griffith) VI.17 ¶13",
+     "Bhagavad Gītā 5.22 (Śaṅkara, tr. Mahadeva Sastri)",
      "Kural 790–795",
      "Mahābhārata (Ganguli) 1.132 ¶1",
-     "Aitareya Āraṇyaka (Müller) 3.1.3.6–10",
-     "Kural 815–821",
-     "Vivekananda, Jñāna Yoga II 4 ¶3"
+     "Aitareya Āraṇyaka (Müller) 3.1.3.6–10"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 3,
     "cards": [
      "Bhagavad Gītā 4.3",
      "Mahābhārata (Ganguli) 12.138 ¶5",
      "Kural 803–812",
+     "Bhagavad Gītā 3.24 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Griffith) VI.17 ¶13",
+     "Bhagavad Gītā 5.22 (Śaṅkara, tr. Mahadeva Sastri)",
      "Kural 790–795",
-     "Mahābhārata (Ganguli) 1.132 ¶1",
-     "Aitareya Āraṇyaka (Müller) 3.1.3.6–10",
-     "Kural 815–821"
+     "Mahābhārata (Ganguli) 1.132 ¶1"
     ]
    }
   },
@@ -3001,14 +3021,14 @@
     "hits": [],
     "gita_cards": 0,
     "cards": [
+     "Garuḍa Purāṇa 1.114.59",
      "Mahābhārata (Ganguli) 3.132 ¶3",
      "Mahābhārata (Ganguli) 1.75 ¶5–1.76 ¶2",
      "Chāndogya Upaniṣad (Müller) 5.3.1–4",
      "Mahābhārata (Ganguli) 3.112 ¶1",
      "Vivekananda, Jñāna Yoga II 5 ¶3",
      "Rāmāyaṇa (Griffith) IV.21 ¶3–4",
-     "Harivaṃśa (Dutt) 1.236 ¶9",
-     "Chāndogya Upaniṣad (Müller) 6.12.1–3"
+     "Harivaṃśa (Dutt) 1.236 ¶9"
     ]
    },
    "cv2": {
@@ -3016,14 +3036,14 @@
     "hits": [],
     "gita_cards": 1,
     "cards": [
+     "Garuḍa Purāṇa 1.114.59",
      "Muṇḍaka Upaniṣad (Müller) 1.2.12",
      "Bhagavad Gītā 5.18",
      "Mahābhārata (Ganguli) 3.132 ¶3",
      "Mahābhārata (Ganguli) 1.75 ¶5–1.76 ¶2",
      "Chāndogya Upaniṣad (Müller) 5.3.1–4",
      "Mahābhārata (Ganguli) 3.112 ¶1",
-     "Vivekananda, Jñāna Yoga II 5 ¶3",
-     "Rāmāyaṇa (Griffith) IV.21 ¶3–4"
+     "Vivekananda, Jñāna Yoga II 5 ¶3"
     ]
    }
   },
@@ -3839,12 +3859,12 @@
     "hits": [],
     "gita_cards": 3,
     "cards": [
-     "Mahābhārata (Ganguli) 3.149 ¶4",
      "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.3 ¶22–23",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.164 ¶2",
+     "Mahābhārata (Ganguli) 3.149 ¶4",
      "Bhagavad Gītā 18.44 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 1.3 ¶22–23",
+     "Mahābhārata (Ganguli) 1.164 ¶2",
      "Harivaṃśa (Dutt) 2.8 ¶1",
      "Harivaṃśa (Dutt) 1.31 ¶1"
     ]
@@ -3855,12 +3875,12 @@
     "gita_cards": 4,
     "cards": [
      "Bhagavad Gītā 9.32",
-     "Mahābhārata (Ganguli) 3.149 ¶4",
      "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.3 ¶22–23",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.164 ¶2",
+     "Mahābhārata (Ganguli) 3.149 ¶4",
      "Bhagavad Gītā 18.44 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 1.3 ¶22–23",
+     "Mahābhārata (Ganguli) 1.164 ¶2",
      "Harivaṃśa (Dutt) 2.8 ¶1"
     ]
    }
@@ -3884,31 +3904,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 3,
     "cards": [
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 3.149 ¶4",
+     "Bhagavad Gītā 18.44 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Dutt) 2.63 ¶2",
      "Mahābhārata (Ganguli) 1.3 ¶22–23",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Yājñavalkya-smṛti (Röer & Montriou) 2.42–45",
-     "Bhagavad Gītā 18.44 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Harivaṃśa (Dutt) 2.8 ¶1",
-     "Rāmāyaṇa (Griffith) II.73 ¶1"
+     "Bhagavad Gītā (Telang) 1 ¶3",
+     "Harivaṃśa (Dutt) 2.8 ¶1"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 3,
     "cards": [
      "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 3.149 ¶4",
+     "Bhagavad Gītā 18.44 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Dutt) 2.63 ¶2",
      "Mahābhārata (Ganguli) 1.3 ¶22–23",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Yājñavalkya-smṛti (Röer & Montriou) 2.42–45",
-     "Bhagavad Gītā 18.44 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Harivaṃśa (Dutt) 2.8 ¶1"
+     "Bhagavad Gītā (Telang) 1 ¶3"
     ]
    }
   },
@@ -3938,10 +3958,10 @@
      "Bhagavad Gītā 4.18 (Śaṅkara, tr. Mahadeva Sastri)",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 13 ¶12",
      "Bhagavad Gītā 2.21 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Dutt) 6.130 ¶1",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.2.12 ¶3",
-     "Mahābhārata (Ganguli) 13.125 ¶10",
-     "Bhagavad Gītā (Judge) 16 ¶1"
+     "Mahābhārata (Ganguli) 13.125 ¶10"
     ]
    },
    "cv2": {
@@ -3952,16 +3972,16 @@
       "2.47"
      ]
     ],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 2.47",
      "Bhagavad Gītā 9.32",
      "Bhagavad Gītā 4.18 (Śaṅkara, tr. Mahadeva Sastri)",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 13 ¶12",
      "Bhagavad Gītā 2.21 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Dutt) 6.130 ¶1",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.2.12 ¶3",
-     "Mahābhārata (Ganguli) 13.125 ¶10"
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.2.12 ¶3"
     ]
    }
   },
@@ -3981,16 +4001,16 @@
       "2.47"
      ]
     ],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 2.47",
      "Bhagavad Gītā 15.20 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Arnold) 2 ¶12",
      "Mahābhārata (Ganguli) 3.161 ¶1",
      "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Bhagavad Gītā (Arnold) 2 ¶12",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Griffith) II.109 ¶1",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.41 ¶1",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.3.34 ¶2"
+     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.41 ¶1"
     ]
    },
    "cv2": {
@@ -4001,16 +4021,16 @@
       "2.47"
      ]
     ],
-    "gita_cards": 5,
+    "gita_cards": 6,
     "cards": [
      "Bhagavad Gītā 2.47",
      "Bhagavad Gītā 9.32",
      "Bhagavad Gītā 15.20 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Arnold) 2 ¶12",
      "Mahābhārata (Ganguli) 3.161 ¶1",
      "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Bhagavad Gītā (Arnold) 2 ¶12",
-     "Rāmāyaṇa (Griffith) II.109 ¶1",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.41 ¶1"
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmāyaṇa (Griffith) II.109 ¶1"
     ]
    }
   },
@@ -4716,28 +4736,28 @@
     "gita_cards": 3,
     "cards": [
      "Mahābhārata (Ganguli) 12.266 ¶2",
+     "Bhagavad Gītā 15.1 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 5.141 ¶1",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Telang) 2 ¶3",
      "Mahābhārata (Ganguli) 1.182 ¶2",
      "Harivaṃśa (Dutt) 1.87 ¶3",
-     "Bhagavad Gītā 15.1 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Bhagavad Gītā (Telang) 2 ¶3",
-     "Rāmāyaṇa (Dutt) 7.71 ¶1",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)"
+     "Rāmāyaṇa (Dutt) 7.71 ¶1"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 3,
     "cards": [
      "Yoga Sūtra (Johnston) 2.30",
      "Mahābhārata (Ganguli) 12.266 ¶2",
-     "Mahābhārata (Ganguli) 5.141 ¶1",
-     "Mahābhārata (Ganguli) 1.182 ¶2",
-     "Harivaṃśa (Dutt) 1.87 ¶3",
      "Bhagavad Gītā 15.1 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 5.141 ¶1",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā (Telang) 2 ¶3",
-     "Rāmāyaṇa (Dutt) 7.71 ¶1"
+     "Mahābhārata (Ganguli) 1.182 ¶2",
+     "Harivaṃśa (Dutt) 1.87 ¶3"
     ]
    }
   },
@@ -4772,31 +4792,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 4,
     "cards": [
      "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Judge) 4 ¶6–7",
      "Mahābhārata (Ganguli) 4.12 ¶2",
      "Bhagavad Gītā 15.20 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Judge) 16 ¶1",
      "Vivekananda, Jñāna Yoga II 2 ¶7",
-     "Bhagavad Gītā (Judge) 4 ¶6–7",
      "Johnston, comment on the Yoga Sūtra 2.33 ¶1",
-     "Mahābhārata (Ganguli) 12.269 ¶6",
-     "Mahābhārata (Ganguli) 5.43 ¶12"
+     "Mahābhārata (Ganguli) 12.269 ¶6"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 9.32",
      "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Judge) 4 ¶6–7",
      "Mahābhārata (Ganguli) 4.12 ¶2",
      "Bhagavad Gītā 15.20 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Judge) 16 ¶1",
      "Vivekananda, Jñāna Yoga II 2 ¶7",
-     "Bhagavad Gītā (Judge) 4 ¶6–7",
-     "Johnston, comment on the Yoga Sūtra 2.33 ¶1",
-     "Mahābhārata (Ganguli) 12.269 ¶6"
+     "Johnston, comment on the Yoga Sūtra 2.33 ¶1"
     ]
    }
   },
@@ -4819,31 +4839,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 3,
     "cards": [
-     "Mahābhārata (Ganguli) 14.61 ¶1",
      "Bhagavad Gītā 11.35 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 14.61 ¶1",
      "Mahābhārata (Ganguli) 5.29 ¶1",
+     "Bhagavad Gītā 16.1 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 14.4 (Śaṅkara, tr. Mahadeva Sastri)",
      "Vivekananda, Jñāna Yoga II 4 ¶10",
      "Harivaṃśa (Dutt) 1.127 ¶1",
-     "Vivekananda, Jñāna Yoga II 7 ¶7",
-     "Viṣṇu Purāṇa (Dutt) 5.20 ¶5",
-     "Mahābhārata (Ganguli) 14.78 ¶1"
+     "Vivekananda, Jñāna Yoga II 7 ¶7"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 4,
     "cards": [
      "Bhagavad Gītā 9.32",
-     "Mahābhārata (Ganguli) 14.61 ¶1",
      "Bhagavad Gītā 11.35 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 14.61 ¶1",
      "Mahābhārata (Ganguli) 5.29 ¶1",
+     "Bhagavad Gītā 16.1 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 14.4 (Śaṅkara, tr. Mahadeva Sastri)",
      "Vivekananda, Jñāna Yoga II 4 ¶10",
-     "Harivaṃśa (Dutt) 1.127 ¶1",
-     "Vivekananda, Jñāna Yoga II 7 ¶7",
-     "Viṣṇu Purāṇa (Dutt) 5.20 ¶5"
+     "Harivaṃśa (Dutt) 1.127 ¶1"
     ]
    }
   },
@@ -4911,19 +4931,23 @@
     "hits": [
      [
       "bhagavad-gita",
+      "18.78"
+     ],
+     [
+      "bhagavad-gita",
       "2.10"
      ]
     ],
-    "gita_cards": 2,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 2.10",
+     "Bhagavad Gītā 18.78",
      "Rāmāyaṇa (Griffith) I.2 ¶7",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 12.9 ¶1",
      "Mahābhārata (Ganguli) 1.76 ¶15–1.77 ¶1",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Aitareya Āraṇyaka (Müller) 2.1.2.13–15",
-     "Kural 1266–1272",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 12 ¶19"
+     "Bhagavad Gītā 2.11 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 3.24 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    },
    "cv2": {
@@ -4931,19 +4955,23 @@
     "hits": [
      [
       "bhagavad-gita",
+      "18.78"
+     ],
+     [
+      "bhagavad-gita",
       "2.10"
      ]
     ],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 2.10",
+     "Bhagavad Gītā 18.78",
      "Bhagavad Gītā 9.32",
      "Rāmāyaṇa (Griffith) I.2 ¶7",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 12.9 ¶1",
      "Mahābhārata (Ganguli) 1.76 ¶15–1.77 ¶1",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Aitareya Āraṇyaka (Müller) 2.1.2.13–15",
-     "Kural 1266–1272"
+     "Bhagavad Gītā 2.11 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    }
   },
@@ -4960,14 +4988,14 @@
     "hits": [],
     "gita_cards": 3,
     "cards": [
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 13 ¶2",
      "Bhagavad Gītā (Judge) 16 ¶1",
-     "Rāmāyaṇa (Griffith) II.14 ¶3–4",
+     "Sarva-darśana-saṃgraha (Cowell & Gough) 13 ¶2",
+     "Bhagavad Gītā (Arnold) 18 ¶28",
      "Bhagavad Gītā (Judge) 4 ¶6–7",
+     "Rāmāyaṇa (Griffith) II.14 ¶3–4",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶120",
      "Rāmāyaṇa (Griffith) III.57 ¶2",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.15 ¶1",
-     "Bhagavad Gītā 9.30–34 (Śaṅkara, tr. Mahadeva Sastri)"
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.15 ¶1"
     ]
    },
    "cv2": {
@@ -4975,14 +5003,14 @@
     "hits": [],
     "gita_cards": 3,
     "cards": [
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 13 ¶2",
      "Bhagavad Gītā (Judge) 16 ¶1",
-     "Rāmāyaṇa (Griffith) II.14 ¶3–4",
+     "Sarva-darśana-saṃgraha (Cowell & Gough) 13 ¶2",
+     "Bhagavad Gītā (Arnold) 18 ¶28",
      "Bhagavad Gītā (Judge) 4 ¶6–7",
+     "Rāmāyaṇa (Griffith) II.14 ¶3–4",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶120",
      "Rāmāyaṇa (Griffith) III.57 ¶2",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.15 ¶1",
-     "Bhagavad Gītā 9.30–34 (Śaṅkara, tr. Mahadeva Sastri)"
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.15 ¶1"
     ]
    }
   },
@@ -5044,31 +5072,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 3,
     "cards": [
      "Rāmāyaṇa (Griffith) II.109 ¶1",
+     "Bhagavad Gītā (Judge) 12 ¶3",
      "Vivekananda, Jñāna Yoga II 5 ¶4",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 12 ¶17",
-     "Bhagavad Gītā (Judge) 12 ¶3",
+     "Bhagavad Gītā (Telang) 2 ¶3",
+     "Bhagavad Gītā 2.18 (Śaṅkara, tr. Mahadeva Sastri)",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.8 ¶1",
-     "Mahābhārata (Ganguli) 1.3 ¶26",
-     "Kural 762–768",
-     "Mahābhārata (Ganguli) 1.3 ¶5–6"
+     "Mahābhārata (Ganguli) 1.3 ¶26"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 3,
     "cards": [
      "Rāmāyaṇa (Griffith) II.109 ¶1",
+     "Bhagavad Gītā (Judge) 12 ¶3",
      "Vivekananda, Jñāna Yoga II 5 ¶4",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 12 ¶17",
-     "Bhagavad Gītā (Judge) 12 ¶3",
+     "Bhagavad Gītā (Telang) 2 ¶3",
+     "Bhagavad Gītā 2.18 (Śaṅkara, tr. Mahadeva Sastri)",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.8 ¶1",
-     "Mahābhārata (Ganguli) 1.3 ¶26",
-     "Kural 762–768",
-     "Mahābhārata (Ganguli) 1.3 ¶5–6"
+     "Mahābhārata (Ganguli) 1.3 ¶26"
     ]
    }
   },
@@ -5095,31 +5123,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 4,
     "cards": [
-     "Mahābhārata (Ganguli) 12.288 ¶2",
-     "Aitareya Āraṇyaka (Müller) 1.3.1.1–5",
      "Bhagavad Gītā 2.35–37 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 12.288 ¶2",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.48 ¶2",
-     "Brahma-sūtra (Thibaut/Śaṅkara) 1.3.10–15",
+     "Aitareya Āraṇyaka (Müller) 1.3.1.1–5",
      "Bhagavad Gītā (Telang) 18 ¶3",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶9"
+     "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 1.48 ¶2",
+     "Brahma-sūtra (Thibaut/Śaṅkara) 1.3.10–15"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 9.32",
-     "Mahābhārata (Ganguli) 12.288 ¶2",
-     "Aitareya Āraṇyaka (Müller) 1.3.1.1–5",
      "Bhagavad Gītā 2.35–37 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 12.288 ¶2",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 1.48 ¶2",
-     "Brahma-sūtra (Thibaut/Śaṅkara) 1.3.10–15",
-     "Bhagavad Gītā (Telang) 18 ¶3"
+     "Aitareya Āraṇyaka (Müller) 1.3.1.1–5",
+     "Bhagavad Gītā (Telang) 18 ¶3",
+     "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 1.48 ¶2"
     ]
    }
   },
@@ -5159,16 +5187,16 @@
       "4.8"
      ]
     ],
-    "gita_cards": 5,
+    "gita_cards": 7,
     "cards": [
      "Bhagavad Gītā 4.7",
      "Bhagavad Gītā 4.8",
+     "Bhagavad Gītā 4.7 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 4.8 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 15.4 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 12.60 ¶2",
-     "Mahābhārata (Ganguli) 12.236 ¶1",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Bhagavad Gītā 5.19 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 13.44 ¶4"
+     "Mahābhārata (Ganguli) 12.60 ¶2",
+     "Bhagavad Gītā 5.19 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    },
    "cv2": {
@@ -5183,16 +5211,16 @@
       "4.8"
      ]
     ],
-    "gita_cards": 5,
+    "gita_cards": 7,
     "cards": [
      "Bhagavad Gītā 4.7",
      "Bhagavad Gītā 4.8",
+     "Bhagavad Gītā 4.7 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 4.8 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 15.4 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 12.60 ¶2",
-     "Mahābhārata (Ganguli) 12.236 ¶1",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Bhagavad Gītā 5.19 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 13.44 ¶4"
+     "Mahābhārata (Ganguli) 12.60 ¶2",
+     "Bhagavad Gītā 5.19 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    }
   },
@@ -5209,18 +5237,23 @@
     ]
    ],
    "cv0": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 1,
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "4.7"
+     ]
+    ],
+    "gita_cards": 3,
     "cards": [
+     "Bhagavad Gītā 4.7",
      "Rāmāyaṇa (Dutt) 7.117 ¶1",
+     "Bhagavad Gītā (Judge) 9 ¶3",
      "Mahābhārata (Ganguli) 1.74 ¶2",
      "Songs of Kabīr (Tagore) XIII–14",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmānuja, Śrībhāṣya (Thibaut) 3.4.29 ¶1–3.4.31 ¶1",
-     "Bhagavad Gītā (Judge) 9 ¶3",
-     "Mahābhārata (Ganguli) 1.73 ¶4",
-     "Rāmāyaṇa (Dutt) 1.17 ¶1",
-     "Mahābhārata (Ganguli) 3.295 ¶1"
+     "Mahābhārata (Ganguli) 1.73 ¶4"
     ]
    },
    "cv2": {
@@ -5231,16 +5264,16 @@
       "4.7"
      ]
     ],
-    "gita_cards": 2,
+    "gita_cards": 4,
     "cards": [
+     "Bhagavad Gītā 4.7",
      "Bhagavad Gītā 4.6–7",
      "Rāmāyaṇa (Dutt) 7.117 ¶1",
+     "Bhagavad Gītā (Judge) 9 ¶3",
      "Mahābhārata (Ganguli) 1.74 ¶2",
      "Songs of Kabīr (Tagore) XIII–14",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 3.4.29 ¶1–3.4.31 ¶1",
-     "Bhagavad Gītā (Judge) 9 ¶3",
-     "Mahābhārata (Ganguli) 1.73 ¶4",
-     "Rāmāyaṇa (Dutt) 1.17 ¶1"
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 3.4.29 ¶1–3.4.31 ¶1"
     ]
    }
   },
@@ -5778,12 +5811,12 @@
     "cards": [
      "Mahābhārata (Ganguli) 10.8 ¶4",
      "Mahābhārata (Ganguli) 6.43 ¶18–22",
-     "Yājñavalkya-smṛti (Röer & Montriou) 2.259–262",
      "Mahābhārata (Ganguli) 1.1 ¶33",
+     "Mahābhārata (Ganguli) 10.8 ¶7",
+     "Yājñavalkya-smṛti (Röer & Montriou) 2.259–262",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mārkaṇḍeya Purāṇa (Wortham) 8 ¶2",
-     "Yājñavalkya-smṛti (Röer & Montriou) 2.200–203"
+     "Mārkaṇḍeya Purāṇa (Wortham) 8 ¶2"
     ]
    },
    "cv2": {
@@ -5794,11 +5827,11 @@
      "Yoga Sūtra (Johnston) 2.30",
      "Mahābhārata (Ganguli) 10.8 ¶4",
      "Mahābhārata (Ganguli) 6.43 ¶18–22",
-     "Yājñavalkya-smṛti (Röer & Montriou) 2.259–262",
      "Mahābhārata (Ganguli) 1.1 ¶33",
+     "Mahābhārata (Ganguli) 10.8 ¶7",
+     "Yājñavalkya-smṛti (Röer & Montriou) 2.259–262",
      "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mārkaṇḍeya Purāṇa (Wortham) 8 ¶2"
+     "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    }
   },
@@ -5876,31 +5909,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 2,
     "cards": [
      "Mahābhārata (Ganguli) 1.174 ¶2",
      "Rāmāyaṇa (Griffith) III.11 ¶9",
+     "Bhagavad Gītā (Telang) 10 ¶6",
      "Mahābhārata (Ganguli) 13.44 ¶6",
+     "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 13.44 ¶5",
      "Rāmāyaṇa (Griffith) I.73 ¶3",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.1 ¶7–8",
-     "Harivaṃśa (Dutt) 1.235 ¶2",
-     "Bhagavad Gītā (Telang) 10 ¶6"
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.1 ¶7–8"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 0,
+    "gita_cards": 2,
     "cards": [
      "Yoga Sūtra (Johnston) 1.27–28",
      "Mahābhārata (Ganguli) 1.174 ¶2",
      "Rāmāyaṇa (Griffith) III.11 ¶9",
+     "Bhagavad Gītā (Telang) 10 ¶6",
      "Mahābhārata (Ganguli) 13.44 ¶6",
+     "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 13.44 ¶5",
-     "Rāmāyaṇa (Griffith) I.73 ¶3",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.1 ¶7–8",
-     "Harivaṃśa (Dutt) 1.235 ¶2"
+     "Rāmāyaṇa (Griffith) I.73 ¶3"
     ]
    }
   },
@@ -6071,31 +6104,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
-     "Mahābhārata (Ganguli) 17.1 ¶4",
      "Bhagavad Gītā 6.31–37",
      "Bhagavad Gītā 18.67–72",
+     "Mahābhārata (Ganguli) 17.1 ¶4",
      "Bhagavad Gītā 18.61–63 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Judge) 9 ¶3",
      "Johnston, comment on the Yoga Sūtra 3.17 ¶2–3",
      "Songs of Kabīr (Tagore) LXVI–67",
-     "Mahābhārata (Ganguli) 6.108 ¶1",
-     "Mahābhārata (Ganguli) 3.212 ¶1"
+     "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 9.32",
-     "Mahābhārata (Ganguli) 17.1 ¶4",
      "Bhagavad Gītā 6.31–37",
      "Bhagavad Gītā 18.67–72",
+     "Mahābhārata (Ganguli) 17.1 ¶4",
      "Bhagavad Gītā 18.61–63 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Judge) 9 ¶3",
      "Johnston, comment on the Yoga Sūtra 3.17 ¶2–3",
-     "Songs of Kabīr (Tagore) LXVI–67",
-     "Mahābhārata (Ganguli) 6.108 ¶1"
+     "Songs of Kabīr (Tagore) LXVI–67"
     ]
    }
   },
@@ -6175,16 +6208,16 @@
       "18.66"
      ]
     ],
-    "gita_cards": 3,
+    "gita_cards": 6,
     "cards": [
      "Bhagavad Gītā 18.66",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 14.2 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 5.43 ¶10",
-     "Harivaṃśa (Dutt) 1.273 ¶3",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶99–105",
-     "Mahābhārata (Ganguli) 12.26 ¶1",
-     "Vivekananda, Jñāna Yoga II 7 ¶13"
+     "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 4.21 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Harivaṃśa (Dutt) 1.273 ¶3"
     ]
    },
    "cv2": {
@@ -6195,16 +6228,16 @@
       "18.66"
      ]
     ],
-    "gita_cards": 3,
+    "gita_cards": 6,
     "cards": [
      "Bhagavad Gītā 18.66",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 14.2 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 5.43 ¶10",
-     "Harivaṃśa (Dutt) 1.273 ¶3",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶99–105",
-     "Mahābhārata (Ganguli) 12.26 ¶1",
-     "Vivekananda, Jñāna Yoga II 7 ¶13"
+     "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 4.21 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Harivaṃśa (Dutt) 1.273 ¶3"
     ]
    }
   },
@@ -6252,11 +6285,11 @@
      "Mahābhārata (Ganguli) 9.50 ¶4",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶15",
      "Bhagavad Gītā 4.1–2 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Johnston, comment on the Yoga Sūtra 1.0 ¶7",
      "Bhagavad Gītā 13.3 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 5.5 (Śaṅkara, tr. Mahadeva Sastri)",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶82",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶106",
-     "Mahābhārata (Ganguli) 12.236 ¶1"
+     "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶106"
     ]
    },
    "cv2": {
@@ -6273,10 +6306,10 @@
      "Mahābhārata (Ganguli) 9.50 ¶4",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶15",
      "Bhagavad Gītā 4.1–2 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Johnston, comment on the Yoga Sūtra 1.0 ¶7",
      "Bhagavad Gītā 13.3 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 5.5 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶82",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶106"
+     "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶82"
     ]
    }
   },
@@ -6330,31 +6363,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 4,
     "cards": [
-     "Brahma-sūtra (Thibaut/Śaṅkara) 1.4.1–6",
      "Bhagavad Gītā (Judge) 13 ¶4",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.19 ¶1",
-     "Bhagavad Gītā 2.24 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 4.2.9 ¶1–4.2.10 ¶1",
+     "Brahma-sūtra (Thibaut/Śaṅkara) 1.4.1–6",
      "Bhagavad Gītā 5.4 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Vivekananda, Jñāna Yoga II 3 ¶4",
-     "Rāmāyaṇa (Dutt) 7.53 ¶1"
+     "Bhagavad Gītā 2.24 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.19 ¶1",
+     "Bhagavad Gītā 7.28–29 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 4.2.9 ¶1–4.2.10 ¶1",
+     "Vivekananda, Jñāna Yoga II 3 ¶4"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 9.32",
-     "Brahma-sūtra (Thibaut/Śaṅkara) 1.4.1–6",
      "Bhagavad Gītā (Judge) 13 ¶4",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.19 ¶1",
-     "Bhagavad Gītā 2.24 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 4.2.9 ¶1–4.2.10 ¶1",
+     "Brahma-sūtra (Thibaut/Śaṅkara) 1.4.1–6",
      "Bhagavad Gītā 5.4 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Vivekananda, Jñāna Yoga II 3 ¶4"
+     "Bhagavad Gītā 2.24 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.19 ¶1",
+     "Bhagavad Gītā 7.28–29 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 4.2.9 ¶1–4.2.10 ¶1"
     ]
    }
   },
@@ -6371,26 +6404,16 @@
     ]
    ],
    "cv0": {
-    "hit": false,
-    "hits": [],
+    "hit": true,
+    "hits": [
+     [
+      "brahma-sutra",
+      "1.1.4"
+     ]
+    ],
     "gita_cards": 1,
     "cards": [
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.4 ¶2",
-     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.3 ¶3",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶192",
-     "Bhagavad Gītā 4.24 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Kena Upaniṣad (Paramananda) 4.7–9",
-     "Mahābhārata (Ganguli) 5.43 ¶15",
-     "Mahābhārata (Ganguli) 3.2 ¶9",
-     "Mahābhārata (Ganguli) 12.270 ¶1"
-    ]
-   },
-   "cv2": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 1,
-    "cards": [
-     "Chāndogya Upaniṣad (Müller) 6.2.1",
+     "Brahmasūtrabhāṣya (Śārīrakamīmāṃsābhāṣya) of Śaṅkara 1.1.4",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.4 ¶2",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.3 ¶3",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶192",
@@ -6398,6 +6421,26 @@
      "Kena Upaniṣad (Paramananda) 4.7–9",
      "Mahābhārata (Ganguli) 5.43 ¶15",
      "Mahābhārata (Ganguli) 3.2 ¶9"
+    ]
+   },
+   "cv2": {
+    "hit": true,
+    "hits": [
+     [
+      "brahma-sutra",
+      "1.1.4"
+     ]
+    ],
+    "gita_cards": 1,
+    "cards": [
+     "Brahmasūtrabhāṣya (Śārīrakamīmāṃsābhāṣya) of Śaṅkara 1.1.4",
+     "Chāndogya Upaniṣad (Müller) 6.2.1",
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.4 ¶2",
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.3 ¶3",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶192",
+     "Bhagavad Gītā 4.24 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Kena Upaniṣad (Paramananda) 4.7–9",
+     "Mahābhārata (Ganguli) 5.43 ¶15"
     ]
    }
   },
@@ -6487,31 +6530,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 4,
     "cards": [
      "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.13 ¶3",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.1.21 ¶1",
      "Bhagavad Gītā 18.17 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 18.48 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 2.1.21 ¶1",
      "Rāmāyaṇa (Griffith) I.40 ¶3",
      "Bhagavad Gītā (Judge) 17 ¶3",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.19 ¶1",
-     "Vivekananda, Jñāna Yoga II 2 ¶7"
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.19 ¶1"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 9.32",
      "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.13 ¶3",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.1.21 ¶1",
      "Bhagavad Gītā 18.17 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā 18.48 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 2.1.21 ¶1",
      "Rāmāyaṇa (Griffith) I.40 ¶3",
-     "Bhagavad Gītā (Judge) 17 ¶3",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.19 ¶1"
+     "Bhagavad Gītā (Judge) 17 ¶3"
     ]
    }
   },
@@ -6575,11 +6618,11 @@
      "Brahma-sūtra (Thibaut/Rāmānuja) 1.1.1",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶8",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶10–12",
-     "Bhagavad Gītā 13.13 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶7",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.1 ¶4",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶3",
+     "Bhagavad Gītā 13.13 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.3.7 ¶5",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶3"
+     "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.3.15 ¶1"
     ]
    },
    "cv2": {
@@ -6596,9 +6639,9 @@
      "Chāndogya Upaniṣad (Müller) 6.2.1",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶8",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶10–12",
-     "Bhagavad Gītā 13.13 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶7",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.1 ¶4",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶3",
+     "Bhagavad Gītā 13.13 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.3.7 ¶5"
     ]
    }
@@ -6627,12 +6670,12 @@
     "cards": [
      "Bhagavad Gītā 9.32",
      "Harivaṃśa (Dutt) 1.225 ¶1",
-     "Mahābhārata (Ganguli) 8.40 ¶2",
-     "Mahābhārata (Ganguli) 12.139 ¶14",
-     "Mahābhārata (Ganguli) 13.19 ¶1",
      "Bhagavad Gītā 15.20 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 8.40 ¶2",
+     "Bhagavad Gītā 6.40 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 12.139 ¶14",
      "Bhagavad Gītā (Judge) 14 ¶3",
-     "Bhagavad Gītā (Judge) 3 ¶9"
+     "Mahābhārata (Ganguli) 13.19 ¶1"
     ]
    },
    "cv2": {
@@ -6647,12 +6690,12 @@
     "cards": [
      "Bhagavad Gītā 9.32",
      "Harivaṃśa (Dutt) 1.225 ¶1",
-     "Mahābhārata (Ganguli) 8.40 ¶2",
-     "Mahābhārata (Ganguli) 12.139 ¶14",
-     "Mahābhārata (Ganguli) 13.19 ¶1",
      "Bhagavad Gītā 15.20 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 8.40 ¶2",
+     "Bhagavad Gītā 6.40 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 12.139 ¶14",
      "Bhagavad Gītā (Judge) 14 ¶3",
-     "Bhagavad Gītā (Judge) 3 ¶9"
+     "Mahābhārata (Ganguli) 13.19 ¶1"
     ]
    }
   },
@@ -6683,31 +6726,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 6.1 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā (Judge) 16 ¶1",
+     "Bhagavad Gītā 3.8–9 (Śaṅkara, tr. Mahadeva Sastri)",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 2.1.27 ¶2",
+     "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
      "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶99–105",
-     "Mahābhārata (Ganguli) 13.141 ¶14",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶58–63",
-     "Mahābhārata (Ganguli) 12.296 ¶1"
+     "Mahābhārata (Ganguli) 13.141 ¶14"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 6,
     "cards": [
      "Bhagavad Gītā 9.32",
      "Bhagavad Gītā 6.1 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā (Judge) 16 ¶1",
+     "Bhagavad Gītā 3.8–9 (Śaṅkara, tr. Mahadeva Sastri)",
      "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 2.1.27 ¶2",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶99–105",
-     "Mahābhārata (Ganguli) 13.141 ¶14",
-     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶58–63"
+     "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶99–105"
     ]
    }
   },
@@ -6734,31 +6777,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 3.19",
-     "Mahābhārata (Ganguli) 13.6 ¶3",
      "Bhagavad Gītā 13.15 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 5.3 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Vivekananda, Jñāna Yoga II 7 ¶8",
+     "Mahābhārata (Ganguli) 13.6 ¶3",
      "Bhagavad Gītā 5.6 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 13.62 ¶2",
-     "Paramananda on Īśā Upaniṣad 2 ¶1–3 ¶1"
+     "Bhagavad Gītā 18.3 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Vivekananda, Jñāna Yoga II 7 ¶8",
+     "Mahābhārata (Ganguli) 13.62 ¶2"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 3.19",
-     "Mahābhārata (Ganguli) 13.6 ¶3",
      "Bhagavad Gītā 13.15 (Śaṅkara, tr. Mahadeva Sastri)",
      "Bhagavad Gītā 5.3 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Vivekananda, Jñāna Yoga II 7 ¶8",
+     "Mahābhārata (Ganguli) 13.6 ¶3",
      "Bhagavad Gītā 5.6 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Mahābhārata (Ganguli) 13.62 ¶2",
-     "Paramananda on Īśā Upaniṣad 2 ¶1–3 ¶1"
+     "Bhagavad Gītā 18.3 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Vivekananda, Jñāna Yoga II 7 ¶8",
+     "Mahābhārata (Ganguli) 13.62 ¶2"
     ]
    }
   },
@@ -6817,31 +6860,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 3,
+    "gita_cards": 4,
     "cards": [
-     "Vivekananda, Jñāna Yoga II 4 ¶5",
      "Bhagavad Gītā (Judge) 18 ¶12",
-     "Vivekananda, Jñāna Yoga II 0 ¶2",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.40 ¶2",
+     "Vivekananda, Jñāna Yoga II 4 ¶5",
      "Bhagavad Gītā (Judge) 2 ¶6",
      "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Paramananda on Kena Upaniṣad 3.1 ¶1",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.1 ¶3"
+     "Vivekananda, Jñāna Yoga II 0 ¶2",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.40 ¶2",
+     "Paramananda on Kena Upaniṣad 3.1 ¶1"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 4,
+    "gita_cards": 5,
     "cards": [
      "Bhagavad Gītā 9.32",
-     "Vivekananda, Jñāna Yoga II 4 ¶5",
      "Bhagavad Gītā (Judge) 18 ¶12",
-     "Vivekananda, Jñāna Yoga II 0 ¶2",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.40 ¶2",
+     "Vivekananda, Jñāna Yoga II 4 ¶5",
      "Bhagavad Gītā (Judge) 2 ¶6",
      "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Paramananda on Kena Upaniṣad 3.1 ¶1"
+     "Vivekananda, Jñāna Yoga II 0 ¶2",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 2.3.40 ¶2"
     ]
    }
   },
@@ -6976,14 +7019,14 @@
     "hits": [],
     "gita_cards": 1,
     "cards": [
+     "Śvetāśvatara Upaniṣad 4.41",
      "Bhagavad Gītā 17.1 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 3.134 ¶9",
      "Mahābhārata (Ganguli) 13.161 ¶1",
      "Harivaṃśa (Dutt) 1.29 ¶7",
      "Mahābhārata (Ganguli) 1.122 ¶1",
      "Harivaṃśa (Dutt) 1.228 ¶2",
-     "Vivekananda, Jñāna Yoga II 5 ¶3",
-     "Brahma-sūtra (Thibaut/Rāmānuja) 3.4.28–40"
+     "Vivekananda, Jñāna Yoga II 5 ¶3"
     ]
    },
    "cv2": {
@@ -6991,14 +7034,14 @@
     "hits": [],
     "gita_cards": 1,
     "cards": [
+     "Śvetāśvatara Upaniṣad 4.41",
      "Bhagavad Gītā 17.1 (Śaṅkara, tr. Mahadeva Sastri)",
      "Mahābhārata (Ganguli) 3.134 ¶9",
      "Mahābhārata (Ganguli) 13.161 ¶1",
      "Harivaṃśa (Dutt) 1.29 ¶7",
      "Mahābhārata (Ganguli) 1.122 ¶1",
      "Harivaṃśa (Dutt) 1.228 ¶2",
-     "Vivekananda, Jñāna Yoga II 5 ¶3",
-     "Brahma-sūtra (Thibaut/Rāmānuja) 3.4.28–40"
+     "Vivekananda, Jñāna Yoga II 5 ¶3"
     ]
    }
   },
@@ -7258,16 +7301,16 @@
       "2.66"
      ]
     ],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
-     "Mahābhārata (Ganguli) 6.26 ¶7",
-     "Mahābhārata (Ganguli) 8.95 ¶1",
      "Bhagavad Gītā 2.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 6.26 ¶7",
      "Bhagavad Gītā 9.30–34 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 8.95 ¶1",
      "Bhagavad Gītā (Telang) 2 ¶8",
-     "Harivaṃśa (Dutt) 1.108 ¶5",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.4 ¶11",
-     "Johnston, comment on the Yoga Sūtra 1.35 ¶1–1.36 ¶1"
+     "Bhagavad Gītā 12.15–17 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Telang) 2 ¶9",
+     "Harivaṃśa (Dutt) 1.108 ¶5"
     ]
    },
    "cv2": {
@@ -7278,16 +7321,16 @@
       "2.66"
      ]
     ],
-    "gita_cards": 3,
+    "gita_cards": 5,
     "cards": [
      "Yoga Sūtra (Johnston) 2.49–50",
-     "Mahābhārata (Ganguli) 6.26 ¶7",
-     "Mahābhārata (Ganguli) 8.95 ¶1",
      "Bhagavad Gītā 2.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 6.26 ¶7",
      "Bhagavad Gītā 9.30–34 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Mahābhārata (Ganguli) 8.95 ¶1",
      "Bhagavad Gītā (Telang) 2 ¶8",
-     "Harivaṃśa (Dutt) 1.108 ¶5",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.4 ¶11"
+     "Bhagavad Gītā 12.15–17 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Bhagavad Gītā (Telang) 2 ¶9"
     ]
    }
   },
@@ -7424,11 +7467,11 @@
      "Mahābhārata (Ganguli) 5.17 ¶4",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶39",
      "Mahābhārata (Ganguli) 13.44 ¶4",
+     "Rāmāyaṇa (Griffith) VI.106 ¶2–3",
+     "Rāmāyaṇa (Dutt) 6.119 ¶1",
      "Mahābhārata (Ganguli) 12.330 ¶2",
      "Yājñavalkya-smṛti (Röer & Montriou) 2.91–94",
-     "Vivekananda, Jñāna Yoga II 0 ¶9",
-     "Vivekananda, Jñāna Yoga II 7 ¶1",
-     "Paramananda on Kena Upaniṣad 3.1 ¶1"
+     "Vivekananda, Jñāna Yoga II 0 ¶9"
     ]
    },
    "cv2": {
@@ -7441,9 +7484,9 @@
      "Mahābhārata (Ganguli) 5.17 ¶4",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶39",
      "Mahābhārata (Ganguli) 13.44 ¶4",
-     "Mahābhārata (Ganguli) 12.330 ¶2",
-     "Yājñavalkya-smṛti (Röer & Montriou) 2.91–94",
-     "Vivekananda, Jñāna Yoga II 0 ¶9"
+     "Rāmāyaṇa (Griffith) VI.106 ¶2–3",
+     "Rāmāyaṇa (Dutt) 6.119 ¶1",
+     "Mahābhārata (Ganguli) 12.330 ¶2"
     ]
    }
   },
@@ -8371,11 +8414,11 @@
      "Rāmāyaṇa (Dutt) 2.105 ¶1",
      "Mahābhārata (Ganguli) 1.85 ¶3",
      "Rāmāyaṇa (Griffith) II.111 ¶1",
+     "Rāmāyaṇa (Dutt) 2.35 ¶2",
      "Rāmāyaṇa (Griffith) II.21 ¶3",
      "Chāndogya Upaniṣad (Müller) 5.3.1–4",
      "Mahābhārata (Ganguli) 3.65 ¶4",
-     "Mahābhārata (Ganguli) 5.38 ¶1",
-     "Aitareya Āraṇyaka (Müller) 2.3.6.11–14"
+     "Mahābhārata (Ganguli) 5.38 ¶1"
     ]
    },
    "cv2": {
@@ -8387,10 +8430,10 @@
      "Rāmāyaṇa (Dutt) 2.105 ¶1",
      "Mahābhārata (Ganguli) 1.85 ¶3",
      "Rāmāyaṇa (Griffith) II.111 ¶1",
+     "Rāmāyaṇa (Dutt) 2.35 ¶2",
      "Rāmāyaṇa (Griffith) II.21 ¶3",
      "Chāndogya Upaniṣad (Müller) 5.3.1–4",
-     "Mahābhārata (Ganguli) 3.65 ¶4",
-     "Mahābhārata (Ganguli) 5.38 ¶1"
+     "Mahābhārata (Ganguli) 3.65 ¶4"
     ]
    }
   },
@@ -8566,31 +8609,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 2,
     "cards": [
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶73",
-     "Vivekananda, Jñāna Yoga II 4 ¶10",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶38",
      "Bhagavad Gītā 2.17 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Vivekananda, Jñāna Yoga II 4 ¶10",
+     "Bhagavad Gītā (Telang) 5 ¶2",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶38",
      "Mahābhārata (Ganguli) 6.26 ¶7",
      "Mahābhārata (Ganguli) 6.27 ¶2",
-     "Yoga Sūtra (Johnston) 2.1–11",
-     "Mahābhārata (Ganguli) 1.47 ¶4"
+     "Yoga Sūtra (Johnston) 2.1–11"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 3,
     "cards": [
      "Bhagavad Gītā 9.32",
      "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶73",
-     "Vivekananda, Jñāna Yoga II 4 ¶10",
-     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶38",
      "Bhagavad Gītā 2.17 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Vivekananda, Jñāna Yoga II 4 ¶10",
+     "Bhagavad Gītā (Telang) 5 ¶2",
+     "Rāmānuja, Śrībhāṣya (Thibaut) 1.1.1 ¶38",
      "Mahābhārata (Ganguli) 6.26 ¶7",
-     "Mahābhārata (Ganguli) 6.27 ¶2",
-     "Yoga Sūtra (Johnston) 2.1–11"
+     "Mahābhārata (Ganguli) 6.27 ¶2"
     ]
    }
   },
@@ -9475,33 +9518,43 @@
     ]
    ],
    "cv0": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 1,
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "2.37"
+     ]
+    ],
+    "gita_cards": 3,
     "cards": [
+     "Bhagavad Gītā 2.37",
      "Mahābhārata (Ganguli) 2.66 ¶25",
+     "Bhagavad Gītā (Telang) 2 ¶3",
      "Rāmāyaṇa (Griffith) III.11 ¶5",
      "Mahābhārata (Ganguli) 8.1 ¶3",
+     "Bhagavad Gītā (Telang) 1 ¶5",
      "Mahābhārata (Ganguli) 9.51 ¶9",
-     "Viṣṇu Purāṇa (Dutt) 1.15 ¶1",
-     "Bhagavad Gītā (Telang) 2 ¶3",
-     "Rāmāyaṇa (Griffith) II.34 ¶9",
-     "Rāmāyaṇa (Griffith) II.12 ¶1"
+     "Viṣṇu Purāṇa (Dutt) 1.15 ¶1"
     ]
    },
    "cv2": {
-    "hit": false,
-    "hits": [],
-    "gita_cards": 2,
+    "hit": true,
+    "hits": [
+     [
+      "bhagavad-gita",
+      "2.37"
+     ]
+    ],
+    "gita_cards": 4,
     "cards": [
+     "Bhagavad Gītā 2.37",
      "Bhagavad Gītā 2.31–32",
      "Mahābhārata (Ganguli) 2.66 ¶25",
+     "Bhagavad Gītā (Telang) 2 ¶3",
      "Rāmāyaṇa (Griffith) III.11 ¶5",
      "Mahābhārata (Ganguli) 8.1 ¶3",
-     "Mahābhārata (Ganguli) 9.51 ¶9",
-     "Viṣṇu Purāṇa (Dutt) 1.15 ¶1",
-     "Bhagavad Gītā (Telang) 2 ¶3",
-     "Rāmāyaṇa (Griffith) II.34 ¶9"
+     "Bhagavad Gītā (Telang) 1 ¶5",
+     "Mahābhārata (Ganguli) 9.51 ¶9"
     ]
    }
   },
@@ -9520,31 +9573,31 @@
    "cv0": {
     "hit": false,
     "hits": [],
-    "gita_cards": 2,
+    "gita_cards": 3,
     "cards": [
      "Mahābhārata (Ganguli) 14.19 ¶1",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Johnston, comment on the Yoga Sūtra 2.4 ¶2",
+     "Bhagavad Gītā 12.18 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Dutt) 2.60 ¶1",
      "Harivaṃśa (Dutt) 1.226 ¶2",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Songs of Kabīr (Tagore) XL",
-     "Mahābhārata (Ganguli) 12.244 ¶2",
-     "Bhagavad Gītā 12.18 (Śaṅkara, tr. Mahadeva Sastri)"
+     "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)",
+     "Songs of Kabīr (Tagore) XL"
     ]
    },
    "cv2": {
     "hit": false,
     "hits": [],
-    "gita_cards": 1,
+    "gita_cards": 3,
     "cards": [
      "Muṇḍaka Upaniṣad (Müller) 1.2.12",
      "Mahābhārata (Ganguli) 14.19 ¶1",
+     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
      "Johnston, comment on the Yoga Sūtra 2.4 ¶2",
+     "Bhagavad Gītā 12.18 (Śaṅkara, tr. Mahadeva Sastri)",
      "Rāmāyaṇa (Dutt) 2.60 ¶1",
      "Harivaṃśa (Dutt) 1.226 ¶2",
-     "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
-     "Songs of Kabīr (Tagore) XL",
-     "Mahābhārata (Ganguli) 12.244 ¶2"
+     "Bhagavad Gītā 11.55 (Śaṅkara, tr. Mahadeva Sastri)"
     ]
    }
   },

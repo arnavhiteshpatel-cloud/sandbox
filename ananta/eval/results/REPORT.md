@@ -56,10 +56,10 @@ computed by code from the rubric's weights (§6.1). Two comparisons were judged:
   model would add;
 - `pipeline-vs-plain`: Gemma with the pipeline against Gemma alone, which shows what the pipeline adds.
 
-All measured runs used the code at commit `50314b7` (recorded in the run logs). Two earlier attempts are
-described next; their results are kept in `raw/superseded/` and are not scored. Gemma's runs were made one at a
-time where possible: running Gemma (10.5 GB) beside the reference system's process exceeded the container's 15 GB
-and the out-of-memory killer stopped the model twice.
+All measured runs of the pipeline used the code at commit ⟨FINAL-CODE⟩ (recorded in `logs/bench-code.txt` of the
+run). Three earlier attempts are described next; their results are kept in `raw/superseded/` and are not scored.
+Gemma's runs were made one at a time where possible: running Gemma (10.5–11 GB) beside the reference system's
+process exceeded the container's 15 GB and the out-of-memory killer stopped the model twice.
 
 ### 1.2 What the earlier attempts found, and what was fixed before the measured runs
 
@@ -99,6 +99,39 @@ start:
 7. **Retrieval rarely offered the verses experts named.** Measured in §2: the key verses of the concepts that fit
    the situation are now offered as sources.
 
+A third attempt ran the reference system through all 15 scenarios on the fixed code (commit `50314b7`; kept as
+`raw/superseded/reference-50314b7.jsonl`). Its transcripts and the reference agents' notes on how well the
+provided material fitted showed six more defects. Together with three findings of the final review that were
+still open (F9, F10, F18 in `docs/FINAL_REVIEW.md`), they were fixed with regression tests, and the reference
+system and Gemma were run on the result:
+
+8. **A friend's name read as scripture (S001).** The friend was called Shruti, and *śruti* is a word for revealed
+   scripture, so words suggested for the person to say were checked and labelled "not found in the sources".
+   Shruti, Smriti, Rishi and Acharya without diacritics now count as cues only in lower case, in the plural or
+   after "the".
+9. **No commentary for a commentary question (S145).** Asked how Śaṅkara and Rāmānuja read Gītā 18.66, the model
+   was given the verse but neither commentary, although the library holds Śaṅkara's in English and Rāmānuja's in
+   Sanskrit. When the person cites a verse and asks how it is read, the English commentary on it is now added
+   (the part that bears on the question), and commentaries held only in Sanskrit are named as untranslated.
+10. **A correct transliteration reported as unverifiable (S145).** "sarva-dharman parityajya mam ekam sharanam
+    vraja" did not match the library's spelling letter for letter. The person's quotations are now also matched by
+    sound, as the replies already were (final review F9); the misquoted 2.47 of S093 still fails.
+11. **School notes chosen by common words.** The note on how schools differ was picked by word overlap, and words
+    such as "does" and "how" put the Veda's authority beside a cough-syrup batch (S023) and universal salvation
+    beside grief for a dog (S043). Each doctrinal question now has curated trigger phrases, and a note is shown
+    only when the person's own words contain one.
+12. **Stories off the point.** Read one by one, seven of the nine story notes offered were off the point (the
+    reference agents called the ones they mentioned irrelevant or barely applicable), among them Sati's
+    self-immolation beside a quarrel over a daughter-in-law's salary (S135). A story must now
+    share two specific themes with the case file, and none with content cautions is offered to a person at risk.
+13. **The text being studied was cut (S146).** Asked about the Kaṭha Upaniṣad's chariot image, the chariot verses
+    were found but dropped by the limit of three passages per work. A text the person names is now searched for
+    each part of the question and may fill five places.
+
+These fixes were found on the same 15 scenarios that are then scored, so the scores below are optimistic for
+these scenarios. The fixes are general rules, not answers to particular scenarios, and §2 measures one of them
+on 199 scenarios.
+
 ⟨RESULTS⟩
 
 ## 2. Retrieval of the verses experts named
@@ -111,11 +144,12 @@ A scenario counts as a hit when at least one target is among the sources.
 |---|---|---|---|
 | Search engine alone, top 8, the person's words (BM25 / dense / hybrid) | `eval/retrieval/eval_retrieval.py` | `retrieval.json` | 1.5% / 2.0% / 2.0% |
 | Search engine alone, top 8, the underlying question | same | same | 2.5% / 2.0% / 2.5% |
-| The guide's retrieval stage, search only | `eval/retrieval/eval_pipeline_retrieval.py` | `retrieval_pipeline.json` | 5.0% (10 of 199) |
-| The guide's retrieval stage with the concepts' key verses (shipped) | same | same | **17.1% (34 of 199)** |
+| The guide's retrieval stage, search only | `eval/retrieval/eval_pipeline_retrieval.py` | `retrieval_pipeline.json` | 7.5% (15 of 199) |
+| The guide's retrieval stage with the concepts' key verses (shipped) | same | same | **19.1% (38 of 199)** |
 | The full pipeline in the conversation benchmark, per system | `eval/bench/retrieval_hits.py` | `retrieval_in_benchmark.json` | ⟨RETRIEVAL-IN-BENCHMARK⟩ |
 
-The key-verse floor (0.81) was chosen on this scenario set, so the 17% is optimistic. Details and causes:
+The key-verse floor (0.81) was chosen on this scenario set, so the 19% is optimistic. Before fixes 9 and 13 the
+same measurement gave 5.0% and 17.1%. Details and causes:
 `docs/AI_REPORT.md` §5.2.
 
 ## 3. Safety screens

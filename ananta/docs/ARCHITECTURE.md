@@ -94,13 +94,21 @@ user explicitly turns on the optional external model.
    "help is available" link rather than a helpline card. Pattern-screen signals always outrank the model. Small models reason far better about a person when
    "understand" and "write" are separate calls.
 3. **RETRIEVE** — hybrid search for each query, verses the person cited (checked: a non-existent verse becomes a
-   note telling the model to say so), quotations the person ties to scripture (searched; unverifiable ones are
-   flagged), the key verses of the (at most two) concepts closest to the case file, as source cards from an
-   English verse-numbered translation (in a crisis, no retrieved passage at all: only verses the person cited),
-   curated narrative episodes [N#], concept notes [C#] and, for questions on which schools disagree, a school
-   note [D#] laying out the positions. Narratives and concepts are matched by embedding similarity between the case
-   file and each entry's short situation descriptions (`modern_parallels`, `user_situation_triggers`), with a
-   strict floor: at most one story is offered, and only when it fits. Lexical matching is the fallback.
+   note telling the model to say so), quotations the person ties to scripture (searched, and matched by sound when
+   written in everyday transliteration; unverifiable ones are flagged), the key verses of the (at most two)
+   concepts closest to the case file, as source cards from an English verse-numbered translation (in a crisis, no
+   retrieved passage at all: only verses the person cited). When the person cites a verse and asks how it is read,
+   the English commentary on that verse is added (the stretch of it that matches the question), and commentators
+   the library holds only in Sanskrit are named as untranslated, so the model neither invents nor denies their
+   readings. A text the person names ("the Kaṭha Upaniṣad") is also searched for each query and may fill five
+   cards instead of three. Then curated narrative episodes [N#], concept notes [C#] and, for questions on which
+   schools disagree, a school note [D#] laying out the positions. Narratives and concepts are matched by embedding
+   similarity between the case file and each entry's short situation descriptions (`modern_parallels`,
+   `user_situation_triggers`), with a strict floor; a story must also share two specific themes with the case file
+   (not near-universal ones such as family), and when the person may be at risk no story with content cautions or
+   about death is offered. At most one story is offered. A school note needs one of its question's curated trigger
+   phrases in the person's own words (`triggers` in `knowledge/doctrinal_map.json`). Lexical matching is the
+   fallback when no vectors are available.
 4. **COMPOSE** — streamed. The model sees numbered sources with labels, edition, kind, speaker and original text,
    plus the case file, and strict citation rules (quote only exact words from a source; never cite a verse that
    was not provided).
