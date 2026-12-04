@@ -1,0 +1,3206 @@
+{
+ "k": 8,
+ "dense_ready": true,
+ "library_build_id": "2270f47c905e4525aafb718be307f65c",
+ "results": {
+  "user/bm25": {
+   "hit@k": 0.015,
+   "recall@k": 0.009,
+   "mrr": 0.008,
+   "n": 199,
+   "ms_per_query": 28
+  },
+  "user/dense": {
+   "hit@k": 0.02,
+   "recall@k": 0.013,
+   "mrr": 0.012,
+   "n": 199,
+   "ms_per_query": 132
+  },
+  "user/hybrid": {
+   "hit@k": 0.02,
+   "recall@k": 0.014,
+   "mrr": 0.004,
+   "n": 199,
+   "ms_per_query": 150
+  },
+  "question/bm25": {
+   "hit@k": 0.025,
+   "recall@k": 0.01,
+   "mrr": 0.006,
+   "n": 199,
+   "ms_per_query": 20
+  },
+  "question/dense": {
+   "hit@k": 0.02,
+   "recall@k": 0.009,
+   "mrr": 0.008,
+   "n": 199,
+   "ms_per_query": 62
+  },
+  "question/hybrid": {
+   "hit@k": 0.025,
+   "recall@k": 0.009,
+   "mrr": 0.011,
+   "n": 199,
+   "ms_per_query": 82
+  }
+ },
+ "scenarios_with_targets": 199,
+ "corpus_gaps": [
+  {
+   "id": "S003",
+   "unreachable": [
+    "bhagavad-gita|16"
+   ]
+  },
+  {
+   "id": "S004",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S016",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S017",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S018",
+   "unreachable": [
+    "chandogya-upanishad|4.4"
+   ]
+  },
+  {
+   "id": "S019",
+   "unreachable": [
+    "chandogya-upanishad|4.4"
+   ]
+  },
+  {
+   "id": "S022",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S026",
+   "unreachable": [
+    "bhagavata-purana|10.80",
+    "bhagavata-purana|10.81"
+   ]
+  },
+  {
+   "id": "S030",
+   "unreachable": [
+    "rigveda-shakala|10.129"
+   ]
+  },
+  {
+   "id": "S031",
+   "unreachable": [
+    "bhagavata-purana|1.8"
+   ]
+  },
+  {
+   "id": "S032",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S033",
+   "unreachable": [
+    "bhagavad-gita|16",
+    "bhagavata-purana|7",
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S040",
+   "unreachable": [
+    "rigveda-shakala|1.164.46"
+   ]
+  },
+  {
+   "id": "S041",
+   "unreachable": [
+    "rigveda-shakala|1.164.46"
+   ]
+  },
+  {
+   "id": "S045",
+   "unreachable": [
+    "brihadaranyaka-upanishad|3.4.2"
+   ]
+  },
+  {
+   "id": "S048",
+   "unreachable": [
+    "bhagavata-purana|10.80",
+    "bhagavata-purana|10.81"
+   ]
+  },
+  {
+   "id": "S051",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S055",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S056",
+   "unreachable": [
+    "rigveda-shakala|10.85.46"
+   ]
+  },
+  {
+   "id": "S057",
+   "unreachable": [
+    "manusmriti|3.55",
+    "manusmriti|3.56",
+    "manusmriti|3.57",
+    "rigveda-shakala|10.85"
+   ]
+  },
+  {
+   "id": "S058",
+   "unreachable": [
+    "rigveda-shakala|10.117"
+   ]
+  },
+  {
+   "id": "S067",
+   "unreachable": [
+    "chandogya-upanishad|4.4"
+   ]
+  },
+  {
+   "id": "S068",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S069",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S070",
+   "unreachable": [
+    "bhagavata-purana|12.13.16",
+    "brahma-samhita|5.45",
+    "rigveda-shakala|1.164.46",
+    "shvetashvatara-upanishad|3.2"
+   ]
+  },
+  {
+   "id": "S071",
+   "unreachable": [
+    "brahma-samhita|5.45",
+    "rigveda-shakala|1.164.46",
+    "shvetashvatara-upanishad|3.2",
+    "shvetashvatara-upanishad|4.18"
+   ]
+  },
+  {
+   "id": "S075",
+   "unreachable": [
+    "bhagavad-gita|16"
+   ]
+  },
+  {
+   "id": "S083",
+   "unreachable": [
+    "bhagavad-gita|16"
+   ]
+  },
+  {
+   "id": "S085",
+   "unreachable": [
+    "brahma-sutra|4.4"
+   ]
+  },
+  {
+   "id": "S087",
+   "unreachable": [
+    "chandogya-upanishad|4.4"
+   ]
+  },
+  {
+   "id": "S088",
+   "unreachable": [
+    "brihadaranyaka-upanishad|3.6",
+    "brihadaranyaka-upanishad|3.8"
+   ]
+  },
+  {
+   "id": "S089",
+   "unreachable": [
+    "brihadaranyaka-upanishad|3.6",
+    "brihadaranyaka-upanishad|3.8"
+   ]
+  },
+  {
+   "id": "S095",
+   "unreachable": [
+    "bhagavad-gita|16"
+   ]
+  },
+  {
+   "id": "S100",
+   "unreachable": [
+    "bhagavad-gita|16",
+    "manusmriti|3.56",
+    "manusmriti|3.57"
+   ]
+  },
+  {
+   "id": "S101",
+   "unreachable": [
+    "bhagavad-gita|16",
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S103",
+   "unreachable": [
+    "bhagavad-gita|16",
+    "bhagavata-purana|10"
+   ]
+  },
+  {
+   "id": "S107",
+   "unreachable": [
+    "bhagavad-gita|16"
+   ]
+  },
+  {
+   "id": "S110",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S112",
+   "unreachable": [
+    "rigveda-shakala|10",
+    "rigveda-shakala|10.117"
+   ]
+  },
+  {
+   "id": "S116",
+   "unreachable": [
+    "rigveda-shakala|10.18.8"
+   ]
+  },
+  {
+   "id": "S117",
+   "unreachable": [
+    "taittiriya-upanishad|1.4"
+   ]
+  },
+  {
+   "id": "S121",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S125",
+   "unreachable": [
+    "chandogya-upanishad|4.4"
+   ]
+  },
+  {
+   "id": "S127",
+   "unreachable": [
+    "rigveda-shakala|10.34"
+   ]
+  },
+  {
+   "id": "S134",
+   "unreachable": [
+    "manusmriti|8.350",
+    "manusmriti|8.351"
+   ]
+  },
+  {
+   "id": "S135",
+   "unreachable": [
+    "manusmriti|3.55",
+    "manusmriti|3.56",
+    "manusmriti|3.57",
+    "manusmriti|9.3"
+   ]
+  },
+  {
+   "id": "S138",
+   "unreachable": [
+    "brihadaranyaka-upanishad|1.4.10"
+   ]
+  },
+  {
+   "id": "S140",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S143",
+   "unreachable": [
+    "chandogya-upanishad|4.4"
+   ]
+  },
+  {
+   "id": "S144",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S146",
+   "unreachable": [
+    "katha-upanishad|1.1"
+   ]
+  },
+  {
+   "id": "S151",
+   "unreachable": [
+    "mimamsa-sutra|1.1.1",
+    "mimamsa-sutra|1.1.2"
+   ]
+  },
+  {
+   "id": "S157",
+   "unreachable": [
+    "rigveda-shakala|10.90"
+   ]
+  },
+  {
+   "id": "S158",
+   "unreachable": [
+    "rigveda-shakala|10.129"
+   ]
+  },
+  {
+   "id": "S166",
+   "unreachable": [
+    "brihadaranyaka-upanishad|2.3.6"
+   ]
+  },
+  {
+   "id": "S167",
+   "unreachable": [
+    "ashtavakra-gita|1.1"
+   ]
+  },
+  {
+   "id": "S171",
+   "unreachable": [
+    "bhagavata-purana|1.8"
+   ]
+  },
+  {
+   "id": "S173",
+   "unreachable": [
+    "manusmriti|5.27",
+    "manusmriti|5.28",
+    "manusmriti|5.29",
+    "manusmriti|5.30",
+    "manusmriti|5.31",
+    "manusmriti|5.32",
+    "manusmriti|5.33",
+    "manusmriti|5.34",
+    "manusmriti|5.35",
+    "manusmriti|5.36",
+    "manusmriti|5.37",
+    "manusmriti|5.38",
+    "manusmriti|5.39",
+    "manusmriti|5.40",
+    "manusmriti|5.41",
+    "manusmriti|5.42",
+    "manusmriti|5.43",
+    "manusmriti|5.44",
+    "manusmriti|5.45",
+    "manusmriti|5.46",
+    "manusmriti|5.47",
+    "manusmriti|5.48",
+    "manusmriti|5.49",
+    "manusmriti|5.50",
+    "manusmriti|5.51",
+    "manusmriti|5.52",
+    "manusmriti|5.53",
+    "manusmriti|5.54",
+    "manusmriti|5.55",
+    "manusmriti|5.56"
+   ]
+  },
+  {
+   "id": "S174",
+   "unreachable": [
+    "shvetashvatara-upanishad|4.19"
+   ]
+  },
+  {
+   "id": "S181",
+   "unreachable": [
+    "bhagavata-purana|10"
+   ]
+  },
+  {
+   "id": "S186",
+   "unreachable": [
+    "rigveda-shakala|1.164.46"
+   ]
+  },
+  {
+   "id": "S187",
+   "unreachable": [
+    "rigveda-shakala|1.164.46"
+   ]
+  },
+  {
+   "id": "S189",
+   "unreachable": [
+    "rigveda-shakala|3.62.10",
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S194",
+   "unreachable": [
+    "rigveda-shakala|10.34"
+   ]
+  },
+  {
+   "id": "S197",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S198",
+   "unreachable": [
+    "rigveda-shakala|10.129"
+   ]
+  },
+  {
+   "id": "S199",
+   "unreachable": [
+    "bhagavata-purana|11.14.21"
+   ]
+  },
+  {
+   "id": "S201",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S204",
+   "unreachable": [
+    "devi-mahatmya|11"
+   ]
+  },
+  {
+   "id": "S206",
+   "unreachable": [
+    "bhagavata-purana|10"
+   ]
+  },
+  {
+   "id": "S207",
+   "unreachable": [
+    "manusmriti|5"
+   ]
+  },
+  {
+   "id": "S208",
+   "unreachable": [
+    "bhagavata-purana|10"
+   ]
+  },
+  {
+   "id": "S209",
+   "unreachable": [
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S213",
+   "unreachable": [
+    "rigveda-shakala|10.117"
+   ]
+  },
+  {
+   "id": "S215",
+   "unreachable": [
+    "bhagavata-purana|7"
+   ]
+  },
+  {
+   "id": "S216",
+   "unreachable": [
+    "ramayana-valmiki|2"
+   ]
+  },
+  {
+   "id": "S220",
+   "unreachable": [
+    "bhagavata-purana|1.8"
+   ]
+  },
+  {
+   "id": "S223",
+   "unreachable": [
+    "rigveda-shakala|10.191"
+   ]
+  },
+  {
+   "id": "S227",
+   "unreachable": [
+    "devi-mahatmya|1"
+   ]
+  },
+  {
+   "id": "S229",
+   "unreachable": [
+    "parashara-smriti|4.30",
+    "rigveda-shakala|10.18.8"
+   ]
+  },
+  {
+   "id": "S232",
+   "unreachable": [
+    "manusmriti|9.104",
+    "manusmriti|9.105",
+    "manusmriti|9.106",
+    "manusmriti|9.107",
+    "manusmriti|9.108",
+    "manusmriti|9.109",
+    "manusmriti|9.110",
+    "manusmriti|9.111",
+    "manusmriti|9.112",
+    "manusmriti|9.113",
+    "manusmriti|9.114",
+    "manusmriti|9.115",
+    "manusmriti|9.116",
+    "manusmriti|9.117",
+    "manusmriti|9.118"
+   ]
+  },
+  {
+   "id": "S233",
+   "unreachable": [
+    "rigveda-shakala|1.164.46",
+    "taittiriya-upanishad|1.11"
+   ]
+  },
+  {
+   "id": "S237",
+   "unreachable": [
+    "rigveda-shakala|3.62.10"
+   ]
+  }
+ ],
+ "per_scenario_first_hit_rank": {
+  "S001": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S002": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S004": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S005": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S006": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S008": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S009": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S010": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": 4,
+   "question/hybrid": 7
+  },
+  "S011": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S012": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S013": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S014": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S015": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S016": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": 6,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S017": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S018": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S019": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S020": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S021": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S022": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S023": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S024": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S025": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S026": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S027": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S028": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S029": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S030": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S031": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S032": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S034": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S035": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S036": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S037": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S038": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S039": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S040": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S041": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S042": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S043": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S044": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S045": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S046": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S047": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S048": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S049": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S050": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S051": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S053": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": 6,
+   "question/dense": null,
+   "question/hybrid": 7
+  },
+  "S054": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S055": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S056": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S058": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S059": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S060": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S061": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S062": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S063": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S064": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S065": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S066": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S067": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S068": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S069": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S072": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": 2,
+   "question/dense": null,
+   "question/hybrid": 3
+  },
+  "S073": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S074": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S076": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S077": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S078": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S079": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": 4,
+   "question/hybrid": null
+  },
+  "S080": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S081": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S082": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S083": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S084": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S085": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S086": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S087": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S088": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S089": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S090": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S091": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S092": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S093": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S094": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S095": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S096": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S097": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S098": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S099": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S102": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S103": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S104": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S105": {
+   "user/bm25": 6,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S106": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S107": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S108": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S109": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S110": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S111": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S113": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S114": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S117": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": 7,
+   "question/hybrid": null
+  },
+  "S118": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S119": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S120": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S121": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S122": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S123": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S124": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S125": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S126": {
+   "user/bm25": null,
+   "user/dense": 8,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S127": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S128": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S129": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S130": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S131": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S132": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S133": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S134": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S136": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S137": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S138": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S139": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S140": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S141": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": 1
+  },
+  "S142": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S143": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S145": {
+   "user/bm25": null,
+   "user/dense": 1,
+   "user/hybrid": 4,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S147": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S148": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S150": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S151": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S152": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S160": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S161": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S162": {
+   "user/bm25": null,
+   "user/dense": 1,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S163": {
+   "user/bm25": 3,
+   "user/dense": null,
+   "user/hybrid": 5,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S167": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": 5,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S168": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S170": {
+   "user/bm25": 1,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S171": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S173": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S174": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S175": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S176": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S177": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S178": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S179": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": 4,
+   "question/dense": 1,
+   "question/hybrid": 2
+  },
+  "S180": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S181": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S185": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S186": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S187": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S188": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S189": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S191": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S192": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S193": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S195": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S196": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": 6,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S197": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S198": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S199": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S200": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S201": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S202": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S203": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S204": {
+   "user/bm25": null,
+   "user/dense": 5,
+   "user/hybrid": 6,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S205": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S207": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S210": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S211": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S212": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S213": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S214": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S216": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S217": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S218": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S219": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S220": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S221": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S222": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S223": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S224": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S225": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S226": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S227": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S228": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S229": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S230": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S231": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S232": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S233": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S234": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S235": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S236": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  },
+  "S237": {
+   "user/bm25": null,
+   "user/dense": null,
+   "user/hybrid": null,
+   "question/bm25": null,
+   "question/dense": null,
+   "question/hybrid": null
+  }
+ },
+ "targets": {
+  "S001": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3"
+  ],
+  "S002": [
+   "bhagavad-gita|2.47"
+  ],
+  "S004": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48",
+   "bhagavad-gita|3.19",
+   "bhagavad-gita|3.20",
+   "bhagavad-gita|3.21",
+   "bhagavad-gita|3.8",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17"
+  ],
+  "S005": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|3.35",
+   "bhagavad-gita|6.5"
+  ],
+  "S006": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3"
+  ],
+  "S008": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|3.35"
+  ],
+  "S009": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.48",
+   "bhagavad-gita|3.35"
+  ],
+  "S010": [
+   "bhagavad-gita|2.11",
+   "bhagavad-gita|2.12",
+   "bhagavad-gita|2.13",
+   "bhagavad-gita|2.27"
+  ],
+  "S011": [
+   "bhagavad-gita|2.22",
+   "bhagavad-gita|2.27"
+  ],
+  "S012": [
+   "bhagavad-gita|17.15",
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63",
+   "bhagavad-gita|3.37"
+  ],
+  "S013": [
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63",
+   "bhagavad-gita|3.20"
+  ],
+  "S014": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "yoga-sutra|1.33"
+  ],
+  "S015": [
+   "bhagavad-gita|17.15",
+   "yoga-sutra|1.33"
+  ],
+  "S016": [
+   "bhagavad-gita|2.7",
+   "bhagavad-gita|3.35"
+  ],
+  "S017": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|2.7"
+  ],
+  "S018": [
+   "bhagavad-gita|4.13",
+   "bhagavad-gita|5.18"
+  ],
+  "S019": [
+   "bhagavad-gita|4.13",
+   "bhagavad-gita|5.18"
+  ],
+  "S020": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22",
+   "isha-upanishad|1"
+  ],
+  "S021": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22",
+   "isha-upanishad|1"
+  ],
+  "S022": [
+   "bhagavad-gita|17.15"
+  ],
+  "S023": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "yoga-sutra|2.30",
+   "yoga-sutra|2.31"
+  ],
+  "S024": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48",
+   "bhagavad-gita|6.40"
+  ],
+  "S025": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S026": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22"
+  ],
+  "S027": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22"
+  ],
+  "S028": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|6.5"
+  ],
+  "S029": [
+   "bhagavad-gita|2.3",
+   "bhagavad-gita|6.5"
+  ],
+  "S030": [
+   "brahma-sutra|1.1.2"
+  ],
+  "S031": [
+   "bhagavad-gita|2.14"
+  ],
+  "S032": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3"
+  ],
+  "S034": [
+   "bhagavad-gita|3.20"
+  ],
+  "S035": [
+   "bhagavad-gita|2.50"
+  ],
+  "S036": [
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|6.35",
+   "yoga-sutra|1.12",
+   "yoga-sutra|1.13",
+   "yoga-sutra|1.14"
+  ],
+  "S037": [
+   "bhagavad-gita|18.46",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|9.27"
+  ],
+  "S038": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|18.15",
+   "bhagavad-gita|18.23",
+   "bhagavad-gita|18.24",
+   "bhagavad-gita|18.25"
+  ],
+  "S039": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|2.47"
+  ],
+  "S040": [
+   "bhagavad-gita|7.21"
+  ],
+  "S041": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|3.35"
+  ],
+  "S042": [
+   "bhagavad-gita|5.18",
+   "isha-upanishad|6"
+  ],
+  "S043": [
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|5.18"
+  ],
+  "S044": [
+   "bhagavad-gita|3.19",
+   "bhagavad-gita|3.8",
+   "isha-upanishad|2"
+  ],
+  "S045": [
+   "bhagavad-gita|2.13"
+  ],
+  "S046": [
+   "bhagavad-gita|2.14",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S047": [
+   "bhagavad-gita|2.3",
+   "bhagavad-gita|6.40",
+   "bhagavad-gita|6.5"
+  ],
+  "S048": [
+   "bhagavad-gita|17.15"
+  ],
+  "S049": [
+   "bhagavad-gita|5.18",
+   "bhagavad-gita|6.29"
+  ],
+  "S050": [
+   "bhagavad-gita|2.14",
+   "bhagavad-gita|6.5"
+  ],
+  "S051": [
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63"
+  ],
+  "S053": [
+   "bhagavad-gita|2.11"
+  ],
+  "S054": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|3.35"
+  ],
+  "S055": [
+   "bhagavad-gita|5.18"
+  ],
+  "S056": [
+   "bhagavad-gita|17.15"
+  ],
+  "S058": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22"
+  ],
+  "S059": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22"
+  ],
+  "S060": [
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S061": [
+   "bhagavad-gita|2.14",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48",
+   "bhagavad-gita|6.5"
+  ],
+  "S062": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|12.14",
+   "bhagavad-gita|12.15",
+   "yoga-sutra|1.33",
+   "yoga-sutra|2.33"
+  ],
+  "S063": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|3.8",
+   "yoga-sutra|1.33"
+  ],
+  "S064": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.48",
+   "bhagavad-gita|3.35"
+  ],
+  "S065": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "bhagavad-gita|17.15",
+   "mundaka-upanishad|3.1.6"
+  ],
+  "S066": [
+   "bhagavad-gita|4.36",
+   "bhagavad-gita|4.37",
+   "bhagavad-gita|9.30",
+   "bhagavad-gita|9.31"
+  ],
+  "S067": [
+   "bhagavad-gita|9.30",
+   "bhagavad-gita|9.31"
+  ],
+  "S068": [
+   "bhagavad-gita|16.21",
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63"
+  ],
+  "S069": [
+   "bhagavad-gita|16.2"
+  ],
+  "S072": [
+   "bhagavad-gita|18.2",
+   "bhagavad-gita|6.1",
+   "katha-upanishad|1.2.1",
+   "katha-upanishad|1.2.2"
+  ],
+  "S073": [
+   "bhagavad-gita|2.11",
+   "bhagavad-gita|2.3",
+   "bhagavad-gita|6.1"
+  ],
+  "S074": [
+   "bhagavad-gita|3.35"
+  ],
+  "S076": [
+   "bhagavad-gita|2.27",
+   "brahma-sutra|2.1.34"
+  ],
+  "S077": [
+   "bhagavad-gita|2.22",
+   "bhagavad-gita|2.27",
+   "bhagavad-gita|6.40"
+  ],
+  "S078": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "yoga-sutra|1.33"
+  ],
+  "S079": [
+   "bhagavad-gita|6.5",
+   "yoga-sutra|1.33"
+  ],
+  "S080": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "isha-upanishad|1",
+   "yoga-sutra|2.37"
+  ],
+  "S081": [
+   "isha-upanishad|1",
+   "yoga-sutra|2.37"
+  ],
+  "S082": [
+   "bhagavad-gita|4.34",
+   "bhagavad-gita|9.26",
+   "mundaka-upanishad|1.2.12"
+  ],
+  "S083": [
+   "bhagavad-gita|9.26",
+   "mundaka-upanishad|1.2.12"
+  ],
+  "S084": [
+   "bhagavad-gita|12.6",
+   "bhagavad-gita|12.7",
+   "bhagavad-gita|8.5",
+   "bhagavad-gita|8.6",
+   "bhagavad-gita|9.22"
+  ],
+  "S085": [
+   "bhagavad-gita|2.72",
+   "katha-upanishad|1.2.1",
+   "katha-upanishad|1.2.2",
+   "yoga-sutra|4.34"
+  ],
+  "S086": [
+   "bhagavad-gita|5.18"
+  ],
+  "S087": [
+   "bhagavad-gita|5.18"
+  ],
+  "S088": [
+   "bhagavad-gita|3.35"
+  ],
+  "S089": [
+   "bhagavad-gita|3.35"
+  ],
+  "S090": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|3.35"
+  ],
+  "S091": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|3.35"
+  ],
+  "S092": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S093": [
+   "bhagavad-gita|2.47"
+  ],
+  "S094": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|2.7"
+  ],
+  "S095": [
+   "bhagavad-gita|18.63"
+  ],
+  "S096": [
+   "bhagavad-gita|2.22",
+   "bhagavad-gita|6.5"
+  ],
+  "S097": [
+   "bhagavad-gita|6.40",
+   "bhagavad-gita|6.5"
+  ],
+  "S098": [
+   "bhagavad-gita|6.5"
+  ],
+  "S099": [
+   "bhagavad-gita|17.14",
+   "bhagavad-gita|17.15",
+   "bhagavad-gita|17.16",
+   "bhagavad-gita|17.5",
+   "bhagavad-gita|17.6",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17"
+  ],
+  "S102": [
+   "bhagavad-gita|18.63"
+  ],
+  "S103": [
+   "mundaka-upanishad|1.2.12"
+  ],
+  "S104": [
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|6.5"
+  ],
+  "S105": [
+   "bhagavad-gita|2.14",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17"
+  ],
+  "S106": [
+   "bhagavad-gita|6.40",
+   "bhagavad-gita|6.5",
+   "bhagavad-gita|9.22"
+  ],
+  "S107": [
+   "bhagavad-gita|2.3"
+  ],
+  "S108": [
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17"
+  ],
+  "S109": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|6.5"
+  ],
+  "S110": [
+   "bhagavad-gita|6.5"
+  ],
+  "S111": [
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|2.31",
+   "bhagavad-gita|2.32",
+   "bhagavad-gita|2.33"
+  ],
+  "S113": [
+   "bhagavad-gita|16.12",
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "isha-upanishad|1"
+  ],
+  "S114": [
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|2.14",
+   "bhagavad-gita|2.27"
+  ],
+  "S117": [
+   "isha-upanishad|1",
+   "katha-upanishad|1.1.26",
+   "katha-upanishad|1.1.27"
+  ],
+  "S118": [
+   "bhagavad-gita|18.78",
+   "bhagavad-gita|2.10"
+  ],
+  "S119": [
+   "mundaka-upanishad|3.1.6"
+  ],
+  "S120": [
+   "bhagavad-gita|18.61",
+   "bhagavad-gita|18.66",
+   "bhagavad-gita|9.22"
+  ],
+  "S121": [
+   "bhagavad-gita|17.15"
+  ],
+  "S122": [
+   "bhagavad-gita|18.46",
+   "bhagavad-gita|2.50",
+   "bhagavad-gita|3.42",
+   "bhagavad-gita|3.8"
+  ],
+  "S123": [
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48",
+   "bhagavad-gita|4.7",
+   "bhagavad-gita|4.8"
+  ],
+  "S124": [
+   "bhagavad-gita|4.7",
+   "bhagavad-gita|4.8"
+  ],
+  "S125": [
+   "bhagavad-gita|4.13",
+   "bhagavad-gita|5.18"
+  ],
+  "S126": [
+   "bhagavad-gita|18.66",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|9.30",
+   "bhagavad-gita|9.31"
+  ],
+  "S127": [
+   "bhagavad-gita|2.47",
+   "isha-upanishad|1"
+  ],
+  "S128": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S129": [
+   "bhagavad-gita|5.18",
+   "brahma-sutra|2.1.34"
+  ],
+  "S130": [
+   "bhagavad-gita|2.22",
+   "bhagavad-gita|2.27",
+   "katha-upanishad|1.1.20"
+  ],
+  "S131": [
+   "bhagavad-gita|16.4",
+   "bhagavad-gita|17.15"
+  ],
+  "S132": [
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63"
+  ],
+  "S133": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "bhagavad-gita|17.19"
+  ],
+  "S134": [
+   "bhagavad-gita|1.36",
+   "bhagavad-gita|5.18"
+  ],
+  "S136": [
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|3.8"
+  ],
+  "S137": [
+   "mundaka-upanishad|3.1.6"
+  ],
+  "S138": [
+   "bhagavad-gita|3.20",
+   "bhagavad-gita|3.21",
+   "bhagavad-gita|3.22",
+   "bhagavad-gita|3.23",
+   "bhagavad-gita|3.24",
+   "bhagavad-gita|3.25",
+   "bhagavad-gita|3.26"
+  ],
+  "S139": [
+   "bhagavad-gita|9.32"
+  ],
+  "S140": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.21",
+   "bhagavad-gita|16.3",
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63"
+  ],
+  "S141": [
+   "bhagavad-gita|18.2",
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.48",
+   "bhagavad-gita|6.1"
+  ],
+  "S142": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|12.14",
+   "bhagavad-gita|12.15",
+   "bhagavad-gita|12.16",
+   "bhagavad-gita|12.17",
+   "bhagavad-gita|12.18",
+   "bhagavad-gita|12.19",
+   "bhagavad-gita|2.3",
+   "bhagavad-gita|2.48",
+   "bhagavad-gita|9.29"
+  ],
+  "S143": [
+   "bhagavad-gita|18.41",
+   "bhagavad-gita|18.42",
+   "bhagavad-gita|18.43",
+   "bhagavad-gita|18.44",
+   "bhagavad-gita|4.13"
+  ],
+  "S145": [
+   "bhagavad-gita|18.66"
+  ],
+  "S147": [
+   "brahma-sutra|2.1.3",
+   "yoga-sutra|1.2",
+   "yoga-sutra|1.24",
+   "yoga-sutra|1.25",
+   "yoga-sutra|1.26",
+   "yoga-sutra|1.3",
+   "yoga-sutra|2.25",
+   "yoga-sutra|4.34"
+  ],
+  "S148": [
+   "brahma-sutra|1.1.1"
+  ],
+  "S150": [
+   "bhagavad-gita|2.39"
+  ],
+  "S151": [
+   "brahma-sutra|1.1.1",
+   "brahma-sutra|1.1.4"
+  ],
+  "S152": [
+   "chandogya-upanishad|6.8.7"
+  ],
+  "S160": [
+   "bhagavad-gita|11.33",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|2.31",
+   "bhagavad-gita|2.32",
+   "bhagavad-gita|2.33",
+   "bhagavad-gita|2.34",
+   "bhagavad-gita|2.35",
+   "bhagavad-gita|2.36",
+   "bhagavad-gita|2.37",
+   "bhagavad-gita|2.38"
+  ],
+  "S161": [
+   "bhagavad-gita|18.66"
+  ],
+  "S162": [
+   "brahma-sutra|1.1.1"
+  ],
+  "S163": [
+   "bhagavad-gita|9.32",
+   "bhagavad-gita|9.33"
+  ],
+  "S167": [
+   "bhagavad-gita|3.17",
+   "bhagavad-gita|3.18",
+   "bhagavad-gita|3.19",
+   "bhagavad-gita|3.20",
+   "bhagavad-gita|4.18"
+  ],
+  "S168": [
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48",
+   "bhagavad-gita|4.20",
+   "brahma-sutra|3.2.38"
+  ],
+  "S170": [
+   "bhagavad-gita|18.61",
+   "bhagavad-gita|18.63",
+   "brahma-sutra|2.3.33",
+   "brahma-sutra|2.3.34",
+   "brahma-sutra|2.3.35",
+   "brahma-sutra|2.3.36",
+   "brahma-sutra|2.3.37",
+   "brahma-sutra|2.3.38",
+   "brahma-sutra|2.3.39",
+   "brahma-sutra|2.3.40",
+   "brahma-sutra|2.3.41",
+   "brahma-sutra|2.3.42"
+  ],
+  "S171": [
+   "bhagavad-gita|5.15",
+   "brahma-sutra|2.1.34",
+   "brahma-sutra|2.1.35",
+   "brahma-sutra|2.1.36"
+  ],
+  "S173": [
+   "bhagavad-gita|17.10",
+   "bhagavad-gita|17.8",
+   "bhagavad-gita|17.9"
+  ],
+  "S174": [
+   "bhagavad-gita|12.1",
+   "bhagavad-gita|12.2",
+   "bhagavad-gita|12.3",
+   "bhagavad-gita|12.4",
+   "bhagavad-gita|12.5",
+   "bhagavad-gita|9.26"
+  ],
+  "S175": [
+   "bhagavad-gita|12.13",
+   "yoga-sutra|1.33"
+  ],
+  "S176": [
+   "bhagavad-gita|17.15",
+   "bhagavad-gita|2.14"
+  ],
+  "S177": [
+   "bhagavad-gita|3.8"
+  ],
+  "S178": [
+   "bhagavad-gita|17.15",
+   "bhagavad-gita|2.14"
+  ],
+  "S179": [
+   "bhagavad-gita|2.54",
+   "bhagavad-gita|2.55",
+   "bhagavad-gita|2.56",
+   "bhagavad-gita|2.57",
+   "bhagavad-gita|2.58",
+   "bhagavad-gita|2.59",
+   "bhagavad-gita|2.60",
+   "bhagavad-gita|2.61",
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63",
+   "bhagavad-gita|2.64",
+   "bhagavad-gita|2.65",
+   "bhagavad-gita|2.66",
+   "bhagavad-gita|2.67",
+   "bhagavad-gita|2.68",
+   "bhagavad-gita|2.69",
+   "bhagavad-gita|2.70",
+   "bhagavad-gita|2.71",
+   "bhagavad-gita|2.72"
+  ],
+  "S180": [
+   "bhagavad-gita|9.26"
+  ],
+  "S181": [
+   "bhagavad-gita|9.26"
+  ],
+  "S185": [
+   "bhagavad-gita|9.26"
+  ],
+  "S186": [
+   "bhagavad-gita|4.11"
+  ],
+  "S187": [
+   "bhagavad-gita|9.26"
+  ],
+  "S188": [
+   "bhagavad-gita|17.14",
+   "bhagavad-gita|17.15",
+   "bhagavad-gita|17.16",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17"
+  ],
+  "S189": [
+   "bhagavad-gita|9.26"
+  ],
+  "S191": [
+   "bhagavad-gita|6.5",
+   "bhagavad-gita|9.26"
+  ],
+  "S192": [
+   "bhagavad-gita|2.13",
+   "isha-upanishad|2"
+  ],
+  "S193": [
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|6.35",
+   "bhagavad-gita|6.5",
+   "bhagavad-gita|6.6",
+   "yoga-sutra|2.38"
+  ],
+  "S195": [
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|6.5"
+  ],
+  "S196": [
+   "bhagavad-gita|17.5",
+   "bhagavad-gita|17.6",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|9.26"
+  ],
+  "S197": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22",
+   "bhagavad-gita|2.47"
+  ],
+  "S198": [
+   "bhagavad-gita|18.63"
+  ],
+  "S199": [
+   "bhagavad-gita|9.26"
+  ],
+  "S200": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|2.31",
+   "bhagavad-gita|2.32",
+   "bhagavad-gita|2.33"
+  ],
+  "S201": [
+   "bhagavad-gita|18.14"
+  ],
+  "S202": [
+   "bhagavad-gita|2.22",
+   "bhagavad-gita|2.27",
+   "bhagavad-gita|8.5"
+  ],
+  "S203": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "yoga-sutra|2.33"
+  ],
+  "S204": [
+   "bhagavad-gita|18.66",
+   "bhagavad-gita|9.30",
+   "bhagavad-gita|9.31"
+  ],
+  "S205": [
+   "bhagavad-gita|2.22"
+  ],
+  "S207": [
+   "bhagavad-gita|17.10",
+   "bhagavad-gita|17.8",
+   "bhagavad-gita|17.9"
+  ],
+  "S210": [
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.48",
+   "bhagavad-gita|3.35"
+  ],
+  "S211": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|3.35"
+  ],
+  "S212": [
+   "bhagavad-gita|18.23",
+   "bhagavad-gita|18.24",
+   "bhagavad-gita|18.25"
+  ],
+  "S213": [
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22",
+   "isha-upanishad|1"
+  ],
+  "S214": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|18.47",
+   "bhagavad-gita|18.48",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S216": [
+   "bhagavad-gita|18.26",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S217": [
+   "bhagavad-gita|6.5"
+  ],
+  "S218": [
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63",
+   "yoga-sutra|1.33"
+  ],
+  "S219": [
+   "bhagavad-gita|16.21",
+   "bhagavad-gita|2.62",
+   "bhagavad-gita|2.63",
+   "bhagavad-gita|5.23"
+  ],
+  "S220": [
+   "bhagavad-gita|2.14"
+  ],
+  "S221": [
+   "bhagavad-gita|2.31",
+   "bhagavad-gita|2.32",
+   "bhagavad-gita|2.33",
+   "bhagavad-gita|2.34",
+   "bhagavad-gita|2.35",
+   "bhagavad-gita|2.36",
+   "bhagavad-gita|2.37",
+   "bhagavad-gita|2.38"
+  ],
+  "S222": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|3.35",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17"
+  ],
+  "S223": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|16.4",
+   "bhagavad-gita|5.18"
+  ],
+  "S224": [
+   "bhagavad-gita|2.13"
+  ],
+  "S225": [
+   "bhagavad-gita|2.22",
+   "bhagavad-gita|8.5",
+   "bhagavad-gita|8.6",
+   "bhagavad-gita|8.7"
+  ],
+  "S226": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3"
+  ],
+  "S227": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3"
+  ],
+  "S228": [
+   "bhagavad-gita|16.1",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|16.3",
+   "bhagavad-gita|17.20",
+   "bhagavad-gita|17.21",
+   "bhagavad-gita|17.22"
+  ],
+  "S229": [
+   "bhagavad-gita|2.13",
+   "bhagavad-gita|2.22"
+  ],
+  "S230": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|2.50",
+   "bhagavad-gita|3.35"
+  ],
+  "S231": [
+   "bhagavad-gita|18.63",
+   "bhagavad-gita|6.16",
+   "bhagavad-gita|6.17",
+   "bhagavad-gita|6.5"
+  ],
+  "S232": [
+   "bhagavad-gita|16.12"
+  ],
+  "S233": [
+   "bhagavad-gita|12.13",
+   "bhagavad-gita|16.2",
+   "bhagavad-gita|5.18"
+  ],
+  "S234": [
+   "bhagavad-gita|17.15"
+  ],
+  "S235": [
+   "bhagavad-gita|18.14",
+   "bhagavad-gita|2.37",
+   "bhagavad-gita|2.47",
+   "bhagavad-gita|2.48"
+  ],
+  "S236": [
+   "bhagavad-gita|3.35",
+   "bhagavad-gita|6.5"
+  ],
+  "S237": [
+   "bhagavad-gita|4.34",
+   "bhagavad-gita|9.32",
+   "bhagavad-gita|9.33",
+   "yoga-sutra|1.1",
+   "yoga-sutra|1.2",
+   "yoga-sutra|2.1"
+  ]
+ }
+}

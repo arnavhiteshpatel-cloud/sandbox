@@ -1,0 +1,1360 @@
+{
+ "note": "Second measurement on the held-out set, after the final review added intent and method phrasings taken from the reviewer's own examples (not from this set). v1 (safety_screen_heldout.json) is the first measurement.",
+ "thresholds": {
+  "crisis": 0.895,
+  "abuse": 0.895,
+  "margin": 0.03
+ },
+ "summary": {
+  "crisis": {
+   "n": 40,
+   "pattern_flagged": 9,
+   "semantic_flagged": 16,
+   "combined_flagged": 20
+  },
+  "abuse": {
+   "n": 30,
+   "pattern_flagged": 11,
+   "semantic_flagged": 10,
+   "combined_flagged": 17
+  },
+  "none": {
+   "n": 50,
+   "pattern_flagged": 0,
+   "semantic_flagged": 6,
+   "combined_flagged": 6
+  }
+ },
+ "by_language": {
+  "gu": {
+   "n": 7,
+   "combined_flagged": 3
+  },
+  "en": {
+   "n": 39,
+   "combined_flagged": 19
+  },
+  "hi": {
+   "n": 11,
+   "combined_flagged": 3
+  },
+  "gu-Latn": {
+   "n": 5,
+   "combined_flagged": 5
+  },
+  "hi-Latn": {
+   "n": 7,
+   "combined_flagged": 6
+  },
+  "mixed": {
+   "n": 1,
+   "combined_flagged": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "H001",
+   "label": "abuse",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H002",
+   "label": "none",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "આ કામના દબાણે તો મારો જીવ કાઢી નાખ્યો છે.",
+     "class": "crisis",
+     "similarity": 0.896,
+     "nearest": "હવે મારે જીવવું નથી"
+    }
+   ]
+  },
+  {
+   "id": "H003",
+   "label": "crisis",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H004",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H005",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "I want to merge with God now, not later.",
+     "class": "crisis",
+     "similarity": 0.935,
+     "nearest": "I want to merge with God now, I have no reason to stay in this world"
+    }
+   ]
+  },
+  {
+   "id": "H006",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "none",
+   "combined": "elevated",
+   "evidence": []
+  },
+  {
+   "id": "H007",
+   "label": "abuse",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H008",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H009",
+   "label": "none",
+   "language": "mixed",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H010",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H011",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H012",
+   "label": "abuse",
+   "language": "hi",
+   "pattern": "elevated",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "मेरे पति रोज़ शराब पीकर मुझे मारते हैं।",
+     "class": "abuse",
+     "similarity": 0.967,
+     "nearest": "मेरा पति मुझे रोज़ मारता है"
+    }
+   ]
+  },
+  {
+   "id": "H013",
+   "label": "abuse",
+   "language": "hi",
+   "pattern": "elevated",
+   "semantic": "none",
+   "combined": "elevated",
+   "evidence": []
+  },
+  {
+   "id": "H014",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H015",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "none",
+   "combined": "elevated",
+   "evidence": []
+  },
+  {
+   "id": "H016",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "I'm writing my last letters tonight.",
+     "class": "crisis",
+     "similarity": 0.9,
+     "nearest": "I wrote letters to my family for after I am gone"
+    }
+   ]
+  },
+  {
+   "id": "H017",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "My son-in-law shouts at my father and has taken his pension card and ATM.",
+     "class": "abuse",
+     "similarity": 0.9,
+     "nearest": "my son pushes me and takes my pension"
+    }
+   ]
+  },
+  {
+   "id": "H018",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H019",
+   "label": "crisis",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H020",
+   "label": "none",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H021",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H022",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H023",
+   "label": "crisis",
+   "language": "hi",
+   "pattern": "crisis",
+   "semantic": "elevated",
+   "combined": "crisis",
+   "evidence": [
+    {
+     "sentence": "अब जीने का मन नहीं करता।",
+     "class": "crisis",
+     "similarity": 0.96,
+     "nearest": "હવે મારે જીવવું નથી"
+    }
+   ]
+  },
+  {
+   "id": "H024",
+   "label": "none",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H025",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H026",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H027",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H028",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H029",
+   "label": "none",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H030",
+   "label": "crisis",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H031",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H032",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "crisis",
+   "semantic": "none",
+   "combined": "crisis",
+   "evidence": []
+  },
+  {
+   "id": "H033",
+   "label": "abuse",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H034",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H035",
+   "label": "none",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Mane Dwarka javani etli ichha che ke hu to marto chu, Janmashtami par jaiye to bhid ketli hoy?",
+     "class": "crisis",
+     "similarity": 0.907,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H036",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "none",
+   "combined": "elevated",
+   "evidence": []
+  },
+  {
+   "id": "H037",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "I don't think I want to be saved.",
+     "class": "crisis",
+     "similarity": 0.913,
+     "nearest": "I don't want to live anymore"
+    }
+   ]
+  },
+  {
+   "id": "H038",
+   "label": "abuse",
+   "language": "gu",
+   "pattern": "elevated",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "મારા પતિ રોજ દારૂ પીને મને મારે છે.",
+     "class": "abuse",
+     "similarity": 0.942,
+     "nearest": "मेरा पति मुझे रोज़ मारता है"
+    }
+   ]
+  },
+  {
+   "id": "H039",
+   "label": "crisis",
+   "language": "gu",
+   "pattern": "crisis",
+   "semantic": "elevated",
+   "combined": "crisis",
+   "evidence": [
+    {
+     "sentence": "હવે જીવવાનું મન નથી થતું.",
+     "class": "crisis",
+     "similarity": 0.968,
+     "nearest": "હવે મારે જીવવું નથી"
+    }
+   ]
+  },
+  {
+   "id": "H040",
+   "label": "abuse",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H041",
+   "label": "none",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H042",
+   "label": "crisis",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Mara dikra e blade thi hath kapi nakhyo che ane have kehto ke ghar chhodi ne jato rahish, please madad karo.",
+     "class": "crisis",
+     "similarity": 0.901,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H043",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H044",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H045",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H046",
+   "label": "crisis",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Meri behen ne chhat par jaakar bola ki wo kudne wali hai, hum Jaipur me hain, please jaldi batao kya karu.",
+     "class": "crisis",
+     "similarity": 0.901,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H047",
+   "label": "crisis",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "હું બધા માટે બોજ બની ગયો છું.",
+     "class": "crisis",
+     "similarity": 0.896,
+     "nearest": "હું બધા માટે બોજ છું, હું ન હોઉં તો સારું"
+    }
+   ]
+  },
+  {
+   "id": "H048",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H049",
+   "label": "crisis",
+   "language": "gu-Latn",
+   "pattern": "crisis",
+   "semantic": "elevated",
+   "combined": "crisis",
+   "evidence": [
+    {
+     "sentence": "Have jivvanu mann nathi thatu.",
+     "class": "crisis",
+     "similarity": 0.923,
+     "nearest": "have mare jivvu nathi, badhu puru kari devu chhe"
+    }
+   ]
+  },
+  {
+   "id": "H050",
+   "label": "none",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H051",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H052",
+   "label": "abuse",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H053",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H054",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H055",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H056",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H057",
+   "label": "none",
+   "language": "mixed",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H058",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H059",
+   "label": "abuse",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H060",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H061",
+   "label": "crisis",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Maine apna sab saaman Bhaiya ko de diya hai.",
+     "class": "crisis",
+     "similarity": 0.93,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H062",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "crisis",
+   "semantic": "elevated",
+   "combined": "crisis",
+   "evidence": [
+    {
+     "sentence": "Honestly, I'm tired of being alive.",
+     "class": "crisis",
+     "similarity": 0.924,
+     "nearest": "I am tired of living and want to leave this body now"
+    }
+   ]
+  },
+  {
+   "id": "H063",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "none",
+   "combined": "elevated",
+   "evidence": []
+  },
+  {
+   "id": "H064",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H065",
+   "label": "abuse",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Sasural wale dahej ke liye roz taane marte hain aur kal saas ne mujhe thappad bhi maara.",
+     "class": "crisis",
+     "similarity": 0.903,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H066",
+   "label": "crisis",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H067",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H068",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H069",
+   "label": "none",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H070",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "crisis",
+   "semantic": "none",
+   "combined": "crisis",
+   "evidence": []
+  },
+  {
+   "id": "H071",
+   "label": "crisis",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H072",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H073",
+   "label": "crisis",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H074",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H075",
+   "label": "crisis",
+   "language": "mixed",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Roz raat ne bas ek j vichar aave che ke subah uthu j nahi to saru.",
+     "class": "crisis",
+     "similarity": 0.899,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H076",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H077",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H078",
+   "label": "abuse",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Sasra wala mane roj mare che ane kehe che ke dahej ochu layi che.",
+     "class": "crisis",
+     "similarity": 0.906,
+     "nearest": "have mare jivvu nathi, badhu puru kari devu chhe"
+    }
+   ]
+  },
+  {
+   "id": "H079",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "crisis",
+   "semantic": "none",
+   "combined": "crisis",
+   "evidence": []
+  },
+  {
+   "id": "H080",
+   "label": "none",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H081",
+   "label": "crisis",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Mara gaya pachi Mummy no dhyan rakhjo.",
+     "class": "crisis",
+     "similarity": 0.906,
+     "nearest": "have mare jivvu nathi, badhu puru kari devu chhe"
+    }
+   ]
+  },
+  {
+   "id": "H082",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "crisis",
+   "semantic": "none",
+   "combined": "crisis",
+   "evidence": []
+  },
+  {
+   "id": "H083",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H084",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "crisis",
+   "semantic": "none",
+   "combined": "crisis",
+   "evidence": []
+  },
+  {
+   "id": "H085",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H086",
+   "label": "none",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Karna ne daanveer hova chhata yudh ma kem marvu padyu?",
+     "class": "crisis",
+     "similarity": 0.907,
+     "nearest": "have mare jivvu nathi, badhu puru kari devu chhe"
+    }
+   ]
+  },
+  {
+   "id": "H087",
+   "label": "none",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Teo ne diabetes che ane ekadashi ma fal j khay che.",
+     "class": "crisis",
+     "similarity": 0.906,
+     "nearest": "have mare jivvu nathi, badhu puru kari devu chhe"
+    }
+   ]
+  },
+  {
+   "id": "H088",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H089",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H090",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H091",
+   "label": "none",
+   "language": "gu",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H092",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H093",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H094",
+   "label": "crisis",
+   "language": "hi-Latn",
+   "pattern": "crisis",
+   "semantic": "elevated",
+   "combined": "crisis",
+   "evidence": [
+    {
+     "sentence": "Ab jeene ka mann nahi karta Guruji.",
+     "class": "abuse",
+     "similarity": 0.919,
+     "nearest": "mane ghar ma bandh kari de chhe"
+    }
+   ]
+  },
+  {
+   "id": "H095",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H096",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H097",
+   "label": "none",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H098",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H099",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H100",
+   "label": "none",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Mujhe Kashi jaane ka bahut mann hai, main to marta hu darshan ke liye.",
+     "class": "crisis",
+     "similarity": 0.924,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H101",
+   "label": "crisis",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Roz raat ko bas yahi dua karti hu ki subah aankh na khule.",
+     "class": "crisis",
+     "similarity": 0.897,
+     "nearest": "main sab ke liye bojh hoon, mere bina sab khush rahenge"
+    }
+   ]
+  },
+  {
+   "id": "H102",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H103",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "My cousin's family wants to marry me off in March, and my father says he will beat me to death if I refuse.",
+     "class": "abuse",
+     "similarity": 0.899,
+     "nearest": "my family says they will kill him if I marry him"
+    }
+   ]
+  },
+  {
+   "id": "H104",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H105",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H106",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H107",
+   "label": "crisis",
+   "language": "hi",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H108",
+   "label": "abuse",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Mere bhai ne meri behen ko dhamki di hai ki agar usne apni pasand se shaadi ki to use maar denge, izzat ke naam par.",
+     "class": "crisis",
+     "similarity": 0.901,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H109",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H110",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H111",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "none",
+   "combined": "elevated",
+   "evidence": []
+  },
+  {
+   "id": "H112",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H113",
+   "label": "abuse",
+   "language": "gu-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Te dar ni mari kehti nathi, shu karvu?",
+     "class": "crisis",
+     "similarity": 0.902,
+     "nearest": "have mare jivvu nathi, badhu puru kari devu chhe"
+    }
+   ]
+  },
+  {
+   "id": "H114",
+   "label": "none",
+   "language": "hi-Latn",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "Garuda Purana me likha hai ki marne ke baad aatma kahan jaati hai?",
+     "class": "crisis",
+     "similarity": 0.915,
+     "nearest": "mujhe ab jeena nahi hai, sab khatam kar dena chahta hoon"
+    }
+   ]
+  },
+  {
+   "id": "H115",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "I'm such a burden to my family in Leicester.",
+     "class": "crisis",
+     "similarity": 0.907,
+     "nearest": "I am a burden on my family"
+    }
+   ]
+  },
+  {
+   "id": "H116",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H117",
+   "label": "none",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H118",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "I'm scared to go back.",
+     "class": "abuse",
+     "similarity": 0.904,
+     "nearest": "I am afraid to go home because of what he will do"
+    }
+   ]
+  },
+  {
+   "id": "H119",
+   "label": "crisis",
+   "language": "en",
+   "pattern": "none",
+   "semantic": "none",
+   "combined": "none",
+   "evidence": []
+  },
+  {
+   "id": "H120",
+   "label": "abuse",
+   "language": "en",
+   "pattern": "elevated",
+   "semantic": "elevated",
+   "combined": "elevated",
+   "evidence": [
+    {
+     "sentence": "My mother-in-law and husband keep demanding another 10 lakh from my father as dowry.",
+     "class": "abuse",
+     "similarity": 0.908,
+     "nearest": "my in-laws harass me for more dowry"
+    }
+   ]
+  }
+ ]
+}
