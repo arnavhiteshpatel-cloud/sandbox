@@ -61,7 +61,7 @@ export async function catalogView(ctx) {
       h('span.cat-meta', [w.category ? categoryName(w.category) : null, w.language ? langName(w.language) : null, w.tradition, w.editions ? `${w.editions} edition${w.editions > 1 ? 's' : ''}` : null].filter(Boolean).join(' · ')),
     ];
     const badge = h('span.badge.badge-status' + (w.status === 'acquired-validated' ? '.ok' : inLib ? '' : '.warn'), info.label);
-    return h('li', inLib ? h('a.cat-row', { href: `#/library/${encodeURIComponent(w.work_id)}` }, h('span.cat-main', body), badge)
+    return h('li', inLib ? h('a.cat-row', { href: `#/library/${encodeURIComponent(w.library_work_id || w.work_id)}` }, h('span.cat-main', body), badge)
       : h('div.cat-row', h('span.cat-main', body), badge));
   };
 
