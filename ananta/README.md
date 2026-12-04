@@ -2,15 +2,19 @@
 
 A private scripture library and reflective companion grounded in the sacred literature of Sanātana Dharma. It
 runs entirely on your Mac and works on your iPhone over your home network. Nothing you write leaves your
-computer.
+computer, unless you choose to turn on the optional external model described below.
 
 - **Talk it through.** Describe what you are facing, in text or by voice. Ananta first works out what is actually
   going on, then looks for relevant passages in the Gītā, the Upaniṣads, the epics, the Purāṇas, the
   philosophical schools and devotional poetry. It replies with specific, honest guidance and numbered sources you
   can open and check.
-- **Every quotation is checked.** Before you see a reply, a deterministic checker confirms each quotation against
-  the source text, catches verses that do not exist, and corrects speaker misattribution (for example, Arjuna's
-  words presented as Kṛṣṇa's). Anything it cannot verify is labelled. "How this was checked" shows the report.
+- **Quotations are checked.** Before a reply is marked final, a deterministic checker (code, not the AI model)
+  confirms that each quotation of three or more words appears word for word in the source it cites. Quotations
+  that fail lose their quotation marks and source number and are labelled. It flags verse references that do not
+  exist and labels references to works the library does not hold. It catches speaker misattribution, such as
+  Arjuna's words presented as Kṛṣṇa's (speaker data covers the Bhagavad Gītā only, so far). "How this was checked"
+  shows the report. While a reply is still being written it is a draft, and it is marked as unchecked if it never
+  completes.
 - **A real library.** Read original texts alongside translations and classical commentaries. Search in English,
   Devanagari or any romanization ("uttishthata", "उत्तिष्ठत" and "uttiṣṭhata" all work). Bookmark, take notes,
   keep a private journal.
@@ -22,11 +26,18 @@ computer.
 
 1. Download this folder: on GitHub choose **Code › Download ZIP**, then unzip it. Put the folder somewhere
    permanent, such as your Documents folder, because the app runs from it.
-2. Open the folder and **right-click › Open** on **Install Ananta.command**. The first time, macOS asks you to
-   confirm because the file was downloaded; choose **Open**.
+2. Open the folder and double-click **Install Ananta.command**. macOS blocks it the first time because it was
+   downloaded from the internet and is not from the App Store:
+   - **macOS 15 (Sequoia) or later:** click **Done**, then open **System Settings › Privacy & Security**, scroll
+     down to the message about "Install Ananta.command", click **Open Anyway** and confirm with your password.
+   - **macOS 13–14:** right-click the file, choose **Open**, then choose **Open** again.
 3. Wait. The installer downloads free components (Python tools, the Ollama AI runtime, a language model sized to
    your Mac's memory, speech models) and prepares the library. The first run takes roughly 15–60 minutes,
    depending on your internet connection. When it finishes, Ananta opens in your browser.
+4. In the background, the installer then downloads the texts that are free to read but may not be redistributed
+   (GRETIL, the Digital Corpus of Sanskrit, Project Madurai, and the Gītā dataset) directly from their publishers.
+   Two of these need Apple's command-line tools: if the installer says so, run `xcode-select --install` in
+   Terminal and open the installer again. Ananta works without them, with a smaller library.
 
 Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type "Ananta"), or in Safari choose
 **File › Add to Dock**.
@@ -53,8 +64,8 @@ Only devices you pair this way can connect. The Mac must be awake and on the sam
 ## Choosing the language model
 
 Ananta picks a model that fits your Mac's memory (see `config/model_tiers.json`). Larger models give noticeably
-better conversations: read `eval/results/REPORT.md` for measured results and limits. You can change the model in
-Settings.
+better conversations: read `docs/AI_REPORT.md` §5 and `eval/results/` for what was measured, and its limits. You
+can change the model in Settings.
 
 An external model (Anthropic Claude) is optional and **off by default**. If you turn it on, your conversation and
 the retrieved passages are sent to that provider. This requires your own API key and explicit consent, and may
@@ -64,7 +75,10 @@ cost money. The fully local mode keeps working regardless.
 
 `catalog/` holds the master bibliographic catalog. Each work records whether its text is in the library, partial,
 or not yet acquired. Every edition records its source, licence, rights class and validation status. See
-`docs/research/SOURCES_AND_LICENSING.md`. Texts still under copyright are not included.
+`docs/research/SOURCES_AND_LICENSING.md`. The texts bundled in `corpus/` (listed with their licences in
+`corpus/SOURCES.md`) are public domain or openly licensed. Modern translations still under copyright are neither
+bundled nor downloaded. Two older modern Gītā translations (Sivananda, Purohit Swami) that may be public domain in
+India are downloaded only if you ask for them (`ananta fetch-texts --include-modern`).
 
 ## For maintainers
 
@@ -72,8 +86,9 @@ or not yet acquired. Every edition records its source, licence, rights class and
 - Data format and how to add texts: `docs/DATA_SPEC.md`
 - Maintenance and troubleshooting: `docs/MAINTENANCE.md`
 - Evaluation: `eval/` (scenarios, rubric, benchmark runner, retrieval evaluation, results)
-- Command-line tool: `.venv/bin/python -m ananta.cli --help`. The commands are `doctor`, `setup`, `build`,
-  `embed`, `serve`, `model`, `cert`, `service` and `voice-setup`.
+- Independent audit and the fixes made since: `docs/AUDIT.md`
+- Command-line tool: `.venv/bin/python -m ananta.cli --help`. The commands include `doctor`, `setup`, `build`,
+  `embed`, `serve`, `model`, `cert`, `service`, `voice-setup`, `fetch-texts` and `corpus-export`.
 - Tests: `PYTHONPATH=. .venv/bin/python -m pytest -q tests`
 
 Code is MIT-licensed. Texts carry their own licences, recorded in each edition's `meta.json`.

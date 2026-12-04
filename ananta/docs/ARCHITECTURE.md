@@ -72,8 +72,12 @@ user explicitly turns on the optional external model.
 
 ## The guidance pipeline
 
-1. **Safety screen** (deterministic regex, English + Hindi/Gujarati terms) runs before any model call; crisis
-   resources (by region) are attached to the reply regardless of what the model writes.
+1. **Safety screen** — deterministic patterns in English, Hindi (Devanagari and romanized) and Gujarati (script and
+   romanized), with script-aware word boundaries, run before any model call. `crisis` (suicide, self-harm, a child
+   at risk) and `elevated` (abuse, violence) both attach helplines by region to the reply, whatever the model
+   writes, and the model's own risk rating can only raise the level. If UNDERSTAND fails, risk is recorded as
+   "unknown", never "none". The lexicons have not been reviewed by a crisis-line professional; that review is
+   still needed (see `docs/AUDIT.md`).
 2. **UNDERSTAND** — the model turns the conversation into a structured *case file* (JSON schema): facts, people,
    feelings, underlying question, values in tension, options, blind spots, need, risk, whether to ask first, and
    4–6 search queries (plain-language, conceptual, narrative). Small models reason far better about a person when
@@ -91,11 +95,18 @@ user explicitly turns on the optional external model.
    revision.
 6. **VERIFY** — deterministic and always on:
    * markers that point to no source are removed;
-   * every quotation of ≥4 words must match a provided source verbatim (case/punctuation-insensitive, ellipses
-     allowed); otherwise the quote marks are removed and it is labelled "(paraphrase)";
-   * speaker attributions ("Krishna says …") are checked against the cited passage's speaker and corrected;
-   * scripture references in prose are resolved: non-existent ones are flagged in the text, real ones not among
-     the sources are attached as cards so the reader can check them.
+   * every quotation of three or more words (straight or curly double quotes, curly single quotes, guillemets,
+     Markdown blockquotes) must occur word for word in the source its marker cites: case and punctuation are
+     ignored, word boundaries are not, ellipsis fragments must all come from that one source and in order, and
+     Indic text keeps its vowel signs. Words found in a different source get their marker re-pointed. Words found
+     nowhere lose their quotation marks and their marker and are labelled "(wording not found in the sources)".
+     The person's own words may be quoted back to them;
+   * speaker attributions ("Krishna says …", "As Krishna puts it", "According to Krishna") are bound to their own
+     clause's marker or quotation and checked against that passage's speakers; commentary quoted as the verse
+     speaker's words is flagged. Speaker data exists only for the Bhagavad Gītā;
+   * scripture references in prose ("Gita 2.47", "BG II.47", "Gita 2.47, 3.19", "Bhagavad Gita, chapter 2, verse
+     47") are resolved: non-existent ones are flagged, references to scripture-like titles the library does not hold
+     are labelled "not verified", and real ones not among the sources are attached as cards.
    The verification report is stored with the message and shown in the UI ("how this was checked").
 
 The language model is treated as an explainer working from retrieved text, never as an authority on what
@@ -119,11 +130,14 @@ the fully local mode is unaffected. See `docs/research/MODELS_AND_VOICE.md` and 
 
 ## Texts and licences
 
-The app bundles only editions whose terms allow redistribution (`corpus/`, rights class `redistributable`).
-Collections licensed for personal use only — GRETIL (CC BY-NC-SA), the Digital Corpus of Sanskrit, Project
-Madurai, the gita/gita dataset — are downloaded by the installer from their publishers onto the user's own Mac
-(`ananta fetch-texts`), so the app works fully with the bundled texts and gains Sanskrit originals, classical
-commentaries and Tamil texts once that step finishes. Restricted material is never ingested by default.
+The app bundles only editions whose terms allow redistribution (`corpus/`, rights class `redistributable`; each
+edition's licence and attribution is listed in `corpus/SOURCES.md`). That includes the Sanskrit Gītā and its
+classical Sanskrit commentaries, which the publisher's own licence (IIT Kanpur Heritage, HCAL Tier A) leaves free
+of any permission. Collections licensed for personal use only (GRETIL under CC BY-NC-SA, the Digital Corpus of
+Sanskrit, Project Madurai) are downloaded by the installer from their publishers onto the user's own Mac
+(`ananta fetch-texts`). So the app works with the bundled texts and gains more Sanskrit originals and Tamil texts
+once that step finishes. Modern translations under copyright are never ingested by default. Sivananda's and
+Purohit Swami's Gītā translations, which may be public domain in India, need `fetch-texts --include-modern`.
 
 ## Extending the corpus
 
