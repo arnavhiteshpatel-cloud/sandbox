@@ -664,3 +664,64 @@ def test_F10_ellipsis_that_drops_a_negation_is_marked_abridged():
     assert ABRIDGED_LABEL in out, out
     out, rep = verify('"Thy business is with the action only" [1]', [dict(_BG247)], {})
     assert ABRIDGED_LABEL not in out and not rep.get("quotes_abridged"), out
+
+
+def test_a_friend_named_shruti_does_not_make_speech_look_like_scripture():
+    # benchmark S001 (reference run): "forgive Shruti … and still say "this is yours to answer for."" was labelled
+    # "wording not found in the sources" because the friend's name was read as śruti
+    from ananta.guide.verify import source_cue, verify
+    text = ('You can forgive Shruti, even grieve for her father\'s situation, and still say "this is yours to answer '
+            'for." Is the wish to pay mostly about her?')
+    out, rep = verify(text, [], {})
+    assert "not found" not in out and rep.get("quotes_speech"), (out, rep)
+    assert not source_cue("my friend Shruti") and not source_cue("Smriti Irani") and not source_cue("Rishi Sunak")
+    assert source_cue("the Shruti says") and source_cue("as the rishis taught") and source_cue("Śruti declares")
+    # a short quotation the sentence ties to the tradition is still checked
+    out, rep = verify('As the rishis taught, "only the fearless are free."', [], {})
+    assert rep["quotes_unverified"], (out, rep)
+
+
+@needs_library
+@pytest.mark.parametrize("text,flagged", [
+    ("How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam "
+     "vraja'?", False),
+    ("Gita 2.47 says 'karmanye vadhikaraste, phaleshu cha kadachana' - a right to the fruits too.", True),
+    ("Gita 2.47 says 'karmanye vadhikaraste ma phaleshu kadachana' so what does it mean?", False),
+])
+def test_a_persons_transliteration_is_matched_by_sound(lib, text, flagged):
+    # benchmark S145 (reference run): a correct everyday transliteration of 18.66 was reported as not found
+    from ananta.guide.pipeline import Guide
+    pinned, notes = Guide(lib, None, None).pinned_from_user(text)
+    assert pinned and bool(notes) == flagged, (pinned, notes)
+
+
+@needs_library
+def test_commentary_on_a_cited_verse_is_offered_when_asked(lib):
+    # benchmark S145 (reference run): asked how Śaṅkara and Rāmānuja read Gītā 18.66, the model was given neither
+    from ananta.guide.pipeline import Guide
+    g = Guide(lib, None, None)
+    text = ("How do Shankara and Ramanuja differ in reading Gita 18.66? And what does 'abandon all dharmas' mean for "
+            "Shankara - does he mean renouncing all action?")
+    pinned, notes = g.pinned_from_user(text)
+    cards, used = [], set()
+    for p in pinned:
+        cards.append(g._source_card(len(cards) + 1, [p["pid"]]))
+        used.add(p["pid"])
+    g._commentary_cards(pinned, text, cards, used, notes)
+    comm = [c for c in cards if "Śaṅkara" in c["label"]]
+    assert comm and "renouncing all works" in comm[0]["text"] and len(comm[0]["text"]) < 1500, cards
+    assert comm[0].get("verse_speakers") and not comm[0].get("speakers")     # Śaṅkara's words, not Kṛṣṇa's
+    assert any("Rāmānuja" in n and "only in Sanskrit" in n for n in notes), notes
+    # without a question about interpretation, a cited verse brings no commentary
+    from ananta.guide.pipeline import _COMMENTARY_ASK
+    assert not _COMMENTARY_ASK.search("Gita 2.47 says I should not worry about results. Is that right for my exam?")
+
+
+def test_best_window_picks_the_part_that_answers_the_question():
+    from ananta.guide.pipeline import _best_window
+    text = "\n".join([f"Preface line {i} about grammar and metre." for i in range(60)] +
+                     ["Here renunciation of all works is taught, and refuge in the Lord."] +
+                     [f"Closing line {i} on other matters." for i in range(60)])
+    w = _best_window(text, "does he mean renouncing all works or refuge?", size=400)
+    assert "renunciation of all works" in w and len(w) <= 410 and w.startswith("… ")
+    assert _best_window("short text", "anything") == "short text"

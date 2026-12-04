@@ -29,10 +29,48 @@ from ..textutil import detect_script
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resources_for, screen
-from .verify import _SCRIPTURE_VOICE, _SOURCE_CUE, _qtext, iter_quotes, quote_in, verify
+from .verify import _SCRIPTURE_VOICE, _qtext, iter_quotes, phonetic_in, quote_in, source_cue, verify
 
 CONCEPT_VERSE_FLOOR = 0.81     # chosen on the scenario set: eval/results/retrieval_pipeline.json
 _INDIC_OR_IAST = re.compile("[\u0900-\u0DFF]|[āīūṛṝḷṅñṭḍṇśṣḥṃĀĪŪṚṢŚ]")
+# classical commentators whose commentaries the library holds verse by verse (edition id ".cm.<lang>.<slug>")
+_COMMENTATORS = [
+    ("shankara", "Śaṅkara", r"[sś][aā][nṅ]kar|shankar"), ("ramanuja", "Rāmānuja", r"r[aā]m[aā]nuj"),
+    ("madhva", "Madhva", r"\bmadhv"), ("abhinavagupta", "Abhinavagupta", r"abhinava"),
+    ("sridhara", "Śrīdhara", r"[sś]h?r[iī]dhar"), ("madhusudana", "Madhusūdana Sarasvatī", r"madhus[uū]dana?\s+saras"),
+    ("vallabha", "Vallabha", r"vallabh"), ("vedanta-desika", "Vedānta Deśika", r"de[sś]h?ika"),
+    ("jayatirtha", "Jayatīrtha", r"jayat[iī]rth"), ("nilakantha", "Nīlakaṇṭha", r"n[iī]laka[nṇ][tṭ]h"),
+    ("anandagiri", "Ānandagiri", r"[aā]nandagiri"), ("purushottama", "Puruṣottama", r"puru[sṣ]h?ottam"),
+    ("dhanapati", "Dhanapati", r"dhanapati"),
+]
+_COMMENTARY_ASK = re.compile(r"(?i)commentar|bh[aā][sṣ]h?ya|interpret|\bgloss|exegesis|advaita|dvaita|"
+                             r"\bschools?\b|[aā]c[aā]rya|acharya|" + "|".join(rx for _, _, rx in _COMMENTATORS))
+_WIN_WORD = re.compile(r"[a-z]{4,}")
+_WIN_STOP = set("that this with from have they them their what when which would could should there these those "
+                "into about does said says your more also than then only such very been were will shall".split())
+
+
+def _best_window(text: str, query: str, size: int = 1300) -> str:
+    """The stretch of a long passage (a commentary on one verse can run to 30,000 characters) that shares the most
+    words with the question, cut at line breaks; the beginning when nothing matches."""
+    if len(text) <= size + 100:
+        return text
+    want = {w[:6] for w in _WIN_WORD.findall(query.lower()) if w not in _WIN_STOP}
+    lines = [ln for ln in text.split("\n") if ln.strip()]
+    best, best_score = None, -1
+    for i in range(len(lines)):
+        win, j = [], i
+        while j < len(lines) and len(" ".join(win)) + len(lines[j]) <= size:
+            win.append(lines[j])
+            j += 1
+        if not win:
+            win = [lines[i][:size]]
+        got = {w[:6] for w in _WIN_WORD.findall(" ".join(win).lower())}
+        score = len(want & got)
+        if score > best_score:
+            best, best_score = win, score
+    out = "\n".join(best or [text[:size]])
+    return ("… " if not text.startswith(out[:40]) else "") + out + (" …" if not text.rstrip().endswith(out[-40:]) else "")
 
 MAX_HISTORY_TURNS = 10
 
@@ -150,17 +188,30 @@ class Guide:
                 continue
             found = self.lib.search_passages(q, k=5)
             hit = [p for p in found if quote_in(q, [p["text"], p.get("translit") or ""])]   # the whole quotation
+            if not hit and re.search(r"[A-Za-z]", q):
+                # a transliteration in everyday spelling ("sarva-dharman parityajya mam ekam sharanam vraja") of a
+                # verse the person also cited, or that search found: matched by sound, as the reply checker does
+                sound = next((p for p in pinned + found if phonetic_in(q, self._sanskrit_of(p))), None)
+                if sound is not None and sound in pinned:
+                    continue                                  # the verse they cited, in their own spelling
+                if sound is not None:
+                    hit = [sound]
             at = text.find(q)
             near = text[max(0, at - 150):at + len(q) + 80] if at >= 0 else text
             if hit:
                 pinned.append(hit[0])
-            elif _SCRIPTURE_VOICE.search(near) or _SOURCE_CUE.search(near) or self.lib.find_references(near) \
+            elif _SCRIPTURE_VOICE.search(near) or source_cue(near) or self.lib.find_references(near) \
                     or _INDIC_OR_IAST.search(q):
                 # only a quotation the person ties to scripture is a citation to check; their father's
                 # "koi baat nahi" is not (found in the benchmark)
                 notes.append(f"The person quoted \"{q[:120]}\" — this wording was not found in the library. If they "
                              f"attribute it to scripture, say honestly that you could not verify it.")
         return pinned[:3], notes
+
+    def _sanskrit_of(self, p: dict) -> list[str]:
+        """The original-language text (script and transliteration) of a passage and of the verse it translates."""
+        rows = [p] + [x for x in self.lib.aligned(p["work_id"], p["ref"]) if x.get("pid") != p.get("pid")]
+        return [t for x in rows if x.get("lang") == "sa" for t in (x.get("text"), x.get("translit")) if t]
 
     def _source_card(self, n: int, pids: list[str], text: str | None = None) -> dict | None:
         ps = [self.lib.passage(pid) for pid in pids]
@@ -241,6 +292,44 @@ class Guide:
                     break
         return self._source_card(n, pids) if pids else None
 
+    def _commentary_cards(self, pinned: list[dict], question: str, cards: list[dict], used: set[str],
+                          user_notes: list[str], max_cards: int = 2) -> None:
+        """The person cited a verse and asks how it is read: add the English commentaries the library holds on that
+        verse (the part of each that bears on the question), and say which commentators the person named are
+        available only in Sanskrit, so the model neither invents their readings nor claims there are none (found in
+        the benchmark: asked how Śaṅkara and Rāmānuja read Gītā 18.66, the model was given neither)."""
+        named = [(slug, name) for slug, name, rx in _COMMENTATORS if re.search(rx, question, re.I)]
+        added = 0
+        for p in pinned:
+            rows = self.lib.by_ref(p["work_id"], p["ref"])
+            eds = {r["edition_id"]: self.lib.edition(r["edition_id"]) or {} for r in rows}
+            comm = [r for r in rows if (eds[r["edition_id"]].get("kind") or "").startswith("commentary")]
+            english = [r for r in comm if r.get("lang") == "en"]
+            for r in english:
+                pid = r.get("pid") or f"{r['edition_id']}:{r['ref']}"
+                if added >= max_cards or pid in used:
+                    continue
+                c = self._source_card(len(cards) + 1, [pid], text=_best_window(r["text"], question))
+                if c:
+                    cards.append(c)
+                    used.add(pid)
+                    added += 1
+            if not named:
+                continue
+            label = p.get("ref_label") or p["ref"]
+            in_english = {slug for slug, _ in named for r in english if f".{slug}" in r["edition_id"]}
+            sanskrit = [name for slug, name in named if slug not in in_english and
+                        any(f".cm.sa.{slug}" in r["edition_id"] for r in comm)]
+            missing = [name for slug, name in named if slug not in in_english and
+                       not any(f".{slug}" in r["edition_id"] for r in comm)]
+            if sanskrit:
+                user_notes.append(f"The library holds the commentary of {', '.join(sanskrit)} on {label} only in "
+                                  f"Sanskrit, untranslated. Do not translate, paraphrase or characterise it as if you "
+                                  f"had read it; tell the person it is in the library to read.")
+            if missing:
+                user_notes.append(f"The library has no commentary by {', '.join(missing)} on {label}. Do not state "
+                                  f"what it says; mark anything you add about it as unverified background.")
+
     def retrieve(self, analysis: dict, history: list[dict], opts: GuideOptions) -> tuple[list[dict], dict, list[str]]:
         user_text = history[-1]["content"]
         pinned, user_notes = self.pinned_from_user(user_text)
@@ -252,6 +341,9 @@ class Guide:
                 cards.append(c)
                 used.add(p["pid"])
         crisis_now = analysis.get("risk") == "crisis"
+        if pinned and not crisis_now and _COMMENTARY_ASK.search(user_text):
+            self._commentary_cards(pinned, user_text + " " + analysis.get("underlying_question", ""), cards, used,
+                                   user_notes)
         themes = analysis.get("themes", [])
         queries = [q for q in analysis.get("search_queries", []) if q][:6]
         blob = " ".join([analysis.get("summary", ""), analysis.get("underlying_question", "")] + queries)

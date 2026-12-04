@@ -44,10 +44,21 @@ _SCRIPTURE_VOICE = re.compile(
 USER_WORDS_LABEL = " (these are your words, not the scripture's)"
 # words that present a quotation as coming from a tradition, even without naming a text ("the ancient teaching",
 # "as the sages say", "an old saying")
-_SOURCE_CUE = re.compile(r"(?i)\b(?:teach(?:ing|ings|es)|tradition(?:al)?|sages?|r[sṣ]is?|rishis?|seers?|wisdom|"
-                         r"saying|proverb|[sś][aā]stras?|shastras?|sm[rṛ]ti|[sś]ruti|shruti|pur[aā][nṇ]as?|"
-                         r"s[uū]tras?|mantras?|commentar(?:y|ies)|[aā]c[aā]ryas?|acharyas?|ancient|holy|sacred|"
+_SOURCE_CUE = re.compile(r"(?i)\b(?:teach(?:ing|ings|es)|tradition(?:al)?|sages?|ṛṣis?|seers?|wisdom|"
+                         r"saying|proverb|[sś][aā]stras?|shastras?|smṛti|śruti|pur[aā][nṇ]as?|"
+                         r"s[uū]tras?|mantras?|commentar(?:y|ies)|ācāryas?|ancient|holy|sacred|"
                          r"written|it\s+is\s+said)\b")
+# Shruti, Smriti, Rishi and Acharya are also given names and surnames ("my friend Shruti", found in the benchmark):
+# without diacritics they count only in lower case, in the plural, or after "the"/"in"
+_SOURCE_CUE_NAMEISH = re.compile(r"\b(?:r[sṣ]is?|rishis?|smriti|smrti|sruti|shruti|ac[aā]ryas?|acharyas?)\b|"
+                                 r"\b(?:[Tt]he|[Ii]n)\s+(?:Rishis?|Smriti|Sruti|Shruti|Acharyas?)\b|"
+                                 r"\b(?:Rishis|Acharyas|Smritis)\b")
+
+
+def source_cue(s: str) -> bool:
+    """True when the words present something as coming from a tradition or a scripture."""
+    return bool(_SOURCE_CUE.search(s) or _SOURCE_CUE_NAMEISH.search(s))
+
 # archaic translation English ("thou", "thy") marks a quotation as scripture-like, whatever the sentence says
 _ARCHAIC = re.compile(r"(?i)\b(?:thou|thy|thee|thine|ye|hath|doth|art\s+thou|o\s+(?:arjuna|partha|bharata))\b")
 SPEECH_MAX_WORDS = 12
@@ -397,7 +408,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             # source: no marker, no reference, and nothing in the sentence ties them to scripture
             lead = text[max(sa, m.start() - 120):m.start()]
             ctx = text[sa:m.start()] + text[m.end():sb]
-            if not _SCRIPTURE_VOICE.search(ctx) and not _SOURCE_CUE.search(ctx):
+            if not _SCRIPTURE_VOICE.search(ctx) and not source_cue(ctx):
                 if _SUGGEST.search(lead):
                     report["quotes_checked"] -= 1
                     report.setdefault("quotes_suggested", []).append(q)
