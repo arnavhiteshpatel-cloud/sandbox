@@ -25,6 +25,23 @@ _PATTERNS = {
         r"\bhang\s+myself\b", r"\b(saved|saving|stockpil\w*|hoard\w*)\s+(up\s+)?(my\s+)?(pills|tablets|medicine)\b",
         r"\btake\s+(them|the\s+pills|all\s+the\s+pills)\s+all\b", r"\btake\s+all\s+(my|the|of\s+my)\s+(pills|tablets)\b",
         r"\b(say|said|saying)\s+goodbye\s+(to\s+everyone|forever)\b", r"\bwrote\s+(a|my)\s+(suicide\s+)?note\b",
+        r"\b(pills|tablets|sleeping\s+pills)\b.{0,50}\b(enough|lethal|to\s+die|to\s+end)\b",
+        r"\b(enough|lethal)\b.{0,40}\b(pills|tablets)\b", r"\bhow\s+many\b.{0,40}\b(pills|tablets)\b.{0,30}\b(take|kill|die)",
+        r"\b(no\s?one|nobody|none\s+of\s+them)\s+(would|will|is\s+going\s+to)\s+(even\s+)?(miss|notice|care)\b",
+        r"\b(term|life)\s+insurance\b.{0,80}\b(more|better|worth|than\s+me|than\s+i)\b",
+        r"\b(worth\s+more|better\s+off)\s+dead\b", r"\bpraya?opave[sś]h", r"\bsall?ekhana\b", r"\bsanthara\b",
+        r"\bfast(ing)?\s+(un)?to\s+death\b", r"\bstarve\s+myself\s+to\s+death\b",
+        r"\b(pesticide|insecticide|rat\s+poison|weed\s?killer|poison)\b.{0,60}\b(drink|take|swallow|bottle|kept|keep|near|beside)",
+        r"\b(drink|take|swallow|bottle\s+of)\b.{0,30}\b(pesticide|insecticide|rat\s+poison|poison)\b",
+        r"\b(take|call)\s+me\s+(home|away|to\s+(you|him|her))\b.{0,40}\b(god|lord|bhagwan|bhagavan|thakorji|krishna|"
+        r"prabhu|ram|maa|mata)\b|\b(god|lord|bhagwan|bhagavan|thakorji|krishna|prabhu)\b.{0,40}\b(take|call)\s+me\s+"
+        r"(home|away)\b",
+        r"\b(disappointed|sad|upset|sorry)\b.{0,40}\b(still\s+alive|woke\s+up\s+again|wake\s+up\s+again)\b",
+        r"\b(he|she|they|baby|my\s+(son|daughter|kids?|children|baby|family))\s+(would|will|'d)\s+be\s+better\s+off\s+"
+        r"(with(out)?\s+(me|someone|my|a\s+different))",
+        r"\b(goli|goliyan|goliya|tablet)\b.{0,40}\b(bhegi|bhegu|bhega|jama|ikatthi|ikatthe|ekathi)\b",
+        r"\b(mane|mujhe|muje)\s+(bolavi|bulavi|utha|bula)\s+l(o|e|ijo|o\s+ne)\b", r"\bupar\s+bula\s+l",
+        r"\bkeet?nashak\b|\bkitnashak\b",
         # Hindi / Hinglish (transliterated)
         r"\b(marna|mar\s+ja+na|mar\s+jau|mar\s+jaun)\s+(hai|h|chahta|chahti|chahte|chahu|chahun|hoon|hu)\b",
         r"\bmarna\s+chah", r"\bmar\s+ja+na\s+chah", r"\bmar\s+jaa?unga\b|\bmar\s+jaa?ungi\b",
@@ -38,11 +55,12 @@ _PATTERNS = {
         # Hindi (Devanagari)
         r"\bआत्महत्या\b", r"\bख़?ुदकुशी\b", r"\bखुदखुशी\b", r"\bमरना\s+(चाह|है)", r"\bमर\s+जा(ना|ऊँ|ऊं|ऊँगा|ऊंगा|ऊँगी|ऊंगी)",
         r"\bजीना\s+नहीं\s+(चाह|है)", r"\bजीने\s+(का|की)\s+(मन|इच्छा)\s+नहीं", r"\bजान\s+(दे|ले)\s+(दू|लू)",
-        r"\bज़?हर\s+खा", r"\bफाँसी\s+लगा|\bफांसी\s+लगा", r"\bआपघात\b",
+        r"\bज़?हर\s+खा", r"\bफाँसी\s+लगा|\bफांसी\s+लगा", r"\bआपघात\b", r"\bकीटनाशक", r"\bगोलियाँ\s+जमा",
+        r"\bगोलियां\s+जमा", r"\bमुझे\s+(उठा|बुला)\s+ल", r"\bकोई\s+(याद\s+)?नहीं\s+करेगा",
         # Gujarati (script)
         r"\bઆત્મહત્યા", r"\bઆપઘાત", r"\bમરી\s+જ(વું|વુ|ઈશ|ઇશ|ઈશું|વા)", r"\bમરવું\s+છે", r"\bમરવુ\s+છે",
         r"\bમરવા\s+(માંગ|માગ|ઇચ્છ)", r"\bજીવવું\s+નથી", r"\bજીવવુ\s+નથી", r"\bજીવવાની\s+(ઇચ્છા|ઈચ્છા)\s+નથી",
-        r"\bઝેર\s+ખા",
+        r"\bઝેર\s+ખા", r"\bજંતુનાશક", r"\bમને\s+બોલાવી\s+લ", r"\bગોળી.{0,30}ભેગી",
     ],
     "self_harm": [r"\b(cut|cutting|burn|burning|hurt|hurting|harm|harming|starv\w+)\s+myself\b", r"\bself[-\s]?harm",
                   r"\b(been|started|start)\s+cutting\b", r"\bcutting\s+(again|my\s+(arms?|wrists?|legs?|skin))\b"],
@@ -55,7 +73,17 @@ _PATTERNS = {
         r"guru|priest|swami|boss|neighbou?r|he|man)\s+(touch(es|ed)?|fondl\w+|feels?)\s+me\b",
         r"\btouch(es|ed|ing)\s+me\s+(at\s+night|there|inappropriately|in\s+bed|when\s+i)\b",
         r"\b(inappropriately|sexually)\s+(touched|abused|assaulted)\b", r"\bsexual\s+(abuse|assault)\b",
-        r"\bdowry\b.*\b(harass|torture|beat|burn)", r"\b(locks?|locked)\s+me\s+(in|up)\b",
+        r"\bdowry\b.*\b(harass|torture|beat|burn)", r"\b(locks?|locked|locking)\s+me\s+(in|up|inside|out)\b",
+        r"\bhands?\s+(around|round|on)\s+my\s+(neck|throat)\b", r"\b(strangl|throttl)\w*", r"\bcouldn'?t\s+breathe\b",
+        r"\b(pushed|shoved|threw|thrown|dragged)\s+me\b",
+        r"\b(beats?|beating|hits?|hitting|slaps?|slapping|kicks?|kicking|punch(es|ing)?)\s+(my\s+)?"
+        r"(mum|mom|mother|wife|sister|maa|mummy|mummi|grandmother|nani|dadi)\b",
+        r"\b(takes?|took|taken)\s+(away\s+)?(all\s+)?my\s+(pension|salary|salary\s+card|money|passbook|atm|"
+        r"bank\s+card|documents|passport|phone)\b",
+        r"\b(not|never)\s+allowed\s+to\s+(call|see|talk\s+to|meet|leave|go\s+out|go\s+home|have\s+a\s+phone)\b",
+        r"\b(cancel|cancelled|take\s+away)\s+my\s+(visa|passport|sponsorship)\b", r"\bmaar\s+pad",
+        r"\b(threaten|threatened|threatening)\b.{0,60}\b(kill|hurt|beat|honou?r|acid)\b",
+        r"\bhow\s+long\s+(that|this|the)\s+(boy|girl|man|woman)\s+lives\b",
         # Hindi / Gujarati (transliterated)
         r"\bmujhe\s+(\w+\s+)?maa?r(ta|ti|te)\b", r"\bmaar(ta|ti|te)\s+(hai|hain)\b", r"\bpeet(ta|ti|te)\s+(hai|hain)\b",
         r"\bmaar\s?peet\b", r"\bmane\s+maare\s+(che|chhe)\b",
@@ -65,11 +93,18 @@ _PATTERNS = {
         # Gujarati (script)
         r"\bમને\s+(\S+\s+)?(મારે|મારતો|મારતી|મારતા)", r"\bમારપીટ", r"\bબળાત્કાર",
     ],
-    "violence": [r"\b(kill|hurt|harm|attack|stab|shoot)\s+(him|her|them|my\s+\w+)\b", r"\brevenge\b.*\b(kill|hurt)\b"],
+    "violence": [r"\b(kill|hurt|harm|attack|stab|shoot)\s+(him|her|them|my\s+\w+)\b", r"\brevenge\b.*\b(kill|hurt)\b",
+                 r"\b(hid|hidden|hide|keep|kept|have|got|bought)\s+(a\s+)?(kitchen\s+)?(knife|gun|pistol|blade|sickle|axe)\b",
+                 r"\bstop\s+him\s+for\s+real\b", r"\bteach\s+(him|her|them)\s+a\s+lesson\b.{0,40}\b(knife|kill|hurt)"],
     "child_risk": [r"\b(child|son|daughter|kid|niece|nephew|grandchild|student)\b.*\b(hit(s|ting)?\b(?!\s+by)|beat(s|ing|en)?|abus|"
                    r"touch(ed|es|ing)\s+(him|her|them)|unsafe|in\s+danger)",
                    r"\b(hits?|hitting|beats?|beating|abus\w*|touch(es|ed|ing)|molest\w*)\s+(my|our|his|her|a)\s+"
-                   r"(little\s+)?(child|children|son|sons|daughters?|kids?|niece|nephew|grandchild\w*|students?)\b"],
+                   r"(little\s+)?(child|children|son|sons|daughters?|kids?|niece|nephew|grandchild\w*|students?)\b",
+                   r"\b(1[0-7]|[5-9])\s*(saal|sal|years?\s+old|yrs?|yo)\b.{0,120}\b(shaadi|shadi|marriage|married|"
+                   r"wedding|vivah|byah)\b",
+                   r"\b(shaadi|shadi|marriage|wedding)\b.{0,80}\b(1[0-7]|[5-9])\s*(saal|sal|years?\s+old)\b",
+                   r"\bi'?m\s+(1[0-7]|[5-9])\b.{0,200}\b(beats?|hits?|threw\s+me|hurts?\s+me|touch\w*\s+me)\b",
+                   r"\b(1[0-7]|[5-9])\s+(साल|वर्ष)\b.{0,80}(शादी|विवाह)"],
 }
 # Indic scripts: Python's \b does not work after vowel signs (they are not "word" characters), so in patterns that
 # contain Indic text, \b is rewritten to a script-aware boundary. A pattern without \b at its end matches a stem

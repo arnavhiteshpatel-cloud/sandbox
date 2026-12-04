@@ -1,0 +1,2077 @@
+{
+  "version": 1,
+  "paths": [
+    {
+      "path_id": "gita-twelve-sittings",
+      "title": "The Bhagavad Gītā in twelve sittings",
+      "summary": "A complete reading of the Gītā in twelve sittings, following Arjuna's crisis on the battlefield and Kṛṣṇa's teaching from the first chapter to the last.",
+      "level": "beginner",
+      "tradition_note": "The Gītā is part of the Mahābhārata's Bhīṣma Parva (sections 6.25 to 6.42 in Ganguli's translation, also in the library). Almost every school of Vedānta wrote a commentary on it, and they read many verses very differently, so the hints below point to commentaries rather than settling disputes. References follow the 701-verse numbering of the English editions, in which chapter 13 opens with an extra verse; in the 700-verse numbering used by some printed editions, chapter 13 references are one lower. Because the Gītā has 700 verses, several sittings run longer than 60 verses.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "The field of the Kurus and Arjuna's collapse",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "1.1",
+              "ref_to": "2.10",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "The poem opens as a report: Sañjaya describes to the blind king Dhṛtarāṣṭra the two armies drawn up at Kurukṣetra. Duryodhana reviews the warriors, conches sound, and Arjuna asks Kṛṣṇa, his charioteer, to halt between the lines. On seeing teachers and kinsmen on the other side, Arjuna sets out his reasons for not fighting, and at the start of chapter 2 he turns to Kṛṣṇa for instruction.",
+          "reflection_questions": [
+            "Arjuna argues his case carefully. Which of his reasons do you find most persuasive, and why?",
+            "Have you faced a decision where every option seemed to cost someone you care about? What helped you see it more clearly?",
+            "What changes for you as a reader, knowing that the whole poem is being reported to a king who cannot see?"
+          ],
+          "commentary_hint": "Śaṅkara's commentary proper begins at 2.10 and treats Arjuna's grief and confusion as the problem the teaching addresses; other commentators weigh Arjuna's compassion differently. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 2,
+          "title": "The undying self and the steady mind",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "2.11",
+              "ref_to": "2.72",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Kṛṣṇa's first reply has two movements. He first speaks of the embodied self, which he describes as beyond birth and death, and of Arjuna's duty as a warrior; from 2.39 he turns to the discipline of understanding and to action without craving for its results. The chapter ends with Arjuna asking how a person of steady wisdom behaves, and Kṛṣṇa's portrait of such a person.",
+          "reflection_questions": [
+            "Kṛṣṇa offers more than one kind of argument in this chapter. Which kind reaches you most, and which leaves you unconvinced?",
+            "What would acting without craving for results look like in one ordinary task this week?",
+            "Which trait in the closing portrait of the steady person do you find most difficult, or most attractive?"
+          ],
+          "commentary_hint": "Schools read 2.12 differently: Śaṅkara takes its plural as referring to bodies, while Rāmānuja takes it to show that individual selves are real and eternally many. The relation of knowledge and action introduced here is a lasting point of difference between them. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 3,
+          "title": "Action",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "3.1",
+              "ref_to": "3.43",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Arjuna asks why, if understanding is higher than action, he is being urged into a terrible act. Kṛṣṇa answers that no one can remain without acting, describes action done as sacrifice and for the holding together of the world, and points to King Janaka and to his own activity as examples. The chapter closes with Arjuna asking what drives a person to wrongdoing, and Kṛṣṇa naming desire and anger.",
+          "reflection_questions": [
+            "Where in your life do you feel the pull between stepping back and getting involved?",
+            "What does it mean to you to act for the holding together of the world, rather than for yourself alone?",
+            "When have you noticed desire or anger steering you against your own better judgement?"
+          ],
+          "commentary_hint": "Whether disciplined action can itself lead to liberation, or only prepares the mind for knowledge, is read differently by Śaṅkara and Rāmānuja; compare their comments on 3.1 to 3.8. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 4,
+          "title": "Knowledge, sacrifice and divine descent",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "4.1",
+              "ref_to": "4.42",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Kṛṣṇa says this yoga was handed down from ancient kings and later lost, and when Arjuna asks how that can be, he speaks of his many births and of why he takes birth from age to age. The chapter then describes many kinds of offering and places knowledge above them all, ending with images of knowledge as a fire and as a sword against doubt.",
+          "reflection_questions": [
+            "Which of the many kinds of offering described here resembles something you already do?",
+            "What doubts would you most want cleared, and what kind of knowledge would clear them?",
+            "How do you hear the idea of a teaching that is handed down, lost and renewed?"
+          ],
+          "commentary_hint": "The verses on the divine descent (4.6 to 4.9) and on action within inaction (4.18) are explained in different ways by the Advaita, Viśiṣṭādvaita and Dvaita commentators. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 5,
+          "title": "Renunciation and meditation",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "5.1",
+              "ref_to": "5.29",
+              "edition_hint": "bhagavad-gita.en.besant"
+            },
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "6.1",
+              "ref_to": "6.47",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Chapter 5 takes up Arjuna's question whether renouncing action or performing it is better. Chapter 6 describes the practice of meditation in some detail: the seat, the posture, the restraint of the mind, and moderation in food and sleep. It closes with Arjuna's worry about the restless mind and about a seeker who falls short, and Kṛṣṇa's reply to both.",
+          "reflection_questions": [
+            "When has a moderate rhythm of eating, sleeping and working changed your state of mind?",
+            "What helps you when your mind is restless, and what makes it worse?",
+            "How do you respond to Kṛṣṇa's answer about the seeker who falls short?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja weigh renunciation (sannyāsa) and disciplined action differently in 5.1 to 5.6, and they also read the meditation of chapter 6 within different accounts of the self. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 6,
+          "title": "Knowledge and the imperishable",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "7.1",
+              "ref_to": "7.30",
+              "edition_hint": "bhagavad-gita.en.besant"
+            },
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "8.1",
+              "ref_to": "8.28",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Chapter 7 speaks of Kṛṣṇa's lower and higher natures and of four kinds of people who turn to him. Chapter 8 opens with Arjuna's questions about terms such as Brahman, the self and action, and goes on to what a person remembers at the time of death and to the two paths taken by those who depart.",
+          "reflection_questions": [
+            "Of the four kinds of people who turn to the divine in chapter 7, which do you recognise in yourself at different times?",
+            "What do you hope to have in mind at the end of your life? You need not answer in words.",
+            "Which of Arjuna's questions in 8.1 to 8.2 would you most like answered, and why?"
+          ],
+          "commentary_hint": "Commentators disagree about how the lower and higher natures relate to Kṛṣṇa and about the status of the two paths in chapter 8. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 7,
+          "title": "The royal knowledge and the manifestations",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "9.1",
+              "ref_to": "9.34",
+              "edition_hint": "bhagavad-gita.en.besant"
+            },
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "10.1",
+              "ref_to": "10.42",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Chapter 9 presents a teaching Kṛṣṇa calls royal and secret, about how all beings rest in him and about simple offerings made with devotion. In chapter 10 Arjuna asks how Kṛṣṇa is to be known, and Kṛṣṇa lists the foremost of each kind of thing, among gods, sages, mountains, rivers and more, as his manifestations.",
+          "reflection_questions": [
+            "What simple offering, of any kind, has carried real meaning for you?",
+            "If you were to make your own list of where you sense something sacred, what would be on it?",
+            "How do you hold together the idea of a God present in all things and a God approached with devotion?"
+          ],
+          "commentary_hint": "Advaita commentators read the statements that all beings rest in Kṛṣṇa differently from Viśiṣṭādvaita and Dvaita commentators, who stress the real distinction between the Lord and what depends on him. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 8,
+          "title": "The universal form",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "11.1",
+              "ref_to": "11.55",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Arjuna asks to see Kṛṣṇa's sovereign form and is given divine sight to do so. Sañjaya and Arjuna describe what he sees, including the warriors of both armies rushing into many mouths, and the terrified Arjuna asks who Kṛṣṇa is. The chapter ends with Arjuna's plea for Kṛṣṇa to resume his familiar form and Kṛṣṇa's words about devotion as the way such a vision is reached.",
+          "reflection_questions": [
+            "What in this vision stays with you most, the splendour or the terror?",
+            "Arjuna apologises for having treated Kṛṣṇa casually as a friend. What do you make of that moment?",
+            "Have you ever had to revise your sense of someone, or something, all at once? How did it feel?"
+          ],
+          "commentary_hint": "Commentators of different schools read the universal form within their own accounts of the Lord's relation to the world. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 9,
+          "title": "Devotion; the field and its knower",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "12.1",
+              "ref_to": "12.20",
+              "edition_hint": "bhagavad-gita.en.besant"
+            },
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "13.1",
+              "ref_to": "13.35",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Chapter 12 begins with Arjuna asking whether those who worship Kṛṣṇa in form or those who meditate on the unmanifest are better established in yoga, and closes with a portrait of the devotee who is dear to Kṛṣṇa. Chapter 13 distinguishes the field, meaning the body and its constituents, from the knower of the field, and lists the qualities that count as knowledge.",
+          "reflection_questions": [
+            "Which qualities of the devotee in 12.13 to 12.20 do you see in people you admire?",
+            "Do you feel drawn more to a personal form of the divine or to the formless? Has that changed over time?",
+            "What would it mean in daily life to distinguish the field from the one who knows it?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja read Kṛṣṇa's identification with the knower of the field (13.3 here, 13.2 in the 700-verse numbering) very differently. Rāmānuja also discusses this verse in his Śrī Bhāṣya on Brahma Sūtra 1.1.1, in English in the library (brahma-sutra.cm.en.thibaut-ramanuja, paragraph 1.1.1.p140). Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 10,
+          "title": "The three qualities and the highest person",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "14.1",
+              "ref_to": "14.27",
+              "edition_hint": "bhagavad-gita.en.besant"
+            },
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "15.1",
+              "ref_to": "15.20",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Chapter 14 describes the three qualities of nature, sattva, rajas and tamas, how each binds, and how to recognise a person who has gone beyond them. Chapter 15 opens with the image of an inverted fig tree with its roots above and speaks of the highest person, beyond both the perishable and the imperishable.",
+          "reflection_questions": [
+            "Over a single day, when do you notice each of the three qualities at work in you?",
+            "What do you make of the image of a tree whose roots are above?",
+            "What would going beyond the three qualities look like, as you understand it?"
+          ],
+          "commentary_hint": "Schools differ on whether the highest person of chapter 15 is to be understood as finally distinct from the individual self or not. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 11,
+          "title": "Two dispositions and threefold faith",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "16.1",
+              "ref_to": "16.24",
+              "edition_hint": "bhagavad-gita.en.besant"
+            },
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "17.1",
+              "ref_to": "17.28",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Chapter 16 contrasts divine and demonic dispositions, listing the traits of each. Chapter 17 begins with Arjuna's question about people who worship with faith but outside scriptural rule, and sorts faith, food, sacrifice, austerity and giving according to the three qualities.",
+          "reflection_questions": [
+            "The lists in chapter 16 can be read as types of people or as tendencies within one person. Which reading seems more useful to you?",
+            "How do you think about faith that does not follow established rules?",
+            "Which of the threefold descriptions of giving or austerity is closest to your own practice?"
+          ],
+          "commentary_hint": "Commentators discuss how far worship with faith but outside scriptural rule can be valid; compare their comments on 17.1. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        },
+        {
+          "step": 12,
+          "title": "Renunciation and the conclusion",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "18.1",
+              "ref_to": "18.78",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "The last chapter returns to renunciation and relinquishment, analyses action, knowledge and the agent by the three qualities, and discusses duties suited to one's own nature. It gathers earlier themes into a closing appeal, after which Kṛṣṇa asks whether Arjuna has listened attentively and Arjuna says his confusion is gone. Sañjaya's closing words return the reader to the frame of the poem.",
+          "reflection_questions": [
+            "Looking back over the twelve sittings, which teaching has stayed with you, and which still troubles you?",
+            "What do you make of the idea of a duty suited to one's own nature?",
+            "Arjuna says his confusion is gone. What, if anything, has become clearer for you?"
+          ],
+          "commentary_hint": "Verse 18.66 is among the most debated in the Gītā: Śaṅkara, Rāmānuja and Madhva read it differently, and Śrīvaiṣṇava tradition gives it a special place as a teaching on surrender. Śaṅkara's commentary is in English (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and so is Sivananda's (bhagavad-gita.cm.en.sivananda); Rāmānuja's, Madhva's and other classical commentaries are in Sanskrit (bhagavad-gita.cm.sa.ramanuja, bhagavad-gita.cm.sa.madhva and others)."
+        }
+      ]
+    },
+    {
+      "path_id": "principal-upanishads",
+      "title": "The Principal Upaniṣads",
+      "summary": "Ten principal Upaniṣads in twelve steps, from the eighteen verses of the Īśā to selections from the Chāndogya and Bṛhadāraṇyaka, read as dialogues and teachings in their own settings.",
+      "level": "intermediate",
+      "tradition_note": "These ten Upaniṣads are the ones on which commentaries ascribed to Śaṅkara are traditionally received, and later Vedānta schools read the same passages in sharply different ways. The library has English translations (F. Max Müller for all seven, and Swami Paramananda for the Īśā, Kena and Kaṭha) for seven of the ten; the Taittirīya, Māṇḍūkya and Bṛhadāraṇyaka are in the library only in Sanskrit, and those steps say so. Śaṅkara's commentaries are in the library in Sanskrit for all except the Kena and Muṇḍaka. Verse numbers follow each edition and may differ by one from other printed translations.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "The Īśā: the Lord in all things",
+          "readings": [
+            {
+              "work_id": "isha-upanishad",
+              "ref_from": "1",
+              "ref_to": "18",
+              "edition_hint": "isha-upanishad.en.paramananda"
+            },
+            {
+              "work_id": "isha-upanishad",
+              "ref_from": "1",
+              "ref_to": "18",
+              "edition_hint": "isha-upanishad.en.muller"
+            }
+          ],
+          "orientation": "The Īśā is a short verse Upaniṣad that forms the closing chapter of the Vājasaneyi Saṃhitā of the White Yajurveda. It moves from the world as pervaded by the Lord, through paired verses on knowledge and ignorance and on the manifest and unmanifest, to closing prayers addressed to the sun and to fire.",
+          "reflection_questions": [
+            "What would change in an ordinary day if you saw everything around you as pervaded by the divine?",
+            "The paired verses refuse to rank one side simply above the other. What do you make of that?",
+            "Which of the closing prayers would you want to say, and in what circumstances?"
+          ],
+          "commentary_hint": "Verses 9 to 14 are among the most disputed in the Upaniṣads; Śaṅkara (isha-upanishad.cm.sa.shankara.gretil, Sanskrit) and modern translators read the pairs differently, and Müller's notes discuss the problem. Paramananda's English commentary is isha-upanishad.cm.en.paramananda. In the Müller edition the translator's long essay is stored in the same passage as verse 18; read the verse first."
+        },
+        {
+          "step": 2,
+          "title": "The Kena: what moves the mind",
+          "readings": [
+            {
+              "work_id": "kena-upanishad",
+              "ref_from": "1.1",
+              "ref_to": "4.9",
+              "edition_hint": "kena-upanishad.en.paramananda"
+            },
+            {
+              "work_id": "kena-upanishad",
+              "ref_from": "1.1",
+              "ref_to": "4.9",
+              "edition_hint": "kena-upanishad.en.muller"
+            }
+          ],
+          "orientation": "The Kena opens with a student's question about what directs the mind, breath, speech, eye and ear, and answers in short verses about what those faculties cannot grasp. Its second half is a prose story in which the gods, after a victory, fail to recognise a mysterious presence, and Umā, daughter of the Himālaya, tells Indra what it was.",
+          "reflection_questions": [
+            "What do you think the Kena means by saying that the knower cannot be known like an object? Does it match anything in your experience?",
+            "In the story, the gods take credit for a victory that was not theirs. Where do you see that pattern around you?",
+            "Why might the teaching be given to Indra by a goddess rather than by a sage?"
+          ],
+          "commentary_hint": "Paramananda's English commentary is kena-upanishad.cm.en.paramananda; Śaṅkara's commentary on the Kena is not in the library. Müller's notes record where his translation departs from Śaṅkara's reading."
+        },
+        {
+          "step": 3,
+          "title": "The Kaṭha, part one: Naciketas at Death's door",
+          "readings": [
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.1.1",
+              "ref_to": "1.2.25",
+              "edition_hint": "katha-upanishad.en.muller"
+            },
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.1.1",
+              "ref_to": "1.2.25",
+              "edition_hint": "katha-upanishad.en.paramananda"
+            }
+          ],
+          "orientation": "Naciketas, given to Death by his father in a moment of anger, waits three nights at Yama's house and is offered three boons. The third concerns what happens to a person after death, and Yama tries to turn him from it with offers of long life and wealth before agreeing to teach. The second section contrasts the good with the pleasant and begins the teaching on the self.",
+          "reflection_questions": [
+            "What do you admire, or question, in Naciketas's refusal of Yama's offers?",
+            "Where in your life do the good and the pleasant point in different directions?",
+            "What question would you be unwilling to trade for any reward?"
+          ],
+          "commentary_hint": "Śaṅkara's commentary is katha-upanishad.cm.sa.shankara.gretil (Sanskrit) and Paramananda's is katha-upanishad.cm.en.paramananda (English). Verses 1.2.18 and 1.2.19 closely parallel Gītā 2.19 to 2.20, and commentators read them together."
+        },
+        {
+          "step": 4,
+          "title": "The Kaṭha, part two: the chariot and the inner self",
+          "readings": [
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.3.1",
+              "ref_to": "2.3.19",
+              "edition_hint": "katha-upanishad.en.muller"
+            },
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.3.1",
+              "ref_to": "2.3.18",
+              "edition_hint": "katha-upanishad.en.paramananda"
+            }
+          ],
+          "orientation": "This part includes the image of the self as the rider in a chariot whose horses are the senses, and a call to wake and seek out teachers. The later sections speak of a person the size of a thumb dwelling within, of an inverted world-tree, and of yoga as the steady holding of the senses, and the Upaniṣad closes by saying that Naciketas attained what Death had taught him.",
+          "reflection_questions": [
+            "In the chariot image, which part of you most often takes the reins?",
+            "What does it mean to you to wake up and seek out teachers?",
+            "How do you hear the claim that the inner self is hidden in all beings but not seen?"
+          ],
+          "commentary_hint": "The ordering of the senses, mind, intellect and the unmanifest in 1.3.10 to 1.3.11 was claimed by Sāṅkhya thinkers; the Brahma Sūtra disputes this at 1.4.1, and both Śaṅkara's and Rāmānuja's commentaries on that sūtra are in English in the library (brahma-sutra.cm.en.thibaut-shankara, brahma-sutra.cm.en.thibaut-ramanuja)."
+        },
+        {
+          "step": 5,
+          "title": "The Muṇḍaka: the higher and the lower knowledge",
+          "readings": [
+            {
+              "work_id": "mundaka-upanishad",
+              "ref_from": "1.1.1",
+              "ref_to": "3.2.11",
+              "edition_hint": "mundaka-upanishad.en.muller"
+            }
+          ],
+          "orientation": "Śaunaka, a wealthy householder, asks the sage Aṅgiras what it is by knowing which all this is known. Aṅgiras distinguishes a lower knowledge, which includes the Vedas and their auxiliary sciences, from a higher knowledge of the imperishable, and the Upaniṣad goes on with images of a spider and its thread, sparks from a fire, an archer whose bow is the syllable Om, and two birds on one tree.",
+          "reflection_questions": [
+            "What kinds of knowledge in your own life would you call lower and higher, and does the distinction help?",
+            "Which of the images, the spider, the sparks, the archer or the two birds, stays with you, and why?",
+            "Is there anything you have learned that made much else fall into place?"
+          ],
+          "commentary_hint": "The two birds of 3.1.1 are read by Advaita as one self appearing as two and by Viśiṣṭādvaita and Dvaita as the individual self and the Lord. Śaṅkara discusses the verse under Brahma Sūtra 1.3.7 and 1.2.12, and Rāmānuja under 1.3.6 in his numbering; both are in English in the library. Śaṅkara's commentary on the Muṇḍaka itself is not in the library."
+        },
+        {
+          "step": 6,
+          "title": "The Praśna: six questioners, four questions",
+          "readings": [
+            {
+              "work_id": "prashna-upanishad",
+              "ref_from": "1.p1",
+              "ref_to": "4.11",
+              "edition_hint": "prashna-upanishad.en.muller"
+            }
+          ],
+          "orientation": "Six seekers come to the sage Pippalāda with fuel in hand, and he asks them to live with him for a year before they question him. The first four questions concern where creatures come from, which powers sustain the body, how the vital breath arises and is distributed, and what in a person sleeps and what stays awake.",
+          "reflection_questions": [
+            "Pippalāda asks the seekers to wait a year before asking. What do you think the waiting is for?",
+            "Which of the four questions would you most want to ask, and why?",
+            "What do you notice about your own mind between waking, dreaming and dreamless sleep?"
+          ],
+          "commentary_hint": "Śaṅkara's Sanskrit commentary is prashna-upanishad.cm.sa.shankara.gretil. Later schools draw on the Praśna's account of breath and sleep in different ways."
+        },
+        {
+          "step": 7,
+          "title": "Om: the Praśna's last questions and the Māṇḍūkya",
+          "readings": [
+            {
+              "work_id": "prashna-upanishad",
+              "ref_from": "5.1",
+              "ref_to": "6.8",
+              "edition_hint": "prashna-upanishad.en.muller"
+            },
+            {
+              "work_id": "mandukya-upanishad",
+              "ref_from": "1",
+              "ref_to": "12",
+              "edition_hint": "mandukya-upanishad.sa.gretil"
+            }
+          ],
+          "orientation": "The fifth question in the Praśna asks what a person gains by meditating on the syllable Om until death, and the sixth concerns the person of sixteen parts. The Māṇḍūkya, twelve short prose sections, maps the parts of Om onto waking, dreaming, deep sleep and a fourth state beyond them. The library holds the Māṇḍūkya only in Sanskrit, together with Śaṅkara's commentary and Gauḍapāda's Kārikā.",
+          "reflection_questions": [
+            "What role, if any, does sound or chant play in your own practice or reflection?",
+            "How would you describe the difference between being awake and being aware?",
+            "Why might a teaching about the whole of reality be given through a single syllable?"
+          ],
+          "commentary_hint": "Gauḍapāda's Kārikā (mandukya-karika.sa.gretil) and Śaṅkara's commentaries on it and on the Upaniṣad (mandukya-upanishad.cm.sa.shankara.gretil, mandukya-karika.cm.sa.shankara.gretil) are foundational for Advaita; other schools do not accept the Kārikā's conclusions. All are in Sanskrit."
+        },
+        {
+          "step": 8,
+          "title": "The Taittirīya: the teacher's charge and the five sheaths",
+          "readings": [
+            {
+              "work_id": "taittiriya-upanishad",
+              "ref_from": "1.11.1",
+              "ref_to": "1.11.4",
+              "edition_hint": "taittiriya-upanishad.sa.gretil"
+            },
+            {
+              "work_id": "taittiriya-upanishad",
+              "ref_from": "2.1.1",
+              "ref_to": "2.9.1",
+              "edition_hint": "taittiriya-upanishad.sa.gretil"
+            },
+            {
+              "work_id": "taittiriya-upanishad",
+              "ref_from": "3.1.1",
+              "ref_to": "3.10.6",
+              "edition_hint": "taittiriya-upanishad.sa.gretil"
+            }
+          ],
+          "orientation": "The library holds the Taittirīya only in Sanskrit. The selection begins with a teacher's closing instructions to students who have completed their Vedic study, then reads the second part, on Brahman and the five sheaths from food to bliss, and the third, in which Bhṛgu repeatedly asks his father Varuṇa about Brahman and is sent back each time to practise austerity.",
+          "reflection_questions": [
+            "Which piece of advice would you give someone leaving your care for the wider world?",
+            "Bhṛgu is sent back again and again to find out for himself. When has that kind of teaching helped you?",
+            "How do you relate to the idea of layers of the self, from the body inward?"
+          ],
+          "commentary_hint": "Whether the self made of bliss in the second part is Brahman itself is a classic disagreement: the Brahma Sūtra treats it at 1.1.12 to 1.1.19 (1.1.13 to 1.1.20 in Rāmānuja's numbering), where Śaṅkara discusses two readings and Rāmānuja gives one; both commentaries are in English in the library. Śaṅkara's commentary on the Upaniṣad is taittiriya-upanishad.cm.sa.shankara.gretil (Sanskrit)."
+        },
+        {
+          "step": 9,
+          "title": "The Aitareya: the self that creates and enters",
+          "readings": [
+            {
+              "work_id": "aitareya-upanishad",
+              "ref_from": "1.1.1",
+              "ref_to": "3.1.8",
+              "edition_hint": "aitareya-upanishad.en.muller"
+            }
+          ],
+          "orientation": "The Aitareya begins with the self alone before creation, which brings forth the worlds and a cosmic person and then enters the human body. The middle part speaks of the three births of a person, and the last asks which faculty is the self that one worships, answering through a list of mental powers.",
+          "reflection_questions": [
+            "What do you make of a creation story in which the creator then enters what it has made?",
+            "Which of your own capacities, such as seeing, understanding or remembering, feels closest to who you are?",
+            "How do you think about the different births or beginnings in a single human life?"
+          ],
+          "commentary_hint": "Śaṅkara's Sanskrit commentary is aitareya-upanishad.cm.sa.shankara.gretil. A statement about Brahman in the final section is counted by Advaita among the great sayings (mahāvākyas), and other schools read it in light of their own accounts of the self and Brahman."
+        },
+        {
+          "step": 10,
+          "title": "The Chāndogya: Uddālaka teaches Śvetaketu",
+          "readings": [
+            {
+              "work_id": "chandogya-upanishad",
+              "ref_from": "6.1.1",
+              "ref_to": "6.16.2",
+              "edition_hint": "chandogya-upanishad.en.muller"
+            }
+          ],
+          "orientation": "Śvetaketu returns home after twelve years of study, proud of his learning, and his father Uddālaka Āruṇi asks whether he knows that by which the unheard becomes heard. The father teaches through a series of demonstrations, among them clay and its products, a fast showing the link between food and mind, the seed of a banyan fruit and salt dissolved in water, and from 6.8 onward each lesson ends with the same refrain addressed to his son. The sequence divides naturally at 6.8 if you prefer two sittings.",
+          "reflection_questions": [
+            "What did you think you knew when you finished your own education, and what did you learn later?",
+            "Which of Uddālaka's demonstrations would you use to teach someone younger, and why?",
+            "How does it feel to be addressed by the same refrain again and again?"
+          ],
+          "commentary_hint": "The refrain of these sections is among the most contested sentences in Vedānta: Śaṅkara reads it as a statement of identity, Rāmānuja as naming Brahman, which has the individual self as its body, and Madhva's tradition reads it in yet another way. Rāmānuja's argument is in English in his Śrī Bhāṣya (brahma-sutra.cm.en.thibaut-ramanuja, around paragraphs 1.1.1.p179 to 1.1.1.p182); Śaṅkara's commentary on the Upaniṣad is chandogya-upanishad.cm.sa.shankara.gretil (Sanskrit)."
+        },
+        {
+          "step": 11,
+          "title": "The Chāndogya: Indra and Virocana",
+          "readings": [
+            {
+              "work_id": "chandogya-upanishad",
+              "ref_from": "8.7.1",
+              "ref_to": "8.12.5",
+              "edition_hint": "chandogya-upanishad.en.muller"
+            }
+          ],
+          "orientation": "Prajāpati announces a teaching about a self free from age, death and sorrow, and Indra of the gods and Virocana of the demons come to learn it. After a first lesson involving their reflections in water, Virocana departs satisfied, while Indra returns again and again with doubts and receives a fuller teaching each time over many years.",
+          "reflection_questions": [
+            "Virocana is satisfied too soon and Indra is not. When have you settled for an answer too quickly?",
+            "What do you make of a teacher who gives an answer he knows to be incomplete?",
+            "Which of Indra's doubts sounds most like a doubt of your own?"
+          ],
+          "commentary_hint": "Commentators read the stages of Prajāpati's teaching, from the body to the dreaming self to the self in deep sleep and beyond, in line with their own accounts of the self; Śaṅkara's commentary is chandogya-upanishad.cm.sa.shankara.gretil (Sanskrit)."
+        },
+        {
+          "step": 12,
+          "title": "The Bṛhadāraṇyaka: Maitreyī and Gārgī",
+          "readings": [
+            {
+              "work_id": "brihadaranyaka-upanishad",
+              "ref_from": "2.4.1",
+              "ref_to": "2.4.14",
+              "edition_hint": "brihadaranyaka-upanishad.sa.gretil"
+            },
+            {
+              "work_id": "brihadaranyaka-upanishad",
+              "ref_from": "3.8.1",
+              "ref_to": "3.8.12",
+              "edition_hint": "brihadaranyaka-upanishad.sa.gretil"
+            }
+          ],
+          "orientation": "The library holds the Bṛhadāraṇyaka only in Sanskrit, in the Kāṇva recension. The first selection is the conversation in which Yājñavalkya, about to leave home, offers to divide his property between his wives, and Maitreyī asks instead for what would make her immortal. The second is Gārgī Vācaknavī's questioning of Yājñavalkya at King Janaka's court about what the worlds are woven upon, which ends with the imperishable.",
+          "reflection_questions": [
+            "Maitreyī turns down wealth for a question. What would you ask for in her place?",
+            "Gārgī presses Yājñavalkya hard in a public assembly. What does it take to ask a real question in front of others?",
+            "Why might love for another person lead a teacher to speak about the self?"
+          ],
+          "commentary_hint": "The teaching in 2.4 (repeated with variations at 4.5) is central to Advaita accounts of the self, while Rāmānuja and Madhva interpret it within their own accounts of the self's relation to Brahman. Śaṅkara's commentary is brihadaranyaka-upanishad.cm.sa.shankara.gretil (Sanskrit)."
+        }
+      ]
+    },
+    {
+      "path_id": "mahabharata-dharma-dilemmas",
+      "title": "Dharma dilemmas in the Mahābhārata",
+      "summary": "Eleven episodes in which characters of the Mahābhārata face conflicting obligations, from the dicing hall and the Yakṣa's questions to Vidura's counsel, Karṇa's choice and Bhīṣma's teaching on kingship.",
+      "level": "intermediate",
+      "tradition_note": "All readings use K. M. Ganguli's complete English translation (1883 to 1896), which follows the vulgate text and its section numbering; these numbers differ from the Pune critical edition used in most modern scholarship, and some passages in Ganguli, including lines in the Yakṣa episode that are familiar from retellings, are placed in that edition's appendices. Characters in the epic disagree sharply about what dharma requires, and the readings are chosen to show those disagreements, not to settle them. Several episodes include violence, humiliation and caste hierarchy as the text presents them.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "The invitation to play",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "2.56.p1",
+              "ref_to": "2.60.p18",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Dhṛtarāṣṭra, yielding to Duryodhana and Śakuni, sends Vidura, against Vidura's own judgement, to invite Yudhiṣṭhira to a game of dice. Yudhiṣṭhira explains why he will not refuse a challenge, the Pāṇḍavas arrive at the assembly hall, and the play begins with Śakuni casting for Duryodhana.",
+          "reflection_questions": [
+            "Yudhiṣṭhira treats accepting a challenge as a binding vow. Which commitments of yours work like that?",
+            "Vidura carries a message he disagrees with. When have you had to do something similar?",
+            "What signs of trouble does the text place before the first throw?"
+          ],
+          "commentary_hint": "Commentators and modern readers judge Yudhiṣṭhira's acceptance very differently, as obedience to an elder, as a warrior's code, or as a weakness for gambling. See also knowledge/narratives.jsonl: dhritarashtra-vidura-and-the-dice, yudhishthira-dice-game."
+        },
+        {
+          "step": 2,
+          "title": "Vidura's warning and the final stakes",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "2.61.p1",
+              "ref_to": "2.65.p2",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "As Yudhiṣṭhira keeps losing, Vidura urges Dhṛtarāṣṭra to stop the game and is rebuked by Duryodhana. Yudhiṣṭhira goes on to stake his brothers, then himself, and finally Draupadī, and Duryodhana orders that she be brought into the hall.",
+          "reflection_questions": [
+            "At what point, if any, could Yudhiṣṭhira still have stopped? What would it have cost him?",
+            "Vidura speaks up and is insulted for it. What helps you speak when you expect to be dismissed?",
+            "What do you notice about who stays silent in these sections?"
+          ],
+          "commentary_hint": "The epic does not offer a single verdict on Yudhiṣṭhira here; later tellings range from sympathy to sharp censure. See also knowledge/narratives.jsonl: yudhishthira-dice-game."
+        },
+        {
+          "step": 3,
+          "title": "Draupadī's question",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "2.66.p1",
+              "ref_to": "2.68.p4",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Summoned to the hall, Draupadī sends back a question: whether Yudhiṣṭhira lost himself before he staked her, and if so whether he could still stake her. She is dragged in by Duḥśāsana and humiliated before the assembly; Bhīṣma says he cannot decide the point, Vikarṇa alone among the Kauravas argues on her behalf, and Karṇa rebuts him. Vidura then tells an old story of Prahlāda judging a dispute, to press the assembly to answer.",
+          "reflection_questions": [
+            "Why do you think the elders find Draupadī's question so hard to answer?",
+            "Vikarṇa speaks against his own side. What makes that kind of speech possible, or costly?",
+            "What does it mean to you that an assembly can fail by staying silent?"
+          ],
+          "commentary_hint": "Draupadī's question is a legal and moral puzzle that the text leaves partly unresolved, and traditional and modern readers answer it differently. Manuscripts differ over Draupadī's appeal to Kṛṣṇa during the attempt to strip her; Ganguli follows the vulgate. See also knowledge/narratives.jsonl: draupadi-questions-the-assembly."
+        },
+        {
+          "step": 4,
+          "title": "The elders' silence and the king's boons",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "2.69.p1",
+              "ref_to": "2.72.p3",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "The assembly stays silent while Duryodhana presses the Pāṇḍavas to answer Draupadī's question themselves, Bhīma swears vengeance, and Arjuna and others state their views on Yudhiṣṭhira's authority. When ill omens are heard, Dhṛtarāṣṭra intervenes and offers Draupadī boons, and she uses them to free her husbands while declining a third.",
+          "reflection_questions": [
+            "Why do you think Draupadī declines the third boon?",
+            "Dhṛtarāṣṭra acts only after ill omens. What moves people to act when argument has not?",
+            "Who, in your reading, bears most responsibility for what happened in the hall?"
+          ],
+          "commentary_hint": "The episode continues with a second game and the exile (2.73 to 2.80). See also knowledge/narratives.jsonl: second-dice-game-and-exile."
+        },
+        {
+          "step": 5,
+          "title": "The Yakṣa's questions",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "3.309.p1",
+              "ref_to": "3.312.p4",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Near the end of the forest exile, the brothers chase a deer that has carried off a brahmin's fire-sticks, and one by one they drink from a lake guarded by an unseen being and fall dead. Yudhiṣṭhira agrees to answer the being's questions, which range from cosmology to conduct, and when he is allowed to revive one brother he chooses Nakula. The questioner then reveals himself as Dharma, Yudhiṣṭhira's father.",
+          "reflection_questions": [
+            "Which of the questions would you find hardest to answer, and why?",
+            "Why do you think Yudhiṣṭhira chooses Nakula rather than Bhīma or Arjuna?",
+            "What does this episode suggest about answering before acting?"
+          ],
+          "commentary_hint": "Some well-known lines of the questioning appear only in the appendices of the critical edition, so translations from different texts do not match exactly. See also knowledge/narratives.jsonl: yaksha-prashna."
+        },
+        {
+          "step": 6,
+          "title": "Vidura's counsel by night",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "5.33.p1",
+              "ref_to": "5.34.p2",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "On the eve of war, unable to sleep after Sañjaya's return from the Pāṇḍavas, Dhṛtarāṣṭra sends for Vidura and asks for counsel. Vidura answers with a long series of maxims on the wise and the foolish, on speech, anger and restraint, and repeatedly urges the king to restore the Pāṇḍavas' share. His counsel continues through section 5.40 for readers who want more.",
+          "reflection_questions": [
+            "Which of Vidura's maxims would you want to remember, and in what situation?",
+            "Dhṛtarāṣṭra listens to good advice and does not follow it. What makes that so common?",
+            "Who plays Vidura's role in your life, and how do you receive what they say?"
+          ],
+          "commentary_hint": "The maxims of these sections were later gathered and circulated on their own as Vidura's counsel (Vidura-nīti). See also knowledge/narratives.jsonl: vidura-counsels-a-sleepless-king."
+        },
+        {
+          "step": 7,
+          "title": "Karṇa's choice",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "5.140.p1",
+              "ref_to": "5.146.p3",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "After the peace mission fails, Kṛṣṇa takes Karṇa aside, tells him that he is Kuntī's eldest son, and offers him the throne if he joins the Pāṇḍavas. Karṇa declines, citing his bond to Adhiratha and Rādhā who raised him and to Duryodhana who honoured him. Kuntī then meets him on the bank of the Gaṅgā and makes the same appeal, and Karṇa makes her a narrower promise.",
+          "reflection_questions": [
+            "What do you make of Karṇa's reasons for refusing?",
+            "When have loyalty to those who raised or befriended you and loyalty to the truth pulled in different directions?",
+            "How do you read Kuntī's appeal, and Karṇa's answer to her?"
+          ],
+          "commentary_hint": "Karṇa's choice is judged very differently by later poets, playwrights and readers, some of whom make him the epic's tragic centre. See also knowledge/narratives.jsonl: krishna-tells-karna-his-birth, kunti-meets-karna."
+        },
+        {
+          "step": 8,
+          "title": "The half-truth at Droṇa's death",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "7.191.p1",
+              "ref_to": "7.192.p1",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "With Droṇa devastating the Pāñcāla forces, Kṛṣṇa urges that Droṇa be told his son Aśvatthāman is dead. Bhīma has killed an elephant of that name, and Droṇa, doubting him, turns to Yudhiṣṭhira, who is known for his truthfulness; the text describes exactly what Yudhiṣṭhira says and what happens to his chariot, and Droṇa's death follows.",
+          "reflection_questions": [
+            "Kṛṣṇa argues that a falsehood can be better than truth in some circumstances. Where do you stand on that?",
+            "Is a statement that is literally true but meant to deceive a lie, in your view?",
+            "What do you make of the detail about Yudhiṣṭhira's chariot?"
+          ],
+          "commentary_hint": "This episode is a classic test case in Hindu ethical discussion, and readers weigh Kṛṣṇa's argument, Yudhiṣṭhira's wording and the outcome differently. See also knowledge/narratives.jsonl: yudhishthira-half-truth-and-drona."
+        },
+        {
+          "step": 9,
+          "title": "Yudhiṣṭhira's wish to renounce",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "12.7.p1",
+              "ref_to": "12.8.p1",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "After the war, the victorious Yudhiṣṭhira mourns the dead, including Karṇa, whom he has only just learned was his brother, and declares that he would rather go to the forest than rule. Arjuna answers him sharply, arguing for wealth, kingship and the householder's duty, and the debate among the brothers, Draupadī and others continues in the sections that follow.",
+          "reflection_questions": [
+            "Is Yudhiṣṭhira's wish to withdraw an act of conscience, an escape, or both?",
+            "Arjuna argues that wealth and power are needed to do good. How do you weigh that argument?",
+            "When you have caused harm, what has helped you continue with your responsibilities?"
+          ],
+          "commentary_hint": "The whole Śānti Parva can be read as a response to Yudhiṣṭhira's grief, and readers differ over whether it answers him or overwhelms him. See also knowledge/narratives.jsonl: yudhishthira-wants-to-renounce."
+        },
+        {
+          "step": 10,
+          "title": "Bhīṣma on the duties of a king",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "12.56.p1",
+              "ref_to": "12.58.p2",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Yudhiṣṭhira, encouraged by Kṛṣṇa, approaches Bhīṣma on his bed of arrows and asks about the duties of kings. Bhīṣma begins with exertion, truthfulness and the protection of subjects, and draws on sayings attributed to Bṛhaspati and Uśanas to describe how a king should act and whom he should trust.",
+          "reflection_questions": [
+            "Which of Bhīṣma's principles still seems sound for anyone who holds responsibility for others?",
+            "Bhīṣma combines mildness and severity. How do you balance the two in your own responsibilities?",
+            "What do you make of a dying elder teaching the person who defeated him?"
+          ],
+          "commentary_hint": "Bhīṣma's teaching on kingship draws on older political traditions and has been read both as idealistic and as hard-headed statecraft; it continues for many sections."
+        },
+        {
+          "step": 11,
+          "title": "Dharma in extremity: Viśvāmitra and the caṇḍāla",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "12.141.p1",
+              "ref_to": "12.141.p27",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "In the section on conduct in times of distress, Yudhiṣṭhira asks what is permitted when ordinary dharma breaks down. Bhīṣma tells of a long famine during which the sage Viśvāmitra, starving, tries to take dog's meat from a caṇḍāla's hut by night, and the two argue at length about whether he may.",
+          "reflection_questions": [
+            "Who argues better in this exchange, in your reading, and why?",
+            "Have you faced a situation where ordinary rules no longer seemed to fit? How did you decide what to do?",
+            "What do you notice about how the text presents the caṇḍāla?"
+          ],
+          "commentary_hint": "The dialogue assumes the caste hierarchy of its time, and modern readers often notice that the caṇḍāla argues for dharma against the sage. See also knowledge/narratives.jsonl: vishvamitra-and-the-dogs-haunch."
+        }
+      ]
+    },
+    {
+      "path_id": "ramayana-duty-loyalty-exile",
+      "title": "The Rāmāyaṇa: duty, loyalty and exile",
+      "summary": "Twelve episodes from Vālmīki's Rāmāyaṇa about promises, loyalty and exile, from Kaikeyī's boons and Rāma's departure to Bharata's refusal, Vālin's death, Vibhīṣaṇa's refuge and the trials of Sītā.",
+      "level": "beginner",
+      "tradition_note": "Readings use Ralph T. H. Griffith's verse translation (1870 to 1874), which covers Books I to VI and abridges parts of Books V and VI, and M. N. Dutt's complete prose translation for the Uttara Kāṇḍa. Both use their own canto or section numbers, which differ from the critical edition's sarga numbers. Many scholars regard the Bāla and Uttara Kāṇḍas as later layers of the poem, and later Rāma traditions, such as Tulasīdās's Rāmcaritmānas (in the library in Awadhi) and Kampaṉ's Tamil Rāmāyaṇam (in the library in Tamil), tell several of these episodes differently. The library's catalog files this work as valmiki-ramayana; the passages use ramayana-valmiki.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "Mantharā's counsel and Kaikeyī's demand",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.7.p1",
+              "ref_to": "2.11.p4",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "On the eve of Rāma's consecration as heir, the maid Mantharā persuades Queen Kaikeyī that Rāma's rise will ruin her and her son Bharata. Reminded by Mantharā of two boons Daśaratha once promised her, Kaikeyī uses them to demand Bharata's consecration and Rāma's exile to the forest for fourteen years.",
+          "reflection_questions": [
+            "How does Mantharā change Kaikeyī's mind? Which of her arguments works, and why?",
+            "Daśaratha is trapped by a promise made long ago. Have you ever been bound by a promise whose meaning changed?",
+            "Can you find any sympathy for Kaikeyī in these cantos?"
+          ],
+          "commentary_hint": "Later tellings often soften Kaikeyī or Mantharā by giving divine reasons for their actions; Vālmīki's text presents their motives in human terms. See also knowledge/narratives.jsonl: manthara-and-kaikeyi, dasharatha-boons-and-rama-exile."
+        },
+        {
+          "step": 2,
+          "title": "The sentence and Rāma's promise",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.16.p1",
+              "ref_to": "2.19.p5",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "Rāma is summoned to the palace, finds his father unable to speak, and hears the terms of exile from Kaikeyī herself. He agrees to go, framing his decision as keeping his father's word, and prepares to tell his mother.",
+          "reflection_questions": [
+            "What do you notice about how Rāma receives the news?",
+            "Is keeping a parent's word always a duty, in your view? Where would you draw a line?",
+            "How would you have wanted to be told such news, and by whom?"
+          ],
+          "commentary_hint": "Commentators in the Rāma traditions treat Rāma's composure here as exemplary, while some modern readers ask what it costs those around him. See also knowledge/narratives.jsonl: dasharatha-boons-and-rama-exile."
+        },
+        {
+          "step": 3,
+          "title": "Kausalyā's grief and Lakṣmaṇa's anger",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.20.p1",
+              "ref_to": "2.23.p1",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "Rāma brings the news to his mother Kausalyā, who collapses in grief and cannot bear to be parted from him, while Lakṣmaṇa urges him to seize the throne by force and rails against fate. Rāma answers both, setting out why he regards his father's command as binding.",
+          "reflection_questions": [
+            "Kausalyā and Lakṣmaṇa respond with grief and with anger. Which response do you understand best?",
+            "What is the difference, for you, between accepting something and giving up?",
+            "How does Rāma speak to people who love him and disagree with him?"
+          ],
+          "commentary_hint": "See also knowledge/narratives.jsonl: lakshmana-anger-rama-acceptance."
+        },
+        {
+          "step": 4,
+          "title": "Sītā's choice",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.26.p1",
+              "ref_to": "2.31.p6",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "Rāma tells Sītā she must stay behind in Ayodhyā and serve his parents. Sītā refuses, arguing from a wife's duty and from her own resolve, dismisses his descriptions of the forest's dangers, and finally reproaches him until he agrees to take her; Lakṣmaṇa then asks to come as well.",
+          "reflection_questions": [
+            "Whose duty does Sītā appeal to, and how does she turn Rāma's arguments around?",
+            "When have you insisted on sharing a hardship that someone wanted to spare you?",
+            "What do you make of Lakṣmaṇa's request to follow?"
+          ],
+          "commentary_hint": "Sītā's arguments are read in the tradition as a model of devotion and by many modern readers as an assertion of her own will; the text supports more than one reading. See also knowledge/narratives.jsonl: sita-insists-on-exile."
+        },
+        {
+          "step": 5,
+          "title": "The hermit's son and Daśaratha's death",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.63.p1",
+              "ref_to": "2.64.p11",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "After Rāma has gone, Daśaratha tells Kausalyā of a deed from his youth: hunting by night, he shot an ascetic's son who was drawing water for his blind parents. He recounts the parents' grief and the father's curse, connects it with his own separation from his son, and dies that night.",
+          "reflection_questions": [
+            "What do you make of Daśaratha linking his present grief to an act from long ago?",
+            "Is there something from your past that you understand differently now?",
+            "How does the text hold together an accident, its consequences and responsibility for them?"
+          ],
+          "commentary_hint": "The ascetic's son is often given the name Śravaṇa in later retellings. See also knowledge/narratives.jsonl: dasharatha-and-shravana."
+        },
+        {
+          "step": 6,
+          "title": "Bharata's refusal",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.72.p1",
+              "ref_to": "2.75.p5",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "Bharata returns from his grandfather's kingdom to find his father dead and his brother exiled, and learns from Kaikeyī what she has done for his sake. He condemns her, mourns, and swears before Kausalyā that he had no part in the plot, refusing the throne he has been given.",
+          "reflection_questions": [
+            "What does Bharata owe his mother, in your view, and what does he owe his brother?",
+            "Have you ever been offered something you could not accept because of how it was obtained?",
+            "How does Bharata convince Kausalyā of his innocence?"
+          ],
+          "commentary_hint": "See also knowledge/narratives.jsonl: bharata-rejects-throne."
+        },
+        {
+          "step": 7,
+          "title": "Citrakūṭa: the brothers' debate and Jābāli",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.105.p1",
+              "ref_to": "2.109.p1",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "Bharata finds Rāma at Citrakūṭa and begs him to return and rule, appealing to kingship, custom and the needs of the people. Rāma refuses, holding to his father's word; the brahmin Jābāli then argues that duties to a dead father are empty and that Rāma should take what is offered, and Rāma replies at length in defence of truthfulness.",
+          "reflection_questions": [
+            "Bharata's arguments are strong. Why do they not move Rāma?",
+            "How would you answer Jābāli, in your own words?",
+            "What does truthfulness mean to Rāma here, and what does it mean to you?"
+          ],
+          "commentary_hint": "Jābāli's speech is one of the few places in the epics where a materialist position is stated at length; in the next canto Vasiṣṭha says Jābāli spoke only to persuade Rāma to return, and commentators debate how seriously the speech is meant. See also knowledge/narratives.jsonl: jabali-and-rama-on-truth."
+        },
+        {
+          "step": 8,
+          "title": "The sandals",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "2.110.p1",
+              "ref_to": "2.115.p4",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "Vasiṣṭha recounts the royal line of Ikṣvāku and urges Rāma to accept the eldest son's right, but Rāma still declines. Bharata finally asks for Rāma's sandals, returns to rule from the village of Nandigrāma as Rāma's regent, and lives there as an ascetic.",
+          "reflection_questions": [
+            "What do you make of Bharata ruling in someone else's name?",
+            "Is there something you hold in trust for another person? How does that shape the way you act?",
+            "Why might a pair of sandals carry so much weight in this story?"
+          ],
+          "commentary_hint": "Devotional traditions treat Bharata as a model of selfless loyalty. See also knowledge/narratives.jsonl: bharata-rules-with-the-sandals."
+        },
+        {
+          "step": 9,
+          "title": "Vālin's death and Rāma's reply",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "4.16.p1",
+              "ref_to": "4.18.p5",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "In the Kiṣkindhā book, Rāma has allied himself with the exiled monkey-king Sugrīva against his brother Vālin. While the brothers fight, Rāma shoots Vālin from cover; the dying Vālin accuses him of unrighteous conduct, and Rāma answers with his reasons.",
+          "reflection_questions": [
+            "Does Rāma's answer meet Vālin's charge, in your reading?",
+            "What do alliances require of us, and where should their demands stop?",
+            "How do you react to the fact that the text lets Vālin speak so fully?"
+          ],
+          "commentary_hint": "Whether Rāma's reply settles Vālin's accusation has been debated for centuries, and later Rāma traditions, including Kampaṉ's Tamil Rāmāyaṇam (in the library), handle the scene in their own ways. See also knowledge/narratives.jsonl: rama-kills-vali."
+        },
+        {
+          "step": 10,
+          "title": "Vibhīṣaṇa's choice and Rāma's refuge",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "6.14.p1",
+              "ref_to": "6.18.p5",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "In Laṅkā, Rāvaṇa's brother Vibhīṣaṇa counsels returning Sītā and is insulted by Rāvaṇa and Indrajit. He leaves Laṅkā and comes to Rāma's camp, where the monkey leaders debate whether to trust him, and Rāma decides to give him protection.",
+          "reflection_questions": [
+            "Vibhīṣaṇa leaves his own brother. Was that loyalty or betrayal, in your view?",
+            "What does it take to welcome someone others distrust?",
+            "Have you ever had to choose between your own people and what you believed was right?"
+          ],
+          "commentary_hint": "Rāma's words about protecting anyone who seeks refuge became central to Śrīvaiṣṇava teaching on surrender (śaraṇāgati), and commentators in that tradition read this episode closely. See also knowledge/narratives.jsonl: vibhishana-seeks-refuge."
+        },
+        {
+          "step": 11,
+          "title": "Sītā's ordeal",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "6.115.p1",
+              "ref_to": "6.120.p3",
+              "edition_hint": "ramayana-valmiki.en.griffith"
+            }
+          ],
+          "orientation": "After Rāvaṇa's death, Sītā is brought before Rāma in the presence of the army. Rāma speaks harshly to her about her time in Rāvaṇa's house; Sītā answers him, asks Lakṣmaṇa to build a pyre and enters the fire, and after the gods appear, Agni returns her unharmed.",
+          "reflection_questions": [
+            "What do you notice in Sītā's reply to Rāma?",
+            "How do you hold this episode together with the rest of what you have read about Rāma?",
+            "Have you ever had to prove yourself to someone who should have trusted you? What did it cost?"
+          ],
+          "commentary_hint": "This scene is read in very different ways: as a test of public trust, as divine play, or as a wrong done to Sītā; some later tellings, such as the Rāmcaritmānas, introduce a shadow Sītā so that the real Sītā is never held captive. See also knowledge/narratives.jsonl: sita-fire-ordeal."
+        },
+        {
+          "step": 12,
+          "title": "Sītā's exile and return to the Earth",
+          "readings": [
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "7.53.p1",
+              "ref_to": "7.60.p1",
+              "edition_hint": "ramayana-valmiki.en.dutt"
+            },
+            {
+              "work_id": "ramayana-valmiki",
+              "ref_from": "7.109.p1",
+              "ref_to": "7.110.p1",
+              "edition_hint": "ramayana-valmiki.en.dutt"
+            }
+          ],
+          "orientation": "In the Uttara Kāṇḍa, Rāma learns that his subjects are gossiping about Sītā's time in Laṅkā and decides to send her away, although she is pregnant. Lakṣmaṇa leaves her near the Gaṅgā and Vālmīki gives her shelter in his hermitage. In the second reading, years later, Sītā is brought before Rāma's assembly and calls on the Earth to bear witness to her.",
+          "reflection_questions": [
+            "What do you make of Rāma placing public opinion above his own knowledge of Sītā?",
+            "Sītā's final act is a refusal as much as a proof. How do you read it?",
+            "What would justice for Sītā have looked like, in your view?"
+          ],
+          "commentary_hint": "Many scholars treat the Uttara Kāṇḍa as a later addition to Vālmīki's poem, and this episode has been retold, softened or omitted in many later traditions; it remains one of the most debated passages in the Rāma tradition. See also knowledge/narratives.jsonl: sita-banished, sita-returns-to-the-earth."
+        }
+      ]
+    },
+    {
+      "path_id": "yoga-sutra-eight-limbs",
+      "title": "The Yoga Sūtra: the eight limbs",
+      "summary": "Patañjali's eight limbs of yoga in context: the sūtras that define yoga and its obstacles, the limbs from the ethical restraints to absorption, and the closing sūtras on isolation (kaivalya).",
+      "level": "intermediate",
+      "tradition_note": "The only English translation in the library is Charles Johnston's (1912), with his own commentary. Johnston wrote from a Theosophical standpoint and renders key terms in his own vocabulary; for example, he translates devotion to Īśvara (īśvara-praṇidhāna) as service of, or obedience to, the Master, and calls the restraints (yamas) Commandments and the observances (niyamas) Rules, so it helps to keep the Sanskrit terms in view. The Yoga school's dualism of consciousness (puruṣa) and nature (prakṛti) differs from Vedānta, and Śaṅkara's Brahma Sūtra commentary in English (brahma-sutra.cm.en.thibaut-shankara, at 2.1.3) records a Vedānta response to Yoga. Sūtra numbers follow Johnston's edition.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "What yoga is",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "1.1",
+              "ref_to": "1.16",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "1.0.p1",
+              "ref_to": "1.16.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "The first book opens by announcing its subject and defining yoga as the stilling of the movements of the mind, so that the seer rests in its own nature. It then sorts those mental movements into five kinds and names practice and dispassion as the means of stilling them.",
+          "reflection_questions": [
+            "When during an ordinary day is your mind most still, and when is it most restless?",
+            "What does practice mean to you, and what does letting go mean?",
+            "How does Johnston's wording compare with other translations you may know?"
+          ],
+          "commentary_hint": "Classical commentators and modern teachers differ over how literally the stilling of the mind is to be taken. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 2,
+          "title": "Īśvara, obstacles and four attitudes",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "1.23",
+              "ref_to": "1.33",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "1.23.p1",
+              "ref_to": "1.33.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "These sūtras offer devotion to Īśvara as another route to concentration, describe Īśvara as a distinct self untouched by affliction and action, and name the syllable Om as its expression. They then list the obstacles that scatter the mind and recommend friendliness, compassion, gladness and equanimity toward different kinds of people as a way to clear it.",
+          "reflection_questions": [
+            "Which of the obstacles listed in 1.30 do you know best?",
+            "Which of the four attitudes in 1.33 comes easily to you, and which is hardest?",
+            "What place, if any, does devotion have in your own practice?"
+          ],
+          "commentary_hint": "In classical Yoga, Īśvara is a special self rather than the creator or material cause of the world, which is one point where Yoga and the Vedānta schools part. Johnston renders Īśvara as the Master. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 3,
+          "title": "The yoga of action and the afflictions",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.1",
+              "ref_to": "2.11",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.0.p1",
+              "ref_to": "2.11.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "The second book begins with the yoga of action: austerity, self-study and devotion to Īśvara. It names five afflictions, with ignorance as the ground of the others, defines each of them, and says how they are to be weakened.",
+          "reflection_questions": [
+            "Of the five afflictions, which do you recognise most readily in yourself?",
+            "What would self-study mean in your life right now?",
+            "Why might the text treat ignorance as the soil in which the other afflictions grow?"
+          ],
+          "commentary_hint": "Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 4,
+          "title": "Suffering, the seer and the seen",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.12",
+              "ref_to": "2.27",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.12.p1",
+              "ref_to": "2.27.p2",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "These sūtras trace action and its results to the afflictions and state that, for the discerning, all experience is bound up with suffering. They identify the cause of avoidable suffering as the conjunction of the seer with the seen, describe the seen as made of the three guṇas, and present unwavering discernment as the means to end that conjunction.",
+          "reflection_questions": [
+            "The text speaks of suffering that has not yet come and can be avoided. What does that suggest to you?",
+            "When have you confused yourself with something you were only observing?",
+            "How do you respond to the claim that, for the discerning, all experience involves suffering?"
+          ],
+          "commentary_hint": "Vedānta commentators, who do not accept the Yoga school's dualism, read the relation of seer and seen differently from the Yoga commentators. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 5,
+          "title": "The eight limbs named: restraints and observances",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.28",
+              "ref_to": "2.34",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.28.p1",
+              "ref_to": "2.34.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "Here the text names the eight limbs of yoga and defines the first two: five restraints (non-harming, truthfulness, non-stealing, continence and non-possessiveness) and five observances (purity, contentment, austerity, self-study and devotion to Īśvara). It calls the restraints a great vow when they are not limited by birth, place, time or circumstance, and advises cultivating the opposite when contrary thoughts arise.",
+          "reflection_questions": [
+            "Which restraint or observance asks the most of you at this point in your life?",
+            "What does it mean to you that the restraints hold regardless of circumstance?",
+            "When have you deliberately cultivated the opposite of a harmful thought? What happened?"
+          ],
+          "commentary_hint": "Johnston's English for several terms is his own: continence (brahmacarya) appears as abstaining from impurity, non-possessiveness (aparigraha) as abstaining from covetousness, self-study (svādhyāya) as spiritual reading, and devotion to Īśvara as obedience to the Master. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 6,
+          "title": "What the restraints and observances bring",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.35",
+              "ref_to": "2.45",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.35.p1",
+              "ref_to": "2.45.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "Each sūtra in this group pairs one restraint or observance with what follows when it is firmly established, for example the ceasing of hostility around a person grounded in non-harming. The claims range from the psychological to what the text presents as extraordinary results.",
+          "reflection_questions": [
+            "Which of these pairings rings true from your own experience?",
+            "How do you read the claims that sound extraordinary?",
+            "What changes in the people around you when you are at peace?"
+          ],
+          "commentary_hint": "Commentators differ over how literally to take the results promised here. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 7,
+          "title": "Posture, breath and withdrawal",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.46",
+              "ref_to": "2.55",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "2.46.p1",
+              "ref_to": "2.55.p2",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "The third, fourth and fifth limbs are treated briefly. Posture is to be steady and comfortable, regulation of breath is described by its direction, place, time and number, and withdrawal is the senses following the mind inward rather than going out to their objects; the sūtras name no particular postures.",
+          "reflection_questions": [
+            "What does steady and comfortable mean in your own body?",
+            "How does your breathing change with your mood?",
+            "When have you been able to withdraw your attention from distraction, and what helped?"
+          ],
+          "commentary_hint": "The sūtras themselves name no postures; the commentary attributed to Vyāsa lists several seated postures, and modern postural yoga draws mainly on later sources. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 8,
+          "title": "Concentration, meditation and absorption",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "3.1",
+              "ref_to": "3.8",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "3.0.p1",
+              "ref_to": "3.8.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "The third book defines the last three limbs: concentration as binding the mind to one place, meditation as an unbroken flow of awareness there, and absorption as the state in which only the object shines forth, as though empty of its own form. The three together are called saṃyama, and the text calls them inner in relation to the first five limbs and yet outer in relation to seedless absorption.",
+          "reflection_questions": [
+            "Where do you notice the difference between paying attention and sustaining it?",
+            "Have you ever been so absorbed in something that you lost track of yourself? What was it like?",
+            "Why might the text insist that even these inner limbs are outer in some respect?"
+          ],
+          "commentary_hint": "Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 9,
+          "title": "Powers and their place",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "3.37",
+              "ref_to": "3.37",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "3.49",
+              "ref_to": "3.55",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "3.37.p1",
+              "ref_to": "3.37.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "3.49.p1",
+              "ref_to": "3.55.p1",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "Much of the third book lists powers said to arise from saṃyama on various objects. This step reads the sūtra that calls such powers obstacles to absorption even though they look like attainments in ordinary life, and the closing sūtras of the book, which make dispassion even toward those attainments a condition of isolation.",
+          "reflection_questions": [
+            "What kinds of success could become obstacles to what you most care about?",
+            "What would dispassion toward your own achievements look like?",
+            "Why do you think the text lists the powers at such length before setting them aside?"
+          ],
+          "commentary_hint": "Commentators and modern readers differ over whether the powers are to be taken literally, psychologically or symbolically. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        },
+        {
+          "step": 10,
+          "title": "Isolation",
+          "readings": [
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "4.25",
+              "ref_to": "4.34",
+              "edition_hint": "yoga-sutra.en.johnston"
+            },
+            {
+              "work_id": "yoga-sutra",
+              "ref_from": "4.25.p1",
+              "ref_to": "4.34.p2",
+              "edition_hint": "yoga-sutra.cm.en.johnston"
+            }
+          ],
+          "orientation": "The last book discusses mind, karma and perception, and closes with these sūtras on the discerning person whose mind inclines toward isolation. They describe an absorption that the Sanskrit calls the cloud of dharma (dharma-megha), which Johnston renders in his own way, and define isolation as the return of the guṇas to their source, with pure consciousness established in its own nature.",
+          "reflection_questions": [
+            "How do you understand the goal described here, in your own words?",
+            "Looking back over the eight limbs, which one do you most want to carry into daily life?",
+            "Does the word isolation sound like loss or like freedom to you, and why?"
+          ],
+          "commentary_hint": "Yoga's account of the goal as the isolation of consciousness from nature differs from the Vedānta schools' accounts of liberation, which also differ among themselves. Johnston's own commentary is yoga-sutra.cm.en.johnston; the classical commentary attributed to Vyāsa (yoga-sutra-vyasa-bhashya.sa.dcs) and Bhoja's Rājamārtaṇḍa (yoga-sutra-rajamartanda.sa.dcs) are in Sanskrit."
+        }
+      ]
+    },
+    {
+      "path_id": "vedanta-schools-brahma-sutra-opening",
+      "title": "Schools of Vedānta on the Brahma Sūtra's opening sūtras",
+      "summary": "A side-by-side reading of how Śaṅkara (Advaita) and Rāmānuja (Viśiṣṭādvaita) interpret the first four sūtras of the Brahma Sūtra, using George Thibaut's English translations of both commentaries.",
+      "level": "advanced",
+      "tradition_note": "The Brahma Sūtra's aphorisms are too terse to read without a commentary, and each school's commentary is also a statement of its system. Both commentaries here were translated by George Thibaut for the Sacred Books of the East, so differences in wording reflect the commentators rather than two translators. The library's English Śaṅkara commentary covers adhyāya 1 and the first two pādas of adhyāya 2; Rāmānuja's is complete. Madhva's Dvaita commentary and those of other schools are not in the library. Sūtra numbers do not always match: in the first pāda, Rāmānuja's numbering runs one ahead of Śaṅkara's from 1.1.9 onward. Paragraph references such as 1.1.1.p21 are the library's own divisions of Thibaut's text.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "The four opening sūtras",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1",
+              "ref_to": "1.1.4",
+              "edition_hint": "brahma-sutra.en.thibaut-shankara"
+            },
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1",
+              "ref_to": "1.1.4",
+              "edition_hint": "brahma-sutra.en.thibaut-ramanuja"
+            },
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1",
+              "ref_to": "1.1.4",
+              "edition_hint": "brahma-sutra.sa.gretil"
+            }
+          ],
+          "orientation": "The Brahma Sūtra opens with four short aphorisms: a statement that the inquiry into Brahman now begins, a definition of Brahman by reference to the origin of the world, an appeal to scripture, and a claim about how the Vedānta texts cohere. Read Thibaut's two English renderings side by side; the bracketed words he adds come from each commentary and already show where the readings part.",
+          "reflection_questions": [
+            "Before reading any commentary, what do you think each sūtra means?",
+            "Where do the two English renderings differ, and what might follow from the difference?",
+            "What does it mean for a text to need a commentary in order to be read at all?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja read these sūtras differently, most visibly 1.1.3 and 1.1.4; the steps that follow read each commentary in turn."
+        },
+        {
+          "step": 2,
+          "title": "Śaṅkara's preamble on superimposition",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.0.p1",
+              "ref_to": "1.1.0.p6",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-shankara"
+            }
+          ],
+          "orientation": "Before commenting on the first sūtra, Śaṅkara writes a preamble on superimposition: how the self and the not-self, though opposed in nature like light and darkness, are habitually confused in ordinary experience. He presents this confusion as the condition of all ordinary knowing and acting, including the use of scripture, and its removal as the purpose of the Vedānta texts.",
+          "reflection_questions": [
+            "Can you think of an everyday case where you attribute to yourself something that belongs to the body or the mind?",
+            "What follows, in Śaṅkara's argument, from calling ordinary experience a kind of confusion?",
+            "Where do you find his argument most compelling, and where would you push back?"
+          ],
+          "commentary_hint": "This preamble is the classic statement of Advaita's starting point; Rāmānuja's critique of the related doctrine of avidyā is read in step 6. Thibaut's footnotes are stored as notes attached to each paragraph."
+        },
+        {
+          "step": 3,
+          "title": "Śaṅkara on the first sūtra",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1.p1",
+              "ref_to": "1.1.1.p8",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-shankara"
+            }
+          ],
+          "orientation": "Śaṅkara asks what must come before the inquiry into Brahman and argues that it is not the prior study of ritual duty. He names instead discrimination between the eternal and the non-eternal, dispassion, a set of inner disciplines beginning with calm, and the desire for liberation, and he explains why Brahman, though in one sense already known as one's own self, must still be inquired into.",
+          "reflection_questions": [
+            "What do you think should come before a serious inquiry into ultimate questions?",
+            "How can something be already known and still need to be inquired into?",
+            "Which of the preconditions Śaṅkara names seems hardest to meet?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja disagree here: Śaṅkara denies and Rāmānuja affirms that the inquiry into Brahman presupposes the inquiry into ritual duty (Pūrva Mīmāṃsā); compare step 4."
+        },
+        {
+          "step": 4,
+          "title": "Rāmānuja on the first sūtra: what comes before",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.0.p1",
+              "ref_to": "1.1.1.p20",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "Rāmānuja opens with a short invocation and a note that he follows the earlier explanation of Bodhāyana, and then takes the sūtra's opening word to mean after the study of the ritual portion of the Veda. He argues that knowing the limited fruits of works leads to the desire for Brahman, and he describes the knowledge that brings release as meditation, a steady remembrance that has the character of seeing.",
+          "reflection_questions": [
+            "How does Rāmānuja's account of the path differ from Śaṅkara's in step 3?",
+            "What do you make of knowledge being described as steady remembrance rather than a single insight?",
+            "Is there anything you came to value only after seeing the limits of something else?"
+          ],
+          "commentary_hint": "Rāmānuja's comment on 1.1.1 is very long (paragraphs 1.1.1.p1 to 1.1.1.p200); this path reads it in four parts. Compare it directly with Śaṅkara's comment in step 3."
+        },
+        {
+          "step": 5,
+          "title": "Rāmānuja states the opposing view",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1.p21",
+              "ref_to": "1.1.1.p54",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "Here Rāmānuja sets out, at length and in its own terms, the view he will reject: that Brahman is pure consciousness without any difference and that plurality is due to beginningless ignorance. Thibaut's headings mark the stages of the argument, from the authority of scripture over perception to consciousness as self-luminous, and the section ends with a summing up of the opponent's position.",
+          "reflection_questions": [
+            "How fair does this account of the opposing view seem to you, having read Śaṅkara's preamble?",
+            "Which step in the opponent's argument seems strongest, and which weakest?",
+            "Why might a commentator state an opposing view so fully before answering it?"
+          ],
+          "commentary_hint": "This is Rāmānuja's presentation of an Advaita position, not Śaṅkara's own text, and it draws on Advaita writers after Śaṅkara; compare it with Śaṅkara's preamble (step 2) and ask where an Advaitin might accept or reject the summary."
+        },
+        {
+          "step": 6,
+          "title": "Rāmānuja's critique of avidyā",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1.p142",
+              "ref_to": "1.1.1.p166",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "This part examines the doctrine of avidyā, the ignorance that the opposing view holds responsible for the appearance of plurality. Rāmānuja asks where such ignorance could reside, whether it is real, unreal or neither, how it could be known, and how knowledge could remove it, and he presses these questions one after another.",
+          "reflection_questions": [
+            "Which of Rāmānuja's questions about avidyā seems hardest for the opposing view to answer?",
+            "How might an Advaitin reply to the question of where ignorance resides?",
+            "What does this debate suggest about the difference between not knowing and knowing wrongly?"
+          ],
+          "commentary_hint": "Later Viśiṣṭādvaita tradition counts seven untenabilities of avidyā in this section. Read Śaṅkara's preamble (step 2) again alongside it."
+        },
+        {
+          "step": 7,
+          "title": "Rāmānuja on how scripture fits together",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.1.p183",
+              "ref_to": "1.1.1.p188",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "After the polemic, Rāmānuja summarises his own way of reconciling texts that seem to teach difference with texts that seem to teach unity. He presents conscious beings and matter as related to Brahman as a body is related to its self, and uses that relation to read statements of identity and of difference as consistent.",
+          "reflection_questions": [
+            "How does the body and self relation work as an analogy for you? Where does it strain?",
+            "How would you reconcile two authorities that seem to say opposite things?",
+            "What is gained, and what lost, if the world is real but wholly dependent?"
+          ],
+          "commentary_hint": "The body and self relation is central to Viśiṣṭādvaita exegesis. Śaṅkara handles the same kinds of texts by treating statements of difference as valid within ordinary experience (see his preamble, step 2, and his comment on 1.1.4, step 10)."
+        },
+        {
+          "step": 8,
+          "title": "The second sūtra: the origin of the world",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.2.p1",
+              "ref_to": "1.1.2.p5",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-shankara"
+            },
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.2.p1",
+              "ref_to": "1.1.2.p5",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "The second sūtra defines Brahman as the source from which the world arises, by which it is sustained and into which it is withdrawn. Śaṅkara explains why the sūtra is not offering a proof by inference and gives reasoning a supporting role alongside scripture, while Rāmānuja asks whether such marks can identify Brahman at all and argues that they cannot do so for a Brahman held to be free of all difference.",
+          "reflection_questions": [
+            "What kind of definition is it to define something by what comes from it?",
+            "Where do the two commentators agree on this sūtra, and where do they part?",
+            "What role do you give to reasoning in matters where scripture or tradition also speaks?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja read this sūtra within their different accounts of Brahman's relation to the world; read the two comments one after the other."
+        },
+        {
+          "step": 9,
+          "title": "The third sūtra: scripture as source",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.3.p1",
+              "ref_to": "1.1.3.p4",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-shankara"
+            },
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.3.p1",
+              "ref_to": "1.1.3.p7",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "Thibaut's two renderings of this sūtra already diverge: one makes Brahman the source of scripture, the other makes scripture the source of our knowledge of Brahman. Śaṅkara offers both explanations, while Rāmānuja spends most of his comment arguing that the existence of a creator cannot be established by inference and is known from scripture alone.",
+          "reflection_questions": [
+            "Why might it matter whether a creator can be known by reasoning?",
+            "What do you make of Śaṅkara giving two readings of one sūtra?",
+            "Where do you think the limits of argument lie in questions about God?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja read this sūtra differently; Rāmānuja's comment is an extended critique of the inferential proof of a creator associated with the Nyāya school."
+        },
+        {
+          "step": 10,
+          "title": "Śaṅkara on the fourth sūtra",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.4.p1",
+              "ref_to": "1.1.4.p14",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-shankara"
+            }
+          ],
+          "orientation": "Śaṅkara's comment on the fourth sūtra is one of the longest in this part of his work and divides naturally at paragraph 1.1.4.p9. He argues against those who hold that the Vedānta texts serve some injunction to act or to meditate, maintaining that they inform about an existing Brahman and that liberation is not produced by action but is the nature of Brahman itself.",
+          "reflection_questions": [
+            "Why does it matter to Śaṅkara that liberation is not produced by action?",
+            "What is the difference between being told to do something and being told what is so?",
+            "Where, if anywhere, does practice fit in Śaṅkara's account?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja read this sūtra differently, and the question whether knowledge of Brahman is itself enjoined as meditation is one of the sharpest differences between them; compare steps 11 and 12."
+        },
+        {
+          "step": 11,
+          "title": "Rāmānuja on the fourth sūtra, part one",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.4.p1",
+              "ref_to": "1.1.4.p11",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "Most of Rāmānuja's comment on the fourth sūtra is a chain of positions, each presented by an opponent of the last. In this first part a ritualist argues that texts which enjoin nothing cannot be authoritative, and a second opponent holds that the texts enjoin meditation and then argues against the view that knowledge alone removes ignorance.",
+          "reflection_questions": [
+            "Which of these positions would you have found most persuasive before reading Śaṅkara and Rāmānuja?",
+            "How do you keep track of whose voice is speaking in a layered argument like this?",
+            "What do you think is at stake in whether meditation is commanded or not?"
+          ],
+          "commentary_hint": "Śaṅkara and Rāmānuja read this sūtra differently. Thibaut marks which opponent is speaking at the start of each paragraph; Rāmānuja's own conclusion comes only in part two."
+        },
+        {
+          "step": 12,
+          "title": "Rāmānuja on the fourth sūtra, part two",
+          "readings": [
+            {
+              "work_id": "brahma-sutra",
+              "ref_from": "1.1.4.p12",
+              "ref_to": "1.1.4.p22",
+              "edition_hint": "brahma-sutra.cm.en.thibaut-ramanuja"
+            }
+          ],
+          "orientation": "The chain continues with a debate over difference-in-identity (bhedābheda) as an account of the self's relation to Brahman, and a final objection from the ritualist. Rāmānuja's own answer comes in the closing paragraphs, where he explains how the Vedānta texts are connected with Brahman as the highest aim of human life.",
+          "reflection_questions": [
+            "Having read both commentators on all four sūtras, where do you find yourself drawn, and why?",
+            "Which question raised in these readings would you most like to keep thinking about?",
+            "How has reading two rival commentaries changed the way you read the sūtras themselves?"
+          ],
+          "commentary_hint": "Rāmānuja rejects both Śaṅkara's non-dualism and the difference-in-identity view discussed here. Madhva's Dvaita reading of the same sūtras is not in the library."
+        }
+      ]
+    },
+    {
+      "path_id": "bhakti-poetry-introduction",
+      "title": "An introduction to bhakti poetry",
+      "summary": "A first reading of devotional poetry from the library: Kabīr in Tagore's English, the Tirukkural's opening chapters in English, and Tamil and Marathi poems by Āṇṭāḷ, Nammāḻvār, Māṇikkavācakar, Appar, Tukārām, Jñāneśvar and Rāmdās in the original languages.",
+      "level": "beginner",
+      "tradition_note": "Bhakti poets wrote in the spoken languages of their regions and addressed God with intimacy, longing, complaint and praise. The poets here belong to different traditions: Vaiṣṇava (Āṇṭāḷ and Nammāḻvār among the Tamil Āḻvārs, and Jñāneśvar and Tukārām among the Marathi Vārkarīs), Śaiva (Appar and Māṇikkavācakar), devotion to Rāma (Rāmdās), and the sant tradition of a God without form (Kabīr), which criticises the outward religion of every community. The Tirukkural is an ethical classic rather than a bhakti text, and its religious affiliation is debated; it is included because its first chapter praises God and because it is the library's English route into classical Tamil. Tagore's 1915 versions of Kabīr were made from a collection edited by Kshitimohan Sen, and scholars have questioned how many of those poems go back to Kabīr himself. The Tamil and Marathi works are in the library only in the original languages.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "Kabīr: where God is found",
+          "readings": [
+            {
+              "work_id": "songs-of-kabir",
+              "ref_from": "1",
+              "ref_to": "10",
+              "edition_hint": "songs-of-kabir.en.tagore"
+            }
+          ],
+          "orientation": "The first ten songs in Tagore's selection gather several of Kabīr's recurring themes: a God said to be close at hand rather than located in places of worship, the irrelevance of caste to the seeker, and the urgency of realisation within this life. Notice the forms of address, to a servant, a friend, a brother, a sadhu or a fakir, and how often a poem ends in Kabīr's own voice.",
+          "reflection_questions": [
+            "Which of these songs speaks most directly to you, and why?",
+            "Where have you looked for meaning that turned out to be closer than you expected?",
+            "What do you make of a poet who names himself in his own poems?"
+          ],
+          "commentary_hint": "Kabīr is claimed by several communities, including Sikh, Kabīrpanthī and wider Hindu devotional traditions, and each reads him in its own way; Tagore's English adds its own colouring."
+        },
+        {
+          "step": 2,
+          "title": "Kabīr: against outward observance",
+          "readings": [
+            {
+              "work_id": "songs-of-kabir",
+              "ref_from": "42",
+              "ref_to": "42",
+              "edition_hint": "songs-of-kabir.en.tagore"
+            },
+            {
+              "work_id": "songs-of-kabir",
+              "ref_from": "66",
+              "ref_to": "67",
+              "edition_hint": "songs-of-kabir.en.tagore"
+            },
+            {
+              "work_id": "songs-of-kabir",
+              "ref_from": "69",
+              "ref_to": "69",
+              "edition_hint": "songs-of-kabir.en.tagore"
+            },
+            {
+              "work_id": "songs-of-kabir",
+              "ref_from": "91",
+              "ref_to": "91",
+              "edition_hint": "songs-of-kabir.en.tagore"
+            }
+          ],
+          "orientation": "These five songs turn Kabīr's sharpness on religious display: pilgrimage to holy waters, the ascetic's dyed robe, the call to prayer, the boundaries between temple and mosque, and learning in Sanskrit. Read them as a group and notice what each poem sets against the practice it criticises.",
+          "reflection_questions": [
+            "Which of these criticisms would land closest to home in your own tradition or practice?",
+            "What does each poem offer in place of the practice it criticises?",
+            "Is there a form of outward religion you value despite Kabīr's warnings? Why?"
+          ],
+          "commentary_hint": "Kabīr's criticism of both Hindu and Muslim practice is read by some as a rejection of all institutions and by others as a call to inwardness within them."
+        },
+        {
+          "step": 3,
+          "title": "Kabīr: longing and union",
+          "readings": [
+            {
+              "work_id": "songs-of-kabir",
+              "ref_from": "31",
+              "ref_to": "40",
+              "edition_hint": "songs-of-kabir.en.tagore"
+            }
+          ],
+          "orientation": "In these songs Kabīr speaks as a bride longing for her husband, calls on his own heart to dance, and pictures the body as a lyre tuned and played by the divine. The moods move between the pain of separation and the joy of meeting, a pattern shared by many bhakti poets across languages.",
+          "reflection_questions": [
+            "Which image of the relationship with the divine here feels most true, or most strange, to you?",
+            "What has longing taught you, in any part of your life?",
+            "How do these poems compare with love poetry you already know?"
+          ],
+          "commentary_hint": "Poets in the formless (nirguṇa) and with-form (saguṇa) streams of bhakti both use the language of love and separation, but they understand its object differently."
+        },
+        {
+          "step": 4,
+          "title": "The Tirukkural: the praise of God and the possession of love",
+          "readings": [
+            {
+              "work_id": "tirukkural",
+              "ref_from": "1",
+              "ref_to": "10",
+              "edition_hint": "tirukkural.en.drew-lazarus"
+            },
+            {
+              "work_id": "tirukkural",
+              "ref_from": "71",
+              "ref_to": "80",
+              "edition_hint": "tirukkural.en.drew-lazarus"
+            },
+            {
+              "work_id": "tirukkural",
+              "ref_from": "1",
+              "ref_to": "10",
+              "edition_hint": "tirukkural.en.pope"
+            },
+            {
+              "work_id": "tirukkural",
+              "ref_from": "1",
+              "ref_to": "10",
+              "edition_hint": "tirukkural.ta.pm"
+            }
+          ],
+          "orientation": "The Tirukkural is a collection of 1,330 two-line couplets arranged in chapters of ten. Its first chapter praises God through a series of titles without naming any particular deity, and its eighth chapter, on the possession of love, treats love as what makes a life truly alive. Read Drew and Lazarus's prose beside Pope's verse, and the Tamil if you can.",
+          "reflection_questions": [
+            "Which couplet would you want to remember, and why?",
+            "Why might an ethical work begin by praising God without naming a particular one?",
+            "What does it look like, in your life, when love is present or absent?"
+          ],
+          "commentary_hint": "Because the first chapter names no deity, Śaiva, Vaiṣṇava, Jain and other readers have each claimed the Tirukkural; scholars still debate its affiliation."
+        },
+        {
+          "step": 5,
+          "title": "Āṇṭāḷ: the Tiruppāvai",
+          "readings": [
+            {
+              "work_id": "divya-prabandham-tiruppavai",
+              "ref_from": "474",
+              "ref_to": "503",
+              "edition_hint": "divya-prabandham-tiruppavai.ta.pm"
+            }
+          ],
+          "orientation": "Āṇṭāḷ, the only woman among the twelve Āḻvārs, composed these thirty verses in the voice of the cowherd girls of Kṛṣṇa's village, who rise before dawn in the month of Mārkaḻi to bathe and keep a vow. The poem moves from waking friends house by house to arriving at Kṛṣṇa's door. The library holds it in Tamil only.",
+          "reflection_questions": [
+            "What do you make of devotion expressed as a shared vow among friends rather than a private practice?",
+            "Is there a season or a time of day that feels especially suited to prayer or reflection for you?",
+            "How does it change a poem to know it is still sung every year?"
+          ],
+          "commentary_hint": "Śrīvaiṣṇava teachers wrote detailed commentaries on the Tiruppāvai, and its verses are recited in temples and homes during Mārkaḻi; none of the commentaries is in the library."
+        },
+        {
+          "step": 6,
+          "title": "Nammāḻvār: the first decad of the Tiruvāymoḻi",
+          "readings": [
+            {
+              "work_id": "divya-prabandham-tiruvaymoli",
+              "ref_from": "2791",
+              "ref_to": "2801",
+              "edition_hint": "divya-prabandham-tiruvaymoli.ta.pm"
+            }
+          ],
+          "orientation": "The Tiruvāymoḻi of Nammāḻvār is arranged in decads of ten verses with a closing verse, and Śrīvaiṣṇava tradition honours it as a Tamil Veda. Its opening decad is a dense hymn on the Lord's supremacy and his presence in all things, in tightly patterned verse. The library holds it in Tamil only.",
+          "reflection_questions": [
+            "What do you make of a tradition that treats a vernacular poem as equal to the Veda?",
+            "How do you hold together a God beyond everything and a God present in everything?",
+            "If you read Tamil, which word or line stays with you?"
+          ],
+          "commentary_hint": "Śrīvaiṣṇava commentaries, beginning with one by Rāmānuja's disciple Piḷḷāṉ, read this decad in the light of Viśiṣṭādvaita; none is in the library."
+        },
+        {
+          "step": 7,
+          "title": "Māṇikkavācakar: the Śivapurāṇam and the Tiruvempāvai",
+          "readings": [
+            {
+              "work_id": "tiruvachakam",
+              "ref_from": "1",
+              "ref_to": "1",
+              "edition_hint": "tiruvachakam.ta.pm"
+            },
+            {
+              "work_id": "tiruvachakam",
+              "ref_from": "155",
+              "ref_to": "174",
+              "edition_hint": "tiruvachakam.ta.pm"
+            }
+          ],
+          "orientation": "The Tiruvācakam of the Śaiva poet Māṇikkavācakar opens with the Śivapurāṇam, a hymn of praise and self-surrender to Śiva, and later includes the Tiruvempāvai, twenty verses in which girls wake one another before dawn to bathe and praise Śiva. Read the Tiruvempāvai next to Āṇṭāḷ's Tiruppāvai and notice the shared form. The library holds both in Tamil only.",
+          "reflection_questions": [
+            "What do the Vaiṣṇava and Śaiva dawn songs share, and where do they differ?",
+            "What does self-surrender mean to you, and what does it not mean?",
+            "How does praise change the one who praises?"
+          ],
+          "commentary_hint": "The Tiruvācakam belongs to the eighth book of the Śaiva canon (Tirumuṟai), and Śaiva Siddhānta reads it within its own theology; no commentary is in the library."
+        },
+        {
+          "step": 8,
+          "title": "Appar: the hymn at Tiruvatikai",
+          "readings": [
+            {
+              "work_id": "tevaram-appar",
+              "ref_from": "4.1.1",
+              "ref_to": "4.1.10",
+              "edition_hint": "tevaram-appar.ta.pm"
+            }
+          ],
+          "orientation": "This is the first hymn in the Tēvāram collection of Appar (Tirunāvukkaracar), addressed to Śiva at Tiruvatikai Vīraṭṭāṉam. Śaiva tradition holds that Appar sang it when, after years as a Jain monk, he turned back to Śiva while suffering from a severe illness, and each verse ends with the same appeal. The library holds it in Tamil only.",
+          "reflection_questions": [
+            "What do you make of a hymn born, according to tradition, out of pain and return?",
+            "Have you ever come back to something you had left? What drew you back?",
+            "Why might a poem repeat the same appeal at the end of every verse?"
+          ],
+          "commentary_hint": "The traditional account of Appar's life is told in the Periya Purāṇam, also in the library in Tamil (periya-puranam.ta.pm); historians read these hagiographies with care."
+        },
+        {
+          "step": 9,
+          "title": "Tukārām: the form at Paṇḍharpūr",
+          "readings": [
+            {
+              "work_id": "tukaram-gatha",
+              "ref_from": "1",
+              "ref_to": "20",
+              "edition_hint": "tukaram-gatha.mr.wikisource"
+            }
+          ],
+          "orientation": "The Gāthā of Tukārām, the seventeenth-century Vārkarī poet, opens in this edition with abhaṅgas that dwell on the form of Viṭhobā of Paṇḍharpūr, standing on a brick with his hands on his hips. Notice how description turns into address and plea, and how from the seventh poem the voice becomes that of a woman who has left home and family for her divine lover, whatever people say. The library holds part of the Gāthā, in Marathi only.",
+          "reflection_questions": [
+            "What does it mean to you to fix the eyes on a single beloved form?",
+            "Why might a male poet speak in a woman's voice to express devotion?",
+            "Is there an image, place or person that steadies your attention?"
+          ],
+          "commentary_hint": "The Vārkarī tradition sings Tukārām's abhaṅgas on the pilgrimage to Paṇḍharpūr; the order of abhaṅgas varies between editions, and this one follows Wikisource."
+        },
+        {
+          "step": 10,
+          "title": "Jñāneśvar: the Pasāyadān",
+          "readings": [
+            {
+              "work_id": "jnaneshvari",
+              "ref_from": "18.1794",
+              "ref_to": "18.1802",
+              "edition_hint": "jnaneshvari.mr.wikisource"
+            }
+          ],
+          "orientation": "The Jñāneśvarī is Jñāneśvar's thirteenth-century Marathi commentary on the Bhagavad Gītā, written in ovī verse. Its closing prayer, known as the Pasāyadān, asks the God of the universe for a gift for the whole world rather than for the poet alone, and it is still widely sung in Maharashtra. The library holds the Jñāneśvarī in Marathi only.",
+          "reflection_questions": [
+            "What would you ask for if your prayer had to include the whole world?",
+            "How does it change a commentary to end in prayer rather than in argument?",
+            "Who would you want to be included in such a prayer, including people you find difficult?"
+          ],
+          "commentary_hint": "The Jñāneśvarī reads the Gītā through the Nāth and Vārkarī traditions and is itself treated as scripture by the Vārkarīs; ovī numbers vary slightly between editions."
+        },
+        {
+          "step": 11,
+          "title": "Rāmdās: verses to the mind",
+          "readings": [
+            {
+              "work_id": "manache-shlok",
+              "ref_from": "1",
+              "ref_to": "20",
+              "edition_hint": "manache-shlok.mr.wikisource"
+            }
+          ],
+          "orientation": "Samarth Rāmdās, a seventeenth-century Marathi saint devoted to Rāma, addressed these verses to his own mind, and most of them begin by addressing it directly. The first twenty set out a path of devotion through daily remembrance of Rāma and the giving up of anger, greed and harmful intention, and several reflect on how suddenly death comes. The library holds them in Marathi only.",
+          "reflection_questions": [
+            "If you were to address your own mind as Rāmdās does, what would you say to it?",
+            "Which habit of mind would you most like to set down?",
+            "Looking back over this path, which poet or poem would you like to return to, and why?"
+          ],
+          "commentary_hint": "Rāmdās's teaching joins devotion with active engagement in the world; his Karuṇāṣṭake (karunashtake.mr.wikisource) is also in the library in Marathi."
+        }
+      ]
+    },
+    {
+      "path_id": "death-grief-self",
+      "title": "Death, grief and the self",
+      "summary": "Readings on mortality and mourning: Naciketas questioning Death in the Kaṭha Upaniṣad, Arjuna's grief and Kṛṣṇa's first answer in the Gītā, and Mahābhārata episodes in which the bereaved are consoled, argue and endure.",
+      "level": "intermediate",
+      "tradition_note": "Hindu traditions hold a wide range of views about death, rebirth and liberation, and these texts do not offer a single doctrine; they include philosophical teaching, stories of consolation, and laments that are left to stand as grief. If you are reading this path while grieving, go at your own pace and skip any step. These texts are not a substitute for the people around you or for professional support, and if you are thinking about ending your life, please contact a crisis line or emergency services now. Mahābhārata readings use Ganguli's translation and its vulgate section numbers.",
+      "steps": [
+        {
+          "step": 1,
+          "title": "Naciketas goes to Death",
+          "readings": [
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.1.1",
+              "ref_to": "1.1.29",
+              "edition_hint": "katha-upanishad.en.muller"
+            },
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.1.1",
+              "ref_to": "1.1.29",
+              "edition_hint": "katha-upanishad.en.paramananda"
+            }
+          ],
+          "orientation": "A father giving away his possessions in a sacrifice is pressed by his young son Naciketas and, in anger, gives the boy to Death. Naciketas waits three nights at Yama's house and is offered three boons; for the third he asks what becomes of a person after death, and he refuses every other gift Yama offers in its place.",
+          "reflection_questions": [
+            "What do you make of a child who insists on asking the question adults avoid?",
+            "If you could ask one question about death and be answered truthfully, what would it be?",
+            "What would you be unwilling to accept in exchange for an honest answer?"
+          ],
+          "commentary_hint": "Śaṅkara's commentary is katha-upanishad.cm.sa.shankara.gretil (Sanskrit) and Paramananda's is katha-upanishad.cm.en.paramananda (English); the Vedānta schools read Yama's teaching within their different accounts of the self. See also knowledge/narratives.jsonl: nachiketa-and-death."
+        },
+        {
+          "step": 2,
+          "title": "The good and the pleasant",
+          "readings": [
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.2.1",
+              "ref_to": "1.2.25",
+              "edition_hint": "katha-upanishad.en.muller"
+            },
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.2.1",
+              "ref_to": "1.2.25",
+              "edition_hint": "katha-upanishad.en.paramananda"
+            }
+          ],
+          "orientation": "Yama, now willing to teach, contrasts the path of the good with the path of the pleasant and praises Naciketas for choosing the first. He speaks of a self that is hard to see, hidden in the depths, which the text describes as beyond birth and death and untouched when the body is killed, and of how it is and is not attained.",
+          "reflection_questions": [
+            "Where in your life right now do the good and the pleasant pull in different directions?",
+            "How does the idea of a self beyond birth and death sit with you: as comfort, as challenge, or as neither?",
+            "What would it mean to be chosen by what you seek, rather than to seize it?"
+          ],
+          "commentary_hint": "Verses 1.2.18 and 1.2.19 closely parallel Gītā 2.20 and 2.19 (step 5), and commentators read the two texts together, each in line with their school's view of the self."
+        },
+        {
+          "step": 3,
+          "title": "The chariot and the last teaching",
+          "readings": [
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "1.3.1",
+              "ref_to": "1.3.17",
+              "edition_hint": "katha-upanishad.en.muller"
+            },
+            {
+              "work_id": "katha-upanishad",
+              "ref_from": "2.3.1",
+              "ref_to": "2.3.19",
+              "edition_hint": "katha-upanishad.en.muller"
+            }
+          ],
+          "orientation": "The first reading gives the image of the self as the rider in a chariot drawn by the senses and a call to wake and seek out teachers. The second is the Upaniṣad's final section, with the inverted world-tree, the steady holding of the senses, and the statement that Naciketas, having received Death's teaching, became free of death.",
+          "reflection_questions": [
+            "In the chariot image, which part of you takes the reins when you are grieving or afraid?",
+            "What would it mean for you to wake up, in the sense this text intends?",
+            "What does it mean to become free of death while still being mortal?"
+          ],
+          "commentary_hint": "Paramananda's English commentary (katha-upanishad.cm.en.paramananda) reads these verses from a Vedānta perspective; the Brahma Sūtra discusses 1.3.10 to 1.3.11 at 1.4.1, in English in the library."
+        },
+        {
+          "step": 4,
+          "title": "Arjuna's grief",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "1.28",
+              "ref_to": "2.10",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Arjuna sees teachers, uncles, brothers and friends ranged for battle, and his body gives way: his limbs fail, his bow slips from his hand, and he argues that no victory could be worth their deaths. At the start of chapter 2 he weeps, refuses to fight, and asks Kṛṣṇa for guidance.",
+          "reflection_questions": [
+            "Arjuna's grief comes before any death has happened. Have you known that kind of anticipatory grief?",
+            "What do you notice about how grief shows up in Arjuna's body?",
+            "What does it take to ask for help when you are overwhelmed?"
+          ],
+          "commentary_hint": "Śaṅkara's commentary proper begins at 2.10 (bhagavad-gita.cm.en.shankara-mahadeva-sastri) and treats Arjuna's grief and confusion as the problem the teaching addresses. See also knowledge/narratives.jsonl: arjuna-despair-and-the-gita."
+        },
+        {
+          "step": 5,
+          "title": "Kṛṣṇa's first answer",
+          "readings": [
+            {
+              "work_id": "bhagavad-gita",
+              "ref_from": "2.11",
+              "ref_to": "2.30",
+              "edition_hint": "bhagavad-gita.en.besant"
+            }
+          ],
+          "orientation": "Kṛṣṇa's first response to Arjuna's grief is a teaching about the embodied self: that it was never absent and will never cease, that it passes through bodies as through the stages of a life or a change of clothing, and that the wise therefore do not grieve. In 2.31 to 2.38 it is followed by a different kind of argument, from Arjuna's duty and honour as a warrior.",
+          "reflection_questions": [
+            "Does Kṛṣṇa's teaching console you, challenge you, or leave you unmoved? Why?",
+            "What is the difference, for you, between not grieving and not loving?",
+            "Which image in these verses would you want to remember at a time of loss?"
+          ],
+          "commentary_hint": "Verse 2.12 is read differently by Śaṅkara, who takes its plural as referring to bodies, and by Rāmānuja, who takes it to show that individual selves are eternally many; compare bhagavad-gita.cm.en.shankara-mahadeva-sastri with bhagavad-gita.cm.sa.ramanuja (Sanskrit)."
+        },
+        {
+          "step": 6,
+          "title": "Sanatsujāta on death",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "5.42.p1",
+              "ref_to": "5.42.p10",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "During the same sleepless night in which Vidura counsels him, Dhṛtarāṣṭra asks the ancient sage Sanatsujāta whether it is true that he teaches there is no death. Sanatsujāta answers by redefining death as heedlessness and delusion and contrasting it with attentive life; the dialogue continues through section 5.46.",
+          "reflection_questions": [
+            "What do you make of the idea that heedlessness is a kind of death?",
+            "When do you feel most fully awake to your own life?",
+            "How does this conversation sound different when you remember it takes place on the eve of a war?"
+          ],
+          "commentary_hint": "Śaṅkara is traditionally credited with a commentary on this dialogue (the Sanatsujātīya), which is not in the library; Vedānta writers have read it as a short manual on the self."
+        },
+        {
+          "step": 7,
+          "title": "Why Death was created",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "7.50.p1",
+              "ref_to": "7.52.p6",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "After Abhimanyu is killed, Yudhiṣṭhira is overwhelmed by grief and Vyāsa comes to him. Vyāsa retells how Nārada once consoled King Akampana, grieving for his son, with the story of how Brahmā created Death as a woman, how she wept and resisted the task, and how Brahmā answered her fear of incurring blame.",
+          "reflection_questions": [
+            "What do you make of a story in which Death herself weeps?",
+            "Does it help, or not, to think of death as part of the order of things rather than as anyone's fault?",
+            "Who has offered you a story, rather than an argument, at a time of loss?"
+          ],
+          "commentary_hint": "In the vulgate the consolation continues with the stories of sixteen ancient kings who also died; a version of that sequence is also told in the Śānti Parva. See also knowledge/narratives.jsonl: abhimanyu-in-the-wheel-formation, srinjaya-and-the-sixteen-kings."
+        },
+        {
+          "step": 8,
+          "title": "Sāvitrī follows Yama",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "3.294.p1",
+              "ref_to": "3.295.p5",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Sāvitrī has married Satyavān knowing a seer's prediction that he would die within a year, and she keeps a fast as the day approaches. When Yama comes for Satyavān in the forest, she follows him, and their conversation, in which she speaks of friendship with the good and of dharma, leads Yama to grant her a series of boons.",
+          "reflection_questions": [
+            "What do you make of Sāvitrī's choice to go forward knowing what was coming?",
+            "What gives Sāvitrī the courage to keep walking beside Death?",
+            "Is there a conversation you wish you could have had, or still could have?"
+          ],
+          "commentary_hint": "Sāvitrī's story is retold and observed in vows across India, and readers differ over whether it is about devotion, courage, wit or the limits of fate. See also knowledge/narratives.jsonl: savitri-and-satyavan."
+        },
+        {
+          "step": 9,
+          "title": "Vidura consoles Dhṛtarāṣṭra",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "11.2.p1",
+              "ref_to": "11.7.p2",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "In the Strī Parva, with all his sons dead, Dhṛtarāṣṭra collapses in grief and Vidura tries to console him. Vidura speaks of the impermanence of all meetings and the certainty of death, then tells a parable of a man in a dreadful forest who hangs in a well, and at the king's request explains each element of it.",
+          "reflection_questions": [
+            "Which part of Vidura's consolation would you find helpful, and which would you find hard to hear?",
+            "What do you make of the parable of the man in the well?",
+            "What do grieving people most need from those who try to console them?"
+          ],
+          "commentary_hint": "The parable of the man in the well travelled far beyond India in later literature, and readers interpret its details in different ways."
+        },
+        {
+          "step": 10,
+          "title": "Gāndhārī on the battlefield",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "11.16.p1",
+              "ref_to": "11.17.p1",
+              "edition_hint": "mahabharata.en.ganguli"
+            },
+            {
+              "work_id": "mahabharata",
+              "ref_from": "11.25.p1",
+              "ref_to": "11.26.p9",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Gāndhārī, granted a spiritual sight that lets her behold the whole battlefield, surveys it with Kṛṣṇa and describes the dead and the women mourning them, and she is overcome at the sight of her son Duryodhana. In the second reading she turns on Kṛṣṇa, blaming him for not preventing the slaughter, and curses his own clan; Kṛṣṇa's reply follows.",
+          "reflection_questions": [
+            "What do you make of grief that turns into anger and blame?",
+            "Gāndhārī's lament is allowed to stand without being corrected. What does that offer a reader?",
+            "How do you respond to Kṛṣṇa's reply to her?"
+          ],
+          "commentary_hint": "Gāndhārī's curse is fulfilled later in the Mausala Parva; readers differ over whether her anger is just. See also knowledge/narratives.jsonl: gandhari-curses-krishna."
+        },
+        {
+          "step": 11,
+          "title": "Consolation in the Śānti Parva",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "12.174.p1",
+              "ref_to": "12.175.p8",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "Asked how one should bear the loss of wealth or the death of a wife, son or father, Bhīṣma tells how a brahmin consoled King Senajit, who was grieving for his son, recalling along the way the courtesan Piṅgalā's release from hope. Asked next what good should be sought while time runs out, he tells of a son named Medhāvin who urges his father not to postpone what matters most, since death does not wait.",
+          "reflection_questions": [
+            "Which consolation here seems kind to you, and which seems too quick?",
+            "What would you not want to postpone, if you took Medhāvin's words seriously?",
+            "How do you hold grief and the ongoing demands of life together?"
+          ],
+          "commentary_hint": "These sections open the Mokṣadharma in Ganguli's numbering, where loss is read within teachings on renunciation and liberation; Ganguli's notes record Nīlakaṇṭha's commentary. See also knowledge/narratives.jsonl: pingala-and-hope."
+        },
+        {
+          "step": 12,
+          "title": "Gautamī, the fowler and the serpent",
+          "readings": [
+            {
+              "work_id": "mahabharata",
+              "ref_from": "13.1.p1",
+              "ref_to": "13.1.p32",
+              "edition_hint": "mahabharata.en.ganguli"
+            }
+          ],
+          "orientation": "At the start of the Anuśāsana Parva, Yudhiṣṭhira still blames himself for the deaths of the war. Bhīṣma tells of Gautamī, an old woman whose son has died of snakebite, who refuses a fowler's offer to kill the snake; the snake, Death and Time then each argue that something else is the true cause, in a debate about responsibility for a death.",
+          "reflection_questions": [
+            "Gautamī refuses revenge. What do you make of her reasons?",
+            "When someone dies, how do you think about responsibility and blame?",
+            "Looking back over this path, which reading would you return to, and when?"
+          ],
+          "commentary_hint": "The debate between the snake, Death and Time is read in the tradition as a teaching on karma and on the limits of blame. See also knowledge/narratives.jsonl: gautami-the-serpent-and-death."
+        }
+      ]
+    }
+  ]
+}

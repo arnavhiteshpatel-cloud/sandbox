@@ -23,12 +23,12 @@ easy, and it makes the guarantees that matter deterministic.
 
 | Stage | What it does | Model? | Why |
 |---|---|---|---|
-| Safety screen | Regex crisis screen (English, Hindi, Gujarati, transliterated Hindi). Shows crisis resources by region. | No | It must not depend on a model's judgment, and must work if the model is down. |
+| Safety screen | Pattern screen for suicide, self-harm, abuse and violence in English, Hindi (Devanagari and romanized) and Gujarati (script and romanized). Attaches helplines by region for crisis *and* abuse. | No | It must not depend on a model's judgment, and must work if the model is down. The lexicons still need review by a crisis-line professional. |
 | UNDERSTAND | Turns the conversation into a JSON *case file*: facts, people, feelings, underlying question, values in tension, options, blind spots, need, risk, whether to ask first, and 4–6 search queries. | Yes (JSON schema) | Small models reason about a person much better when understanding and writing are separate calls. The case file also drives retrieval. |
 | RETRIEVE | Hybrid search over human English translations and commentaries (BM25 ⊕ multilingual-e5 dense, reciprocal-rank fusion, diversity caps); verses the person cited; quotations they typed; curated notes: narrative episodes [N], concepts [C], school positions [D]. | No (embeddings only) | The model only ever sees real text with exact provenance. |
 | COMPOSE | Writes the reply from the case file and numbered sources under strict citation rules. | Yes (streamed) | |
 | CRITIQUE → REVISE (deep mode) | An editor pass checks for generic, sycophantic or unsupported content, then a revision. | Yes | Optional, because it doubles latency. |
-| VERIFY | Removes markers that point to no source. Checks every quotation of 4+ words verbatim against the cited source and demotes failures to "(paraphrase)". Corrects speaker attributions. Resolves verse references in prose and flags ones that do not exist. | No | Citation integrity is guaranteed by code, not by the model. |
+| VERIFY | Removes markers that point to no source. Checks every quotation of 3+ words word for word against the source its marker cites (fragments around an ellipsis must all come from that source, in order). Re-points a marker when the words are in a different source; otherwise removes the quotation marks and the marker and labels the words "wording not found in the sources". Checks speaker attributions on the Gītā. Resolves verse references in prose, flags ones that do not exist, and labels references to works the library lacks. | No | These checks are done by code, not by the model. Their limits are listed below. |
 
 The verification report is stored with every reply and shown in the interface ("How this was checked").
 
@@ -37,8 +37,15 @@ The verification report is stored with every reply and shown in the interface ("
 - **Translate scripture on the fly.** Conversation retrieval uses only human translations; originals are shown next
   to them from the library.
 - **Reconstruct missing text.** Ingesters never use a model; gaps are recorded as gaps.
-- **Quote unverified words.** An unverified quotation reaches the user only labelled as paraphrase.
+- **Quote unverified words as a source's words.** A quotation that fails the check loses its quotation marks and
+  source number and is labelled. While a reply is streaming it is a draft, and the interface marks it as unchecked
+  if it never completes.
 - **Cite a verse that does not exist.** It is flagged in the reply.
+
+**Limits of the checker.** It cannot tell whether a *paraphrase* (no quotation marks) is faithful to its source. It
+checks who speaks only where speaker data exists (the Bhagavad Gītā). It recognises references written in common
+forms ("Gita 2.47", "BG II.47", "Bhagavad Gita, chapter 2, verse 47"), not every possible phrasing. Straight single
+quotation marks are not treated as quotations, because they cannot be told apart from apostrophes.
 
 ## 3. Model selection
 
@@ -86,8 +93,8 @@ measurable LoRA.
 - **Index:** an exact float16 cosine index, keyed by content so rebuilds re-embed only what changed.
 - **Lexical side:** BM25 with diacritic folding. For Indic scripts, a phonetic-fold trigram index:
   कृष्ण / Kṛṣṇa / krishna all match.
-- **Reranker:** an optional cross-encoder (`bge-reranker-v2-m3`, int8). Whether it is on by default depends on
-  `eval/results/retrieval.json`.
+- **Reranker:** the code supports an optional cross-encoder (`bge-reranker-v2-m3`, int8), but it is not switched
+  on in the app, and nothing reported here used it.
 - **Curated notes:** matched by embedding similarity of the case file against each entry's short situation
   descriptions, with a strict floor. At most one story is offered, and only when it fits, because a forced
   analogy is worse than none.
