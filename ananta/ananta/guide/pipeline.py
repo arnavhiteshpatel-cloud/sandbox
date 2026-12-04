@@ -127,6 +127,9 @@ class Guide:
             "rights_class": ed.get("rights_class"), "attribution": ed.get("attribution"),
             "ref_system": ed.get("ref_system"),
         }
+        spk = self.lib.speakers.for_refs(first["work_id"], [p["ref"] for p in ps])
+        if spk:
+            card["speakers"] = spk
         # aligned original-language text, when the edition is a translation sharing the ref system
         if ed.get("kind") != "original":
             for p in self.lib.aligned(first["work_id"], first["ref"]):
@@ -203,7 +206,12 @@ class Guide:
                 body = c["text"]
                 if len(body) > 1400:
                     body = body[:1400] + " …"
-                src.append(f"[{c['n']}] {c['label']}{who}\n{body}")
+                voice = ""
+                if c.get("speakers"):
+                    voice = "\n(Spoken by " + "; then ".join(
+                        sp["name"] + (f", addressing {sp['addressee']}" if sp.get("addressee") else "") +
+                        (f" — {sp['note']}" if sp.get("note") else "") for sp in c["speakers"]) + ")"
+                src.append(f"[{c['n']}] {c['label']}{who}{voice}\n{body}")
             parts.append("SOURCES (cite as [n]; quote only exact words from these):\n\n" + "\n\n".join(src))
         else:
             parts.append("SOURCES: none were retrieved. Do not cite or quote any scripture; speak from general "

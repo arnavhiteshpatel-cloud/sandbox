@@ -69,7 +69,7 @@
     "commercial_use": "yes",
     "derivatives": "Allowed with attribution (CC BY 4.0) for dcs/data; see notes for corpus/GRETIL",
     "ml_restrictions": "None stated for dcs/data",
-    "attribution_required": "'Oliver Hellwig: Digital Corpus of Sanskrit (DCS). 2010-2024. CC BY 4.0. https://github.com/OliverHellwig/sanskrit'",
+    "attribution_required": "'Oliver Hellwig: Digital Corpus of Sanskrit (DCS). 2010-2021.' (citation given in dcs/data/readme.md; BibTeX there says 2010--2024) + 'CC BY 4.0, https://github.com/OliverHellwig/sanskrit'",
     "robots_txt": "Not applicable (GitHub git clone via anonymous read; no web crawling).",
     "rate_limit_guidance": "Use a single shallow git clone; do not hit raw.githubusercontent per file.",
     "requires_login": false,
@@ -124,7 +124,7 @@
     "name": "SARIT - Search and Retrieval of Indic Texts (TEI corpus)",
     "url": "https://sarit.indology.info/",
     "operator": "SARIT project (Dominik Wujastyk et al.); site now served from wujastyk.github.io/SARIT-corpus",
-    "content_scope": "~89 carefully encoded TEI P5 Sanskrit texts (sastra, darsana, ayurveda, yoga, kavya, Puranas e.g. Brahmapurana), with full bibliographic headers; search interface over SARIT + GRETIL TEI.",
+    "content_scope": "About 90 carefully encoded TEI P5 Sanskrit texts (sastra, darsana, ayurveda, yoga, kavya, Puranas e.g. Brahmapurana), with full bibliographic headers; search interface over SARIT + GRETIL TEI.",
     "formats": [
       "tei"
     ],
@@ -148,7 +148,7 @@
     "requires_login": false,
     "recommended_rights_class": "redistributable",
     "priority": 1,
-    "notes": "Per-file licence must be carried into chunk metadata; keep the 4 CC BY-SA 3.0 files flagged. Note wujastyk/SARIT-corpus also bundles GRETIL TEI files for search ('see each text's header for its licence') - those keep GRETIL's NC-SA licence; do not mix them into the redistributable bucket.",
+    "notes": "Per-file licence must be carried into chunk metadata; keep the CC BY-SA 3.0 and MIT files flagged. Note wujastyk/SARIT-corpus also bundles GRETIL TEI files for search ('see each text's header for its licence') - those keep GRETIL's NC-SA licence; do not mix them into the redistributable bucket.",
     "verified_on": "2026-12-04",
     "evidence_urls": [
       "https://sarit.indology.info/",
@@ -226,7 +226,7 @@
     "ml_restrictions": "ToU prohibits: 'Use copyrighted or platform-made content to train AI or machine learning models without written permission'. HCAL Art.5 forbids Tier B as 'training, fine-tuning, evaluation or prompt data for a machine-learning model without a written agreement'. robots.txt disallows GPTBot, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended etc.",
     "attribution_required": "Tier B: author/label, source work, 'Heritage Scripture Server (heritage.iitk.ac.in)', and a link to https://heritage.iitk.ac.in/license. Tier A: welcome but not required.",
     "robots_txt": "Fetched: 'User-agent: * Allow: / ... Disallow: /wiki/'; explicit 'Disallow: /' for GPTBot, Google-Extended, Applebot-Extended, ClaudeBot, anthropic-ai, CCBot, meta-externalagent, FacebookBot, cohere-training-data-crawler, Bytespider, Omgilibot, Diffbot, Reflectionbot.",
-    "rate_limit_guidance": "API: 30 req/min burst for all tiers; daily unit budgets (Free 50 units/day, Research 500/day, ...). HCAL Art.5: may not 'Harvest content systematically, or rebuild the Platform's database'; Tier C may not be obtained 'through the API, by scraping, or by any other automated means'.",
+    "rate_limit_guidance": "API (per docs bundled in the site): 30 req/min burst for all tiers; daily unit budgets (Free 50 units/day, Research 500/day, ...). HCAL Art.5: may not 'Harvest content systematically, or rebuild the Platform's database'; Tier C may not be obtained 'through the API, by scraping, or by any other automated means'.",
     "requires_login": false,
     "recommended_rights_class": "restricted",
     "priority": 4,
@@ -561,7 +561,7 @@
       "per-dictionary zip downloads (e.g. https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/download.html)",
       "git repo https://github.com/sanskrit-lexicon/csl-orig (source text, v02/<dict>/)"
     ],
-    "license": "Repository LICENSE file: CC BY-SA 4.0; but each dictionary header (<dict>header.xml) states e.g. 'Copyright (c) 2014 The Sanskrit Library and Thomas Malten - All rights reserved other than those granted under the Creative Commons Attribution Non-Commercial Share Alike license' (CC BY-NC-SA 3.0) for MW, MW72, AP90, PWG, PW, MD, BHS, VCP, SKD, PE, VEI and most others; a few GPL v3.0 (abch, acph, acsj, armh, lrv, nmmb, nybj) or CC BY 4.0 (lan, pwkvn); 'ap' (Apte 1957-59): 'Copyright (c) 1957-1959 Prasad Prakashan ... No part of this publication may be stored, transmitted ... without the permission of Prasad Prakashan.'",
+    "license": "Repository LICENSE file: CC BY-SA 4.0; but each dictionary header (v02/<dict>/<dict>header.xml) states e.g. 'Copyright (c) 2014 The Sanskrit Library and Thomas Malten' / 'All rights reserved other than those granted under the Creative Commons Attribution Non-Commercial Share Alike license' (by-nc-sa/3.0) and 'Permission is granted to build upon this work non-commercially, as long as credit is explicitly acknowledged exactly as described herein' for MW, MW72, AP90, PWG, PW, MD, BHS, VCP, SKD, PE, VEI and most others; a few GPL v3.0 (abch, acph, acsj, armh, lrv, nmmb, nybj) or CC BY 4.0 (lan, pwkvn); 'ap' (Apte 1957-59): 'Copyright (c) 1957-1959 Prasad Prakashan ... No part of this publication may be stored, transmitted ... without the permission of Prasad Prakashan.'",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
     "rights_holder": "The Sanskrit Library and Thomas Malten (digitisation); Prasad Prakashan for Apte 1957-59; PD for the underlying 19th-c. dictionaries",
     "personal_use": "yes",
@@ -758,7 +758,7 @@
     "ml_restrictions": "None in licence; operational limits only (Responsible Reuse / rate limits)",
     "attribution_required": "'Source: <lang>.wikisource.org, <page title>, revision <id>; text PD / CC BY-SA 4.0 contributors'",
     "robots_txt": "Fetched sa.wikisource.org/robots.txt: generic crawlers 'Disallow: /w/', '/api/', '/wiki/Special:' (API is for programmatic use per API etiquette, not crawler use); many scraper bots fully disallowed; comments warn 'If you're irresponsible, your access to the site may be blocked.'",
-    "rate_limit_guidance": "2026 Wikimedia API rate limits: unidentified clients 10 req/min, compliant User-Agent 200 req/min; max 3 concurrent; obey Retry-After on 429. User-Agent policy requires 'contact information such as an email or full URL'. Our generic-UA test of ~12 serial opensearch calls (1.5 s apart) hit 429 'You are making too many requests' after the 1st-2nd call. => Use dumps.",
+    "rate_limit_guidance": "2026 Wikimedia API rate limits: unidentified clients 10 req/min, compliant User-Agent 200 req/min; max 3 concurrent; obey Retry-After on 429. User-Agent policy: 'Scripts should use an informative User-Agent string with contact information, or they may be blocked without notice.' A short test with our generic, contact-less UA (serial requests, >=1.2 s apart) received HTTP 429 'You are making too many requests to the API' within the first few calls; testing stopped. => Use dumps.",
     "requires_login": false,
     "recommended_rights_class": "redistributable",
     "priority": 1,
@@ -951,7 +951,7 @@
       "per-page full-view reading (single page downloads)",
       "research datasets by request (ht_text_pd_open_access, ht_text_pd) - institutional agreement needed for Google-digitised volumes"
     ],
-    "license": "Per official datasets page (via search result; site behind Cloudflare challenge): public-domain volumes not digitised by Google 'are available for non-commercial research by request'; Google-digitised PD volumes available only if the requester's institution signed a Google distribution agreement.",
+    "license": "Not read directly (site behind Cloudflare challenge). Per search-result snippets of the official datasets page: public-domain full-text datasets are provided on request for non-commercial research, and Google-digitised PD volumes only where the requester's institution has the corresponding agreement. Unverified - treat as unclear.",
     "license_url": "https://www.hathitrust.org/datasets",
     "rights_holder": "PD works; digitisation by Google/partners with contractual use restrictions",
     "personal_use": "yes",
@@ -1687,7 +1687,7 @@
     "name": "Clay Sanskrit Library (NYU Press / JJC Foundation)",
     "url": "https://claysanskritlibrary.org/",
     "operator": "Clay Sanskrit Library, co-published by NYU Press and the JJC Foundation",
-    "content_scope": "56 facing-page Sanskrit-English volumes (kavya, epics incl. parts of Mahabharata and Ramayana).",
+    "content_scope": "Facing-page Sanskrit-English volumes (kavya, epics incl. parts of Mahabharata and Ramayana); site also offers a 'Digital Clay Sanskrit Library'.",
     "formats": [
       "html",
       "pdf"
@@ -1962,7 +1962,7 @@
     "name": "Vachana Sanchaya (vachana.sanchaya.net) - Kannada vachana corpus",
     "url": "https://vachana.sanchaya.net/",
     "operator": "Sanchaya volunteers (Omshivaprakash H. L., Pavithra Hanchagaiah et al.)",
-    "content_scope": "~21,000 vachanas of 200+ vachanakaras (Basavanna, Akka Mahadevi, Allama Prabhu ...), lexicon, n-grams; based on the 15-volume Samagra Vachana Samputa (Govt of Karnataka).",
+    "content_scope": "Vachana corpus (Basavanna, Akka Mahadevi, Allama Prabhu ...): per CIS-India (2014) 259 vachanakaras and 21,000 vachanas from the 15-volume Samagra Vachana Samputa published by the Govt of Karnataka; lexicon, n-grams.",
     "formats": [
       "html",
       "json"

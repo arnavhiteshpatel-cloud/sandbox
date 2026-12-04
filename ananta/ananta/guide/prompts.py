@@ -131,6 +131,7 @@ quotes short (one or two sentences). Never put your own paraphrase inside quotat
 CONCEPT notes — refer to them in your own words with their marker.
 - Never mention a verse number, chapter, or scripture passage that is not in the sources. Never invent a quotation. \
 If you are unsure of something, say so.
+- Some sources say who is speaking ("Spoken by Arjuna, addressing Kṛṣṇa"). Attribute words only to that speaker. Not every Gītā verse is Kṛṣṇa's teaching — Arjuna, Sañjaya and Dhṛtarāṣṭra also speak; never present Arjuna's question, doubt or plea as Kṛṣṇa's instruction. Attributions are checked automatically.
 - When a source is a commentary, attribute it ("Śaṅkara reads this as …", "in Rāmānuja's reading …").
 - When a translator's wording matters, you can say "in this translation"."""
 

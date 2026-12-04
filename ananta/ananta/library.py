@@ -11,6 +11,7 @@ Tables
   fts_passages  FTS5 over passages.text/ref_label — library search in any Latin-script text
   fts_indic     FTS5 trigram over folded, space-free keys of Indic/Sanskrit passages (+ DCS lemmas)
   refs          (work_id, ref, alt_system, passage id) — alternative citation forms
+  speakers      (work_id, ref, speaker…) — who speaks each verse of listed dialogue texts (ananta/speakers.py)
 
 The builder is incremental-friendly: `build()` rebuilds everything from corpus/ in a temporary file and
 atomically swaps it in, so the running app keeps working during a rebuild.
@@ -24,6 +25,7 @@ from pathlib import Path
 
 from .corpus import iter_editions, iter_passages
 from .paths import REPO_ROOT, library_db_path
+from .speakers import build_speakers
 from .textutil import fold_nospace, word_count
 
 SCHEMA = """
@@ -189,6 +191,9 @@ def build(out: Path | None = None, verbose: bool = True) -> Path:
     db.execute("INSERT INTO fts_chunks(fts_chunks) VALUES('rebuild')")
     db.execute("INSERT INTO fts_passages(fts_passages) VALUES('rebuild')")
     db.executescript(INDEXES)
+    n_spk = build_speakers(db)
+    if verbose:
+        print(f"  speaker attributions: {n_spk}", flush=True)
     db.execute("INSERT INTO meta VALUES('built_at', ?)", (time.strftime("%Y-%m-%dT%H:%M:%S"),))
     db.execute("INSERT INTO meta VALUES('stats', ?)", (json.dumps(
         {"passages": n_pass, "chunks": n_chunks, "works": len(seen_works)}),))

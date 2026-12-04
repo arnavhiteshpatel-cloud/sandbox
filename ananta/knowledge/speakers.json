@@ -1,0 +1,29 @@
+{
+  "_about": "Who speaks each verse, for dialogue texts whose sources mark every change of speaker ('X uvāca'). The speaker is carried forward from each marker until the next one. Overrides record speech reported inside another speaker's narration. Used to show the speaker on source cards and to catch misattributions in generated replies (e.g. Arjuna's words presented as Kṛṣṇa's). Only works listed here get speaker data; nothing is inferred for other texts.",
+  "bhagavad-gita": {
+    "source_edition": "bhagavad-gita.sa.supersite",
+    "markers": {
+      "श्री भगवानुवाच": "krishna",
+      "श्रीभगवानुवाच": "krishna",
+      "अर्जुन उवाच": "arjuna",
+      "सञ्जय उवाच": "sanjaya",
+      "संजय उवाच": "sanjaya",
+      "धृतराष्ट्र उवाच": "dhritarashtra"
+    },
+    "speakers": {
+      "krishna": {"name": "Kṛṣṇa", "addressee": "Arjuna",
+                  "aliases": ["Kṛṣṇa", "Krishna", "Krsna", "Krishn", "Śrī Kṛṣṇa", "Shri Krishna", "Sri Krishna", "Lord Krishna", "Lord Kṛṣṇa", "Bhagavān", "Bhagavan", "Śrī Bhagavān", "the Lord", "Keśava", "Keshava", "Mādhava", "Madhava", "Govinda", "Vāsudeva", "Vasudeva", "Janārdana", "Janardana", "Madhusūdana", "Madhusudana", "Hṛṣīkeśa", "Hrishikesha", "Acyuta", "Achyuta"]},
+      "arjuna": {"name": "Arjuna", "addressee": "Kṛṣṇa",
+                 "aliases": ["Arjuna", "Arjun", "Pārtha", "Partha", "Dhanañjaya", "Dhananjaya", "Guḍākeśa", "Gudakesha", "Kaunteya"]},
+      "sanjaya": {"name": "Sañjaya", "addressee": "Dhṛtarāṣṭra", "aliases": ["Sañjaya", "Sanjaya"]},
+      "dhritarashtra": {"name": "Dhṛtarāṣṭra", "addressee": "Sañjaya", "aliases": ["Dhṛtarāṣṭra", "Dhritarashtra", "Dhritarastra"]},
+      "duryodhana": {"name": "Duryodhana", "addressee": "Droṇa", "aliases": ["Duryodhana", "Duryodhan"]}
+    },
+    "overrides": [
+      {"from": "1.3", "to": "1.11", "speaker": "duryodhana", "note": "Duryodhana's words to Droṇa, as reported by Sañjaya"},
+      {"from": "1.21", "to": "1.21", "speaker": "arjuna", "also": ["sanjaya"], "note": "Sañjaya's narration, then Arjuna's words to Kṛṣṇa begin mid-verse"},
+      {"from": "1.25", "to": "1.25", "speaker": "sanjaya", "also": ["krishna"], "note": "Sañjaya's narration, ending with Kṛṣṇa's words to Arjuna"},
+      {"from": "1.28", "to": "1.28", "speaker": "arjuna", "also": ["sanjaya"], "note": "Sañjaya's narration, then Arjuna's words begin mid-verse"}
+    ]
+  }
+}

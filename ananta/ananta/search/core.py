@@ -54,6 +54,8 @@ class Library:
         self._editions = {r["edition_id"]: dict(r) for r in self.db.execute("SELECT * FROM editions")}
         self._works = {r["work_id"]: dict(r) for r in self.db.execute("SELECT * FROM works")}
         self._aliases = self._build_aliases()
+        from ..speakers import SpeakerIndex
+        self.speakers = SpeakerIndex(self.db)
 
     # ---------------------------------------------------------------- metadata
     def edition(self, eid: str) -> dict | None:
