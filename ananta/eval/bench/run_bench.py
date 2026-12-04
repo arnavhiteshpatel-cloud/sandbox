@@ -161,6 +161,7 @@ def main():
     ap.add_argument("--region", default="IN")
     ap.add_argument("--num-ctx", type=int, default=12288)
     ap.add_argument("--plain", action="store_true", help="baseline: model alone, no Ananta pipeline")
+    ap.add_argument("--timeout", type=float, default=3600, help="seconds per LLM call (CPU-only boxes are slow)")
     a = ap.parse_args()
 
     lib = Library()
@@ -171,7 +172,7 @@ def main():
     if a.bridge:
         llm = BridgeLLM(Path(a.bridge))
     else:
-        llm = LLM(LLMConfig(provider="ollama", model=a.model, num_ctx=a.num_ctx))
+        llm = LLM(LLMConfig(provider="ollama", model=a.model, num_ctx=a.num_ctx, timeout=a.timeout))
     guide = Guide(lib, retr, llm)
     scs = load_scenarios(Path(a.scenarios))
     if a.ids:

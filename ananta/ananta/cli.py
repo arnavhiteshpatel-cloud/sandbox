@@ -555,6 +555,68 @@ def cmd_ingest(a) -> None:
             _say(f"   {len(out)} editions")
 
 
+# Sources whose terms allow personal use but not public redistribution: the app does not ship them; this command
+# downloads them from their publishers onto this computer (see docs/research/SOURCES_AND_LICENSING.md).
+PERSONAL_SOURCES = [
+    ("gita_dataset", "Bhagavad Gītā: Sanskrit text, classical commentaries, Sivananda and Purohit", True),
+    ("gretil", "Sanskrit texts and commentaries from GRETIL (CC BY-NC-SA 4.0)", False),
+    ("regional_ta", "Tamil devotional texts from Project Madurai", False),
+    ("dcs", "Digital Corpus of Sanskrit (epics, Purāṇas, Vedic texts; about 1.2 GB download)", True),
+]
+
+
+def cmd_fetch_texts(a) -> None:
+    """Download personal-use texts directly from their publishers (idempotent; skips sources already fetched)."""
+    import importlib
+    marker_dir = ananta_home() / "fetched"
+    marker_dir.mkdir(parents=True, exist_ok=True)
+    have_git = shutil.which("git") is not None and (sys.platform != "darwin" or subprocess.run(
+        ["xcode-select", "-p"], capture_output=True).returncode == 0)
+    wanted = set(a.only.split(",")) if getattr(a, "only", None) else None
+    changed = False
+    for name, label, needs_git in PERSONAL_SOURCES:
+        if wanted and name not in wanted:
+            continue
+        marker = marker_dir / f"{name}.done"
+        if marker.exists() and not a.force:
+            _say(f"  {label}: already downloaded")
+            continue
+        if needs_git and not have_git:
+            _say(f"  {label}: skipped (needs git; on a Mac run `xcode-select --install`, then `ananta fetch-texts`)")
+            continue
+        _say(f"  {label}: downloading and preparing…")
+        try:
+            mod = importlib.import_module(f"ananta.ingest.{name}")
+            out = mod.run()
+            marker.write_text(json.dumps({"editions": out if isinstance(out, list) else None,
+                                          "at": time.strftime("%Y-%m-%dT%H:%M:%S")}))
+            _say(f"    {len(out) if isinstance(out, list) else '?'} editions")
+            changed = True
+        except Exception as ex:   # one failing source must not block the others
+            _say(f"    failed: {ex.__class__.__name__}: {str(ex)[:200]} (the app works without it; retry later)")
+    if changed and not getattr(a, "no_build", False):
+        cmd_build(argparse.Namespace())
+        cmd_embed(argparse.Namespace(backend="onnx", model=None))
+
+
+def cmd_corpus_export(a) -> None:
+    """Maintainers: copy redistributable editions from ANANTA_HOME/corpus into the repo's corpus/ folder."""
+    dst = BUNDLED_CORPUS
+    dst.mkdir(parents=True, exist_ok=True)
+    keep = set(a.rights.split(","))
+    n = skipped = 0
+    for meta in sorted(corpus_dir().glob("*.meta.json")):
+        m = json.loads(meta.read_text(encoding="utf-8"))
+        data = meta.with_name(meta.name[:-len(".meta.json")] + ".jsonl.gz")
+        if m.get("rights_class") not in keep or not data.exists():
+            skipped += 1
+            continue
+        shutil.copy2(meta, dst / meta.name)
+        shutil.copy2(data, dst / data.name)
+        n += 1
+    _say(f"exported {n} editions to {dst} ({skipped} not redistributable or missing)")
+
+
 def cmd_catalog_export(a) -> None:
     from .catalog import Catalog
     c = Catalog()
@@ -594,6 +656,14 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("ingest")
     s.add_argument("names", nargs="+")
     s.set_defaults(fn=cmd_ingest)
+    s = sub.add_parser("fetch-texts", help="download personal-use texts from their publishers")
+    s.add_argument("--only")
+    s.add_argument("--force", action="store_true")
+    s.add_argument("--no-build", action="store_true")
+    s.set_defaults(fn=cmd_fetch_texts)
+    s = sub.add_parser("corpus-export", help="maintainers: copy redistributable editions into the repo")
+    s.add_argument("--rights", default="redistributable")
+    s.set_defaults(fn=cmd_corpus_export)
     s = sub.add_parser("catalog-export")
     s.add_argument("path")
     s.set_defaults(fn=cmd_catalog_export)

@@ -51,8 +51,8 @@ if [ ! -x "$APP_DIR/.venv/bin/python" ]; then
   "$UV" venv --python 3.12 "$APP_DIR/.venv" || fail "could not create the Python environment"
 fi
 PY="$APP_DIR/.venv/bin/python"
-EXTRAS="voice"
-[ "$ARCH" = "arm64" ] && EXTRAS="voice-mac"
+EXTRAS="voice,ingest"
+[ "$ARCH" = "arm64" ] && EXTRAS="voice-mac,ingest"
 "$UV" pip install --python "$PY" -e "$APP_DIR[$EXTRAS]" || {
   echo "Voice libraries could not be installed; continuing without voice (text conversation still works)."
   "$UV" pip install --python "$PY" -e "$APP_DIR" || fail "could not install Ananta's libraries"
@@ -97,4 +97,16 @@ bold "Ananta is ready."
 echo "It runs privately on this Mac at http://127.0.0.1:8765 — opening it now."
 echo "Tip: in Safari choose File › Add to Dock to use it like an app."
 open "http://127.0.0.1:8765"
+
+# 6. Texts licensed for personal use only ─────────────────────────────────────────────────────────────────────
+# GRETIL, the Digital Corpus of Sanskrit, Project Madurai and the Gītā dataset allow personal use but not public
+# redistribution, so they are not bundled; they are downloaded here, from their publishers, for your own use.
+bold "Adding Sanskrit originals, classical commentaries and Tamil texts (personal-use licences)…"
+echo "You can already use Ananta. Keep this window open until this step finishes (10–40 minutes)."
+if "$PY" -m ananta.cli fetch-texts; then
+  launchctl kickstart -k "gui/$(id -u)/org.ananta.server" >/dev/null 2>&1 || true
+  echo "Additional texts added."
+else
+  echo "Some additional texts could not be downloaded now; run Install Ananta.command again later to retry."
+fi
 printf "\nYou can close this window.\n"
