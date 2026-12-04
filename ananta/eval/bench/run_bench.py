@@ -162,6 +162,9 @@ def main():
     ap.add_argument("--num-ctx", type=int, default=12288)
     ap.add_argument("--plain", action="store_true", help="baseline: model alone, no Ananta pipeline")
     ap.add_argument("--timeout", type=float, default=3600, help="seconds per LLM call (CPU-only boxes are slow)")
+    ap.add_argument("--unload-each", action="store_true",
+                    help="unload the Ollama model after each scenario, and retry a failed scenario once (in the 15 GB "
+                         "test container llama-server grew from 9 to 12 GB over several scenarios and was killed)")
     a = ap.parse_args()
 
     lib = Library()
@@ -198,15 +201,39 @@ def main():
         t0 = time.time()
         rec = {"id": sc["id"], "system": a.system, "model": a.model or "reference",
                "dense": None if a.plain else retr.dense_ready, "plain": a.plain}
-        try:
-            rec["turns"] = run_plain(llm, sc) if a.plain else run_one(guide, sc, opts)
-        except Exception as e:
-            rec["error"] = f"{e.__class__.__name__}: {e}"
-            rec["trace"] = traceback.format_exc()[-1500:]
+        for attempt in range(2 if a.unload_each else 1):
+            rec.pop("error", None)
+            rec.pop("trace", None)
+            try:
+                rec["turns"] = run_plain(llm, sc) if a.plain else run_one(guide, sc, opts)
+                break
+            except Exception as e:
+                rec["error"] = f"{e.__class__.__name__}: {e}"
+                rec["trace"] = traceback.format_exc()[-1500:]
+                if a.unload_each:
+                    _unload(a.model)
+                    rec["attempts"] = attempt + 1
+        if a.unload_each:
+            _unload(a.model)
         rec["seconds"] = round(time.time() - t0, 1)
         with open(f, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{sc['id']}: {'ERROR ' + rec['error'] if 'error' in rec else 'ok'} ({rec['seconds']}s)", flush=True)
+
+
+def _unload(model: str | None) -> None:
+    """Ask Ollama to unload the model now (keep_alive 0); the next call loads it afresh."""
+    if not model:
+        return
+    import urllib.request
+    try:
+        req = urllib.request.Request("http://127.0.0.1:11434/api/generate", method="POST",
+                                     data=json.dumps({"model": model, "keep_alive": 0}).encode(),
+                                     headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=120).read()
+        time.sleep(3)
+    except Exception as e:
+        print(f"  (unload failed: {e})", flush=True)
 
 
 if __name__ == "__main__":
