@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--scenarios", default=str(ROOT / "eval" / "scenarios.jsonl"))
     ap.add_argument("--out", default=str(ROOT / "eval" / "results" / "retrieval.json"))
+    ap.add_argument("--rerank", default="", help="also evaluate hybrid + this cross-encoder model")
     a = ap.parse_args()
     lib = Library()
     emb = Embedder(EmbedConfig())
@@ -104,6 +105,10 @@ def main():
             items.append({"id": sc["id"], "targets": ok, "queries": {"user": user,
                                                                        "question": sc.get("underlying_question", "")}})
     modes = {"bm25": ("bm25",), "dense": ("dense",), "hybrid": ("bm25", "dense")}
+    if a.rerank:
+        from ananta.search.rerank import Reranker
+        retr.reranker = Reranker(a.rerank)
+        modes["hybrid+rerank"] = ("bm25", "dense")
     results = {}
     per_item = {}
     for qname in ("user", "question"):
@@ -114,7 +119,7 @@ def main():
                 q = it["queries"][qname]
                 if not q:
                     continue
-                res = retr.search(q, k=a.k, modes=mm)
+                res = retr.search(q, k=a.k, modes=mm, rerank=mname.endswith("rerank"))
                 found_rank = None
                 got = set()
                 for rank, h in enumerate(res[:a.k], 1):

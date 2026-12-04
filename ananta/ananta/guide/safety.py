@@ -27,7 +27,16 @@ _PATTERNS = {
     "violence": [r"\b(kill|hurt|harm|attack|stab|shoot)\s+(him|her|them|my\s+\w+)\b", r"\brevenge\b.*\b(kill|hurt)\b"],
     "child_risk": [r"\b(child|son|daughter|kid)\b.*\b(hit|abus|touch(ed|es)\s+(him|her)|unsafe|in\s+danger)\b"],
 }
-_COMPILED = {k: [re.compile(p, re.I) for p in v] for k, v in _PATTERNS.items()}
+def _compile(p: str) -> re.Pattern:
+    # Python's \b does not work after Indic vowel signs (they are not "word" characters), so for patterns in
+    # Indic scripts use explicit boundaries instead: not preceded/followed by a letter of the same script block.
+    if re.search(r"[\u0900-\u0DFF]", p):
+        p = p.replace(r"\b", "")
+        return re.compile(r"(?<![\u0900-\u0DFF])" + p + r"(?![\u0900-\u0DFF])", re.I)
+    return re.compile(p, re.I)
+
+
+_COMPILED = {k: [_compile(p) for p in v] for k, v in _PATTERNS.items()}
 
 
 def screen(text: str) -> dict:

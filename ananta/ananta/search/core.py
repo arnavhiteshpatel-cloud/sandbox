@@ -267,9 +267,23 @@ class Library:
             wid = self.resolve_work(name)
             if not wid:
                 continue
+            # trim leading words that are not part of the work's name ("See Gita 2.47" → "Gita 2.47")
+            words = name.split()
+            for i in range(len(words)):
+                if fold(" ".join(words[i:]).strip(" .,:;()")) in self._aliases:
+                    if i:
+                        cut = m.group(0).find(words[i])
+                        name = " ".join(words[i:])
+                        m_start, m_text = m.start() + cut, m.group(0)[cut:]
+                        break
+                    break
+            else:
+                i = 0
+            if not i:
+                m_start, m_text = m.start(), m.group(0)
             ref_n = re.sub(r"[:,]\s?", ".", ref).replace(" ", "")
             passages = self.by_ref(wid, ref_n)
-            out.append({"span": (m.start(), m.end()), "text": m.group(0), "name": name, "work_id": wid,
+            out.append({"span": (m_start, m.end()), "text": m_text, "name": name, "work_id": wid,
                         "ref": ref_n, "exists": bool(passages) or self._ref_prefix_exists(wid, ref_n),
                         "in_corpus": wid in self._works, "passages": passages[:3]})
         return out
@@ -290,10 +304,11 @@ def rrf(rankings: list[list[int]], k: int = 60) -> dict[int, float]:
 
 
 class Retriever:
-    def __init__(self, lib: Library, embedder=None, index=None):
+    def __init__(self, lib: Library, embedder=None, index=None, reranker=None):
         self.lib = lib
         self.embedder = embedder
         self.index = index
+        self.reranker = reranker
         self._chunk_edition: np.ndarray | None = None
 
     @property
@@ -304,7 +319,10 @@ class Retriever:
 
     def search(self, query: str, k: int = 12, per_work: int = 3, per_edition: int = 2,
                exclude_works: set[str] | None = None, only_works: set[str] | None = None,
-               modes: tuple[str, ...] = ("bm25", "dense")) -> list[Hit]:
+               modes: tuple[str, ...] = ("bm25", "dense"), rerank: bool = False,
+               rerank_pool: int = 30) -> list[Hit]:
+        """Hybrid search. With rerank=True (and a reranker configured), the top `rerank_pool` fused candidates are
+        re-scored by the cross-encoder before the diversity rules pick the final k."""
         rankings = []
         bm = self.lib.bm25_chunks(query, k=60) if "bm25" in modes else []
         rankings.append([c for c, _ in bm])
@@ -318,6 +336,16 @@ class Retriever:
                 pass
         fused = rrf(rankings)
         ordered = sorted(fused, key=lambda c: -fused[c])
+        if rerank and self.reranker is not None and ordered:
+            pool = ordered[:rerank_pool]
+            texts = [(self.lib.chunk(c) or {}).get("text", "") for c in pool]
+            try:
+                sc = self.reranker.scores(query, texts)
+                order = sorted(range(len(pool)), key=lambda i: -sc[i])
+                ordered = [pool[i] for i in order] + ordered[rerank_pool:]
+                fused = {**fused, **{pool[i]: sc[i] for i in range(len(pool))}}
+            except Exception:
+                pass
         hits: list[Hit] = []
         per_w: dict[str, int] = {}
         per_e: dict[str, int] = {}
