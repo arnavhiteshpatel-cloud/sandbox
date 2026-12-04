@@ -22,8 +22,9 @@ function careFor(meta) {
   const crisis = isCrisis(meta);
   const card = crisisCard(meta.resources || [], { crisis });
   if (card) return card;
-  // 'unknown': the model could not assess the message, so a quiet link to helplines is offered
-  if (!crisis && meta.risk !== 'elevated' && meta.risk !== 'unknown') return null;
+  // 'unknown': the model could not assess the message; 'concern': deep distress, or harm to others, without danger
+  // to the person. Either way a quiet link to helplines is offered rather than the full card.
+  if (!crisis && !['elevated', 'unknown', 'concern'].includes(meta.risk)) return null;
   const slot = h('div.care-slot');
   slot.append(careNote(async () => {
     try {
@@ -175,7 +176,7 @@ function pendingReply(t, { onAsk, onDone, isPrivate = false }) {
         const top = careSlot.getBoundingClientRect().top + window.scrollY - 76;
         window.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }, 200);
-    } else if (t.safety.level === 'elevated' || t.safety.level === 'unknown') careSlot.append(careNote(async () => {
+    } else if (['elevated', 'unknown', 'concern'].includes(t.safety.level)) careSlot.append(careNote(async () => {
       try {
         const c = crisisCard(await get('/api/resources'), { crisis: false });
         if (c) careSlot.replaceChildren(c);

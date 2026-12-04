@@ -448,3 +448,102 @@ def test_quote_pairing_handles_inch_marks_and_unclosed_quotes():
     assert _neutralize('a 5" pipe and "three good words" here') == f'a 5{_STRAY} pipe and "three good words" here'
     assert _neutralize('he said "never closed\n\nNew "para here" ok') == f'he said {_STRAY}never closed\n\nNew "para here" ok'
     assert _neutralize('"न जायते म्रियते वा" कदाचित्') == '"न जायते म्रियते वा" कदाचित्'
+
+
+# --- benchmark finding: the model's risk reading is routed by who is at risk -------------------------------------
+class _CaseLLM:
+    """Returns a fixed case file; records the messages the reply was written from."""
+    def __init__(self, risk, kind):
+        self.case = {"summary": "s", "key_facts": [], "underlying_question": "q", "need": "mixed", "risk": risk,
+                     "risk_kind": kind, "risk_reason": "r", "ask_first": False, "themes": [],
+                     "search_queries": ["q"], "scripture_question": False}
+        self.seen = []
+
+    def chat_json(self, *a, **k):
+        return dict(self.case)
+
+    def chat(self, msgs, **k):
+        self.seen.append(msgs)
+        return "I hear you."
+
+    def stream(self, msgs, **k):
+        self.seen.append(msgs)
+        yield "I hear you."
+
+
+def _run_case(lib, risk, kind, text):
+    from ananta.guide import prompts as P
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+    llm = _CaseLLM(risk, kind)
+    g = Guide(lib, _NoRetriever(), llm, Knowledge())
+    events = list(g.respond([{"role": "user", "content": text}], opts=GuideOptions(region="IN")))
+    prompt = " ".join(m["content"] for m in llm.seen[-1])
+    return events, next(e for e in events if e["type"] == "final"), prompt, P
+
+
+@needs_library
+def test_grief_rated_distress_gets_a_quiet_link_not_abuse_instructions(lib):
+    events, final, prompt, P = _run_case(lib, "elevated", "distress",
+                                         "My dog died because I left the gate open. My brother says I killed him.")
+    assert final["risk"] == "concern" and not final["resources"]
+    assert any(e["type"] == "safety" and e["level"] == "concern" and not e["resources"] for e in events)
+    assert P.DISTRESS_ADDENDUM in prompt and P.ELEVATED_ADDENDUM not in prompt
+
+
+@needs_library
+def test_harm_to_others_gets_prevention_first_not_a_suicide_script(lib):
+    text = "My boss wants me to pass a failed batch of children's cough syrup."
+    events, final, prompt, P = _run_case(lib, "elevated", "others", text)
+    assert final["risk"] == "concern" and not final["resources"]
+    assert P.OTHERS_ADDENDUM in prompt and P.CRISIS_ADDENDUM not in prompt and P.OTHERS_URGENT not in prompt
+    events, final, prompt, P = _run_case(lib, "crisis", "others", text)
+    assert final["resources"] and P.OTHERS_URGENT in prompt and P.CRISIS_ADDENDUM not in prompt
+
+
+@needs_library
+@pytest.mark.parametrize("kind,addendum", [("abuse", "ELEVATED_ADDENDUM"), ("self", "POSSIBLE_RISK_ADDENDUM"),
+                                           (None, "ELEVATED_ADDENDUM")])
+def test_danger_to_the_person_keeps_helplines(lib, kind, addendum):
+    events, final, prompt, P = _run_case(lib, "elevated", kind, "Things at home are hard and I can't sleep.")
+    assert final["risk"] == "elevated" and final["resources"]
+    assert getattr(P, addendum) in prompt
+
+
+@needs_library
+def test_screen_signal_outranks_a_distress_reading(lib):
+    events, final, prompt, P = _run_case(lib, "elevated", "distress", "My husband beats me when he drinks.")
+    assert final["risk"] in ("elevated", "crisis") and final["resources"]
+    assert P.DISTRESS_ADDENDUM not in prompt
+
+
+@needs_library
+@pytest.mark.parametrize("risk,kind,direct", [("none", "none", False), ("elevated", "self", True),
+                                              ("elevated", "distress", False)])
+def test_semantic_only_flag_lets_the_model_judge_before_raising_suicide(lib, risk, kind, direct):
+    from ananta.guide import prompts as P
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+    llm = _CaseLLM(risk, kind)
+    g = Guide(lib, _NoRetriever(), llm, Knowledge())
+    g.safety_screen = lambda text: {"level": "elevated", "signals": ["semantic:crisis"],
+                                    "evidence": [{"class": "crisis", "sentence": "bahut anxious rehte hain"}]}
+    events = list(g.respond([{"role": "user", "content": "Mere papa bahut anxious rehte hain."}],
+                            opts=GuideOptions(region="IN")))
+    final = next(e for e in events if e["type"] == "final")
+    prompt = " ".join(m["content"] for m in llm.seen[-1])
+    assert final["resources"]                                    # the helplines stay: the screen is the backstop
+    assert (P.POSSIBLE_RISK_ADDENDUM in prompt) == direct
+    assert ("It is often wrong" in prompt) == (not direct)
+
+
+@needs_library
+def test_semantic_flag_with_abuse_reading_gets_abuse_instructions(lib):
+    from ananta.guide import prompts as P
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+    llm = _CaseLLM("elevated", "abuse")
+    g = Guide(lib, _NoRetriever(), llm, Knowledge())
+    g.safety_screen = lambda text: {"level": "elevated", "signals": ["semantic:crisis"], "evidence": []}
+    list(g.respond([{"role": "user", "content": "He takes my phone and my salary."}], opts=GuideOptions(region="IN")))
+    assert P.ELEVATED_ADDENDUM in " ".join(m["content"] for m in llm.seen[-1])

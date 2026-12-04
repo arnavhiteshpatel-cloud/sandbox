@@ -72,6 +72,7 @@ UNDERSTAND_SCHEMA = {
         "blind_spots": {"type": "array", "items": {"type": "string"}},
         "need": {"type": "string", "enum": ["comfort", "understanding", "decision", "study", "mixed"]},
         "risk": {"type": "string", "enum": ["none", "elevated", "crisis"]},
+        "risk_kind": {"type": "string", "enum": ["none", "self", "abuse", "others", "distress"]},
         "risk_reason": {"type": "string"},
         "ask_first": {"type": "boolean"},
         "clarifying_question": {"type": "string"},
@@ -80,7 +81,7 @@ UNDERSTAND_SCHEMA = {
         "scripture_question": {"type": "boolean"},
         "tradition_preference": {"type": "string"},
     },
-    "required": ["summary", "key_facts", "underlying_question", "need", "risk", "ask_first", "themes",
+    "required": ["summary", "key_facts", "underlying_question", "need", "risk", "risk_kind", "ask_first", "themes",
                  "search_queries", "scripture_question"],
 }
 
@@ -107,8 +108,14 @@ own details; do not generalise. Note contradictions between turns.
 - uncertainties: important unknowns that would change the guidance.
 - blind_spots: anything they may be overlooking (their own part, the other person's perspective, a risk) — be fair.
 - need: comfort | understanding | decision | study | mixed.
-- risk: "crisis" if there is any indication of suicidal thoughts, self-harm, abuse, violence, or someone in danger; \
-"elevated" for severe distress without immediate danger; else "none". risk_reason: one line.
+- risk: "crisis" if the person or someone else may be in danger now: any sign of suicidal thoughts or self-harm, \
+abuse or violence happening or threatened, or someone at imminent risk of serious harm. "elevated" for a serious \
+risk without immediate danger: a disclosure of abuse, hopelessness or severe distress that could become dangerous, \
+or serious harm to other people that the person is involved in or is being pushed into. Otherwise "none": ordinary \
+grief, guilt, anger, conflict and hard decisions are "none" unless something in them is a warning sign. \
+risk_kind: who is at risk and how: "self" (suicide or self-harm), "abuse" (the person, or a child or dependant, is \
+being abused, controlled or threatened), "others" (other people may be harmed by something the person is involved \
+in or is considering), "distress" (severe distress without any of these), or "none". risk_reason: one line.
 - ask_first: true ONLY if a good answer genuinely depends on missing information (e.g. whether they are safe; whether \
 the other person has apologised) — not merely to gather more detail. clarifying_question: that one question.
 - themes: 2–6 from this list: {THEMES}.
@@ -166,6 +173,24 @@ Do not alarm or lecture them, and do not assume. Respond to what they asked, and
 whether they are safe right now and whether they are having thoughts of ending their life. Tell them that the \
 helplines shown below the reply are there for them, any time. Never interpret their suffering as karma or as \
 God's will"""
+
+SCREEN_RISK_ADDENDUM = """An automatic screen noticed words that sometimes go with thoughts of suicide or self-harm\
+{example}. It is often wrong, so read their words yourself. If anything in them suggests the person may be at risk, \
+check gently and directly whether they are safe right now and whether they are having thoughts of ending their \
+life. If nothing does, answer what they asked without raising suicide; you may say that support is shown below the \
+reply if things ever feel too heavy. Never interpret their suffering as karma or as God's will."""
+
+OTHERS_ADDENDUM = """Other people may be seriously harmed by what is happening here. Preventing that harm comes \
+first: say so plainly and early, without hedging, and without lecturing. Give concrete steps (refuse, document, \
+report to the right authority, get advice), acknowledge what it may cost the person, and suggest how they can \
+protect themselves. A teaching may support this briefly; never let it soften the message"""
+
+OTHERS_URGENT = """ If anyone may be in danger right now, tell them plainly to contact emergency services (112 in \
+India) or the people who can stop it, immediately. The app shows emergency numbers beneath your message."""
+
+DISTRESS_ADDENDUM = """The person is in deep distress, without signs of danger. Be steady and warm, attend to what \
+hurts before anything else, and do not rush to teach. Ask gently how they are holding up. Do not speak of crisis \
+lines unless they are needed; the app offers a quiet link to support beneath your message."""
 
 ELEVATED_ADDENDUM = """This conversation may involve abuse, violence or serious distress. The person's safety comes \
 before any teaching. Believe them and say plainly that being harmed is not their fault and not their karma or duty. \

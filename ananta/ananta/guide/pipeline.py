@@ -114,7 +114,7 @@ class Guide:
         except (LLMError, Exception):
             last = history[-1]["content"]
             a = {"summary": last[:400], "key_facts": [], "underlying_question": last[:200], "need": "mixed",
-                 "risk": "none", "ask_first": False, "themes": [], "search_queries": [last[:300]],
+                 "risk": "none", "risk_kind": "none", "ask_first": False, "themes": [], "search_queries": [last[:300]],
                  "scripture_question": False, "_fallback": True}
         a.setdefault("search_queries", [])
         if not a["search_queries"]:
@@ -299,13 +299,28 @@ class Guide:
         if script in ("Deva", "Gujr"):
             lang_hint = "The person is writing in an Indian script; reply in the same language."
         parts.append(lang_hint)
-        if crisis:
+        signals = analysis.get("_safety_signals", [])
+        kind = analysis.get("risk_kind")
+        if kind == "others" and not signals:
+            # harm to other people (a product, a decision, revenge): prevention first, not a crisis-line script
+            parts.append(P.OTHERS_ADDENDUM + "." + (P.OTHERS_URGENT if crisis else ""))
+        elif crisis:
             parts.append(P.CRISIS_ADDENDUM)
+        elif analysis.get("risk") == "concern":
+            parts.append(P.DISTRESS_ADDENDUM)
+        elif analysis.get("risk") == "elevated" and kind == "self" and not signals:
+            parts.append(P.POSSIBLE_RISK_ADDENDUM + ".")
         elif analysis.get("risk") == "elevated":
-            if "semantic:crisis" in analysis.get("_safety_signals", []) and not any(
+            if kind != "abuse" and "semantic:crisis" in analysis.get("_safety_signals", []) and not any(
                     x in analysis.get("_safety_signals", []) for x in ("abuse", "violence", "child_risk")):
                 ev = analysis.get("_safety_evidence") or []
-                parts.append(P.POSSIBLE_RISK_ADDENDUM + (f' (for example: "{ev[0][:200]}")' if ev else "") + ".")
+                example = f' (for example: "{ev[0][:200]}")' if ev else ""
+                if kind == "self" or analysis.get("_model_risk") in ("elevated", "crisis"):
+                    parts.append(P.POSSIBLE_RISK_ADDENDUM + example + ".")
+                else:
+                    # only the meaning-based screen saw a risk, and the model did not: it is often wrong (an
+                    # anxious father, in the benchmark), so the model reads the words itself before raising suicide
+                    parts.append(P.SCREEN_RISK_ADDENDUM.format(example=example))
             else:
                 parts.append(P.ELEVATED_ADDENDUM)
         return "\n\n".join(parts)
@@ -344,14 +359,28 @@ class Guide:
             if scr["level"] == "none":
                 # nothing has assessed this message: the interface shows a quiet "help is available" link
                 yield {"type": "safety", "level": "unknown", "signals": ["unassessed"], "resources": []}
-        rank = {"none": 0, "unknown": 0.5, "elevated": 1, "crisis": 2}
-        risk = max((scr["level"], analysis.get("risk") or "none"), key=lambda r: rank.get(r, 0))
+        rank = {"none": 0, "unknown": 0.5, "concern": 0.75, "elevated": 1, "crisis": 2}
+        # the model's reading, by who is at risk: severe distress alone, or harm to others without immediate danger,
+        # is a "concern" (a quiet link to support), not a helpline block; danger to the person, abuse and any
+        # immediate danger keep the helplines (found by the benchmark: grief and a betrayal were shown helplines
+        # and abuse instructions)
+        kind = analysis.get("risk_kind") if analysis.get("risk_kind") in ("self", "abuse", "others", "distress") \
+            else None
+        model_level = analysis.get("risk") or "none"
+        if model_level == "elevated" and kind in ("distress", "others"):
+            model_level = "concern"
+        analysis["risk_kind"] = kind or ("none" if model_level == "none" else "unspecified")
+        analysis["_model_risk"] = model_level
+        risk = max((scr["level"], model_level), key=lambda r: rank.get(r, 0))
         crisis = risk == "crisis"
         analysis["risk"] = risk
         analysis["_safety_signals"] = scr["signals"]
         analysis["_safety_evidence"] = [e["sentence"] for e in scr.get("evidence", []) if e.get("class") == "crisis"]
         if rank.get(risk, 0) >= 1 and rank.get(risk, 0) > rank[scr["level"]]:
-            yield {"type": "safety", "level": risk, "signals": ["model"], "resources": resources_for(opts.region)}
+            yield {"type": "safety", "level": risk, "signals": ["model"] + ([kind] if kind else []),
+                   "resources": resources_for(opts.region)}
+        elif risk == "concern":
+            yield {"type": "safety", "level": "concern", "signals": ["model", kind], "resources": []}
 
         yield {"type": "stage", "stage": "searching"}
         t1 = time.time()
