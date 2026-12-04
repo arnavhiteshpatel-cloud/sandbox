@@ -265,6 +265,10 @@ export function verificationLines(v) {
   else headline = `${q} ${plural(q, 'quotation', 'quotations')} checked against the texts; ${u} ${plural(u, 'was', 'were')} not found in the cited source, so ${plural(u, 'it is', 'they are')} no longer shown as ${plural(u, 'a quotation', 'quotations')}.`;
   const sugg = (v.quotes_suggested || []).length;
   if (sugg) lines.push(`${sugg} quoted ${plural(sugg, 'phrase is a suggestion', 'phrases are suggestions')} of words you might say, not ${plural(sugg, 'a quotation', 'quotations')} from the texts, so ${plural(sugg, 'it was', 'they were')} not checked.`);
+  const speech = (v.quotes_speech || []).length;
+  if (speech) lines.push(`${speech} short quoted ${plural(speech, 'phrase is', 'phrases are')} ordinary speech, not attributed to any text, so ${plural(speech, 'it was', 'they were')} not checked.`);
+  const abr = (v.quotes_abridged || []).length;
+  if (abr) lines.push(`${abr} ${plural(abr, 'quotation leaves', 'quotations leave')} out words that include a negation ("not", "never"); ${plural(abr, 'it is', 'they are')} marked “abridged”. Open the source to read the whole sentence.`);
   const repointed = v.quotes_repointed || [];
   if (repointed.length) {
     lines.push(`${repointed.length} ${plural(repointed.length, 'quotation was', 'quotations were')} credited to the wrong source; the citation now points to the passage that contains the words (${repointed.map((r) => `[${(r.from || []).join(', ')}] → [${r.to}]`).join('; ')}).`);

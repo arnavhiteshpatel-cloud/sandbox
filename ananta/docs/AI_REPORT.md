@@ -46,11 +46,15 @@ The verification report is stored with every reply and shown in the interface ("
 - It cannot tell whether a *paraphrase* (no quotation marks) is faithful to its source.
 - Straight single quotes and italics are not treated as quotations in replies, because they cannot be told apart
   from apostrophes and emphasis. Quotations shorter than three words are not checked.
-- An ellipsis may leave out words, including a "not": "so let … the fruit of action be thy motive" passes,
-  although the source says "so let not the fruit". The checker confirms that the words exist in order, not that
-  the omission is fair.
-- Sanskrit typed in plain romanization ("karmanyevadhikaraste") or with different word division is often not
-  matched, so a genuine verse can be labelled as not found. That errs on the safe side.
+- An ellipsis may leave out words. When the words left out include a negation ("so let … the fruit of action be
+  thy motive", where the source says "so let not the fruit"), the quotation is marked "abridged: the words left out
+  include a negation". Other unfair omissions are not detected: the checker confirms that the words exist in
+  order, not that the omission is fair.
+- Sanskrit typed in plain romanization ("karmanyevadhikaraste ma phaleshu kadachana") or with a different word
+  division is matched by sound against the verse's original text. The sound key ignores vowel length and
+  aspiration, so it is a looser check than the word-for-word one; it applies only to quotations with no English
+  words and at least 12 letters. Sandhi other than a doubled vowel ("eva adhi") is not undone, so some genuine
+  verses are still labelled as not found. That errs on the safe side.
 - It checks who speaks only where speaker data exists (the Bhagavad Gītā). It recognises references in the common
   English forms ("Gita 2.47", "gita (2.47)", "BG II.47", "Bhagavad Gita, chapter 2, verse 47", ranges such as
   "2.47-50"), and Gītā references in Devanagari or Gujarati script, not every possible phrasing.

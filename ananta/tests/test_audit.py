@@ -594,3 +594,40 @@ def test_concept_key_verse_cards(lib):
     assert g._locus_card(1, {"work": "Bhagavad Gītā", "ref": "13.8"}) is None          # 700/701 numbering differs
     assert g._locus_card(1, {"work": "Mahābhārata Āraṇyakaparvan", "ref": "3.29"}) is None   # BORI ≠ Ganguli
     assert g._locus_card(1, {"work": "Bhagavad Gītā", "ref": "3.3–9; 3.19"})["pids"][0].endswith(":3.3")
+
+
+# --- final review F9 / F10 ------------------------------------------------------------------------------------------
+_BG247 = {"label": "Bhagavad Gītā 2.47", "lang": "en",
+          "text": "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy "
+                  "motive, nor be thou to inaction attached.",
+          "original_text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+          "original_translit": "karmaṇyevādhikāraste mā phaleṣu kadācana|\nmā karmaphalaheturbhūrmā te "
+                               "saṅgo'stvakarmaṇi||"}
+
+
+@pytest.mark.parametrize("text", ['The verse begins "karmanyevadhikaraste ma phaleshu kadachana" [1].',
+                                  '"कर्मण्येव अधिकारस्ते मा फलेषु कदाचन" [1]',
+                                  '> Thy business is with the action only, never with its fruits.\n'
+                                  '> — Bhagavad Gita 2.47 [1]'])
+def test_F9_genuine_verse_in_everyday_spelling_is_verified(text):
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    out, rep = verify(text, [dict(_BG247)], {})
+    assert UNVERIFIED_LABEL not in out and not rep["quotes_unverified"], out
+
+
+@pytest.mark.parametrize("text", ['"karmanye vadhikaraste, phaleshu cha kadachana" [1]',
+                                  'The verse says "karmanye vadhikaraste ma phaleshu sada" [1].'])
+def test_F9_sound_matching_does_not_accept_a_misquote(text):
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    out, _ = verify(text, [dict(_BG247)], {})
+    assert UNVERIFIED_LABEL in out, out
+
+
+def test_F10_ellipsis_that_drops_a_negation_is_marked_abridged():
+    from ananta.guide.verify import ABRIDGED_LABEL, verify
+    out, rep = verify('Krishna says, "so let ... the fruit of action be thy motive" [1].', [dict(_BG247)], {})
+    assert ABRIDGED_LABEL in out and rep["quotes_abridged"], out
+    out, rep = verify('"Thy business is with the action only ... thy motive" [1]', [dict(_BG247)], {})
+    assert ABRIDGED_LABEL in out, out
+    out, rep = verify('"Thy business is with the action only" [1]', [dict(_BG247)], {})
+    assert ABRIDGED_LABEL not in out and not rep.get("quotes_abridged"), out

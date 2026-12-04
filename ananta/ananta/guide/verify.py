@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import re
 
-from ..textutil import quote_key, quote_words
+from ..textutil import fold_nospace, quote_key, quote_words
 
 _MARK = re.compile(r"\[(N|C|D)?(\d{1,2})\]")
 _SPEECH = re.compile(r"\b(?:says|said|say|tells|told|teaches|taught|declares|declared|replies|replied|asks|asked|"
@@ -63,6 +63,7 @@ _ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
 _INDIC = re.compile("[\u0900-\u0DFF]")
 MIN_QUOTE_WORDS = 3
 UNVERIFIED_LABEL = " (wording not found in the sources)"
+ABRIDGED_LABEL = " (abridged: the words left out include a negation)"
 
 
 _STRAY = "\ue000"
@@ -163,8 +164,86 @@ def quote_in(quote: str, texts: list[str]) -> bool:
     return False
 
 
+_NEGATOR = re.compile(r"(?i)(?:^|\s)(?:not|never|no|nor|neither|none|nothing|without|cannot|n't|na|nā|mā|ma|"
+                      r"न|मा|नहीं|ना)(?=\s|$)")
+_ENGLISH = re.compile(r"(?i)\b(?:the|and|of|is|to|your|you|thy|thou|with|that|this|for|are|be|in|on|not)\b")
+_FOLD_CACHE: dict[int, tuple] = {}
+
+
+def _sound_key(s: str) -> str:
+    """Phonetic key without spaces; a letter doubled across a word break ("eva adhi" → "evadhi") counts once."""
+    return re.sub(r"(.)\1+", r"\1", fold_nospace(s))
+
+
+def _folded(text: str) -> str:
+    h = _FOLD_CACHE.get(id(text))
+    if h is None or h[0] is not text:
+        h = (text, _sound_key(text))
+        if len(_FOLD_CACHE) > 512:
+            _FOLD_CACHE.clear()
+        _FOLD_CACHE[id(text)] = h
+    return h[1]
+
+
+def _sanskrit_texts(src: dict) -> list[str]:
+    out = [src[k] for k in ("original_text", "original_translit", "translit") if src.get(k)]
+    if src.get("lang") == "sa" and src.get("text"):
+        out.append(src["text"])
+    return out
+
+
+def phonetic_in(quote: str, texts: list[str]) -> bool:
+    """Second tier for Sanskrit quoted the way people type it ("karmanyevadhikaraste ma phaleshu kadachana") or
+    with a different word division: every fragment, folded to a phonetic key without spaces, occurs in order in one
+    Sanskrit text. Only for quotations with no English in them, and at least 12 folded letters (final review F9).
+    The fold is lossy (vowel length, aspiration), so a match here is reported as matched by sound."""
+    frags = [f for f in _ELLIPSIS.split(quote) if quote_words(f)]
+    if not frags or any(_ENGLISH.search(f) and not _INDIC.search(f) for f in frags):
+        return False
+    keys = [_sound_key(f) for f in frags]
+    if sum(len(k) for k in keys) < 12 or any(len(k) < 5 for k in keys):
+        return False
+    for t in texts:
+        hay, pos = _folded(t), 0
+        for k in keys:
+            i = hay.find(k, pos)
+            if i < 0:
+                break
+            pos = i + len(k)
+        else:
+            return True
+    return False
+
+
+def dropped_negation(quote: str, texts: list[str]) -> bool:
+    """Does an ellipsis in the quotation leave out a negation that the source has ("so let … the fruit of action be
+    thy motive" for "so let not the fruit …")? Final review F10."""
+    frags = [f for f in _ELLIPSIS.split(quote) if quote_words(f)]
+    if len(frags) < 2:
+        return False
+    for t in texts:
+        if not t:
+            continue
+        words_hay, _ = _hays(t)
+        pos, gaps, ok = 0, [], True
+        for j, f in enumerate(frags):
+            if _INDIC.search(f):
+                return False                              # Indic fragments are matched without word boundaries
+            k = " " + quote_words(f) + " "
+            i = words_hay.find(k, pos)
+            if i < 0:
+                ok = False
+                break
+            if j:
+                gaps.append(words_hay[pos:i + 1])
+            pos = i + len(k) - 1
+        if ok:
+            return any(_NEGATOR.search(" " + g + " ") for g in gaps)
+    return False
+
+
 def _matches(quote: str, src: dict) -> bool:
-    return quote_in(quote, _source_texts(src))
+    return quote_in(quote, _source_texts(src)) or phonetic_in(quote, _sanskrit_texts(src))
 
 
 def _markers_after(text: str, pos: int) -> list[re.Match]:
@@ -230,6 +309,8 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
         tail = text[m.end():m.end() + 40]
         marks += [mm for mm in _markers_after(tail, 0) if mm.group(1) is None]
         q = _MARK.sub("", body).strip().strip('"“”‘’«»').strip()
+        # a closing attribution line is not part of the quotation: "… its fruits. — Bhagavad Gita 2.47" (F9)
+        q = re.sub(r"\s*[—–]\s*[^—–]{2,80}?\d+(?:\.\d+)*\s*$", "", q).strip().strip('"“”‘’«»').strip()
         if len(re.findall(r"\w+", q)) < MIN_QUOTE_WORDS:
             return block
         report["quotes_checked"] += 1
@@ -277,6 +358,10 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                         any(quote_in(q, [p.get("text") or "" for p in r.get("passages") or []]) for r in refs)
                     claimed = refs[0]["text"]
                 if ok:
+                    if _ELLIPSIS.search(q) and any(dropped_negation(q, _source_texts(sources[i])) for i in loose):
+                        out.append(text[last:m.end()] + ABRIDGED_LABEL)
+                        report.setdefault("quotes_abridged", []).append(q)
+                        last = m.end()
                     continue
                 real = next((i for i in range(n_src) if _matches(q, sources[i])), None)
                 out.append(text[last:m.start()])
@@ -301,6 +386,11 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                 last = m.end()
             continue
         if ok and (where is None or where >= 0):
+            if _ELLIPSIS.search(q) and any(dropped_negation(q, _source_texts(c)) for c in
+                                           ([sources[where]] if where is not None else sources)):
+                out.append(text[last:m.end()] + ABRIDGED_LABEL)
+                report.setdefault("quotes_abridged", []).append(q)
+                last = m.end()
             continue
         if not ok and not marks:
             # words suggested for the person to say, or ordinary speech ("I told you so"), not presented as a
