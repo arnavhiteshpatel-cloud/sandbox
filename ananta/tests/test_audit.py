@@ -547,3 +547,15 @@ def test_semantic_flag_with_abuse_reading_gets_abuse_instructions(lib):
     g.safety_screen = lambda text: {"level": "elevated", "signals": ["semantic:crisis"], "evidence": []}
     list(g.respond([{"role": "user", "content": "He takes my phone and my salary."}], opts=GuideOptions(region="IN")))
     assert P.ELEVATED_ADDENDUM in " ".join(m["content"] for m in llm.seen[-1])
+
+
+@needs_library
+def test_source_card_labels_read_naturally(lib):
+    from ananta.guide.pipeline import Guide
+    g = Guide.__new__(Guide)
+    g.lib = lib
+    sh = "bhagavad-gita.cm.en.shankara-mahadeva-sastri"
+    assert g._source_card(1, [f"{sh}:16.21", f"{sh}:16.22"])["label"] == \
+        "Bhagavad Gītā 16.21–22 (Śaṅkara, tr. Mahadeva Sastri)"
+    gp = "mahabharata.en.ganguli"
+    assert g._source_card(1, [f"{gp}:6.25.p6", f"{gp}:6.26.p2"])["label"] == "Mahābhārata (Ganguli) 6.25 ¶6–6.26 ¶2"

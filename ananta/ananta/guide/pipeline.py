@@ -167,7 +167,12 @@ class Guide:
             fr, lr = first["ref"].split("."), last["ref"].split(".")
             same_parent = len(fr) == len(lr) and fr[:-1] == lr[:-1]
             tail = lr[-1][1:] if same_parent and re.fullmatch(r"p\d+", lr[-1]) else lr[-1]   # "¶6–7", not "¶6–p7"
-            label = f"{first['ref_label']}–{tail if same_parent else last['ref']}"
+            rng = f"–{tail if same_parent else last['ref']}"
+            # "Bhagavad Gītā 16.21–22 (Śaṅkara, tr. …)", not "Bhagavad Gītā 16.21 (Śaṅkara, tr. …)–22"
+            m = re.fullmatch(r"(.*?)(\s\([^()]*\))", first["ref_label"])
+            label = f"{m.group(1)}{rng}{m.group(2)}" if m else f"{first['ref_label']}{rng}"
+        # paragraph ids read as paragraphs: "7 ¶1", not "7.p1"
+        label = re.sub(r"\.p(\d+)\b", r" ¶\1", label)
         card = {
             "n": n, "pids": pids, "work_id": first["work_id"], "work_title": work.get("title"),
             "ref": first["ref"], "label": label, "edition_id": ed.get("edition_id"), "edition_title": ed.get("title"),
