@@ -136,6 +136,7 @@ class Block:
     notes: list[str] = field(default_factory=list)
     xmlid: str | None = None
     target: str | None = None      # for <note type="commentary" target="#...">
+    corresp: str | None = None     # @corresp of an <lg> (parallel numbering, e.g. Rājataraṅgiṇī)
 
 
 _BREAKING = {"l", "lb", "lg", "p", "head", "trailer", "div", "ab", "item", "list", "sp", "speaker", "label"}
@@ -187,7 +188,21 @@ def _walk(el, lb: _LineBuilder, bold: bool):
             if pick is not None:
                 break
         if pick is not None:
-            _walk(pick, lb, b)
+            if pick.text:
+                lb.add(pick.text, b)
+            for c in pick:
+                _walk(c, lb, b)
+                if c.tail:
+                    lb.add(c.tail, b)
+        return
+    if tag == "ref":
+        # an encoder's cross-reference to a quoted source, e.g. <cit><q>..</q> <ref>(BĀU 4,3.32)</ref></cit>
+        lb.notes.append("source of quotation: " + unicodedata.normalize("NFC", _norm_ws("".join(el.itertext()))))
+        return
+    if tag == "orig":
+        # a free-standing <orig> holds characters of the contributed file that are NOT part of GRETIL's
+        # normalized IAST text (accents, original punctuation, line-end hyphens): skip, as GRETIL's own
+        # plain transformation does
         return
     if tag in ("milestone", "pb", "gap", "anchor", "ptr"):
         return
@@ -239,7 +254,7 @@ def body_blocks(root) -> list[Block]:
                 blocks.append(Block(tag="note", lines=[Line(text=n) for n in lb.notes if n], notes=[]))
                 continue
             if lb.lines or lb.notes:
-                blk = Block(tag=tag, lines=lb.lines, notes=lb.notes, xmlid=c.get(XML_ID))
+                blk = Block(tag=tag, lines=lb.lines, notes=lb.notes, xmlid=c.get(XML_ID), corresp=c.get("corresp"))
                 blocks.append(blk)
             # text directly inside a div (tail of a child) is rare; keep it as a p block
             if c.tail and c.tail.strip():
@@ -259,7 +274,13 @@ def body_blocks(root) -> list[Block]:
 
 def parse(xml_text: str) -> tuple[dict, list[Block]]:
     root = ET.fromstring(xml_text.encode("utf-8"))
-    return parse_header(root), body_blocks(root)
+    hdr = parse_header(root)
+    body = root.find(f"{TEI_NS}text")
+    if body is not None:
+        n_orig = sum(1 for _ in body.iter(f"{TEI_NS}orig"))
+        n_in_choice = sum(1 for ch in body.iter(f"{TEI_NS}choice") for _ in ch.findall(f"{TEI_NS}orig"))
+        hdr["orig_dropped"] = n_orig - n_in_choice
+    return hdr, body_blocks(root)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -271,9 +292,10 @@ _DANDA = r"(?:\|\||//|\||/)"
 
 def marker_regex(prefixes: list[str]) -> re.Pattern:
     """Regex matching GRETIL reference tokens such as 'IsUp_1', 'BBs_4,3.11', 'KaU_1.1/1,1.1',
-    'SamUpad_I,1.1', 'AP_12.3ab' for the given prefixes (longest first)."""
+    'SamUpad_I,1.1', 'AP_12.3ab', 'AP_221ā.001ab' (an inserted chapter in the Agni e-text) for the given
+    prefixes (longest first)."""
     alts = "|".join(re.escape(p) for p in sorted(prefixes, key=len, reverse=True))
-    return re.compile(r"(?<![A-Za-z0-9])(?P<id>(?P<pre>" + alts + r")_(?P<num>[0-9IVX][0-9A-Za-z.,:/\-]*[0-9A-Za-z]|[0-9IVX]))")
+    return re.compile(r"(?<![A-Za-z0-9])(?P<id>(?P<pre>" + alts + r")_(?P<num>\*?(?:[0-9IVX](?:[0-9A-Za-z.,:\-]|/(?=[0-9IVX])|(?<=[0-9])ā)*[0-9A-Za-z]|[0-9IVX])\*?))")
 
 
 @dataclass
@@ -368,14 +390,16 @@ def split_after_marks(line: Line, rx: re.Pattern) -> list[tuple[Line, list[Mark]
 
 
 # bare verse numbers: '// 12 //', '||12||', '|| 14* ||', '॥ १२ ॥'
-BARE_RX = re.compile(r"(?P<open>\|\||//|\|)\s*(?P<num>\d+(?:\.\d+){0,2}[a-z*]?)\s*(?P<close>\|\||//|\|)\s*$")
+BARE_RX = re.compile(r"(?P<open>\|\||//|\|)\s*(?P<num>\d+(?:\.\d+){0,2}[a-z*]?)\s*(?P<close>\|\||//|\|)"
+                     r"(?:\s*\((?P<alt>\d+)\))?\s*$")
 
 
 # ----------------------------------------------------------------------------------------------
 # classification of unnumbered material
 # ----------------------------------------------------------------------------------------------
 
-_SPEAKER = re.compile(r"^[\wāīūṛṝḷṅñṭḍṇśṣṃḥ'\-\s]{2,60}\s(?:uvāca|ūcuḥ|ūcatuḥ|uvāca\s*[-–—:]?|prāha|abravīt)\s*[|/:\-–—]*\s*$")
+_SPEAKER = re.compile(r"^(?=.{4,64}$)[\wāīūṛṝḷṅñṭḍṇśṣṃḥ'\-\s]{1,60}?(?:\suvāca|ovāca|āvūcatuḥ|\sūcuḥ|\sūcatuḥ|"
+                      r"\sprāha|\sabravīt)\s*[|/:\-–—]*\s*$")
 _COLOPHON = re.compile(r"(?:^|\s)(?:iti|ity|ityārṣe|ity ārṣe|itī)\b|\b(?:adhyāyaḥ|sargaḥ|samāptaḥ|samāptam|samāptā|"
                        r"paṭalaḥ|prakaraṇam|daśakaḥ|skandhaḥ|khaṇḍaḥ|vallī|praśnaḥ|ullāsaḥ|parvaṇi)\b")
 
