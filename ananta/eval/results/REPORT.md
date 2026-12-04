@@ -132,6 +132,11 @@ These fixes were found on the same 15 scenarios that are then scored, so the sco
 these scenarios. The fixes are general rules, not answers to particular scenarios, and §2 measures one of them
 on 199 scenarios.
 
+Fixed after the measured runs, so not reflected in the scores: in the measured reference run of S146 the checker
+turned "the Gītā, which is Kṛṣṇa speaking to Arjuna, says …" into "Kṛṣṇa speaking to Kṛṣṇa", because it took the
+person addressed for the speaker. A name right after "to", "tells", "asks" and the like is now skipped
+(`test_the_person_addressed_is_not_taken_for_the_speaker`).
+
 ⟨RESULTS⟩
 
 ## 2. Retrieval of the verses experts named

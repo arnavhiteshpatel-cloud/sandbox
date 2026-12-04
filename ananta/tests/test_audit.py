@@ -796,3 +796,18 @@ def test_story_notes_need_specific_shared_themes_and_respect_risk():
     assert k.match_narratives(["family", "duty-conflict", "wealth"], "", k=1, qvec=[0.0]) == []
     # with risk to the person, no story carrying content cautions (Jayadratha's has sexual violence)
     assert k.match_narratives(["forgiveness", "betrayal", "justice"], "", k=1, qvec=[0.0], at_risk=True) == []
+
+
+@needs_library
+def test_the_person_addressed_is_not_taken_for_the_speaker(lib):
+    # benchmark S146 (reference run on the final code): "the Gītā, which is Kṛṣṇa speaking to Arjuna, says "…"" was
+    # "corrected" to "Kṛṣṇa speaking to Kṛṣṇa"
+    from ananta.guide.verify import verify
+    card = {"n": 1, "label": "Bhagavad Gītā 2.20", "work_id": "bhagavad-gita", "ref": "2.20", "lang": "en",
+            "kind": "translation", "speakers": [{"id": "krishna", "name": "Kṛṣṇa"}],
+            "text": "He is not born, nor doth he die; nor having been, ceaseth he any more to be."}
+    text = 'The Gītā, which is Kṛṣṇa speaking to Arjuna, says "He is not born, nor doth he die" [1].'
+    out, rep = verify(text, [card], {}, lib=lib)
+    assert out == text and not rep["attributions_fixed"], (out, rep)
+    out, rep = verify('Arjuna says "He is not born, nor doth he die" [1].', [card], {}, lib=lib)
+    assert out.startswith("Kṛṣṇa says") and rep["attributions_fixed"], out

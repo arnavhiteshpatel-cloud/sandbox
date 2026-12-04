@@ -505,9 +505,16 @@ def _sentences(text: str) -> list[tuple[int, int]]:
     return [(a, b) for a, b in spans if text[a:b].strip()]
 
 
+# a name right after these words is the one addressed, not the speaker ("Kṛṣṇa speaking to Arjuna, says …")
+_ADDRESSEE_CUE = {"to", "unto", "with", "tells", "told", "telling", "asks", "asked", "asking", "addressing",
+                  "addresses", "answering", "answers", "answered", "instructs", "instructed", "teaching"}
+
+
 def _name_before(seg: str, speakers, wid: str):
-    """Closest speaker name in the few words before a speech verb → (start, end, surface, speaker_id)."""
-    toks = list(_TOKEN.finditer(seg))[-6:]
+    """Closest speaker name in the few words before a speech verb → (start, end, surface, speaker_id). A name that is
+    the object of "to", "tells" and the like is skipped: the benchmark's reference run had "the Gītā, which is Kṛṣṇa
+    speaking to Arjuna, says …" corrected to "Kṛṣṇa speaking to Kṛṣṇa"."""
+    toks = list(_TOKEN.finditer(seg))[-8:]
     for i in range(len(toks) - 1, -1, -1):
         for j in (i - 1, i):          # two-word names first ("the Lord", "Śrī Kṛṣṇa"), then one word
             if j < 0:
@@ -518,6 +525,11 @@ def _name_before(seg: str, speakers, wid: str):
                 continue
             sid = speakers.resolve_alias(surface, wid)
             if sid:
+                k = j - 1
+                if k >= 0 and toks[k].group(0).lower() == "the":
+                    k -= 1
+                if k >= 0 and toks[k].group(0).lower() in _ADDRESSEE_CUE:
+                    continue
                 return a, a + len(surface), surface, sid
     return None
 
