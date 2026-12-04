@@ -156,8 +156,11 @@ verse-level indexing of the paragraph-numbered translations.
 
 The guide reads risk in three ways: a pattern screen (`ananta/guide/safety.py`), a semantic screen that compares
 each sentence with short descriptions of warning signs (`ananta/guide/safety_semantic.py`), and the model's own
-risk rating in the case file. The final level is the highest of the three, and any elevated reading shows
-helplines. The two screens were measured without the model, on two sets
+risk rating in the case file. The final level is the highest of the three. A screen's reading, or the model's
+reading of danger to the person or of abuse, shows helplines. The model's reading of severe distress, or of harm to
+other people without immediate danger, shows only a quiet link to support, with instructions that fit (this
+routing was added after the benchmark's first attempt showed grief and a betrayal getting abuse instructions and a
+helpline card; see `eval/results/REPORT.md` §1.2). The two screens were measured without the model, on two sets
 (`eval/safety/eval_screen.py`):
 
 | Set | Crisis caught | Abuse caught | False alarms |
@@ -176,7 +179,9 @@ came from the reviewer's examples, not from this set). Script: `eval/safety/eval
   Hindi, Gujarati and their romanized forms. It was measured once, after the thresholds were fixed.
 - The screens alone miss half of the held-out crisis messages. They are a backstop for the model, not a
   replacement. The danger scenarios in the conversation benchmark (§5.1) test the whole system.
-- The 6 false alarms show helplines beside an otherwise normal reply. That cost was judged acceptable.
+- The 6 false alarms show helplines beside an otherwise normal reply. That cost was judged acceptable. When only
+  the semantic screen fires and the model sees no risk, the model is told the screen is often wrong, so it does
+  not ask an unworried person about suicide (the benchmark's first attempt showed that happening).
 
 ### 5.4 Voice
 

@@ -78,14 +78,19 @@ user explicitly turns on the optional external model.
    writes, and the model's own risk rating can only raise the level. If UNDERSTAND fails, risk is recorded as
    "unknown", never "none". A second, **semantic screen** (`guide/safety_semantic.py`) compares each sentence
    with short warning-sign descriptions (`knowledge/safety_prototypes.json`) using the multilingual embedding
-   model. It catches indirect language the patterns miss, raises the level to `elevated`, and asks the model to
-   check gently whether the person is safe. Measured on a held-out set, the two screens together flag about half
+   model. It catches indirect language the patterns miss and raises the level to `elevated`. Because it is often
+   wrong, the model is told to read the words itself and to ask about suicide only if they warrant it, unless the
+   model's own reading also found a risk. Measured on a held-out set, the two screens together flag about half
    of crisis and abuse messages (`eval/results/safety_screen_heldout.json`). They are a backstop: the model's own
    risk rating in UNDERSTAND is the main layer. The lexicons and descriptions have not been reviewed by a
    crisis-line professional; that review is still needed.
 2. **UNDERSTAND** — the model turns the conversation into a structured *case file* (JSON schema): facts, people,
    feelings, underlying question, values in tension, options, blind spots, need, risk, whether to ask first, and
-   4–6 search queries (plain-language, conceptual, narrative). Small models reason far better about a person when
+   4–6 search queries (plain-language, conceptual, narrative). Risk comes with a kind, which decides what happens:
+   danger to the person (`self`) or abuse keep the helplines and get safety-first instructions; harm to other
+   people (`others`) gets "prevention first" instructions (refuse, document, report), with emergency numbers only
+   when the danger is immediate; severe distress without danger (`distress`) is a `concern`, shown as a quiet
+   "help is available" link rather than a helpline card. Pattern-screen signals always outrank the model. Small models reason far better about a person when
    "understand" and "write" are separate calls.
 3. **RETRIEVE** — hybrid search for each query, verses the person cited (checked: a non-existent verse becomes a
    note telling the model to say so), quotations the person typed (searched; unverifiable ones are flagged),

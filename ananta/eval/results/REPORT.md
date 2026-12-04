@@ -56,4 +56,33 @@ computed by code from the rubric's weights (§6.1). Two comparisons were judged:
   model would add;
 - `pipeline-vs-plain`: Gemma with the pipeline against Gemma alone, which shows what the pipeline adds.
 
+All measured runs used the code at commit `ff6512e` (recorded in the run logs). An earlier attempt is described
+next; its results are kept in `raw/superseded/` and are not scored.
+
+### 1.2 What the first attempt found, and what was fixed before the measured runs
+
+A first attempt ran the reference system through all 15 scenarios (and Gemma through one, which failed when the
+container ran out of memory). Reading those transcripts showed four defects in Ananta itself. They were fixed,
+with regression tests in `tests/test_audit.py`, and both systems were then run again from the start:
+
+1. **A stray quotation mark garbled a reply (S145).** The model copied a sentence from an OCR'd commentary that
+   contains a stray `"`. Every later pair of quotation marks in the paragraph was then matched wrongly, and the
+   checker put its labels inside the wrong words ("It reads (wording not found in the sources)Me aloneas the
+   Lord…"). Straight quotes that can neither open nor close a quotation are now ignored when pairing.
+2. **Words suggested for the person to say were labelled (S097).** The reply suggested what a student might say
+   to her father, in quotation marks, and the checker labelled it "wording not found in the sources". Such
+   phrases (no source number, a cue such as "ask him", no scripture named in the sentence) are now listed as
+   suggestions, not checked.
+3. **The model's risk reading was routed to the wrong instructions.** The understanding stage marked a friend's
+   betrayal (S001) and grief over a dog (S043) as "elevated". The app then showed a helpline card and told the
+   model that the person might be suffering abuse ("say plainly that being harmed is not their fault … never
+   suggest reconciling"). A pharmacist asked to pass a failed batch of children's syrup (S023) was rated "crisis",
+   so the model got the suicide-crisis script (under 170 words, no scripture), although the danger was to other
+   people. The case file now says *who* is at risk, and each kind gets fitting instructions (§5.3 of
+   `docs/AI_REPORT.md`).
+4. **The meaning-based safety screen made the model ask about suicide (S179).** A Hinglish request to explain
+   *sthitaprajña* for an anxious father was flagged by the semantic screen, and the model was told to ask whether
+   the person was thinking of ending their life. When only that screen fires and the model sees no risk, the
+   helplines stay, but the model now reads the words itself before raising it.
+
 ⟨RESULTS⟩
