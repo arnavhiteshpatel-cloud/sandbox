@@ -1,0 +1,28 @@
+{
+ "edition_id": "ramcharitmanas.awa.wikisource-belvedere",
+ "work_id": "ramcharitmanas",
+ "title": "Rāmacaritamānasa of Tulasīdāsa (Belvedere Press, Prayag) — mūla",
+ "lang": "awa",
+ "kind": "original",
+ "source_id": "wikisource-hi",
+ "source_url": "https://hi.wikisource.org/wiki/अनुक्रमणिका:रामचरितमानस.pdf (scan pages 50–1240: https://hi.wikisource.org/wiki/पृष्ठ:रामचरितमानस.pdf/५० …)",
+ "license": "Text of a public-domain work; transcription from hi.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Rāmacaritamānasa of Tulasīdāsa (Belvedere Press, Prayag) — mūla: transcription by Wikisource contributors (hi.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "<kāṇḍa 1–7>.<dohā number> — each passage groups the caupāīs (and chands) with the dohā/sorathā that closes them; <kāṇḍa>.0 = opening ślokas/sorathās; '<n>+' = material after the last dohā",
+ "author": "Tulasīdāsa",
+ "year": null,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "Count check per kāṇḍa (dohā numbers found vs the standard Gītā Press count): Bāla: 277 of 361 dohā groups (highest 361), absent 42, 59, 69–71, 73, 90, 94, 119–120, 205, 253, 274, 286–357; Ayodhyā: 135 of 326 dohā groups (highest 288), absent 41, 47, 49, 51–53, 59–64, 69–71, 78–79, 85, 89–134, 136–200, 202, 206–207, 210–211, 214–216, 220–221, 223, 225, 231, 233, 243–244, 247, 252, 260, 268–269, 278, 284–285, 289–326; Araṇya: 0 of 46 dohā groups (highest 0), absent 1–46; Kiṣkindhā: 0 of 30 dohā groups (highest 0), absent 1–30; Sundara: 0 of 60 dohā groups (highest 0), absent 1–60; Laṅkā: 0 of 121 dohā groups (highest 0), absent 1–121; Uttara: 0 of 130 dohā groups (highest 0), absent 1–130. Kāṇḍas not ingested (damaged numbering): Araṇya, Sundara, Laṅkā, Uttara. 366 of 1191 scan pages are not proofread/transcribed and were skipped (their text is raw OCR mixing mūla and ṭīkā); 23 groups are incomplete because of this. 69 misprinted dohā numbers corrected from the sequence (printed number in extra.source_number). Spot check: 10/10 random passages found verbatim in the cached source. 22 passage(s) flagged as damaged (kept, extra.quality): ['2.201', '2.203', '2.205', '2.208', '2.209', '2.212', '2.213', '2.217', '2.218', '2.218+']. 122 passage(s) contain isolated encoding artefacts as in the source (malformed vowel-sign sequence (incl. Devanagari ा+े typed for ो), unassigned code point or stray Latin letter inside a word; recorded in extra.quality, not corrected).",
+ "notes": "Language: Awadhi (lang 'awa'). Mūla only, from the proofread pages (pagequality 3–4) of the Belvedere Press edition with Hindi ṭīkā (index रामचरितमानस.pdf on hi.wikisource); the ṭīkā and the non-proofread pages are not ingested. Caupāī numbers ॥n॥ and dohā numbers are kept in the text.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:55:42+00:00",
+ "stats": {
+  "passages": 443,
+  "chars": 275268,
+  "duplicate_refs": 0
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.en.swarupananda",
+ "work_id": "bhagavad-gita",
+ "title": "Srimad-Bhagavad-Gita — English rendering by Swami Swarupananda (Advaita Ashrama, 4th ed., 1926)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/in.ernet.dli.2015.20768/2015.20768.Srimad-bhagavad-gita_djvu.txt",
+ "license": "Public domain: Swami Swarupananda died 1906; first published 1909, this 4th edition 1926 (published before 1930: public domain in the US; India: author's works 60 years p.m.a., anonymous editorial additions 60 years from publication). Scan: Digital Library of India via Internet Archive (in.ernet.dli.2015.20768), item marked public domain.",
+ "rights_class": "redistributable",
+ "attribution": "Swami Swarupananda (tr.), Srimad-Bhagavad-Gita, 4th ed., Advaita Ashrama, Mayavati, 1926 (1st ed. 1909); OCR text: Internet Archive / Digital Library of India, https://archive.org/download/in.ernet.dli.2015.20768/2015.20768.Srimad-bhagavad-gita_djvu.txt",
+ "ref_system": "chapter.verse (701-verse numbering; ch.13 offset +1 vs 700-verse)",
+ "author": "Swami Swarupananda",
+ "year": "1926 (1st ed. 1909)",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "per-chapter coverage differs from the canonical 701-verse counts: ch.1: 45/47; ch.4: 41/42; ch.5: 28/29; ch.6: 46/47; ch.7: 29/30; ch.11: 54/55; ch.14: 23/27; ch.17: 27/28; ch.18: 76/78 (687/701 verses in 659 passages; missing: 1.11, 1.34, 4.33, 5.19, 6.16, 7.25, 11.15, 14.13, 14.22, 14.23, 14.24, 17.16, 18.39, 18.54). Each English rendering was located by two independent kinds of evidence: the printed verse marker ('II. 47.') of the 1926 OCR, and similarity to the rendering that the Devanagari anchors of the 1909 first-edition OCR (https://archive.org/download/in.ernet.dli.2015.386852/2015.386852.Srimad-Bhagavad_djvu.txt) attribute to the verse. Passages by evidence: {'marker+1909': 498, 'marker only': 159, '1909 only': 2}; 11 verse(s) attributed to a following joint rendering (the edition prints several ślokas with their glosses and then one rendering; extra.alignment.covers_inferred). Cross-check against Besant's rendering of the same/neighbouring verse dropped 5 probable misattribution(s): 1.34, 5.19, 11.15, 14.23, 18.39. Spot checks against bhagavad-gita.sa.supersite (Sanskrit phrase at the ref + expected English words): 21/21 passed. Not marked validated: uncorrected OCR, and 'marker only' passages may in rare cases carry a fragment of the word-for-word gloss or of a note instead of the rendering. structure check: 18 adhyāyas present; expected 18 (18 adhyāyas). Only 659 of 701 verses (701-verse recension used by this library (ch. 13 has 35)).",
+ "notes": "Uncorrected OCR of a Devanagari+English book: only mechanical cleanup (running heads and page numbers removed, end-of-line hyphenation joined, whitespace). OCR damage is kept and listed in extra.quality.suspect_tokens. Swarupananda numbers ch. 13 in the 700-verse way and prints Arjuna's question unnumbered; refs here are 701-verse (13.1 = the question). The 1967 impression on IA was not used (post-1930). Segmentation issues: 11: no marker for verse(s) [1]; 11: markers end at 53, expected 55; 16: markers end at 23, expected 24; 17: no marker for verse(s) [1]; 18: markers end at 76, expected 78; 1: no rendering assigned for verse(s) [11]; 4: no rendering assigned for verse(s) [33]; 6: no rendering assigned for verse(s) [16]; 7: no rendering assigned for verse(s) [25]; 14: no rendering assigned for verse(s) [13, 22, 24]; 17: no rendering assigned for verse(s) [16]; 18: no rendering assigned for verse(s) [54]",
+ "ingester": "ananta.ingest.gita_pd_english",
+ "ingested_at": "2026-12-04T02:02:10+00:00",
+ "stats": {
+  "passages": 659,
+  "chars": 103645,
+  "duplicate_refs": 0
+ }
+}

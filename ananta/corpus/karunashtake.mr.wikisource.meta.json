@@ -1,0 +1,28 @@
+{
+ "edition_id": "karunashtake.mr.wikisource",
+ "work_id": "karunashtake",
+ "title": "Karuṇāṣṭake (करुणाष्टके)",
+ "lang": "mr",
+ "kind": "original",
+ "source_id": "wikisource-mr",
+ "source_url": "https://mr.wikisource.org/wiki/करुणाष्टके",
+ "license": "Text of a public-domain work; transcription from mr.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Karuṇāṣṭake (करुणाष्टके): transcription by Wikisource contributors (mr.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "श्लोक number as on Wikisource",
+ "author": "Samarth Rāmdās",
+ "year": null,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the standard count (None): 34 numbered units (expected 1–34 by the source numbering); missing: none; duplicated numbers: none; order breaks: 0. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "As transcribed on the single Wikisource page (several aṣṭakas numbered continuously).",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:51:40+00:00",
+ "stats": {
+  "passages": 34,
+  "chars": 4434,
+  "duplicate_refs": 0
+ }
+}

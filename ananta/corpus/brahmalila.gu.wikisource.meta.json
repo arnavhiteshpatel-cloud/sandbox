@@ -1,0 +1,28 @@
+{
+ "edition_id": "brahmalila.gu.wikisource",
+ "work_id": "brahmalila",
+ "title": "Brahmalīlā (બ્રહ્મલીલા) of Akho",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/બ્રહ્મલીલા",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Brahmalīlā (બ્રહ્મલીલા) of Akho: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "<section (ચોખરો)>.<stanza> as printed",
+ "author": "Akho",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check: 40 numbered stanzas in 8 sections (1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5, 8: 5); numbering consecutive: yes. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "One passage per printed stanza; text from the proofread scan transclusion. Sections (ચોખરો) each open with a caupāī and a numbered chand; the caupāī and the label '\"છંદ\"' are part of the first stanza of each section. Wikisource gives no author in the page header; the colophon names Akho ('કહે અખા એ બ્રહ્મલીલા'). Source: 'અખાની વાણી' (1924) as cited on the page.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:41+00:00",
+ "stats": {
+  "passages": 41,
+  "chars": 4832,
+  "duplicate_refs": 0
+ }
+}

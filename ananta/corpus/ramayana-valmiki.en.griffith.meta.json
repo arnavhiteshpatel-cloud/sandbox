@@ -1,0 +1,29 @@
+{
+ "edition_id": "ramayana-valmiki.en.griffith",
+ "work_id": "ramayana-valmiki",
+ "title": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/2/4/8/6/24869/",
+ "license": "Public domain in the US (published 1870–1874); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Ralph T. H. Griffith (tr.), 1870–1874; e-text: Project Gutenberg (ebook #24869)",
+ "ref_system": "griffith book.canto.paragraph (Griffith's own canto numbering of his 1870–74 verse translation, Books I–VI; not critical-edition sarga numbering)",
+ "author": "Ralph T. H. Griffith",
+ "year": "1870–1874",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Cantos per book: 1:75, 2:119, 3:76, 4:67, 5:55, 6:101 (total 493); identical to the file's own table of contents: True. Canto numbers Griffith skipped (also absent from his contents): {1: [37, 38], 5: [5, 28, 29, 39, 40, 59, 60, 61, 62, 63, 64], 6: [55, 56, 57, 58, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 94, 95, 97, 98, 99, 104, 105, 107]}. Footnotes not anchored: 0. Spot checks against PG's HTML edition: 10/10. Empty passages: 0; boilerplate hits: 0. Complete as published by Griffith (Books I–VI; no Uttarakāṇḍa translation) — marked 'partial' relative to the full Rāmāyaṇa.",
+ "notes": "London: Trübner & Co.; Benares: E. J. Lazarus and Co., 1870–1874 (5 vols). Books I–VI in verse; Griffith gives no translation of the Uttarakāṇḍa (only a prose summary in his Appendix, kept here as kind 'note'). Griffith himself omitted a number of cantos (see validation_notes); his numbering is kept as printed. Passages are verse paragraphs (stanza groups as printed), refs <book>.<canto>.p<n>; the Invocation is 0.inv.p<n>. Footnote markers '(k)' are kept in the text (numbered through the whole work); notes are filed as <book>.<canto>.n<k>. PG plain-text italics markup (_..._) removed. The Index of Principal Names is not ingested. Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.gutenberg_epics",
+ "ingested_at": "2026-12-04T01:46:39+00:00",
+ "stats": {
+  "passages": 3304,
+  "chars": 2174002,
+  "duplicate_refs": 0,
+  "words": 399586
+ }
+}

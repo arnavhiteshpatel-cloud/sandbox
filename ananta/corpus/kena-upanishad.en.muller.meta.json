@@ -1,0 +1,28 @@
+{
+ "edition_id": "kena-upanishad.en.muller",
+ "work_id": "kena-upanishad",
+ "title": "Kena (Talavakāra) Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "wikisource-en",
+ "source_url": "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_1/Talavakâra-upanishad",
+ "license": "Public domain in the US (published 1879); e-text: English Wikisource",
+ "rights_class": "redistributable",
+ "attribution": "F. Max Müller (tr.), The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879; e-text: English Wikisource",
+ "ref_system": "khaṇḍa.verse (Müller's numbering as printed)",
+ "author": "F. Max Müller",
+ "year": "1879",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "1 Wikisource page(s); ProofreadPage quality of the transcluded scan pages: [4]; numbered units 35 in 4 sections; numbering gaps 0; all 4 sections match the verse counts of the printed book; top-level sections found 4 (expected 4); passages by kind {'verse': 35, 'note': 12}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Müller's italic letters (his notation for ṭ, ḍ, ṇ, c, j etc.) appear as plain letters. Müller's explanatory sentences between verses are kept with the verse they follow. Transcription from English Wikisource; the transcribed text is a public-domain work (Wikisource site content is CC BY-SA 4.0).",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:52+00:00",
+ "stats": {
+  "passages": 47,
+  "chars": 10269,
+  "duplicate_refs": 0
+ }
+}

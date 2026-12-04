@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.en.besant",
+ "work_id": "bhagavad-gita",
+ "title": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "wikisource",
+ "source_url": "https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)",
+ "license": "Public domain: published 1922 (public domain in the US); translator Annie Besant died 1933 (public domain in life+70 countries). Wikisource transcription: CC BY-SA 4.0 / GFDL (transcription adds no copyrightable expression).",
+ "rights_class": "redistributable",
+ "attribution": "Annie Besant (tr.), The Bhagavad-Gita, 4th ed., G. A. Natesan & Co., Madras, 1922; transcription: English Wikisource, https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th) (proofread)",
+ "ref_system": "chapter.verse (701-verse numbering; ch.13 offset +1 vs 700-verse)",
+ "author": "Annie Besant",
+ "year": "1922",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "per-chapter verse coverage equals the canonical counts; printed verse numbers checked against the Sanskrit verse numbers on each page (4 discrepancies, see notes); spot checks against bhagavad-gita.sa.supersite (Sanskrit phrase at the ref + expected English words): 21/21 passed structure check: 18 adhyāyas present; expected 18 (18 adhyāyas).",
+ "notes": "Read as /wiki/<page>?action=render (robots.txt disallows /w/). Text is the proofread Wikisource transcription; Besant's footnotes are in extra.footnotes ('after' = the word the mark follows), never in the verse text. extra.printed_number is the English (N) marker; issues: 10.31: printed English verse marker '' differs from the Sanskrit verse number 31 (Sanskrit number used); 11.8: printed English verse marker '' differs from the Sanskrit verse number 8 (Sanskrit number used); 17.19: printed English verse marker '(20)' differs from the Sanskrit verse number 19 (Sanskrit number used); 18.14: printed English verse marker '(15)' differs from the Sanskrit verse number 14 (Sanskrit number used)",
+ "ingester": "ananta.ingest.gita_pd_english",
+ "ingested_at": "2026-12-04T02:02:02+00:00",
+ "stats": {
+  "passages": 701,
+  "chars": 97340,
+  "duplicate_refs": 0
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "edition_id": "akho-padas.gu.wikisource",
+ "work_id": "akho-padas",
+ "title": "Akho — padas",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/શાં_શાં_રૂપ_વખાણું,_સંતો_રે... https://gu.wikisource.org/wiki/સમજણ_વિના_રે_સુખ_નહીં_જંતને_રે https://gu.wikisource.org/wiki/સાંતીડુ_જોડીને",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Akho — padas: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "sequential within source (no standard numbering); one pada per Wikisource page, in the order of the author's page list",
+ "author": "Akho",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Count check: 3 padas from 3 Wikisource pages listed for the author (pages missing or empty: none). Spot check: 3/3 random passages found verbatim in the cached source.",
+ "notes": "Single padas of Akho on Gujarati Wikisource; a selection.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:41+00:00",
+ "stats": {
+  "passages": 3,
+  "chars": 2515,
+  "duplicate_refs": 0
+ }
+}

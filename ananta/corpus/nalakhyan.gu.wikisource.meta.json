@@ -1,0 +1,28 @@
+{
+ "edition_id": "nalakhyan.gu.wikisource",
+ "work_id": "nalakhyan",
+ "title": "Naḷākhyān (નળાખ્યાન) of Premānand",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૪ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૫ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૬ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૭ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૮ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૯ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૦ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૧ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૨ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૩ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૪ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૫ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૬ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૭ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૮ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૧૯ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૦ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૧ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૨ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૩ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૪ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૫ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૬ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૭ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૮ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૨૯ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૦ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૧ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૨ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૩ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૪ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૫ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૬ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૭ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૮ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૩૯ https://gu.wikisource.org/wiki/નળાખ્યાન/કડવું_૪૦ … (+24 more pages)",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Naḷākhyān (નળાખ્યાન) of Premānand: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "કડવું (kaḍavuṃ) number from the Wikisource sub-page title",
+ "author": "Premānand",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the work's Wikisource contents page (64 sub-pages listed): 64 parsed; 64 numbered units (expected 1–64 by the source numbering); missing: none; duplicated numbers: none; order breaks: 0. Pages missing/empty: none. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "One passage per kaḍavuṃ (the canto-like unit of the ākhyāna); the heading/rāga line is in extra.heading. Text from the proofread scan transclusion.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:37+00:00",
+ "stats": {
+  "passages": 64,
+  "chars": 131442,
+  "duplicate_refs": 0
+ }
+}

@@ -105,7 +105,9 @@ ADJACENT_WORKS = {"kathasaritsagara", "vetala-panchavimshati", "hitopadesha", "p
 
 # Editions kept out of guidance retrieval for quality reasons (uncorrected OCR with uncertain verse placement);
 # still readable in the library. A cleaner edition of the same text is in conversation scope.
-STUDY_EDITIONS = {"bhagavad-gita.en.swarupananda", "bhagavad-gita.en.mahadeva-sastri"}
+# OCR-heavy or unproofread texts: searchable and readable, but kept out of the guide's conversation retrieval
+STUDY_EDITIONS = {"bhagavad-gita.en.swarupananda", "bhagavad-gita.en.mahadeva-sastri",
+                  "rigveda-shakala.en.griffith"}
 
 
 def _retrieval_scope(meta: dict, work: dict | None = None) -> str:

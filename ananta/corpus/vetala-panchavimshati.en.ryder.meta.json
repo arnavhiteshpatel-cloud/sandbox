@@ -1,0 +1,29 @@
+{
+ "edition_id": "vetala-panchavimshati.en.ryder",
+ "work_id": "vetala-panchavimshati",
+ "title": "Twenty-two Goblins — translated from the Sanskrit by Arthur W. Ryder",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/5/2/3/0/52309/",
+ "license": "Public domain in the US (published 1917); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Arthur W. Ryder (tr.), 1917; e-text: Project Gutenberg (ebook #52309)",
+ "ref_system": "ryder story.paragraph: intro.p<n>, <goblin 1–22>.p<n> (the goblin's italic riddle title is <n>.h1), concl.p<n>; Ryder's own story numbering",
+ "author": "Arthur W. Ryder",
+ "year": "1917",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Introduction + 22 goblin stories + Conclusion present in order: True. Riddle titles identical to the contents list of the independent 2000/2009 transcription (#2290): True. {'prose': 646, 'heading': 22, 'verse': 4}. Spot checks against the independent transcription #2290: 10/10. Empty passages: 0; boilerplate hits: 0; duplicate refs: 0. Marked 'partial' because other recensions of the work have 25 vetāla tales (e.g. the Kathāsaritsāgara version, Tawney chs. 75–99); the e-text does not name Ryder's source.",
+ "notes": "London & Toronto: J. M. Dent; New York: E. P. Dutton, 1917 (illustrated by Perham W. Nahl). Introduction, 22 goblin stories and Conclusion, as published. The e-text does not name the Sanskrit recension translated; the frame story speaks of 'twenty-two ... puzzle-stories', while other recensions have 25 vetāla tales (e.g. Kathāsaritsāgara chs. 75–99, Tawney), so the edition is marked 'partial' relative to the work. Verses (indented in the source) are kind 'verse'. Illustration captions, title pages, the contents list and the transcriber's notes are not ingested; PG italics markup (_..._) removed. Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.gutenberg_stories",
+ "ingested_at": "2026-12-04T01:46:46+00:00",
+ "stats": {
+  "passages": 672,
+  "chars": 205277,
+  "duplicate_refs": 0,
+  "words": 39558
+ }
+}

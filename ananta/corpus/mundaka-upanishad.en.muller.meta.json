@@ -1,0 +1,28 @@
+{
+ "edition_id": "mundaka-upanishad.en.muller",
+ "work_id": "mundaka-upanishad",
+ "title": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "wikisource-en",
+ "source_url": "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_15/Mundaka-upanishad",
+ "license": "Public domain in the US (published 1884); e-text: English Wikisource",
+ "rights_class": "redistributable",
+ "attribution": "F. Max Müller (tr.), The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884; e-text: English Wikisource",
+ "ref_system": "muṇḍaka.khaṇḍa.verse (Müller's numbering as printed)",
+ "author": "F. Max Müller",
+ "year": "1884",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "1 Wikisource page(s); ProofreadPage quality of the transcluded scan pages: [3]; numbered units 64 in 6 sections; numbering gaps 0; all 6 sections match the verse counts of the printed book; top-level sections found 3 (expected 3); DCS: 0/6 shared sections have equal verse counts (6 sections here, 6 in DCS); e.g. ['1.1: 9 vs 13', '1.2: 13 vs 21', '2.1: 10 vs 26', '2.2: 11 vs 33', '3.1: 10 vs 21', '3.2: 11 vs 27'] (informational: DCS counts sentences); passages by kind {'verse': 64, 'note': 42}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Müller's italic letters (his notation for ṭ, ḍ, ṇ, c, j etc.) appear as plain letters. Müller's explanatory sentences between verses are kept with the verse they follow. Transcription from English Wikisource; the transcribed text is a public-domain work (Wikisource site content is CC BY-SA 4.0).",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:52+00:00",
+ "stats": {
+  "passages": 106,
+  "chars": 19914,
+  "duplicate_refs": 0
+ }
+}

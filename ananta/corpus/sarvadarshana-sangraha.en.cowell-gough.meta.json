@@ -1,0 +1,28 @@
+{
+ "edition_id": "sarvadarshana-sangraha.en.cowell-gough",
+ "work_id": "sarvadarshana-sangraha",
+ "title": "Sarva-darśana-saṃgraha of Mādhava — tr. E. B. Cowell & A. E. Gough (1882)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/3/4/1/2/34125/34125-0.txt",
+ "license": "Public domain in the US (published 1882); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "E. B. Cowell and A. E. Gough (tr.), The Sarva-darśana-saṃgraha, or Review of the Different Systems of Hindu Philosophy, 1882; e-text: Project Gutenberg (ebook #34125)",
+ "ref_system": "chapter.p<n> (chapters I–XV as in the translation; 'prologue.p<n>' = the prologue verses); notes <ref>.n<k>",
+ "author": "E. B. Cowell and A. E. Gough",
+ "year": "1882",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Project Gutenberg #34125; prologue + chapters found [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (expected I–XV; chapter XVI, on Śaṅkara's Vedānta, is a two-line reference in Mādhava and closes chapter XV here); translators' initials closing chapters dropped: 15; notes 463 of 463; Cowell's 'Note on the Yoga' and Appendix (translator's essays) are not included; passages by kind {'prose': 1229, 'note': 463}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Doxography of sixteen systems from the Advaita standpoint (14th c.). Paragraph-level passages; indented verse quotations keep their line breaks. Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:55+00:00",
+ "stats": {
+  "passages": 1692,
+  "chars": 532989,
+  "duplicate_refs": 0
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "edition_id": "isha-upanishad.en.paramananda",
+ "work_id": "isha-upanishad",
+ "title": "Īśā Upaniṣad — tr. Swami Paramananda (1919)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/3/2/8/3283/3283-8.txt",
+ "license": "Public domain in the US (published 1919); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Swami Paramananda (tr.), The Upanishads (Isa, Katha, Kena), translated and commentated by Swami Paramananda, 1919; e-text: Project Gutenberg (ebook #3283)",
+ "ref_system": "verse (1–18); 'shanti' = peace chant",
+ "author": "Swami Paramananda",
+ "year": "1919",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Project Gutenberg #3283; verses per section {'-': 18}; numbering issues 0; verse = the single paragraph after each verse numeral (the book's layout), the peace chant runs to 'OM! PEACE! PEACE! PEACE!', all other paragraphs = Paramananda's comment; checks: numerals without a verse paragraph 0, verses not ending in punctuation 0, comments starting in lower case (possible verse continuation) 0; verse counts match the usual counts; passages by kind {'verse': 19, 'colophon': 1}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:55+00:00",
+ "stats": {
+  "passages": 20,
+  "chars": 3257,
+  "duplicate_refs": 0
+ }
+}

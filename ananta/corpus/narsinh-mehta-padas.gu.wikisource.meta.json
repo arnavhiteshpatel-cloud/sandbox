@@ -1,0 +1,28 @@
+{
+ "edition_id": "narsinh-mehta-padas.gu.wikisource",
+ "work_id": "narsinh-mehta-padas",
+ "title": "Narsinh Mehta — padas",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/અખંડ_રોજી_હરિના_હાથમાં https://gu.wikisource.org/wiki/અખિલ_બ્રહ્માંડમાં_એક_તું_શ્રી_હરિ https://gu.wikisource.org/wiki/અમશું_કપટતણી_વાતજ_છાંડ https://gu.wikisource.org/wiki/અમે_તો_વહેવારિયા_રામ_નામના https://gu.wikisource.org/wiki/આ_જોને_આહીરને_આંગણે https://gu.wikisource.org/wiki/આ_જોને_કોઈ_ઉભીરે https://gu.wikisource.org/wiki/આ_શો_ચતુરાના_ચિત્તનો_ચાળો_રે https://gu.wikisource.org/wiki/આજ_મારાં_નયણાં_સફળ_થયાં https://gu.wikisource.org/wiki/આજ_રે_શામળિયે_વહાલે https://gu.wikisource.org/wiki/આજ_વૃંદાવન_આનંદસાગર https://gu.wikisource.org/wiki/આજની_ઘડી_રળિયામણી https://gu.wikisource.org/wiki/આજનો_માંડવડો_મારો https://gu.wikisource.org/wiki/આવ્યો_માસ_વસંત_વધામણાં https://gu.wikisource.org/wiki/ઉધડકી_ઊઠિયા_વેગે_વિઠ્ઠલ_હરિ https://gu.wikisource.org/wiki/ઉમિયા-ઇશની_મુજને https://gu.wikisource.org/wiki/ઊંચી_મેડી_તે_મારા_સંતની_રે https://gu.wikisource.org/wiki/એવા_રે_અમો_એવા https://gu.wikisource.org/wiki/ઓ_પેલો_ચાંદલિયો https://gu.wikisource.org/wiki/કર_નખ_રાતા https://gu.wikisource.org/wiki/કહાના_તું_તો_કામણગારોરે https://gu.wikisource.org/wiki/કાનજી_તારી_મા_કહેશે_પણ_અમે https://gu.wikisource.org/wiki/કાનુડાને_સાદ_કરી https://gu.wikisource.org/wiki/કુમકુમને_પગલે_પધારો https://gu.wikisource.org/wiki/કેમ_પૂજા_કરૂં%3F https://gu.wikisource.org/wiki/કેસર_ભીના_કાનજી https://gu.wikisource.org/wiki/કોણ_પુન્યે_કરી https://gu.wikisource.org/wiki/ખળખળતું_પાણી https://gu.wikisource.org/wiki/ગામ_તળાજામાં https://gu.wikisource.org/wiki/ગિરી_તળેટી_ને_કુંડ_દામોદર https://gu.wikisource.org/wiki/ગોરી_તારાં_નેપુર https://gu.wikisource.org/wiki/ગોરી_તારે_ત્રાજૂડે https://gu.wikisource.org/wiki/ગોવાળમાં_ગમતો_ગોવિંદ https://gu.wikisource.org/wiki/ગોવિંદ_ખેલે_હોળી https://gu.wikisource.org/wiki/ઘડપણ_કોણે_મોકલ્યું%3F https://gu.wikisource.org/wiki/ચાંદની_રાત_કેસરિયા_તારા https://gu.wikisource.org/wiki/ચાંદની_રાત_કેસરિયા_તારા_રે https://gu.wikisource.org/wiki/ચાલ_રમીએ_સહિ https://gu.wikisource.org/wiki/ચાલ_રમીયે_સહી,_મેલ_મથવું_મહિ https://gu.wikisource.org/wiki/છપ્પન_ભોગ_જીહાં https://gu.wikisource.org/wiki/જશોદા!_તારા_કાનુડાને … (+81 more pages)",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Narsinh Mehta — padas: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "sequential within source (no standard numbering); one pada per Wikisource page, in the order of the author's page list",
+ "author": "Narsinh Mehta",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Count check: 121 padas from 121 Wikisource pages listed for the author (pages missing or empty: none). Spot check: 10/10 random passages found verbatim in the cached source. 1 passage(s) contain isolated encoding artefacts as in the source (malformed vowel-sign sequence (incl. Devanagari ा+े typed for ो), unassigned code point or stray Latin letter inside a word; recorded in extra.quality, not corrected).",
+ "notes": "Padas of Narsinh Mehta transcribed on Gujarati Wikisource (mostly from Bṛhat Kāvyadohan vol. 1, proofread scan transclusion). A selection, not the complete corpus. Refrain marks such as 'અ૦.' are kept as printed.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:32+00:00",
+ "stats": {
+  "passages": 121,
+  "chars": 61309,
+  "duplicate_refs": 0
+ }
+}

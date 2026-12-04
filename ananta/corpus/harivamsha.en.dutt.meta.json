@@ -1,0 +1,29 @@
+{
+ "edition_id": "harivamsha.en.dutt",
+ "work_id": "harivamsha",
+ "title": "A Prose English Translation of Harivamsha (translated literally into English prose), ed. Manmatha Nath Dutt",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/6/1/9/3/61937/",
+ "license": "Public domain in the US (published 1897); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Manmatha Nath Dutt (tr.), 1897; e-text: Project Gutenberg (ebook #61937)",
+ "ref_system": "dutt harivamsha division.chapter.paragraph (1 = Harivaṃśa proper incl. Viṣṇu-parva, chapters numbered continuously as printed; 2 = Bhaviṣya-parva, numbered afresh); not critical-edition numbering",
+ "author": "Manmatha Nath Dutt",
+ "year": "1897",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Sections per division (printed headings vs. the book's own table of contents; numbering gaps and duplicates refer to the ref numbers after repairing obvious misprints): Harivaṃśa: 185 (contents 186, numbering gaps [55, 91, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217]); Bhaviṣya Parva (the Book of the Future): 49 (contents 48, only in text [39], duplicate numbers [42]). Total 234. Sections numbered from their position because the printed numeral is a misprint: [\"1.63 (printed 'Chapter LVIII')\", \"1.68 (printed 'Chapter LXIII')\", \"1.69 (printed 'Chapter LXIV')\", \"1.116 (printed 'Chapter CXVVI')\", \"1.117 (printed 'Chapter CXIVII')\", \"1.269 (printed 'Chapter CCLXIV')\"]. Remaining duplicate refs are disambiguated '~2' by the corpus writer (extra.duplicate_of_ref). Footnotes 321, markers 320; notes without a marker in their section: 0; markers without a note: 0. Spot checks against PG's HTML edition: 10/10. Empty passages: 0; boilerplate hits: 0. The gap 128–217 in division 1 is a numbering slip of the printed book, not lost text: chapter CXXVII ('Narada's advice and Indra's answers') runs straight on into CCXVIII ('Narada's advice') and the footnote numbering is continuous (²⁹⁰ → ²⁹¹).",
+ "notes": "Calcutta: H. C. Dass, Elysium Press, 1897. Paragraph-final numbers in parentheses, e.g. '(21-41)', are Dutt's śloka ranges and are kept as given. 'The Prelude' is filed as chapter 0 of division 1. The printed chapter numbering of division 1 jumps from CXXVII to CCXVIII (the book's contents agree); refs keep the printed numbers. Superscript/[n] footnote markers are kept in the text as given; extra.notes links a paragraph to its notes. PG plain-text italics markup (_..._) removed. Front matter (title pages, publisher's introduction, contents, transcriber's notes) not ingested. Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.gutenberg_dutt",
+ "ingested_at": "2026-12-04T01:46:43+00:00",
+ "stats": {
+  "passages": 1568,
+  "chars": 1739424,
+  "duplicate_refs": 3,
+  "words": 305389
+ }
+}

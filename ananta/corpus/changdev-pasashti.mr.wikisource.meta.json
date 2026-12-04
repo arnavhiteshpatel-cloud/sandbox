@@ -1,0 +1,28 @@
+{
+ "edition_id": "changdev-pasashti.mr.wikisource",
+ "work_id": "changdev-pasashti",
+ "title": "Cāṅgdev Pāsaṣṭī (चांगदेव पासष्टी)",
+ "lang": "mr",
+ "kind": "original",
+ "source_id": "wikisource-mr",
+ "source_url": "https://mr.wikisource.org/wiki/चांगदेव_पासष्टी",
+ "license": "Text of a public-domain work; transcription from mr.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Cāṅgdev Pāsaṣṭī (चांगदेव पासष्टी): transcription by Wikisource contributors (mr.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "ओवी number as on Wikisource",
+ "author": "Jñāneśvar",
+ "year": null,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the standard count (65): 65 numbered units (expected 65); missing: none; duplicated numbers: none; order breaks: 0. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "65 ovīs addressed by Jñāneśvar to Cāṅgdev.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:51:40+00:00",
+ "stats": {
+  "passages": 65,
+  "chars": 5619,
+  "duplicate_refs": 0
+ }
+}

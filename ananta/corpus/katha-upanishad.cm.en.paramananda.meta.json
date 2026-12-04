@@ -1,0 +1,28 @@
+{
+ "edition_id": "katha-upanishad.cm.en.paramananda",
+ "work_id": "katha-upanishad",
+ "title": "Swami Paramananda's comment on the Kaṭha Upaniṣad (1919)",
+ "lang": "en",
+ "kind": "commentary",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/3/2/8/3283/3283-8.txt",
+ "license": "Public domain in the US (published 1919); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Swami Paramananda, The Upanishads (Isa, Katha, Kena), translated and commentated by Swami Paramananda, 1919; e-text: Project Gutenberg (ebook #3283)",
+ "ref_system": "adhyāya.vallī.verse (Paramananda's Parts 1–6 = vallīs; alt_refs.dcs = part.verse); comment paragraphs <verse ref>.p<n>; 'intro.p<n>' = his introduction, 'afterword.p<n>' = his closing summary",
+ "author": "Swami Paramananda",
+ "year": "1919",
+ "commentary_on": "katha-upanishad",
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Project Gutenberg #3283; verses per section {'1.1': 29, '1.2': 25, '1.3': 17, '2.1': 15, '2.2': 15, '2.3': 18}; numbering issues 0; verse = the single paragraph after each verse numeral (the book's layout), the peace chant runs to 'OM! PEACE! PEACE! PEACE!', all other paragraphs = Paramananda's comment; checks: numerals without a verse paragraph 0, verses not ending in punctuation 0, comments starting in lower case (possible verse continuation) 0; passages by kind {'commentary': 62}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:55+00:00",
+ "stats": {
+  "passages": 62,
+  "chars": 31914,
+  "duplicate_refs": 0
+ }
+}

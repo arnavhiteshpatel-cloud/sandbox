@@ -1,0 +1,28 @@
+{
+ "edition_id": "jnaneshvari.mr.wikisource",
+ "work_id": "jnaneshvari",
+ "title": "Jñāneśvarī (ज्ञानेश्वरी) — Bhāvārthadīpikā",
+ "lang": "mr",
+ "kind": "original",
+ "source_id": "wikisource-mr",
+ "source_url": "https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_पहिला https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_दुसरा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_तिसरा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_चौथा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_पांचवा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_सहावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_आठवा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_नववा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_दहावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_अकरावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_बारावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_तेरावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_चौदावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_पंधरावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_सोळावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_सतरावा https://mr.wikisource.org/wiki/ज्ञानेश्वरी/अध्याय_अठरावा",
+ "license": "Text of a public-domain work; transcription from mr.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Jñāneśvarī (ज्ञानेश्वरी) — Bhāvārthadīpikā: transcription by Wikisource contributors (mr.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "<chapter>.<ovī> as numbered on Wikisource; quoted Gītā ślokas as <chapter>.gita.<verse>",
+ "author": "Jñāneśvar (Jñānadeva)",
+ "year": 1290,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "Count check per chapter vs the source's own ovī numbering (the Wikisource pages have no table of contents; standard-edition counts given for comparison): ch. 1: 275 ovīs numbered 1–275 (standard text 275), missing none; 47 interleaved Gītā ślokas; ch. 2: 374 ovīs numbered 1–375 (standard text 372), missing 188, 1 misprinted numbers corrected from the sequence; 71 interleaved Gītā ślokas; ch. 3: 275 ovīs numbered 1–276 (standard text 276), missing 149; 42 interleaved Gītā ślokas; ch. 4: 225 ovīs numbered 1–225 (standard text 225), missing none; 41 interleaved Gītā ślokas; ch. 5: 180 ovīs numbered 1–180 (standard text 180), missing none; 28 interleaved Gītā ślokas; ch. 6: 496 ovīs numbered 1–497 (standard text 497), missing 328; 47 interleaved Gītā ślokas; chapter 7: the Wikisource page reproduces chapter 6 (not ingested); ch. 8: 270 ovīs numbered 1–271 (standard text 271), missing 118; 26 interleaved Gītā ślokas; ch. 9: 535 ovīs numbered 1–535 (standard text 535), missing none; 32 interleaved Gītā ślokas; ch. 10: 335 ovīs numbered 1–335 (standard text 335), missing none; 43 interleaved Gītā ślokas; ch. 11: 708 ovīs numbered 1–708 (standard text 708), missing none; 56 interleaved Gītā ślokas; ch. 12: 247 ovīs numbered 1–247 (standard text 247), missing none; 21 interleaved Gītā ślokas; ch. 13: 1152 ovīs numbered 1–1170 (standard text 1170), missing 10–26, 141, 1 misprinted numbers corrected from the sequence; 36 interleaved Gītā ślokas; ch. 14: 415 ovīs numbered 1–415 (standard text 415), missing none; 28 interleaved Gītā ślokas; ch. 15: 599 ovīs numbered 1–599 (standard text 599), missing none; 21 interleaved Gītā ślokas; ch. 16: 473 ovīs numbered 1–473 (standard text 473), missing none; 24 interleaved Gītā ślokas; ch. 17: 433 ovīs numbered 1–433 (standard text 433), missing none, 1 misprinted numbers corrected from the sequence; 29 interleaved Gītā ślokas; ch. 18: 1810 ovīs numbered 1–1811 (standard text 1810), missing 937; 84 interleaved Gītā ślokas. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "Marathi ovī commentary on the Bhagavad-gītā. Wikisource pages are marked 'to be checked' (तपासणी करायचे साहित्य); ovī numbering follows the page and can differ from printed editions.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:51:37+00:00",
+ "stats": {
+  "passages": 9463,
+  "chars": 834226,
+  "duplicate_refs": 0
+ }
+}

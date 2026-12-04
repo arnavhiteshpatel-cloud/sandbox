@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.cm.en.shankara-mahadeva-sastri",
+ "work_id": "bhagavad-gita",
+ "title": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+ "lang": "en",
+ "kind": "commentary-translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/bhagavadgitawith00maharich/bhagavadgitawith00maharich_djvu.txt",
+ "license": "Public domain: published Mysore 1901 (2nd ed.; 1st ed. 1897); A. Mahadeva Sastri died 1926 — public domain in the US (pre-1930) and in India (60 years p.m.a.). Scan: Internet Archive (bhagavadgitawith00maharich, University of California Libraries), marked NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "A. Mahadeva Sastri (tr.) of Śaṅkarācārya's Bhagavadgītā-bhāṣya;, The Bhagavad-Gita with the commentary of Sri Sankaracharya, 2nd ed., G. T. A. Printing Works, Mysore, 1901; OCR text: Internet Archive, https://archive.org/download/bhagavadgitawith00maharich/bhagavadgitawith00maharich_djvu.txt",
+ "ref_system": "chapter.verse (701-verse numbering; ch.13 offset +1 vs 700-verse)",
+ "author": "Śaṅkarācārya; tr. A. Mahadeva Sastri",
+ "year": "1901 (1st ed. 1897)",
+ "commentary_on": "bhagavad-gita",
+ "script": null,
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "Commentary passages for 617 verses (Śaṅkara does not comment on ch. 1 and 2.1–10, and some verses have no comment). Each passage is the text printed between a verse and the next verse; a short introductory remark printed immediately before a verse (ending in ':' / '—', or 'Listen.') is moved to that verse's passage (extra.introduction_paragraphs). Section headings are in extra.headings. Verse attribution is that of bhagavad-gita.en.mahadeva-sastri.",
+ "notes": "Uncorrected OCR; only mechanical cleanup (running heads, page numbers and page-foot footnote blocks removed — 158 blocks —, inline note marks removed, hyphenation joined). Śaṅkara's text has no Arjuna question at 13.1: Sastri's ch. 13 is numbered 700-verse style and is mapped to 701-verse refs (Sastri 13.n = 13.(n+1)); 13.1 is absent by nature of the source. Grouped verses ('13-14.') are one passage under the first ref with extra.covers.",
+ "ingester": "ananta.ingest.gita_pd_english",
+ "ingested_at": "2026-12-04T02:02:11+00:00",
+ "stats": {
+  "passages": 599,
+  "chars": 524208,
+  "duplicate_refs": 0
+ }
+}

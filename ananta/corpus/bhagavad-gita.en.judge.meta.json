@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.en.judge",
+ "work_id": "bhagavad-gita",
+ "title": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/bhagavadgitabook00judg/bhagavadgitabook00judg_djvu.txt",
+ "license": "Public domain: first published New York 1890; W. Q. Judge died 1896; this 10th edition (United Lodge of Theosophists, Los Angeles, 1920) was published before 1930.",
+ "rights_class": "redistributable",
+ "attribution": "William Q. Judge, The Bhagavad-Gita: The Book of Devotion (1890), 10th ed., United Lodge of Theosophists, Los Angeles, 1920; OCR text: Internet Archive, https://archive.org/download/bhagavadgitabook00judg/bhagavadgitabook00judg_djvu.txt",
+ "ref_system": "judge chapter.p<n> (printed paragraphs; NOT aligned to śloka numbers)",
+ "author": "William Quan Judge",
+ "year": "1890 (10th ed. 1920)",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "18 chapters; words per chapter {1: 1112, 2: 1709, 3: 1314, 4: 817, 5: 933, 6: 1358, 7: 528, 8: 853, 9: 1056, 10: 984, 11: 1472, 12: 517, 13: 783, 14: 630, 15: 614, 16: 450, 17: 454, 18: 1952}; paragraphs containing apparent footnote text (Cf./Scil./infra/supra/p. N): 0. Judge prints no verse numbers: one passage per printed paragraph; the chapter colophons ('Thus in the Upanishads … stands the First Chapter …') are kind 'colophon'. No verse alignment is claimed. structure check: 18 adhyāyas present; expected 18 (18 adhyāyas). Only 111 of 701 verses (701-verse recension used by this library (ch. 13 has 35)).",
+ "notes": "Uncorrected OCR; the decorated initial of each chapter's first word was lost in OCR ('ELL me' for 'TELL me'), flagged as extra.quality.drop_cap_lost and not repaired. Judge's footnotes are in extra.footnotes; the 'Antecedent Words' preface is not included.",
+ "ingester": "ananta.ingest.gita_pd_english",
+ "ingested_at": "2026-12-04T02:02:13+00:00",
+ "stats": {
+  "passages": 126,
+  "chars": 98758,
+  "duplicate_refs": 0
+ }
+}

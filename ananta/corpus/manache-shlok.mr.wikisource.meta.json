@@ -1,0 +1,28 @@
+{
+ "edition_id": "manache-shlok.mr.wikisource",
+ "work_id": "manache-shlok",
+ "title": "Manāce Ślok (मनाचे श्लोक)",
+ "lang": "mr",
+ "kind": "original",
+ "source_id": "wikisource-mr",
+ "source_url": "https://mr.wikisource.org/wiki/मनाचे_श्लोक",
+ "license": "Text of a public-domain work; transcription from mr.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Manāce Ślok (मनाचे श्लोक): transcription by Wikisource contributors (mr.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "श्लोक number as on Wikisource",
+ "author": "Samarth Rāmdās",
+ "year": null,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the standard count (205): 205 numbered units (expected 205); missing: none; duplicated numbers: none; order breaks: 0. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "Path carries the Wikisource section headings (== १ - १० == …).",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:51:40+00:00",
+ "stats": {
+  "passages": 205,
+  "chars": 24248,
+  "duplicate_refs": 0
+ }
+}

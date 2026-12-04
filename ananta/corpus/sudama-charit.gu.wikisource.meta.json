@@ -1,0 +1,28 @@
+{
+ "edition_id": "sudama-charit.gu.wikisource",
+ "work_id": "sudama-charit",
+ "title": "Sudāmā Carit (સુદામા ચરિત) of Premānand",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૧ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૨ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૩ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૪ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૫ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૬ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૭ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૮ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૯ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૧૦ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૧૧ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૧૨ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૧૩ https://gu.wikisource.org/wiki/સુદામા_ચરિત/કડવું_૧૪",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Sudāmā Carit (સુદામા ચરિત) of Premānand: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "કડવું (kaḍavuṃ) number from the Wikisource sub-page title",
+ "author": "Premānand",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the work's Wikisource contents page (14 sub-pages listed): 14 parsed; 14 numbered units (expected 1–14 by the source numbering); missing: none; duplicated numbers: none; order breaks: 0. Pages missing/empty: none. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "One passage per kaḍavuṃ (the canto-like unit of the ākhyāna); the heading/rāga line is in extra.heading. Text from the proofread scan transclusion.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:39+00:00",
+ "stats": {
+  "passages": 14,
+  "chars": 25309,
+  "duplicate_refs": 0
+ }
+}

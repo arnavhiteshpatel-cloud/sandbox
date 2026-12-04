@@ -1,0 +1,28 @@
+{
+ "edition_id": "chandogya-upanishad.en.muller",
+ "work_id": "chandogya-upanishad",
+ "title": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "wikisource-en",
+ "source_url": "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_1/Khândogya-upanishad",
+ "license": "Public domain in the US (published 1879); e-text: English Wikisource",
+ "rights_class": "redistributable",
+ "attribution": "F. Max Müller (tr.), The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879; e-text: English Wikisource",
+ "ref_system": "prapāṭhaka.khaṇḍa.verse (Müller's numbering as printed)",
+ "author": "F. Max Müller",
+ "year": "1879",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "8 Wikisource page(s); ProofreadPage quality of the transcluded scan pages: [4]; numbered units 620 in 154 sections; numbering gaps 0; 3 verse numbers stand inside a paragraph in the source; split there; verses printed together ('1, 2.') kept as one passage at the first number, extra.verse_range: ['2.13.1']; khaṇḍas per prapāṭhaka {'1': 13, '2': 24, '3': 19, '4': 17, '5': 24, '6': 16, '7': 26, '8': 15}: all match the standard division (154); top-level sections found 8 (expected 8); DCS: 90/151 shared sections have equal verse counts (154 sections here, 151 in DCS); e.g. ['1.1: 10 vs 34', '1.2: 14 vs 43', '1.3: 11 vs 50', '1.6: 8 vs 45', '1.7: 9 vs 46', '1.8: 8 vs 28'] (informational: DCS counts sentences); passages by kind {'note': 297, 'verse': 619}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Müller's italic letters (his notation for ṭ, ḍ, ṇ, c, j etc.) appear as plain letters. Müller's explanatory sentences between verses are kept with the verse they follow. Transcription from English Wikisource; the transcribed text is a public-domain work (Wikisource site content is CC BY-SA 4.0).",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:52+00:00",
+ "stats": {
+  "passages": 916,
+  "chars": 224831,
+  "duplicate_refs": 0
+ }
+}

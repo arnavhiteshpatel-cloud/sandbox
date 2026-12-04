@@ -1,0 +1,28 @@
+{
+ "edition_id": "rasikavallabh.gu.wikisource",
+ "work_id": "rasikavallabh",
+ "title": "Rasikavallabh (રસિકવલ્લભ) of Dayārām",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૪ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૫ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૬ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૭ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૮ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૯ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૦ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૧ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૨ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૩ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૪ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૫ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૬ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૭ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૮ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૧૯ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૦ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૧ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૨ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૩ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૪ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૫ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૬ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૭ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૮ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૨૯ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૦ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૧ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૨ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૩ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૪ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૫ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૬ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૭ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૮ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૩૯ https://gu.wikisource.org/wiki/રસિકવલ્લભ/પદ-૪૦ … (+69 more pages)",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Rasikavallabh (રસિકવલ્લભ) of Dayārām: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "પદ (pada) number from the Wikisource sub-page title",
+ "author": "Dayārām",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the work's Wikisource contents page (109 sub-pages listed): 109 parsed; 109 numbered units (expected 1–109 by the source numbering); missing: none; duplicated numbers: none; order breaks: 0. Pages missing/empty: none. Spot check: 10/10 random passages found verbatim in the cached source. 1 passage(s) contain isolated encoding artefacts as in the source (malformed vowel-sign sequence (incl. Devanagari ा+े typed for ो), unassigned code point or stray Latin letter inside a word; recorded in extra.quality, not corrected).",
+ "notes": "One passage per pada; the heading/rāga line is in extra.heading. Text from the proofread scan transclusion. Sub-page numbers (પદ-N) can differ by one from the pada number printed in the scan (see extra.heading).",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:34+00:00",
+ "stats": {
+  "passages": 109,
+  "chars": 82103,
+  "duplicate_refs": 0
+ }
+}

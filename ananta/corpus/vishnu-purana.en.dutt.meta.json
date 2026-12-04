@@ -1,0 +1,29 @@
+{
+ "edition_id": "vishnu-purana.en.dutt",
+ "work_id": "vishnu-purana",
+ "title": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/6/6/2/0/66208/",
+ "license": "Public domain in the US (published 1896); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Manmatha Nath Dutt (tr.), 1896; e-text: Project Gutenberg (ebook #66208)",
+ "ref_system": "dutt-wilson part.section.paragraph (the six aṃśas as 'Parts', Wilson's chapter division as 'Sections')",
+ "author": "Manmatha Nath Dutt",
+ "year": "1896",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Sections per division (printed headings vs. the book's own table of contents; numbering gaps and duplicates refer to the ref numbers after repairing obvious misprints): Part I: 22 (contents 22); Part II: 16 (contents 16, only in text [8]); Part III: 18 (contents 18); Part IV: 24 (contents 23, only in text [9]); Part V: 38 (contents 36, only in text [21, 28, 29]); Part VI: 8 (contents 8). Total 126. Sections numbered from their position because the printed numeral is a misprint: [\"5.38 (printed 'Section XXVIII')\"]. Remaining duplicate refs are disambiguated '~2' by the corpus writer (extra.duplicate_of_ref). Footnotes 259, markers 259; notes without a marker in their section: 0; markers without a note: 0. Spot checks against PG's HTML edition: 10/10. Empty passages: 0; boilerplate hits: 0. The book's contents list gives Wilson's chapter arguments; it was used only to count sections. structure check: 126 adhyāyas present; expected 126 (Vulgate: 6 aṃśas, 126 adhyāyas).",
+ "notes": "Calcutta: H. C. Dass, Elysium Press, 1896. Dutt's version is an English prose rendering based on H. H. Wilson's 1840 translation (without Wilson's notes). The PG transcriber reports that the original 'badly needed proofreading' and that he corrected spellings, punctuation and nested quotations where the intent was obvious, consulting Wilson's translation for unclear passages — so this e-text is an edited text, not a diplomatic transcription. Superscript/[n] footnote markers are kept in the text as given; extra.notes links a paragraph to its notes. PG plain-text italics markup (_..._) removed. Front matter (title pages, publisher's introduction, contents, transcriber's notes) not ingested. Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.gutenberg_dutt",
+ "ingested_at": "2026-12-04T01:46:42+00:00",
+ "stats": {
+  "passages": 971,
+  "chars": 839682,
+  "duplicate_refs": 0,
+  "words": 146993
+ }
+}

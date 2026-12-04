@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.en.telang",
+ "work_id": "bhagavad-gita",
+ "title": "The Bhagavadgîtâ — tr. Kâshinâth Trimbak Telang (Sacred Books of the East, vol. 8, 1882)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/bhagavadgtwi00tela/bhagavadgtwi00tela_djvu.txt",
+ "license": "Public domain: published Oxford 1882; K. T. Telang died 1893. Scan: Internet Archive (bhagavadgtwi00tela, Princeton Theological Seminary Library), marked NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "Kâshinâth Trimbak Telang (tr.), The Bhagavadgîtâ with the Sanatsugâtîya and the Anugîtâ, Sacred Books of the East vol. 8, Clarendon Press, Oxford, 1882; OCR text: https://archive.org/download/bhagavadgtwi00tela/bhagavadgtwi00tela_djvu.txt",
+ "ref_system": "telang chapter.p<n> (printed paragraphs; NOT aligned to śloka numbers)",
+ "author": "K. T. Telang",
+ "year": "1882",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "18 chapters; words per chapter {1: 1138, 2: 2127, 3: 1169, 4: 1181, 5: 832, 6: 1411, 7: 860, 8: 866, 9: 984, 10: 1125, 11: 1790, 12: 563, 13: 872, 14: 745, 15: 578, 16: 624, 17: 797, 18: 2036}; paragraphs containing apparent footnote text (Cf./Scil./infra/supra/p. N): 2. Telang prints no verse numbers: one passage per printed paragraph (mostly one speech each). extra.page_heads keeps the running heads crossed by the paragraph exactly as OCR'd ('CHAPTER II, 27.' = the verse that opens that page in Telang's numbering) as a finding aid only — no verse alignment is claimed. structure check: 18 adhyāyas present; expected 18 (18 adhyāyas). Only 74 of 701 verses (701-verse recension used by this library (ch. 13 has 35)).",
+ "notes": "Uncorrected OCR: SBE transliteration italics come out as '/', ';/', '^' inside names (Dhr/tarash/ra, San^aya) and are left as OCR'd. Page-foot footnotes are separated by type size and note marks and kept in extra.footnotes of the paragraph they were printed under; the Introduction, Sanatsugâtîya and Anugîtâ are not included. The English Wikisource page 'The Bhagavad Gita (Telang translation)' was not used (it is not this translation's text).",
+ "ingester": "ananta.ingest.gita_pd_english",
+ "ingested_at": "2026-12-04T02:02:12+00:00",
+ "stats": {
+  "passages": 74,
+  "chars": 111092,
+  "duplicate_refs": 0
+ }
+}

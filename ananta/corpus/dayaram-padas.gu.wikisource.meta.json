@@ -1,0 +1,28 @@
+{
+ "edition_id": "dayaram-padas.gu.wikisource",
+ "work_id": "dayaram-padas",
+ "title": "Dayārām — padas and garbīs",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/આંખોમાં_ઊડે_ગુલાલ https://gu.wikisource.org/wiki/ઉદ્ધવજી_વિચારો_રે_અંતર_આપણે https://gu.wikisource.org/wiki/ઓ_જશોદાજી_! https://gu.wikisource.org/wiki/ઓ_વ્રજનારી_! https://gu.wikisource.org/wiki/કાનુડો_કામણગારો_રે https://gu.wikisource.org/wiki/કાળજ_કોર્યું_તે_કોને_કહીએ https://gu.wikisource.org/wiki/કિયે_ઠામે_મોહની https://gu.wikisource.org/wiki/ચિત્ત_તું_શીદને_ચિંતા_ધરે https://gu.wikisource.org/wiki/દામોદર!_દુઃખડા_કાપો_રે! https://gu.wikisource.org/wiki/પાઓ_પ્રેમરસ_પ્રાણજીવન https://gu.wikisource.org/wiki/પ્રેમરસ https://gu.wikisource.org/wiki/મનજી_!_મુસાફર_રે_!_ચલો_નિજ_દેશ_ભણી_! https://gu.wikisource.org/wiki/મુજને_અડશો_મા_! https://gu.wikisource.org/wiki/મોરલી https://gu.wikisource.org/wiki/લોચન_–_મનનો_ઝઘડો https://gu.wikisource.org/wiki/વાંસળી https://gu.wikisource.org/wiki/વૃંદાવનમાં_થનકાર_થનક_થૈ_થૈ_થૈ https://gu.wikisource.org/wiki/વૈષ્ણવ_નથી_થયો_તું_રે_હરિજન_નથી_થયો_તું_રે https://gu.wikisource.org/wiki/શિક્ષા_શાણાને https://gu.wikisource.org/wiki/શું_જાણે_વ્યાકરણી https://gu.wikisource.org/wiki/શોભા_સલૂણા_શ્યામની https://gu.wikisource.org/wiki/શ્યામ_રંગ_સમીપે_ન_જાવું https://gu.wikisource.org/wiki/હરિ,_જેવો_તેવો_હું_દાસ_તમારો https://gu.wikisource.org/wiki/હવે_સખી_નહિ_બોલું https://gu.wikisource.org/wiki/હું_શું_જાણુ_જે_વ્હાલે_મુજમા_શું_દિઠ્યુ https://gu.wikisource.org/wiki/હો_વાંસલડી_!",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Dayārām — padas and garbīs: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "sequential within source (no standard numbering); one pada per Wikisource page, in the order of the author's page list",
+ "author": "Dayārām",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Count check: 26 padas from 26 Wikisource pages listed for the author (pages missing or empty: none). Spot check: 10/10 random passages found verbatim in the cached source. 2 passage(s) contain isolated encoding artefacts as in the source (malformed vowel-sign sequence (incl. Devanagari ा+े typed for ो), unassigned code point or stray Latin letter inside a word; recorded in extra.quality, not corrected).",
+ "notes": "Garbīs and padas of Dayārām on Gujarati Wikisource; a selection.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:32+00:00",
+ "stats": {
+  "passages": 26,
+  "chars": 15971,
+  "duplicate_refs": 0
+ }
+}

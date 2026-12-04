@@ -1,0 +1,28 @@
+{
+ "edition_id": "vemana-padyalu.te.wikisource",
+ "work_id": "vemana-padyalu",
+ "title": "Vēmana padyālu (వేమన పద్యాలు)",
+ "lang": "te",
+ "kind": "original",
+ "source_id": "wikisource-te",
+ "source_url": "https://te.wikisource.org/wiki/వేమన_పద్యాలు/అ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఆ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఇ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఈ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఉ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఊ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఋ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఎ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఏ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఐ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఒ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఓ https://te.wikisource.org/wiki/వేమన_పద్యాలు/క https://te.wikisource.org/wiki/వేమన_పద్యాలు/గ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఘ https://te.wikisource.org/wiki/వేమన_పద్యాలు/చ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ఛ https://te.wikisource.org/wiki/వేమన_పద్యాలు/జ https://te.wikisource.org/wiki/వేమన_పద్యాలు/ట https://te.wikisource.org/wiki/వేమన_పద్యాలు/త https://te.wikisource.org/wiki/వేమన_పద్యాలు/ద https://te.wikisource.org/wiki/వేమన_పద్యాలు/ధ https://te.wikisource.org/wiki/వేమన_పద్యాలు/న https://te.wikisource.org/wiki/వేమన_పద్యాలు/ప https://te.wikisource.org/wiki/వేమన_పద్యాలు/బ https://te.wikisource.org/wiki/వేమన_పద్యాలు/భ https://te.wikisource.org/wiki/వేమన_పద్యాలు/మ https://te.wikisource.org/wiki/వేమన_పద్యాలు/య https://te.wikisource.org/wiki/వేమన_పద్యాలు/ర https://te.wikisource.org/wiki/వేమన_పద్యాలు/ల https://te.wikisource.org/wiki/వేమన_పద్యాలు/వ https://te.wikisource.org/wiki/వేమన_పద్యాలు/శ https://te.wikisource.org/wiki/వేమన_పద్యాలు/స https://te.wikisource.org/wiki/వేమన_పద్యాలు/హ",
+ "license": "Text of a public-domain work; transcription from te.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Vēmana padyālu (వేమన పద్యాలు): transcription by Wikisource contributors (te.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "sequential within source (no standard numbering): <letter page no.>.<poem no. on that page>",
+ "author": "Vēmana",
+ "year": null,
+ "commentary_on": null,
+ "script": "Telu",
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Count check: 34 letter pages listed on the index page, 34 read (missing: none); 1362 poems (1354 of the usual 4-line āṭaveladi form). Per page: అ: 82, ఆ: 47, ఇ: 33, ఈ: 8, ఉ: 20, ఊ: 7, ఋ: 1, ఎ: 54, ఏ: 7, ఐ: 0, ఒ: 13, ఓ: 3, క: 153, గ: 43, ఘ: 3, చ: 52, ఛ: 2, జ: 32, ట: 0, త: 144, ద: 51, ధ: 20, న: 58, ప: 130, బ: 47, భ: 13, మ: 125, య: 3, ర: 24, ల: 17, వ: 82, శ: 26, స: 49, హ: 13. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "Popular collection arranged alphabetically by first line (one Wikisource page per initial letter). Vēmana's verses circulate in many variant forms; near-duplicate variants are kept as separate poems as on Wikisource. Classed as moral/devotional folk poetry.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:51:47+00:00",
+ "stats": {
+  "passages": 1362,
+  "chars": 150976,
+  "duplicate_refs": 0
+ }
+}

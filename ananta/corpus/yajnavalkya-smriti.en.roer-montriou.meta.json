@@ -1,0 +1,28 @@
+{
+ "edition_id": "yajnavalkya-smriti.en.roer-montriou",
+ "work_id": "yajnavalkya-smriti",
+ "title": "Yājñavalkya-smṛti (Book I selections, Book II) — tr. E. Röer & W. A. Montriou (1859)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "project-gutenberg",
+ "source_url": "https://gutenberg.pglaf.org/2/1/9/1/21918/21918-0.txt",
+ "license": "Public domain in the US (published 1859); e-text: Project Gutenberg, distributed under the Project Gutenberg License",
+ "rights_class": "redistributable",
+ "attribution": "Edward Röer and W. A. Montriou (tr.), Hindu Law and Judicature from the Dharma-Śástra of Yájnavalkya, 1859; e-text: Project Gutenberg (ebook #21918)",
+ "ref_system": "adhyāya.śloka (Calcutta-edition numbering as printed: Book I = ācāra, selected ślokas; Book II = vyavahāra, complete); notes <ref>.n<k>",
+ "author": "Edward Röer and W. A. Montriou",
+ "year": "1859",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "Project Gutenberg #21918; Book I: 27 selected ślokas [1, 2, 3, 4, 5, 6, 7, 9, 10, 14, 39, 116]…; Book II: 307 ślokas (DCS adhyāya 2 has 307), numbering gaps in Book II 0; DCS: adhyāya 2 = 307 ślokas; Book I numbers are the Calcutta-edition śloka numbers of adhyāya 1 (DCS adhyāya 1 = 369); ślokas printed together kept as one passage at the first number (extra.verse_range): ['2.135']; translators' notes 369 of 369 (kind 'note'); passages by kind {'verse': 333, 'note': 369}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "notes": "Book I is a selection of ślokas (on conduct and on the king); Book III (prāyaścitta) is not translated. The translators' bracketed insertions are part of the printed translation. Project Gutenberg header statement: \"This eBook is for the use of anyone anywhere at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org.\" The Project Gutenberg header, footer and licence text were removed from the passages; the underlying printed text is in the public domain in the US. 'Project Gutenberg' is a trademark: this corpus is a derived, reformatted copy and is not presented as a Project Gutenberg edition.",
+ "ingester": "ananta.ingest.sacred_vedic",
+ "ingested_at": "2026-12-04T02:25:55+00:00",
+ "stats": {
+  "passages": 702,
+  "chars": 112729,
+  "duplicate_refs": 0
+ }
+}

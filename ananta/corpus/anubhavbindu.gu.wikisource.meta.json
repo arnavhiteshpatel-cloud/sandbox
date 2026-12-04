@@ -1,0 +1,28 @@
+{
+ "edition_id": "anubhavbindu.gu.wikisource",
+ "work_id": "anubhavbindu",
+ "title": "Anubhavbindu (અનુભવબિંદુ) of Akho",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/અનુભવબિંદુ",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Anubhavbindu (અનુભવબિંદુ) of Akho: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "stanza number as printed",
+ "author": "Akho",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check: 40 numbered stanzas (expected 40 per the work itself); numbering consecutive: yes. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "One passage per printed stanza; text from the proofread scan transclusion. Kuṇḍaliyā + chappās; the work's own last stanza counts 40 ('સર્વ મળી ચાળીશ').",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:41+00:00",
+ "stats": {
+  "passages": 41,
+  "chars": 9603,
+  "duplicate_refs": 0
+ }
+}

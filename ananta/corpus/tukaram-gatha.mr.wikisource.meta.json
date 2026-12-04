@@ -1,0 +1,28 @@
+{
+ "edition_id": "tukaram-gatha.mr.wikisource",
+ "work_id": "tukaram-gatha",
+ "title": "Tukārām Gāthā (तुकाराम गाथा)",
+ "lang": "mr",
+ "kind": "original",
+ "source_id": "wikisource-mr",
+ "source_url": "https://mr.wikisource.org/wiki/तुकाराम_गाथा/गाथा_१_ते_३०० https://mr.wikisource.org/wiki/तुकाराम_गाथा/गाथा_३०१_ते_६००",
+ "license": "Text of a public-domain work; transcription from mr.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Tukārām Gāthā (तुकाराम गाथा): transcription by Wikisource contributors (mr.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "abhaṅga number 1–4583 as on Wikisource (the government/Dehu edition order)",
+ "author": "Tukārām",
+ "year": null,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "Count check vs the page ranges (the gāthā index page lists 15 pages of 300 abhaṅgas, 1–4583): 1–300: 300; 301–600: 300; 601–900: REFUSED (135/300 abhaṅgas show legacy-font conversion damage, e.g. 'एक वेळ प्रायिश्चत्त । केलें चित्त मुंडण '); 901–1200: REFUSED (125/300 abhaṅgas show legacy-font conversion damage, e.g. 'जीवन हे मुH नर जाले पावन । तजा हो दुर्जन'); 1201–1500: REFUSED (129/298 abhaṅgas show legacy-font conversion damage, e.g. 'न मनावे तैसे गुरूचे वचन । जेणें नारायण अ'); 1501–1800: REFUSED (134/300 abhaṅgas show legacy-font conversion damage, e.g. 'तुह्मी बैसलेती निर्गुणाचे खोळे । आह्मां '); 1801–2100: REFUSED (120/300 abhaṅgas show legacy-font conversion damage, e.g. 'व्यवहार तो खोटा । आतां न वजों तुझ्या वाट'); 2101–2400: REFUSED (121/298 abhaṅgas show legacy-font conversion damage, e.g. 'देखोवेखीं करिती गुरू । नाहीं ठाउका विचार'); 2401–2700: REFUSED (117/299 abhaṅgas show legacy-font conversion damage, e.g. 'तीथाअची अपेक्षा स्थळीं वाढे धर्म । जाणाव'); 2701–3000: REFUSED (126/295 abhaṅgas show legacy-font conversion damage, e.g. 'बुिद्धहीना उपदेश । तें तें विष अमृतीं ॥1'); 3001–3300: REFUSED (110/298 abhaṅgas show legacy-font conversion damage, e.g. 'कांहीं विपित्त अपत्यां । आतां अमुचिया हो'); 3301–3600: REFUSED (99/293 abhaṅgas show legacy-font conversion damage, e.g. 'बोलावें तें आतां आह्मी अबोलणे । एका चि व'); 3601–3900: REFUSED (121/299 abhaṅgas show legacy-font conversion damage, e.g. 'आह्मी भाविकें हे काय जाणों खोडी । आइकोनि'); 3901–4200: REFUSED (134/298 abhaṅgas show legacy-font conversion damage, e.g. 'कीर्त्तनाच्या सुखें सुखी होय देव । पंढरी'); 4201–4583: REFUSED (208/380 abhaṅgas show legacy-font conversion damage, e.g. 'पतिव्रतेची कीर्ती वाखाणितां । सिंदळइऩच्य'). 600 numbered units (expected 4583); missing: 601–4583; duplicated numbers: none; order breaks: 0. Spot check: 10/10 random passages found verbatim in the cached source. 5 passage(s) contain isolated encoding artefacts as in the source (malformed vowel-sign sequence (incl. Devanagari ा+े typed for ो), unassigned code point or stray Latin letter inside a word; recorded in extra.quality, not corrected).",
+ "notes": "One passage per abhaṅga; the refrain line is marked ॥ध्रु.॥ in the text as on Wikisource. Section headings ('मंगलाचरण - अभंग ६' etc.) are in the path.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:51:39+00:00",
+ "stats": {
+  "passages": 600,
+  "chars": 178279,
+  "duplicate_refs": 0
+ }
+}

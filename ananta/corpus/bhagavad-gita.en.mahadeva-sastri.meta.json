@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.en.mahadeva-sastri",
+ "work_id": "bhagavad-gita",
+ "title": "The Bhagavad-Gita — verse translation by A. Mahadeva Sastri (with Śaṅkara's commentary, 2nd ed. 1901)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/bhagavadgitawith00maharich/bhagavadgitawith00maharich_djvu.txt",
+ "license": "Public domain: published Mysore 1901 (2nd ed.; 1st ed. 1897); A. Mahadeva Sastri died 1926 — public domain in the US (pre-1930) and in India (60 years p.m.a.). Scan: Internet Archive (bhagavadgitawith00maharich, University of California Libraries), marked NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "A. Mahadeva Sastri (tr.), The Bhagavad-Gita with the commentary of Sri Sankaracharya, 2nd ed., G. T. A. Printing Works, Mysore, 1901; OCR text: Internet Archive, https://archive.org/download/bhagavadgitawith00maharich/bhagavadgitawith00maharich_djvu.txt",
+ "ref_system": "chapter.verse (701-verse numbering; ch.13 offset +1 vs 700-verse)",
+ "author": "A. Mahadeva Sastri",
+ "year": "1901 (1st ed. 1897)",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": true,
+ "validation_notes": "per-chapter coverage differs from the canonical 701-verse counts: ch.1: 46/47; ch.2: 71/72; ch.3: 42/43; ch.4: 39/42; ch.6: 44/47; ch.7: 29/30; ch.9: 33/34; ch.10: 37/42; ch.11: 54/55; ch.12: 19/20; ch.13: 33/35; ch.14: 26/27; ch.17: 26/28; ch.18: 74/78 (674/701 verses; missing: 1.37, 2.33, 3.41, 4.11, 4.33, 4.37, 6.3, 6.37, 6.41, 7.9, 9.8, 10.33, 10.38, 10.39, 10.41, 10.42, 11.37, 12.19, 13.1, 13.34, 14.17, 17.6, 17.27, 18.2, 18.27, 18.28, 18.73). Verse attribution comes from the printed verse numbers, read with OCR alternatives (S=5/8, g=9, I=1 …) and accepted only in sequence; jumps were accepted only when the content words agree with Besant's rendering of that verse or the next printed number continues the sequence. Content-word cross-check vs Besant flags 2 passage(s) as closer to a neighbouring verse: 7.12, 11.25. Spot checks against bhagavad-gita.sa.supersite: 20/21 passed — 13.1: no passage. Not marked validated (uncorrected OCR; segmentation issues: 1: no verse paragraph found for (Sastri numbering) [37]; 2: no verse paragraph found for (Sastri numbering) [33]; 3: no verse paragraph found for (Sastri numbering) [41]; 4: no verse paragraph found for (Sastri numbering) [11, 33, 37]; 6: no verse paragraph found for (Sastri numbering) [3, 37, 41]; 7: no verse paragraph found for (Sastri numbering) [9]; 9: no verse paragraph found for (Sastri numbering) [8]; 10: no verse paragraph found for (Sastri numbering) [33, 38, 39, 41, 42]; 11: no verse paragraph found for (Sastri numbering) [37]; 12: no verse paragraph found for (Sastri numbering) [19]; 13: no verse paragraph found for (Sastri numbering) [33]; 14: no verse paragraph found for (Sastri numbering) [17]; 17: no verse paragraph found for (Sastri numbering) [6, 27]; 18: no verse paragraph found for (Sastri numbering) [2, 27, 28, 73]). structure check: 18 adhyāyas present; expected 18 (18 adhyāyas). Only 652 of 701 verses (701-verse recension used by this library (ch. 13 has 35)).",
+ "notes": "Uncorrected OCR; only mechanical cleanup (running heads, page numbers and page-foot footnote blocks removed — 158 blocks —, inline note marks removed, hyphenation joined). Śaṅkara's text has no Arjuna question at 13.1: Sastri's ch. 13 is numbered 700-verse style and is mapped to 701-verse refs (Sastri 13.n = 13.(n+1)); 13.1 is absent by nature of the source. Grouped verses ('13-14.') are one passage under the first ref with extra.covers.",
+ "ingester": "ananta.ingest.gita_pd_english",
+ "ingested_at": "2026-12-04T02:02:11+00:00",
+ "stats": {
+  "passages": 652,
+  "chars": 96798,
+  "duplicate_refs": 0
+ }
+}

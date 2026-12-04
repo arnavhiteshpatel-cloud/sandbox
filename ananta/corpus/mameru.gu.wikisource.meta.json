@@ -1,0 +1,28 @@
+{
+ "edition_id": "mameru.gu.wikisource",
+ "work_id": "mameru",
+ "title": "Māmeruṃ (મામેરૂં) of Premānand",
+ "lang": "gu",
+ "kind": "original",
+ "source_id": "wikisource-gu",
+ "source_url": "https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૨ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૩ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૪ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૫ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૬ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૭ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૮ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૯ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૦ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૧ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૨ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૩ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૪ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૫ https://gu.wikisource.org/wiki/મામેરૂં/કડવું_૧૬",
+ "license": "Text of a public-domain work; transcription from gu.wikisource.org under CC BY-SA 4.0",
+ "rights_class": "redistributable",
+ "attribution": "Māmeruṃ (મામેરૂં) of Premānand: transcription by Wikisource contributors (gu.wikisource.org), CC BY-SA 4.0; page history on Wikisource.",
+ "ref_system": "કડવું (kaḍavuṃ) number from the Wikisource sub-page title",
+ "author": "Premānand",
+ "year": null,
+ "commentary_on": null,
+ "script": "Gujr",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "Count check vs the work's Wikisource contents page (16 sub-pages listed): 16 parsed; 16 numbered units (expected 1–16 by the source numbering); missing: none; duplicated numbers: none; order breaks: 0. Pages missing/empty: none. Spot check: 10/10 random passages found verbatim in the cached source.",
+ "notes": "One passage per kaḍavuṃ (the canto-like unit of the ākhyāna); the heading/rāga line is in extra.heading. Text from the proofread scan transclusion.",
+ "ingester": "ananta.ingest.regional_wiki",
+ "ingested_at": "2026-12-04T01:59:38+00:00",
+ "stats": {
+  "passages": 16,
+  "chars": 29957,
+  "duplicate_refs": 0
+ }
+}

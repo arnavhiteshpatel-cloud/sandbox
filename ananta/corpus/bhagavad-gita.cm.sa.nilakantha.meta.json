@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.cm.sa.nilakantha",
+ "work_id": "bhagavad-gita",
+ "title": "Bhāvadīpa of Nīlakaṇṭha Caturdhara",
+ "lang": "sa",
+ "kind": "commentary",
+ "source_id": "github-gita-gita",
+ "source_url": "https://github.com/gita/gita",
+ "license": "Classical commentary, public domain; digital text via IIT Kanpur Gita Supersite (gita/gita dataset)",
+ "rights_class": "redistributable",
+ "attribution": "Bhāvadīpa of Nīlakaṇṭha Caturdhara — text via Gita Supersite, IIT Kanpur / gita/gita dataset",
+ "ref_system": "chapter.verse (701-verse numbering; ch.13 offset +1 vs 700-verse)",
+ "author": "Neelkanth",
+ "year": null,
+ "commentary_on": "bhagavad-gita",
+ "script": null,
+ "completeness": "complete",
+ "validated": false,
+ "validation_notes": "",
+ "notes": "school: advaita",
+ "ingester": "ananta.ingest.gita_dataset",
+ "ingested_at": "2026-12-04T01:18:56+00:00",
+ "stats": {
+  "passages": 701,
+  "chars": 354584,
+  "duplicate_refs": 0
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "edition_id": "bhagavad-gita.sa.supersite",
+ "work_id": "bhagavad-gita",
+ "title": "Bhagavad Gītā — Sanskrit text",
+ "lang": "sa",
+ "kind": "original",
+ "source_id": "github-gita-gita",
+ "source_url": "https://github.com/gita/gita",
+ "license": "Ancient text, public domain; digital text via gita/gita (Unlicense), originally from IIT Kanpur Gita Supersite",
+ "rights_class": "redistributable",
+ "attribution": "Sanskrit text: Gita Supersite, IIT Kanpur, via the gita/gita open dataset",
+ "ref_system": "chapter.verse (701-verse numbering; ch.13 offset +1 vs 700-verse)",
+ "author": null,
+ "year": null,
+ "commentary_on": null,
+ "script": "Deva",
+ "completeness": "complete",
+ "validated": true,
+ "validation_notes": "structure check: 18 adhyāyas present; expected 18 (18 adhyāyas).",
+ "notes": "Speaker labels (e.g. 'श्रीभगवानुवाच') are kept as part of the verse text as in the source.",
+ "ingester": "ananta.ingest.gita_dataset",
+ "ingested_at": "2026-12-04T01:18:51+00:00",
+ "stats": {
+  "passages": 701,
+  "chars": 60029,
+  "duplicate_refs": 0
+ }
+}
