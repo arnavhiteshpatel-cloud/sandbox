@@ -56,8 +56,52 @@ MIN_QUOTE_WORDS = 3
 UNVERIFIED_LABEL = " (wording not found in the sources)"
 
 
+_STRAY = "\ue000"
+
+
+def _closer_ahead(s: str, start: int) -> bool:
+    """Is there a straight quote later in this paragraph that can close a quotation (no space before it)?"""
+    end = re.search(r"\n[ \t]*\n", s[start:])
+    seg = s[start:start + end.start()] if end else s[start:]
+    return re.search(r'(?<=\S)"(?![^\W_])', seg) is not None
+
+
+def _neutralize(s: str) -> str:
+    """The same text, with every straight double quote that cannot open or close a quotation replaced by a
+    placeholder of the same length, so that one stray mark (OCR text often has one: 'means " renouncing') does not
+    throw every later pair in the paragraph out of step. An opener has no letter or digit before it and no space
+    after it; a closer has no space before it and no letter or digit after it. Pairs never cross a blank line."""
+    if '"' not in s:
+        return s
+    chars, open_at = list(s), None
+    for i, ch in enumerate(s):
+        if ch != '"':
+            continue
+        prev = s[i - 1] if i else " "
+        nxt = s[i + 1] if i + 1 < len(s) else " "
+        if open_at is not None and re.search(r"\n[ \t]*\n", s[open_at:i]):
+            chars[open_at], open_at = _STRAY, None              # its partner never came in that paragraph
+        if open_at is None:
+            if not prev.isalnum() and not nxt.isspace() and nxt != '"':
+                open_at = i
+            else:
+                chars[i] = _STRAY
+        elif not nxt.isalnum() and (not prev.isspace() or not _closer_ahead(s, i + 1)):
+            open_at = None                                  # a closer, or a spaced mark with no closer after it
+        else:
+            chars[i] = _STRAY
+    if open_at is not None:
+        chars[open_at] = _STRAY
+    return "".join(chars)
+
+
+def iter_quotes(s: str):
+    """_QUOTE matches over the text with stray straight quotes neutralized; positions are those of `s`."""
+    return _QUOTE.finditer(_neutralize(s))
+
+
 def _qtext(m: re.Match) -> str:
-    return next(g for g in m.groups() if g is not None)
+    return next(g for g in m.groups() if g is not None).replace(_STRAY, '"')
 
 
 def _source_texts(src: dict) -> list[str]:
@@ -194,8 +238,9 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
     # 2b. inline quotations
     out, last = [], 0
     sents = _sentences(text)
-    for m in _QUOTE.finditer(text):
+    for m in iter_quotes(text):
         q = _qtext(m)
+        whole = text[m.start():m.end()]
         if len(re.findall(r"\w+", q)) < MIN_QUOTE_WORDS:
             continue
         if UNVERIFIED_LABEL.strip() in text[m.end():m.end() + 40]:
@@ -228,7 +273,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                 out.append(text[last:m.start()])
                 if real is not None:
                     note = "" if loose else f" (these words are from {sources[real].get('label')}, not {claimed})"
-                    out.append(m.group(0) + f" [{real + 1}]" + note)
+                    out.append(whole + f" [{real + 1}]" + note)
                     report["quotes_repointed"].append({"quote": q, "from": claimed, "to": real + 1})
                 else:
                     report["quotes_unverified"].append(q)
@@ -259,7 +304,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
         out.append(text[last:m.start()])
         if ok:                                           # re-point the marker to the source that has the words
             real = -1 - where
-            out.append(m.group(0))
+            out.append(whole)
             end = m.end()
             if marks:
                 out.append(text[m.end():marks[0].start()] + f"[{real + 1}]")
@@ -390,10 +435,11 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
             # which passage does this attribution point at? a quotation right after it binds strictly; otherwise
             # the clause's own marker (the first one after the verb, else the last one before it)
             targets, by_quote = [], False
-            qm = _QUOTE.search(sent, vend)
+            qsent = _neutralize(sent)
+            qm = _QUOTE.search(qsent, vend)
             if not (qm and qm.start() - vend <= 60):
                 # the verb after the quotation: '"…," Krishna says [1]' or '"…," says Krishna [1]' (final review F4)
-                prev = [x for x in _QUOTE.finditer(sent) if x.end() <= vstart and vstart - x.end() <= 40]
+                prev = [x for x in _QUOTE.finditer(qsent) if x.end() <= vstart and vstart - x.end() <= 40]
                 qm = prev[-1] if prev else None
                 # only when nothing but a name stands between them: '," Krishna says' or '," says'
                 if qm and (how != "verb" or not re.fullmatch(r"[\s,.;:!?’'\"”»—–-]*(?:[^\W\d_]+\s+){0,3}",

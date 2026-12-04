@@ -427,3 +427,24 @@ def test_suggested_words_cue_never_shields_a_scripture_claim():
         out, rep = verify(text, src, {})
         assert UNVERIFIED_LABEL in out, (text, out)
         assert not rep.get("quotes_suggested"), text
+
+
+# --- benchmark finding: one stray straight quote (copied from OCR text) must not throw later pairs out of step ----
+def test_stray_straight_quote_does_not_shift_quotation_pairs():
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    src = [{"text": 'dharma and a-dharma." So, the passage means " renouncing all works." Me alone: the Isvara, the '
+                    'Self of all. Seek Me as thy sole Refuge, knowing that I myself am that.', "label": "BG 18.66"}]
+    text = ('He concludes: "So, the passage means " renouncing all works."" [1] It reads "Me alone" as the Lord, and '
+            '"Seek Me as thy sole Refuge" as the conviction "I myself am that" [1]. Then he adds that "the moon is '
+            'made of cheese" [1].')
+    out, rep = verify(text, src, {})
+    assert '"Seek Me as thy sole Refuge"' in out and '"I myself am that" [1]' in out, out
+    assert rep["quotes_unverified"] == ["the moon is made of cheese"], rep
+    assert out.count(UNVERIFIED_LABEL) == 1, out
+
+
+def test_quote_pairing_handles_inch_marks_and_unclosed_quotes():
+    from ananta.guide.verify import _neutralize, _STRAY
+    assert _neutralize('a 5" pipe and "three good words" here') == f'a 5{_STRAY} pipe and "three good words" here'
+    assert _neutralize('he said "never closed\n\nNew "para here" ok') == f'he said {_STRAY}never closed\n\nNew "para here" ok'
+    assert _neutralize('"न जायते म्रियते वा" कदाचित्') == '"न जायते म्रियते वा" कदाचित्'

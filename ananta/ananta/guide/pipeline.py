@@ -29,7 +29,7 @@ from ..textutil import detect_script
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resources_for, screen
-from .verify import _QUOTE, _qtext, quote_in, verify
+from .verify import _qtext, iter_quotes, quote_in, verify
 
 MAX_HISTORY_TURNS = 10
 
@@ -139,7 +139,7 @@ class Guide:
                 pinned.append((conv or tr or ps)[0])
         # straight single quotes too, as people type them ('karmanye vadhikaraste ...'); apostrophes inside
         # words are not quotation marks (final review F3)
-        quotes = [_qtext(qm) for qm in _QUOTE.finditer(text)]
+        quotes = [_qtext(qm) for qm in iter_quotes(text)]
         quotes += [m.group(1) for m in re.finditer(r"(?<![\w'])'([^'\n]{8,600}?)'(?![\w'])", text)]
         for q in quotes:
             if len(q) < 12 or len(q) > 600 or len(q.split()) < 3:
