@@ -166,7 +166,8 @@ class Guide:
         else:
             fr, lr = first["ref"].split("."), last["ref"].split(".")
             same_parent = len(fr) == len(lr) and fr[:-1] == lr[:-1]
-            label = f"{first['ref_label']}–{lr[-1] if same_parent else last['ref']}"
+            tail = lr[-1][1:] if same_parent and re.fullmatch(r"p\d+", lr[-1]) else lr[-1]   # "¶6–7", not "¶6–p7"
+            label = f"{first['ref_label']}–{tail if same_parent else last['ref']}"
         card = {
             "n": n, "pids": pids, "work_id": first["work_id"], "work_title": work.get("title"),
             "ref": first["ref"], "label": label, "edition_id": ed.get("edition_id"), "edition_title": ed.get("title"),
