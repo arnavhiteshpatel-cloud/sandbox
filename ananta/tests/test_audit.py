@@ -952,3 +952,26 @@ def test_earlier_replies_reach_the_model_without_their_source_numbers():
     msgs = g._compose_messages(hist, "ctx")
     assert msgs[2] == {"role": "assistant", "content": "Grief is love. See the story and."}
     assert msgs[1]["content"] == "My dog died [1]." and "Will I see him again?" in msgs[3]["content"]
+
+
+_MBH_1_160 = {"label": "Mahābhārata (Ganguli) 1.160 ¶1", "lang": "en",
+              "text": "The learned have enunciated the truth that one's wife, son, wealth, and house, are acquired with "
+                      "the intention of providing against accidents, foreseen or unforeseen."}
+
+
+def test_a_short_bracketed_insertion_in_a_quotation_counts_as_a_gap():
+    # benchmark S059 (Gemma): "wealth... [is] acquired with the intention of providing against accidents, foreseen or
+    # unforeseen" was labelled "wording not found", though brackets mark the quoter's own words
+    from ananta.guide.verify import ABRIDGED_LABEL, UNVERIFIED_LABEL, verify
+    q = '"wealth... [is] acquired with the intention of providing against accidents, foreseen or unforeseen" [1]'
+    out, rep = verify("Vidura's counsel says " + q + ".", [dict(_MBH_1_160)], {})
+    assert UNVERIFIED_LABEL not in out and not rep["quotes_unverified"], (out, rep)
+    # the words around the brackets must still be the source's, in order
+    out, rep = verify('The text says "wealth [is] acquired to provide against accidents" [1].', [dict(_MBH_1_160)], {})
+    assert rep["quotes_unverified"], out
+    # an inserted negation is never a gap, and a gap may not leave out the source's negation
+    out, rep = verify('Krishna says, "Thy business is with the action only, [not] never with its fruits" [1].',
+                      [dict(_BG247)], {})
+    assert rep["quotes_unverified"], out
+    out, rep = verify('Krishna says, "so let [the] fruit of action be thy motive" [1].', [dict(_BG247)], {})
+    assert ABRIDGED_LABEL in out or rep["quotes_unverified"], out

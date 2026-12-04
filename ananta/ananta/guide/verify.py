@@ -111,6 +111,9 @@ _SUGGEST = re.compile(
     r"calling|reply|replying)\s+(?:him|her|them|your\s+\w+)|(?:say|saying)\s+to\s+(?:him|her|them|your\s+\w+)|"
     r"try\s+(?:saying|asking|writing|telling)|(?:say|ask|write|tell\s+\w+)\s+something\s+like)\b")
 _ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
+# the quoter's own words in square brackets ("wealth … [is] acquired"): up to three words with no negation count as
+# a gap, like an ellipsis. "[not]" or "[never]" stays part of the quotation and must match the source.
+_INSERTION = re.compile(r"\s*\[\s*([^\[\]\d]{1,30}?)\s*\]\s*")
 _INDIC = re.compile("[\u0900-\u0DFF]")
 MIN_QUOTE_WORDS = 3
 UNVERIFIED_LABEL = " (wording not found in the sources)"
@@ -189,11 +192,25 @@ def _hays(text: str) -> tuple[str, str]:
     return h[1], h[2]
 
 
+def _gaps_marked(quote: str) -> str:
+    def sub(m):
+        inner = m.group(1)
+        if len(inner.split()) > 3 or _NEGATOR.search(" " + inner + " "):
+            return m.group(0)
+        return " … "
+    return _INSERTION.sub(sub, quote)
+
+
+def _fragments(quote: str) -> list[str]:
+    """The quotation's fragments: split at ellipses and at the quoter's short bracketed insertions."""
+    return [f for f in _ELLIPSIS.split(_gaps_marked(quote)) if quote_words(f)]
+
+
 def quote_in(quote: str, texts: list[str]) -> bool:
     """True if every fragment of the quotation (split at ellipses) occurs, in order and on word boundaries, in ONE
     of the texts. Indic-script fragments are compared without spaces (word division in Sanskrit is editorial) but
     with all vowel signs and viramas."""
-    frags = [f for f in _ELLIPSIS.split(quote) if quote_words(f)]
+    frags = _fragments(quote)
     if not frags:
         return False
     for t in texts:
@@ -255,7 +272,7 @@ def phonetic_in(quote: str, texts: list[str]) -> bool:
     with a different word division: every fragment, folded to a phonetic key without spaces, occurs in order in one
     Sanskrit text. Only for quotations with no English in them, and at least 12 folded letters (final review F9).
     The fold is lossy (vowel length, aspiration), so a match here is reported as matched by sound."""
-    frags = [f for f in _ELLIPSIS.split(quote) if quote_words(f)]
+    frags = _fragments(quote)
     if not frags or any(_ENGLISH.search(f) and not _INDIC.search(f) for f in frags):
         return False
     keys = [_sound_key(f) for f in frags]
@@ -276,7 +293,7 @@ def phonetic_in(quote: str, texts: list[str]) -> bool:
 def dropped_negation(quote: str, texts: list[str]) -> bool:
     """Does an ellipsis in the quotation leave out a negation that the source has ("so let … the fruit of action be
     thy motive" for "so let not the fruit …")? Final review F10."""
-    frags = [f for f in _ELLIPSIS.split(quote) if quote_words(f)]
+    frags = _fragments(quote)
     if len(frags) < 2:
         return False
     for t in texts:
@@ -416,7 +433,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                         any(quote_in(q, [p.get("text") or "" for p in r.get("passages") or []]) for r in refs)
                     claimed = refs[0]["text"]
                 if ok:
-                    if _ELLIPSIS.search(q) and any(dropped_negation(q, _source_texts(sources[i])) for i in loose):
+                    if _ELLIPSIS.search(_gaps_marked(q)) and any(dropped_negation(q, _source_texts(sources[i])) for i in loose):
                         out.append(text[last:m.end()] + ABRIDGED_LABEL)
                         report.setdefault("quotes_abridged", []).append(q)
                         last = m.end()
@@ -444,7 +461,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                 last = m.end()
             continue
         if ok and (where is None or where >= 0):
-            if _ELLIPSIS.search(q) and any(dropped_negation(q, _source_texts(c)) for c in
+            if _ELLIPSIS.search(_gaps_marked(q)) and any(dropped_negation(q, _source_texts(c)) for c in
                                            ([sources[where]] if where is not None else sources)):
                 out.append(text[last:m.end()] + ABRIDGED_LABEL)
                 report.setdefault("quotes_abridged", []).append(q)

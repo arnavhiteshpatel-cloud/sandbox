@@ -120,8 +120,9 @@ user explicitly turns on the optional external model.
    * markers that point to no source are removed;
    * every quotation of three or more words (straight or curly double quotes, curly single quotes, guillemets,
      Markdown blockquotes) must occur word for word in the source its marker cites: case and punctuation are
-     ignored, word boundaries are not, ellipsis fragments must all come from that one source and in order, and
-     Indic text keeps its vowel signs. Words found in a different source get their marker re-pointed. Words found
+     ignored, word boundaries are not, ellipsis fragments must all come from that one source and in order (up to
+     three bracketed words of the quoter's own, without a negation, count as an ellipsis), and Indic text keeps its
+     vowel signs. Words found in a different source get their marker re-pointed. Words found
      nowhere lose their quotation marks and their marker and are labelled "(wording not found in the sources)".
      The person's own words may be quoted back to them, and words offered for the person to say ("ask him: …",
      with no marker and no scripture named in the sentence) are listed as suggestions rather than checked. A
