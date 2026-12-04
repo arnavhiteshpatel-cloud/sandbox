@@ -1,0 +1,569 @@
+"""`ananta` command line. Normally you never need it: the macOS installer runs `ananta setup` and the
+background service runs `ananta serve`. It is here for maintenance and troubleshooting.
+
+    ananta setup [--model TAG] [--no-model] [--no-embed]   one-shot install/upgrade of data + model
+    ananta serve [--port 8765] [--lan] [--lan-port 8766]   run the app (LAN = HTTPS for iPhone, pairing required)
+    ananta doctor                                          check everything and explain what is missing
+    ananta build                                           rebuild library.db from the corpus
+    ananta embed [--backend onnx|ollama] [--model …]       build the semantic-search index
+    ananta model recommend | pull [TAG] | use TAG          choose / download the local language model
+    ananta cert                                            create the local HTTPS certificate for iPhone use
+    ananta voice-setup                                     download speech models (for offline voice)
+    ananta ingest NAME…                                    re-run ingesters from original sources (needs network)
+    ananta catalog-export PATH                             write the master bibliographic catalog as JSONL
+    ananta service install|uninstall|status                macOS login item (launchd) for the server
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from .paths import REPO_ROOT, ananta_home, corpus_dir, library_db_path, logs_dir, vectors_dir
+
+BUNDLED_CORPUS = REPO_ROOT / "corpus"
+LAUNCHD_LABEL = "org.ananta.server"
+
+
+def _say(msg: str) -> None:
+    print(msg, flush=True)
+
+
+# ------------------------------------------------------------------------------------------------ corpus
+def install_corpus(force: bool = False) -> int:
+    """Copy the corpus shipped with the app (repo corpus/) into ANANTA_HOME/corpus. Returns editions copied."""
+    if not BUNDLED_CORPUS.exists():
+        return 0
+    dst = corpus_dir()
+    n = 0
+    for meta in sorted(BUNDLED_CORPUS.glob("*.meta.json")):
+        eid = meta.name[:-len(".meta.json")]
+        data = BUNDLED_CORPUS / f"{eid}.jsonl.gz"
+        if not data.exists():
+            continue
+        tmeta, tdata = dst / meta.name, dst / data.name
+        if not force and tmeta.exists() and tdata.exists() and tdata.stat().st_size == data.stat().st_size \
+                and tmeta.read_bytes() == meta.read_bytes():
+            continue
+        shutil.copy2(data, tdata)
+        shutil.copy2(meta, tmeta)
+        n += 1
+    return n
+
+
+def corpus_needs_build() -> bool:
+    db = library_db_path()
+    if not db.exists():
+        return True
+    newest = max((p.stat().st_mtime for p in corpus_dir().glob("*.meta.json")), default=0)
+    return newest > db.stat().st_mtime
+
+
+# ------------------------------------------------------------------------------------------------ ollama
+def ollama_host() -> str:
+    return os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434")
+
+
+def ollama_up() -> bool:
+    import httpx
+    try:
+        return httpx.get(ollama_host() + "/api/version", timeout=3).status_code == 200
+    except Exception:
+        return False
+
+
+def ollama_models() -> list[str]:
+    import httpx
+    try:
+        return [m["name"] for m in httpx.get(ollama_host() + "/api/tags", timeout=5).json().get("models", [])]
+    except Exception:
+        return []
+
+
+def ollama_pull(tag: str) -> bool:
+    """Stream a model download through the Ollama API with a simple progress line."""
+    import httpx
+    _say(f"Downloading the language model {tag} (this is large; it happens once)…")
+    last = ""
+    try:
+        with httpx.stream("POST", ollama_host() + "/api/pull", json={"model": tag, "stream": True},
+                          timeout=None) as r:
+            for line in r.iter_lines():
+                if not line:
+                    continue
+                d = json.loads(line)
+                if d.get("error"):
+                    _say(f"  error: {d['error']}")
+                    return False
+                status = d.get("status", "")
+                if d.get("total") and d.get("completed"):
+                    pct = 100 * d["completed"] / d["total"]
+                    msg = f"  {status[:40]:40} {pct:5.1f}%  of {d['total'] / 1e9:.1f} GB"
+                else:
+                    msg = f"  {status}"
+                if msg != last:
+                    print("\r" + msg + " " * 10, end="", flush=True)
+                    last = msg
+        print()
+        return True
+    except Exception as e:
+        _say(f"\n  could not download: {e}")
+        return False
+
+
+# ------------------------------------------------------------------------------------------------ TLS
+def tls_dir() -> Path:
+    p = ananta_home() / "tls"
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def lan_names() -> tuple[list[str], list[str]]:
+    """(DNS names, IP addresses) under which this computer is reachable on the local network."""
+    names, ips = ["localhost"], ["127.0.0.1"]
+    try:
+        if platform.system() == "Darwin":
+            lh = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True,
+                                timeout=5).stdout.strip()
+            if lh:
+                names.append(f"{lh}.local")
+        hn = socket.gethostname()
+        if hn and hn not in names:
+            names.append(hn if "." in hn else hn + ".local")
+    except Exception:
+        pass
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("10.255.255.255", 1))      # no packet is sent; just picks the LAN interface
+        ip = s.getsockname()[0]
+        s.close()
+        if ip not in ips:
+            ips.append(ip)
+    except Exception:
+        pass
+    return names, ips
+
+
+def make_cert(force: bool = False) -> tuple[Path, Path, Path]:
+    """A private certificate authority (installed once on the iPhone) + a server certificate it signs.
+
+    Why: iPhone Safari only allows microphone access on https pages. A self-signed CA that the user explicitly
+    trusts on their own phone is the standard local-network solution; the CA key never leaves this Mac.
+    """
+    import datetime
+    import ipaddress
+
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
+
+    d = tls_dir()
+    ca_key_p, ca_crt_p, key_p, crt_p = d / "ca.key", d / "ca.crt", d / "server.key", d / "server.crt"
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if force or not (ca_key_p.exists() and ca_crt_p.exists()):
+        ca_key = ec.generate_private_key(ec.SECP256R1())
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, f"Ananta local CA ({socket.gethostname()})"),
+                          x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Ananta (this computer only)")])
+        ca = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(ca_key.public_key())
+              .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
+              .not_valid_after(now + datetime.timedelta(days=3650))
+              .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+              .add_extension(x509.SubjectKeyIdentifier.from_public_key(ca_key.public_key()), critical=False)
+              .add_extension(x509.KeyUsage(digital_signature=True, key_cert_sign=True, crl_sign=True,
+                                           content_commitment=False, key_encipherment=False,
+                                           data_encipherment=False, key_agreement=False, encipher_only=False,
+                                           decipher_only=False), critical=True)
+              .sign(ca_key, hashes.SHA256()))
+        ca_key_p.write_bytes(ca_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                  serialization.NoEncryption()))
+        ca_key_p.chmod(0o600)
+        ca_crt_p.write_bytes(ca.public_bytes(serialization.Encoding.PEM))
+        force = True
+    ca_key = serialization.load_pem_private_key(ca_key_p.read_bytes(), None)
+    ca = x509.load_pem_x509_certificate(ca_crt_p.read_bytes())
+    names, ips = lan_names()
+    want = sorted(names) + sorted(ips)
+    if not force and crt_p.exists():
+        cur = x509.load_pem_x509_certificate(crt_p.read_bytes())
+        try:
+            san = cur.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+            have = sorted(san.get_values_for_type(x509.DNSName)) + sorted(
+                str(i) for i in san.get_values_for_type(x509.IPAddress))
+        except Exception:
+            have = []
+        if have == want and cur.not_valid_after_utc > now + datetime.timedelta(days=30):
+            return ca_crt_p, crt_p, key_p
+    key = ec.generate_private_key(ec.SECP256R1())
+    # iOS requires server certificates of at most 825 days with serverAuth EKU and SANs
+    crt = (x509.CertificateBuilder()
+           .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, names[-1])]))
+           .issuer_name(ca.subject).public_key(key.public_key()).serial_number(x509.random_serial_number())
+           .not_valid_before(now - datetime.timedelta(days=1)).not_valid_after(now + datetime.timedelta(days=800))
+           .add_extension(x509.SubjectAlternativeName([x509.DNSName(n) for n in names] +
+                                                      [x509.IPAddress(ipaddress.ip_address(i)) for i in ips]),
+                          critical=False)
+           .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+           .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
+           .add_extension(x509.KeyUsage(digital_signature=True, key_encipherment=False, content_commitment=False,
+                                        data_encipherment=False, key_agreement=False, key_cert_sign=False,
+                                        crl_sign=False, encipher_only=False, decipher_only=False), critical=True)
+           .add_extension(x509.SubjectKeyIdentifier.from_public_key(key.public_key()), critical=False)
+           .add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(ca.public_key()), critical=False)
+           .sign(ca_key, hashes.SHA256()))
+    key_p.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                        serialization.NoEncryption()))
+    key_p.chmod(0o600)
+    crt_p.write_bytes(crt.public_bytes(serialization.Encoding.PEM))
+    return ca_crt_p, crt_p, key_p
+
+
+# ------------------------------------------------------------------------------------------------ commands
+def cmd_build(_a=None) -> None:
+    from .library import build
+    build()
+
+
+def cmd_embed(a) -> None:
+    from .library import connect
+    from .search.embed import EmbedConfig, Embedder, build_index
+    backend = getattr(a, "backend", None) or "onnx"
+    model = getattr(a, "model", None) or ("intfloat/multilingual-e5-base" if backend == "onnx" else "bge-m3")
+    emb = Embedder(EmbedConfig(backend=backend, model=model))
+    _say(f"Building the meaning-search index with {model} ({backend})…")
+    seeds = [p.with_suffix("").with_suffix("") for p in (REPO_ROOT / "vectors").glob(f"{emb.slug}.keys.npy")]
+    idx = build_index(connect(), emb, progress=lambda m: _say("  " + m), seeds=seeds)
+    _say(f"  done: {idx.meta.get('count', '?')} passages indexed" if idx.meta else "  done")
+
+
+def cmd_model(a) -> None:
+    from .config import recommended_llm, ram_gb
+    from .userdata import UserData
+    if a.action == "recommend":
+        r = recommended_llm()
+        _say(f"RAM {ram_gb():.0f} GB → recommended: {r.get('ollama_tag')}  (alternates: {', '.join(r.get('alternates', []))})")
+        return
+    if a.action == "pull":
+        tag = a.tag or recommended_llm().get("ollama_tag")
+        if not ollama_up():
+            sys.exit("Ollama is not running. Start the Ollama app, then try again.")
+        sys.exit(0 if ollama_pull(tag) else 1)
+    if a.action == "use":
+        if not a.tag:
+            sys.exit("usage: ananta model use TAG")
+        UserData().set_settings({"llm_model": a.tag})
+        _say(f"Ananta will now use {a.tag}. (Restart the app if it is running.)")
+
+
+def cmd_cert(a) -> None:
+    ca, crt, _ = make_cert(force=getattr(a, "force", False))
+    names, ips = lan_names()
+    _say(f"Certificate authority: {ca}\nServer certificate for: {', '.join(names + ips)}")
+
+
+def cmd_setup(a) -> None:
+    from .config import recommended_llm
+    t0 = time.time()
+    _say(f"Ananta data folder: {ananta_home()}")
+    n = install_corpus(force=a.force)
+    eds = len(list(corpus_dir().glob("*.meta.json")))
+    _say(f"Scripture corpus: {eds} editions installed ({n} new or updated).")
+    if eds == 0:
+        sys.exit("No corpus found. The app folder seems incomplete — re-download it.")
+    if a.force or corpus_needs_build():
+        _say("Building the library database (about a minute)…")
+        from .library import build
+        build(verbose=False)
+    else:
+        _say("Library database is up to date.")
+    if not a.no_embed:
+        from .library import connect
+        from .search.embed import EmbedConfig, Embedder, VectorIndex, library_build_id
+        emb = Embedder(EmbedConfig())
+        db = connect()
+        if VectorIndex(emb.slug).matches(library_build_id(db)):
+            _say("Meaning-search index is up to date.")
+        else:
+            cmd_embed(argparse.Namespace(backend="onnx", model=None))
+    if not a.no_model:
+        tag = a.model or recommended_llm().get("ollama_tag")
+        if not ollama_up():
+            _say("Ollama is not running, so the language model was not downloaded yet. Start Ollama and run setup "
+                 "again (the installer does this for you).")
+        elif any(m == tag or m.split(":")[0] == tag for m in ollama_models()):
+            _say(f"Language model {tag} is already installed.")
+        else:
+            ollama_pull(tag)
+        if a.model:
+            from .userdata import UserData
+            UserData().set_settings({"llm_model": a.model})
+    _say(f"Setup finished in {time.time() - t0:.0f}s.")
+
+
+def cmd_doctor(_a=None) -> int:
+    from .config import Settings, chip, ram_gb, recommended_llm
+    from .userdata import UserData
+    ok = True
+
+    def line(good: bool | None, what: str, detail: str = "") -> None:
+        nonlocal ok
+        mark = {True: "ok ", False: "!! ", None: " - "}[good]
+        if good is False:
+            ok = False
+        _say(f"  [{mark}] {what}" + (f" — {detail}" if detail else ""))
+
+    _say(f"Ananta doctor   ({platform.system()} {platform.machine()}, {chip()}, {ram_gb():.0f} GB RAM, Python "
+         f"{platform.python_version()})")
+    line(True, "data folder", str(ananta_home()))
+    eds = len(list(corpus_dir().glob("*.meta.json")))
+    line(eds > 0, "scripture corpus", f"{eds} editions")
+    db = library_db_path()
+    if db.exists():
+        from .library import connect
+        c = connect()
+        st = json.loads((c.execute("SELECT value FROM meta WHERE key='stats'").fetchone() or ["{}"])[0])
+        line(True, "library database", f"{st.get('passages', '?')} passages, {st.get('works', '?')} works"
+             + (" (older than corpus — run setup)" if corpus_needs_build() else ""))
+    else:
+        line(False, "library database", "missing — run: ananta setup")
+    from .search.embed import EmbedConfig, Embedder, VectorIndex, library_build_id
+    idx = VectorIndex(Embedder(EmbedConfig()).slug)
+    cur = False
+    if db.exists():
+        from .library import connect
+        cur = idx.matches(library_build_id(connect()))
+    line(cur or None, "meaning-search index", f"{idx.meta.get('count')} passages" if cur else
+         ("out of date — run: ananta setup" if idx.exists() else
+          "not built (search still works by words; run: ananta embed)"))
+    s = Settings.load(UserData().get_settings())
+    if s.llm_provider == "ollama":
+        up = ollama_up()
+        line(up, "Ollama", ollama_host() if up else "not running — open the Ollama app")
+        if up:
+            tag = s.effective_model()
+            have = ollama_models()
+            line(any(m == tag or m.split(":")[0] == tag for m in have), "language model",
+                 f"{tag}" + ("" if any(m == tag for m in have) else f" not downloaded (installed: {', '.join(have) or 'none'})"))
+    else:
+        line(bool(s.external_consent and s.external_api_key), "external model",
+             f"{s.llm_provider} — consent {'given' if s.external_consent else 'NOT given'}")
+    r = recommended_llm()
+    line(None, "recommended model for this computer", r.get("ollama_tag", "?"))
+    try:
+        from .voice import stt as _stt  # noqa: F401
+        from .voice import tts as _tts  # noqa: F401
+        line(True, "voice modules", "importable")
+    except Exception as e:
+        line(None, "voice modules", f"unavailable ({e.__class__.__name__}) — text conversation still works")
+    ca = tls_dir() / "ca.crt"
+    line(None, "iPhone access (HTTPS)", "certificate ready" if ca.exists() else "not set up (ananta cert)")
+    if platform.system() == "Darwin":
+        plist = Path.home() / "Library" / "LaunchAgents" / f"{LAUNCHD_LABEL}.plist"
+        line(plist.exists() or None, "starts automatically at login", "yes" if plist.exists() else "no")
+    _say("All essential checks passed." if ok else "Some checks failed — see the lines marked !!")
+    return 0 if ok else 1
+
+
+def cmd_serve(a) -> None:
+    import asyncio
+
+    import uvicorn
+
+    from .server.app import create_app
+    lan_info = None
+    if a.lan:
+        names, ips = lan_names()
+        host = next((n for n in names if n.endswith(".local")), ips[-1])
+        lan_info = {"host": host, "ips": ips[1:], "app_url": f"https://{host}:{a.lan_port}",
+                    "ca_url": f"http://{host}:{a.ca_port}/ca"}
+    app = create_app(lan=a.lan, lan_info=lan_info)
+    servers = [uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=a.port, log_level="warning",
+                                             timeout_keep_alive=30))]
+    if a.lan:
+        ca, crt, key = make_cert()
+        servers.append(uvicorn.Server(uvicorn.Config(app, host="0.0.0.0", port=a.lan_port, log_level="warning",
+                                                     ssl_certfile=str(crt), ssl_keyfile=str(key))))
+        tok = app.state.ananta.token
+        _say(f"iPhone: first install the certificate from {lan_info['ca_url']}, then open "
+             f"{lan_info['app_url']}/pair?token={tok}  (Settings › Use on iPhone shows a QR code)")
+        # The certificate must be downloadable over plain http before the phone trusts our CA. Serve ONLY that
+        # public file (and its instruction page) on the LAN, from a tiny separate listener.
+        servers.append(uvicorn.Server(uvicorn.Config(_ca_app(ca), host="0.0.0.0", port=a.ca_port,
+                                                         log_level="warning")))
+    _say(f"Ananta is running at http://127.0.0.1:{a.port}")
+
+    async def run():
+        await asyncio.gather(*(s.serve() for s in servers))
+    asyncio.run(run())
+
+
+def _ca_app(ca_path: Path):
+    """Minimal app that serves only the public CA certificate (and a short instruction page)."""
+    from fastapi import FastAPI
+    from fastapi.responses import HTMLResponse, Response
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+    @app.get("/")
+    @app.get("/ca")
+    def page():
+        return HTMLResponse("""<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Ananta — trust this computer</title><body style="font:17px -apple-system,sans-serif;max-width:34em;margin:2em auto;padding:0 1em;line-height:1.5">
+<h2 style="font-weight:500">Use Ananta on this iPhone</h2>
+<ol><li><a href="/ca.crt">Download the certificate</a> and tap <b>Allow</b>.</li>
+<li>Open <b>Settings › General › VPN &amp; Device Management</b>, tap <b>Ananta local CA</b>, then <b>Install</b>.</li>
+<li>Open <b>Settings › General › About › Certificate Trust Settings</b> and turn on <b>Ananta local CA</b>.</li>
+<li>Go back to your Mac's Ananta Settings › Use on iPhone and scan or open the pairing link.</li></ol>
+<p style="color:#666">This certificate only lets your phone recognise your own Mac on your home network. It is not sent anywhere.</p></body>""")
+
+    @app.get("/ca.crt")
+    def crt():
+        return Response(ca_path.read_bytes(), media_type="application/x-x509-ca-cert",
+                        headers={"Content-Disposition": "attachment; filename=Ananta-local-CA.crt"})
+    return app
+
+
+def cmd_service(a) -> None:
+    if platform.system() != "Darwin":
+        sys.exit("The login service is for macOS. On other systems run `ananta serve` from your init system.")
+    la = Path.home() / "Library" / "LaunchAgents"
+    la.mkdir(parents=True, exist_ok=True)
+    plist = la / f"{LAUNCHD_LABEL}.plist"
+    uid = os.getuid()
+    if a.action == "uninstall":
+        subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True)
+        plist.unlink(missing_ok=True)
+        _say("Ananta will no longer start automatically.")
+        return
+    if a.action == "status":
+        r = subprocess.run(["launchctl", "print", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True, text=True)
+        _say("running" if r.returncode == 0 and "state = running" in r.stdout else
+             ("installed" if plist.exists() else "not installed"))
+        return
+    args = [sys.executable, "-m", "ananta.cli", "serve", "--port", str(a.port)]
+    if a.lan:
+        args.append("--lan")
+    log = logs_dir() / "server.log"
+    env = {"PYTHONPATH": str(REPO_ROOT), "ANANTA_HOME": str(ananta_home()),
+           "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"}
+    xml_args = "".join(f"\n      <string>{x}</string>" for x in args)
+    xml_env = "".join(f"\n      <key>{k}</key><string>{v}</string>" for k, v in env.items())
+    plist.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>{LAUNCHD_LABEL}</string>
+    <key>ProgramArguments</key>
+    <array>{xml_args}
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>{xml_env}
+    </dict>
+    <key>WorkingDirectory</key><string>{REPO_ROOT}</string>
+    <key>RunAtLoad</key><true/>
+    <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+    <key>ProcessType</key><string>Interactive</string>
+    <key>StandardOutPath</key><string>{log}</string>
+    <key>StandardErrorPath</key><string>{log}</string>
+</dict>
+</plist>
+""")
+    subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True)
+    r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(plist)], capture_output=True, text=True)
+    if r.returncode != 0:
+        _say(f"launchctl: {r.stderr.strip()}")
+    _say(f"Ananta will start automatically at login (log: {log}).")
+
+
+def cmd_voice_setup(_a=None) -> None:
+    """Download speech models now, so voice works offline later. Failure here never blocks text use."""
+    ok = True
+    for name in ("stt", "tts"):
+        try:
+            import importlib
+            mod = importlib.import_module(f"ananta.voice.{name}")
+            fn = getattr(mod, "prefetch", None)
+            if fn is None:
+                _say(f"  {name}: nothing to prepare")
+                continue
+            _say(f"Preparing {'speech recognition' if name == 'stt' else 'speech synthesis'} model…")
+            r = fn(progress=lambda m: _say("  " + str(m)))
+            if isinstance(r, dict) and not r.get("ok", True):
+                ok = False
+                _say(f"  {name}: not available — {r.get('reason', 'unknown reason')}")
+        except Exception as e:
+            ok = False
+            _say(f"  {name}: could not prepare ({e.__class__.__name__}: {e})")
+    if not ok:
+        sys.exit(1)
+
+
+def cmd_ingest(a) -> None:
+    import importlib
+    for name in a.names:
+        mod = importlib.import_module(f"ananta.ingest.{name}")
+        _say(f"== {name}")
+        out = mod.run()
+        if isinstance(out, list):
+            _say(f"   {len(out)} editions")
+
+
+def cmd_catalog_export(a) -> None:
+    from .catalog import Catalog
+    c = Catalog()
+    c.export(Path(a.path))
+    _say(json.dumps(c.summary(), indent=1))
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(prog="ananta", description="Ananta — scripture library and reflective companion")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("setup")
+    s.add_argument("--model")
+    s.add_argument("--no-model", action="store_true")
+    s.add_argument("--no-embed", action="store_true")
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_setup)
+    s = sub.add_parser("serve")
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--lan", action="store_true")
+    s.add_argument("--lan-port", type=int, default=8766)
+    s.add_argument("--ca-port", type=int, default=8767)
+    s.set_defaults(fn=cmd_serve)
+    sub.add_parser("doctor").set_defaults(fn=lambda a: sys.exit(cmd_doctor(a)))
+    sub.add_parser("build").set_defaults(fn=cmd_build)
+    s = sub.add_parser("embed")
+    s.add_argument("--backend", choices=["onnx", "ollama", "openai"], default="onnx")
+    s.add_argument("--model")
+    s.set_defaults(fn=cmd_embed)
+    s = sub.add_parser("model")
+    s.add_argument("action", choices=["recommend", "pull", "use"])
+    s.add_argument("tag", nargs="?")
+    s.set_defaults(fn=cmd_model)
+    s = sub.add_parser("cert")
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_cert)
+    sub.add_parser("voice-setup").set_defaults(fn=cmd_voice_setup)
+    s = sub.add_parser("ingest")
+    s.add_argument("names", nargs="+")
+    s.set_defaults(fn=cmd_ingest)
+    s = sub.add_parser("catalog-export")
+    s.add_argument("path")
+    s.set_defaults(fn=cmd_catalog_export)
+    s = sub.add_parser("service")
+    s.add_argument("action", choices=["install", "uninstall", "status"])
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--lan", action="store_true")
+    s.set_defaults(fn=cmd_service)
+    a = p.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

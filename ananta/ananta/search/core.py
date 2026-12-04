@@ -71,6 +71,12 @@ class Library:
     def works(self) -> list[dict]:
         return list(self._works.values())
 
+    def build_id(self) -> str | None:
+        if not hasattr(self, "_build_id"):
+            row = self.db.execute("SELECT value FROM meta WHERE key='build_id'").fetchone()
+            self._build_id = row[0] if row else None
+        return self._build_id
+
     def stats(self) -> dict:
         row = self.db.execute("SELECT value FROM meta WHERE key='stats'").fetchone()
         return json.loads(row[0]) if row else {}
@@ -292,15 +298,18 @@ class Retriever:
 
     @property
     def dense_ready(self) -> bool:
-        return self.embedder is not None and self.index is not None and self.index.exists()
+        """Dense search only with an index built for exactly this library build (chunk ids must line up)."""
+        return (self.embedder is not None and self.index is not None
+                and self.index.matches(self.lib.build_id()))
 
     def search(self, query: str, k: int = 12, per_work: int = 3, per_edition: int = 2,
-               exclude_works: set[str] | None = None, only_works: set[str] | None = None) -> list[Hit]:
+               exclude_works: set[str] | None = None, only_works: set[str] | None = None,
+               modes: tuple[str, ...] = ("bm25", "dense")) -> list[Hit]:
         rankings = []
-        bm = self.lib.bm25_chunks(query, k=60)
+        bm = self.lib.bm25_chunks(query, k=60) if "bm25" in modes else []
         rankings.append([c for c, _ in bm])
         dense_rank: list[int] = []
-        if self.dense_ready:
+        if self.dense_ready and "dense" in modes:
             try:
                 qv = self.embedder.embed_query(query)
                 dense_rank = [c for c, _ in self.index.search(qv, k=60)]

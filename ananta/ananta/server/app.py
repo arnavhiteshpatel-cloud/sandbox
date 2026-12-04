@@ -104,7 +104,7 @@ class State:
         return self.tts
 
 
-def create_app(lan: bool = False) -> FastAPI:
+def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     app = FastAPI(title="Ananta", version=VERSION, docs_url=None, redoc_url=None)
     st = State()
     app.state.ananta = st
@@ -129,11 +129,12 @@ def create_app(lan: bool = False) -> FastAPI:
         return resp
 
     @app.get("/pair")
-    def pair(token: str):
+    def pair(token: str, request: Request):
         if not secrets.compare_digest(token, st.token):
             raise HTTPException(401, "invalid token")
         r = RedirectResponse("/")
-        r.set_cookie("ananta_token", st.token, httponly=True, samesite="strict", max_age=3600 * 24 * 365)
+        r.set_cookie("ananta_token", st.token, httponly=True, samesite="strict", max_age=3600 * 24 * 365,
+                     secure=request.url.scheme == "https")
         return r
 
     # ------------------------------------------------------------------ status & settings
@@ -154,7 +155,25 @@ def create_app(lan: bool = False) -> FastAPI:
                 "llm": {"provider": st.settings.llm_provider, "model": st.settings.effective_model(), **llm_h},
                 "recommended_llm": recommended_llm(), "lan": lan,
                 "pair_url_path": f"/pair?token={st.token}" if lan else None,
+                "lan_urls": ({**lan_info, "pair_url": f"{lan_info['app_url']}/pair?token={st.token}"}
+                             if lan and lan_info else None),
                 "catalog": st.catalog.summary()}
+
+    @app.get("/api/pair-qr.svg")
+    def pair_qr(request: Request):
+        """QR code of the pairing link, for the iPhone camera. Only shown on this computer itself."""
+        if not (lan and lan_info) or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+            raise HTTPException(404)
+        try:
+            import io
+
+            import segno
+        except ImportError:
+            raise HTTPException(404, "QR support not installed")
+        buf = io.BytesIO()
+        segno.make(f"{lan_info['app_url']}/pair?token={st.token}", error="m").save(buf, kind="svg", scale=6,
+                                                                                  border=2, dark="#1d1b16")
+        return Response(buf.getvalue(), media_type="image/svg+xml")
 
     @app.get("/api/settings")
     def get_settings():

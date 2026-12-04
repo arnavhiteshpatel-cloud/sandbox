@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import time
+import uuid
 from pathlib import Path
 
 from .corpus import iter_editions, iter_passages
@@ -195,6 +196,7 @@ def build(out: Path | None = None, verbose: bool = True) -> Path:
     if verbose:
         print(f"  speaker attributions: {n_spk}", flush=True)
     db.execute("INSERT INTO meta VALUES('built_at', ?)", (time.strftime("%Y-%m-%dT%H:%M:%S"),))
+    db.execute("INSERT INTO meta VALUES('build_id', ?)", (uuid.uuid4().hex,))
     db.execute("INSERT INTO meta VALUES('stats', ?)", (json.dumps(
         {"passages": n_pass, "chunks": n_chunks, "works": len(seen_works)}),))
     db.commit()

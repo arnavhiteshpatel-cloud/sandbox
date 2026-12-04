@@ -1,0 +1,35 @@
+[project]
+name = "ananta"
+version = "0.1.0"
+description = "Ananta — a private, local-first scripture library and reflective companion grounded in Sanatana Dharma texts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Code: MIT. Texts: see each edition's meta.json (rights_class, license, attribution)." }
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27",
+  "numpy>=1.26",
+  "indic_transliteration>=2.3",
+  "fastembed>=0.4",
+  "cryptography>=42",
+  "segno>=1.6",
+]
+
+[project.optional-dependencies]
+# Speech: Apple Silicon gets MLX Whisper; everything else faster-whisper. Kokoro ONNX for natural local TTS.
+voice-mac = ["mlx-whisper>=0.4", "kokoro-onnx>=0.4", "soundfile>=0.12"]
+voice = ["faster-whisper>=1.0", "kokoro-onnx>=0.4", "soundfile>=0.12"]
+# Only needed to re-run the ingesters from the original sources
+ingest = ["beautifulsoup4>=4.12", "lxml>=5", "zstandard>=0.22"]
+
+[project.scripts]
+ananta = "ananta.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ananta*"]

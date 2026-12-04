@@ -1,0 +1,100 @@
+#!/bin/bash
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+#  Ananta — install or update on this Mac.  Double-click this file (first time: right-click › Open).
+#
+#  What it does, in order (nothing is sent anywhere except the downloads listed):
+#   1. installs "uv" (a small, free Python manager from astral.sh) into ~/.local/bin, if missing
+#   2. creates a private Python environment inside this folder (.venv) and installs Ananta's free libraries
+#   3. installs/starts Ollama (free, local AI runtime from ollama.com) if it is not already running
+#   4. installs the scripture library, builds its search index, downloads the language model chosen for this
+#      Mac's memory, and the voice models (all stored in ~/Library/Application Support/Ananta)
+#   5. makes Ananta start automatically when you log in, adds "Ananta" to your Applications, and opens it
+#  Re-running it is safe: it only updates what changed.
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+set -u
+cd "$(dirname "$0")" || exit 1
+APP_DIR="$(pwd)"
+LOG="$HOME/Library/Logs/Ananta-install.log"
+mkdir -p "$HOME/Library/Logs"
+exec > >(tee -a "$LOG") 2>&1
+
+bold() { printf "\n\033[1m%s\033[0m\n" "$*"; }
+fail() { printf "\n\033[31mSomething went wrong:\033[0m %s\nA full log is in %s\nPress Return to close." "$*" "$LOG"; read -r _; exit 1; }
+
+bold "Installing Ananta  ($(date))"
+[ "$(uname)" = "Darwin" ] || fail "This installer is for macOS."
+ARCH="$(uname -m)"
+RAM_GB=$(( $(sysctl -n hw.memsize) / 1073741824 ))
+echo "This Mac: $(sysctl -n machdep.cpu.brand_string), ${RAM_GB} GB memory, macOS $(sw_vers -productVersion)"
+if [ "$ARCH" != "arm64" ]; then
+  echo "Note: this is an Intel Mac. Ananta works, but local AI replies will be slow."
+fi
+FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
+if [ "${FREE_GB:-99}" -lt 25 ]; then
+  echo "Warning: only ${FREE_GB} GB free disk space. The language model alone needs 3–40 GB depending on the Mac."
+fi
+
+# 1. uv ────────────────────────────────────────────────────────────────────────────────────────────────────────
+UV="$(command -v uv || true)"
+[ -z "$UV" ] && [ -x "$HOME/.local/bin/uv" ] && UV="$HOME/.local/bin/uv"
+if [ -z "$UV" ]; then
+  bold "1/5  Installing uv (Python manager)…"
+  curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh || fail "could not install uv"
+  UV="$HOME/.local/bin/uv"
+else
+  bold "1/5  uv is installed."
+fi
+
+# 2. Python environment ────────────────────────────────────────────────────────────────────────────────────────
+bold "2/5  Preparing Ananta's Python environment…"
+if [ ! -x "$APP_DIR/.venv/bin/python" ]; then
+  "$UV" venv --python 3.12 "$APP_DIR/.venv" || fail "could not create the Python environment"
+fi
+PY="$APP_DIR/.venv/bin/python"
+EXTRAS="voice"
+[ "$ARCH" = "arm64" ] && EXTRAS="voice-mac"
+"$UV" pip install --python "$PY" -e "$APP_DIR[$EXTRAS]" || {
+  echo "Voice libraries could not be installed; continuing without voice (text conversation still works)."
+  "$UV" pip install --python "$PY" -e "$APP_DIR" || fail "could not install Ananta's libraries"
+}
+
+# 3. Ollama ────────────────────────────────────────────────────────────────────────────────────────────────────
+bold "3/5  Local AI runtime (Ollama)…"
+ollama_up() { curl -s --max-time 2 http://127.0.0.1:11434/api/version >/dev/null 2>&1; }
+if ! ollama_up; then
+  OLLAMA_APP=""
+  for d in "/Applications/Ollama.app" "$HOME/Applications/Ollama.app"; do [ -d "$d" ] && OLLAMA_APP="$d"; done
+  if [ -z "$OLLAMA_APP" ]; then
+    echo "Downloading Ollama (free) from ollama.com…"
+    mkdir -p "$HOME/Applications"
+    TMPZ="$(mktemp -d)/Ollama.zip"
+    curl -L --fail -o "$TMPZ" "https://ollama.com/download/Ollama-darwin.zip" || fail "could not download Ollama"
+    ditto -x -k "$TMPZ" "$HOME/Applications" || fail "could not unpack Ollama"
+    OLLAMA_APP="$HOME/Applications/Ollama.app"
+  fi
+  open -g "$OLLAMA_APP"
+  printf "Waiting for Ollama to start"
+  for _ in $(seq 1 60); do ollama_up && break; printf "."; sleep 2; done; echo
+  ollama_up || fail "Ollama did not start. Open the Ollama app once by hand, then run this installer again."
+fi
+echo "Ollama is running."
+
+# 4. Library, search index, model, voice ───────────────────────────────────────────────────────────────────────
+bold "4/5  Scripture library, search index and language model…"
+"$PY" -m ananta.cli setup || fail "setup did not finish (see messages above)"
+"$PY" -m ananta.cli voice-setup || echo "Voice models could not be prepared now; you can retry from Settings."
+
+# 5. Start at login + app icon ─────────────────────────────────────────────────────────────────────────────────
+bold "5/5  Making Ananta start automatically…"
+"$PY" -m ananta.cli service install || fail "could not register the background service"
+mkdir -p "$HOME/Applications"
+osacompile -o "$HOME/Applications/Ananta.app" -e 'open location "http://127.0.0.1:8765"' >/dev/null 2>&1 \
+  && echo "Added Ananta to ~/Applications (find it with Spotlight: “Ananta”)."
+for _ in $(seq 1 30); do curl -s --max-time 2 http://127.0.0.1:8765/api/status >/dev/null && break; sleep 1; done
+
+"$PY" -m ananta.cli doctor
+bold "Ananta is ready."
+echo "It runs privately on this Mac at http://127.0.0.1:8765 — opening it now."
+echo "Tip: in Safari choose File › Add to Dock to use it like an app."
+open "http://127.0.0.1:8765"
+printf "\nYou can close this window.\n"
