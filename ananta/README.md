@@ -22,6 +22,19 @@ computer, unless you choose to turn on the optional external model described bel
   destiny. It shows where traditions disagree. It is not a substitute for people, a teacher or professional help,
   and it puts safety first when someone is at risk.
 
+## Status: what has been tested, and what has not
+
+Ananta was built and tested in a Linux container with 4 CPU cores and no GPU. **It has not yet been run on a
+Mac or an iPhone.** In particular:
+
+- `Install Ananta.command`, the launchd service, the MLX speech backend and the Safari/iPhone pairing flow are
+  written for macOS and iOS, but none of them has been executed on Apple hardware. Expect to fix small problems
+  on the first install, and please report them.
+- The library, search, guide pipeline, quotation checker, safety screens, server and web interface were tested
+  here: by the automated test suite, by the evaluations in `eval/`, and in a browser.
+- Speed figures in `docs/AI_REPORT.md` come from this CPU-only container. An Apple Silicon Mac should be much
+  faster, but that was not measured.
+
 ## Install (Mac)
 
 1. Download this folder: on GitHub choose **Code › Download ZIP**, then unzip it. Put the folder somewhere

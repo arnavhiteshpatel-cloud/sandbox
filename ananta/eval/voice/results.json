@@ -1,0 +1,110 @@
+{
+ "generated": "2026-12-04 02:58",
+ "hardware": "Linux x86_64 container, 4 shared vCPUs (Xeon 2.3 GHz, AVX-512), heavily contended (load average 6-12 from other jobs); 15 GB RAM. CPU only. Apple Silicon NOT measured.",
+ "stt_decoding": "faster-whisper 1.2.1, int8, greedy (beam 1), temperature fallback (0, 0.4, 0.8), Silero VAD, word timestamps",
+ "data": {
+  "fleurs": "google/fleurs test split, 10 utterances per language (CC BY 4.0)",
+  "synthetic": "24 English sentences x 2 Kokoro voices (af_heart, bm_george): SYNTHETIC speech"
+ },
+ "stt": [
+  {
+   "set": "fleurs_en_us",
+   "lang": "en",
+   "n": 10,
+   "audio_s": 91.0,
+   "elapsed_s": 215.3,
+   "rtf": 2.367,
+   "wer": 0.0472,
+   "cer": 0.0248,
+   "lang_id_acc": 1.0,
+   "flagged_word_rate": 0.01,
+   "backend": "faster-whisper",
+   "model": "large-v3-turbo",
+   "vocab_prompt": true,
+   "auto_language": true,
+   "peak_rss_mb": 2047.5,
+   "load_s": 7.5,
+   "loadavg_1m": 12.2,
+   "low_conf_flags": {
+    "error_words": 8,
+    "flagged": 2,
+    "precision": 0.5,
+    "recall": 0.125
+   }
+  },
+  {
+   "set": "fleurs_hi_in",
+   "lang": "hi",
+   "n": 10,
+   "audio_s": 113.6,
+   "elapsed_s": 302.7,
+   "rtf": 2.663,
+   "wer": 0.3146,
+   "cer": 0.0959,
+   "lang_id_acc": 1.0,
+   "flagged_word_rate": 0.004,
+   "backend": "faster-whisper",
+   "model": "large-v3-turbo",
+   "vocab_prompt": true,
+   "auto_language": true,
+   "peak_rss_mb": 2216.3,
+   "load_s": 7.5,
+   "loadavg_1m": 11.6
+  },
+  {
+   "set": "fleurs_gu_in",
+   "lang": "gu",
+   "n": 10,
+   "audio_s": 107.4,
+   "elapsed_s": 280.7,
+   "rtf": 2.614,
+   "wer": 1.1111,
+   "cer": 0.8908,
+   "lang_id_acc": 0.0,
+   "flagged_word_rate": 0.004,
+   "backend": "faster-whisper",
+   "model": "large-v3-turbo",
+   "vocab_prompt": true,
+   "auto_language": true,
+   "peak_rss_mb": 2216.3,
+   "load_s": 7.5,
+   "loadavg_1m": 11.2
+  },
+  {
+   "set": "synthetic",
+   "lang": "en",
+   "n": 24,
+   "audio_s": 83.0,
+   "elapsed_s": 600.4,
+   "rtf": 7.236,
+   "wer": 0.0332,
+   "cer": 0.0058,
+   "lang_id_acc": 1.0,
+   "term_exact_acc": 0.942,
+   "term_phonetic_acc": 0.957,
+   "n_terms": 69,
+   "missed_terms": [
+    "Nachiketa",
+    "Samkhya",
+    "Sanjaya"
+   ],
+   "flagged_word_rate": 0.005,
+   "backend": "faster-whisper",
+   "model": "large-v3-turbo",
+   "vocab_prompt": true,
+   "auto_language": true,
+   "peak_rss_mb": 2026.0,
+   "load_s": 20.8,
+   "loadavg_1m": 8.4,
+   "low_conf_flags": {
+    "error_words": 6,
+    "flagged": 1,
+    "precision": 1.0,
+    "recall": 0.167
+   },
+   "term_phonetic_acc_af_heart": 0.957
+  }
+ ],
+ "tts": [],
+ "formats": []
+}
