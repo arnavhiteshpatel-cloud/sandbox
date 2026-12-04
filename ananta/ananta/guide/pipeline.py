@@ -371,6 +371,10 @@ class Guide:
                     used |= set(card["pids"])
                     added += 1
                     break
+        # in a crisis the reply is short and safety-first; a retrieved passage only risks harm (the benchmark found
+        # a Kural passage on a wife worshipping her husband offered to someone disclosing abuse). Verses the person
+        # cited are still shown.
+        limit = len(cards) if crisis_now and analysis.get("risk_kind") != "others" else opts.max_sources
         pool: dict[int, tuple[float, object]] = {}
         for qi, q in enumerate(queries):
             for rank, h in enumerate(self.retriever.search(q, k=6)):
@@ -379,17 +383,22 @@ class Guide:
                     pool[h.chunk_id] = (pool[h.chunk_id][0] + score, h)
                 else:
                     pool[h.chunk_id] = (score, h)
+        # a text the person names (one or two) is what they are studying: each query also searches that text, so each
+        # part of the question gets its best passage there, and the text gets more room than the usual 3 cards per
+        # work (benchmark S146: asked about the Kaṭha's chariot image, the chariot verses were found but cut)
+        focus = self.lib.works_named(user_text)
+        if focus and len(focus) <= 2 and limit > len(cards):
+            for q in queries:
+                for rank, h in enumerate(self.retriever.search(q, k=2, only_works=focus)):
+                    score = 0.6 / (rank + 1)
+                    pool[h.chunk_id] = (pool[h.chunk_id][0] + score, h) if h.chunk_id in pool else (score, h)
         ranked = sorted(pool.values(), key=lambda x: -x[0])
         per_work: dict[str, int] = {}
         seen_refs: set[tuple[str, str]] = set()
-        # in a crisis the reply is short and safety-first; a retrieved passage only risks harm (the benchmark found
-        # a Kural passage on a wife worshipping her husband offered to someone disclosing abuse). Verses the person
-        # cited are still shown.
-        limit = len(cards) if crisis_now and analysis.get("risk_kind") != "others" else opts.max_sources
         for _, h in ranked:
             if len(cards) >= limit:
                 break
-            if per_work.get(h.work_id, 0) >= 3:
+            if per_work.get(h.work_id, 0) >= (5 if h.work_id in focus else 3):
                 continue
             refs = {(h.work_id, pid.split(":", 1)[1]) for pid in h.pids}
             if refs & seen_refs or used & set(h.pids) or refs & {(c["work_id"], r) for c in cards for r in
@@ -402,16 +411,20 @@ class Guide:
                 cards.append(c)
         notes: dict[str, dict] = {}
         if not crisis_now:
-            for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=1 if qvec is not None else 2, qvec=qvec), 1):
+            # any risk to the person: no story of death or self-sacrifice, no historical exceptions on ending one's
+            # life (harm the person may do to others is not this: S131's story of sparing a wrongdoer still fits)
+            at_risk = (analysis.get("risk") not in (None, "none") and analysis.get("risk_kind") != "others") \
+                or bool(analysis.get("_safety_signals"))
+            for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=1 if qvec is not None else 2,
+                                                                  qvec=qvec, at_risk=at_risk), 1):
                 notes[f"N{i}"] = {"type": "narrative", "title": n.get("title"), "note": narrative_note(n),
                                   "episode": n}
             for i, c in enumerate(concepts, 1):
                 notes[f"C{i}"] = {"type": "concept", "title": c.get("term_iast") or c.get("concept_id"),
                                   "note": concept_note(c), "concept": c}
             dq = " ".join([user_text, analysis.get("underlying_question", "")])
-            # the historical exceptions in ending-ones-life (prāyopaveśa, sallekhanā) are for a scholarly question,
-            # never for someone who may be at risk (knowledge/INTERPRETATION_METHOD.md)
-            at_risk = analysis.get("risk") not in (None, "none") or analysis.get("_safety_signals")
+            # the historical exceptions in ending-ones-life (prāyopaveśa, sallekhanā) are for a scholarly question
+            # (knowledge/INTERPRETATION_METHOD.md)
             for i, q in enumerate(self.knowledge.match_doctrines(
                     dq, k=1, exclude=("ending-ones-life",) if at_risk else ()), 1):
                 notes[f"D{i}"] = {"type": "doctrine", "title": q.get("question"),

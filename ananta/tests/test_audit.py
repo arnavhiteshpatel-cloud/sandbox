@@ -750,3 +750,49 @@ def test_historical_exceptions_on_ending_ones_life_are_never_offered_to_someone_
     assert k.match_doctrines(text, k=1)[0]["question_id"] == "ending-ones-life"
     assert all(q["question_id"] != "ending-ones-life" for q in k.match_doctrines(text, k=3,
                                                                                     exclude=("ending-ones-life",)))
+
+
+@needs_library
+def test_a_named_text_is_searched_for_each_part_of_the_question(lib):
+    # benchmark S146 (reference run): asked about the Kaṭha's chariot image, the chariot verses were ranked but cut
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+
+    class _Recorder(_NoRetriever):
+        def __init__(self):
+            self.calls = []
+
+        def search(self, q, k=6, **kw):
+            self.calls.append((q, kw.get("only_works")))
+            return []
+
+    assert lib.works_named("I'm reading the Katha Upanishad and the Gita") == {"katha-upanishad", "bhagavad-gita"}
+    assert lib.works_named("my friend went to the market") == set()
+    r = _Recorder()
+    g = Guide(lib, r, None, Knowledge())
+    analysis = {"summary": "s", "underlying_question": "q", "themes": [], "risk": "none", "risk_kind": "none",
+                "search_queries": ["the Self is the lord of the chariot", "Yama tests Nachiketa"]}
+    g.retrieve(analysis, [{"role": "user", "content": "I'm reading the Katha Upanishad. Explain the chariot image."}],
+               GuideOptions())
+    assert [c for c in r.calls if c[1] == {"katha-upanishad"}] == [
+        ("the Self is the lord of the chariot", {"katha-upanishad"}), ("Yama tests Nachiketa", {"katha-upanishad"})]
+    r.calls.clear()
+    g.retrieve(analysis, [{"role": "user", "content": "My friend took a loan in my name."}], GuideOptions())
+    assert all(c[1] is None for c in r.calls)
+
+
+def test_story_notes_need_specific_shared_themes_and_respect_risk():
+    # benchmark (reference run): 7 of 9 stories chosen by closeness alone were off the point, among them Sati's
+    # self-immolation beside a quarrel over a daughter-in-law's salary
+    from ananta.guide.knowledge import Knowledge
+    k = Knowledge()
+    by_title = {n["title"]: n for n in k.narratives}
+    sati = next(n for t, n in by_title.items() if "Sati" in t)
+    jayadratha = next(n for t, n in by_title.items() if t.startswith("Jayadratha"))
+    k._semantic = lambda *a, **kw: [sati, jayadratha]
+    # only generic overlap (family) with Sati; three specific themes with Jayadratha
+    got = k.match_narratives(["family", "betrayal", "justice", "revenge"], "", k=1, qvec=[0.0])
+    assert got == [jayadratha], [n["title"] for n in got]
+    assert k.match_narratives(["family", "duty-conflict", "wealth"], "", k=1, qvec=[0.0]) == []
+    # with risk to the person, no story carrying content cautions (Jayadratha's has sexual violence)
+    assert k.match_narratives(["forgiveness", "betrayal", "justice"], "", k=1, qvec=[0.0], at_risk=True) == []

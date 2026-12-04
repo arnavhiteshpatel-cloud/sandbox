@@ -21,6 +21,12 @@ _STOP = set("the and for with that this from have has was were are his her their
             "into about would could should been being also than then there over under after before".split())
 
 
+# themes so common among the stories (and so broad) that sharing them says little about fit
+_GENERIC_THEMES = {"family", "parent-child", "duty-conflict", "compassion", "wisdom", "consequences", "courage",
+                   "leadership", "responsibility", "identity", "purpose", "humility", "devotion", "integrity",
+                   "resilience", "agency"}
+
+
 def _words(s: str) -> set[str]:
     return {w for w in _W.findall(s.lower()) if w not in _STOP}
 
@@ -126,10 +132,21 @@ class Knowledge:
                         reverse=True)
         return [items[i] for s, i in scored[:k] if s >= floor]
 
-    def match_narratives(self, themes: list[str], text: str, k: int = 2, qvec=None) -> list[dict]:
-        sem = self._semantic("N", self.narratives, [nt for _, nt in self._nw], themes, qvec, k, floor=0.835)
+    def match_narratives(self, themes: list[str], text: str, k: int = 2, qvec=None, at_risk: bool = False) \
+            -> list[dict]:
+        """Stories that fit the situation. With vectors: among the closest stories above the floor, only those that
+        share at least two specific themes with the case file (not family, duty-conflict and the like, which most
+        stories carry). In the reference system's benchmark transcripts, 7 of the 9 stories chosen by closeness alone
+        were off the point (Sati's self-immolation beside a quarrel over a daughter-in-law's salary). When any risk is
+        read, no story with content cautions or about death and self-sacrifice is offered."""
+        sem = self._semantic("N", self.narratives, [nt for _, nt in self._nw], themes, qvec, max(k, 6), floor=0.835)
         if sem is not None:
-            return sem
+            th = {t.lower() for t in themes} - _GENERIC_THEMES
+            out = [n for n in sem if len(th & {t.lower() for t in n.get("themes", [])}) >= 2]
+            if at_risk:
+                out = [n for n in out if not n.get("content_cautions") and
+                       not ({"death", "self-sacrifice"} & set(n.get("themes", [])))]
+            return out[:k]
         tw = _words(text)
         th = {t.lower() for t in themes}
         scored = []
