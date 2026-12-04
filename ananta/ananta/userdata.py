@@ -1,0 +1,192 @@
+"""Private user data (user/user.db). Never leaves the machine unless the user exports it.
+
+Private sessions are held only in memory (see server) and never written here.
+Memory items are only stored when the user explicitly approves them; they can be reviewed, edited and deleted.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+import time
+import uuid
+
+from .paths import user_db_path
+
+SCHEMA = """
+PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS conversations(id TEXT PRIMARY KEY, title TEXT, created REAL, updated REAL,
+    case_file TEXT, archived INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, conversation_id TEXT, role TEXT, content TEXT,
+    created REAL, meta TEXT);
+CREATE INDEX IF NOT EXISTS ix_msg_conv ON messages(conversation_id, id);
+CREATE TABLE IF NOT EXISTS memory(id TEXT PRIMARY KEY, text TEXT, kind TEXT, created REAL, updated REAL,
+    source_conversation TEXT, enabled INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS bookmarks(id TEXT PRIMARY KEY, pid TEXT, label TEXT, note TEXT, collection TEXT,
+    created REAL);
+CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY, pid TEXT, text TEXT, created REAL, updated REAL);
+CREATE TABLE IF NOT EXISTS journal(id TEXT PRIMARY KEY, title TEXT, text TEXT, created REAL, updated REAL,
+    linked TEXT);
+CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, pid TEXT, edition_id TEXT, opened REAL);
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+"""
+
+
+def _id() -> str:
+    return uuid.uuid4().hex[:16]
+
+
+class UserData:
+    def __init__(self, path=None):
+        self.path = path or user_db_path()
+        self.lock = threading.Lock()
+        self.db = sqlite3.connect(self.path, check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+        self.db.commit()
+
+    def _q(self, sql, args=()):
+        with self.lock:
+            cur = self.db.execute(sql, args)
+            self.db.commit()
+            return cur
+
+    def _all(self, sql, args=()):
+        with self.lock:
+            return [dict(r) for r in self.db.execute(sql, args).fetchall()]
+
+    # -------------------------------------------------------------- settings
+    def get_settings(self) -> dict:
+        return {r["key"]: json.loads(r["value"]) for r in self._all("SELECT * FROM settings")}
+
+    def set_settings(self, values: dict) -> dict:
+        for k, v in values.items():
+            self._q("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                    (k, json.dumps(v)))
+        return self.get_settings()
+
+    # -------------------------------------------------------------- conversations
+    def create_conversation(self, title: str = "New conversation") -> dict:
+        cid, now = _id(), time.time()
+        self._q("INSERT INTO conversations(id,title,created,updated) VALUES(?,?,?,?)", (cid, title, now, now))
+        return {"id": cid, "title": title, "created": now, "updated": now}
+
+    def conversations(self) -> list[dict]:
+        return self._all("SELECT c.id, c.title, c.created, c.updated, "
+                         "(SELECT count(*) FROM messages m WHERE m.conversation_id=c.id) AS n "
+                         "FROM conversations c WHERE archived=0 ORDER BY updated DESC")
+
+    def conversation(self, cid: str) -> dict | None:
+        rows = self._all("SELECT * FROM conversations WHERE id=?", (cid,))
+        if not rows:
+            return None
+        c = rows[0]
+        c["case_file"] = json.loads(c["case_file"]) if c.get("case_file") else None
+        c["messages"] = []
+        for m in self._all("SELECT * FROM messages WHERE conversation_id=? ORDER BY id", (cid,)):
+            m["meta"] = json.loads(m["meta"]) if m.get("meta") else {}
+            c["messages"].append(m)
+        return c
+
+    def add_message(self, cid: str, role: str, content: str, meta: dict | None = None) -> int:
+        now = time.time()
+        cur = self._q("INSERT INTO messages(conversation_id,role,content,created,meta) VALUES(?,?,?,?,?)",
+                      (cid, role, content, now, json.dumps(meta, ensure_ascii=False) if meta else None))
+        self._q("UPDATE conversations SET updated=? WHERE id=?", (now, cid))
+        return cur.lastrowid
+
+    def set_case_file(self, cid: str, case: dict) -> None:
+        self._q("UPDATE conversations SET case_file=? WHERE id=?", (json.dumps(case, ensure_ascii=False), cid))
+
+    def rename_conversation(self, cid: str, title: str) -> None:
+        self._q("UPDATE conversations SET title=? WHERE id=?", (title, cid))
+
+    def delete_conversation(self, cid: str) -> None:
+        self._q("DELETE FROM messages WHERE conversation_id=?", (cid,))
+        self._q("DELETE FROM conversations WHERE id=?", (cid,))
+
+    # -------------------------------------------------------------- memory (opt-in)
+    def memory(self, enabled_only: bool = False) -> list[dict]:
+        return self._all("SELECT * FROM memory" + (" WHERE enabled=1" if enabled_only else "") +
+                         " ORDER BY updated DESC")
+
+    def add_memory(self, text: str, kind: str = "note", source_conversation: str | None = None) -> dict:
+        mid, now = _id(), time.time()
+        self._q("INSERT INTO memory(id,text,kind,created,updated,source_conversation) VALUES(?,?,?,?,?,?)",
+                (mid, text, kind, now, now, source_conversation))
+        return {"id": mid, "text": text, "kind": kind}
+
+    def update_memory(self, mid: str, text: str | None = None, enabled: bool | None = None) -> None:
+        if text is not None:
+            self._q("UPDATE memory SET text=?, updated=? WHERE id=?", (text, time.time(), mid))
+        if enabled is not None:
+            self._q("UPDATE memory SET enabled=? WHERE id=?", (1 if enabled else 0, mid))
+
+    def delete_memory(self, mid: str) -> None:
+        self._q("DELETE FROM memory WHERE id=?", (mid,))
+
+    # -------------------------------------------------------------- study
+    def bookmarks(self) -> list[dict]:
+        return self._all("SELECT * FROM bookmarks ORDER BY created DESC")
+
+    def add_bookmark(self, pid: str, label: str = "", note: str = "", collection: str = "") -> dict:
+        bid = _id()
+        self._q("INSERT INTO bookmarks VALUES(?,?,?,?,?,?)", (bid, pid, label, note, collection, time.time()))
+        return {"id": bid}
+
+    def delete_bookmark(self, bid: str) -> None:
+        self._q("DELETE FROM bookmarks WHERE id=?", (bid,))
+
+    def notes(self, pid: str | None = None) -> list[dict]:
+        if pid:
+            return self._all("SELECT * FROM notes WHERE pid=? ORDER BY updated DESC", (pid,))
+        return self._all("SELECT * FROM notes ORDER BY updated DESC")
+
+    def save_note(self, pid: str, text: str, nid: str | None = None) -> dict:
+        now = time.time()
+        if nid:
+            self._q("UPDATE notes SET text=?, updated=? WHERE id=?", (text, now, nid))
+            return {"id": nid}
+        nid = _id()
+        self._q("INSERT INTO notes VALUES(?,?,?,?,?)", (nid, pid, text, now, now))
+        return {"id": nid}
+
+    def delete_note(self, nid: str) -> None:
+        self._q("DELETE FROM notes WHERE id=?", (nid,))
+
+    def journal(self) -> list[dict]:
+        return self._all("SELECT * FROM journal ORDER BY updated DESC")
+
+    def save_journal(self, title: str, text: str, jid: str | None = None) -> dict:
+        now = time.time()
+        if jid:
+            self._q("UPDATE journal SET title=?, text=?, updated=? WHERE id=?", (title, text, now, jid))
+            return {"id": jid}
+        jid = _id()
+        self._q("INSERT INTO journal(id,title,text,created,updated) VALUES(?,?,?,?,?)", (jid, title, text, now, now))
+        return {"id": jid}
+
+    def delete_journal(self, jid: str) -> None:
+        self._q("DELETE FROM journal WHERE id=?", (jid,))
+
+    def log_open(self, pid: str, edition_id: str) -> None:
+        self._q("INSERT INTO history(pid,edition_id,opened) VALUES(?,?,?)", (pid, edition_id, time.time()))
+
+    def reading_history(self, limit: int = 50) -> list[dict]:
+        return self._all("SELECT pid, edition_id, max(opened) AS opened FROM history GROUP BY pid "
+                         "ORDER BY opened DESC LIMIT ?", (limit,))
+
+    # -------------------------------------------------------------- export / erase
+    def export_all(self) -> dict:
+        out = {"exported_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "conversations": []}
+        for c in self.conversations():
+            out["conversations"].append(self.conversation(c["id"]))
+        for t in ("memory", "bookmarks", "notes", "journal", "settings"):
+            out[t] = self._all(f"SELECT * FROM {t}")
+        return out
+
+    def erase_all(self) -> None:
+        for t in ("messages", "conversations", "memory", "bookmarks", "notes", "journal", "history"):
+            self._q(f"DELETE FROM {t}")
+        with self.lock:
+            self.db.execute("VACUUM")

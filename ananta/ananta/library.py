@@ -1,0 +1,217 @@
+"""Build and open the scripture library database (library.db).
+
+Tables
+  works(work_id, title, category, tradition, lang, parent_work_id, json)
+  editions(edition_id, work_id, title, lang, kind, author, rights_class, license, attribution,
+           ref_system, commentary_on, source_id, source_url, completeness, validated, retrieval, json)
+  passages(id, pid, edition_id, work_id, ref, ref_label, path, seq, kind, lang, script, text,
+           translit, extra)
+  chunks(id, edition_id, work_id, first_seq, last_seq, pids, text, words, lang)  -- retrieval units
+  fts_chunks    FTS5 over chunks.text (porter, unicode61, diacritics removed) — BM25 ranking
+  fts_passages  FTS5 over passages.text/ref_label — library search in any Latin-script text
+  fts_indic     FTS5 trigram over folded, space-free keys of Indic/Sanskrit passages (+ DCS lemmas)
+  refs          (work_id, ref, alt_system, passage id) — alternative citation forms
+
+The builder is incremental-friendly: `build()` rebuilds everything from corpus/ in a temporary file and
+atomically swaps it in, so the running app keeps working during a rebuild.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+from .corpus import iter_editions, iter_passages
+from .paths import REPO_ROOT, library_db_path
+from .textutil import fold_nospace, word_count
+
+SCHEMA = """
+PRAGMA journal_mode=OFF;
+PRAGMA synchronous=OFF;
+CREATE TABLE works(work_id TEXT PRIMARY KEY, title TEXT, category TEXT, tradition TEXT, lang TEXT,
+                   parent_work_id TEXT, json TEXT);
+CREATE TABLE editions(edition_id TEXT PRIMARY KEY, work_id TEXT, title TEXT, lang TEXT, kind TEXT,
+                      author TEXT, rights_class TEXT, license TEXT, attribution TEXT, ref_system TEXT,
+                      commentary_on TEXT, source_id TEXT, source_url TEXT, completeness TEXT,
+                      validated INTEGER, retrieval TEXT, n_passages INTEGER, json TEXT);
+CREATE TABLE passages(id INTEGER PRIMARY KEY, pid TEXT UNIQUE, edition_id TEXT, work_id TEXT, ref TEXT,
+                      ref_label TEXT, path TEXT, seq INTEGER, kind TEXT, lang TEXT, script TEXT,
+                      text TEXT, translit TEXT, extra TEXT);
+CREATE TABLE chunks(id INTEGER PRIMARY KEY, edition_id TEXT, work_id TEXT, first_seq INTEGER,
+                    last_seq INTEGER, pids TEXT, text TEXT, words INTEGER, lang TEXT);
+CREATE TABLE refs(work_id TEXT, ref TEXT, system TEXT, passage_id INTEGER);
+CREATE VIRTUAL TABLE fts_chunks USING fts5(text, content='chunks', content_rowid='id',
+                      tokenize='porter unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE fts_passages USING fts5(text, ref_label, content='passages', content_rowid='id',
+                      tokenize='unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE fts_indic USING fts5(key, tokenize='trigram', detail='none');
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+"""
+
+INDEXES = """
+CREATE INDEX ix_p_ed_seq ON passages(edition_id, seq);
+CREATE INDEX ix_p_work_ref ON passages(work_id, ref);
+CREATE INDEX ix_c_ed ON chunks(edition_id, first_seq);
+CREATE INDEX ix_e_work ON editions(work_id);
+CREATE INDEX ix_refs ON refs(work_id, ref);
+"""
+
+CHUNK_WORDS = 170          # target retrieval-unit size for modern-language prose/verse
+CHUNK_MAX_WORDS = 320      # long passages are split into windows of about this size
+CHUNK_LANGS = {"en", "hi", "gu", "mr", "ta", "bn", "te", "kn", "ml", "awa"}   # embedded / BM25-ranked
+INDIC_KEY_LANGS = {"sa", "hi", "awa", "gu", "mr", "ta", "bn", "te", "kn", "ml", "pi"}
+
+
+def _load_catalog() -> dict[str, dict]:
+    works: dict[str, dict] = {}
+    for f in sorted((REPO_ROOT / "catalog" / "works").glob("*.jsonl")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                w = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            wid = w.get("work_id")
+            if wid and wid not in works:
+                works[wid] = w
+    return works
+
+
+def _retrieval_scope(meta: dict) -> str:
+    """'conversation' editions feed guidance retrieval; 'study' editions are library/search only."""
+    notes = meta.get("notes") or ""
+    if "retrieval=study" in notes:
+        return "study"
+    if meta.get("kind") in ("summary", "word-meanings"):
+        return "study"
+    return "conversation"
+
+
+def _chunks_for(rows: list[dict]):
+    """Group consecutive passages of one edition into retrieval chunks (same section, ~CHUNK_WORDS)."""
+    cur: list[dict] = []
+    cur_words = 0
+
+    def section(r):
+        p = r["path"]
+        return tuple(p[:-1]) if len(p) > 1 else tuple(p)
+
+    def flush():
+        nonlocal cur, cur_words
+        if cur:
+            yield cur
+        cur, cur_words = [], 0
+
+    for r in rows:
+        if r["kind"] in ("note", "heading", "colophon", "summary"):
+            continue
+        wc = word_count(r["text"])
+        if wc > CHUNK_MAX_WORDS:
+            yield from flush()
+            words = r["text"].split()
+            step = CHUNK_MAX_WORDS - 40
+            for i in range(0, len(words), step):
+                piece = dict(r)
+                piece["text"] = " ".join(words[i:i + CHUNK_MAX_WORDS])
+                yield [piece]
+            continue
+        if cur and (section(r) != section(cur[-1]) or cur_words + wc > CHUNK_WORDS):
+            yield from flush()
+        cur.append(r)
+        cur_words += wc
+    yield from flush()
+
+
+def build(out: Path | None = None, verbose: bool = True) -> Path:
+    out = out or library_db_path()
+    tmp = out.with_suffix(".building.db")
+    tmp.unlink(missing_ok=True)
+    db = sqlite3.connect(tmp)
+    db.executescript(SCHEMA)
+    catalog = _load_catalog()
+    t0 = time.time()
+    seen_works: dict[str, dict] = {}
+    n_pass = n_chunks = 0
+    for meta, path in iter_editions():
+        eid = meta["edition_id"]
+        wid = meta["work_id"]
+        scope = _retrieval_scope(meta)
+        rows = list(iter_passages(path))
+        db.execute("INSERT INTO editions VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            eid, wid, meta.get("title"), meta.get("lang"), meta.get("kind"), meta.get("author"),
+            meta.get("rights_class"), meta.get("license"), meta.get("attribution"), meta.get("ref_system"),
+            meta.get("commentary_on"), meta.get("source_id"), meta.get("source_url"), meta.get("completeness"),
+            1 if meta.get("validated") else 0, scope, len(rows), json.dumps(meta, ensure_ascii=False)))
+        if wid not in seen_works:
+            seen_works[wid] = {"title_hint": meta.get("title"), "lang": meta.get("lang")}
+        pid_to_id = {}
+        for r in rows:
+            cur = db.execute(
+                "INSERT INTO passages(pid,edition_id,work_id,ref,ref_label,path,seq,kind,lang,script,text,translit,extra)"
+                " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (r["pid"], eid, wid, r["ref"], r.get("ref_label"), json.dumps(r.get("path", []), ensure_ascii=False),
+                 r["seq"], r["kind"], r.get("lang"), r.get("script"), r["text"], r.get("translit"),
+                 json.dumps(r["extra"], ensure_ascii=False) if r.get("extra") else None))
+            rid = cur.lastrowid
+            pid_to_id[r["pid"]] = rid
+            n_pass += 1
+            alt = (r.get("extra") or {}).get("alt_refs") or {}
+            for system, aref in alt.items():
+                if aref:
+                    db.execute("INSERT INTO refs VALUES(?,?,?,?)", (wid, aref, system, rid))
+            lang = r.get("lang") or ""
+            if lang in INDIC_KEY_LANGS or (r.get("script") not in (None, "Latn")):
+                key = fold_nospace(r.get("translit") or r["text"])
+                lem = (r.get("extra") or {}).get("lemmas")
+                if lem:
+                    key += " " + " ".join(fold_nospace(x) for x in lem.split())
+                db.execute("INSERT INTO fts_indic(rowid, key) VALUES(?,?)", (rid, key))
+        if meta.get("lang") in CHUNK_LANGS and meta.get("kind") not in ("word-meanings",):
+            for grp in _chunks_for(rows):
+                text = "\n".join(g["text"] for g in grp)
+                db.execute("INSERT INTO chunks(edition_id,work_id,first_seq,last_seq,pids,text,words,lang)"
+                           " VALUES(?,?,?,?,?,?,?,?)",
+                           (eid, wid, grp[0]["seq"], grp[-1]["seq"], json.dumps([g["pid"] for g in grp]),
+                            text, word_count(text), meta.get("lang")))
+                n_chunks += 1
+        if verbose:
+            print(f"  {eid}: {len(rows)} passages", flush=True)
+    # works: catalog entries for works present in the corpus, plus minimal records for the rest
+    for wid, hint in seen_works.items():
+        w = catalog.get(wid, {})
+        title = w.get("title") or hint["title_hint"].split(" — ")[0]
+        db.execute("INSERT INTO works VALUES(?,?,?,?,?,?,?)",
+                   (wid, title, w.get("category"), w.get("tradition"), w.get("original_language"),
+                    w.get("parent_work_id"), json.dumps(w, ensure_ascii=False) if w else None))
+    db.execute("INSERT INTO fts_chunks(fts_chunks) VALUES('rebuild')")
+    db.execute("INSERT INTO fts_passages(fts_passages) VALUES('rebuild')")
+    db.executescript(INDEXES)
+    db.execute("INSERT INTO meta VALUES('built_at', ?)", (time.strftime("%Y-%m-%dT%H:%M:%S"),))
+    db.execute("INSERT INTO meta VALUES('stats', ?)", (json.dumps(
+        {"passages": n_pass, "chunks": n_chunks, "works": len(seen_works)}),))
+    db.commit()
+    db.execute("INSERT INTO fts_chunks(fts_chunks) VALUES('optimize')")
+    db.execute("INSERT INTO fts_passages(fts_passages) VALUES('optimize')")
+    db.execute("INSERT INTO fts_indic(fts_indic) VALUES('optimize')")
+    db.commit()
+    db.execute("VACUUM")
+    db.close()
+    tmp.replace(out)
+    if verbose:
+        print(f"built {out} in {time.time() - t0:.0f}s: {n_pass} passages, {n_chunks} chunks, "
+              f"{len(seen_works)} works", flush=True)
+    return out
+
+
+def connect(path: Path | None = None) -> sqlite3.Connection:
+    p = path or library_db_path()
+    db = sqlite3.connect(f"file:{p}?mode=ro", uri=True, check_same_thread=False)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,2140 @@
+[
+  {
+    "source_id": "gretil",
+    "name": "GRETIL - Goettingen Register of Electronic Texts in Indian Languages",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil.html",
+    "operator": "SUB Goettingen (Niedersaechsische Staats- und Universitaetsbibliothek Goettingen); now also published via Text+ / TextGrid Repository",
+    "content_scope": "Largest free Sanskrit e-text register: ~798 Sanskrit TEI files (Veda, Brahmanas, Upanisads, epics incl. BORI-based Mahabharata/Gita, Puranas, Agama/Tantra, sastra, kavya) plus Pali, Prakrit, Hindi, Marathi, Tamil, Malayalam, Old Javanese, Tibetan. Sanskrit cumulative zip ~296 MB.",
+    "formats": [
+      "tei",
+      "html",
+      "txt",
+      "zip"
+    ],
+    "access_methods": [
+      "bulk zip at https://gretil.sub.uni-goettingen.de/gretil/1_sanskr.zip (application/zip, 295,862,698 bytes, Last-Modified 2020-09-15; also 4_drav.zip, 3_nia.zip etc.)",
+      "per-file TEI at https://gretil.sub.uni-goettingen.de/gretil/corpustei/<file>.xml with html/plaintext transformations",
+      "TextGrid Repository collections (PID hdl:21.11113/48v3v.7) https://www.textgridrep.org/browse/48v3v.7",
+      "git mirrors: https://github.com/sanskrit/GRETIL-mirror (old unicode files, snapshot 2023) and https://github.com/ambuda-project/gretil (TEI with fixes)"
+    ],
+    "license": "TEI files: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (stated in each <licence> element). Legacy html/txt files: 'FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.'",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "rights_holder": "Individual contributors/input projects per file (named in TEI header); GRETIL as distributor. Some underlying editions have their own claims (e.g. BORI for Mahabharata e-text).",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "no",
+    "derivatives": "Allowed under CC BY-NC-SA 4.0 (share-alike, non-commercial); legacy files: terms of the original source file apply",
+    "ml_restrictions": "No explicit AI/ML clause; NC term applies to any use, so no commercial models; SA may attach to derived datasets",
+    "attribution_required": "'<Title>, input by <contributor> (per TEI header), GRETIL, SUB Goettingen, CC BY-NC-SA 4.0, https://gretil.sub.uni-goettingen.de/'",
+    "robots_txt": "Fetched 2026-12-04: https://gretil.sub.uni-goettingen.de/robots.txt returns 404 (no robots rules).",
+    "rate_limit_guidance": "No published limit. Prefer the single cumulative zip over per-file crawling; if per-file, sequential with >=1-2 s delay.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 1,
+    "notes": "Every TEI header also says the e-text 'was provided to GRETIL in good faith that no copyright rights have been infringed' and offers takedown - i.e. GRETIL does not warrant rights. gretinfobk.htm: 'the archived files are intended for reference purposes only'. Some files were sourced from sanskritdocuments.org (e.g. Samaveda input by Anshuman Pandey) or TITUS - check per-file headers and keep provenance. The bulk zip predates the TEI conversion (2020); fetch TEI files for current licence statements. Treat as the backbone of the personal-use Sanskrit layer.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://gretil.sub.uni-goettingen.de/gretil.html",
+      "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_Rgveda-edAufrecht.xml",
+      "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-comm.xml",
+      "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhgce__u.htm",
+      "https://gretil.sub.uni-goettingen.de/gretinfobk.htm",
+      "https://www.textgridrep.org/browse/48v3v.7?lang=en",
+      "https://gretil.sub.uni-goettingen.de/robots.txt"
+    ]
+  },
+  {
+    "source_id": "dcs-hellwig",
+    "name": "Digital Corpus of Sanskrit (DCS) - data repository",
+    "url": "https://github.com/OliverHellwig/sanskrit",
+    "operator": "Oliver Hellwig (University of Zurich / DCS project)",
+    "content_scope": "Lemmatised and morphologically tagged Sanskrit corpus: dcs/data/conllu (~744,757 lines, ~5.46M words, 23k+ chapter files, Vedic Treebank), Rigveda/AVS analyses, lookup dictionary and word senses; corpus/ (reformatted GRETIL plain texts + Vedic Prose Corpus, lemmatised JSON); texts/; translations/ (see separate entry).",
+    "formats": [
+      "conllu",
+      "csv",
+      "json",
+      "txt"
+    ],
+    "access_methods": [
+      "git repo https://github.com/OliverHellwig/sanskrit (last commit seen 2026-08-24)",
+      "DB dump (Nov 2018) on Google Drive linked from dcs/data/readme.md"
+    ],
+    "license": "dcs/data/**: 'licensed under the Creative Common BY 4.0 (CC BY 4.0) license' (dcs/data/readme.md, conllu/readme.md). corpus/GRETIL readme also states CC BY 4.0. No top-level LICENSE file.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_holder": "Oliver Hellwig (DCS annotations); underlying texts from various editions/contributors",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "yes",
+    "derivatives": "Allowed with attribution (CC BY 4.0) for dcs/data; see notes for corpus/GRETIL",
+    "ml_restrictions": "None stated for dcs/data",
+    "attribution_required": "'Oliver Hellwig: Digital Corpus of Sanskrit (DCS). 2010-2024. CC BY 4.0. https://github.com/OliverHellwig/sanskrit'",
+    "robots_txt": "Not applicable (GitHub git clone via anonymous read; no web crawling).",
+    "rate_limit_guidance": "Use a single shallow git clone; do not hit raw.githubusercontent per file.",
+    "requires_login": false,
+    "recommended_rights_class": "redistributable",
+    "priority": 1,
+    "notes": "Class applies to dcs/data/** only (annotation layer, CC BY 4.0). corpus/GRETIL/ is a reformatting of GRETIL plain texts, which GRETIL distributes under CC BY-NC-SA 4.0: the CC BY 4.0 statement on that folder may exceed what upstream allows - store it in the personal-use bucket. translations/ has no licence statement and mixes PD and in-copyright works (see dcs-translations-folder). Excellent for lemmatised search, morphology-aware retrieval and Vedic alignment.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/OliverHellwig/sanskrit/blob/master/dcs/data/readme.md",
+      "https://github.com/OliverHellwig/sanskrit/blob/master/dcs/data/conllu/readme.md",
+      "https://github.com/OliverHellwig/sanskrit/blob/master/corpus/GRETIL/readme.md",
+      "https://github.com/OliverHellwig/sanskrit"
+    ]
+  },
+  {
+    "source_id": "dcs-translations-folder",
+    "name": "DCS repository translations/ folder (sentence-aligned English translations)",
+    "url": "https://github.com/OliverHellwig/sanskrit/tree/master/translations",
+    "operator": "Oliver Hellwig (compiler)",
+    "content_scope": "English translations re-numbered to DCS sentence IDs: Griffith (RV, AVS, VS), Oldenberg (Grhyasutras), Eggeling (Satapatha Brahmana), Cowell (Harshacarita), Gonda (Rgvidhana), Olivelle (Upanisads, Gautama DhS), Jamison & Brereton (Rigveda CSV).",
+    "formats": [
+      "txt",
+      "csv"
+    ],
+    "access_methods": [
+      "git repo https://github.com/OliverHellwig/sanskrit (translations/)"
+    ],
+    "license": "No licence stated for this folder (readme only describes preparation). Copyright follows each translation.",
+    "license_url": "",
+    "rights_holder": "Per translation: Griffith/Oldenberg/Eggeling/Cowell (public domain); Gonda (1951, in copyright, Brill/heirs - unclear); Olivelle (Oxford University Press, in copyright); Jamison & Brereton (Oxford University Press 2014, in copyright)",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "Only for the public-domain translations",
+    "ml_restrictions": "Do not use the in-copyright translations for any ML use",
+    "attribution_required": "Name translator and original edition for PD files",
+    "robots_txt": "Not applicable (git).",
+    "rate_limit_guidance": "git clone only.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 3,
+    "notes": "Ingest only the PD files (RV/AVS/VS-Griffith, *-Oldenberg, SB-Eggeling, Harshacarita-Cowell) - and better, from their PD primary sources. Exclude AU-Olivelle, ChUp-Olivelle, SvetUp-Olivelle, GautDhS-Olivelle, 'RV-Jamison, Brereton.csv' and Rgvidhana-Gonda (mark do-not-ingest at file level).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/OliverHellwig/sanskrit/blob/master/translations/readme.md",
+      "https://github.com/OliverHellwig/sanskrit/tree/master/translations"
+    ]
+  },
+  {
+    "source_id": "sarit",
+    "name": "SARIT - Search and Retrieval of Indic Texts (TEI corpus)",
+    "url": "https://sarit.indology.info/",
+    "operator": "SARIT project (Dominik Wujastyk et al.); site now served from wujastyk.github.io/SARIT-corpus",
+    "content_scope": "~89 carefully encoded TEI P5 Sanskrit texts (sastra, darsana, ayurveda, yoga, kavya, Puranas e.g. Brahmapurana), with full bibliographic headers; search interface over SARIT + GRETIL TEI.",
+    "formats": [
+      "tei"
+    ],
+    "access_methods": [
+      "git repo https://github.com/wujastyk/SARIT-corpus (active, last commit 2026-11-19)",
+      "git repo https://github.com/sarit/SARIT-corpus (older, last commit 2024-05-25)",
+      "browser search at https://sarit.indology.info/ (client-side)"
+    ],
+    "license": "Per-file TEI <availability>: mostly CC BY-SA 4.0 (most files), some CC BY-SA 3.0 Unported, one MIT (Dhaval Patel). Copyright holders vary (SARIT, DPRC Manipal, AVP Research Foundation, individual scholars).",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "rights_holder": "SARIT and/or named contributors per file",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "yes",
+    "derivatives": "Allowed; share-alike (CC BY-SA) obligations on adapted text",
+    "ml_restrictions": "None stated",
+    "attribution_required": "'<Title> (<edition>), TEI by <encoder>, SARIT, CC BY-SA <ver>' per teiHeader",
+    "robots_txt": "sarit.indology.info redirects to wujastyk.github.io/SARIT-corpus; robots.txt 404 there. Corpus obtained via git, not crawling.",
+    "rate_limit_guidance": "git clone; no crawling needed.",
+    "requires_login": false,
+    "recommended_rights_class": "redistributable",
+    "priority": 1,
+    "notes": "Per-file licence must be carried into chunk metadata; keep the 4 CC BY-SA 3.0 files flagged. Note wujastyk/SARIT-corpus also bundles GRETIL TEI files for search ('see each text's header for its licence') - those keep GRETIL's NC-SA licence; do not mix them into the redistributable bucket.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://sarit.indology.info/",
+      "https://wujastyk.github.io/SARIT-corpus/about.html",
+      "https://github.com/wujastyk/SARIT-corpus",
+      "https://github.com/sarit/SARIT-corpus"
+    ]
+  },
+  {
+    "source_id": "muktabodha",
+    "name": "Muktabodha Digital Library (e-text library, IFP transcripts, Gokarna Vedic MSS)",
+    "url": "https://muktabodha-digital-library.org/",
+    "operator": "Muktabodha Indological Research Institute (USA/India)",
+    "content_scope": "570+ searchable Sanskrit e-texts (Kashmir Saiva, Saiva Siddhanta, Virasaiva, Pancaratra, Srividya, Sakta, Natha, yoga; many edited from MSS under Mark Dyczkowski), 75 KSTS volumes; ~2,000 IFP paper transcripts (images, 1,100+ PDFs); Gokarna Vedic manuscript images.",
+    "formats": [
+      "txt",
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "per-item web interface at https://muktabodha-digital-library.org (entry gated by Cloudflare Turnstile 'Enter Library')",
+      "legacy interface https://muktalib7.com/DL_CATALOG_ROOT/digital_library.htm (IFP/Gokarna)",
+      "data repo https://github.com/muktabodha-v2/muktalib-v2-data is linked but was NOT publicly readable on 2026-12-04 (anonymous clone asked for credentials)"
+    ],
+    "license": "E-Text Library: Creative Commons BY-NC 4.0 ('The work may be shared and adapted. The work may not be used for commercial purposes'). IFP Paper Transcripts: (c)2023 IFP/Muktabodha, All Rights Reserved. Gokarna Vedic Manuscripts: (c)2014 Muktabodha, All Rights Reserved; 'viewed only online or downloaded for private study'. Main-site T&C: 'This website is intended solely for personal use' and prohibits screen scraping.",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0",
+    "rights_holder": "Muktabodha Indological Research Institute; IFP for joint-venture texts",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "no",
+    "derivatives": "E-texts: allowed non-commercially with credit (CC BY-NC); IFP/Gokarna: no",
+    "ml_restrictions": "Explicit: 'The non-commercial terms above also apply to training AI or machine-learning models on E-Text material. Such training, and any use of the resulting models, must be non-commercial unless authorized ... in writing.'",
+    "attribution_required": "'Muktabodha Indological Research Institute, Muktabodha Digital Library, <title>, data version <date downloaded / Data updated date>, CC BY-NC 4.0' (+ IFP credit for joint texts). Versioning statement is requested.",
+    "robots_txt": "muktabodha.org/robots.txt and muktalib7.com/robots.txt: 'User-agent: * Crawl-delay: 30'. muktabodha-digital-library.org/robots.txt redirects to the welcome page (no robots file).",
+    "rate_limit_guidance": "Crawl-delay 30 s on main and legacy hosts. Main-site T&C forbid 'use of any automated system or software to extract any information ... (\"screen scraping\")' - do NOT automate; acquire e-texts manually or ask info@muktabodha.org for a data export.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 3,
+    "notes": "Licence is favourable (CC BY-NC) but there is no sanctioned bulk route today: library entry is behind a human-verification (Turnstile) step - do not bypass. Plan: email Muktabodha asking for access to muktalib-v2-data (GitHub) for personal non-commercial indexing. Exclude IFP transcripts and Gokarna PDFs from ingestion (all rights reserved). A Feb-2026 third-party aggregate (searchable-sanskrit-library.org) copies 499 CC-licensed Muktabodha e-texts - prefer the original.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://muktabodha-digital-library.org/about",
+      "https://muktabodha-digital-library.org/",
+      "https://muktabodha.org/terms-and-conditions/",
+      "https://muktabodha.org/digital-library/",
+      "https://www.muktabodha.org/robots.txt",
+      "https://muktalib7.com/robots.txt"
+    ]
+  },
+  {
+    "source_id": "iitk-heritage-gita-supersite",
+    "name": "Heritage IITKanpur / Heritage Scripture Server (successor of IIT Kanpur Gita Supersite, Valmiki Ramayana, Ramcharitmanas, Sankara and Upanishad sites)",
+    "url": "https://heritage.iitk.ac.in/",
+    "operator": "Heritage Scripture Server (HSS), IIT Kanpur",
+    "content_scope": "Bhagavad Gita with ~15 classical Sanskrit commentaries and modern Hindi/English translations; Brahma Sutra, Yoga Sutra, Ashtavakra/Avadhuta/Kapila/Rama/Sruti/Uddhava/Vibhishana Gitas; Valmiki Ramayana (VRAM) with word meanings and English translation; Ramcharitmanas (RCM); works of Sankara; Upanisads; recitations. Old hosts gitasupersite.iitk.ac.in and valmiki.iitk.ac.in now redirect here.",
+    "formats": [
+      "html",
+      "json",
+      "mp3"
+    ],
+    "access_methods": [
+      "per-page html (SPA)",
+      "API https://heritage.iitk.ac.in/api/ (docs /api/docs/) - requires an API key obtained by application accepting HCAL (not done; registration not performed)",
+      "licence text served at https://heritage.iitk.ac.in/api/v1/license/"
+    ],
+    "license": "Heritage Content Access Licence (HCAL) v1.2 (issued 2026-11-13) + Terms of Use (Nov 2026). Tier A (moolam, mechanical transliterations, pre-modern Sanskrit commentaries): 'nobody's permission is needed'. Tier B (platform AI drafts, community work): non-commercial with attribution, no ML use without written agreement. Tier C (modern translations/commentaries): 'The Platform therefore gives no permission to use these works, for any purpose.'",
+    "license_url": "https://heritage.iitk.ac.in/license",
+    "rights_holder": "Tier A: public domain; Tier B: HSS IIT Kanpur; Tier C: individual translators/publishers (e.g. Gita Press, Chinmaya Mission, Advaita Ashrama, Ramakrishna Math, DLS, IITK-commissioned translators)",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "Tier A free; Tier B NC with attribution; Tier C none",
+    "ml_restrictions": "ToU prohibits: 'Use copyrighted or platform-made content to train AI or machine learning models without written permission'. HCAL Art.5 forbids Tier B as 'training, fine-tuning, evaluation or prompt data for a machine-learning model without a written agreement'. robots.txt disallows GPTBot, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended etc.",
+    "attribution_required": "Tier B: author/label, source work, 'Heritage Scripture Server (heritage.iitk.ac.in)', and a link to https://heritage.iitk.ac.in/license. Tier A: welcome but not required.",
+    "robots_txt": "Fetched: 'User-agent: * Allow: / ... Disallow: /wiki/'; explicit 'Disallow: /' for GPTBot, Google-Extended, Applebot-Extended, ClaudeBot, anthropic-ai, CCBot, meta-externalagent, FacebookBot, cohere-training-data-crawler, Bytespider, Omgilibot, Diffbot, Reflectionbot.",
+    "rate_limit_guidance": "API: 30 req/min burst for all tiers; daily unit budgets (Free 50 units/day, Research 500/day, ...). HCAL Art.5: may not 'Harvest content systematically, or rebuild the Platform's database'; Tier C may not be obtained 'through the API, by scraping, or by any other automated means'.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Do not scrape. Tier A texts are public domain, but the same texts (Gita, Brahmasutra-bhasya, Yogasutra, Valmiki Ramayana, Ramcharitmanas) are better obtained from GRETIL/SARIT/Wikisource/John Smith. Optional: a human may read and cite; an API key would allow small non-commercial lookups of Tier A/B but not bulk RAG ingestion of Tier B into prompts (HCAL bars Tier B as 'prompt data'). Many third-party datasets (gita/gita, vedicscriptures, DharmicData, cltk/sanskrit_text_gitasupersite, HF gita_supersite_dump) were scraped from the legacy Supersite and inherit Tier C problems. HTML pages are public without login; only the API needs a key (application not made).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://heritage.iitk.ac.in/gitasupersite",
+      "https://heritage.iitk.ac.in/api/v1/license/",
+      "https://heritage.iitk.ac.in/license",
+      "https://heritage.iitk.ac.in/terms",
+      "https://heritage.iitk.ac.in/robots.txt",
+      "https://www.valmiki.iitk.ac.in/"
+    ]
+  },
+  {
+    "source_id": "gita-json-gita-gita",
+    "name": "gita/gita - The Bhagavad Gita in JSON (data behind bhagavadgita.io / Gita API)",
+    "url": "https://github.com/gita/gita",
+    "operator": "BhagavadGita.io / Ved Vyas Foundation community (GitHub org 'gita')",
+    "content_scope": "700 verses with transliteration and word meanings; translation.json (4,907 rows: Swami Ramsukhdas & Swami Tejomayananda (Hindi); Swami Adidevananda, Swami Gambirananda, Swami Sivananda, Dr. S. Sankaranarayan, Shri Purohit Swami (English)); commentary.json (11,186 rows: 13 pre-modern Sanskrit commentators + Ramsukhdas, Chinmayananda (Hindi), Sivananda (English)); verse_recitation mp3s.",
+    "formats": [
+      "json",
+      "mp3"
+    ],
+    "access_methods": [
+      "git repo https://github.com/gita/gita (last commit 2023-01-29)"
+    ],
+    "license": "Repository LICENSE: The Unlicense (public-domain dedication) - but it can only cover the maintainers' own contributions; the bundled modern translations/commentaries belong to third parties and carry no licence.",
+    "license_url": "https://unlicense.org/",
+    "rights_holder": "Mixed: verse text and pre-modern Sanskrit commentaries public domain; modern translations/commentaries owned by Gita Press (Ramsukhdas), Chinmaya Mission (Chinmayananda, Tejomayananda), Advaita Ashrama (Gambhirananda), Ramakrishna Math (Adidevananda), Divine Life Society (Sivananda), S. Sankaranarayan / IITK, Purohit Swami estate/Faber; mp3 reciters unclear",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "Only for verse text and pre-modern Sanskrit commentaries",
+    "ml_restrictions": "None stated in repo; third-party works carry their owners' rights (IITK ToU forbids ML use of the copyrighted translations it hosted)",
+    "attribution_required": "For PD parts: name the commentator and note 'data via github.com/gita/gita'",
+    "robots_txt": "Not applicable (git).",
+    "rate_limit_guidance": "git clone only.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 3,
+    "notes": "Licence of the repo vs. its contents differ: the Unlicense does not launder third-party copyrights. Ingest only verse.json fields for Sanskrit text and the pre-modern Sanskrit commentaries (Sankara, Ramanuja, Madhva, Anandagiri, Sridhara, Madhusudana, Abhinavagupta, Jayatirtha, Vallabha, Vedanta Desika, Purushottamji, Nilakantha, Dhanapati) - and cross-check them against GRETIL, since provenance appears to be the IITK Supersite. Exclude all modern translations/commentaries and the mp3s. Sivananda (d. 1963) is PD in India from 2024 but likely still protected in the US (URAA restoration) - unclear; Purohit Swami (d. 1941, The Geeta, Faber 1935) PD in India, likely not yet in US - unclear.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/gita/gita",
+      "https://github.com/gita/gita/blob/main/LICENSE",
+      "https://github.com/gita/gita/blob/main/data/authors.json",
+      "https://github.com/gita/gita/blob/main/data/translation.json"
+    ]
+  },
+  {
+    "source_id": "vedicscriptures-gita-data",
+    "name": "vedicscriptures/bhagavad-gita-data (Bhagavad Gita API dataset)",
+    "url": "https://github.com/vedicscriptures/bhagavad-gita-data",
+    "operator": "vedicscriptures GitHub org (Pt. Prashant Tripathi)",
+    "content_scope": "700 sloka JSON files with ~22 translator/commentator fields (same set as IITK Supersite) plus A.C. Bhaktivedanta Swami Prabhupada.",
+    "formats": [
+      "json"
+    ],
+    "access_methods": [
+      "git repo https://github.com/vedicscriptures/bhagavad-gita-data",
+      "API https://vedicscriptures.github.io/"
+    ],
+    "license": "Repository LICENSE: GNU GPL v3 - cannot validly license third-party translations it does not own.",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "rights_holder": "Mixed; includes Bhaktivedanta Book Trust (Prabhupada) and other in-copyright translators",
+    "personal_use": "unclear",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "Only for PD fields",
+    "ml_restrictions": "Third-party rights apply; BBT material must not be ingested",
+    "attribution_required": "n/a (prefer upstream PD sources)",
+    "robots_txt": "Not applicable (git).",
+    "rate_limit_guidance": "git clone only.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Duplicates gita/gita with an added BBT translation ('prabhu' field). No advantage over GRETIL + gita/gita PD fields. Listed so the pipeline blocks it.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/vedicscriptures/bhagavad-gita-data",
+      "https://github.com/vedicscriptures/bhagavad-gita-data/blob/main/LICENSE"
+    ]
+  },
+  {
+    "source_id": "ambuda",
+    "name": "Ambuda - Sanskrit library and proofing platform",
+    "url": "https://ambuda.org/",
+    "operator": "Ambuda (volunteer project; code (c) learnsanskrit.org)",
+    "content_scope": "~346 Sanskrit texts with reader, parse data and dictionaries; proofing of scanned PD books. Texts mostly from a GRETIL snapshot; Ramayana and Mahabharata from John Smith's site; parse data from DCS; dictionaries from Cologne, Samsaadhanii, indic-dict.",
+    "formats": [
+      "html",
+      "tei",
+      "xml"
+    ],
+    "access_methods": [
+      "per-page html at https://ambuda.org/texts/",
+      "git repo https://github.com/ambuda-org/ambuda (code)",
+      "GRETIL snapshot https://github.com/ambuda-project/gretil"
+    ],
+    "license": "Code: MIT (LICENSE.md). Text data: no licence stated on site; Terms of Use only say 'You may read and share texts on Ambuda' and 'Do not violate the law, including appropriate copyright laws'. ambuda-project/gretil README: 'I release my adhoc changes to the public domain; all documents are available under their original licenses.'",
+    "license_url": "https://ambuda.org/about/terms",
+    "rights_holder": "Upstream holders (GRETIL contributors, BORI/John Smith, DCS, Cologne/Sanskrit Library, Samsaadhanii); Ambuda volunteers for proofread transcriptions (licence unclear)",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "Inherit upstream licences",
+    "ml_restrictions": "None stated",
+    "attribution_required": "'Ambuda (ambuda.org)' plus the upstream source credit",
+    "robots_txt": "https://ambuda.org/robots.txt returned 404 (no rules) on 2026-12-04.",
+    "rate_limit_guidance": "No published limit; volunteer-run on a small host. Avoid crawling - use upstream sources or the ambuda-project/gretil repo.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Mostly a derivative of GRETIL/John Smith/DCS, so ingest those upstreams directly. Ambuda's own proofread texts (from PD scans) are valuable but have no stated licence - ask maintainers before bulk use. Dictionary list includes 'Apte Sanskrit-Hindi Kosh (1966)' - likely in copyright. The ambuda-project/gretil git snapshot can be treated exactly like GRETIL (personal-use); the site itself grants no data licence.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://ambuda.org/about/terms",
+      "https://ambuda.org/about/code-and-data",
+      "https://ambuda.org/texts/ramayanam/",
+      "https://github.com/ambuda-org/ambuda/blob/main/LICENSE.md",
+      "https://github.com/ambuda-project/gretil"
+    ]
+  },
+  {
+    "source_id": "sanskritdocuments-org",
+    "name": "sanskritdocuments.org",
+    "url": "https://sanskritdocuments.org/",
+    "operator": "Sanskrit Documents volunteer team",
+    "content_scope": "Very large volunteer-typed collection of stotras, Upanisads, Gita, Puranic excerpts, Marathi Dnyaneshwari/Gatha etc., in ITRANS (.itx) with renderings in Devanagari and other scripts; scanned books.",
+    "formats": [
+      "itx",
+      "html",
+      "pdf",
+      "txt"
+    ],
+    "access_methods": [
+      "per-page html",
+      "per-file .itx/pdf"
+    ],
+    "license": "No open licence. Site notice: files 'are meant to be used for personal study and research. They are not to be copied or reposted for promotion of any website or individuals or for commercial purpose without permission. Automated scraping, bulk downloading, database extraction, or ingestion of these formatted files for external websites, applications, or AI models is strictly prohibited without prior written permission.'",
+    "license_url": "https://sanskritdocuments.org/",
+    "rights_holder": "Sanskrit Documents volunteers (transcriptions); underlying texts mostly PD",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no (without permission)",
+    "ml_restrictions": "Prohibits ingestion into 'applications, or AI models' without written permission; robots.txt Content-signal 'search=yes, ai-train=no, use=reference', framed as an EU DSM Art. 4 reservation.",
+    "attribution_required": "n/a unless permission granted",
+    "robots_txt": "Fetched 2026-12-04 (the robots.txt and a few policy pages were reachable today although the proxy had previously returned 403): AI crawlers (Amazonbot, Applebot-Extended, Bytespider, CCBot, ClaudeBot, Google-Extended, GPTBot, meta-externalagent, meta-webindexer) 'Disallow: /'; 'User-agent: * Content-signal: search=yes, ai-train=no, use=reference'.",
+    "rate_limit_guidance": "No automated access permitted without written permission.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Human reading only. A personal RAG index is an 'application' ingestion, so request written permission (contact via site FAQ) before any use. Watch for sanskritdocuments-derived files inside GRETIL, CLTK, raw_etexts and HF datasets (provenance tags must be preserved). The 'copyingproblem' page (Aug 2014) documents the volunteers' objection to unauthorised copying.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://sanskritdocuments.org/",
+      "https://sanskritdocuments.org/iast/article/",
+      "https://sanskritdocuments.org/copyingproblem.html",
+      "https://sanskritdocuments.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "sanskrit-raw-etexts",
+    "name": "github.com/sanskrit/raw_etexts and vishvAsa content repos (Vishvas Vasuki)",
+    "url": "https://github.com/sanskrit/raw_etexts",
+    "operator": "Vishvas Vasuki and sanskrit-coders community",
+    "content_scope": "Aggregator of ~78 git submodules: DCS, GRETIL mirror, SARIT, CLTK corpora, ashtadhyayi.com data, indic-dict stardict, subhashita DBs, vishvAsa/* (vedAH, purANam, mahAbhAratam, rAmAyaNam, AgamaH, kAvyam ...), OCR and proofreading-in-progress files, modern Sanskrit translations.",
+    "formats": [
+      "md",
+      "txt",
+      "itx",
+      "tex",
+      "html",
+      "toml"
+    ],
+    "access_methods": [
+      "git repo https://github.com/sanskrit/raw_etexts (with --recursive --shallow-submodules)",
+      "individual repos e.g. https://github.com/vishvAsa/vedAH"
+    ],
+    "license": "No top-level licence in raw_etexts; vishvAsa/vedAH, mahAbhAratam, rAmAyaNam have no LICENSE file. Submodules keep their own licences (GRETIL NC-SA, SARIT BY-SA, DCS BY, CLTK various, sanskritdocuments-derived = prohibited).",
+    "license_url": "",
+    "rights_holder": "Mixed / per submodule",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "Per submodule",
+    "ml_restrictions": "Per submodule",
+    "attribution_required": "Per submodule",
+    "robots_txt": "Not applicable (git).",
+    "rate_limit_guidance": "Clone only the submodules you have cleared; shallow clones.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Useful discovery map, not an ingestion source. vishvAsa repos have no licence (default all-rights-reserved for any original contribution) and mix PD texts with transcriptions copied from other sites - ingest only after per-file provenance review. Prefer the upstream repos it points to.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/sanskrit/raw_etexts",
+      "https://github.com/sanskrit/raw_etexts/blob/master/.gitmodules",
+      "https://github.com/vishvAsa/vedAH"
+    ]
+  },
+  {
+    "source_id": "cltk-sanskrit-corpora",
+    "name": "CLTK Sanskrit corpora on GitHub (sanskrit_text_gitasupersite, sanskrit_parallel_sacred_texts, sanskrit_text_wikisource, sanskrit_text_dcs ...)",
+    "url": "https://github.com/cltk",
+    "operator": "Classical Language Toolkit (CLTK) contributors",
+    "content_scope": "Scraped/converted Sanskrit corpora: Gita Supersite texts (Gita, Brahmasutra, Yoga Sutra, Ramayana, Ramcharitmanas), sacred-texts Rigveda parallel (Sanskrit + Griffith), Wikisource dumps, DCS copies (2017-2020 vintage).",
+    "formats": [
+      "txt",
+      "json"
+    ],
+    "access_methods": [
+      "git repos https://github.com/cltk/sanskrit_text_gitasupersite, https://github.com/cltk/sanskrit_parallel_sacred_texts, https://github.com/cltk/sanskrit_text_wikisource"
+    ],
+    "license": "sanskrit_text_gitasupersite: 'Public Domain Mark 1.0' (claims 'These files are in the public domain'); sanskrit_parallel_sacred_texts: 'Internet Sacred Text Archive Open Source License'; sanskrit_text_wikisource: CC0 1.0.",
+    "license_url": "",
+    "rights_holder": "Upstream sites (IITK, ISTA/John Bruno Hare, Wikisource contributors)",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "conditions",
+    "commercial_use": "unclear",
+    "derivatives": "Per upstream",
+    "ml_restrictions": "Per upstream",
+    "attribution_required": "Per upstream",
+    "robots_txt": "Not applicable (git).",
+    "rate_limit_guidance": "git clone only.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "The PDM claim on the Gita Supersite scrape is only correct for moolam; any translation content is not PD. CC0 on a Wikisource scrape overstates rights (Wikisource text is PD or CC BY-SA). Stale snapshots - prefer upstream (GRETIL, Wikisource dumps, sacred-texts PD texts).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/cltk/sanskrit_text_gitasupersite/blob/master/LICENSE.md",
+      "https://github.com/cltk/sanskrit_parallel_sacred_texts/blob/master/LICENSE",
+      "https://github.com/cltk/sanskrit_text_wikisource/blob/master/LICENSE"
+    ]
+  },
+  {
+    "source_id": "sanskrit-library",
+    "name": "The Sanskrit Library",
+    "url": "https://sanskritlibrary.org/",
+    "operator": "The Sanskrit Library (Rhode Island non-profit; director Peter M. Scharf)",
+    "content_scope": "Digitised Sanskrit texts and manuscript images, lexical resources (co-owner of Cologne dictionary digitisations with Thomas Malten), linguistic software, courses.",
+    "formats": [
+      "html",
+      "xml",
+      "pdf"
+    ],
+    "access_methods": [
+      "per-page html (framed site)",
+      "registration required for 'certain copyrighted materials' (not done)"
+    ],
+    "license": "Terms and Conditions (as of 23 Dec 2003): users may not 'Copy, reproduce, republish, upload, post, transmit, or distribute in any way material' except under a narrow personal Limited License; may not 'Use devices, including software and bookmarks, that are designed to provide repeated automated access'. 'Texts may be cited for academic purposes with proper attribution.'",
+    "license_url": "https://sanskritlibrary.org/agreement.html",
+    "rights_holder": "The Sanskrit Library; third-party copyright holders for restricted materials",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "Automated access prohibited",
+    "attribution_required": "Cite as 'The Sanskrit Library (sanskritlibrary.org)' for quotations",
+    "robots_txt": "https://sanskritlibrary.org/robots.txt returned 404 on 2026-12-04.",
+    "rate_limit_guidance": "No automated access permitted by T&C.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Some materials require login (not attempted). Its dictionary digitisations reach us legitimately through Cologne CDSL under CC BY-NC-SA 3.0 (see cologne-cdsl).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://sanskritlibrary.org/agreement.html",
+      "https://sanskritlibrary.org/about.html",
+      "https://sanskritlibrary.org/"
+    ]
+  },
+  {
+    "source_id": "titus",
+    "name": "TITUS - Thesaurus Indogermanischer Text- und Sprachmaterialien",
+    "url": "https://titus.uni-frankfurt.de/",
+    "operator": "Goethe University Frankfurt (Jost Gippert et al.)",
+    "content_scope": "Indo-European text corpora incl. major Vedic texts: Rgveda (samhita, padapatha, metrically restored), Khila, Atharvaveda (Saunaka, Paippalada), Black/White Yajurveda samhitas, Brahmanas, Sutras, plus Avestan etc.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html",
+      "some plain-text downloads restricted to TITUS members ('Plain text retrieval (TITUS Members only)')"
+    ],
+    "license": "'Those texts that can be downloaded via http can be used freely for scholarly purposes, provided that they are quoted as sources and the name(s) of the editor(s) and the date of last changes are indicated in publications. The texts must not be used for any kind of commercial usage. Downloading of some texts is restricted to members of the TITUS project.'",
+    "license_url": "https://titus.uni-frankfurt.de/texte/texte2.htm",
+    "rights_holder": "TITUS project and named data-entry editors",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "unclear",
+    "commercial_use": "no",
+    "derivatives": "unclear",
+    "ml_restrictions": "None explicit; non-commercial only",
+    "attribution_required": "'TITUS (titus.uni-frankfurt.de), <text>, data entry by <editor>, last changed <date>'",
+    "robots_txt": "Fetched: User-agent * disallows /restricted/, /private/, /search/, /texte/etcc/, /texte/etcx/, /images/, /cgi_bin/ and others; public /texte/ html allowed.",
+    "rate_limit_guidance": "No published rate; university server - sequential, >=2 s delay, off-peak; do not touch /restricted/.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 3,
+    "notes": "'Scholarly purposes' wording; personal study fits, but bulk crawling of HTML is heavy. Many TITUS Vedic texts are available in more convenient form via DCS Vedic Prose Corpus / GRETIL (which note 'restricted download / proprietary format from TITUS'). Use TITUS for verification rather than primary ingestion. local_indexing=yes rests on the 'used freely for scholarly purposes' grant for http-downloadable texts (non-commercial, cite editor and date).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://titus.uni-frankfurt.de/texte/texte2.htm",
+      "https://titus.uni-frankfurt.de/robots.txt",
+      "https://titus.uni-frankfurt.de/indexe.htm"
+    ]
+  },
+  {
+    "source_id": "cologne-cdsl",
+    "name": "Cologne Digital Sanskrit Dictionaries (CDSL) incl. Monier-Williams, Apte, PWG, Macdonell",
+    "url": "https://www.sanskrit-lexicon.uni-koeln.de/",
+    "operator": "Institute of Indology and Tamil Studies, University of Cologne (data co-owned by The Sanskrit Library and Thomas Malten)",
+    "content_scope": "44 dictionaries (1832-1993): MW 1899, MW72, Apte 1890 (ap90), Apte 1957-59 (ap), Macdonell, PWG, PW, Cappeller, Benfey, Wilson, Yates, Edgerton BHS, Vacaspatyam, Sabdakalpadruma, Puranic Encyclopaedia (pe), Vedic Index (vei) etc.; XML (SLP1), text, PDF scans.",
+    "formats": [
+      "xml",
+      "txt",
+      "pdf",
+      "zip"
+    ],
+    "access_methods": [
+      "per-dictionary zip downloads (e.g. https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/download.html)",
+      "git repo https://github.com/sanskrit-lexicon/csl-orig (source text, v02/<dict>/)"
+    ],
+    "license": "Repository LICENSE file: CC BY-SA 4.0; but each dictionary header (<dict>header.xml) states e.g. 'Copyright (c) 2014 The Sanskrit Library and Thomas Malten - All rights reserved other than those granted under the Creative Commons Attribution Non-Commercial Share Alike license' (CC BY-NC-SA 3.0) for MW, MW72, AP90, PWG, PW, MD, BHS, VCP, SKD, PE, VEI and most others; a few GPL v3.0 (abch, acph, acsj, armh, lrv, nmmb, nybj) or CC BY 4.0 (lan, pwkvn); 'ap' (Apte 1957-59): 'Copyright (c) 1957-1959 Prasad Prakashan ... No part of this publication may be stored, transmitted ... without the permission of Prasad Prakashan.'",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "rights_holder": "The Sanskrit Library and Thomas Malten (digitisation); Prasad Prakashan for Apte 1957-59; PD for the underlying 19th-c. dictionaries",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "no",
+    "derivatives": "Non-commercial, share-alike, credit 'exactly as described' in header",
+    "ml_restrictions": "None explicit; NC applies",
+    "attribution_required": "'<Dictionary>, Cologne Digital Sanskrit Dictionaries, version <x>, Universitaet zu Koeln; Copyright (c) 2014 The Sanskrit Library and Thomas Malten, CC BY-NC-SA 3.0'",
+    "robots_txt": "Fetched: disallows /csl/dictionary/*/lemmas, */webtc/indexcaller.php, /cgi-bin/, */servepdf.php, */getword.php. Downloads allowed.",
+    "rate_limit_guidance": "Use the zip downloads or git clone; never query getword.php in bulk.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 2,
+    "notes": "Conflict: repo-level CC BY-SA 4.0 vs per-dictionary CC BY-NC-SA 3.0 - apply the more restrictive per-dictionary header. EXCLUDE 'ap' (Apte 1957-59) entirely (do-not-ingest). MW 1899 and Apte 1890 underlying works are PD, so a fresh PD-scan-based digitisation would be redistributable, but this digitisation is NC-SA.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.sanskrit-lexicon.uni-koeln.de/",
+      "https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/download.html",
+      "https://github.com/sanskrit-lexicon/csl-orig/blob/master/LICENSE",
+      "https://github.com/sanskrit-lexicon/csl-orig/blob/master/v02/mw/mwheader.xml",
+      "https://github.com/sanskrit-lexicon/csl-orig/blob/master/v02/ap/apheader.xml",
+      "https://www.sanskrit-lexicon.uni-koeln.de/robots.txt"
+    ]
+  },
+  {
+    "source_id": "vedaweb",
+    "name": "VedaWeb (Rigveda platform, University of Cologne / C-SALT)",
+    "url": "https://vedaweb.uni-koeln.de/",
+    "operator": "Cologne Center for eHumanities (CCeH), University of Cologne",
+    "content_scope": "Rigveda with samhita/padapatha/metrical text, morphological glossing (Lubotsky), and multiple translations (Griffith, Geldner, Mueller/Oldenberg 'Vedic Hymns', Grassmann, Ludwig, Elizarenkova etc.), stanza metadata.",
+    "formats": [
+      "tei",
+      "xml"
+    ],
+    "access_methods": [
+      "git repo https://github.com/VedaWebProject/vedaweb-data (current); legacy https://github.com/cceh/c-salt_vedaweb_tei (Zenodo DOI)",
+      "web platform (behind anti-bot JS challenge)"
+    ],
+    "license": "Per source in vedaweb_corpus.tei header: most text/translation layers 'Distributed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License'; derived metadata layers (addressees, strata, stanza properties, Zurich annotations) CC BY 4.0; some sources have no licence statement.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "rights_holder": "CCeH / University of Cologne and source contributors",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "no",
+    "derivatives": "NC-SA for most layers",
+    "ml_restrictions": "None explicit; anti-bot page says challenge is required 'because AI companies' crawl aggressively",
+    "attribution_required": "'VedaWeb, Cologne Center for eHumanities, <layer source>, licence per teiHeader'",
+    "robots_txt": "vedaweb.uni-koeln.de returned HTTP 418 'Bot Detection ... Checking you are not a bot' for robots.txt and pages - not bypassed. Data taken from GitHub instead.",
+    "rate_limit_guidance": "Do not crawl the web platform; clone the data repo.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 2,
+    "notes": "Best structured Rigveda resource; check per-layer licence in teiHeader during ingest. Elizarenkova (Russian, d. 2007) and Geldner (d. 1929, publ. 1951) layers: Geldner German translation published posthumously 1951 is in copyright in the US until 2047 - relies on VedaWeb's licence; keep NC-SA.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/cceh/c-salt_vedaweb_tei",
+      "https://github.com/cceh/c-salt_vedaweb_tei/blob/master/vedaweb_corpus.tei",
+      "https://zenodo.org/records/4601264",
+      "https://vedaweb.uni-koeln.de/rigveda/"
+    ]
+  },
+  {
+    "source_id": "bombay-indology-mahabharata",
+    "name": "Electronic text of the Mahabharata (critical edition) and Ramayana - John Smith (Cambridge)",
+    "url": "https://indology.info/bombay/mahabharata/welcome.html",
+    "operator": "John D. Smith (University of Cambridge), with BORI's agreement; hosted on indology.info",
+    "content_scope": "Complete BORI critical-edition Mahabharata (18 parvans, regularly corrected; several books updated in 2026) and supplementary passages; Ramayana e-text (Tokunaga/Smith, less checked). Devanagari, ISO-15919 Roman, Harvard-Kyoto.",
+    "formats": [
+      "txt"
+    ],
+    "access_methods": [
+      "per-parvan plain text files e.g. https://indology.info/bombay/mahabharata/text/UR/MBh01.txt"
+    ],
+    "license": "MBh00 general information: 'The electronic text of the Mahabharata is Copyright (C) The Bhandarkar Oriental Research Institute (BORI), Pune. This authorised and regularly updated text is available only via the web page https://indology.info/bombay/mahabharata/statement.html.' No licence granted for redistribution.",
+    "license_url": "https://indology.info/bombay/mahabharata/statement.html",
+    "rights_holder": "Bhandarkar Oriental Research Institute (BORI)",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "unclear",
+    "ml_restrictions": "None stated",
+    "attribution_required": "'Mahabharata, critical edition (BORI), electronic text by John Smith et al., (c) BORI, https://indology.info/bombay/mahabharata/'",
+    "robots_txt": "https://indology.info/robots.txt returns GitHub Pages 404 (no rules).",
+    "rate_limit_guidance": "38 small files total per script; download once, sequentially.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 1,
+    "notes": "Authoritative MBh text; downloading for personal study is the intended use. Re-check the 'Last updated' dates and refresh. GRETIL's mbh files derive from this text; treat BORI's copyright claim as governing regardless of GRETIL's CC header.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://indology.info/bombay/mahabharata/statement.html",
+      "https://indology.info/bombay/mahabharata/welcome.html",
+      "https://indology.info/bombay/mahabharata/text/UR/MBh00.txt",
+      "https://indology.info/bombay/ramayana/statement.html"
+    ]
+  },
+  {
+    "source_id": "bori",
+    "name": "Bhandarkar Oriental Research Institute (BORI), Pune",
+    "url": "https://bori.ac.in/",
+    "operator": "Bhandarkar Oriental Research Institute",
+    "content_scope": "Publisher of the Mahabharata (1919-1966, 19 vols) and Harivamsa critical editions, Cultural Index; manuscript library; digitisation of critical apparatus in progress.",
+    "formats": [
+      "pdf",
+      "html"
+    ],
+    "access_methods": [
+      "per-page html; print publications for sale"
+    ],
+    "license": "'(c) 2026 Bhandarkar Oriental Research Institute. All Rights Reserved.' No open licence found for publications or digitisations.",
+    "license_url": "https://bori.ac.in/mahabharata/",
+    "rights_holder": "BORI",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "unclear",
+    "attribution_required": "n/a",
+    "robots_txt": "Fetched: Yoast default 'User-agent: * Disallow:' (allow all).",
+    "rate_limit_guidance": "No bulk access offered; contact digital@boriindia.org for permissions.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Use the BORI-sanctioned John Smith e-text (bombay-indology-mahabharata). Critical apparatus and Cultural Index digitisations are not public; ask BORI. Critical edition volumes printed 1933-1966 may still be under copyright in India (corporate/government works: 60 years from publication) - unclear.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://bori.ac.in/mahabharata/",
+      "https://bori.ac.in/robots.txt"
+    ]
+  },
+  {
+    "source_id": "searchable-sanskrit-library",
+    "name": "Searchable Aggregate Library of Sanskrit Etexts (Harry Spier, 2026)",
+    "url": "http://searchable-sanskrit-library.org",
+    "operator": "Harry Spier (private initiative)",
+    "content_scope": "1,501 e-texts copied from GRETIL (804), SARIT (54), U. Texas Dharma/Upanishad collections (86), DCS Vedic prose (58), Muktabodha CC-licensed (499); regex search.",
+    "formats": [
+      "txt",
+      "html"
+    ],
+    "access_methods": [
+      "per-page html (not fetched)"
+    ],
+    "license": "Announcement: built from collections 'whose licensing permits their copying for non-commercial use'; files keep original headers. No own licence.",
+    "license_url": "https://list.indology.info/pipermail/indology/2026-February/061679.html",
+    "rights_holder": "Upstream holders",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "no",
+    "derivatives": "Per upstream",
+    "ml_restrictions": "Per upstream (Muktabodha NC incl. AI)",
+    "attribution_required": "Per upstream",
+    "robots_txt": "Not fetched.",
+    "rate_limit_guidance": "Not needed - ingest upstream sources instead.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 5,
+    "notes": "Useful pointer to the University of Texas Dharma/Upanishad e-texts (not separately verified here). Do not ingest the aggregate; use it to locate originals.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://list.indology.info/pipermail/indology/2026-February/061679.html",
+      "https://list.indology.info/pipermail/indology/2026-February/061683.html"
+    ]
+  },
+  {
+    "source_id": "wikisource",
+    "name": "Wikisource (sa, hi, gu, mr, ta, bn, en; also te, kn, ml, or, pa)",
+    "url": "https://wikisource.org/",
+    "operator": "Wikimedia Foundation / volunteer communities",
+    "content_scope": "Transcriptions of PD texts: sa (Vedas, epics, Puranas), hi (Ramcharitmanas, bhakti poets), mr (e.g. Jnaneshwari with chapter pages), ta (Sangam, Thirumurai etc.), bn, gu, kn (incl. CC-released Samagra Vachana/Dasa Sahitya volumes from the Karnataka Dept of Kannada & Culture), en (Griffith, SBE, Ganguli, Complete Works of Vivekananda etc.). Dump sizes (pages-articles.xml.bz2, 2026-12-01/02): sa 235 MB, hi 124 MB, gu 33 MB, mr 68 MB, ta 329 MB, bn 357 MB, te 157 MB, kn 81 MB, ml 59 MB, or 8 MB, pa 35 MB, en 3.45 GB.",
+    "formats": [
+      "xml",
+      "html",
+      "json"
+    ],
+    "access_methods": [
+      "bulk dumps https://dumps.wikimedia.org/<lang>wikisource/latest/<lang>wikisource-latest-pages-articles.xml.bz2",
+      "API https://<lang>.wikisource.org/w/api.php (subject to 2026 rate limits)",
+      "per-page html"
+    ],
+    "license": "Transcriptions of PD works: public domain (Wikisource requires PD status under US law, plus country of origin on some projects); community-created text: CC BY-SA 4.0 and GFDL (dumps legal page). Some items are CC-licensed releases (e.g. Karnataka govt CC books).",
+    "license_url": "https://dumps.wikimedia.org/legal.html",
+    "rights_holder": "Public domain for PD originals; contributors for annotations/translations made on-wiki",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "yes",
+    "commercial_use": "yes",
+    "derivatives": "Yes; CC BY-SA for wiki-authored material",
+    "ml_restrictions": "None in licence; operational limits only (Responsible Reuse / rate limits)",
+    "attribution_required": "'Source: <lang>.wikisource.org, <page title>, revision <id>; text PD / CC BY-SA 4.0 contributors'",
+    "robots_txt": "Fetched sa.wikisource.org/robots.txt: generic crawlers 'Disallow: /w/', '/api/', '/wiki/Special:' (API is for programmatic use per API etiquette, not crawler use); many scraper bots fully disallowed; comments warn 'If you're irresponsible, your access to the site may be blocked.'",
+    "rate_limit_guidance": "2026 Wikimedia API rate limits: unidentified clients 10 req/min, compliant User-Agent 200 req/min; max 3 concurrent; obey Retry-After on 429. User-Agent policy requires 'contact information such as an email or full URL'. Our generic-UA test of ~12 serial opensearch calls (1.5 s apart) hit 429 'You are making too many requests' after the 1st-2nd call. => Use dumps.",
+    "requires_login": false,
+    "recommended_rights_class": "redistributable",
+    "priority": 1,
+    "notes": "Best route: download per-language pages-articles dumps once a month; filter by category/index pages. Generic UA without contact conflicts with WMF UA policy - for any API use create a non-personal project contact (e.g. a project URL or role mailbox) rather than personal data. Verify each work's PD status (Wikisource 'license' templates) - a few Indic wikis host copyrighted-but-released works under CC BY-SA.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://dumps.wikimedia.org/legal.html",
+      "https://dumps.wikimedia.org/sawikisource/latest/",
+      "https://dumps.wikimedia.org/enwikisource/latest/",
+      "https://sa.wikisource.org/robots.txt",
+      "https://www.mediawiki.org/wiki/API:Etiquette",
+      "https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits",
+      "https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy",
+      "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "https://en.wikisource.org/wiki/Wikisource:Copyright_policy",
+      "https://mr.wikisource.org/wiki/%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80"
+    ]
+  },
+  {
+    "source_id": "sacred-texts",
+    "name": "Internet Sacred Text Archive (sacred-texts.com)",
+    "url": "https://sacred-texts.com/hin/index.htm",
+    "operator": "Internet Sacred Text Archive (founded by John Bruno Hare; now operated by successors)",
+    "content_scope": "HTML transcriptions of 19th/early-20th-c. English translations: Griffith Vedas, SBE volumes (Mueller Upanisads, Thibaut Vedanta Sutras, Buehler Manu, Telang Gita, Eggeling SB), Ganguli Mahabharata, Griffith Ramayana, Wilson Vishnu Purana, Arnold Song Celestial, Devi Bhagavatam (Vijnanananda), plus some Sanskrit/Devanagari texts.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html (Cloudflare JS challenge to non-browser clients)",
+      "historic ISTA download package (license text reproduced in cltk/sanskrit_parallel_sacred_texts)"
+    ],
+    "license": "Search-result snippets of sacred-texts ToS/FAQ (pages not directly fetchable): ISTA-produced texts 'are believed to be in the public domain' and 'may be copied electronically for any non-commercial purpose, provided the notice of attribution is left intact'; commercial use 'may require licensing arrangements'. ISTA Open Source License: package 'derived from a. material in the public domain or b. copyrighted material which is redistributed non-commercially under the condition that it remain intact'.",
+    "license_url": "https://sacred-texts.com/tos.htm",
+    "rights_holder": "Underlying translations PD (US); ISTA claims only the attribution/markup",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "no",
+    "derivatives": "Modifications must be noted and made freely available (ISTA licence clause 3)",
+    "ml_restrictions": "None found",
+    "attribution_required": "Keep ISTA 'notice of attribution' (e.g. 'Scanned at sacred-texts.com, <date>. Proofed by <name>. This text is in the public domain...') intact",
+    "robots_txt": "Fetched: 'User-agent: * Allow: / Disallow: /signup Disallow: /login'; YisouSpider and rednote-websearch-bot disallowed; AhrefsBot Crawl-delay 5. BUT all content pages (cnote.htm, faq.htm, tos.htm, hin/index.htm) returned HTTP 403 Cloudflare 'Just a moment... Enable JavaScript and cookies' - not bypassed.",
+    "rate_limit_guidance": "Do not try to defeat the JS challenge. Obtain the same PD translations from Project Gutenberg mirrors, Wikisource dumps or Internet Archive scans; or a human downloads individual pages in a browser.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 3,
+    "notes": "Underlying works are US-PD, but ISTA's markup/attribution conditions are NC; to keep the redistributable bucket clean, take the PD texts from PG/Wikisource/IA instead. Terms text was verified only through search snippets (pages blocked by bot protection) - unclear in detail.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://sacred-texts.com/robots.txt",
+      "https://sacred-texts.com/cnote.htm",
+      "https://sacred-texts.com/tos.htm",
+      "https://sacred-texts.com/faq.htm",
+      "https://github.com/cltk/sanskrit_parallel_sacred_texts/blob/master/LICENSE"
+    ]
+  },
+  {
+    "source_id": "project-gutenberg",
+    "name": "Project Gutenberg (via PGLAF and sanctioned mirrors)",
+    "url": "https://www.gutenberg.org/",
+    "operator": "Project Gutenberg Literary Archive Foundation (PGLAF)",
+    "content_scope": "US-PD English translations: Ganguli Mahabharata (#15474-15477), Griffith Ramayan (#24869), Thibaut Vedanta-Sutras with Sankara (#16295), Arnold Bhagavad-Gita/Song Celestial (#2388), Mitra Yoga-Vasishtha (#46531, #71063-71326), M.N. Dutt Vishnupuranam (#66208), SBE vol. 6 (#55674), Kalidasa, Chaitanya's Life and Teachings (#38016) etc.",
+    "formats": [
+      "txt",
+      "html",
+      "epub"
+    ],
+    "access_methods": [
+      "mirror https://gutenberg.pglaf.org/ (PGLAF; GUTINDEX.ALL updated 2026-11-15; metadata.json 2026-11-09)",
+      "mirrors https://mirrors.xmission.com/gutenberg/, https://mirror.csclub.uwaterloo.ca/gutenberg/, https://mirrors.ocf.berkeley.edu/gutenberg/ (all reachable 2026-12-04)",
+      "rsync per PG mirroring how-to (not tested)"
+    ],
+    "license": "Project Gutenberg License: works are PD in the US; 'If you do not charge anything for copies of this eBook, complying with the rules is very easy. You may use this eBook for nearly any purpose ...' 'Project Gutenberg is a registered trademark'; 1.C: PGLAF owns a compilation copyright; if you strip all references to Project Gutenberg, PD works can be used freely in the US.",
+    "license_url": "https://www.gutenberg.org/policy/license.html",
+    "rights_holder": "Public domain (US) works; PGLAF trademark and compilation",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "yes",
+    "derivatives": "yes",
+    "ml_restrictions": "None in licence",
+    "attribution_required": "Keep PG header/licence if redistributing under the PG name; otherwise strip PG trademark and cite 'transcription from Project Gutenberg eBook #<n>'",
+    "robots_txt": "www.gutenberg.org returned HTTP 503 'Temporarily Down for Maintenance' for robots.txt and policy pages on 2026-12-04 (not verified today). PG's long-standing robot policy directs bulk users to mirrors rather than the website.",
+    "rate_limit_guidance": "Never crawl gutenberg.org; use a mirror (pglaf/xmission/csclub/ocf) or rsync; fetch by ebook number path (e.g. 2/3/8/2388/).",
+    "requires_login": false,
+    "recommended_rights_class": "redistributable",
+    "priority": 1,
+    "notes": "'Public domain in the US' only - PG warns users outside the US to check local law. README on mirror: files under numeric dirs after Nov 2023 lack headers; cache/epub has generated formats with metadata.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://gutenberg.pglaf.org/README",
+      "https://gutenberg.pglaf.org/GUTINDEX.ALL",
+      "https://gutenberg.pglaf.org/2/3/8/2388/2388.txt",
+      "https://gutenberg.pglaf.org/metadata.json",
+      "https://mirrors.xmission.com/gutenberg/",
+      "https://mirror.csclub.uwaterloo.ca/gutenberg/",
+      "https://mirrors.ocf.berkeley.edu/gutenberg/",
+      "https://www.gutenberg.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "internet-archive",
+    "name": "Internet Archive (archive.org) - texts collections",
+    "url": "https://archive.org/",
+    "operator": "Internet Archive (non-profit, San Francisco)",
+    "content_scope": "Millions of scanned books incl. 19th-c. Indological editions and translations, Indian-language prints, user uploads (e.g. eGangotri scans), OCR text (djvu.txt), Lending Library (controlled digital lending - in-copyright).",
+    "formats": [
+      "pdf",
+      "txt",
+      "djvu",
+      "epub",
+      "json"
+    ],
+    "access_methods": [
+      "API https://archive.org/advancedsearch.php and https://archive.org/metadata/<id>",
+      "per-item download https://archive.org/download/<id>/",
+      "python 'internetarchive' client"
+    ],
+    "license": "Per item; IA 'does not make guarantees as to the copyright status of items' and its 'Terms of Use require that users make use of the Internet Archive's Collections at their own risk and ensure that such use is non-infringing'. Many items carry no rights metadata.",
+    "license_url": "https://help.archive.org/help/rights/",
+    "rights_holder": "Varies per item",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "conditions",
+    "commercial_use": "unclear",
+    "derivatives": "Per item",
+    "ml_restrictions": "Per item; none general",
+    "attribution_required": "Item identifier, title, edition, year, scanning centre",
+    "robots_txt": "Fetched: 'User-agent: * Disallow: /control/ Disallow: /report/' (everything else allowed).",
+    "rate_limit_guidance": "Use the metadata/advancedsearch APIs; sequential requests, back off on 429/503; download only items you have rights-cleared.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 2,
+    "notes": "Item-by-item rights review: accept only items with a verifiable pre-1931 US publication date (and author death date for India/EU), or explicit CC licence. Never use Lending Library (borrow) items. Good source of PD scans for translations listed in the PD-translations table. personal_use/local_indexing are 'yes' only for items individually verified as public domain or openly licensed.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://help.archive.org/help/rights/",
+      "https://archive.org/robots.txt",
+      "https://archive.org/about/terms.php"
+    ]
+  },
+  {
+    "source_id": "ia-digital-library-of-india",
+    "name": "Digital Library of India scans on Internet Archive (collection 'digitallibraryindia')",
+    "url": "https://archive.org/details/digitallibraryindia",
+    "operator": "Originally DLI (IISc/Govt of India, Universal Digital Library partners); uploaded to IA by third parties",
+    "content_scope": "578,534 items (2026-12-04 count), of which ~54,412 tagged Sanskrit; Hindi, Bengali, Tamil, Telugu, Marathi etc. 19th-20th c. prints, including many in-copyright 20th-c. books.",
+    "formats": [
+      "pdf",
+      "txt",
+      "djvu"
+    ],
+    "access_methods": [
+      "API https://archive.org/advancedsearch.php?q=collection:digitallibraryindia",
+      "https://archive.org/metadata/in.ernet.dli.2015.<n>"
+    ],
+    "license": "No rights statement in item metadata (sample in.ernet.dli.2015.94093 has no 'rights'/'licenseurl' fields; description only links the old DLI handle). DLI scanned many works regardless of copyright status.",
+    "license_url": "",
+    "rights_holder": "Varies (many in copyright in India: life+60)",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "DLI barcode/identifier, title, author, year",
+    "robots_txt": "As internet-archive.",
+    "rate_limit_guidance": "As internet-archive; never mass-download the collection.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 3,
+    "notes": "Metadata dates are often wrong (scan year vs publication year). Accept only items whose author died before 1966 (India: PD if author died 60+ calendar years ago) AND, for US-PD, published before 1931; record evidence per item. OCR quality for Indic scripts is poor - useful mainly as page images for verification.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://archive.org/metadata/in.ernet.dli.2015.94093",
+      "https://archive.org/advancedsearch.php?q=collection%3Adigitallibraryindia&fl%5B%5D=identifier&rows=1&output=json"
+    ]
+  },
+  {
+    "source_id": "hathitrust",
+    "name": "HathiTrust Digital Library",
+    "url": "https://www.hathitrust.org/",
+    "operator": "HathiTrust (university library partnership)",
+    "content_scope": "Full-view PD scans of 19th/early-20th-c. Indology (SBE, Harvard Oriental Series, Bibliotheca Indica, Panini Office 'Sacred Books of the Hindus', Fraser & Marathe Tukaram etc.).",
+    "formats": [
+      "pdf",
+      "txt"
+    ],
+    "access_methods": [
+      "per-page full-view reading (single page downloads)",
+      "research datasets by request (ht_text_pd_open_access, ht_text_pd) - institutional agreement needed for Google-digitised volumes"
+    ],
+    "license": "Per official datasets page (via search result; site behind Cloudflare challenge): public-domain volumes not digitised by Google 'are available for non-commercial research by request'; Google-digitised PD volumes available only if the requester's institution signed a Google distribution agreement.",
+    "license_url": "https://www.hathitrust.org/datasets",
+    "rights_holder": "PD works; digitisation by Google/partners with contractual use restrictions",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "conditions",
+    "commercial_use": "unclear",
+    "derivatives": "conditions",
+    "ml_restrictions": "Non-commercial research framing for bulk datasets",
+    "attribution_required": "HathiTrust record URL + contributing library",
+    "robots_txt": "www.hathitrust.org/robots.txt and babel.hathitrust.org/robots.txt returned 403 Cloudflare challenge on 2026-12-04 - not fetched.",
+    "rate_limit_guidance": "No automated bulk download outside the datasets program.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Use for citation/verification of PD editions; obtain bulk PD text via IA or PG where possible. Terms not verified directly (bot protection).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://hathitrust.org/datasets",
+      "https://catalog.hathitrust.org/Record/001001805"
+    ]
+  },
+  {
+    "source_id": "project-madurai",
+    "name": "Project Madurai (Tamil literature e-texts)",
+    "url": "https://www.projectmadurai.org/",
+    "operator": "Project Madurai volunteers (since 1998)",
+    "content_scope": "~1,090 Tamil e-texts (pm0001-pm1090): Sangam, Tirukkural, Thevaram/Tiruvasagam (Thirumurai), Nalayira Divya Prabandham, Kamba Ramayanam, Thiruppugazh, Siddhar songs, modern nationalised works.",
+    "formats": [
+      "html",
+      "pdf",
+      "epub"
+    ],
+    "access_methods": [
+      "per-file html/pdf listed at https://www.projectmadurai.org/pmworks.html"
+    ],
+    "license": "'anyone located anywhere may download a copy for personal use or read what we publish on the internet, free of charge.' 'Distribution of the etext collections of Project Madurai by third parties is permitted, provided the header page containing the Project Logo and credit acknowledgements are kept intact. Please contact the Project Coordinators before online distribution.'",
+    "license_url": "https://www.projectmadurai.org/",
+    "rights_holder": "Project Madurai (e-text preparation); underlying classical works PD; some modern works nationalised by Tamil Nadu govt",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "None stated",
+    "attribution_required": "Keep PM header page; credit 'Project Madurai, etext preparation by <volunteers>'",
+    "robots_txt": "Fetched: generic 'User-agent: * Disallow:' plus 'Disallow: /cgi-bin/' and /dpmm/forum/ (malformed line).",
+    "rate_limit_guidance": "No published limit; volunteer project - sequential with >=2 s delay; ~1,090 files.",
+    "requires_login": false,
+    "recommended_rights_class": "personal-use",
+    "priority": 1,
+    "notes": "Primary Tamil Saiva/Vaishnava devotional source. Some later e-texts are modern authors' works (check per-file header).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.projectmadurai.org/",
+      "https://www.projectmadurai.org/pmworks.html",
+      "https://www.projectmadurai.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "tamil-virtual-academy",
+    "name": "Tamil Virtual Academy (tamilvu.org) and Tamil Digital Library (tamildigitallibrary.in)",
+    "url": "https://tamildigitallibrary.in/",
+    "operator": "Tamil Virtual Academy, Government of Tamil Nadu",
+    "content_scope": "Tamil classics with commentaries (TVA library), scanned rare books, palm-leaf manuscripts, periodicals in the Tamil Digital Library.",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "per-page html/pdf"
+    ],
+    "license": "tamildigitallibrary.in footer: 'Copyright (c) 2026, All rights reserved by Tamil Virtual Academy'. Separately, Wikimedia Commons hosts a TVA letter releasing books nationalised by the TN government under CC0 1.0, and a TN government order directing departments to release content under CC BY-SA (via search; not fetched directly).",
+    "license_url": "https://tamildigitallibrary.in/disclaimer",
+    "rights_holder": "Tamil Virtual Academy / authors",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "'Tamil Virtual Academy'",
+    "robots_txt": "tamildigitallibrary.in/robots.txt 404; www.tamilvu.org returned 403 for robots.txt and an Apache test page on 2026-12-04.",
+    "rate_limit_guidance": "No automated access until licence clarified.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Items released via Wikimedia Commons/ta.wikisource under CC0/CC BY-SA can be taken from Wikisource dumps instead. Site-wide terms otherwise all-rights-reserved.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://tamildigitallibrary.in/",
+      "https://tamildigitallibrary.in/disclaimer",
+      "https://commons.wikimedia.org/wiki/Institution:Tamil_Virtual_Academy",
+      "https://wiki.creativecommons.org/wiki/India:_Tamil_Nadu:_Information_Department_of_Government_of_Tamil_Nadu"
+    ]
+  },
+  {
+    "source_id": "shaivam-org",
+    "name": "shaivam.org (Thirumurai and Saiva Siddhanta texts)",
+    "url": "https://shaivam.org/",
+    "operator": "Shaivam.org volunteers",
+    "content_scope": "Complete 12 Thirumurai with meanings and audio, Saiva Siddhanta sastras, stotras.",
+    "formats": [
+      "html",
+      "mp3"
+    ],
+    "access_methods": [
+      "per-page html (Cloudflare challenge)"
+    ],
+    "license": "unclear - no terms page could be read (403 Cloudflare 'Just a moment'); search found no licence statement.",
+    "license_url": "",
+    "rights_holder": "unclear",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "robots.txt request returned an HTML app page (no parseable rules); site content behind Cloudflare challenge.",
+    "rate_limit_guidance": "Do not automate.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 5,
+    "notes": "Use Project Madurai / ta.wikisource for Thirumurai text instead; shaivam's modern meanings/translations are presumptively copyrighted.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://shaivam.org/robots.txt",
+      "https://shaivam.org/to-practise/thirumurai-series-foreword"
+    ]
+  },
+  {
+    "source_id": "dravidaveda",
+    "name": "dravidaveda.org (Nalayira Divya Prabandham with commentaries)",
+    "url": "https://dravidaveda.org/",
+    "operator": "Dravida Veda",
+    "content_scope": "Nalayira Divya Prabandham text with traditional commentaries (vyakhyanams), Divya Desams.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "'(c) Dravida Veda | All rights reserved'.",
+    "license_url": "https://dravidaveda.org/",
+    "rights_holder": "Dravida Veda",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-agent: * Crawl-Delay: 20'.",
+    "rate_limit_guidance": "Crawl-delay 20 s; but no ingestion recommended.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "SECURITY: homepage HTML contained injected casino/gambling SEO spam on 2026-12-04 - treat site as compromised. Use Project Madurai for the Prabandham text.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://dravidaveda.org/",
+      "https://dravidaveda.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "vedic-heritage-portal",
+    "name": "Vedic Heritage Portal (vedicheritage.gov.in)",
+    "url": "https://vedicheritage.gov.in/",
+    "operator": "Indira Gandhi National Centre for the Arts (IGNCA), Ministry of Culture, Govt of India; hosted by NIC",
+    "content_scope": "Samhitas, Brahmanas, Aranyakas, Upanisads of all four Vedas and sakhas with text images/PDFs and audio/video recitations; Vedangas; essays.",
+    "formats": [
+      "html",
+      "pdf",
+      "mp3",
+      "mp4"
+    ],
+    "access_methods": [
+      "per-page html; per-file audio/pdf"
+    ],
+    "license": "Copyright Policy: 'The contents of this website can not be reproduced partially or fully, without written permission from Indira Gandhi National Center for the Arts or the contributor (with intimate to IGNCA). If referred to as a part of another publication, the source must be appropriately acknowledged.'",
+    "license_url": "https://vedicheritage.gov.in/copyright-policy/",
+    "rights_holder": "IGNCA / contributors (reciters, institutions)",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "Not explicit; reproduction requires permission",
+    "attribution_required": "'Vedic Heritage Portal, IGNCA, Ministry of Culture, Govt of India'",
+    "robots_txt": "Fetched: WordPress defaults (Disallow /wp-admin/, /wp-includes/, /wp-content/plugins/) plus disallow for the intro video.",
+    "rate_limit_guidance": "Do not bulk download without IGNCA permission.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 3,
+    "notes": "Recitation audio is uniquely valuable (performer rights). Write to IGNCA for permission for personal indexing; until then link-only. DharmicData's Vedas were scraped from here.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://vedicheritage.gov.in/copyright-policy/",
+      "https://vedicheritage.gov.in/terms-conditions/",
+      "https://vedicheritage.gov.in/robots.txt"
+    ]
+  },
+  {
+    "source_id": "nmm-namami-kriti-sampada",
+    "name": "National Mission for Manuscripts (namami.gov.in) / Kriti Sampada / Gyan Bharatam National Digital Repository",
+    "url": "https://namami.gov.in/",
+    "operator": "Ministry of Culture, Govt of India (NMM, now under Gyan Bharatam)",
+    "content_scope": "Manuscript metadata (40+ lakh records reported) and digitised manuscript images.",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "web portal (could not connect on 2026-12-04)"
+    ],
+    "license": "unclear - portal unreachable; PIB release says manuscripts/metadata may be shared 'wherever permissible', with restricted or rights-protected materials subject to access restrictions.",
+    "license_url": "",
+    "rights_holder": "Govt of India / manuscript-holding institutions",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "Connection to namami.gov.in failed (no response) on 2026-12-04.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 5,
+    "notes": "Manuscript images, not e-texts; low value for a text RAG until OCR/transcriptions are released under a licence.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2293807"
+    ]
+  },
+  {
+    "source_id": "indian-culture-portal",
+    "name": "Indian Culture portal (indianculture.gov.in)",
+    "url": "https://www.indianculture.gov.in/",
+    "operator": "Ministry of Culture, Govt of India (IIT Bombay implementation)",
+    "content_scope": "Rare books, manuscripts, gazetteers, audio-visual archives from government repositories.",
+    "formats": [
+      "pdf",
+      "html"
+    ],
+    "access_methods": [
+      "per-page html (JS app)"
+    ],
+    "license": "unclear - terms page is a JavaScript shell (1.5 KB) and could not be read.",
+    "license_url": "https://www.indianculture.gov.in/terms-conditions",
+    "rights_holder": "unclear",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-agent: * Allow: /'.",
+    "rate_limit_guidance": "n/a until terms are known.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 5,
+    "notes": "Re-check terms with a browser.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.indianculture.gov.in/robots.txt",
+      "https://www.indianculture.gov.in/terms-conditions"
+    ]
+  },
+  {
+    "source_id": "ndli",
+    "name": "National Digital Library of India (NDLI)",
+    "url": "https://ndl.iitkgp.ac.in/",
+    "operator": "IIT Kharagpur for Ministry of Education",
+    "content_scope": "Aggregated metadata and links to millions of resources incl. Indian-language books.",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "portal (login required for many items)"
+    ],
+    "license": "Terms: contents 'are for personal and/or institutional learning and knowledge enrichment only and cannot be used for any commercial purpose'; user is restricted from 'Engaging in any data mining, data harvesting, data extraction...'.",
+    "license_url": "https://ndl.iitkgp.ac.in/terms",
+    "rights_holder": "Source organisations",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "Data mining/harvesting prohibited",
+    "attribution_required": "",
+    "robots_txt": "Not fetched.",
+    "rate_limit_guidance": "No automated access.",
+    "requires_login": true,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Use only to discover the original source institution.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://ndl.iitkgp.ac.in/terms"
+    ]
+  },
+  {
+    "source_id": "hf-itihasa",
+    "name": "Itihasa Sanskrit-English parallel corpus (rahular/itihasa)",
+    "url": "https://huggingface.co/datasets/rahular/itihasa",
+    "operator": "Rahul Aralikatte et al. (WAT 2021)",
+    "content_scope": "93,033 Sanskrit sloka / English translation pairs from M. N. Dutt's translations of the Ramayana and Mahabharata (train 75,162 / dev 6,149 / test 11,722).",
+    "formats": [
+      "json",
+      "parquet"
+    ],
+    "access_methods": [
+      "HF datasets load_dataset('rahular/itihasa')",
+      "git repo https://github.com/rahular/itihasa (raw JSON in gh-pages/res)"
+    ],
+    "license": "Dataset card: apache-2.0. Upstream English: M. N. Dutt (1855-1912) translations published 1891-1905 - public domain.",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "rights_holder": "Dataset compilation: authors (Apache-2.0); text PD",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "yes",
+    "commercial_use": "yes",
+    "derivatives": "yes",
+    "ml_restrictions": "None",
+    "attribution_required": "Cite Aralikatte et al. 2021 (WAT) and 'M. N. Dutt translation'",
+    "robots_txt": "Not applicable (HF API/git).",
+    "rate_limit_guidance": "Single download via HF hub.",
+    "requires_login": false,
+    "recommended_rights_class": "redistributable",
+    "priority": 2,
+    "notes": "Shuffled splits break narrative order - use the gh-pages/res JSON for ordered text. Sanskrit side follows Dutt's (vulgate) recension, not the critical edition. GitHub repo itself has no LICENSE file; rely on HF card.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://huggingface.co/datasets/rahular/itihasa",
+      "https://github.com/rahular/itihasa",
+      "https://aclanthology.org/2021.wat-1.22/"
+    ]
+  },
+  {
+    "source_id": "dharmicdata",
+    "name": "DharmicData (bhavykhatri/DharmicData; HF mirror kooldeveloper/DharmicData)",
+    "url": "https://github.com/bhavykhatri/DharmicData",
+    "operator": "Bhavy Khatri (community)",
+    "content_scope": "JSON for Ramcharitmanas, Bhagavad Gita (+ Swami Ramsukhdas commentary etc.), Valmiki Ramayana (+ English translation and word meanings), Mahabharata, Rigveda, Yajurveda, Atharvaveda, Samaveda.",
+    "formats": [
+      "json"
+    ],
+    "access_methods": [
+      "git repo https://github.com/bhavykhatri/DharmicData",
+      "HF https://huggingface.co/datasets/kooldeveloper/DharmicData"
+    ],
+    "license": "Repo LICENSE.txt: ODC Open Database License (ODbL) - covers the database structure only, not the contents' copyright.",
+    "license_url": "https://opendatacommons.org/licenses/odbl/",
+    "rights_holder": "Mixed: README lists sources IIT Kanpur Ramcharitmanas and Gita Supersite, sacred-texts Mahabharata, svenkatreddy/Ramayana_Book, Vedic Heritage Portal, Wikisource Griffith Samaveda",
+    "personal_use": "unclear",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "Only for PD components",
+    "ml_restrictions": "Upstream IITK ToU forbids ML use of copyrighted translations; Vedic Heritage Portal forbids reproduction",
+    "attribution_required": "n/a",
+    "robots_txt": "Not applicable (git).",
+    "rate_limit_guidance": "git clone.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Sample Gita JSON carries Swami Ramsukhdas' Hindi commentary (Gita Press, in copyright); Valmiki Ramayana English is a modern translation with word meanings (IITK/valmiki-style, in copyright); Vedas scraped from vedicheritage.gov.in. ODbL does not cure upstream copyright/ToU problems - licence laundering risk.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://github.com/bhavykhatri/DharmicData",
+      "https://github.com/bhavykhatri/DharmicData/blob/main/LICENSE.txt",
+      "https://huggingface.co/datasets/kooldeveloper/DharmicData"
+    ]
+  },
+  {
+    "source_id": "hf-gita-ramayana-misc",
+    "name": "Assorted Hugging Face Gita / Ramayana / Ramcharitmanas datasets",
+    "url": "https://huggingface.co/datasets?search=gita",
+    "operator": "Various individual uploaders",
+    "content_scope": "e.g. JDhruv14/Bhagavad-Gita_Dataset (sa/hi/en, from an IGNCA/ASI-library scan, no licence tag), JDhruv14/Mahabharata & JDhruv14/Ramayana (apache-2.0 tag, no provenance), yashnbx/gita_supersite_dump (IITK scrape incl. Ramsukhdas, Chinmayananda, Gambhirananda...), sweatSmile/Bhagavad-Gita-Vyasa-Edwin-Arnold (LLM-generated QA from Arnold), OEvortex/Bhagavad_Gita (mit), adiiva/ramcharitmanas (no licence), bpHigh/iNLTK_Sanskrit_Shlokas_Dataset (cc-by-sa-4.0).",
+    "formats": [
+      "csv",
+      "parquet",
+      "json"
+    ],
+    "access_methods": [
+      "HF hub API https://huggingface.co/api/datasets?search=<q>"
+    ],
+    "license": "Per dataset tag; most tags are uploader assertions without provenance; several tags conflict with upstream rights.",
+    "license_url": "",
+    "rights_holder": "Mostly upstream translators/publishers",
+    "personal_use": "unclear",
+    "local_indexing": "no",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "Per dataset",
+    "robots_txt": "Not applicable (HF API).",
+    "rate_limit_guidance": "HF hub API; anonymous requests are rate-limited - one call per dataset.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Default to do-not-ingest unless a dataset documents PD upstream (like rahular/itihasa). LLM-generated QA sets add hallucination risk to a scripture RAG.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://huggingface.co/datasets/JDhruv14/Bhagavad-Gita_Dataset",
+      "https://huggingface.co/datasets/yashnbx/gita_supersite_dump",
+      "https://huggingface.co/datasets/sweatSmile/Bhagavad-Gita-Vyasa-Edwin-Arnold",
+      "https://huggingface.co/datasets/JDhruv14/Mahabharata",
+      "https://huggingface.co/datasets/adiiva/ramcharitmanas"
+    ]
+  },
+  {
+    "source_id": "hf-hinduism-scriptures-complete",
+    "name": "Tanuj32/hinduism-scriptures-complete (HF)",
+    "url": "https://huggingface.co/datasets/Tanuj32/hinduism-scriptures-complete",
+    "operator": "HF user Tanuj32",
+    "content_scope": "170,000+ TXT files in 6 ZIPs and 151 PDF books from 'Gyan' and 'BharatGyan', including LLM (groq) outputs.",
+    "formats": [
+      "txt",
+      "pdf",
+      "zip"
+    ],
+    "access_methods": [
+      "HF hub download"
+    ],
+    "license": "Card tag: cc0-1.0 - no provenance for the scraped/LLM content or the PDFs.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "rights_holder": "unclear (third-party sites and book publishers)",
+    "personal_use": "unclear",
+    "local_indexing": "no",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "Not applicable.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Classic licence-laundering pattern (blanket CC0 over scraped and machine-generated content and PDFs of books). Also untrusted archives - do not download.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://huggingface.co/datasets/Tanuj32/hinduism-scriptures-complete"
+    ]
+  },
+  {
+    "source_id": "gita-press",
+    "name": "Gita Press, Gorakhpur (publications and gitapress.org)",
+    "url": "https://gitapress.org/",
+    "operator": "Gita Press, a unit of Gobind Bhawan Karyalaya",
+    "content_scope": "Sanskrit-Hindi editions with translations/commentaries: Ramcharitmanas, Gita (Sadhak Sanjivani by Swami Ramsukhdas, Tattva-vivechani by Jayadayal Goyandka), Valmiki Ramayana, Mahabharata, Puranas, Upanisads, Kalyan magazine.",
+    "formats": [
+      "pdf",
+      "html"
+    ],
+    "access_methods": [
+      "print purchase; occasional time-limited free PDFs (e.g. 15-day Ramcharitmanas download in Jan 2024 per Deccan Herald)"
+    ],
+    "license": "Footer: '(c) 2026 Gita Press, Gorakhpur ... All rights reserved'. Terms page (JS) unreadable. No open licence.",
+    "license_url": "https://gitapress.org/terms-condition",
+    "rights_holder": "Gobind Bhawan Karyalaya (Gita Press); individual authors' estates",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "unclear (no grant)",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-Agent: * Allow: / Disallow: /cms/ /cms-api/ /api/'.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Sanskrit/Avadhi mula text in Gita Press editions is PD, but Hindi translations, commentaries and editorial apparatus by 20th-c. authors (Ramsukhdas d. 2005, Goyandka d. 1965, Hanuman Prasad Poddar d. 1971, etc.) are in copyright in India (life+60). Only Gita Press works whose author died before 1966 AND were published long ago could be PD in India - verify per title. Many third-party datasets embed Gita Press text (gita/gita, DharmicData).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://gitapress.org/",
+      "https://gitapress.org/robots.txt",
+      "https://www.deccanherald.com/india/unable-to-meet-demand-gita-press-to-allow-free-download-of-ramcharitmanas-from-its-website-2848581"
+    ]
+  },
+  {
+    "source_id": "bbt-vedabase",
+    "name": "Bhaktivedanta Book Trust / Vedabase.io",
+    "url": "https://vedabase.io/en/",
+    "operator": "Bhaktivedanta Book Trust International / Bhaktivedanta Archives",
+    "content_scope": "Bhagavad-gita As It Is, Srimad-Bhagavatam, Caitanya-caritamrta translations and purports by A.C. Bhaktivedanta Swami Prabhupada; lectures, letters.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "'Content used with permission of (c) The Bhaktivedanta Book Trust International, Inc. All rights reserved. And the Bhaktivedanta Archives Inc, Owner of the VedaBase(TM)'.",
+    "license_url": "https://vedabase.io/en/",
+    "rights_holder": "The Bhaktivedanta Book Trust International, Inc.; Bhaktivedanta Archives",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-agent: * Crawl-delay: 10 Allow: /' with disallows for /*/accounts/, /*/search/*, /*/side-by-side/*, /*/advanced-view/ etc.; BLEXBot, MJ12bot blocked.",
+    "rate_limit_guidance": "n/a (do not ingest).",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Copyrighted - MARK. Ownership of some BBT copyrights is litigated (BBT India v. others, Delhi HC 2023; BBTI history) - irrelevant to us: no licence exists. Sanskrit/Bengali verses can be taken from PD sources instead.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://vedabase.io/en/",
+      "https://vedabase.io/robots.txt"
+    ]
+  },
+  {
+    "source_id": "ramakrishna-advaita-ashrama",
+    "name": "Ramakrishna Math / Advaita Ashrama publications",
+    "url": "https://advaitaashrama.org/",
+    "operator": "Ramakrishna Math (Chennai, Mylapore), Advaita Ashrama (Mayavati/Kolkata)",
+    "content_scope": "English translations of Upanisads, Gita, Brahmasutra-bhasya (Swami Gambhirananda, Swami Nikhilananda, Swami Adidevananda, Swami Madhavananda), Complete Works of Swami Vivekananda, Prabuddha Bharata.",
+    "formats": [
+      "pdf",
+      "html"
+    ],
+    "access_methods": [
+      "print/ebook purchase"
+    ],
+    "license": "No licence found. Advaita Ashrama site blocked our client ('Sorry, you have been blocked', Cloudflare); robots.txt: 'Content-Signal: search=yes,ai-train=no,use=reference'. Prabuddha Bharata: 'cannot be reproduced elsewhere without written permission' (search snippet).",
+    "license_url": "",
+    "rights_holder": "Ramakrishna Math / Advaita Ashrama",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "ai-train=no content signal",
+    "attribution_required": "",
+    "robots_txt": "Fetched advaitaashrama.org/robots.txt: 'User-agent: * Content-Signal: search=yes,ai-train=no,use=reference Allow: /'; Amazonbot, Applebot-Extended, Bytespider, CCBot, ClaudeBot, Diffbot etc. 'Disallow: /'.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Modern swamis' translations are copyrighted (e.g. Gambhirananda d. 1988 -> India PD 2049). Vivekananda's own lectures (d. 1902) are PD in India; use en.wikisource 'Complete Works' but strip later editorial notes and the Vedanta Society of Southern California items noted as US-copyrighted.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://advaitaashrama.org/robots.txt",
+      "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda"
+    ]
+  },
+  {
+    "source_id": "kamakoti-org",
+    "name": "kamakoti.org (Sri Kanchi Kamakoti Peetham)",
+    "url": "https://www.kamakoti.org/",
+    "operator": "Shri Kanchi Kamakoti Peetham",
+    "content_scope": "Discourses of Kanchi Paramacharya (Deivathin Kural translations), stotras, Vedic and dharma texts, Peetham history.",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "Terms of Service: 'The information/content provided on this site is intended for personal non-commercial use. Other than what is expressly provided herein, you agree and undertake not to download, use, copy, reproduce, distribute, display, broadcast, sale, license or otherwise exploit for any purpose any content without the prior written consent of the respective rightful owners.'",
+    "license_url": "https://www.kamakoti.org/main/terms_of_service.html",
+    "rights_holder": "Shri Kanchi Kamakoti Peetham / respective owners",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-agent: * Disallow: /cgi-bin/ /newlayout/ /main/contact.html ...'.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Read in browser; request permission if specific discourses are wanted.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.kamakoti.org/main/terms_of_service.html",
+      "https://www.kamakoti.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "vignanam",
+    "name": "Vaidika Vignanam (vignanam.org)",
+    "url": "https://vignanam.org/",
+    "operator": "Vaidika Vignanam",
+    "content_scope": "Stotras and Vedic suktas in many Indic scripts with audio.",
+    "formats": [
+      "html",
+      "pdf",
+      "mp3"
+    ],
+    "access_methods": [
+      "per-page html (our client received 'AccessDenied' for terms/about pages)"
+    ],
+    "license": "unclear - terms page returned 403 AccessDenied; no licence found via search (only an informal Google Group thread).",
+    "license_url": "",
+    "rights_holder": "unclear",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "robots.txt blocks AI crawlers (GPTBot, ClaudeBot, anthropic-ai, CCBot, PerplexityBot, Bytespider)",
+    "attribution_required": "",
+    "robots_txt": "Fetched: GPTBot, ClaudeBot, anthropic-ai, CCBot, PerplexityBot, Bytespider, AhrefsBot 'Disallow: /'.",
+    "rate_limit_guidance": "Do not automate.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Stotra mula texts are PD; get them from GRETIL/Wikisource. Pending written permission.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://vignanam.org/robots.txt",
+      "https://groups.google.com/g/vignanam/c/Prl0vCfbnOI"
+    ]
+  },
+  {
+    "source_id": "stotranidhi",
+    "name": "Stotra Nidhi (stotranidhi.com)",
+    "url": "https://stotranidhi.com/",
+    "operator": "stotranidhi.com",
+    "content_scope": "Telugu/Devanagari/IAST stotras.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html (Cloudflare challenge)"
+    ],
+    "license": "unclear - site and robots.txt behind Cloudflare challenge; app-store listings carry '(c) 2025 stotranidhi.com'.",
+    "license_url": "",
+    "rights_holder": "stotranidhi.com (claimed)",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "robots.txt returned 403 Cloudflare 'Just a moment' - not fetched.",
+    "rate_limit_guidance": "Do not automate.",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Contact stotranidhi@gmail.com for permission if needed; otherwise use PD sources.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://stotranidhi.com/robots.txt",
+      "https://apps.apple.com/us/app/id981063067"
+    ]
+  },
+  {
+    "source_id": "wisdomlib",
+    "name": "Wisdom Library (wisdomlib.org)",
+    "url": "https://www.wisdomlib.org/",
+    "operator": "wisdomlib (independent)",
+    "content_scope": "Very large aggregator of English translations (Ganguli Mahabharata, Puranas, Agamas, Ayurveda...) and glossaries; mix of PD and modern copyrighted translations (often with publisher ISBN/'Buy now' links).",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "No licence/terms page found (/terms 404); no copyright statement in footer.",
+    "license_url": "",
+    "rights_holder": "Varies per book",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "Fetched: disallows print-chapter.php, search, /journals/, /characters, query parameters ?i= ?l=.",
+    "rate_limit_guidance": "Do not crawl.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 5,
+    "notes": "Use only to discover editions; take PD translations from PG/IA/Wikisource.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.wisdomlib.org/robots.txt",
+      "https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan"
+    ]
+  },
+  {
+    "source_id": "valmikiramayan-net",
+    "name": "valmikiramayan.net (Desiraju Hanumanta Rao / K. M. K. Murthy translation)",
+    "url": "https://www.valmikiramayan.net/",
+    "operator": "Private site",
+    "content_scope": "Valmiki Ramayana sloka-by-sloka with word meanings and English translation (completed 2006).",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "No licence stated; translation completed 2006 by named translators - in copyright.",
+    "license_url": "",
+    "rights_holder": "Desiraju Hanumanta Rao and K. M. K. Murthy (translators)",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "robots.txt 404 on 2026-12-04.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Widely copied into GitHub/HF 'Ramayana' datasets - block those too. Use Griffith (verse, PD) / M.N. Dutt (prose, PD) for English.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.valmikiramayan.net/"
+    ]
+  },
+  {
+    "source_id": "clay-sanskrit-library",
+    "name": "Clay Sanskrit Library (NYU Press / JJC Foundation)",
+    "url": "https://claysanskritlibrary.org/",
+    "operator": "Clay Sanskrit Library, co-published by NYU Press and the JJC Foundation",
+    "content_scope": "56 facing-page Sanskrit-English volumes (kavya, epics incl. parts of Mahabharata and Ramayana).",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "access_methods": [
+      "print/ebook; website"
+    ],
+    "license": "'Copyright 2026 (c) Clay Sanskrit Library'. No open licence found on the homepage.",
+    "license_url": "https://claysanskritlibrary.org/",
+    "rights_holder": "Clay Sanskrit Library / JJC Foundation",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-agent: * Disallow: /wp-admin/ ... Crawl-delay: 10'.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Modern translations (2005-2009). If CSL ever posts an explicit open licence, re-evaluate (unverified rumours of free PDFs exist - none confirmed).",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://claysanskritlibrary.org/",
+      "https://claysanskritlibrary.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "kavita-kosh",
+    "name": "Kavita Kosh (kavitakosh.org)",
+    "url": "https://kavitakosh.org/",
+    "operator": "Kavita Kosh team (non-commercial project)",
+    "content_scope": "Very large Hindi/Urdu and regional-language poetry wiki incl. bhakti poets (Kabir, Surdas, Tulsidas, Mirabai, Raidas) and modern poets.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html (MediaWiki)"
+    ],
+    "license": "'Poems collected in Kavita Kosh are copyrighted by the respective poets and are, therefore, not available under any public license (e.g. GFDL)'; Hindi: 'संकलित सभी रचनाओं के सर्वाधिकार रचनाकार या अन्य वैध कॉपीराइट धारक के पास सुरक्षित हैं'.",
+    "license_url": "https://kavitakosh.org/kk/कॉपीराइट",
+    "rights_holder": "Respective poets / copyright holders",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "robots.txt Content-Signal 'ai-train=no'; AI crawlers disallowed",
+    "attribution_required": "'Kavita Kosh (kavitakosh.org)'",
+    "robots_txt": "Fetched: 'User-agent: * Content-Signal: search=yes,ai-train=no,use=reference Allow: /'; Amazonbot, Applebot-Extended, Bytespider, CCBot, ClaudeBot, Diffbot ... 'Disallow: /'.",
+    "rate_limit_guidance": "No bulk crawling.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Medieval bhakti poems are PD, but Kavita Kosh disclaims any public licence; take Tulsidas/Surdas/Kabir from hi.wikisource or PD printed editions instead. Never ingest modern poets.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://kavitakosh.org/kk/कॉपीराइट",
+      "http://kavitakosh.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "gujarati-lexicon",
+    "name": "GujaratiLexicon (gujaratilexicon.com)",
+    "url": "https://www.gujaratilexicon.com/",
+    "operator": "GujaratiLexicon (Ratilal Chandaria foundation)",
+    "content_scope": "Gujarati dictionaries (Gujarati-English, Bhagavadgomandal etc.), thesaurus, idioms, community literature section.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html; apps"
+    ],
+    "license": "'Copyright @2020 www.gujaratilexicon.com. All Rights Reserved'. Disclaimer says lexical data is compiled 'from various sources enumerated on our Credit page'.",
+    "license_url": "https://www.gujaratilexicon.com/disclaimer",
+    "rights_holder": "GujaratiLexicon / source dictionary publishers",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "Fetched: WordPress defaults only (Disallow /cms/wp-admin/).",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Lexical aid only; not a scripture source.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.gujaratilexicon.com/",
+      "https://www.gujaratilexicon.com/disclaimer",
+      "https://www.gujaratilexicon.com/robots.txt"
+    ]
+  },
+  {
+    "source_id": "ekatra-foundation",
+    "name": "Ekatra Foundation (Gujarati digital library)",
+    "url": "https://ekatra.org/",
+    "operator": "Ekatra Foundation (non-profit)",
+    "content_scope": "1,000+ digitised Gujarati books (classics incl. Narsinh Mehta-era and later literature), periodicals, audiobooks, selections from 3,000+ books.",
+    "formats": [
+      "html",
+      "pdf",
+      "epub"
+    ],
+    "access_methods": [
+      "per-page html/pdf"
+    ],
+    "license": "'(c) 2026 Ekatra Foundation. All rights reserved.' About page describes a 'completely free digital library' (નિઃશુલ્ક) but grants no reuse licence.",
+    "license_url": "https://ekatra.org/about",
+    "rights_holder": "Ekatra Foundation / authors",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "'Ekatra Foundation'",
+    "robots_txt": "ekatrafoundation.org/robots.txt redirected to the ekatra.org homepage (no robots file).",
+    "rate_limit_guidance": "Ask before bulk use.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Good candidate for a permission request for PD Gujarati devotional works (Narsinh Mehta, Akha, Premanand). Otherwise use gu.wikisource.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://ekatra.org/about",
+      "https://ekatra.org/"
+    ]
+  },
+  {
+    "source_id": "epustakalay",
+    "name": "ePustakalay (epustakalay.com) - Hindi/Sanskrit PDF library",
+    "url": "https://epustakalay.com/",
+    "operator": "epustakalay.com (private)",
+    "content_scope": "Tens of thousands of Hindi/Sanskrit PDFs (1,377 listing pages), many DLI/IA-derived, including in-copyright modern works (e.g. Sumitranandan Pant granthavali, Ganadevata).",
+    "formats": [
+      "pdf"
+    ],
+    "access_methods": [
+      "per-item PDF download"
+    ],
+    "license": "No licence statement found; mixes PD and in-copyright books.",
+    "license_url": "",
+    "rights_holder": "Varies (authors/publishers)",
+    "personal_use": "unclear",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "Fetched: WordPress rules (Disallow /wp-admin/, /wp-includes/, /wp-login.php, /profile/).",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Hosting status of many items is doubtful; find the same scans on IA/DLI with item-level rights review instead.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://epustakalay.com/",
+      "https://epustakalay.com/robots.txt"
+    ]
+  },
+  {
+    "source_id": "hindisamay",
+    "name": "Hindi Samay (hindisamay.com, Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya)",
+    "url": "https://www.hindisamay.com/",
+    "operator": "Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya, Wardha",
+    "content_scope": "Modern Hindi literature (fiction, poetry, criticism) plus some classic authors' samagra.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "No open licence; site states works are published with authors' permission and removed if an author objects.",
+    "license_url": "https://www.hindisamay.com/",
+    "rights_holder": "Authors",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "robots.txt 404 on 2026-12-04.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "Not a scripture source; listed for completeness of the Hindi survey.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.hindisamay.com/"
+    ]
+  },
+  {
+    "source_id": "tukaram-com",
+    "name": "tukaram.com (Sant Tukaram Gatha and translations)",
+    "url": "https://www.tukaram.com/",
+    "operator": "tukaram.com (private)",
+    "content_scope": "Tukaram Gatha (Marathi) with translations into many Indian and foreign languages.",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "'(c) 2025 tukaram.com All rights reserved.'",
+    "license_url": "https://www.tukaram.com/",
+    "rights_holder": "tukaram.com / translators",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "Fetched: 'User-agent: * Crawl-delay: 10' and admin/config disallows.",
+    "rate_limit_guidance": "Crawl-delay 10 s; no ingestion recommended.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Gatha text itself (17th c.) is PD; the site's edition and translations are not licensed. For Marathi: use mr.wikisource (Jnaneshwari chapters present), GRETIL Marathi files, PD prints on IA (e.g. Indu Prakash Gatha 1869-73 if found), and Fraser & Marathe (1909-1915, US-PD) for English. sanskritdocuments.org Marathi section is do-not-ingest.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.tukaram.com/",
+      "https://www.tukaram.com/robots.txt"
+    ]
+  },
+  {
+    "source_id": "kathamrita-ramakrishnavivekananda-info",
+    "name": "Sri Sri Ramakrishna Kathamrita (Bengali) at ramakrishnavivekananda.info",
+    "url": "https://www.ramakrishnavivekananda.info/kathamrita/pdfhtml.htm",
+    "operator": "ramakrishnavivekananda.info (devotee-run site)",
+    "content_scope": "Bengali Kathamrita (Mahendranath Gupta, d. 1932) in PDF and Unicode HTML.",
+    "formats": [
+      "pdf",
+      "html"
+    ],
+    "access_methods": [
+      "per-file pdf/html"
+    ],
+    "license": "No licence statement on the page.",
+    "license_url": "",
+    "rights_holder": "Underlying text PD in India (author d. 1932); transcription rights unclear",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "'Text: Sri Sri Ramakrishna Kathamrita by M. (Mahendranath Gupta); digital edition ramakrishnavivekananda.info'",
+    "robots_txt": "robots.txt 404 on 2026-12-04.",
+    "rate_limit_guidance": "Small site - manual download only.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Bengali options are thin: check bn.wikisource dumps first (Chaitanya-charitamrita not found by title search; API rate-limited before further checks). Kathamrita's English 'Gospel' by Nikhilananda (1942) is copyrighted - exclude.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.ramakrishnavivekananda.info/kathamrita/pdfhtml.htm"
+    ]
+  },
+  {
+    "source_id": "vachana-sanchaya",
+    "name": "Vachana Sanchaya (vachana.sanchaya.net) - Kannada vachana corpus",
+    "url": "https://vachana.sanchaya.net/",
+    "operator": "Sanchaya volunteers (Omshivaprakash H. L., Pavithra Hanchagaiah et al.)",
+    "content_scope": "~21,000 vachanas of 200+ vachanakaras (Basavanna, Akka Mahadevi, Allama Prabhu ...), lexicon, n-grams; based on the 15-volume Samagra Vachana Samputa (Govt of Karnataka).",
+    "formats": [
+      "html",
+      "json"
+    ],
+    "access_methods": [
+      "per-page html",
+      "'OpenData API' mentioned in 2014 CIS article (not verified)"
+    ],
+    "license": "No licence found on site; robots Content-Signal 'ai-train=no, use=reference'. Source volumes (Samagra Vachana Samputa) were released by the Dept of Kannada & Culture under a Creative Commons licence allowing commercial use (Bangalore Mirror via CIS, 2014) and are on kn.wikisource.",
+    "license_url": "https://cis-india.org/openness/news/bangalore-mirror-shyam-prasad-105-kannada-books-released-under-creative-commons",
+    "rights_holder": "Vachana texts PD (12th c.); edition: Govt of Karnataka (CC); site: Sanchaya",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "robots Content-Signal ai-train=no",
+    "attribution_required": "'Vachana Sanchaya (vachana.sanchaya.net)'; for kn.wikisource copies: 'Samagra Vachana Samputa, Dept of Kannada & Culture, Govt of Karnataka, CC licence'",
+    "robots_txt": "Fetched: 'User-agent: * Content-Signal: search=yes,ai-train=no,use=reference Allow: /'; AI crawlers (Amazonbot, Applebot-Extended, Bytespider, CCBot, ClaudeBot, Diffbot ...) disallowed.",
+    "rate_limit_guidance": "Do not crawl; prefer kn.wikisource dump.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 3,
+    "notes": "Best path for Kannada vachanas: kn.wikisource dump (CC-released government volumes) -> redistributable bucket. Use Sanchaya only for cross-checking.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://vachana.sanchaya.net/",
+      "https://vachana.sanchaya.net/robots.txt",
+      "https://cis-india.org/openness/blog/openaccessweek-april-3-2014-subhashish-panigrahi-vachana-sanchaya",
+      "https://cis-india.org/openness/news/bangalore-mirror-shyam-prasad-105-kannada-books-released-under-creative-commons"
+    ]
+  },
+  {
+    "source_id": "andhrabharati",
+    "name": "AndhraBharati (andhrabharati.com) - Telugu classical literature and dictionaries",
+    "url": "https://www.andhrabharati.com/",
+    "operator": "AndhraBharati (private, award from AP govt)",
+    "content_scope": "Telugu kavya, Annamacharya/Tyagaraja/Ramadasu kirtanas, Pothana Bhagavatam, dictionaries (Telugu and Sanskrit).",
+    "formats": [
+      "html"
+    ],
+    "access_methods": [
+      "per-page html"
+    ],
+    "license": "unclear - no licence or terms located on homepage.",
+    "license_url": "",
+    "rights_holder": "unclear",
+    "personal_use": "yes",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "'AndhraBharati (andhrabharati.com)'",
+    "robots_txt": "Fetched: 'User-agent: * Crawl-delay: 1 Disallow:' (allow all, 1 s delay).",
+    "rate_limit_guidance": "Crawl-delay 1 s, but do not bulk ingest until terms clarified.",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "Ask the maintainers about personal indexing of PD kirtanas; otherwise use te.wikisource.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://www.andhrabharati.com/",
+      "https://www.andhrabharati.com/robots.txt"
+    ]
+  },
+  {
+    "source_id": "ttd-annamacharya-project",
+    "name": "TTD Annamacharya Project (Tirumala Tirupati Devasthanams)",
+    "url": "https://tirumala.org/Annamacharya%20project.aspx",
+    "operator": "Tirumala Tirupati Devasthanams (TTD)",
+    "content_scope": "Annamacharya sankirtanas (copper-plate corpus, ~12-14k surviving), published editions, audio/video.",
+    "formats": [
+      "html",
+      "mp3",
+      "pdf"
+    ],
+    "access_methods": [
+      "per-page html; TTD publications"
+    ],
+    "license": "'Copyright (c) 2015-2026 Tirumala Tirupati Devasthanams(TTD), All Rights Reserved'.",
+    "license_url": "https://tirumala.org/Annamacharya%20project.aspx",
+    "rights_holder": "TTD (editions, recordings); kirtana texts (15th c.) PD",
+    "personal_use": "yes",
+    "local_indexing": "no",
+    "redistribution": "no",
+    "commercial_use": "no",
+    "derivatives": "no",
+    "ml_restrictions": "No grant",
+    "attribution_required": "",
+    "robots_txt": "Fetched tirumala.org/robots.txt (45 bytes; minimal rules).",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "restricted",
+    "priority": 4,
+    "notes": "TTD's 20th-c. edited volumes (Rallapalli, Veturi Prabhakara Sastri etc.) may be in copyright; recordings certainly are. Use te.wikisource / PD prints for lyrics.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://tirumala.org/Annamacharya%20project.aspx",
+      "https://tirumala.org/robots.txt"
+    ]
+  },
+  {
+    "source_id": "gaudiya-grantha-mandira",
+    "name": "Gaudiya Grantha Mandira (granthamandira.org / gaudiya.net)",
+    "url": "https://gaudiya.net/",
+    "operator": "Gaudiya Kosha projects (Jagadananda Das et al.)",
+    "content_scope": "Historically: Sanskrit/Bengali Gaudiya Vaishnava texts (Chaitanya-charitamrita, Bhakti-rasamrita-sindhu, Gita-govinda ...). One text (with Gaudiya Grantha Mandir credit) is in SARIT under CC BY-SA 4.0.",
+    "formats": [
+      "html",
+      "txt"
+    ],
+    "access_methods": [
+      "gaudiya.net says 'Soon to be hub of all Gaudiya Kosha projects. Visit us on Github.'"
+    ],
+    "license": "unclear for the main collection; SARIT copy: CC BY-SA 4.0.",
+    "license_url": "",
+    "rights_holder": "unclear",
+    "personal_use": "unclear",
+    "local_indexing": "unclear",
+    "redistribution": "unclear",
+    "commercial_use": "unclear",
+    "derivatives": "unclear",
+    "ml_restrictions": "unclear",
+    "attribution_required": "",
+    "robots_txt": "gaudiya.net/robots.txt fetched (1.2 KB); granthamandira.org now serves gambling-spam pages.",
+    "rate_limit_guidance": "n/a",
+    "requires_login": false,
+    "recommended_rights_class": "do-not-ingest",
+    "priority": 5,
+    "notes": "SECURITY: www.granthamandira.org domain appears hijacked (slot/gambling spam, 2026-12-04) - block it. Watch gaudiya.net/GitHub for a licensed re-release.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://gaudiya.net/",
+      "https://www.granthamandira.org/"
+    ]
+  },
+  {
+    "source_id": "karnataka-cc-kannada-classics",
+    "name": "Karnataka Dept of Kannada & Culture CC-released classics (Samagra Vachana Samputa, Samagra Dasa Sahitya) via kn.wikisource",
+    "url": "https://kn.wikisource.org/",
+    "operator": "Department of Kannada and Culture, Government of Karnataka (release, 2014); Kannada Wikisource volunteers (transcription)",
+    "content_scope": "105 books released under a Creative Commons licence in 2014, incl. 15 volumes of the Samagra Vachana Samputa (Basavanna, Akka Mahadevi, Allama Prabhu and other vachanakaras) and 35 volumes of the Samagra Dasa Sahitya (Purandaradasa, Kanakadasa and other Haridasas).",
+    "formats": [
+      "xml",
+      "html"
+    ],
+    "access_methods": [
+      "kn.wikisource dump https://dumps.wikimedia.org/knwikisource/latest/knwikisource-latest-pages-articles.xml.bz2 (81 MB, Dec 2026)",
+      "per-page html on kn.wikisource.org"
+    ],
+    "license": "Creative Commons (Bangalore Mirror via CIS-India, 29 Sep 2014: the licence entitles anyone 'to use the work in a commercial product or otherwise, and to modify it according to their needs'). Exact CC variant not verified - read the licence template on each kn.wikisource index page.",
+    "license_url": "https://cis-india.org/openness/news/bangalore-mirror-shyam-prasad-105-kannada-books-released-under-creative-commons",
+    "rights_holder": "Government of Karnataka, Department of Kannada and Culture (editions); vachana and dasa texts themselves are pre-modern (PD)",
+    "personal_use": "yes",
+    "local_indexing": "yes",
+    "redistribution": "conditions",
+    "commercial_use": "yes",
+    "derivatives": "yes (per the CC release)",
+    "ml_restrictions": "None stated",
+    "attribution_required": "'<Volume title>, Dept of Kannada and Culture, Govt of Karnataka, CC licence; transcription: Kannada Wikisource contributors (CC BY-SA 4.0)'",
+    "robots_txt": "As wikisource (use dumps; API/crawler paths disallowed for generic crawlers).",
+    "rate_limit_guidance": "Use the monthly kn.wikisource dump; see the wikisource entry for API limits.",
+    "requires_login": false,
+    "recommended_rights_class": "redistributable",
+    "priority": 2,
+    "notes": "Best open Kannada devotional source. Before marking pages redistributable, confirm each index page's licence template and that the book is one of the 105 released titles. Vachana Sanchaya (vachana.sanchaya.net) is based on the same Samputa but has its own unlicensed site; use it only for cross-checking.",
+    "verified_on": "2026-12-04",
+    "evidence_urls": [
+      "https://cis-india.org/openness/news/bangalore-mirror-shyam-prasad-105-kannada-books-released-under-creative-commons",
+      "https://dumps.wikimedia.org/knwikisource/latest/",
+      "https://cis-india.org/openness/blog/openaccessweek-april-3-2014-subhashish-panigrahi-vachana-sanchaya"
+    ]
+  }
+]

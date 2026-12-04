@@ -1,0 +1,341 @@
+"""Library access + hybrid retrieval + reference resolution.
+
+Retrieval for guidance works on *chunks* (modern-language retrieval units built from consecutive passages).
+  1. BM25 over chunks (FTS5, porter stemming)            — exact terms, names, rare words
+  2. dense cosine over chunk embeddings (if an index exists) — meaning ("I feel betrayed by my brother")
+  3. reciprocal-rank fusion, then diversity (cap per work / per edition) so one text cannot crowd out others
+  4. each hit is expanded to its passages, their neighbours, and the aligned original-language verse(s)
+Sanskrit/Indic lookup uses the folded trigram index (robust to script, spelling and sandhi).
+"""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from ..library import connect
+from ..textutil import fold, fold_nospace
+
+KIND_RANK = {"original": 0, "translation": 1, "commentary-translation": 2, "commentary": 3,
+             "word-meanings": 4, "summary": 5}
+
+_FTS_STOP = set("""a an and are as at be but by for from has have he her his i if in into is it its me my of on or
+our she so that the their them they this to was we were what when where which who why will with you your""".split())
+
+
+def fts_query(text: str, mode: str = "or") -> str:
+    """Turn free text into a safe FTS5 query (quoted terms, OR-ed), dropping stopwords."""
+    words = re.findall(r"\w+", text.lower(), re.UNICODE)
+    terms = [w for w in words if w not in _FTS_STOP and len(w) > 1]
+    if not terms:
+        terms = words[:8]
+    terms = list(dict.fromkeys(terms))[:24]
+    joiner = " OR " if mode == "or" else " AND "
+    return joiner.join(f'"{t}"' for t in terms)
+
+
+@dataclass
+class Hit:
+    chunk_id: int
+    edition_id: str
+    work_id: str
+    score: float
+    sources: dict = field(default_factory=dict)   # {"bm25": rank, "dense": rank}
+    text: str = ""
+    pids: list[str] = field(default_factory=list)
+
+
+class Library:
+    def __init__(self, db: sqlite3.Connection | None = None):
+        self.db = db or connect()
+        self._editions = {r["edition_id"]: dict(r) for r in self.db.execute("SELECT * FROM editions")}
+        self._works = {r["work_id"]: dict(r) for r in self.db.execute("SELECT * FROM works")}
+        self._aliases = self._build_aliases()
+
+    # ---------------------------------------------------------------- metadata
+    def edition(self, eid: str) -> dict | None:
+        return self._editions.get(eid)
+
+    def work(self, wid: str) -> dict | None:
+        return self._works.get(wid)
+
+    def editions_of(self, wid: str) -> list[dict]:
+        eds = [e for e in self._editions.values() if e["work_id"] == wid]
+        return sorted(eds, key=lambda e: (KIND_RANK.get(e["kind"], 9), e["lang"] != "sa", e["edition_id"]))
+
+    def works(self) -> list[dict]:
+        return list(self._works.values())
+
+    def stats(self) -> dict:
+        row = self.db.execute("SELECT value FROM meta WHERE key='stats'").fetchone()
+        return json.loads(row[0]) if row else {}
+
+    # ---------------------------------------------------------------- passages
+    @staticmethod
+    def _row(r: sqlite3.Row) -> dict:
+        d = dict(r)
+        d["path"] = json.loads(d["path"]) if d.get("path") else []
+        d["extra"] = json.loads(d["extra"]) if d.get("extra") else {}
+        return d
+
+    def passage(self, pid: str) -> dict | None:
+        r = self.db.execute("SELECT * FROM passages WHERE pid=?", (pid,)).fetchone()
+        return self._row(r) if r else None
+
+    def passage_by_id(self, rid: int) -> dict | None:
+        r = self.db.execute("SELECT * FROM passages WHERE id=?", (rid,)).fetchone()
+        return self._row(r) if r else None
+
+    def neighbours(self, pid: str, before: int = 1, after: int = 1) -> list[dict]:
+        p = self.passage(pid)
+        if not p:
+            return []
+        rows = self.db.execute("SELECT * FROM passages WHERE edition_id=? AND seq BETWEEN ? AND ? ORDER BY seq",
+                               (p["edition_id"], p["seq"] - before, p["seq"] + after)).fetchall()
+        return [self._row(r) for r in rows]
+
+    def section(self, edition_id: str, seq: int, limit: int = 400) -> list[dict]:
+        """All passages sharing the section (path minus last element) of the passage at seq."""
+        p = self.db.execute("SELECT path FROM passages WHERE edition_id=? AND seq=?", (edition_id, seq)).fetchone()
+        if not p:
+            return []
+        path = json.loads(p[0])
+        sec = json.dumps(path[:-1], ensure_ascii=False)[:-1]  # prefix match on JSON array
+        rows = self.db.execute(
+            "SELECT * FROM passages WHERE edition_id=? AND seq BETWEEN ? AND ? ORDER BY seq",
+            (edition_id, seq - limit, seq + limit)).fetchall()
+        return [self._row(r) for r in rows if r["path"].startswith(sec)]
+
+    def aligned(self, work_id: str, ref: str) -> list[dict]:
+        """All passages of a work with this ref across editions (original, translations, commentaries)."""
+        rows = self.db.execute("SELECT * FROM passages WHERE work_id=? AND ref=?", (work_id, ref)).fetchall()
+        out = [self._row(r) for r in rows]
+        return sorted(out, key=lambda p: (KIND_RANK.get(self._editions[p["edition_id"]]["kind"], 9),
+                                          p["edition_id"]))
+
+    def by_ref(self, work_id: str, ref: str, system: str | None = None) -> list[dict]:
+        """Resolve a citation: native refs first, then alternative numbering systems (refs table)."""
+        out = self.aligned(work_id, ref)
+        rows = self.db.execute("SELECT passage_id, system FROM refs WHERE work_id=? AND ref=?" +
+                               (" AND system=?" if system else ""),
+                               (work_id, ref, system) if system else (work_id, ref)).fetchall()
+        for rid, sysname in rows:
+            p = self.passage_by_id(rid)
+            if p:
+                p["matched_alt_system"] = sysname
+                for q in self.aligned(work_id, p["ref"]):
+                    if q["pid"] not in {x["pid"] for x in out}:
+                        q["matched_alt_system"] = sysname
+                        out.append(q)
+        return out
+
+    # ---------------------------------------------------------------- search
+    def bm25_chunks(self, query: str, k: int = 50, scope: str = "conversation") -> list[tuple[int, float]]:
+        q = fts_query(query)
+        if not q:
+            return []
+        sql = ("SELECT c.id, bm25(fts_chunks) AS s FROM fts_chunks JOIN chunks c ON c.id=fts_chunks.rowid "
+               "JOIN editions e ON e.edition_id=c.edition_id WHERE fts_chunks MATCH ? "
+               + ("AND e.retrieval='conversation' " if scope == "conversation" else "") +
+               "ORDER BY s LIMIT ?")
+        try:
+            return [(r[0], -r[1]) for r in self.db.execute(sql, (q, k)).fetchall()]
+        except sqlite3.OperationalError:
+            return []
+
+    def chunk(self, cid: int) -> dict | None:
+        r = self.db.execute("SELECT * FROM chunks WHERE id=?", (cid,)).fetchone()
+        if not r:
+            return None
+        d = dict(r)
+        d["pids"] = json.loads(d["pids"])
+        return d
+
+    def search_passages(self, query: str, k: int = 30, work_id: str | None = None,
+                        lang: str | None = None, kinds: tuple[str, ...] | None = None) -> list[dict]:
+        """Library search: English/Latin full text + Indic/Sanskrit folded lookup, merged."""
+        results: dict[int, float] = {}
+        q = fts_query(query, mode="and")
+        filt, args = "", []
+        if work_id:
+            filt += " AND p.work_id=?"
+            args.append(work_id)
+        if lang:
+            filt += " AND p.lang=?"
+            args.append(lang)
+        if q:
+            try:
+                for rid, s in self.db.execute(
+                        f"SELECT p.id, bm25(fts_passages) FROM fts_passages JOIN passages p ON p.id=fts_passages.rowid "
+                        f"WHERE fts_passages MATCH ? {filt} ORDER BY bm25(fts_passages) LIMIT ?", (q, *args, k)):
+                    results[rid] = -s
+            except sqlite3.OperationalError:
+                pass
+        key = fold_nospace(query)
+        if len(key) >= 4:
+            for (rid,) in self.db.execute(
+                    f"SELECT p.id FROM fts_indic f JOIN passages p ON p.id=f.rowid WHERE f.key LIKE ? {filt} LIMIT ?",
+                    (f"%{key}%", *args, k * 4)):
+                results.setdefault(rid, 50.0)
+        out = []
+        for rid, s in results.items():
+            p = self.passage_by_id(rid)
+            if not p:
+                continue
+            ed = self._editions[p["edition_id"]]
+            if kinds and ed["kind"] not in kinds:
+                continue
+            p["score"] = s
+            p["edition_kind"] = ed["kind"]
+            out.append(p)
+        out.sort(key=lambda p: (-p["score"] if p["score"] != 50.0 else 0, KIND_RANK.get(p["edition_kind"], 9)))
+        # originals first for Indic matches
+        out.sort(key=lambda p: (0 if p["score"] == 50.0 and p["edition_kind"] == "original" else 1))
+        return out[:k]
+
+    # ---------------------------------------------------------------- reference resolution
+    def _build_aliases(self) -> dict[str, str]:
+        al: dict[str, str] = {}
+        for wid, w in self._works.items():
+            al[fold(wid.replace("-", " "))] = wid
+            if w.get("title"):
+                al[fold(w["title"])] = wid
+        manual = {
+            "gita": "bhagavad-gita", "bhagavad gita": "bhagavad-gita", "bhagavadgita": "bhagavad-gita", "bg": "bhagavad-gita",
+            "gītā": "bhagavad-gita", "srimad bhagavad gita": "bhagavad-gita", "bhagwad gita": "bhagavad-gita",
+            "mahabharata": "mahabharata", "mbh": "mahabharata", "mahabharat": "mahabharata",
+            "ramayana": "ramayana-valmiki", "valmiki ramayana": "ramayana-valmiki", "ramayan": "ramayana-valmiki",
+            "rigveda": "rigveda-shakala", "rig veda": "rigveda-shakala", "rv": "rigveda-shakala", "rgveda": "rigveda-shakala",
+            "atharvaveda": "atharvaveda-shaunaka", "atharva veda": "atharvaveda-shaunaka",
+            "yajurveda": "vajasaneyi-samhita-madhyandina", "samaveda": "samaveda-kauthuma",
+            "isha upanishad": "isha-upanishad", "isa upanishad": "isha-upanishad", "ishavasya upanishad": "isha-upanishad",
+            "isopanisad": "isha-upanishad", "kena upanishad": "kena-upanishad", "katha upanishad": "katha-upanishad",
+            "kathopanishad": "katha-upanishad", "prashna upanishad": "prashna-upanishad", "mundaka upanishad": "mundaka-upanishad",
+            "mandukya upanishad": "mandukya-upanishad", "taittiriya upanishad": "taittiriya-upanishad",
+            "aitareya upanishad": "aitareya-upanishad", "chandogya upanishad": "chandogya-upanishad",
+            "brihadaranyaka upanishad": "brihadaranyaka-upanishad", "brhadaranyaka upanishad": "brihadaranyaka-upanishad",
+            "shvetashvatara upanishad": "shvetashvatara-upanishad", "svetasvatara upanishad": "shvetashvatara-upanishad",
+            "yoga sutra": "yoga-sutra", "yoga sutras": "yoga-sutra", "ys": "yoga-sutra", "patanjali yoga sutra": "yoga-sutra",
+            "brahma sutra": "brahma-sutra", "brahma sutras": "brahma-sutra", "vedanta sutra": "brahma-sutra", "bs": "brahma-sutra",
+            "manusmriti": "manusmriti", "manu smriti": "manusmriti", "laws of manu": "manusmriti", "manu": "manusmriti",
+            "bhagavata purana": "bhagavata-purana", "srimad bhagavatam": "bhagavata-purana", "bhagavatam": "bhagavata-purana",
+            "sb": "bhagavata-purana", "vishnu purana": "vishnu-purana", "shiva purana": "shiva-purana", "siva purana": "shiva-purana",
+            "devi mahatmya": "devi-mahatmya", "durga saptashati": "devi-mahatmya", "ashtavakra gita": "ashtavakra-gita",
+            "harivamsha": "harivamsha", "harivamsa": "harivamsha", "yoga vasistha": "yoga-vasistha",
+            "ramcharitmanas": "ramcharitmanas", "ramacharitamanasa": "ramcharitmanas", "narada bhakti sutra": "narada-bhakti-sutra",
+        }
+        for k, v in manual.items():
+            al[fold(k)] = v
+        return al
+
+    _REF_RE = re.compile(
+        r"(?P<name>(?:[A-Z][\w'’āīūṛṝḷṅñṭḍṇśṣṃḥĀĪŪṚṢŚ\-]*\.?\s?){1,4}?)\s*"
+        r"(?:\(\w+\)\s*)?(?:chapter\s+|ch\.\s*|verse\s+)?(?P<ref>\d+(?:[.:,]\s?\d+){0,3})")
+
+    def resolve_work(self, name: str) -> str | None:
+        key = fold(name.strip(" .,:;()"))
+        if key in self._aliases:
+            return self._aliases[key]
+        # tolerate trailing words like "says"
+        parts = key.split()
+        for n in range(len(parts), 0, -1):
+            k = " ".join(parts[:n])
+            if k in self._aliases:
+                return self._aliases[k]
+            k2 = " ".join(parts[-n:])
+            if k2 in self._aliases:
+                return self._aliases[k2]
+        return None
+
+    def find_references(self, text: str) -> list[dict]:
+        """Find citation-like strings ('Gita 2.47', 'Katha Upanishad 1.2.23', 'BG 18:66') in free text and
+        check each against the corpus. Returns [{span, name, work_id, ref, exists, passages}]."""
+        out = []
+        for m in self._REF_RE.finditer(text):
+            name, ref = m.group("name").strip(), m.group("ref")
+            wid = self.resolve_work(name)
+            if not wid:
+                continue
+            ref_n = re.sub(r"[:,]\s?", ".", ref).replace(" ", "")
+            passages = self.by_ref(wid, ref_n)
+            out.append({"span": (m.start(), m.end()), "text": m.group(0), "name": name, "work_id": wid,
+                        "ref": ref_n, "exists": bool(passages) or self._ref_prefix_exists(wid, ref_n),
+                        "in_corpus": wid in self._works, "passages": passages[:3]})
+        return out
+
+    def _ref_prefix_exists(self, wid: str, ref: str) -> bool:
+        """A chapter-level citation ('Gita 2') exists if any passage ref starts with it."""
+        r = self.db.execute("SELECT 1 FROM passages WHERE work_id=? AND (ref=? OR ref LIKE ?) LIMIT 1",
+                            (wid, ref, ref + ".%")).fetchone()
+        return bool(r)
+
+
+def rrf(rankings: list[list[int]], k: int = 60) -> dict[int, float]:
+    scores: dict[int, float] = {}
+    for ranking in rankings:
+        for rank, cid in enumerate(ranking):
+            scores[cid] = scores.get(cid, 0.0) + 1.0 / (k + rank + 1)
+    return scores
+
+
+class Retriever:
+    def __init__(self, lib: Library, embedder=None, index=None):
+        self.lib = lib
+        self.embedder = embedder
+        self.index = index
+        self._chunk_edition: np.ndarray | None = None
+
+    @property
+    def dense_ready(self) -> bool:
+        return self.embedder is not None and self.index is not None and self.index.exists()
+
+    def search(self, query: str, k: int = 12, per_work: int = 3, per_edition: int = 2,
+               exclude_works: set[str] | None = None, only_works: set[str] | None = None) -> list[Hit]:
+        rankings = []
+        bm = self.lib.bm25_chunks(query, k=60)
+        rankings.append([c for c, _ in bm])
+        dense_rank: list[int] = []
+        if self.dense_ready:
+            try:
+                qv = self.embedder.embed_query(query)
+                dense_rank = [c for c, _ in self.index.search(qv, k=60)]
+                rankings.append(dense_rank)
+            except Exception:
+                pass
+        fused = rrf(rankings)
+        ordered = sorted(fused, key=lambda c: -fused[c])
+        hits: list[Hit] = []
+        per_w: dict[str, int] = {}
+        per_e: dict[str, int] = {}
+        seen_refs: set[tuple[str, str]] = set()   # same verse via several translations counts once
+        for cid in ordered:
+            ch = self.lib.chunk(cid)
+            if not ch:
+                continue
+            ed = self.lib.edition(ch["edition_id"])
+            if not ed or ed["retrieval"] != "conversation":
+                continue
+            if exclude_works and ch["work_id"] in exclude_works:
+                continue
+            if only_works and ch["work_id"] not in only_works:
+                continue
+            if per_w.get(ch["work_id"], 0) >= per_work or per_e.get(ch["edition_id"], 0) >= per_edition:
+                continue
+            refs = {(ch["work_id"], pid.split(":", 1)[1]) for pid in ch["pids"]}
+            if refs & seen_refs:
+                continue
+            seen_refs |= refs
+            per_w[ch["work_id"]] = per_w.get(ch["work_id"], 0) + 1
+            per_e[ch["edition_id"]] = per_e.get(ch["edition_id"], 0) + 1
+            src = {}
+            if cid in rankings[0]:
+                src["bm25"] = rankings[0].index(cid)
+            if dense_rank and cid in dense_rank:
+                src["dense"] = dense_rank.index(cid)
+            hits.append(Hit(cid, ch["edition_id"], ch["work_id"], fused[cid], src, ch["text"], ch["pids"]))
+            if len(hits) >= k:
+                break
+        return hits

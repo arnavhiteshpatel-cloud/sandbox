@@ -1,0 +1,312 @@
+"""The guidance pipeline.
+
+    screen (deterministic safety) ─┐
+    UNDERSTAND (LLM → case file + search plan)
+    RETRIEVE (hybrid search per query + pinned user-cited verses + narratives + concepts)
+    COMPOSE (LLM, streamed; sources numbered)
+    [deep mode: CRITIQUE → REVISE]
+    VERIFY (deterministic quotes/markers/references) → final
+
+`Guide.respond()` yields events consumed by the HTTP layer (server-sent events):
+    {"type": "stage", "stage": "listening|searching|reflecting|writing|checking"}
+    {"type": "safety", "level": ..., "resources": [...]}
+    {"type": "sources", "items": [...]}             (cards, before writing starts)
+    {"type": "delta", "text": "..."}                (streamed draft)
+    {"type": "final", "text": ..., "citations": [...], "notes": {...}, "verification": {...},
+                      "analysis": {...}, "timing": {...}}
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+from dataclasses import dataclass, field
+from typing import Iterator
+
+from ..llm.client import LLM, LLMError
+from ..search.core import Library, Retriever
+from ..textutil import detect_script, quote_key
+from . import prompts as P
+from .knowledge import Knowledge, concept_note, narrative_note
+from .safety import resources_for, screen
+from .verify import verify
+
+MAX_HISTORY_TURNS = 10
+
+
+@dataclass
+class GuideOptions:
+    depth: str = "standard"          # standard | deep
+    max_sources: int = 8
+    region: str | None = None        # for crisis resources (IN, US, UK, CA, AU)
+    tradition: str | None = None     # user-selected tradition, if any
+    memory: list[str] = field(default_factory=list)   # user-approved memory items to include
+
+
+def _fmt_case(a: dict) -> str:
+    keep = ["summary", "key_facts", "people", "feelings", "underlying_question", "values_in_tension", "options",
+            "uncertainties", "blind_spots", "need", "ask_first", "clarifying_question"]
+    return json.dumps({k: a.get(k) for k in keep if a.get(k) not in (None, "", [])}, ensure_ascii=False, indent=1)
+
+
+def _transcript(history: list[dict], limit_chars: int = 24000) -> str:
+    lines = []
+    for m in history:
+        who = "Person" if m["role"] == "user" else "Ananta"
+        lines.append(f"{who}: {m['content']}")
+    s = "\n\n".join(lines)
+    return s[-limit_chars:]
+
+
+class Guide:
+    def __init__(self, lib: Library, retriever: Retriever, llm: LLM, knowledge: Knowledge | None = None):
+        self.lib = lib
+        self.retriever = retriever
+        self.llm = llm
+        self.knowledge = knowledge or Knowledge()
+
+    # ------------------------------------------------------------------ stage 1
+    def understand(self, history: list[dict], prior_case: dict | None, opts: GuideOptions) -> dict:
+        ctx = []
+        if prior_case:
+            ctx.append("Case file from earlier in this conversation (update it; keep still-relevant facts):\n"
+                       + _fmt_case(prior_case))
+        if opts.memory:
+            ctx.append("Things the person has asked Ananta to remember from earlier conversations:\n- "
+                       + "\n- ".join(opts.memory))
+        ctx.append("Conversation (most recent last):\n" + _transcript(history[-MAX_HISTORY_TURNS * 2:]))
+        msgs = [{"role": "system", "content": P.UNDERSTAND_INSTRUCTIONS},
+                {"role": "user", "content": "\n\n".join(ctx)}]
+        try:
+            a = self.llm.chat_json(msgs, P.UNDERSTAND_SCHEMA, temperature=0.2, max_tokens=1800)
+        except (LLMError, Exception):
+            last = history[-1]["content"]
+            a = {"summary": last[:400], "key_facts": [], "underlying_question": last[:200], "need": "mixed",
+                 "risk": "none", "ask_first": False, "themes": [], "search_queries": [last[:300]],
+                 "scripture_question": False, "_fallback": True}
+        a.setdefault("search_queries", [])
+        if not a["search_queries"]:
+            a["search_queries"] = [history[-1]["content"][:300]]
+        return a
+
+    # ------------------------------------------------------------------ stage 2
+    def pinned_from_user(self, text: str) -> tuple[list[dict], list[str]]:
+        """Verses the person cited or quoted: fetch real ones; note ones that don't exist."""
+        pinned, notes = [], []
+        for r in self.lib.find_references(text):
+            if r["in_corpus"] and not r["exists"]:
+                notes.append(f"The person cited \"{r['text']}\". No such passage exists in the library's "
+                             f"edition(s) of that work — gently point this out; do not pretend it exists.")
+            elif r["exists"] and r["passages"]:
+                pinned.append(r["passages"][0])
+        for q in re.findall(r"[\"“]([^\"”]{12,300})[\"”]", text):
+            found = self.lib.search_passages(q, k=3)
+            hit = [p for p in found if quote_key(q)[:40] in quote_key(p["text"] + (p.get("translit") or ""))]
+            if hit:
+                pinned.append(hit[0])
+            else:
+                notes.append(f"The person quoted \"{q[:120]}\" — this wording was not found in the library. If they "
+                             f"attribute it to scripture, say honestly that you could not verify it.")
+        return pinned[:3], notes
+
+    def _source_card(self, n: int, pids: list[str], text: str | None = None) -> dict | None:
+        ps = [self.lib.passage(pid) for pid in pids]
+        ps = [p for p in ps if p]
+        if not ps:
+            return None
+        first, last = ps[0], ps[-1]
+        ed = self.lib.edition(first["edition_id"]) or {}
+        work = self.lib.work(first["work_id"]) or {}
+        label = first["ref_label"] if first is last else f"{first['ref_label']}–{last['ref'].split('.')[-1]}"
+        card = {
+            "n": n, "pids": pids, "work_id": first["work_id"], "work_title": work.get("title"),
+            "ref": first["ref"], "label": label, "edition_id": ed.get("edition_id"), "edition_title": ed.get("title"),
+            "kind": ed.get("kind"), "author": ed.get("author"), "lang": first["lang"], "path": first["path"],
+            "text": text if text is not None else "\n".join(p["text"] for p in ps),
+            "translit": "\n".join(p["translit"] for p in ps if p.get("translit")) or None,
+            "rights_class": ed.get("rights_class"), "attribution": ed.get("attribution"),
+            "ref_system": ed.get("ref_system"),
+        }
+        # aligned original-language text, when the edition is a translation sharing the ref system
+        if ed.get("kind") != "original":
+            for p in self.lib.aligned(first["work_id"], first["ref"]):
+                ped = self.lib.edition(p["edition_id"]) or {}
+                if ped.get("kind") == "original" and ped.get("ref_system") == ed.get("ref_system"):
+                    card["original_text"] = p["text"]
+                    card["original_translit"] = p.get("translit")
+                    card["original_edition"] = ped.get("title")
+                    break
+        return card
+
+    def retrieve(self, analysis: dict, history: list[dict], opts: GuideOptions) -> tuple[list[dict], dict, list[str]]:
+        user_text = history[-1]["content"]
+        pinned, user_notes = self.pinned_from_user(user_text)
+        cards: list[dict] = []
+        used: set[str] = set()
+        for p in pinned:
+            c = self._source_card(len(cards) + 1, [p["pid"]])
+            if c:
+                cards.append(c)
+                used.add(p["pid"])
+        queries = [q for q in analysis.get("search_queries", []) if q][:6]
+        pool: dict[int, tuple[float, object]] = {}
+        for qi, q in enumerate(queries):
+            for rank, h in enumerate(self.retriever.search(q, k=6)):
+                score = 1.0 / (rank + 1) + (0.15 if qi == 0 else 0)
+                if h.chunk_id in pool:
+                    pool[h.chunk_id] = (pool[h.chunk_id][0] + score, h)
+                else:
+                    pool[h.chunk_id] = (score, h)
+        ranked = sorted(pool.values(), key=lambda x: -x[0])
+        per_work: dict[str, int] = {}
+        seen_refs: set[tuple[str, str]] = set()
+        limit = 1 if analysis.get("risk") == "crisis" else opts.max_sources
+        for _, h in ranked:
+            if len(cards) >= limit:
+                break
+            if per_work.get(h.work_id, 0) >= 3:
+                continue
+            refs = {(h.work_id, pid.split(":", 1)[1]) for pid in h.pids}
+            if refs & seen_refs or used & set(h.pids):
+                continue
+            seen_refs |= refs
+            per_work[h.work_id] = per_work.get(h.work_id, 0) + 1
+            c = self._source_card(len(cards) + 1, h.pids, text=h.text)
+            if c:
+                cards.append(c)
+        notes: dict[str, dict] = {}
+        themes = analysis.get("themes", [])
+        blob = " ".join([analysis.get("summary", ""), analysis.get("underlying_question", "")] + queries)
+        if analysis.get("risk") != "crisis":
+            for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=2), 1):
+                notes[f"N{i}"] = {"type": "narrative", "title": n.get("title"), "note": narrative_note(n),
+                                  "episode": n}
+            for i, c in enumerate(self.knowledge.match_concepts(themes, blob, k=2), 1):
+                notes[f"C{i}"] = {"type": "concept", "title": c.get("term_iast") or c.get("concept_id"),
+                                  "note": concept_note(c), "concept": c}
+        return cards, notes, user_notes
+
+    # ------------------------------------------------------------------ stage 3
+    def _context_block(self, analysis: dict, cards: list[dict], notes: dict, user_notes: list[str],
+                       opts: GuideOptions, crisis: bool) -> str:
+        parts = ["CASE FILE (your understanding of the person's situation):\n" + _fmt_case(analysis)]
+        if opts.memory:
+            parts.append("REMEMBERED CONTEXT (from earlier conversations, shared with permission):\n- " +
+                         "\n- ".join(opts.memory))
+        if opts.tradition:
+            parts.append(f"The person identifies with: {opts.tradition}. Prefer that tradition's readings when "
+                         f"they differ, while staying fair to others.")
+        if cards:
+            src = []
+            for c in cards:
+                who = f" — {c['kind']}" + (f" ({c['author']})" if c.get("author") else "")
+                body = c["text"]
+                if len(body) > 1400:
+                    body = body[:1400] + " …"
+                src.append(f"[{c['n']}] {c['label']}{who}\n{body}")
+            parts.append("SOURCES (cite as [n]; quote only exact words from these):\n\n" + "\n\n".join(src))
+        else:
+            parts.append("SOURCES: none were retrieved. Do not cite or quote any scripture; speak from general "
+                         "understanding and say so if relevant.")
+        if notes:
+            parts.append("ANANTA NOTES (AI-curated summaries — refer to them with their marker, never quote them):\n\n"
+                         + "\n\n".join(f"[{k}] {v['note']}" for k, v in notes.items()))
+        if user_notes:
+            parts.append("CHECKS ON WHAT THE PERSON CITED:\n- " + "\n- ".join(user_notes))
+        script = detect_script(analysis.get("_last_user", ""))
+        lang_hint = ("Reply in English unless the person writes mainly in another language; mirror light "
+                     "Hindi/Gujarati code-mixing naturally if they use it.")
+        if script in ("Deva", "Gujr"):
+            lang_hint = "The person is writing in an Indian script; reply in the same language."
+        parts.append(lang_hint)
+        if crisis:
+            parts.append(P.CRISIS_ADDENDUM)
+        return "\n\n".join(parts)
+
+    def _compose_messages(self, history, context: str) -> list[dict]:
+        msgs = [{"role": "system", "content": P.compose_system()}]
+        recent = history[-MAX_HISTORY_TURNS * 2:]
+        for m in recent[:-1]:
+            msgs.append({"role": m["role"], "content": m["content"]})
+        msgs.append({"role": "user", "content": f"<context>\n{context}\n</context>\n\nThe person's latest message:\n"
+                                                f"{recent[-1]['content']}"})
+        return msgs
+
+    # ------------------------------------------------------------------ main
+    def respond(self, history: list[dict], prior_case: dict | None = None,
+                opts: GuideOptions | None = None) -> Iterator[dict]:
+        opts = opts or GuideOptions()
+        t0 = time.time()
+        timing = {}
+        last_user = history[-1]["content"]
+        scr = screen(" ".join(m["content"] for m in history[-4:] if m["role"] == "user"))
+        if scr["level"] != "none":
+            yield {"type": "safety", "level": scr["level"], "signals": scr["signals"],
+                   "resources": resources_for(opts.region) if scr["level"] == "crisis" else []}
+
+        yield {"type": "stage", "stage": "listening"}
+        analysis = self.understand(history, prior_case, opts)
+        analysis["_last_user"] = last_user
+        timing["understand"] = round(time.time() - t0, 1)
+        crisis = scr["level"] == "crisis" or analysis.get("risk") == "crisis"
+        if crisis and scr["level"] != "crisis":
+            yield {"type": "safety", "level": "crisis", "signals": ["model"], "resources": resources_for(opts.region)}
+
+        yield {"type": "stage", "stage": "searching"}
+        t1 = time.time()
+        cards, notes, user_notes = self.retrieve(analysis, history, opts)
+        timing["retrieve"] = round(time.time() - t1, 1)
+        yield {"type": "sources", "items": cards, "notes": {k: {"type": v["type"], "title": v["title"]}
+                                                             for k, v in notes.items()}}
+
+        context = self._context_block(analysis, cards, notes, user_notes, opts, crisis)
+        msgs = self._compose_messages(history, context)
+        t2 = time.time()
+        draft = ""
+        if opts.depth == "deep" and not crisis:
+            yield {"type": "stage", "stage": "reflecting"}
+            draft = self.llm.chat(msgs, temperature=0.6, max_tokens=1400)
+            crit = None
+            try:
+                crit = self.llm.chat_json([
+                    {"role": "system", "content": P.CRITIQUE_INSTRUCTIONS},
+                    {"role": "user", "content": f"CASE FILE:\n{_fmt_case(analysis)}\n\nDRAFT:\n{draft}"}],
+                    P.CRITIQUE_SCHEMA, temperature=0.1, max_tokens=700)
+            except Exception:
+                crit = None
+            analysis["_critique"] = crit
+            if crit and crit.get("revise"):
+                yield {"type": "stage", "stage": "writing"}
+                rev = msgs + [{"role": "assistant", "content": draft},
+                              {"role": "user", "content": P.REVISE_INSTRUCTIONS + "\n\nEditor's advice: " +
+                               crit.get("advice", "") + ("\nMissed facts: " + "; ".join(crit.get("missed_facts", []))
+                                                         if crit.get("missed_facts") else "")}]
+                draft = ""
+                for piece in self.llm.stream(rev, temperature=0.6, max_tokens=1400):
+                    draft += piece
+                    yield {"type": "delta", "text": piece}
+            else:
+                yield {"type": "delta", "text": draft}
+        else:
+            yield {"type": "stage", "stage": "writing"}
+            for piece in self.llm.stream(msgs, temperature=0.6, max_tokens=1400 if not crisis else 500):
+                draft += piece
+                yield {"type": "delta", "text": piece}
+        timing["compose"] = round(time.time() - t2, 1)
+
+        yield {"type": "stage", "stage": "checking"}
+        final, report = verify(draft, cards, notes, lib=self.lib)
+        extra_cards = []
+        for att in report.get("refs_attached", []):
+            c = self._source_card(len(cards) + len(extra_cards) + 1, [att["pid"]])
+            if c:
+                c["mentioned_only"] = True
+                extra_cards.append(c)
+        timing["total"] = round(time.time() - t0, 1)
+        analysis.pop("_last_user", None)
+        yield {"type": "final", "text": final, "draft": draft if draft != final else None,
+               "citations": cards + extra_cards,
+               "notes": {k: {kk: vv for kk, vv in v.items() if kk in ("type", "title", "note", "episode", "concept")}
+                         for k, v in notes.items()},
+               "verification": report, "analysis": analysis, "crisis": crisis,
+               "resources": resources_for(opts.region) if crisis else [], "timing": timing}

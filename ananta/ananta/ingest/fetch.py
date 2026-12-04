@@ -20,6 +20,10 @@ from ..paths import raw_dir
 
 USER_AGENT = "AnantaLibrary/0.1 (personal non-commercial scripture study; polite crawler)"
 
+class BlockedError(RuntimeError):
+    """The site actively refuses automated access (e.g. a bot challenge). Do not work around it."""
+
+
 _last: dict[str, float] = {}
 _robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
 _client: httpx.Client | None = None
@@ -52,8 +56,11 @@ def allowed(url: str) -> bool:
             r = client().get(host + "/robots.txt")
             if r.status_code == 200:
                 rp.parse(r.text.splitlines())
+            elif 500 <= r.status_code < 600:
+                # RFC 9309 §2.3.1.4: an unreachable robots.txt (server error) means "assume disallow"
+                rp.parse(["User-agent: *", "Disallow: /"])
             else:
-                rp.parse([])
+                rp.parse([])  # 4xx: no robots.txt -> allowed
             _robots[host] = rp
         except Exception:
             _robots[host] = None
@@ -81,6 +88,9 @@ def get(url: str, min_interval: float = 1.0, binary: bool = False, retries: int 
                 raise
             time.sleep(2 ** (attempt + 1))
             continue
+        if r.headers.get("cf-mitigated") == "challenge" or (
+                r.status_code == 403 and "challenge-platform" in r.text[:5000]):
+            raise BlockedError(f"{url}: the site serves a bot challenge; not authorized for automated access")
         if r.status_code in (429, 503):
             time.sleep(5 * (attempt + 1))
             continue

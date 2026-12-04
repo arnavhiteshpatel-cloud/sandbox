@@ -1,0 +1,1108 @@
+{
+  "generated": "2026-12-04",
+  "schema_notes": "approx_ram_gb = model download size (weights only; add KV cache plus about 3-4 GB for app, embeddings and voice). context_tokens = recommended num_ctx; max_context_tokens = model maximum. gpu_budget_gb_est assumes macOS lets the GPU wire about 65-75% of RAM (unofficial). verified=true means the Ollama tag and/or HF repos were fetched on 2026-12-04; it does not mean the model was run on a Mac.",
+  "runtime_default": {
+    "name": "ollama",
+    "min_version": "0.40",
+    "install": "curl -fsSL https://ollama.com/install.sh | sh",
+    "env": {
+      "OLLAMA_HOST": "127.0.0.1:11434",
+      "OLLAMA_KEEP_ALIVE": "30m",
+      "OLLAMA_FLASH_ATTENTION": "1"
+    },
+    "notes": "Set num_ctx via native /api/chat options or a Modelfile (the OpenAI-compatible API cannot). Never pull *-cloud tags."
+  },
+  "llm_tiers": [
+    {
+      "min_ram_gb": 8,
+      "max_ram_gb": 15,
+      "gpu_budget_gb_est": 5,
+      "primary": {
+        "ollama_tag": "qwen3.5:4b-q4_K_M",
+        "ollama_tag_fallback": "qwen3.5:4b-mlx",
+        "hf_repo_base": "Qwen/Qwen3.5-4B",
+        "hf_repo_mlx": "mlx-community/Qwen3.5-4B-4bit",
+        "hf_repo_gguf": "unsloth/Qwen3.5-4B-GGUF",
+        "params": "4B",
+        "active_params": "4B (dense)",
+        "quant": "Q4_K_M GGUF",
+        "approx_ram_gb": 3.3,
+        "context_tokens": 8192,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "MMMLU 76.1, INCLUDE 71.0 (Qwen3.5-9B card). 201 languages claimed. Thinking ON by default: send think=false / enable_thinking=false. Vision-capable.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/qwen3.5/tags",
+          "https://huggingface.co/Qwen/Qwen3.5-9B"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "gemma4:e2b-it-qat",
+          "ollama_tag_fallback": "gemma4:e2b-mlx",
+          "hf_repo_base": "google/gemma-4-E2B-it",
+          "hf_repo_mlx": "mlx-community/gemma-4-e2b-it-4bit",
+          "hf_repo_gguf": "unsloth/gemma-4-E2B-it-qat-GGUF",
+          "params": "5.1B incl. embeddings",
+          "active_params": "2.3B effective",
+          "quant": "QAT 4-bit GGUF",
+          "approx_ram_gb": 4.3,
+          "context_tokens": 8192,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "MMMLU 67.4; MRCR-128k 19.1. Includes audio and vision encoders. Thinking only if <|think|> is in the system prompt.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gemma4/tags",
+            "https://huggingface.co/google/gemma-4-31B-it"
+          ]
+        },
+        {
+          "ollama_tag": "qwen3.5:2b-q4_K_M",
+          "ollama_tag_fallback": "qwen3.5:2b-mlx",
+          "hf_repo_base": "Qwen/Qwen3.5-2B",
+          "hf_repo_mlx": "mlx-community/Qwen3.5-2B-4bit",
+          "hf_repo_gguf": "unsloth/Qwen3.5-2B-GGUF",
+          "params": "2B",
+          "active_params": "2B (dense)",
+          "quant": "Q4_K_M GGUF",
+          "approx_ram_gb": 1.9,
+          "context_tokens": 8192,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Emergency option for 8 GB Macs that also run voice models. Expect shallow answers; suggest the opt-in cloud model.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/qwen3.5/tags"
+          ]
+        }
+      ],
+      "tier_notes": "Load voice models on demand. Keep retrieved context at or under 2K tokens. Offer the consent-gated external API for deep questions. Ollama's default context here is 4K, so set num_ctx explicitly."
+    },
+    {
+      "min_ram_gb": 16,
+      "max_ram_gb": 23,
+      "gpu_budget_gb_est": 11,
+      "primary": {
+        "ollama_tag": "gemma4:12b-nvfp4",
+        "ollama_tag_fallback": "gemma4:12b-it-qat",
+        "hf_repo_base": "google/gemma-4-12B-it",
+        "hf_repo_mlx": "mlx-community/gemma-4-12B-it-4bit",
+        "hf_repo_gguf": "unsloth/gemma-4-12B-it-qat-GGUF",
+        "params": "12B",
+        "active_params": "12B (dense)",
+        "quant": "NVFP4 (Ollama MLX engine); fallback QAT 4-bit GGUF",
+        "approx_ram_gb": 7.7,
+        "context_tokens": 16384,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "MMMLU 83.4, MRCR-128k 43.4. Thinking off by default (no <|think|>). Recommended sampling: T=1.0, top_p 0.95, top_k 64 (lower T to about 0.7 for counsel). gpt-oss:20b (14 GB) does not fit well here.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/gemma4/tags",
+          "https://huggingface.co/google/gemma-4-31B-it",
+          "https://ollama.com/blog/mlx-performance"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "qwen3.5:9b-nvfp4",
+          "ollama_tag_fallback": "qwen3.5:9b-q4_K_M",
+          "hf_repo_base": "Qwen/Qwen3.5-9B",
+          "hf_repo_mlx": "mlx-community/Qwen3.5-9B-4bit",
+          "hf_repo_gguf": "unsloth/Qwen3.5-9B-GGUF",
+          "params": "9B",
+          "active_params": "9B (dense)",
+          "quant": "NVFP4 (MLX); fallback Q4_K_M",
+          "approx_ram_gb": 7.2,
+          "context_tokens": 16384,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "MMMLU 81.2, INCLUDE 75.6, IFEval 91.5. Thinking ON by default; disable for chat.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/qwen3.5/tags",
+            "https://huggingface.co/Qwen/Qwen3.5-9B"
+          ]
+        },
+        {
+          "ollama_tag": "gemma4:e4b-it-qat",
+          "ollama_tag_fallback": "gemma4:e4b-mlx",
+          "hf_repo_base": "google/gemma-4-E4B-it",
+          "hf_repo_mlx": "mlx-community/gemma-4-e4b-it-4bit",
+          "hf_repo_gguf": "unsloth/gemma-4-E4B-it-qat-GGUF",
+          "params": "8B incl. embeddings",
+          "active_params": "4.5B effective",
+          "quant": "QAT 4-bit GGUF",
+          "approx_ram_gb": 6.1,
+          "context_tokens": 16384,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "MMMLU 76.6; faster than 12B on base chips. Native audio input (not used by Ananta).",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gemma4/tags",
+            "https://huggingface.co/google/gemma-4-31B-it"
+          ]
+        }
+      ],
+      "tier_notes": "Retrieved context about 2-3K tokens. On M1-M4 base chips expect about 15-25 s time-to-first-token at 3K context (estimate)."
+    },
+    {
+      "min_ram_gb": 24,
+      "max_ram_gb": 31,
+      "gpu_budget_gb_est": 16,
+      "primary": {
+        "ollama_tag": "gemma4:12b-nvfp4",
+        "ollama_tag_fallback": "gemma4:12b-it-qat",
+        "hf_repo_base": "google/gemma-4-12B-it",
+        "hf_repo_mlx": "mlx-community/gemma-4-12B-it-4bit",
+        "hf_repo_gguf": "unsloth/gemma-4-12B-it-qat-GGUF",
+        "params": "12B",
+        "active_params": "12B (dense)",
+        "quant": "NVFP4 (Ollama MLX engine); fallback QAT 4-bit GGUF",
+        "approx_ram_gb": 7.7,
+        "context_tokens": 32768,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "Same model as 16 GB with a 32K context and voice packs kept resident. The 16 GB Gemma 4 26B-A4B would fill the whole estimated GPU budget.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/gemma4/tags",
+          "https://huggingface.co/google/gemma-4-31B-it",
+          "https://ollama.com/blog/mlx-performance"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "gpt-oss:20b",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "openai/gpt-oss-20b",
+          "hf_repo_mlx": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+          "hf_repo_gguf": "ggml-org/gpt-oss-20b-GGUF",
+          "params": "21B",
+          "active_params": "3.6B",
+          "quant": "MXFP4 (native)",
+          "approx_ram_gb": 14,
+          "context_tokens": 32768,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "Trained on 'mostly English, text-only' data, so use for English-only sessions. Reasoning low/medium/high; cannot be fully disabled (use 'low').",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gpt-oss",
+            "https://openai.com/index/introducing-gpt-oss/"
+          ]
+        },
+        {
+          "ollama_tag": "qwen3.5:9b-mxfp8",
+          "ollama_tag_fallback": "qwen3.5:9b-q8_0",
+          "hf_repo_base": "Qwen/Qwen3.5-9B",
+          "hf_repo_mlx": "mlx-community/Qwen3.5-9B-8bit",
+          "hf_repo_gguf": "unsloth/Qwen3.5-9B-GGUF",
+          "params": "9B",
+          "active_params": "9B (dense)",
+          "quant": "MXFP8 (MLX); fallback Q8_0",
+          "approx_ram_gb": 11,
+          "context_tokens": 32768,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Higher-fidelity 9B for 24 GB Macs.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/qwen3.5/tags"
+          ]
+        }
+      ],
+      "tier_notes": "gemma4:26b-nvfp4 is possible only with voice off and other apps closed, after raising the wired limit (not recommended for non-technical users)."
+    },
+    {
+      "min_ram_gb": 32,
+      "max_ram_gb": 47,
+      "gpu_budget_gb_est": 22,
+      "primary": {
+        "ollama_tag": "gemma4:26b-nvfp4",
+        "ollama_tag_fallback": "gemma4:26b-a4b-it-qat",
+        "hf_repo_base": "google/gemma-4-26B-A4B-it",
+        "hf_repo_mlx": "mlx-community/gemma-4-26b-a4b-it-4bit",
+        "hf_repo_gguf": "unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+        "params": "25.2B",
+        "active_params": "3.8B (MoE, 8 of 128 experts + 1 shared)",
+        "quant": "NVFP4 (MLX); fallback QAT 4-bit GGUF",
+        "approx_ram_gb": 16,
+        "context_tokens": 32768,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "MoE with 3.8B active: about 75 tok/s reported on M4 Max (Ollama q4_K_M, high power); far faster prefill than dense 27-31B. MMMLU 86.3.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/gemma4/tags",
+          "https://huggingface.co/google/gemma-4-26B-A4B-it",
+          "https://myblog-6mw.pages.dev/posts/local-llm-m4-max-benchmark-2026-05-10/"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "hf.co/sarvamai/sarvam-30b-gguf:Q4_K_M",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "sarvamai/sarvam-30b",
+          "hf_repo_mlx": null,
+          "hf_repo_gguf": "sarvamai/sarvam-30b-gguf",
+          "params": "~32B",
+          "active_params": "2.4B (MoE)",
+          "quant": "Q4_K_M GGUF (6 split shards)",
+          "approx_ram_gb": 19.6,
+          "context_tokens": 32768,
+          "max_context_tokens": null,
+          "license": "Apache-2.0",
+          "notes": "Indic specialist: 22 Indian languages, trained from scratch. MILU 76.8 (below Qwen3-30B-Thinking at 82.6). Ollama command is quoted from the HF page and was NOT tested; split GGUF and the 'bailingmoe2' architecture may need llama.cpp (llama-server) instead. enable_thinking used in template.",
+          "verified": false,
+          "sources": [
+            "https://huggingface.co/sarvamai/sarvam-30b-gguf",
+            "https://huggingface.co/sarvamai/sarvam-30b",
+            "https://www.sarvam.ai/blogs/sarvam-30b-105b"
+          ]
+        },
+        {
+          "ollama_tag": "qwen3.8:27b-nvfp4",
+          "ollama_tag_fallback": "qwen3.8:27b-q4_K_M",
+          "hf_repo_base": "Qwen/Qwen3.8-27B",
+          "hf_repo_mlx": "mlx-community/Qwen3.8-27B-4bit",
+          "hf_repo_gguf": "unsloth/Qwen3.8-27B-GGUF",
+          "params": "27B",
+          "active_params": "27B (dense, hybrid DeltaNet/attention)",
+          "quant": "NVFP4 (MLX); fallback Q4_K_M",
+          "approx_ram_gb": 18,
+          "context_tokens": 32768,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Best listed IFBench (79.5). Dense, so decode is about 3-4x slower than the MoE models (Qwen3.6-27B measured 22 tok/s on M4 Max high-power) and prefill on long RAG prompts is slow. Supports reasoning_effort and preserve_thinking; thinking ON by default.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/qwen3.8/tags",
+            "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "https://myblog-6mw.pages.dev/posts/local-llm-m4-max-benchmark-2026-05-10/"
+          ]
+        },
+        {
+          "ollama_tag": "gpt-oss:20b",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "openai/gpt-oss-20b",
+          "hf_repo_mlx": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+          "hf_repo_gguf": "ggml-org/gpt-oss-20b-GGUF",
+          "params": "21B",
+          "active_params": "3.6B",
+          "quant": "MXFP4 (native)",
+          "approx_ram_gb": 14,
+          "context_tokens": 32768,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "Trained on 'mostly English, text-only' data, so use for English-only sessions. Reasoning low/medium/high; cannot be fully disabled (use 'low').",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gpt-oss",
+            "https://openai.com/index/introducing-gpt-oss/"
+          ]
+        }
+      ],
+      "tier_notes": "First tier where Indic-specialist Sarvam-30B fits; A/B it against Gemma on the Ananta evaluation set."
+    },
+    {
+      "min_ram_gb": 48,
+      "max_ram_gb": 63,
+      "gpu_budget_gb_est": 36,
+      "primary": {
+        "ollama_tag": "qwen3.6:35b-a3b-nvfp4",
+        "ollama_tag_fallback": "qwen3.6:35b-a3b-q4_K_M",
+        "hf_repo_base": "Qwen/Qwen3.6-35B-A3B",
+        "hf_repo_mlx": "mlx-community/Qwen3.6-35B-A3B-4bit",
+        "hf_repo_gguf": "unsloth/Qwen3.6-35B-A3B-GGUF",
+        "params": "35B",
+        "active_params": "3B (MoE, 8 routed + 1 shared of 256)",
+        "quant": "NVFP4 (MLX); fallback Q4_K_M",
+        "approx_ram_gb": 23,
+        "context_tokens": 65536,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "Fast MoE: 78 tok/s for oMLX 4-bit on M4 Max high-power; its Qwen3.5 predecessor did 107 tok/s on Ollama NVFP4. Qwen3.5 family: MMMLU 85.2, INCLUDE 79.7 (35B-A3B). Disable thinking via chat_template_kwargs.enable_thinking=false or think=false. Non-thinking sampling: T=0.7, top_p 0.8, top_k 20, presence_penalty 1.5.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/qwen3.6/tags",
+          "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+          "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+          "https://myblog-6mw.pages.dev/posts/local-llm-m4-max-benchmark-2026-05-10/"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "gemma4:26b-mxfp8",
+          "ollama_tag_fallback": "gemma4:26b-a4b-it-q8_0",
+          "hf_repo_base": "google/gemma-4-26B-A4B-it",
+          "hf_repo_mlx": "mlx-community/gemma-4-26b-a4b-it-8bit",
+          "hf_repo_gguf": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "params": "25.2B",
+          "active_params": "3.8B (MoE)",
+          "quant": "MXFP8 (MLX); fallback Q8_0",
+          "approx_ram_gb": 29,
+          "context_tokens": 65536,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "8-bit Gemma 4 MoE: faster than the dense 31B with near-lossless quantization.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gemma4/tags"
+          ]
+        },
+        {
+          "ollama_tag": "gemma4:31b-nvfp4",
+          "ollama_tag_fallback": "gemma4:31b-it-qat",
+          "hf_repo_base": "google/gemma-4-31B-it",
+          "hf_repo_mlx": "mlx-community/gemma-4-31b-it-4bit",
+          "hf_repo_gguf": "unsloth/gemma-4-31B-it-qat-GGUF",
+          "params": "30.7B",
+          "active_params": "30.7B (dense)",
+          "quant": "NVFP4 (MLX); fallback QAT 4-bit",
+          "approx_ram_gb": 19,
+          "context_tokens": 32768,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Quality-over-speed choice: best MMMLU (88.4) and MRCR-128k (66.4) of the Gemma 4 sizes. Dense, so slow prefill/decode (about 7 tok/s reported for Ollama NVFP4 in low-power mode on M4 Max).",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gemma4/tags",
+            "https://huggingface.co/google/gemma-4-31B-it",
+            "https://myblog-6mw.pages.dev/posts/local-llm-m4-max-benchmark-2026-05-10/"
+          ]
+        },
+        {
+          "ollama_tag": "hf.co/sarvamai/sarvam-30b-gguf:Q4_K_M",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "sarvamai/sarvam-30b",
+          "hf_repo_mlx": null,
+          "hf_repo_gguf": "sarvamai/sarvam-30b-gguf",
+          "params": "~32B",
+          "active_params": "2.4B (MoE)",
+          "quant": "Q4_K_M GGUF (6 split shards)",
+          "approx_ram_gb": 19.6,
+          "context_tokens": 32768,
+          "max_context_tokens": null,
+          "license": "Apache-2.0",
+          "notes": "Indic specialist: 22 Indian languages, trained from scratch. MILU 76.8 (below Qwen3-30B-Thinking at 82.6). Ollama command is quoted from the HF page and was NOT tested; split GGUF and the 'bailingmoe2' architecture may need llama.cpp (llama-server) instead. enable_thinking used in template.",
+          "verified": false,
+          "sources": [
+            "https://huggingface.co/sarvamai/sarvam-30b-gguf",
+            "https://huggingface.co/sarvamai/sarvam-30b",
+            "https://www.sarvam.ai/blogs/sarvam-30b-105b"
+          ]
+        }
+      ],
+      "tier_notes": "Ollama defaults to a 256K context at >=48 GiB, so pin num_ctx to avoid KV-cache bloat."
+    },
+    {
+      "min_ram_gb": 64,
+      "max_ram_gb": 95,
+      "gpu_budget_gb_est": 48,
+      "primary": {
+        "ollama_tag": "qwen3.6:35b-a3b-mxfp8",
+        "ollama_tag_fallback": "qwen3.6:35b-a3b-q8_0",
+        "hf_repo_base": "Qwen/Qwen3.6-35B-A3B",
+        "hf_repo_mlx": "mlx-community/Qwen3.6-35B-A3B-8bit",
+        "hf_repo_gguf": "unsloth/Qwen3.6-35B-A3B-GGUF",
+        "params": "35B",
+        "active_params": "3B (MoE)",
+        "quant": "MXFP8 (MLX); fallback Q8_0",
+        "approx_ram_gb": 38,
+        "context_tokens": 65536,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "8-bit version of the 48 GB primary; near-lossless. Same thinking controls.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/qwen3.6/tags",
+          "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "gemma4:31b-mxfp8",
+          "ollama_tag_fallback": "gemma4:31b-it-q8_0",
+          "hf_repo_base": "google/gemma-4-31B-it",
+          "hf_repo_mlx": "mlx-community/gemma-4-31b-it-8bit",
+          "hf_repo_gguf": "unsloth/gemma-4-31B-it-GGUF",
+          "params": "30.7B",
+          "active_params": "30.7B (dense)",
+          "quant": "MXFP8 (MLX); fallback Q8_0",
+          "approx_ram_gb": 34,
+          "context_tokens": 65536,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Best long-context recall locally; slow on long RAG prompts except on M5-class chips.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gemma4/tags",
+            "https://huggingface.co/google/gemma-4-31B-it"
+          ]
+        },
+        {
+          "ollama_tag": "qwen3.8:27b-mxfp8",
+          "ollama_tag_fallback": "qwen3.8:27b-q8_0",
+          "hf_repo_base": "Qwen/Qwen3.8-27B",
+          "hf_repo_mlx": "mlx-community/Qwen3.8-27B-8bit",
+          "hf_repo_gguf": "unsloth/Qwen3.8-27B-GGUF",
+          "params": "27B",
+          "active_params": "27B (dense)",
+          "quant": "MXFP8 (MLX); fallback Q8_0",
+          "approx_ram_gb": 30,
+          "context_tokens": 65536,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Strong instruction following (IFBench 79.5); dense, so slower.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/qwen3.8/tags"
+          ]
+        },
+        {
+          "ollama_tag": "inkling-2-mini:26b-a5b",
+          "ollama_tag_fallback": "inkling-2-mini:26b-a5b-nvfp4",
+          "hf_repo_base": "thinkingmachines/Inkling-2-Mini",
+          "hf_repo_mlx": "mlx-community/Inkling-2-Mini-4bit",
+          "hf_repo_gguf": "unsloth/Inkling-2-Mini-GGUF",
+          "params": "26.4B",
+          "active_params": "3.4B (5.4B effective, looped layers)",
+          "quant": "Ollama default (19-20 GB)",
+          "approx_ram_gb": 20,
+          "context_tokens": 65536,
+          "max_context_tokens": 1000000,
+          "license": "Apache-2.0",
+          "notes": "Released 2026-11-20; 1M context; MRCR 256-512k 46.4. The card says quality is lower outside English and reasoning cannot be fully disabled. Evaluate before use.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/inkling-2-mini",
+            "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+          ]
+        }
+      ],
+      "tier_notes": "Enough memory to run the dense 31B for a 'deep study' mode alongside voice."
+    },
+    {
+      "min_ram_gb": 96,
+      "max_ram_gb": 127,
+      "gpu_budget_gb_est": 72,
+      "primary": {
+        "ollama_tag": "qwen3.6:35b-a3b-mxfp8",
+        "ollama_tag_fallback": "qwen3.6:35b-a3b-q8_0",
+        "hf_repo_base": "Qwen/Qwen3.6-35B-A3B",
+        "hf_repo_mlx": "mlx-community/Qwen3.6-35B-A3B-8bit",
+        "hf_repo_gguf": "unsloth/Qwen3.6-35B-A3B-GGUF",
+        "params": "35B",
+        "active_params": "3B (MoE)",
+        "quant": "MXFP8 (MLX); fallback Q8_0",
+        "approx_ram_gb": 38,
+        "context_tokens": 131072,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "8-bit version of the 48 GB primary; near-lossless. Same thinking controls.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/qwen3.6/tags",
+          "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "gpt-oss:120b",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "openai/gpt-oss-120b",
+          "hf_repo_mlx": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+          "hf_repo_gguf": "ggml-org/gpt-oss-120b-GGUF",
+          "params": "117B",
+          "active_params": "5.1B (MoE)",
+          "quant": "MXFP4 (native)",
+          "approx_ram_gb": 65,
+          "context_tokens": 65536,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "Strong reasoning but 'mostly English' training data. 65 GB leaves little headroom on 96 GB Macs (default GPU cap about 72 GB, estimated).",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gpt-oss",
+            "https://openai.com/index/introducing-gpt-oss/"
+          ]
+        },
+        {
+          "ollama_tag": "hf.co/sarvamai/sarvam-105b-gguf:Q4_K_M",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "sarvamai/sarvam-105b",
+          "hf_repo_mlx": null,
+          "hf_repo_gguf": "sarvamai/sarvam-105b-gguf",
+          "params": "~106B",
+          "active_params": "10.3B (MoE)",
+          "quant": "Q4_K_M GGUF",
+          "approx_ram_gb": 64.2,
+          "context_tokens": 65536,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "Indic specialist (22 Indian languages, 128K via YaRN). Ollama path untested: prefer llama-server. GGUF size summed from the HF file list.",
+          "verified": false,
+          "sources": [
+            "https://huggingface.co/sarvamai/sarvam-105b",
+            "https://huggingface.co/sarvamai/sarvam-105b-gguf"
+          ]
+        },
+        {
+          "ollama_tag": "gemma4:31b-mxfp8",
+          "ollama_tag_fallback": "gemma4:31b-it-q8_0",
+          "hf_repo_base": "google/gemma-4-31B-it",
+          "hf_repo_mlx": "mlx-community/gemma-4-31b-it-8bit",
+          "hf_repo_gguf": "unsloth/gemma-4-31B-it-GGUF",
+          "params": "30.7B",
+          "active_params": "30.7B (dense)",
+          "quant": "MXFP8 (MLX); fallback Q8_0",
+          "approx_ram_gb": 34,
+          "context_tokens": 65536,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "Best long-context recall locally; slow on long RAG prompts except on M5-class chips.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gemma4/tags",
+            "https://huggingface.co/google/gemma-4-31B-it"
+          ]
+        }
+      ],
+      "tier_notes": "Qwen3.5-122B (81 GB GGUF / 69.6 GB MLX) exceeds the estimated default GPU budget, so it is reserved for 128 GB."
+    },
+    {
+      "min_ram_gb": 128,
+      "max_ram_gb": null,
+      "gpu_budget_gb_est": 96,
+      "primary": {
+        "ollama_tag": "qwen3.5:122b-a10b",
+        "ollama_tag_fallback": null,
+        "hf_repo_base": "Qwen/Qwen3.5-122B-A10B",
+        "hf_repo_mlx": "mlx-community/Qwen3.5-122B-A10B-4bit",
+        "hf_repo_gguf": "unsloth/Qwen3.5-122B-A10B-GGUF",
+        "params": "122B",
+        "active_params": "10B (MoE)",
+        "quant": "Q4_K_M GGUF (Ollama); MLX 4-bit about 69.6 GB",
+        "approx_ram_gb": 81,
+        "context_tokens": 65536,
+        "max_context_tokens": 262144,
+        "license": "Apache-2.0",
+        "notes": "Best local Qwen: MMMLU 86.7, INCLUDE 82.8, AA-LCR 66.9, IFEval 93.4. No Mac speed numbers found. Needs 128 GB+.",
+        "verified": true,
+        "sources": [
+          "https://ollama.com/library/qwen3.5/tags",
+          "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+        ]
+      },
+      "alternates": [
+        {
+          "ollama_tag": "gpt-oss:120b",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "openai/gpt-oss-120b",
+          "hf_repo_mlx": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+          "hf_repo_gguf": "ggml-org/gpt-oss-120b-GGUF",
+          "params": "117B",
+          "active_params": "5.1B (MoE)",
+          "quant": "MXFP4 (native)",
+          "approx_ram_gb": 65,
+          "context_tokens": 65536,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "Strong reasoning but 'mostly English' training data. 65 GB leaves little headroom on 96 GB Macs (default GPU cap about 72 GB, estimated).",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/gpt-oss",
+            "https://openai.com/index/introducing-gpt-oss/"
+          ]
+        },
+        {
+          "ollama_tag": "hf.co/sarvamai/sarvam-105b-gguf:Q4_K_M",
+          "ollama_tag_fallback": null,
+          "hf_repo_base": "sarvamai/sarvam-105b",
+          "hf_repo_mlx": null,
+          "hf_repo_gguf": "sarvamai/sarvam-105b-gguf",
+          "params": "~106B",
+          "active_params": "10.3B (MoE)",
+          "quant": "Q4_K_M GGUF",
+          "approx_ram_gb": 64.2,
+          "context_tokens": 65536,
+          "max_context_tokens": 131072,
+          "license": "Apache-2.0",
+          "notes": "Indic specialist (22 Indian languages, 128K via YaRN). Ollama path untested: prefer llama-server. GGUF size summed from the HF file list.",
+          "verified": false,
+          "sources": [
+            "https://huggingface.co/sarvamai/sarvam-105b",
+            "https://huggingface.co/sarvamai/sarvam-105b-gguf"
+          ]
+        },
+        {
+          "ollama_tag": "qwen3.6:35b-a3b-mxfp8",
+          "ollama_tag_fallback": "qwen3.6:35b-a3b-q8_0",
+          "hf_repo_base": "Qwen/Qwen3.6-35B-A3B",
+          "hf_repo_mlx": "mlx-community/Qwen3.6-35B-A3B-8bit",
+          "hf_repo_gguf": "unsloth/Qwen3.6-35B-A3B-GGUF",
+          "params": "35B",
+          "active_params": "3B (MoE)",
+          "quant": "MXFP8 (MLX); fallback Q8_0",
+          "approx_ram_gb": 38,
+          "context_tokens": 131072,
+          "max_context_tokens": 262144,
+          "license": "Apache-2.0",
+          "notes": "8-bit version of the 48 GB primary; near-lossless. Same thinking controls.",
+          "verified": true,
+          "sources": [
+            "https://ollama.com/library/qwen3.6/tags",
+            "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+          ]
+        }
+      ],
+      "tier_notes": "Avoid qwen3.8-flash-next (105 GB MLX; Qwen Community License 1.0 restricts AI-assistant products)."
+    }
+  ],
+  "embedding": [
+    {
+      "role": "default",
+      "hf_repo": "intfloat/multilingual-e5-base",
+      "ollama_tag": null,
+      "params": "278M",
+      "dims": 768,
+      "max_tokens": 512,
+      "license": "MIT",
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: "
+      },
+      "measured_cpu_4core": {
+        "passages_per_s": 11.2,
+        "hours_per_100k_170tok": 2.5,
+        "query_ms": 35
+      },
+      "notes": "Language list includes hi, gu, sa, ta. Measured on a shared 4-core Xeon CPU (float32, batch 32). Run in-process (sentence-transformers on CPU/MPS or ONNX) so dev and Mac vectors come from the same weights.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/intfloat/multilingual-e5-base",
+        "https://huggingface.co/intfloat/multilingual-e5-small"
+      ]
+    },
+    {
+      "role": "mac_upgrade",
+      "hf_repo": "BAAI/bge-m3",
+      "ollama_tag": "bge-m3:567m",
+      "params": "568M",
+      "dims": 1024,
+      "max_tokens": 8192,
+      "license": "MIT",
+      "measured_cpu_4core": {
+        "passages_per_s": 3.0,
+        "hours_per_100k_170tok": 9.2,
+        "query_ms": 126
+      },
+      "notes": "Strongest published Hindi/Indic retrieval evidence (Hindi-BEIR, IndicRAGSuite; search snippets). Dense + sparse + multi-vector via FlagEmbedding (Ollama returns dense only). Measured very slow on a 4-core CPU, so build the index on the Mac.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/BAAI/bge-m3",
+        "https://ollama.com/library/bge-m3/tags"
+      ]
+    },
+    {
+      "role": "dev_fast",
+      "hf_repo": "intfloat/multilingual-e5-small",
+      "ollama_tag": null,
+      "params": "118M",
+      "dims": 384,
+      "max_tokens": 512,
+      "license": "MIT",
+      "measured_cpu_4core": {
+        "passages_per_s": 37.7,
+        "hours_per_100k_170tok": 0.74,
+        "query_ms": 17
+      },
+      "notes": "Fastest on CPU. Use for development iteration only, not mixed with other indexes.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/intfloat/multilingual-e5-small"
+      ]
+    },
+    {
+      "role": "alternate",
+      "hf_repo": "Qwen/Qwen3-Embedding-0.6B",
+      "ollama_tag": "qwen3-embedding:0.6b",
+      "params": "0.6B",
+      "dims": 1024,
+      "max_tokens": 32768,
+      "license": "Apache-2.0",
+      "measured_cpu_4core": {
+        "passages_per_s": 1.7,
+        "hours_per_100k_170tok": 16.2,
+        "query_ms": 547
+      },
+      "notes": "MTEB-multilingual 64.33; best Devanagari/IAST margins in our one-query cross-lingual check; instruction-prefixed queries; config dtype is bf16, so force float32 on CPU. 4B/8B variants (69.45/70.58) are viable on 32 GB+ Macs.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+        "https://ollama.com/library/qwen3-embedding/tags"
+      ]
+    },
+    {
+      "role": "alternate",
+      "hf_repo": "google/embeddinggemma-2",
+      "ollama_tag": "embeddinggemma-2:270m",
+      "params": "270M (text-only load)",
+      "dims": 768,
+      "max_tokens": 8192,
+      "license": "Apache-2.0",
+      "measured_cpu_4core": {
+        "passages_per_s": 5.2,
+        "hours_per_100k_170tok": 5.4,
+        "query_ms": 83
+      },
+      "notes": "MTEB-multilingual-v2 61.36; transformers needs Pillow and torchvision even for a text-only load; Matryoshka down to 128 dims. Never use float16 (NaNs). Prompts: 'task: search result | query: ' / 'title: none | text: '.",
+      "verified": true,
+      "sources": [
+        "https://gemma.ai/models/embeddinggemma/model-card-v2/",
+        "https://ollama.com/library/embeddinggemma-2/tags"
+      ]
+    },
+    {
+      "role": "alternate",
+      "hf_repo": "intfloat/multilingual-e5-large",
+      "ollama_tag": null,
+      "params": "560M",
+      "dims": 1024,
+      "max_tokens": 512,
+      "license": "MIT",
+      "notes": "Reported best Hindi/Gujarati MRR on IndicRAGSuite (search snippet); CPU cost similar to bge-m3.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/intfloat/multilingual-e5-large"
+      ]
+    }
+  ],
+  "reranker": [
+    {
+      "role": "default",
+      "hf_repo": "BAAI/bge-reranker-v2-m3",
+      "gguf": "gpustack/bge-reranker-v2-m3-GGUF",
+      "params": "568M",
+      "license": "Apache-2.0",
+      "notes": "Cross-encoder built on bge-m3. Run via sentence-transformers CrossEncoder or llama-server --reranking (/v1/rerank). Ollama documents no rerank endpoint. Measured 6.8 s for 20 x 170-token pairs on a shared 4-core CPU. In our test it scored a Devanagari verse about 0 for an English question, so rerank against the translation/commentary text. Rerank the top 20; enable by default only on >=16 GB Macs.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+      ]
+    },
+    {
+      "role": "alternate",
+      "hf_repo": "Qwen/Qwen3-Reranker-0.6B",
+      "gguf": null,
+      "params": "0.6B",
+      "license": "Apache-2.0",
+      "notes": "MMTEB-R 66.36; yes/no-logit scoring with a task instruction (write it in English).",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B"
+      ]
+    },
+    {
+      "role": "high_ram",
+      "hf_repo": "Qwen/Qwen3-Reranker-4B",
+      "gguf": null,
+      "params": "4B",
+      "license": "Apache-2.0",
+      "notes": "MMTEB-R 72.74; for 48 GB+ Macs.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B"
+      ]
+    }
+  ],
+  "stt": [
+    {
+      "role": "default",
+      "engine": "mlx-whisper (pip, MIT)",
+      "hf_repo": "mlx-community/whisper-large-v3-turbo",
+      "base_model": "openai/whisper-large-v3-turbo",
+      "approx_size_gb": 1.6,
+      "languages": "99 incl. en, hi, gu, ta, sa",
+      "license": "MIT (base model)",
+      "notes": "Pass a glossary initial prompt of Sanskrit names/terms (last 224 tokens used); VAD-chunk long dictation. The mlx-community repo has no license tag; base weights are MIT.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/openai/whisper-large-v3-turbo",
+        "https://pypi.org/project/mlx-whisper/",
+        "https://developers.openai.com/cookbook/examples/whisper_prompting_guide"
+      ]
+    },
+    {
+      "role": "low_ram_8gb",
+      "engine": "mlx-whisper",
+      "hf_repo": "mlx-community/whisper-small-mlx",
+      "base_model": "openai/whisper-small",
+      "approx_size_gb": null,
+      "languages": "99",
+      "license": "Apache-2.0 (base model)",
+      "notes": "Use on 8 GB Macs.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/openai/whisper-small"
+      ]
+    },
+    {
+      "role": "english_fast",
+      "engine": "parakeet-mlx 0.8.0 (Apache-2.0)",
+      "hf_repo": "mlx-community/parakeet-tdt-0.6b-v3",
+      "base_model": "nvidia/parakeet-tdt-0.6b-v3",
+      "approx_size_gb": 2.5,
+      "languages": "25 European incl. en; no Indic",
+      "license": "CC-BY-4.0 (attribution required)",
+      "notes": "Fastest; punctuation and capitalization; streaming; chunked long audio.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+        "https://github.com/senstella/parakeet-mlx"
+      ]
+    },
+    {
+      "role": "indic_pack",
+      "engine": "transformers trust_remote_code / ONNX",
+      "hf_repo": "ai4bharat/indic-conformer-600m-multilingual",
+      "base_model": null,
+      "approx_size_gb": null,
+      "languages": "22 Indian languages incl. hi, gu, sa, ta",
+      "license": "MIT (gated: accept terms)",
+      "notes": "CTC/RNNT decoding; Hindi WER 13.2 (Vaani). Punctuation behavior undocumented. Mac MPS speed unmeasured.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual"
+      ]
+    },
+    {
+      "role": "indic_pack_premium",
+      "engine": "transformers trust_remote_code / NeMo",
+      "hf_repo": "bodhan-ai/indic-transcribe-core",
+      "base_model": "nvidia/canary-1b-v2",
+      "approx_size_gb": 4.6,
+      "languages": "Indian English + 22 scheduled languages + Bhojpuri, Bhili; code-mixed",
+      "license": "Indic Open Model License v1.0 (custom, gated; share-alike; hosted-API approval) + CC-BY-4.0 upstream",
+      "notes": "Self-reported Voice-of-India WER: hi 3.5, gu 9.2, ta 9.0. Needs a license review before shipping. Clips over 45 s need the chunked helper.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/bodhan-ai/indic-transcribe-core"
+      ]
+    },
+    {
+      "role": "hindi_alt",
+      "engine": "mlx-audio / qwen-asr",
+      "hf_repo": "mlx-community/Qwen3-ASR-1.7B-8bit",
+      "base_model": "Qwen/Qwen3-ASR-1.7B",
+      "approx_size_gb": null,
+      "languages": "30 incl. Hindi; not Gujarati",
+      "license": "Apache-2.0",
+      "notes": "Timestamps require the separate forced aligner (no Hindi).",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+      ]
+    },
+    {
+      "role": "linux_dev",
+      "engine": "faster-whisper 1.2.1 (MIT, CPU/CUDA only)",
+      "hf_repo": "dropbox-dash/faster-whisper-large-v3-turbo",
+      "base_model": "openai/whisper-large-v3-turbo",
+      "approx_size_gb": null,
+      "languages": "99",
+      "license": "MIT",
+      "notes": "No Metal support, so use only on the Linux dev box.",
+      "verified": true,
+      "sources": [
+        "https://github.com/SYSTRAN/faster-whisper"
+      ]
+    },
+    {
+      "role": "native_later",
+      "engine": "Apple SpeechAnalyzer/SpeechTranscriber (macOS 26, Swift-only)",
+      "hf_repo": null,
+      "base_model": null,
+      "approx_size_gb": null,
+      "languages": "Check SpeechTranscriber.supportedLocales at runtime; Hindi not confirmed",
+      "license": "System API",
+      "notes": "Needs a Swift helper binary; not callable from Python directly.",
+      "verified": false,
+      "sources": [
+        "https://developer.apple.com/documentation/speech/speechtranscriber",
+        "https://blog.addpipe.com/apple-speechanalyzer-api/"
+      ]
+    }
+  ],
+  "tts": [
+    {
+      "role": "default_english",
+      "engine": "kokoro-onnx 0.6.1 (MIT) on CPU; mlx-audio on Mac",
+      "hf_repo": "hexgrad/Kokoro-82M",
+      "onnx_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+      "mlx_repo": "mlx-community/Kokoro-82M-bf16",
+      "voices": [
+        "af_heart (grade A)",
+        "bf_emma (grade B-)"
+      ],
+      "languages": "en-US, en-GB, hi (C-grade voices), ja, zh, fr, es, it, pt",
+      "license": "Apache-2.0",
+      "notes": "Speed about 0.9x for calm delivery; stream sentence by sentence. Never feed IAST Sanskrit to English voices.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+        "https://github.com/thewh1teagle/kokoro-onnx"
+      ]
+    },
+    {
+      "role": "indic_pack",
+      "engine": "parler-tts (transformers)",
+      "hf_repo": "ai4bharat/indic-parler-tts",
+      "voices": [
+        "Divya (hi)",
+        "Rohit (hi)",
+        "Neha (gu)",
+        "Yash (gu)"
+      ],
+      "languages": "21 incl. hi, gu, sa, Indian English",
+      "license": "Apache-2.0 (gated: accept terms)",
+      "notes": "Description prompt such as 'calm, slow, very clear audio'. Native-speaker scores: sa 99.8, hi 84.8, gu 75.4. Mac latency unmeasured; pre-render popular verses.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/ai4bharat/indic-parler-tts"
+      ]
+    },
+    {
+      "role": "tiny_fallback",
+      "engine": "kittentts",
+      "hf_repo": "KittenML/kitten-tts-nano-0.2",
+      "voices": [],
+      "languages": "en",
+      "license": "Apache-2.0",
+      "notes": "15M params, under 25 MB; for 8 GB Macs.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/KittenML/kitten-tts-nano-0.2"
+      ]
+    },
+    {
+      "role": "system_fallback",
+      "engine": "macOS say / AVSpeechSynthesizer",
+      "hf_repo": null,
+      "voices": [
+        "Lekha (hi_IN)",
+        "Rishi (en_IN)",
+        "Veena (en_IN)"
+      ],
+      "languages": "per installed system voices",
+      "license": "System",
+      "notes": "Zero install. Voice availability varies; check with `say -v '?'`. Siri voices are not available to say.",
+      "verified": false,
+      "sources": [
+        "https://support.apple.com/guide/mac-help/mchlp2290",
+        "https://gist.github.com/mculp/4b95752e25c456d425c6"
+      ]
+    },
+    {
+      "role": "evaluate_later",
+      "engine": "maya2-native engine / mlx-audio",
+      "hf_repo": "maya-research/maya2-native",
+      "voices": [
+        "20 built-in"
+      ],
+      "languages": "11 Indic + en (hi, gu, ta; no sa)",
+      "license": "Apache-2.0",
+      "notes": "Supports voice cloning: do not expose it. The card does not establish Mac support; mlx-audio lists it.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/maya-research/maya2-native",
+        "https://github.com/Blaizzy/mlx-audio"
+      ]
+    },
+    {
+      "role": "evaluate_later",
+      "engine": "custom inference.py (transformers>=5)",
+      "hf_repo": "bodhan-ai/indic-speak",
+      "voices": [
+        "~95 library voices"
+      ],
+      "languages": "13 production + 10 preview (incl. sa)",
+      "license": "Indic Open Model License v1.0 + Llama 3.2 upstream terms",
+      "notes": "Needs a license review; no cloning.",
+      "verified": true,
+      "sources": [
+        "https://huggingface.co/bodhan-ai/indic-speak"
+      ]
+    },
+    {
+      "role": "indian_english_option",
+      "engine": "melotts",
+      "hf_repo": "myshell-ai/MeloTTS-English",
+      "voices": [
+        "EN_INDIA"
+      ],
+      "languages": "en (incl. Indian accent)",
+      "license": "MIT",
+      "notes": "Quality unassessed.",
+      "verified": true,
+      "sources": [
+        "https://github.com/myshell-ai/MeloTTS"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "model": "jinaai/jina-embeddings-v3, jina-embeddings-v5-text-small, jina-reranker-v2-base-multilingual, jina-reranker-v3",
+      "reason": "CC-BY-NC-4.0"
+    },
+    {
+      "model": "coqui/XTTS-v2",
+      "reason": "Coqui Public Model License (non-commercial)"
+    },
+    {
+      "model": "SWivid/F5-TTS",
+      "reason": "Weights CC-BY-NC-4.0"
+    },
+    {
+      "model": "fishaudio/s1-mini",
+      "reason": "CC-BY-NC-SA-4.0"
+    },
+    {
+      "model": "mistralai/Voxtral-4B-TTS-2603",
+      "reason": "CC-BY-NC-4.0"
+    },
+    {
+      "model": "rumik-ai/rumik-oss-1",
+      "reason": "Non-commercial (CC-BY-NC + addendum)"
+    },
+    {
+      "model": "rhasspy/piper-voices hi_IN pratham, priyamvada",
+      "reason": "Dataset CC-BY-NC-SA-4.0; Piper code is GPL-3.0"
+    },
+    {
+      "model": "ollama phonon 40M/multilingual",
+      "reason": "CC-BY-NC-4.0 (31M English is Apache-2.0)"
+    },
+    {
+      "model": "qwen3.8-flash-next",
+      "reason": "Qwen Community License 1.0 restricts AI-assistant products; 105 GB"
+    },
+    {
+      "model": "lightning-whisper-mlx",
+      "reason": "Unmaintained since 2024-04"
+    },
+    {
+      "model": "ResembleAI/chatterbox*",
+      "reason": "Retired Aug 2026; cloning-centric"
+    },
+    {
+      "model": "Any Ollama '*-cloud' tag",
+      "reason": "Runs remotely; violates local-first default"
+    }
+  ]
+}
