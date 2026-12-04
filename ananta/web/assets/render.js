@@ -229,27 +229,39 @@ export function wireCitations(root, getData, { onAsk = null, isPrivate = false }
   return { close: closeInline };
 }
 
-/** "Sources (n)" — a collapsed list of every citation and note in a reply. */
+/** "Sources (n)" — a collapsed list of the citations and notes a reply uses. Passages that were found but that the
+ *  reply never cites sit in a second, closed list: shown first, an unused passage reads as advice the reply gives (the
+ *  benchmark showed Bhīṣma on enduring abuse under a reply to someone disclosing abuse). `data.used` holds the markers
+ *  the checker found in the reply; without it (a draft still streaming) every source counts as used. */
 export function sourcesList(data) {
   const cits = data.citations || [];
   const notes = Object.entries(data.notes || {});
-  const count = cits.length + notes.length;
-  if (!count) return null;
-  const items = h('ul.sources-items');
-  for (const c of cits) {
+  if (!cits.length && !notes.length) return null;
+  const used = Array.isArray(data.used) ? new Set(data.used.map(String)) : null;
+  const isUsed = (ref) => !used || used.has(ref);
+  const citRow = (c) => {
     const k = kindInfo(c.kind);
-    items.append(h('li', h('button.source-row', { type: 'button', 'data-open-ref': String(c.n) },
+    return h('li', h('button.source-row', { type: 'button', 'data-open-ref': String(c.n) },
       h('span.source-row-n', String(c.n)),
       h('span.source-row-main', h('span.source-row-label', c.label), h('span.source-row-ed', c.edition_title || '')),
-      h('span.badge.kind-' + k.cls, k.short))));
+      h('span.badge.kind-' + k.cls, k.short)));
+  };
+  const noteRow = ([ref, n]) => h('li', h('button.source-row', { type: 'button', 'data-open-ref': ref },
+    h('span.source-row-n.note', ref),
+    h('span.source-row-main', h('span.source-row-label', n.title || 'Note'), h('span.source-row-ed', NOTE_KIND[n.type] || 'Note')),
+    h('span.badge.kind-note', 'Ananta note')));
+  const items = h('ul.sources-items');
+  const rest = h('ul.sources-items');
+  for (const c of cits) (isUsed(String(c.n)) ? items : rest).append(citRow(c));
+  for (const e of notes) (isUsed(e[0]) ? items : rest).append(noteRow(e));
+  const nUsed = items.children.length;
+  const nRest = rest.children.length;
+  if (nRest) {
+    items.append(h('li', h('details.sources-unused',
+      h('summary', `Also found, not used in this reply (${nRest})`), rest)));
   }
-  for (const [ref, n] of notes) {
-    items.append(h('li', h('button.source-row', { type: 'button', 'data-open-ref': ref },
-      h('span.source-row-n.note', ref),
-      h('span.source-row-main', h('span.source-row-label', n.title || 'Note'), h('span.source-row-ed', NOTE_KIND[n.type] || 'Note')),
-      h('span.badge.kind-note', 'Ananta note'))));
-  }
-  return h('details.sources-list', h('summary', icon('chevronRight', { size: 16, cls: 'disclose' }), h('span', `Sources (${count})`)), items);
+  const label = nUsed ? `Sources (${nUsed})` : `Passages found (${nRest}), none cited`;
+  return h('details.sources-list', h('summary', icon('chevronRight', { size: 16, cls: 'disclose' }), h('span', label)), items);
 }
 
 // ------------------------------------------------------------------ verification report

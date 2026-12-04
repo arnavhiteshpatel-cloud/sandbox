@@ -38,7 +38,8 @@ function careFor(meta) {
 // ------------------------------------------------------------------ reply (final)
 /** A finished assistant reply. meta: {citations, notes, verification, crisis, risk, resources, timing, model}. */
 export function replyView(text, meta = {}, { onAsk = null, draftChanged = false, animate = false, isPrivate = false } = {}) {
-  const data = { citations: meta.citations || [], notes: meta.notes || {} };
+  const data = { citations: meta.citations || [], notes: meta.notes || {},
+    used: meta.verification && Array.isArray(meta.verification.used) ? meta.verification.used : undefined };
   const art = h('article.reply' + (animate ? '.fade-in' : ''), { 'aria-label': 'Ananta’s reply' });
   const care = careFor(meta);
   if (care) art.append(care);
@@ -56,7 +57,8 @@ export function replyView(text, meta = {}, { onAsk = null, draftChanged = false,
     checkBtn.classList.toggle('on', !verify.hidden);
   }, { attrs: { 'aria-expanded': 'false' } });
   const copyBtn = iconButton('copy', 'Copy reply', async () => {
-    const src = data.citations.map((c) => `[${c.n}] ${c.label} — ${c.edition_title || ''}`).join('\n');
+    const src = data.citations.filter((c) => !data.used || data.used.map(String).includes(String(c.n)))
+      .map((c) => `[${c.n}] ${c.label} — ${c.edition_title || ''}`).join('\n');
     const ok = await copyText(plainText(text) + (src ? `\n\nSources\n${src}` : ''));
     toast(ok ? 'Copied' : 'Could not copy');
   });

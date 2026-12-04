@@ -272,7 +272,8 @@ export async function voiceView(ctx) {
   }
 
   function onFinal(f) {
-    replyData = { citations: f.citations || [], notes: f.notes || {} };
+    replyData = { citations: f.citations || [], notes: f.notes || {},
+      used: f.verification && Array.isArray(f.verification.used) ? f.verification.used : undefined };
     // helplines come with the reply for a crisis and for abuse or violence alike
     if (!careSlot.childElementCount) {
       const card = crisisCard(f.resources || [], { crisis: !!f.crisis || f.risk === 'crisis' });
