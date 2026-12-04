@@ -811,3 +811,66 @@ def test_the_person_addressed_is_not_taken_for_the_speaker(lib):
     assert out == text and not rep["attributions_fixed"], (out, rep)
     out, rep = verify('Arjuna says "He is not born, nor doth he die" [1].', [card], {}, lib=lib)
     assert out.startswith("Kṛṣṇa says") and rep["attributions_fixed"], out
+
+
+# --- benchmark finding (S059, reference run on the final code): "a rule saying "lend" or "don't lend"" was labelled
+# "wording not found in the sources"; and quotations the sentence says a source does NOT contain ---------------------
+def test_saying_counts_as_a_source_cue_only_as_a_noun():
+    from ananta.guide.verify import UNVERIFIED_LABEL, source_cue, verify
+    out, rep = verify('The texts do not give a rule saying "lend" or "don\'t lend," and I will not pretend they do.',
+                      [], {})
+    assert UNVERIFIED_LABEL not in out and not rep["quotes_unverified"], out
+    out, rep = verify('You could try saying "I need a week to think about it, Bablu."', [], {})
+    assert UNVERIFIED_LABEL not in out, out
+    assert source_cue("as the saying goes") and source_cue("an old Tamil saying") and source_cue("the sayings of")
+    assert not source_cue("a rule saying") and not source_cue("try saying") and not source_cue("saying no to him")
+    out, rep = verify('As the old saying goes, "a debt repaid is a friend kept."', [], {})
+    assert rep["quotes_unverified"], (out, rep)
+
+
+@pytest.mark.parametrize("text,checked", [
+    # what the sentence says the source does not say: left alone
+    ('Kṛṣṇa never says "give up your family to find God" in the Gītā.', []),
+    ('The Gītā does not tell you to "abandon your parents for a spiritual life."', []),
+    ('There is no verse in the Gītā saying "a son must obey his father in everything."', []),
+    # benchmark S113 (third attempt): the negated question was labelled, and the one the Gītā was said to ask was not,
+    # because the sentence was cut after the first "?"
+    ('The Gītā asks not "how much did you make?" but "how did you act, and what did the money do to you?"',
+     ["how did you act, and what did the money do to you?"]),
+    # once the sentence turns to what the source does say, the quotation is checked
+    ('Kṛṣṇa does not say "do nothing at all"; he says "act without any clinging to results."',
+     ["act without any clinging to results."]),
+    ('Kṛṣṇa does not only say "renounce the fruits of every action."', ["renounce the fruits of every action."]),
+    # a question presents the words as the source's
+    ('Doesn\'t Kṛṣṇa say "you must leave your family behind"?', ["you must leave your family behind"]),
+    ('The Gītā tells us not to "cling to the fruits of our work."', ["cling to the fruits of our work."]),
+])
+def test_a_quotation_the_sentence_says_a_source_does_not_contain_is_not_checked(text, checked):
+    from ananta.guide.verify import verify
+    out, rep = verify(text, [{"text": "You have a right to action alone, never to its fruits.", "label": "Gita 2.47"}],
+                      {})
+    assert [q.strip() for q in rep["quotes_unverified"]] == checked, (out, rep)
+
+
+def test_a_short_quotation_credited_to_an_epic_voice_is_checked():
+    # without a source number, a quotation of up to 12 words was taken for ordinary speech unless the sentence
+    # named Kṛṣṇa, the Gītā, the Vedas and the like; Bhīṣma or the Mahābhārata did not count
+    from ananta.guide.verify import verify
+    for text in ['Bhīṣma tells Yudhiṣṭhira, "a king who protects is the truest ascetic."',
+                 'The Mahābhārata puts it simply: "kindness is the highest dharma of all."',
+                 'Patañjali says "the mind is stilled by love alone."',
+                 'As Tiruvalluvar puts it, "a debt to a friend is never repaid."']:
+        out, rep = verify(text, [], {})
+        assert rep["quotes_unverified"], (text, out)
+    out, rep = verify('My cousin Sita said "you never call anymore."', [], {})
+    assert not rep["quotes_unverified"], out
+
+
+@needs_library
+def test_a_short_quotation_credited_to_a_work_the_library_knows_is_checked(lib):
+    from ananta.guide.verify import verify
+    out, rep = verify('The Kaṭha Upaniṣad is blunt: "the self is reached by the fearless alone."', [], {}, lib=lib)
+    assert rep["quotes_unverified"], out
+    assert lib.works_named("my brother Manu said so", min_len=5) == set()
+    out, rep = verify('My brother Manu said "you never call anymore."', [], {}, lib=lib)
+    assert not rep["quotes_unverified"], out

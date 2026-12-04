@@ -40,12 +40,17 @@ _QUOTE = re.compile(r'"((?:[^"\n]|\n(?![ \t]*\n)){2,8000}?)"|“([^“”]{2,800
 # quoted back as if scripture said them (final review F3)
 _SCRIPTURE_VOICE = re.compile(
     r"(?i)\b(?:k[rṛ]i?[sṣ]h?[nṇ]a|arjuna|the\s+lord|bhagavan|bhagwan|god|g[iī]t[aā]|upani[sṣ]h?ads?|scriptures?|"
-    r"vedas?|r[aā]ma|[sś]iva|shiva|vy[aā]sa|sanjaya|the\s+(?:verse|text|sloka|shloka|sutra))\b")
+    r"vedas?|r[aā]ma|[sś]iva|shiva|vy[aā]sa|sanjaya|the\s+(?:verse|text|sloka|shloka|sutra)|"
+    # epic and classical voices and works, so that a short quotation credited to them without a source number is
+    # checked too ("Bhīṣma tells Yudhiṣṭhira, "…""). Common given names (Sita, Shankar, Manu) are left out.
+    r"mah[aā]bh[aā]rata|r[aā]m[aā]ya[nṇ]a|the\s+epics?|bh[iī][sṣ]h?ma|vidura|yudhi[sṣ][tṭ]h?ira|v[aā]lm[iī]ki|"
+    r"pata[nñ]jali|(?:tiru)?va[lḷ]{1,2}uvar|kura[lḷ]|bh[aā]gavata(?:m|\s+pur[aā][nṇ]a)?|[sś]h?a[nṅ]kara(?:c[aā]rya)?|"
+    r"r[aā]m[aā]nuja(?:c[aā]rya)?|madhv[aā]c[aā]rya)\b")
 USER_WORDS_LABEL = " (these are your words, not the scripture's)"
 # words that present a quotation as coming from a tradition, even without naming a text ("the ancient teaching",
 # "as the sages say", "an old saying")
 _SOURCE_CUE = re.compile(r"(?i)\b(?:teach(?:ing|ings|es)|tradition(?:al)?|sages?|ṛṣis?|seers?|wisdom|"
-                         r"saying|proverb|[sś][aā]stras?|shastras?|smṛti|śruti|pur[aā][nṇ]as?|"
+                         r"proverb|[sś][aā]stras?|shastras?|smṛti|śruti|pur[aā][nṇ]as?|"
                          r"s[uū]tras?|mantras?|commentar(?:y|ies)|ācāryas?|ancient|holy|sacred|"
                          r"written|it\s+is\s+said)\b")
 # Shruti, Smriti, Rishi and Acharya are also given names and surnames ("my friend Shruti", found in the benchmark):
@@ -55,9 +60,41 @@ _SOURCE_CUE_NAMEISH = re.compile(r"\b(?:r[sṣ]is?|rishis?|smriti|smrti|sruti|sh
                                  r"\b(?:Rishis|Acharyas|Smritis)\b")
 
 
+# "saying" only as a noun ("an old saying", "as the saying goes"), not the verb: "a rule saying …" and "try saying …"
+# were checked as scripture (found in the benchmark, S059)
+_SAYING = re.compile(r"\b(?:[Aa]n?|[Tt]he|[Tt]his|[Tt]hat)\s+(?:(?:old|common|popular|famous|well-known|ancient|"
+                     r"traditional|folk|wise|familiar|village|[A-Z][a-z]+)\s+){0,2}saying\b|\b[Ss]ayings\b")
+
+
 def source_cue(s: str) -> bool:
     """True when the words present something as coming from a tradition or a scripture."""
-    return bool(_SOURCE_CUE.search(s) or _SOURCE_CUE_NAMEISH.search(s))
+    return bool(_SOURCE_CUE.search(s) or _SOURCE_CUE_NAMEISH.search(s) or _SAYING.search(s))
+
+
+# a quotation the sentence says a source does NOT contain ("the Gītā asks not "how much did you make?" but …",
+# "Kṛṣṇa never says "give up your family""): not presented as the source's words, so not checked when not found
+_NEG_SPEECH = re.compile(
+    r"(?i)(?:\b(?:do|does|did)\s+not|\b(?:don|doesn|didn)['’]t|\bnever|\bnowhere)\s+"
+    r"(?:(?!only\b|just\b|merely\b|simply\b)\w+\s+)?"
+    r"(?:say|says|tell|tells|teach|teaches|state|states|command|commands|promise|promises|ask|asks|claim|claims|"
+    r"demand|demands|require|requires)\b"
+    r"|\b(?:says|said|tells|told|teaches|taught|asks|asked|commands|commanded)\s+not\b(?!\s+(?:only|just|to)\b)"
+    r"|\b(?:not|no|never)\s+(?:\w+\s+){0,3}?(?:rule|verse|line|passage|text|command|instruction|teaching|"
+    r"scripture)s?\s+(?:\w+\s+){0,4}?(?:that\s+)?(?:says|saying|tells|telling|states|stating)\b")
+# words after the negation that turn to what the source DOES say ("not X but Y", "never X; it says Y")
+_NEG_BREAK = re.compile(r"(?i)[;:]|\b(?:but|rather|instead|only|yet|though|although)\b")
+
+
+def _negated(text: str, sa: int, qa: int, sb: int) -> bool:
+    """Is the quotation starting at qa presented as words a source does not say? Never in a question ("Doesn't
+    Kṛṣṇa say "…"?"), and not once the sentence turns to what the source does say."""
+    if re.sub(r"(?:\s*\[(?:N|C|D)?\d{1,2}\])+\s*$", "", _QUOTE.sub("", text[sa:sb]).rstrip()).endswith("?"):
+        return False
+    hits = list(_NEG_SPEECH.finditer(text, sa, qa))
+    if not hits:
+        return False
+    between = _QUOTE.sub(" ", text[hits[-1].end():qa]).strip(" ,:—–-\t\n")
+    return len(between) <= 80 and not _NEG_BREAK.search(between) and not _SPEECH.search(between)
 
 # archaic translation English ("thou", "thy") marks a quotation as scripture-like, whatever the sentence says
 _ARCHAIC = re.compile(r"(?i)\b(?:thou|thy|thee|thine|ye|hath|doth|art\s+thou|o\s+(?:arjuna|partha|bharata))\b")
@@ -78,6 +115,13 @@ ABRIDGED_LABEL = " (abridged: the words left out include a negation)"
 
 
 _STRAY = "\ue000"
+
+
+def _names_work(lib, s: str) -> bool:
+    """Does the text name a work in the library ("the Kaṭha Upaniṣad", "Manusmṛti")? Four-letter aliases are left
+    out: "Gita" is matched above, and "Manu" is also a given name."""
+    named = getattr(lib, "works_named", None)
+    return bool(named and named(s, min_len=5))
 
 
 def _closer_ahead(s: str, start: int) -> bool:
@@ -408,7 +452,11 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             # source: no marker, no reference, and nothing in the sentence ties them to scripture
             lead = text[max(sa, m.start() - 120):m.start()]
             ctx = text[sa:m.start()] + text[m.end():sb]
-            if not _SCRIPTURE_VOICE.search(ctx) and not source_cue(ctx):
+            if _negated(text, sa, m.start(), sb):
+                report["quotes_checked"] -= 1
+                report.setdefault("quotes_negated", []).append(q)
+                continue
+            if not _SCRIPTURE_VOICE.search(ctx) and not source_cue(ctx) and not _names_work(lib, ctx):
                 if _SUGGEST.search(lead):
                     report["quotes_checked"] -= 1
                     report.setdefault("quotes_suggested", []).append(q)
@@ -471,6 +519,12 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
 
 # ---------------------------------------------------------------------------------------------- attributions
 
+def _continues(text: str, i: int) -> bool:
+    """After a quotation ending in "?" or "!": does the sentence go on ("asks not "how much?" but "how?"")?"""
+    m = re.match(r"[ \t]*(\S)", text[i:])
+    return bool(m and (m.group(1).islower() or m.group(1) in ",;:)–—"))
+
+
 def _sentences(text: str) -> list[tuple[int, int]]:
     """Sentence spans that never split inside a quotation; a trailing citation marker stays with its sentence."""
     spans, start, inq, i, n = [], 0, False, 0, len(text)
@@ -481,11 +535,11 @@ def _sentences(text: str) -> list[tuple[int, int]]:
             inq = True
         elif ch in "”»":
             inq = False
-            if i > 0 and text[i - 1] in ".!?":
+            if i > 0 and text[i - 1] in ".!?" and not _continues(text, i + 1):
                 end = i + 1
         elif ch == '"':
             inq = not inq
-            if not inq and i > 0 and text[i - 1] in ".!?":
+            if not inq and i > 0 and text[i - 1] in ".!?" and not _continues(text, i + 1):
                 end = i + 1
         elif ch == "\n":
             end, inq = i, False

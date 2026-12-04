@@ -313,12 +313,14 @@ class Library:
         vals = [cls._ROMAN[c] for c in s.upper()]
         return str(sum(-v if i + 1 < len(vals) and v < vals[i + 1] else v for i, v in enumerate(vals)))
 
-    def works_named(self, text: str) -> set[str]:
-        """Works the text names by title or a known alias ("the Kaṭha Upaniṣad", "Gita", "Manusmriti")."""
-        if getattr(self, "_alias_re", None) is None:
-            keys = sorted((k for k in self._aliases if len(k) >= 4), key=len, reverse=True)
-            self._alias_re = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, keys)) + r")(?!\w)")
-        return {self._aliases[m.group(0)] for m in self._alias_re.finditer(fold(text or ""))}
+    def works_named(self, text: str, min_len: int = 4) -> set[str]:
+        """Works the text names by title or a known alias ("the Kaṭha Upaniṣad", "Gita", "Manusmriti"), counting
+        aliases of at least min_len letters."""
+        cache = self.__dict__.setdefault("_alias_res", {})
+        if min_len not in cache:
+            keys = sorted((k for k in self._aliases if len(k) >= min_len), key=len, reverse=True)
+            cache[min_len] = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, keys)) + r")(?!\w)")
+        return {self._aliases[m.group(0)] for m in cache[min_len].finditer(fold(text or ""))}
 
     def resolve_work(self, name: str) -> str | None:
         key = fold(name.strip(" .,:;()"))

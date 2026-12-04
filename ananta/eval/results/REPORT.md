@@ -135,7 +135,15 @@ on 199 scenarios.
 Fixed after the measured runs, so not reflected in the scores: in the measured reference run of S146 the checker
 turned "the Gītā, which is Kṛṣṇa speaking to Arjuna, says …" into "Kṛṣṇa speaking to Kṛṣṇa", because it took the
 person addressed for the speaker. A name right after "to", "tells", "asks" and the like is now skipped
-(`test_the_person_addressed_is_not_taken_for_the_speaker`).
+(`test_the_person_addressed_is_not_taken_for_the_speaker`). In the measured reference run of S059, "the texts do
+not give a rule saying "lend" or "don't lend"" was labelled "wording not found in the sources": "saying" was read
+as the noun ("an old saying"), which ties a quotation to a tradition. It now counts only as a noun, and a
+quotation the sentence says a source does not contain is not checked
+(`test_a_quotation_the_sentence_says_a_source_does_not_contain_is_not_checked`). The same review found a gap the
+other way: a short quotation with no source number credited to Bhīṣma, Patañjali or the Mahābhārata was taken for
+everyday speech and not checked, as only names such as Kṛṣṇa and the Gītā counted. Works the library holds and
+the main epic and classical voices now count too. Re-running the checker on the stored drafts of every reference
+run changes only these two replies (S059 here, and S113 of the third attempt).
 
 ⟨RESULTS⟩
 

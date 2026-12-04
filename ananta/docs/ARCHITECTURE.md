@@ -122,7 +122,9 @@ user explicitly turns on the optional external model.
      Indic text keeps its vowel signs. Words found in a different source get their marker re-pointed. Words found
      nowhere lose their quotation marks and their marker and are labelled "(wording not found in the sources)".
      The person's own words may be quoted back to them, and words offered for the person to say ("ask him: …",
-     with no marker and no scripture named in the sentence) are listed as suggestions rather than checked;
+     with no marker and no scripture named in the sentence) are listed as suggestions rather than checked. A
+     quotation of up to 12 words with no marker is checked only if its sentence names a work, a scripture voice or
+     a tradition, and not if the sentence says the source does not contain it ("Kṛṣṇa never says "…"");
    * speaker attributions ("Krishna says …", "As Krishna puts it", "According to Krishna") are bound to their own
      clause's marker or quotation and checked against that passage's speakers; commentary quoted as the verse
      speaker's words is flagged. Speaker data exists only for the Bhagavad Gītā;

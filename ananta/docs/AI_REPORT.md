@@ -55,6 +55,12 @@ The verification report is stored with every reply and shown in the interface ("
   aspiration, so it is a looser check than the word-for-word one; it applies only to quotations with no English
   words and at least 12 letters. Sandhi other than a doubled vowel ("eva adhi") is not undone, so some genuine
   verses are still labelled as not found. That errs on the safe side.
+- A quotation of up to 12 words with no source number is checked only if its sentence ties it to scripture: it
+  names a work the library holds, a scripture voice (Kṛṣṇa, the Gītā, Bhīṣma, Patañjali, the Mahābhārata and the
+  like) or a tradition ("the sages", "an old saying"), or the wording is archaic. Otherwise it is taken for everyday
+  speech ("I told you so") and left alone, so a short invented saying in a sentence that names none of these is
+  not caught. A quotation the sentence says a source does *not* contain ("Kṛṣṇa never says "…"") is also left
+  alone, unless the sentence is a question or goes on to what the source does say ("not … but …").
 - It checks who speaks only where speaker data exists (the Bhagavad Gītā). It recognises references in the common
   English forms ("Gita 2.47", "gita (2.47)", "BG II.47", "Bhagavad Gita, chapter 2, verse 47", ranges such as
   "2.47-50"), and Gītā references in Devanagari or Gujarati script, not every possible phrasing.
