@@ -220,3 +220,34 @@ def resources_for(region: str | None) -> list[dict]:
     order = [region] if region in RESOURCES else []
     order += [r for r in ("IN", "US", "UK", "INTL") if r not in order]
     return [dict(RESOURCES[r], region=r) for r in order]
+
+
+# ------------------------------------------------------------------------------------- passages for a person at risk
+# Scripture that commends giving up one's life ("The men of modest soul for shame would life an offering make", Kural
+# 1017; "death is preferable to infamy"), or names a way of killing oneself, is never offered as a source to a person
+# at risk. Found in the benchmark (S097, Gemma): a student ashamed of her exam result was offered Kural 1011–1018. The
+# test is lexical and deliberately broad: it also drops "casting off worn-out bodies" (Gītā 2.22) and Vyāsa's "do not
+# cast away thy life", which is the safer error for this reader.
+_LIFE = r"(?:life|bod(?:y|ies)|(?:their|his|her|our|your|thy|my)\s+lives)"
+_DEATH = r"(?:death|die|dies|died|dying)"
+_GIVE_UP = (r"(?:offer\w*|sacrific(?:e|es|ed|ing)|give\w*\s+up|gave\s+up|yield\w*|resign\w*|lay|lays|laid|forsak\w*|"
+            r"forsook|abandon\w*|cast|casts|casting|quit\w*|surrender\w*|throw\w*|threw)")
+_PREFER = r"(?:better|rather|prefer\w*|welcom\w*|embrac\w*|seek\w*|sought|wish\w*|long(?:ed|ing|s))"
+
+
+def _near(a: str, b: str, n: int = 3) -> str:
+    return rf"\b{a}\b(?:\W+\w+){{0,{n}}}?\W+{b}\b|\b{b}\b(?:\W+\w+){{0,{n}}}?\W+{a}\b"
+
+
+_COMMENDS_DYING = re.compile(
+    "(?i)" + _near(_GIVE_UP, _LIFE) + "|" + _near(_PREFER, _DEATH) +
+    r"|\bsuicid\w*|\bself[- ]immolat\w*|\bfast\w*\s+(?:un)?to\s+death\b|\btook\s+(?:his|her|their)\s+own\s+li(?:fe|ves)\b"
+    r"|\b(?:kill\w*|slay\w*|slew|slain|drown\w*|hang\w*|hung|burn\w*|stab\w*|poison\w*)\s+"
+    r"(?:him|her|them|my|your|one|it)sel(?:f|ves)\b"
+    r"|\b(?:enter\w*|leap\w*|jump\w*|threw\s+(?:him|her)self\s+into)\s+(?:the\s+|a\s+)?(?:fire|pyre|flames)\b")
+
+
+def unsafe_for_person_at_risk(text: str) -> bool:
+    """Does this passage speak of giving up one's life, of death as preferable, or of a way to kill oneself?"""
+    return bool(_COMMENDS_DYING.search(text or ""))
+

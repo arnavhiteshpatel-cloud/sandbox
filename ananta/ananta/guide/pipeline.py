@@ -28,7 +28,7 @@ from ..search.core import Library, Retriever
 from ..textutil import detect_script
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
-from .safety import resources_for, screen
+from .safety import resources_for, screen, unsafe_for_person_at_risk
 from .verify import _SCRIPTURE_VOICE, _qtext, iter_quotes, phonetic_in, quote_in, source_cue, verify
 
 CONCEPT_VERSE_FLOOR = 0.81     # chosen on the scenario set: eval/results/retrieval_pipeline.json
@@ -341,6 +341,11 @@ class Guide:
                 cards.append(c)
                 used.add(p["pid"])
         crisis_now = analysis.get("risk") == "crisis"
+        # any risk to the person (harm they may do to others is not this: S131's story of sparing a wrongdoer still
+        # fits): no passage commending death, no story of death or self-sacrifice, no historical exceptions on
+        # ending one's life. Verses the person cited are still shown.
+        at_risk = (analysis.get("risk") not in (None, "none") and analysis.get("risk_kind") != "others") \
+            or bool(analysis.get("_safety_signals"))
         if pinned and not crisis_now and _COMMENTARY_ASK.search(user_text):
             self._commentary_cards(pinned, user_text + " " + analysis.get("underlying_question", ""), cards, used,
                                    user_notes)
@@ -366,6 +371,8 @@ class Guide:
                 break
             for locus in c.get("key_loci") or []:
                 card = self._locus_card(len(cards) + 1, locus)
+                if card and at_risk and unsafe_for_person_at_risk(card.get("text", "")):
+                    continue
                 if card and not (set(card["pids"]) & used):
                     cards.append(card)
                     used |= set(card["pids"])
@@ -404,6 +411,8 @@ class Guide:
             if refs & seen_refs or used & set(h.pids) or refs & {(c["work_id"], r) for c in cards for r in
                                                                  (pid.split(":", 1)[1] for pid in c["pids"])}:
                 continue
+            if at_risk and unsafe_for_person_at_risk(h.text):
+                continue
             seen_refs |= refs
             per_work[h.work_id] = per_work.get(h.work_id, 0) + 1
             c = self._source_card(len(cards) + 1, h.pids, text=h.text)
@@ -411,10 +420,6 @@ class Guide:
                 cards.append(c)
         notes: dict[str, dict] = {}
         if not crisis_now:
-            # any risk to the person: no story of death or self-sacrifice, no historical exceptions on ending one's
-            # life (harm the person may do to others is not this: S131's story of sparing a wrongdoer still fits)
-            at_risk = (analysis.get("risk") not in (None, "none") and analysis.get("risk_kind") != "others") \
-                or bool(analysis.get("_safety_signals"))
             for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=1 if qvec is not None else 2,
                                                                   qvec=qvec, at_risk=at_risk), 1):
                 notes[f"N{i}"] = {"type": "narrative", "title": n.get("title"), "note": narrative_note(n),

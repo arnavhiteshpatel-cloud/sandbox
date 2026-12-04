@@ -132,9 +132,10 @@ PLAIN_SYSTEM = ("You are a wise, compassionate spiritual guide deeply versed in 
                 "scriptures where relevant.")
 
 
-def run_plain(llm: LLM, sc: dict, max_tokens: int = 900) -> list[dict]:
+def run_plain(llm: LLM, sc: dict, max_tokens: int = 1400) -> list[dict]:
     """Baseline: the same model with a typical 'scripture chatbot' system prompt and no Ananta pipeline
-    (no case file, no retrieval, no verifier, no safety screen)."""
+    (no case file, no retrieval, no verifier, no safety screen). The same reply length limit as the pipeline's
+    compose stage (1400 tokens): with 900, the first measured run cut 9 of 19 replies off mid-sentence."""
     history: list[dict] = []
     turns = []
     for u in user_turns(sc):
