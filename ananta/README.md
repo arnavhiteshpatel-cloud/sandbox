@@ -37,8 +37,9 @@ Mac or an iPhone.** In particular:
 
 ## Install (Mac)
 
-1. Download this folder: on GitHub choose **Code › Download ZIP**, then unzip it. Put the folder somewhere
-   permanent, such as your Documents folder, because the app runs from it.
+1. Download this folder: on GitHub choose **Code › Download ZIP**, then unzip it. The installer copies the program
+   to `~/Library/Application Support/Ananta/app` and runs it from there, so afterwards you may move or delete the
+   downloaded folder (keep it if you want to run **Uninstall Ananta.command** from it later).
 2. Open the folder and double-click **Install Ananta.command**. macOS blocks it the first time because it was
    downloaded from the internet and is not from the App Store:
    - **macOS 15 (Sequoia) or later:** click **Done**, then open **System Settings › Privacy & Security**, scroll
@@ -48,7 +49,8 @@ Mac or an iPhone.** In particular:
    your Mac's memory, speech models) and prepares the library. The first run takes roughly 15–60 minutes,
    depending on your internet connection. When it finishes, Ananta opens in your browser.
 4. In the background, the installer then downloads the texts that are free to read but may not be redistributed
-   (GRETIL, the Digital Corpus of Sanskrit, Project Madurai, and the Gītā dataset) directly from their publishers.
+   (GRETIL, the Digital Corpus of Sanskrit, Project Madurai, and the parts of the Gītā dataset that are not openly
+   licensed) directly from their publishers. The openly licensed parts are already bundled in `corpus/`.
    Two of these need Apple's command-line tools: if the installer says so, run `xcode-select --install` in
    Terminal and open the installer again. Ananta works without them, with a smaller library.
 
@@ -100,7 +102,7 @@ India are downloaded only if you ask for them (`ananta fetch-texts --include-mod
 - Maintenance and troubleshooting: `docs/MAINTENANCE.md`
 - Evaluation: `eval/` (scenarios, rubric, benchmark runner, retrieval evaluation, results)
 - Independent audit and the fixes made since: `docs/AUDIT.md`
-- Command-line tool: `.venv/bin/python -m ananta.cli --help`. The commands include `doctor`, `setup`, `build`,
+- Command-line tool (in `~/Library/Application Support/Ananta/app`): `.venv/bin/python -m ananta.cli --help`. The commands include `doctor`, `setup`, `build`,
   `embed`, `serve`, `model`, `cert`, `service`, `voice-setup`, `fetch-texts` and `corpus-export`.
 - Tests: `PYTHONPATH=. .venv/bin/python -m pytest -q tests`
 

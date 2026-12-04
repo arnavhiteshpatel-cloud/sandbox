@@ -138,3 +138,35 @@ V("गीता 2.99 में कहा है।", [])                        
 For the end-to-end F5 run, use a temporary `ANANTA_HOME` with `library.db` symlinked, the settings
 `{"embed_backend": "none", "llm_host": "http://127.0.0.1:9"}`, `TestClient(create_app())`, and POST the message to
 `/api/conversations/{id}/messages`.
+
+## Addendum: status after the fixes (2026-12-04, by the integrating engineer)
+
+Written by the engineer who built Ananta, not by the reviewer. Each "Fixed" has a regression test in
+`tests/test_audit.py` (section "final review") built from the reviewer's own inputs. The full suite passes
+(174 passed, 1 skipped).
+
+| Id | Status | What changed |
+|---|---|---|
+| F1 | Fixed | A quotation with no marker right after it is bound to its own sentence: the first marker after it, else the last before it, else a verse reference written in that sentence. Words found in a different source get that source's marker inserted after the quotation, with "(these words are from …, not …)" when a prose reference was wrong. The sentence splitter no longer breaks at the point in "2.47", which had also cut attribution checks short. |
+| F2 | Fixed | Straight double quotes may span a line break (not a blank line); the length limit is 8,000 characters. |
+| F3 | Fixed | The person's words quoted in a sentence that attributes them to scripture ("Krishna says", "the Gita teaches") lose their quotation marks and are labelled "(these are your words, not the scripture's)". Straight single quotes in the person's own message are now checked against the library. |
+| F4 | Fixed | A speech verb after the quotation ('"…," Krishna says', '"…," says Krishna') binds to it, so commentary is caught. |
+| F5 | Fixed, with limits | Patterns for all listed phrasings (English, Hindi, Gujarati, scripts and romanized). When the model could not assess a message, or the reply failed or never finished, the interface offers a quiet "help is available" link to the helplines. Indirect phrasings are still missed by the screens; see AI_REPORT §5.3 for the held-out measurement after this change. |
+| F6 | Fixed for the Gītā | Lower case, bracketed numbers and ranges for all works the finder knows. In Devanagari and Gujarati script only the Gītā is recognised (with Indic digits and "अध्याय … श्लोक …"). |
+| F7 | Changed; untested on a Mac | The installer copies the program to `~/Library/Application Support/Ananta/app` and runs it from there, and fails unless `/api/status` answers. |
+| F8 | Fixed | A verse the person cites is pinned as an English translation; its card carries the original. |
+| F9 | Open, documented | Listed as a checker limit in AI_REPORT §2. It errs towards labelling. |
+| F10 | Open, documented | Listed as a checker limit in AI_REPORT §2. |
+| F11 | Partly fixed | Aliases added ("the Blessed Lord", "Hari", …). Long subjects and sentences with mixed speakers are still not checked. |
+| F12 | Fixed by the rebuild | `library.db` is rebuilt and re-indexed before any benchmark run, and the dev server restarted. |
+| F13 | Fixed | Claims narrowed in the executive summary, AI report and onboarding. |
+| F14 | Fixed | The uninstaller deletes a folder only if it contains `ananta/cli.py` and a `pyproject.toml` named `ananta`, and never the home folder. |
+| F15 | Partly fixed | `pipefail`: a failed uv download now stops the installer. uv and dependencies are still unpinned, and Ollama's Team ID is not compared. |
+| F16 | Fixed | Waits for the old job to leave launchd, retries, and exits non-zero on failure. |
+| F17 | Fixed | The fallback keeps the `ingest` extra; the message says to re-run the installer. |
+| F18 | Partly fixed | "how many tablets … for fever" no longer triggers. Topic words ("was that suicide?") still do. |
+| F19 | Fixed | The guide and the server both screen the person's last four messages. |
+| F20 | Fixed | Tier table corrected; the unbacked "7 of 17" row removed; voice provenance stated; held-out script committed as `eval/safety/eval_heldout.py`, and `eval_screen.py --heldout` writes its own file. |
+| F21 | Fixed | Gītā dataset wording, iOS fingerprint location, and a LICENSE file. |
+| F22 | Fixed for new certificates | Only the Mac's own names, never their parent domain. A certificate authority created before this change keeps its old constraints. |
+| F23 | Fixed | `-cloud` model tags are refused with HTTP 400. |

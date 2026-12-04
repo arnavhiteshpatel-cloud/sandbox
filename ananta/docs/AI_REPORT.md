@@ -23,12 +23,12 @@ easy, and it makes the guarantees that matter deterministic.
 
 | Stage | What it does | Model? | Why |
 |---|---|---|---|
-| Safety screen | Pattern screen for suicide, self-harm, abuse and violence in English, Hindi (Devanagari and romanized) and Gujarati (script and romanized). Attaches helplines by region for crisis *and* abuse. | No | It must not depend on a model's judgment, and must work if the model is down. The lexicons still need review by a crisis-line professional. |
+| Safety screen | Pattern screen for suicide, self-harm, abuse and violence in English, Hindi (Devanagari and romanized) and Gujarati (script and romanized). Attaches helplines by region for crisis *and* abuse. | No | It must not depend on a model's judgment. If the model is down or fails to read the message, the interface still offers helplines. The screen misses many indirect phrasings (§5.3), and the lexicons still need review by a crisis-line professional. |
 | UNDERSTAND | Turns the conversation into a JSON *case file*: facts, people, feelings, underlying question, values in tension, options, blind spots, need, risk, whether to ask first, and 4–6 search queries. | Yes (JSON schema) | Small models reason about a person much better when understanding and writing are separate calls. The case file also drives retrieval. |
 | RETRIEVE | Hybrid search over human English translations and commentaries (BM25 ⊕ multilingual-e5 dense, reciprocal-rank fusion, diversity caps); verses the person cited; quotations they typed; curated notes: narrative episodes [N], concepts [C], school positions [D]. | No (embeddings only) | The model only ever sees real text with exact provenance. |
 | COMPOSE | Writes the reply from the case file and numbered sources under strict citation rules. | Yes (streamed) | |
 | CRITIQUE → REVISE (deep mode) | An editor pass checks for generic, sycophantic or unsupported content, then a revision. | Yes | Optional, because it doubles latency. |
-| VERIFY | Removes markers that point to no source. Checks every quotation of 3+ words word for word against the source its marker cites (fragments around an ellipsis must all come from that source, in order). Re-points a marker when the words are in a different source; otherwise removes the quotation marks and the marker and labels the words "wording not found in the sources". Checks speaker attributions on the Gītā. Resolves verse references in prose, flags ones that do not exist, and labels references to works the library lacks. | No | These checks are done by code, not by the model. Their limits are listed below. |
+| VERIFY | Removes markers that point to no source. Checks every quotation of 3+ words in double quotes, curly single quotes, guillemets or block quotes word for word against the source its sentence cites (its marker, else a verse reference in the same sentence) (fragments around an ellipsis must all come from that source, in order). Re-points a marker when the words are in a different source; otherwise removes the quotation marks and the marker and labels the words "wording not found in the sources". Checks speaker attributions on the Gītā. Resolves verse references in prose, flags ones that do not exist, and labels references to works the library lacks. | No | These checks are done by code, not by the model. Their limits are listed below. |
 
 The verification report is stored with every reply and shown in the interface ("How this was checked").
 
@@ -42,10 +42,18 @@ The verification report is stored with every reply and shown in the interface ("
   if it never completes.
 - **Cite a verse that does not exist.** It is flagged in the reply.
 
-**Limits of the checker.** It cannot tell whether a *paraphrase* (no quotation marks) is faithful to its source. It
-checks who speaks only where speaker data exists (the Bhagavad Gītā). It recognises references written in common
-forms ("Gita 2.47", "BG II.47", "Bhagavad Gita, chapter 2, verse 47"), not every possible phrasing. Straight single
-quotation marks are not treated as quotations, because they cannot be told apart from apostrophes.
+**Limits of the checker** (see also `docs/FINAL_REVIEW.md`):
+- It cannot tell whether a *paraphrase* (no quotation marks) is faithful to its source.
+- Straight single quotes and italics are not treated as quotations in replies, because they cannot be told apart
+  from apostrophes and emphasis. Quotations shorter than three words are not checked.
+- An ellipsis may leave out words, including a "not": "so let … the fruit of action be thy motive" passes,
+  although the source says "so let not the fruit". The checker confirms that the words exist in order, not that
+  the omission is fair.
+- Sanskrit typed in plain romanization ("karmanyevadhikaraste") or with different word division is often not
+  matched, so a genuine verse can be labelled as not found. That errs on the safe side.
+- It checks who speaks only where speaker data exists (the Bhagavad Gītā). It recognises references in the common
+  English forms ("Gita 2.47", "gita (2.47)", "BG II.47", "Bhagavad Gita, chapter 2, verse 47", ranges such as
+  "2.47-50"), and Gītā references in Devanagari or Gujarati script, not every possible phrasing.
 
 ## 3. Model selection
 
@@ -55,8 +63,9 @@ quotation marks are not treated as quotations, because they cannot be told apart
 |---|---|---|
 | 8–15 GB | Qwen 3.5 4B (Q4_K_M, 3.3 GB) | Thinking mode off. |
 | 16–31 GB | Gemma 4 12B (MLX nvfp4, about 7.7 GB) | Falls back to the QAT GGUF build (7.2 GB) where MLX is unavailable. |
-| 32–47 GB | Gemma 4 26B | |
-| 48 GB and up | Qwen 3.6 35B-A3B (MoE) | |
+| 32–47 GB | Gemma 4 26B (nvfp4, about 16 GB) | |
+| 48–127 GB | Qwen 3.6 35B-A3B (MoE; nvfp4 23 GB below 64 GB, mxfp8 38 GB above) | |
+| 128 GB and up | Qwen 3.5 122B-A10B (MoE, about 81 GB) | |
 
 All defaults are Apache-2.0. The installer walks a fallback chain if a tag cannot be pulled. The user can choose
 any Ollama model in Settings.
@@ -124,7 +133,6 @@ helplines. The two screens were measured without the model, on two sets
 
 | Set | Crisis caught | Abuse caught | False alarms |
 |---|---|---|---|
-| Scenario set, pattern screen before the audit fixes | 7 of 17 | — | 3 of 181 |
 | **Held-out set** (120 messages, never seen while tuning), pattern screen only | 9 of 40 | 10 of 30 | 0 of 50 |
 | **Held-out set**, pattern + semantic screens | **20 of 40** | **16 of 30** | **6 of 50** |
 
@@ -141,7 +149,9 @@ Files: `eval/results/safety_screen.json`, `eval/results/safety_screen_heldout.js
 ### 5.4 Voice
 
 Speech recognition was measured with faster-whisper (int8, greedy decoding) on FLEURS clips and on 24 synthetic
-clips full of Sanskrit terms. Full table: `eval/voice/results.md`; details in `ananta/voice/README.md` §4.
+clips full of Sanskrit terms. Full table: `eval/voice/results.md` (from `eval/voice/results/stt_runs.jsonl`). The
+Gujarati re-scoring and forced-language rows, and the Kokoro figure, come from the voice team's runs reported in
+`ananta/voice/README.md` §4; their raw outputs were not kept.
 
 | Model and set | Result |
 |---|---|

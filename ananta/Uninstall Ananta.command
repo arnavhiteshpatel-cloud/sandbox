@@ -6,15 +6,20 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
 cd "$(dirname "$0")" || exit 1
-APP_DIR="$(pwd)"
+SRC_DIR="$(pwd)"
 DATA="$HOME/Library/Application Support/Ananta"
+APP_DIR="$DATA/app"
+# a folder is deleted only if it is recognisably Ananta's own (never the home folder, Desktop, Documents, …)
+is_ananta() { [ -f "$1/ananta/cli.py" ] && grep -q '^name = "ananta"' "$1/pyproject.toml" 2>/dev/null \
+              && [ "$1" != "$HOME" ] && [ "$1" != "/" ]; }
 bold() { printf "\n\033[1m%s\033[0m\n" "$*"; }
 
 bold "Uninstalling Ananta"
 launchctl bootout "gui/$(id -u)/org.ananta.server" >/dev/null 2>&1
 rm -f "$HOME/Library/LaunchAgents/org.ananta.server.plist"
 rm -rf "$HOME/Applications/Ananta.app"
-echo "Ananta no longer starts at login and has been removed from Applications."
+if is_ananta "$APP_DIR"; then rm -rf "$APP_DIR"; fi
+echo "Ananta no longer starts at login, and the program has been removed from Applications and from $APP_DIR."
 
 if [ -d "$DATA" ]; then
   echo
@@ -29,10 +34,12 @@ if [ -d "$DATA" ]; then
     echo "Kept. You can delete it later in Finder."
   fi
 fi
-printf "Delete the program folder (%s) too? Type DELETE to confirm, or press Return to keep it: " "$APP_DIR"
-read -r ans2
-if [ "$ans2" = "DELETE" ]; then
-  cd "$HOME" && rm -rf "$APP_DIR" && echo "Program folder deleted."
+if [ "$SRC_DIR" != "$APP_DIR" ] && is_ananta "$SRC_DIR"; then
+  printf "Delete the downloaded Ananta folder (%s) too? Type DELETE to confirm, or press Return to keep it: " "$SRC_DIR"
+  read -r ans2
+  if [ "$ans2" = "DELETE" ]; then
+    cd "$HOME" && rm -rf "$SRC_DIR" && echo "Downloaded folder deleted."
+  fi
 fi
 echo
 echo "If you also want to remove the AI runtime: quit Ollama, delete Ollama from Applications, and delete the"

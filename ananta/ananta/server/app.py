@@ -15,6 +15,7 @@ starts from Settings.
 from __future__ import annotations
 
 import json
+import re
 import secrets
 import threading
 import time
@@ -582,6 +583,12 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             clean["external_model"] = clean.pop("llm_model")   # older clients sent the external model here
         if "external_model" in clean:
             clean["external_model"] = str(clean["external_model"] or "").strip()
+        lm = clean.get("llm_model")
+        if isinstance(lm, str) and re.search(r"(?i)(?:^|[-:])cloud(?:$|[-:])", lm.strip()):
+            # Ollama "*-cloud" tags run on ollama.com, so the conversation would leave this Mac without the
+            # external-model disclosure and consent (final review F23)
+            raise HTTPException(400, "Cloud-hosted Ollama models are not allowed as the local model. Use the "
+                                     "external model setting, which asks for consent, instead.")
         _external_rules(request, clean, values)
         extra = values.get("extra")
         if extra is not None:

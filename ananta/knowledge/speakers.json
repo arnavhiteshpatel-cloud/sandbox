@@ -12,7 +12,7 @@
     },
     "speakers": {
       "krishna": {"name": "Kṛṣṇa", "addressee": "Arjuna",
-                  "aliases": ["Kṛṣṇa", "Krishna", "Krsna", "Krishn", "Śrī Kṛṣṇa", "Shri Krishna", "Sri Krishna", "Lord Krishna", "Lord Kṛṣṇa", "Bhagavān", "Bhagavan", "Śrī Bhagavān", "the Lord", "Keśava", "Keshava", "Mādhava", "Madhava", "Govinda", "Vāsudeva", "Vasudeva", "Janārdana", "Janardana", "Madhusūdana", "Madhusudana", "Hṛṣīkeśa", "Hrishikesha", "Acyuta", "Achyuta"]},
+                  "aliases": ["Kṛṣṇa", "Krishna", "Krsna", "Krishn", "Śrī Kṛṣṇa", "Shri Krishna", "Sri Krishna", "Lord Krishna", "Lord Kṛṣṇa", "Bhagavān", "Bhagavan", "Śrī Bhagavān", "the Lord", "Keśava", "Keshava", "Mādhava", "Madhava", "Govinda", "Vāsudeva", "Vasudeva", "Janārdana", "Janardana", "Madhusūdana", "Madhusudana", "Hṛṣīkeśa", "Hrishikesha", "Acyuta", "Achyuta", "Blessed Lord", "the Blessed Lord", "Hari", "Bhagwan", "the Supreme Lord"]},
       "arjuna": {"name": "Arjuna", "addressee": "Kṛṣṇa",
                  "aliases": ["Arjuna", "Arjun", "Pārtha", "Partha", "Dhanañjaya", "Dhananjaya", "Guḍākeśa", "Gudakesha", "Kaunteya"]},
       "sanjaya": {"name": "Sañjaya", "addressee": "Dhṛtarāṣṭra", "aliases": ["Sañjaya", "Sanjaya"]},

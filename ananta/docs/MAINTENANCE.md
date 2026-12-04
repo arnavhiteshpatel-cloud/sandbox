@@ -1,7 +1,8 @@
 # Maintenance and troubleshooting
 
-All commands below run from the Ananta folder. Each one starts with `.venv/bin/python -m ananta.cli`, which is
-written as `ananta …` below.
+The installer copies the program to `~/Library/Application Support/Ananta/app` and runs it from there. All commands
+below run from that folder (`cd ~/Library/Application\ Support/Ananta/app`). Each one starts with
+`.venv/bin/python -m ananta.cli`, which is written as `ananta …` below.
 
 ## First aid: `ananta doctor`
 
@@ -31,8 +32,8 @@ This command checks every part of the app and tells you what to do for any failu
 
 ## Updating
 
-Download the new version of the folder over the old one, keeping `.venv`, and run **Install Ananta.command**
-again. It is safe to re-run: it updates the libraries, copies any new texts, and rebuilds the library and
+Download and unzip the new version anywhere, and run its **Install Ananta.command**. It copies the new program
+over the installed one (keeping its Python environment). It is safe to re-run: it updates the libraries, copies any new texts, and rebuilds the library and
 meaning-search index only when something changed. Your conversations and settings live in
 `~/Library/Application Support/Ananta/user/` and are never touched by updates.
 
@@ -64,7 +65,8 @@ meaning-search index only when something changed. Your conversations and setting
   "Make a new link" creates another.
 - "Unpair all devices" signs every phone out. Each phone then needs a new link.
 - `ananta cert` prints the certificate authority's SHA-256 fingerprint. Before trusting the certificate on the
-  iPhone, compare it with the fingerprint shown there (Settings › General › About › Certificate Trust Settings).
+  iPhone, compare it with the fingerprint shown there (Settings › General › VPN & Device Management › the Ananta
+  profile › More Details).
 
 ## Backups and privacy
 
@@ -82,7 +84,8 @@ meaning-search index only when something changed. Your conversations and setting
   - the API, including Host/Origin checks, consent, pairing, export and delete;
   - the independent audit's tests (`tests/test_audit.py`).
 - **Safety screen.** `python eval/safety/eval_screen.py` compares the screen with the scenario authors' labels.
-  `--heldout` scores the pattern screen alone on the held-out set. Change the screens only with a professional's
+  `--heldout` scores the pattern screen alone on the held-out set; `python eval/safety/eval_heldout.py --out …`
+  scores the pattern and semantic screens, alone and combined. Change the screens only with a professional's
   review, and measure again on fresh held-out messages: once a set has been used to tune, it is no longer
   held out.
 - **Retrieval evaluation.** Run `python eval/retrieval/eval_retrieval.py`.

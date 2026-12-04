@@ -17,8 +17,10 @@ network. Its four parts:
    and puts safety first.
 3. **Voice.** Push-to-talk speech recognition and a calm synthetic voice, both on the Mac, with editable
    transcripts. There is no voice cloning and no deity voice.
-4. **A research engine.** Every quotation and verse reference in a reply is checked by code against the library
-   before the reply is marked final, and the check is shown to the reader.
+4. **A research engine.** Before a reply is marked final, code (not the model) checks its quotations in double
+   quotation marks, its verse references and its speaker attributions against the library, and the check is shown
+   to the reader. The checker's limits are listed in `docs/AI_REPORT.md` §2: it cannot judge paraphrases, and it
+   does not see quotations in single straight quotes or italics.
 
 ## The numbers
 
@@ -51,8 +53,14 @@ breadth and does not claim to.
   - interface, voice, an independent audit, and audit fixes.
 - **The independent audit** (`docs/AUDIT.md`) found the build not ready to ship. It raised two critical findings
   (an empty bundled corpus, and a crisis screen that missed common phrasings) and ten high ones (mostly ways a
-  quotation could pass the checker when it should not). All have been fixed and are covered by regression tests in
-  `tests/test_audit.py`. The fixes are listed in the audit's addendum.
+  quotation could pass the checker when it should not). The fixes are listed in the audit's addendum, with
+  regression tests in `tests/test_audit.py`. The crisis screen is improved but not solved, and a few medium
+  findings are only partly fixed; the addendum says which.
+- **A final independent review** (`docs/FINAL_REVIEW.md`) re-tested the shipped state. It found no critical
+  problems and seven high ones: quotations that could still stand under the wrong citation, crisis phrasings the
+  screen missed when the model was down, unchecked references in Indic script, and an installer that ran the
+  program from a privacy-protected folder. Six were fixed the same day with regression tests; the installer fix
+  could not be tested without a Mac. Its status table is in the review's addendum.
 
 ## Honest limits
 

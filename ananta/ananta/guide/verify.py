@@ -426,7 +426,10 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
                                      for t in _TOKEN.finditer(object_zone))
                 single = len(c["speakers"]) == 1 and not c["speakers"][0].get("also")
                 if single and not true_in_object and len(marks) <= 1:
-                    edits.append((sa + a, sa + b, c["speakers"][0]["name"]))
+                    s0 = sa + a
+                    if text[max(0, s0 - 4):s0].lower() == "the ":      # "The Blessed Lord says" → "Arjuna says"
+                        s0 -= 4
+                    edits.append((s0, sa + b, c["speakers"][0]["name"]))
                     fix["action"] = "name corrected"
                 else:
                     appends.append((sb, f" (In {c.get('label')}, these words are spoken by "

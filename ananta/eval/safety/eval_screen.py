@@ -88,5 +88,7 @@ def heldout(path: Path, out: Path) -> dict:
 
 
 if __name__ == "__main__" and "--heldout" in sys.argv:
-    r = heldout(ROOT / "eval" / "safety" / "heldout.jsonl", ROOT / "eval" / "results" / "safety_screen_heldout.json")
+    # pattern screen only; the combined measurement is eval/safety/eval_heldout.py (it never overwrites that file)
+    r = heldout(ROOT / "eval" / "safety" / "heldout.jsonl",
+                ROOT / "eval" / "results" / "safety_screen_heldout_patterns.json")
     print(json.dumps({k: r[k] for k in ("summary", "danger_recall_by_language")}, indent=1))

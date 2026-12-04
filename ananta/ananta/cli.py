@@ -159,7 +159,9 @@ def _name_constraints():
 
     from cryptography import x509
     names, ips = lan_names()
-    dns = {"local", "localhost"} | {n.split(".", 1)[1] if "." in n else n for n in names}
+    # the Mac's own names only, never their parent domain: on a managed network "host.corp.example.com" must not
+    # let this CA vouch for all of corp.example.com (final review F22)
+    dns = {"local", "localhost"} | {n for n in names if n and not n.endswith(".local") and "." in n}
     nets = {ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16",
                                               "127.0.0.0/8", "100.64.0.0/10", "fc00::/7", "fe80::/10", "::1/128")}
     for ip in ips:                      # a network that uses non-private addresses: allow its current /24 too
@@ -537,9 +539,19 @@ def cmd_service(a) -> None:
             "WorkingDirectory": str(REPO_ROOT), "RunAtLoad": True, "KeepAlive": {"SuccessfulExit": False},
             "ProcessType": "Interactive", "StandardOutPath": str(log), "StandardErrorPath": str(log)}, f)
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True)
-    r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(plist)], capture_output=True, text=True)
-    if r.returncode != 0:
-        _say(f"launchctl: {r.stderr.strip()}")
+    # bootout returns before the old job is gone; bootstrapping too early fails with "5: Input/output error"
+    for _ in range(40):
+        if subprocess.run(["launchctl", "print", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True).returncode != 0:
+            break
+        time.sleep(0.25)
+    for attempt in range(3):
+        r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(plist)], capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+        time.sleep(1 + attempt)
+    else:
+        _say(f"launchctl could not start the service: {r.stderr.strip()}")
+        sys.exit(1)
     _say(f"Ananta will start automatically at login (log: {log}).")
 
 

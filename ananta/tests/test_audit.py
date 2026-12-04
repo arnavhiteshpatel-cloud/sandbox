@@ -395,3 +395,10 @@ def test_F8_cited_verse_is_pinned_with_a_translation(lib):
     pinned, _ = g.pinned_from_user("What does Gita 2.47 mean for my career?")
     ed = lib.edition(pinned[0]["edition_id"])
     assert ed["kind"] == "translation" and ed["lang"] == "en", pinned[0]["pid"]
+
+
+def test_F23_cloud_ollama_tags_are_refused(home):
+    c = _client()
+    r = c.put("/api/settings", json={"llm_model": "gpt-oss:120b-cloud"})
+    assert r.status_code == 400, r.text
+    assert c.put("/api/settings", json={"llm_model": "gemma4:12b-it-qat"}).status_code == 200

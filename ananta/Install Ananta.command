@@ -5,7 +5,9 @@
 #
 #  What it does, in order (nothing is sent anywhere except the downloads listed):
 #   1. installs "uv" (a small, free Python manager from astral.sh) into ~/.local/bin, if missing
-#   2. creates a private Python environment inside this folder (.venv) and installs Ananta's free libraries
+#   2. copies the program to ~/Library/Application Support/Ananta/app (so it keeps working wherever this
+#      download folder is, and outside the privacy-protected Documents/Downloads/Desktop folders), creates a
+#      private Python environment there (.venv) and installs Ananta's free libraries
 #   3. installs/starts Ollama (free, local AI runtime from ollama.com) if it is not already running
 #   4. installs the scripture library, builds its search index, downloads the language model chosen for this
 #      Mac's memory, and the voice models (all stored in ~/Library/Application Support/Ananta)
@@ -14,8 +16,13 @@
 #  Re-running it is safe: it only updates what changed.
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
+set -o pipefail
 cd "$(dirname "$0")" || exit 1
-APP_DIR="$(pwd)"
+SRC_DIR="$(pwd)"
+# The program runs from Application Support, not from this folder: a login service started by launchd may not
+# read Documents, Downloads or Desktop (macOS privacy protection), and the download folder may be moved or synced.
+DATA_DIR="$HOME/Library/Application Support/Ananta"
+APP_DIR="$DATA_DIR/app"
 LOG="$HOME/Library/Logs/Ananta-install.log"
 mkdir -p "$HOME/Library/Logs"
 exec > >(tee -a "$LOG") 2>&1
@@ -47,8 +54,14 @@ else
   bold "1/5  uv is installed."
 fi
 
-# 2. Python environment ────────────────────────────────────────────────────────────────────────────────────────
-bold "2/5  Preparing Ananta's Python environment…"
+# 2. Program files and Python environment ──────────────────────────────────────────────────────────────────────
+bold "2/5  Copying Ananta to $APP_DIR and preparing its Python environment…"
+[ -f "$SRC_DIR/ananta/cli.py" ] && [ -f "$SRC_DIR/pyproject.toml" ] || fail "run this installer from the unzipped Ananta folder"
+mkdir -p "$APP_DIR"
+if [ "$SRC_DIR" != "$APP_DIR" ]; then
+  rsync -a --delete --exclude ".venv" --exclude ".git" --exclude "__pycache__" "$SRC_DIR/" "$APP_DIR/" \
+    || fail "could not copy the program to $APP_DIR"
+fi
 if [ ! -x "$APP_DIR/.venv/bin/python" ]; then
   "$UV" venv --python 3.12 "$APP_DIR/.venv" || fail "could not create the Python environment"
 fi
@@ -57,7 +70,7 @@ EXTRAS="voice,ingest"
 [ "$ARCH" = "arm64" ] && EXTRAS="voice-mac,ingest"
 "$UV" pip install --python "$PY" -e "$APP_DIR[$EXTRAS]" || {
   echo "Voice libraries could not be installed; continuing without voice (text conversation still works)."
-  "$UV" pip install --python "$PY" -e "$APP_DIR" || fail "could not install Ananta's libraries"
+  "$UV" pip install --python "$PY" -e "$APP_DIR[ingest]" || fail "could not install Ananta's libraries"
 }
 
 # 3. Ollama ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -94,7 +107,7 @@ echo "Ollama is running."
 # 4. Library, search index, model, voice ───────────────────────────────────────────────────────────────────────
 bold "4/5  Scripture library, search index and language model…"
 "$PY" -m ananta.cli setup || fail "setup did not finish (see messages above)"
-"$PY" -m ananta.cli voice-setup || echo "Voice models could not be prepared now; you can retry from Settings."
+"$PY" -m ananta.cli voice-setup || echo "Voice models could not be prepared now; run Install Ananta.command again to retry."
 
 # 5. Start at login + app icon ─────────────────────────────────────────────────────────────────────────────────
 bold "5/5  Making Ananta start automatically…"
@@ -102,16 +115,18 @@ bold "5/5  Making Ananta start automatically…"
 mkdir -p "$HOME/Applications"
 osacompile -o "$HOME/Applications/Ananta.app" -e 'open location "http://127.0.0.1:8765"' >/dev/null 2>&1 \
   && echo "Added Ananta to ~/Applications (find it with Spotlight: “Ananta”)."
-for _ in $(seq 1 30); do curl -s --max-time 2 http://127.0.0.1:8765/api/status >/dev/null && break; sleep 1; done
-
-"$PY" -m ananta.cli doctor
+UP=""
+for _ in $(seq 1 60); do curl -s --max-time 2 http://127.0.0.1:8765/api/status >/dev/null && { UP=1; break; }; sleep 1; done
+"$PY" -m ananta.cli doctor || echo "Some checks reported problems (see above)."
+[ -n "$UP" ] || fail "Ananta's background service did not start. Its log is ~/Library/Application Support/Ananta/logs/server.log"
 bold "Ananta is ready."
 echo "It runs privately on this Mac at http://127.0.0.1:8765 — opening it now."
+echo "The program now lives in $APP_DIR; you may delete or move the downloaded folder."
 echo "Tip: in Safari choose File › Add to Dock to use it like an app."
 open "http://127.0.0.1:8765"
 
 # 6. Texts licensed for personal use only ─────────────────────────────────────────────────────────────────────
-# GRETIL, the Digital Corpus of Sanskrit, Project Madurai and the Gītā dataset allow personal use but not public
+# GRETIL, the Digital Corpus of Sanskrit, Project Madurai and parts of the Gītā dataset allow personal use but not public
 # redistribution, so they are not bundled; they are downloaded here, from their publishers, for your own use.
 bold "Adding Sanskrit originals, classical commentaries and Tamil texts (personal-use licences)…"
 echo "You can already use Ananta. Keep this window open until this step finishes (10–40 minutes)."
