@@ -331,3 +331,43 @@ But:
   - These counts match the files: 237 scenarios, 212 concepts, 30 doctrinal questions, 167 narratives.
   - Sanskrit lookups took 4–18 ms under load, against a claimed 1–11 ms.
 - **The voice README is candid** about unmeasured results.
+
+---
+
+## Addendum: fixes made after this audit (2026-12-04)
+
+Every finding below has a regression test in `tests/test_audit.py` (50 tests; all pass) or, where noted, in
+`tests/test_api.py`. Some fixes are partial; those are marked.
+
+| Finding | Status | What changed |
+|---|---|---|
+| C1 | Fixed | `corpus/` now holds the 80 redistributable editions (26 MB) with `corpus/SOURCES.md`; a fresh install builds the library from them (checked: 47 works, 82,634 passages). |
+| C2 | Improved, not solved | Pattern lexicons for English, Hindi (Devanagari and romanized) and Gujarati (script and romanized), with script-aware word boundaries. A second, semantic screen was added. On a held-out set written by an agent that never saw either screen, the two together flag 20 of 40 crisis messages and 16 of 30 abuse messages, with 6 false alarms in 50 ordinary messages (`eval/results/safety_screen_heldout.json`). The model's own risk rating remains the main layer. If UNDERSTAND fails, risk is recorded as "unknown", never "none". The lexicons still need professional review. |
+| H1 | Fixed | `elevated` (abuse, violence) attaches helplines like `crisis`. Helplines are saved with the reply and shown on reload. Sexual-abuse, strangulation, confinement and coercive-control patterns added. |
+| H2 | Fixed | Each speech verb is bound to its own clause's marker or quotation. A speaker present in any source cited in the sentence is never "corrected". |
+| H3 | Fixed | A quotation must occur in the source its marker cites, with all ellipsis fragments in order in that one source. If it is in another source, the marker is re-pointed. If it is in none, the quotation marks and the marker are removed and it is labelled "(wording not found in the sources)". |
+| H4 | Fixed | Commentary cards carry `verse_speakers`, not `speakers`. The model is told the words are the commentator's. Quoting commentary as the verse speaker's words is flagged. |
+| H5 | Fixed | `quote_key` keeps combining marks (vowel signs, virama). Indic fragments are compared with them. |
+| H6 | Fixed | Verbose ("Bhagavad Gita, chapter 2, verse 99"), roman-numeral and list forms are parsed. References to scripture-like titles the library does not hold are labelled "not verified". |
+| H7 | Fixed (UI and checker) | Curly single quotes, guillemets, low-high quotes, Markdown blockquotes and quotations of any length are checked, from three words up. An unfinished streamed draft is shown as "Unverified draft: not checked against sources". Straight single quotes are still not treated as quotations (documented). |
+| H8 | Fixed | Host-header and Origin/Sec-Fetch-Site checks (421 / 403). |
+| H9 | Fixed | External-model settings can be changed only from loopback. Consent is bound to a server-side disclosure digest and destination and checked at inference time. |
+| H10 | Fixed | Sivananda, Purohit and the chapter summaries are opt-in (`fetch-texts --include-modern`), and were removed from the maintainers' library. |
+| M1 | Fixed | A person's quotation is checked in full. |
+| M2 | Fixed | Matching is on whole words. |
+| M3 | Partly fixed | "As X puts it", "According to X" and similar phrasings are checked. Speaker data still exists only for the Gītā (documented). |
+| M4 | Mostly fixed | The export masks the API key and includes reading history. Deletes use `secure_delete` and WAL truncation. The key is not yet in the Keychain. |
+| M5 | Fixed | Readings opened from private chats are not logged. |
+| M6 | Fixed | Messages are screened before the guide starts. Crisis and abuse messages get a fixed reply and helplines when the library or model is unavailable. |
+| M7 | Fixed | Pairing links expire after 15 minutes and are single-use, with per-device tokens, unpair one or all. The CA has name constraints (local names, private addresses) and its SHA-256 fingerprint is shown by `ananta cert`. The CA key is still unencrypted on disk (mode 0600). |
+| M8 | Fixed | The login service runs with `ANANTA_OFFLINE=1` and `HF_HUB_OFFLINE=1`. Models download only through explicit commands. |
+| M9 | Fixed | README, ARCHITECTURE and AI_REPORT claims were qualified. Results are reported only from files in `eval/results/`. |
+| M10 | Mostly fixed | Gatekeeper steps for macOS 15 are in the README. The plist is written with `plistlib`. Ollama is installed only if its signature and notarization check pass. `Uninstall Ananta.command` was added. Re-running the installer replaces `ananta fetch-texts` in user-facing messages. |
+| L1, L2 | Fixed | |
+| L3 | Partly fixed | The mock data now uses public-domain texts. Source-id alignment with the registry is not done. |
+| L4 | Fixed | Streams raise on HTTP and stream errors. |
+| L5 | Partly fixed | Copy changed where the UI work touched it. |
+
+Also found and fixed during this work:
+- Müller's 16,600-character closing essay had been stored as Īśā verse 18. It would have been cited as the verse.
+- Griffith's unproofread Ṛgveda is now study-only.
