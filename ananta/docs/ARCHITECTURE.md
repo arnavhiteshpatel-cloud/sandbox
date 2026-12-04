@@ -76,8 +76,13 @@ user explicitly turns on the optional external model.
    romanized), with script-aware word boundaries, run before any model call. `crisis` (suicide, self-harm, a child
    at risk) and `elevated` (abuse, violence) both attach helplines by region to the reply, whatever the model
    writes, and the model's own risk rating can only raise the level. If UNDERSTAND fails, risk is recorded as
-   "unknown", never "none". The lexicons have not been reviewed by a crisis-line professional; that review is
-   still needed (see `docs/AUDIT.md`).
+   "unknown", never "none". A second, **semantic screen** (`guide/safety_semantic.py`) compares each sentence
+   with short warning-sign descriptions (`knowledge/safety_prototypes.json`) using the multilingual embedding
+   model. It catches indirect language the patterns miss, raises the level to `elevated`, and asks the model to
+   check gently whether the person is safe. Measured on a held-out set, the two screens together flag about half
+   of crisis and abuse messages (`eval/results/safety_screen_heldout.json`). They are a backstop: the model's own
+   risk rating in UNDERSTAND is the main layer. The lexicons and descriptions have not been reviewed by a
+   crisis-line professional; that review is still needed.
 2. **UNDERSTAND** — the model turns the conversation into a structured *case file* (JSON schema): facts, people,
    feelings, underlying question, values in tension, options, blind spots, need, risk, whether to ask first, and
    4–6 search queries (plain-language, conceptual, narrative). Small models reason far better about a person when
@@ -122,8 +127,13 @@ the fully local mode is unaffected. See `docs/research/MODELS_AND_VOICE.md` and 
 
 ## Privacy
 
-* The server binds to 127.0.0.1. LAN mode (for the iPhone) is opt-in, HTTPS-only, and every non-loopback request
-  must carry a pairing cookie obtained from a one-time link shown on the Mac.
+* The server binds to 127.0.0.1. LAN mode (for the iPhone) is opt-in and HTTPS-only. Every non-loopback request
+  must carry a per-device pairing cookie, obtained from a single-use link shown on the Mac that expires after 15
+  minutes. Devices can be unpaired one at a time or all at once. The local CA is name-constrained to local names
+  and private addresses, and `ananta cert` shows its fingerprint.
+* Every request's Host header must name this computer, and state-changing requests from another origin are
+  refused. This blocks DNS-rebinding and cross-site requests. Settings that could send data off the Mac (provider,
+  host, API key, consent) can be changed only on the Mac itself.
 * Private sessions are held in memory only. Memory across conversations is off by default; each remembered item
   is visible, editable and deletable. Export and erase-all are in Settings.
 * No analytics, no telemetry, no external fonts or scripts.

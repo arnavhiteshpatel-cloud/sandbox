@@ -366,7 +366,7 @@ Every finding below has a regression test in `tests/test_audit.py` (50 tests; al
 | L1, L2 | Fixed | |
 | L3 | Partly fixed | The mock data now uses public-domain texts. Source-id alignment with the registry is not done. |
 | L4 | Fixed | Streams raise on HTTP and stream errors. |
-| L5 | Partly fixed | Copy changed where the UI work touched it. |
+| L5 | Fixed | The settings text is conditional on the external model; the memory sheet says "language model"; "checked" in the catalogue now says what was checked (structure and verse counts). |
 
 Also found and fixed during this work:
 - Müller's 16,600-character closing essay had been stored as Īśā verse 18. It would have been cited as the verse.

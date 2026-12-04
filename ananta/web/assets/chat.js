@@ -390,7 +390,7 @@ export async function chatView(ctx) {
     go('/conversations', { replace: true });
   }
   async function suggestMemory() {
-    const box = h('div.form-stack', h('div.loading-line', h('span.breath'), h('span', 'Reading the conversation… this uses the local model and can take a minute.')));
+    const box = h('div.form-stack', h('div.loading-line', h('span.breath'), h('span', 'Reading the conversation… this uses the language model and can take a minute.')));
     const s = openSheet(box, { title: 'Things Ananta could remember' });
     try {
       const r = await post(`/api/conversations/${encodeURIComponent(cid)}/suggest-memory`, {});

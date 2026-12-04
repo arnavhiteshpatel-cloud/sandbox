@@ -99,7 +99,7 @@ export const RIGHTS = {
 export const rightsInfo = (r) => RIGHTS[r] || { label: r || 'Rights unknown', short: r || '—' };
 
 export const STATUS = {
-  'acquired-validated': { label: 'In library · checked', desc: 'In your library, complete, and checked against its source.' },
+  'acquired-validated': { label: 'In library · checked', desc: 'In your library and complete: its structure (sections and verse counts) was checked against its source.' },
   'acquired-unvalidated': { label: 'In library · not yet checked', desc: 'In your library, but not yet checked line by line against its source.' },
   'partial': { label: 'Partly in library', desc: 'In your library, but only part of the text is available so far.' },
   'cataloged-not-acquired': { label: 'Catalogued, not yet in library', desc: 'Known and described, but no text of it is in your library yet.' },
