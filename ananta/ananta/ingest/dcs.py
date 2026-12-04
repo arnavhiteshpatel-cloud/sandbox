@@ -69,7 +69,10 @@ T = {
     "Muṇḍakopaniṣad": ("mundaka-upanishad", "Muṇḍaka Upaniṣad", "upanishad", "vedic", "conversation"),
     "Taittirīyopaniṣad": ("taittiriya-upanishad", "Taittirīya Upaniṣad", "upanishad", "vedic", "conversation"),
     "Śvetāśvataropaniṣad": ("shvetashvatara-upanishad", "Śvetāśvatara Upaniṣad", "upanishad", "vedic", "conversation"),
-    "Amṛtabindūpaniṣat": ("amritabindu-upanishad", "Amṛtabindu Upaniṣad", "upanishad", "yoga", "conversation"),
+    # DCS's file of this name holds the Amṛtanāda Upaniṣad ("śāstrāṇy adhītya medhāvī …"), not the Amṛtabindu
+    # (= Brahmabindu, "mano hi dvividhaṃ proktaṃ …", ingested separately as brahmabindu-upanishad).
+    "Amṛtabindūpaniṣat": ("amritanada-upanishad", "Amṛtanāda Upaniṣad (file titled Amṛtabindūpaniṣat in DCS)",
+                          "upanishad", "yoga", "conversation"),
     "Brahmabindūpaniṣat": ("brahmabindu-upanishad", "Brahmabindu Upaniṣad", "upanishad", "vedanta", "conversation"),
     "Nādabindūpaniṣat": ("nadabindu-upanishad", "Nādabindu Upaniṣad", "upanishad", "yoga", "conversation"),
     "Garbhopaniṣat": ("garbha-upanishad", "Garbha Upaniṣad", "upanishad", "vedic", "study"),
