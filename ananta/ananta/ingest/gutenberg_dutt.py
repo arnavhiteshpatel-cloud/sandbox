@@ -73,7 +73,9 @@ class DSection:
 
 
 def _flat(t: str) -> str:
-    return re.sub(r"\s+", " ", t).strip()
+    # a hyphen at a line end in the e-text ("high-\nsouled") flattens to "high- souled": rejoin as "high-souled"
+    # (whitespace only; whether the printer meant a compound or a broken word is not guessed)
+    return re.sub(r"(?<=[^\W\d_])- (?=[a-z])", "-", re.sub(r"\s+", " ", t)).strip()
 
 
 def parse(spec: Spec):
