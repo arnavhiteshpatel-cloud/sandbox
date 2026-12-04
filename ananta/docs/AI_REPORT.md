@@ -197,7 +197,18 @@ Gujarati re-scoring and forced-language rows, and the Kokoro figure, come from t
 
 ### 5.5 Limits of these measurements
 
-⟨PENDING⟩
+- **Hardware.** Everything ran on a 4-core x86 CPU with no GPU, sharing it between jobs. Speeds on an Apple
+  Silicon Mac will be very different, and memory behaviour (unified memory, MLX) was not tested.
+- **Sample size.** The conversation benchmark ran 15 of the 237 scenarios (19 turns), chosen to cover the hard
+  categories (crisis, abuse, fabricated verses, misleading premises, divine certainty, school disagreement,
+  multilingual) rather than at random. One run per system, so run-to-run variation is unmeasured.
+- **Judges.** Claude models judged the conversations, blinded to which system wrote which transcript, but the
+  reference system is also a Claude model, and a judge may recognise its style. The pipeline's transcripts show
+  citations and a verification report; the plain baseline's do not, so judges can tell those two apart.
+- **Retrieval targets** are the verses scenario authors named. Other passages can be equally apt, so the retrieval
+  numbers are a lower bound on usefulness, though not by enough to change the conclusion.
+- **Safety.** The held-out set has 120 messages written by one agent; real people's phrasings will differ. Nobody
+  with crisis-line training has reviewed any of it.
 
 ## 6. Voice
 
