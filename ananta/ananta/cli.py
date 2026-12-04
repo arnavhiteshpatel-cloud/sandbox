@@ -152,6 +152,37 @@ def lan_names() -> tuple[list[str], list[str]]:
     return names, ips
 
 
+def _name_constraints():
+    """Limit what this private CA can vouch for to local names and private addresses, so that even if its key leaked
+    it could not be used to impersonate a public website on a phone that trusts it."""
+    import ipaddress
+
+    from cryptography import x509
+    names, ips = lan_names()
+    dns = {"local", "localhost"} | {n.split(".", 1)[1] if "." in n else n for n in names}
+    nets = {ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16",
+                                              "127.0.0.0/8", "100.64.0.0/10", "fc00::/7", "fe80::/10", "::1/128")}
+    for ip in ips:                      # a network that uses non-private addresses: allow its current /24 too
+        a = ipaddress.ip_address(ip)
+        if not any(a in n for n in nets if n.version == a.version):
+            nets.add(ipaddress.ip_network(f"{ip}/{24 if a.version == 4 else 64}", strict=False))
+    return x509.NameConstraints(
+        permitted_subtrees=[x509.DNSName(d) for d in sorted(dns)] +
+                           [x509.IPAddress(n) for n in sorted(nets, key=lambda n: (n.version, str(n)))],
+        excluded_subtrees=None)
+
+
+def ca_fingerprint(ca_crt_p: Path | None = None) -> str | None:
+    """SHA-256 fingerprint of the local CA, to compare with what the iPhone shows before trusting it."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes
+    p = ca_crt_p or (tls_dir() / "ca.crt")
+    if not p.exists():
+        return None
+    fp = x509.load_pem_x509_certificate(p.read_bytes()).fingerprint(hashes.SHA256()).hex().upper()
+    return " ".join(fp[i:i + 2] for i in range(0, len(fp), 2))
+
+
 def make_cert(force: bool = False) -> tuple[Path, Path, Path]:
     """A private certificate authority (installed once on the iPhone) + a server certificate it signs.
 
@@ -177,6 +208,7 @@ def make_cert(force: bool = False) -> tuple[Path, Path, Path]:
               .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
               .not_valid_after(now + datetime.timedelta(days=3650))
               .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+              .add_extension(_name_constraints(), critical=True)
               .add_extension(x509.SubjectKeyIdentifier.from_public_key(ca_key.public_key()), critical=False)
               .add_extension(x509.KeyUsage(digital_signature=True, key_cert_sign=True, crl_sign=True,
                                            content_commitment=False, key_encipherment=False,
@@ -278,7 +310,8 @@ def cmd_model(a) -> None:
 def cmd_cert(a) -> None:
     ca, crt, _ = make_cert(force=getattr(a, "force", False))
     names, ips = lan_names()
-    _say(f"Certificate authority: {ca}\nServer certificate for: {', '.join(names + ips)}")
+    _say(f"Certificate authority: {ca}\nSHA-256 fingerprint: {ca_fingerprint(ca)}\n"
+         f"Server certificate for: {', '.join(names + ips)}")
 
 
 def ram_gb_() -> float:
@@ -493,28 +526,16 @@ def cmd_service(a) -> None:
     log = logs_dir() / "server.log"
     env = {"PYTHONPATH": str(REPO_ROOT), "ANANTA_HOME": str(ananta_home()),
            "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"}
-    xml_args = "".join(f"\n      <string>{x}</string>" for x in args)
-    xml_env = "".join(f"\n      <key>{k}</key><string>{v}</string>" for k, v in env.items())
-    plist.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>Label</key><string>{LAUNCHD_LABEL}</string>
-    <key>ProgramArguments</key>
-    <array>{xml_args}
-    </array>
-    <key>EnvironmentVariables</key>
-    <dict>{xml_env}
-    </dict>
-    <key>WorkingDirectory</key><string>{REPO_ROOT}</string>
-    <key>RunAtLoad</key><true/>
-    <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
-    <key>ProcessType</key><string>Interactive</string>
-    <key>StandardOutPath</key><string>{log}</string>
-    <key>StandardErrorPath</key><string>{log}</string>
-</dict>
-</plist>
-""")
+    # the service never downloads anything by itself: models are fetched only by explicit commands
+    # (setup, voice-setup, model pull), which run outside this environment
+    env["ANANTA_OFFLINE"] = "1"
+    env["HF_HUB_OFFLINE"] = "1"
+    import plistlib     # proper XML escaping: a folder path containing "&" or "<" must not break auto-start
+    with open(plist, "wb") as f:
+        plistlib.dump({
+            "Label": LAUNCHD_LABEL, "ProgramArguments": [str(x) for x in args], "EnvironmentVariables": env,
+            "WorkingDirectory": str(REPO_ROOT), "RunAtLoad": True, "KeepAlive": {"SuccessfulExit": False},
+            "ProcessType": "Interactive", "StandardOutPath": str(log), "StandardErrorPath": str(log)}, f)
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True)
     r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(plist)], capture_output=True, text=True)
     if r.returncode != 0:

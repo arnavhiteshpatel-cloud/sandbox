@@ -156,6 +156,9 @@ class LLM:
                 "max_tokens": max_tokens, "stream": True}
         with self.http.stream("POST", f"{self.cfg.host}/v1/chat/completions", json=body,
                               headers=self._oa_headers()) as r:
+            if r.status_code != 200:
+                r.read()
+                raise LLMError(f"openai-compatible {r.status_code}: {r.text[:300]}")
             for line in r.iter_lines():
                 if not line.startswith("data:"):
                     continue
@@ -192,9 +195,14 @@ class LLM:
             "x-api-key": self.cfg.api_key or "", "anthropic-version": "2023-06-01", "content-type": "application/json"},
             json={"model": self.cfg.model, "system": system, "messages": msgs, "max_tokens": max_tokens,
                   "temperature": temperature, "stream": True}) as r:
+            if r.status_code != 200:
+                r.read()
+                raise LLMError(f"anthropic {r.status_code}: {r.text[:300]}")
             for line in r.iter_lines():
                 if line.startswith("data:"):
                     d = json.loads(line[5:])
+                    if d.get("type") == "error":
+                        raise LLMError(f"anthropic stream error: {str(d.get('error'))[:300]}")
                     if d.get("type") == "content_block_delta" and d["delta"].get("type") == "text_delta":
                         yield d["delta"]["text"]
 

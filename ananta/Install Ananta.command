@@ -1,6 +1,7 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#  Ananta — install or update on this Mac.  Double-click this file (first time: right-click › Open).
+#  Ananta — install or update on this Mac.  Double-click this file. The first time, macOS blocks it: on macOS 15
+#  or later allow it in System Settings › Privacy & Security › Open Anyway; on macOS 13–14 right-click › Open.
 #
 #  What it does, in order (nothing is sent anywhere except the downloads listed):
 #   1. installs "uv" (a small, free Python manager from astral.sh) into ~/.local/bin, if missing
@@ -9,6 +10,7 @@
 #   4. installs the scripture library, builds its search index, downloads the language model chosen for this
 #      Mac's memory, and the voice models (all stored in ~/Library/Application Support/Ananta)
 #   5. makes Ananta start automatically when you log in, adds "Ananta" to your Applications, and opens it
+#   6. downloads the texts licensed for personal use only (GRETIL, DCS, Project Madurai) from their publishers
 #  Re-running it is safe: it only updates what changed.
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
@@ -67,9 +69,19 @@ if ! ollama_up; then
   if [ -z "$OLLAMA_APP" ]; then
     echo "Downloading Ollama (free) from ollama.com…"
     mkdir -p "$HOME/Applications"
-    TMPZ="$(mktemp -d)/Ollama.zip"
+    TMPD="$(mktemp -d)"
+    TMPZ="$TMPD/Ollama.zip"
     curl -L --fail -o "$TMPZ" "https://ollama.com/download/Ollama-darwin.zip" || fail "could not download Ollama"
-    ditto -x -k "$TMPZ" "$HOME/Applications" || fail "could not unpack Ollama"
+    ditto -x -k "$TMPZ" "$TMPD/x" || fail "could not unpack Ollama"
+    # install it only if it carries a valid Apple Developer ID signature and passes Gatekeeper's notarization check
+    if ! codesign --verify --deep --strict "$TMPD/x/Ollama.app" >/dev/null 2>&1 \
+       || ! spctl --assess --type execute "$TMPD/x/Ollama.app" >/dev/null 2>&1; then
+      fail "the downloaded Ollama app is not signed and notarized as expected, so it was not installed. Install Ollama from ollama.com by hand, then run this installer again."
+    fi
+    echo "Ollama signature: $(codesign -dv --verbose=2 "$TMPD/x/Ollama.app" 2>&1 | grep '^Authority=' | head -1 | cut -d= -f2-)"
+    rm -rf "$HOME/Applications/Ollama.app"
+    mv "$TMPD/x/Ollama.app" "$HOME/Applications/" || fail "could not install Ollama"
+    rm -rf "$TMPD"
     OLLAMA_APP="$HOME/Applications/Ollama.app"
   fi
   open -g "$OLLAMA_APP"

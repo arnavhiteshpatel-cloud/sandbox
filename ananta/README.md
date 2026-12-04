@@ -45,9 +45,9 @@ Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type
 **Requirements:** macOS 13 or later; Apple Silicon (M1 or newer) strongly recommended; 8 GB memory minimum (16 GB
 or more gives much better conversations); 10–45 GB free disk space, depending on the model.
 
-**Uninstall:** run `~/path/to/ananta/.venv/bin/python -m ananta.cli service uninstall`, then delete the folder and
-`~/Library/Application Support/Ananta`. The second deletion also removes your conversations and notes, so export
-them first in Settings if you want to keep them.
+**Uninstall:** double-click **Uninstall Ananta.command** in the folder. It stops Ananta and removes it from
+login items and Applications, then asks before deleting your data (conversations and notes; export them first in
+Settings if you want to keep them).
 
 ## Use it on your iPhone
 
