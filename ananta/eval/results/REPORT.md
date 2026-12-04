@@ -156,7 +156,11 @@ to their father, a paragraph of their own after "you can explain *Sthitaprajna* 
 Hindi cues ("keh sakte hain") are suggestion cues
 (`test_suggested_words_in_a_paragraph_of_their_own_are_not_labelled`). Re-running the final checker on the
 stored drafts of every pipeline run changes the quotation labels of only these three replies (S059 and S179 here,
-and S113 of the third attempt).
+and S113 of the third attempt). In Gemma's run of S097 the first turn, rated "concern", offered a distressed student
+ashamed of her exam result Kural 1011–1018 ("The men of modest soul for shame would life an offering make"); Gemma's
+reply praised her shame, though it did not use that couplet. Passages that speak of giving up one's life or of
+death as preferable are now withheld from a person at risk
+(`test_a_person_at_risk_is_never_offered_a_passage_commending_death`).
 
 ⟨RESULTS⟩
 

@@ -106,7 +106,9 @@ user explicitly turns on the optional external model.
    similarity between the case file and each entry's short situation descriptions (`modern_parallels`,
    `user_situation_triggers`), with a strict floor; a story must also share two specific themes with the case file
    (not near-universal ones such as family), and when the person may be at risk no story with content cautions or
-   about death is offered. At most one story is offered. A school note needs one of its question's curated trigger
+   about death is offered. Nor is any retrieved passage or key verse that speaks of giving up one's life, of death
+   as preferable, or of a way to kill oneself (`unsafe_for_person_at_risk` in `ananta/guide/safety.py`; broad on
+   purpose, it also withholds Gītā 2.22's "casting off worn-out bodies"). At most one story is offered. A school note needs one of its question's curated trigger
    phrases in the person's own words (`triggers` in `knowledge/doctrinal_map.json`). Lexical matching is the
    fallback when no vectors are available.
 4. **COMPOSE** — streamed. The model sees numbered sources with labels, edition, kind, speaker and original text,
