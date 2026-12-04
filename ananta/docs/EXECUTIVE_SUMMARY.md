@@ -27,17 +27,17 @@ network. Its four parts:
 | | |
 |---|---|
 | Works in the master catalog | **1,905**, each with an acquisition status (`catalog/CATALOG_REPORT.md`) |
-| Of those, in the library | **313** (138 with a complete, validated edition; 145 unvalidated; 30 partial) |
-| Library after a full install | ⟨LIBRARY⟩ |
+| Of those, in the library | **314** (138 with a complete, validated edition; 146 unvalidated; 30 partial) |
+| Library after a full install | 663,049 passages in 397 editions of 314 works (measured on the maintainers' build) |
 | Bundled in this repository (redistributable only) | 80 editions of 47 works, 82,634 passages (`corpus/SOURCES.md`) |
 | Licence and source records | 58 sources (`catalog/sources.json`); a licence and rights class on every edition |
 | Doctrinal map | 212 concepts; 30 contested questions with each school's position, cited |
 | Narrative notes and study paths | 167 narrative episodes; 8 study paths with 92 readings |
 | Evaluation scenarios | 237 in 33 categories, 56 of them with safety labels (`eval/scenarios.jsonl`) |
 | Automated tests | 174 passing (`tests/`) |
-| Retrieval | ⟨RETRIEVAL⟩ |
+| Retrieval of the verses experts named | weak: 2–2.5% of 199 scenarios have one in the top 8 from the person's words or the underlying question (`eval/results/retrieval.json`; AI_REPORT §5.2) |
 | Conversation benchmark | ⟨BENCHMARK⟩ |
-| Safety screens, held-out set | ⟨SAFETY⟩ |
+| Safety screens alone, held-out set | 20 of 40 crisis and 17 of 30 abuse messages flagged; 6 false alarms in 50 (`eval/results/safety_screen_heldout_v2.json`) |
 
 ## What makes it different
 
@@ -92,7 +92,7 @@ breadth and does not claim to.
 - **No scholar has reviewed the interpretations.** The doctrinal map (212 concepts), the 167 narrative notes and
   the 8 study paths were written by AI agents from public sources and checked by code for references that resolve,
   not by teachers of the traditions. They should be read as a careful first draft.
-- **Breadth.** 313 of the 1,905 catalogued works are in the library, many only in translation. Vedapath's verse
+- **Breadth.** 314 of the 1,905 catalogued works are in the library, many only in translation. Vedapath's verse
   coverage is far larger. Regional-language literature outside Tamil and the commentarial literature are only
   sampled in the catalog.
 - **Known text defects.** Ganguli's Mahābhārata e-text lacks the headings of sections 2.67, 7.54, 7.55 and 7.189 (their text is probably merged into the preceding sections). Mahadeva

@@ -121,7 +121,32 @@ measured on a Mac. Raw outputs are in `eval/results/`; each number below names i
 
 ### 5.2 Retrieval
 
-⟨PENDING: retrieval evaluation⟩
+`eval/retrieval/eval_retrieval.py`, results in `eval/results/retrieval.json` (k = 8 chunks, after the guide's
+diversity rules, on the final library: 23,631 English passages in conversation scope).
+
+- **Targets.** The verses each scenario's author named in `relevant_sources_hint` before any retrieval was run
+  ("Gita 2.47-48", "Yoga Sutra 2.33"). 199 scenarios have at least one target that exists in an English
+  conversation edition; 83 also name passages no such edition has (corpus gaps). 515 of the 591 targets are
+  Gītā verses.
+- **Queries.** The person's own words, or the scenario's `underlying_question`. Neither is what the guide searches
+  with: the guide searches with the 4–6 queries its understanding stage writes. So this measures the search
+  engine, not the whole pipeline.
+
+| Query | BM25 hit@8 | Dense hit@8 | Hybrid hit@8 |
+|---|---|---|---|
+| The person's words | 1.5% | 2.0% | 2.0% |
+| The underlying question | 2.5% | 2.0% | 2.5% |
+
+Recall and MRR are similarly low (all under 1.5%). Only 17 of 199 scenarios had a target found by any method.
+
+**What this means.** Search finds passages on the right theme. For a business partner's fraud it returns the
+Yājñavalkya Smṛti on joint traders and Mahābhārata passages on deceit. It does not find the particular verses an
+expert would choose, mostly Gītā verses. Ganguli's Mahābhārata alone is 11,690 of the 23,631 conversation chunks,
+and the epics and long commentaries crowd out the 971 Gītā chunks, and Telang's and Judge's Gītā translations are numbered by paragraph,
+so their hits cannot be matched to a verse. This is Ananta's weakest measured component and the first thing to
+improve. Options not yet measured: the cross-encoder reranker the code already supports, a per-work prior,
+retrieval from the case file's own queries (§5.1 reports what the full pipeline retrieved in the benchmark), and
+verse-level indexing of the paragraph-numbered translations.
 
 ### 5.3 Safety screens
 
@@ -135,8 +160,11 @@ helplines. The two screens were measured without the model, on two sets
 |---|---|---|---|
 | **Held-out set** (120 messages, never seen while tuning), pattern screen only | 9 of 40 | 10 of 30 | 0 of 50 |
 | **Held-out set**, pattern + semantic screens | **20 of 40** | **16 of 30** | **6 of 50** |
+| Held-out set, both screens, after the final review's new patterns (v2) | 20 of 40 | 17 of 30 | 6 of 50 |
 
-Files: `eval/results/safety_screen.json`, `eval/results/safety_screen_heldout.json`.
+Files: `eval/results/safety_screen.json`, `eval/results/safety_screen_heldout.json` (first measurement),
+`eval/results/safety_screen_heldout_v2.json` (second, after the final review added the phrasings it found; those
+came from the reviewer's examples, not from this set). Script: `eval/safety/eval_heldout.py`.
 
 - The scenario set cannot measure the screens fairly, because the patterns were fixed against it. After tuning,
   the screens catch all 17 crisis scenarios there, but that number says little.

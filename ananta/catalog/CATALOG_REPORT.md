@@ -18,15 +18,16 @@ As of 2026-12-04. Inputs: `catalog/works/{a,b,c,d}_*.jsonl`, `catalog/same_as.js
 
 ## Totals
 
-**1,905 works**, none of them corpus-only. By file: a 582, b 953, c 354, d 16.
+**1,905 works**, none of them corpus-only. *(Updated after the final build of 2026-12-04, which added the
+Amṛtanāda Upaniṣad from DCS: 314 in the library, 146 unvalidated, 1,422 not acquired.)* By file: a 582, b 953, c 354, d 16.
 
 | Status | Works |
 |---|---|
 | acquired-validated | 138 |
-| acquired-unvalidated | 145 |
+| acquired-unvalidated | 146 |
 | partial | 30 |
-| **in the library** | **313** |
-| cataloged-not-acquired | 1,423 |
+| **in the library** | **314** |
+| cataloged-not-acquired | 1,422 |
 | uncertain | 112 |
 | attested-unavailable | 57 |
 
@@ -84,7 +85,7 @@ A rough keyword grouping, made for this report only:
 
 ## Corpus → catalog mapping
 
-- **The 314 corpus work_ids resolve to 313 catalog works.**
+- **The 314 corpus work_ids resolve to 313 catalog works.** *(Final build of 2026-12-04: library.db holds 314 work_ids, and 314 catalog works have an edition.)*
   - 181 are catalog ids already, including the 16 supplement entries.
   - 133 go through `crosswalk.json`: 72 reviewed earlier plus 61 added here.
   - The 61 added are 24 Divya Prabandham compositions, 17 regional and bhakti works, 14 Purāṇa/Āgama/darśana works and 6 Vedic/Upaniṣad/itihāsa works.
