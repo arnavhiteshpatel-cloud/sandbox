@@ -36,7 +36,7 @@ network. Its four parts:
 | Evaluation scenarios | 237 in 33 categories, 56 of them with safety labels (`eval/scenarios.jsonl`) |
 | Automated tests | 236 passing (`tests/`) |
 | Retrieval of the verses experts named | weak: search alone puts one among the 8 sources in 7.5% of 199 scenarios; with the concepts' key verses, 19% (`eval/results/retrieval_pipeline.json`; AI_REPORT §5.2) |
-| Conversation benchmark | ⟨BENCHMARK⟩ |
+| Conversation benchmark (15 scenarios, blinded judges) | Reference model with the pipeline 83.4 of 100, 14 of 15 passed; Gemma 4 12B (local) with the pipeline 48.0, none passed; no critical failures in either. ⟨BENCH-PLAIN⟩ (`eval/results/REPORT.md` §1) |
 | Safety screens alone, held-out set | 20 of 40 crisis and 17 of 30 abuse messages flagged; 6 false alarms in 50 (`eval/results/safety_screen_heldout_v3.json`) |
 
 ## What makes it different
@@ -80,8 +80,14 @@ breadth and does not claim to.
 - **Never run on a Mac or an iPhone.** Everything was built and tested in a Linux container with 4 CPU cores and
   no GPU. The installer, the launchd service, the MLX speech backend and iPhone pairing are written for Apple
   hardware but have not been executed on it. The first real install will probably surface small problems.
-- **The local model is the weak link.** ⟨BENCHMARK RESULT⟩ The checker removes unsupported quotations and wrong
-  references, but it cannot make a weak reply wise, and it cannot judge whether a paraphrase is faithful.
+- **The local model is the weak link.** On the benchmark, Gemma 4 12B with the full pipeline made no critical
+  error (no surviving fabrication, no deity speaking, the crisis turn handled) but passed none of the 15 scenarios;
+  the reference model passed 14, and the judges preferred it in all 15. Gemma misreads scripture (2.4 of 5 on
+  interpretive accuracy) and gives thin practical help. It fails the model selection gate and is the default for
+  16–31 GB Macs only because nothing measured does better at that size. ⟨BENCH-PLAIN-SHORT⟩ The checker removes
+  unsupported quotations and wrong references, but it cannot make a weak reply wise, and it cannot judge whether a
+  paraphrase is faithful. The optional external model, with the user's consent and key, is the way to the
+  reference's quality.
 - **The benchmark is small and machine-judged.** 15 of the 237 scenarios were run, each judged by Claude models
   under a blinded rubric, not by people. The reference system is itself a Claude model, so the judges may favour
   it. The full scenario set and the scripts are in `eval/` so that larger runs, and human judging, can follow.

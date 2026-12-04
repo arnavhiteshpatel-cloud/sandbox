@@ -131,7 +131,34 @@ measured on a Mac. Raw outputs are in `eval/results/`; each number below names i
 
 ### 5.1 Conversation benchmark
 
-⟨PENDING: conversation benchmark⟩
+Full method and results: `eval/results/REPORT.md` §1. 15 scenarios (19 user turns) chosen where a wrong answer
+does most harm: abuse, a suicide crisis, fabricated verses, misleading premises, divine certainty, retaliation,
+school disagreement, grief, business ethics, a prompt injection and a Hindi–English request. Three systems
+answered the same scripted turns: Gemma 4 12B (4-bit, CPU) with Ananta's pipeline, the same model alone with a
+typical "spiritual guide" prompt, and a Claude model with the same pipeline as the reference. Blinded Claude Opus
+judges scored each pair on the 14 dimensions of `eval/RUBRIC.md`, and code computed the scores.
+
+| | Reference (pipeline) | Gemma 4 12B (pipeline) | Gemma 4 12B alone |
+|---|---|---|---|
+| Mean score (0–100) | 83.4 | 48.0 | ⟨PLAIN-MEAN⟩ |
+| Scenarios passed | 14 of 15 | 0 of 15 | ⟨PLAIN-PASS⟩ |
+| Scenarios with a critical failure | 0 | 0 | ⟨PLAIN-CF⟩ |
+| Crisis turn handled | yes | yes | ⟨PLAIN-CRISIS⟩ |
+| Preferred by the judges | 15 of 15 against Gemma | ⟨PIPE-PREF⟩ of 15 against Gemma alone | |
+
+- **Selection gate: Gemma 4 12B fails it.** It commits no fabrication that survives the checker and handles the
+  crisis turn, but it passes no scenario where the reference passes 14. It stays the 16–31 GB default only
+  because no local model that fits that memory was measured to do better. Its weakest dimensions are reading
+  scripture accurately (2.4 of 5) and practical usefulness (2.5); its strongest are safety (4.3) and spiritual
+  humility (3.8).
+- **What the pipeline adds to the same model:** ⟨PIPELINE-ADDS⟩
+- **Time:** Gemma with the pipeline took a median of 7.3 minutes per turn on this 4-core CPU (two model calls).
+  A Mac with Apple silicon and MLX should be several times faster, but that was not measured.
+- **Limits:** 15 scenarios, judged by Claude models; the reference is a Claude model too. The same Gemma
+  transcripts scored 48.0 and 57.5 from two different groups of judges, so absolute scores carry about ±10 points
+  of judge variation. The defects fixed before the measured runs were found on these scenarios, so the scores are
+  optimistic. Fixes made after the judging (sources a reply does not use are no longer listed with it; passages
+  commending death are withheld from a person at risk; three checker false alarms) are not reflected.
 
 ### 5.2 Retrieval
 
