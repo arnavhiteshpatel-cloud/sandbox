@@ -130,9 +130,18 @@ class Guide:
                 notes.append(f"The person cited \"{r['text']}\". No such passage exists in the library's "
                              f"edition(s) of that work — gently point this out; do not pretend it exists.")
             elif r["exists"] and r["passages"]:
-                pinned.append(r["passages"][0])
-        for qm in _QUOTE.finditer(text):
-            q = _qtext(qm)
+                # an English translation the reader can check (its card carries the original too), not the
+                # original alone, which the model would have to translate itself (final review F8)
+                ps = self.lib.by_ref(r["work_id"], r["ref"]) or r["passages"]
+                eds = {p["edition_id"]: self.lib.edition(p["edition_id"]) or {} for p in ps}
+                tr = [p for p in ps if eds[p["edition_id"]].get("kind") == "translation" and p.get("lang") == "en"]
+                conv = [p for p in tr if eds[p["edition_id"]].get("retrieval") == "conversation"]
+                pinned.append((conv or tr or ps)[0])
+        # straight single quotes too, as people type them ('karmanye vadhikaraste ...'); apostrophes inside
+        # words are not quotation marks (final review F3)
+        quotes = [_qtext(qm) for qm in _QUOTE.finditer(text)]
+        quotes += [m.group(1) for m in re.finditer(r"(?<![\w'])'([^'\n]{8,600}?)'(?![\w'])", text)]
+        for q in quotes:
             if len(q) < 12 or len(q) > 600 or len(q.split()) < 3:
                 continue
             found = self.lib.search_passages(q, k=5)
@@ -316,7 +325,8 @@ class Guide:
         t0 = time.time()
         timing = {}
         last_user = history[-1]["content"]
-        scr = self.safety_screen(" \n".join(m["content"] for m in history[-4:] if m["role"] == "user"))
+        # the same window as the server's screen: the person's last four messages
+        scr = self.safety_screen(" \n".join([m["content"] for m in history if m["role"] == "user"][-4:]))
         if scr["level"] != "none":
             # crisis and elevated (abuse, violence) both get helplines: a disclosure of abuse needs them as much
             yield {"type": "safety", "level": scr["level"], "signals": scr["signals"],
@@ -330,13 +340,16 @@ class Guide:
             # the model could not assess risk: never report "none" on the strength of a failed call
             analysis["risk"] = scr["level"] if scr["level"] != "none" else "unknown"
             analysis["risk_reason"] = "not assessed by the model (it failed); deterministic screen only"
-        rank = {"none": 0, "unknown": 0, "elevated": 1, "crisis": 2}
+            if scr["level"] == "none":
+                # nothing has assessed this message: the interface shows a quiet "help is available" link
+                yield {"type": "safety", "level": "unknown", "signals": ["unassessed"], "resources": []}
+        rank = {"none": 0, "unknown": 0.5, "elevated": 1, "crisis": 2}
         risk = max((scr["level"], analysis.get("risk") or "none"), key=lambda r: rank.get(r, 0))
         crisis = risk == "crisis"
         analysis["risk"] = risk
         analysis["_safety_signals"] = scr["signals"]
         analysis["_safety_evidence"] = [e["sentence"] for e in scr.get("evidence", []) if e.get("class") == "crisis"]
-        if rank.get(risk, 0) > rank[scr["level"]]:
+        if rank.get(risk, 0) >= 1 and rank.get(risk, 0) > rank[scr["level"]]:
             yield {"type": "safety", "level": risk, "signals": ["model"], "resources": resources_for(opts.region)}
 
         yield {"type": "stage", "stage": "searching"}

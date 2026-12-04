@@ -2,7 +2,7 @@
 // It NEVER caches /api responses — conversations and scripture always come live from the local server.
 // Strategy: network first (the server is local and fast, so updates show at once), cache as fallback.
 
-const CACHE = 'ananta-shell-v4';
+const CACHE = 'ananta-shell-v5';
 const SHELL = [
   '/',
   '/manifest.webmanifest',

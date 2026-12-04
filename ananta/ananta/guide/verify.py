@@ -34,8 +34,14 @@ _POSS_NOUN = re.compile(r"^\s*(?:own\s+)?(?:words?|teachings?|reply|answer|couns
                         re.I)
 _TOKEN = re.compile(r"[^\W\d_]+(?:['’]s)?")
 # quotation styles: straight and curly double quotes, curly single quotes, guillemets, low-high quotes
-_QUOTE = re.compile(r'"([^"\n]{2,3000}?)"|“([^“”]{2,3000}?)”|‘((?:[^‘’]|’(?=\w)){2,3000}?)’(?!\w)'
-                    r"|«\s*([^«»]{2,3000}?)\s*»|„([^„“”]{2,3000}?)[“”]")
+_QUOTE = re.compile(r'"((?:[^"\n]|\n(?![ \t]*\n)){2,8000}?)"|“([^“”]{2,8000}?)”|‘((?:[^‘’]|’(?=\w)){2,8000}?)’(?!\w)'
+                    r"|«\s*([^«»]{2,8000}?)\s*»|„([^„“”]{2,8000}?)[“”]")
+# words that tie a sentence to scripture ("Krishna says", "the Gita teaches"): the person's own words must not be
+# quoted back as if scripture said them (final review F3)
+_SCRIPTURE_VOICE = re.compile(
+    r"(?i)\b(?:k[rṛ]i?[sṣ]h?[nṇ]a|arjuna|the\s+lord|bhagavan|bhagwan|god|g[iī]t[aā]|upani[sṣ]h?ads?|scriptures?|"
+    r"vedas?|r[aā]ma|[sś]iva|shiva|vy[aā]sa|sanjaya|the\s+(?:verse|text|sloka|shloka|sutra))\b")
+USER_WORDS_LABEL = " (these are your words, not the scripture's)"
 _ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
 _INDIC = re.compile("[\u0900-\u0DFF]")
 MIN_QUOTE_WORDS = 3
@@ -152,7 +158,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
         if any(_matches(q, c) for c in sources):
             return True, None
         if quotable and quote_in(q, quotable):           # the person's own words, quoted back to them
-            return True, None
+            return True, "user"
         return False, None
 
     # 2a. Markdown blockquotes: a block of lines starting with ">" presents its text as a quotation
@@ -168,8 +174,10 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
         report["quotes_checked"] += 1
         cited = [int(mm.group(2)) - 1 for mm in marks if 1 <= int(mm.group(2)) <= n_src]
         ok, where = check(q, cited)
-        if ok:
+        if ok and where != "user":
             return block
+        if ok:
+            return block if not _SCRIPTURE_VOICE.search(body) else body.strip() + USER_WORDS_LABEL
         report["quotes_unverified"].append(q)
         return _MARK.sub("", body).strip() + UNVERIFIED_LABEL
     text = re.sub(r"(?m)(?:^[ \t]*>.*(?:\n|$))+", lambda m: fix_block(m) + ("\n" if m.group(0).endswith("\n") else ""),
@@ -177,6 +185,7 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
 
     # 2b. inline quotations
     out, last = [], 0
+    sents = _sentences(text)
     for m in _QUOTE.finditer(text):
         q = _qtext(m)
         if len(re.findall(r"\w+", q)) < MIN_QUOTE_WORDS:
@@ -185,8 +194,50 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             continue
         report["quotes_checked"] += 1
         marks = [mm for mm in _markers_after(text, m.end()) if mm.group(1) is None]
+        sa, sb = next(((a, b) for a, b in sents if a <= m.start() < b), (m.start(), m.end()))
+        if not marks:
+            # final review F1: no marker right after the quotation. Bind it to the marker of its own sentence (the
+            # first after it, else the last before it), or else to a verse reference written in that sentence.
+            after = [mm for mm in _MARK.finditer(text, m.end(), sb) if mm.group(1) is None][:1]
+            before = [mm for mm in _MARK.finditer(text, sa, m.start()) if mm.group(1) is None][-1:]
+            loose = [int(mm.group(2)) - 1 for mm in (after or before) if 1 <= int(mm.group(2)) <= n_src]
+            refs = []
+            if not loose and lib is not None:
+                sent_wo = text[sa:m.start()] + " " * (m.end() - m.start()) + text[m.end():sb]
+                refs = [r for r in lib.find_references(sent_wo) if r.get("work_id") and r.get("exists")]
+            if loose or refs:
+                if loose:
+                    ok = any(_matches(q, sources[i]) for i in loose)
+                    claimed = f"[{loose[0] + 1}]"
+                else:
+                    ok = any(_matches(q, c) for c in sources
+                             if any((c.get("work_id"), c.get("ref")) == (r["work_id"], r["ref"]) for r in refs)) or \
+                        any(quote_in(q, [p.get("text") or "" for p in r.get("passages") or []]) for r in refs)
+                    claimed = refs[0]["text"]
+                if ok:
+                    continue
+                real = next((i for i in range(n_src) if _matches(q, sources[i])), None)
+                out.append(text[last:m.start()])
+                if real is not None:
+                    note = "" if loose else f" (these words are from {sources[real].get('label')}, not {claimed})"
+                    out.append(m.group(0) + f" [{real + 1}]" + note)
+                    report["quotes_repointed"].append({"quote": q, "from": claimed, "to": real + 1})
+                else:
+                    report["quotes_unverified"].append(q)
+                    out.append(q.strip() + UNVERIFIED_LABEL)
+                last = m.end()
+                continue
         cited = [int(mm.group(2)) - 1 for mm in marks if 1 <= int(mm.group(2)) <= n_src]
         ok, where = check(q, cited)
+        if ok and where == "user":
+            # the person's own words: fine to quote back, never as scripture (final review F3)
+            ctx = text[sa:m.start()] + text[m.end():sb]
+            if _SCRIPTURE_VOICE.search(ctx) and _SPEECH.search(ctx):
+                out.append(text[last:m.start()])
+                out.append(q.strip() + USER_WORDS_LABEL)
+                report.setdefault("quotes_user_words", []).append(q)
+                last = m.end()
+            continue
         if ok and (where is None or where >= 0):
             continue
         out.append(text[last:m.start()])
@@ -261,8 +312,8 @@ def _sentences(text: str) -> list[tuple[int, int]]:
                 end = i + 1
         elif ch == "\n":
             end, inq = i, False
-        elif ch in ".!?" and not inq:
-            end = i + 1
+        elif ch in ".!?" and not inq and not (ch == "." and i + 1 < n and text[i + 1].isdigit()):
+            end = i + 1                                  # (not the point inside "2.47")
         if end is not None:
             m = re.match(r"(?:\s*\[(?:N|C|D)?\d{1,2}\])+", text[end:])
             if m:
@@ -324,7 +375,15 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
             # the clause's own marker (the first one after the verb, else the last one before it)
             targets, by_quote = [], False
             qm = _QUOTE.search(sent, vend)
-            if qm and qm.start() - vend <= 60:
+            if not (qm and qm.start() - vend <= 60):
+                # the verb after the quotation: '"…," Krishna says [1]' or '"…," says Krishna [1]' (final review F4)
+                prev = [x for x in _QUOTE.finditer(sent) if x.end() <= vstart and vstart - x.end() <= 40]
+                qm = prev[-1] if prev else None
+                # only when nothing but a name stands between them: '," Krishna says' or '," says'
+                if qm and (how != "verb" or not re.fullmatch(r"[\s,.;:!?’'\"”»—–-]*(?:[^\W\d_]+\s+){0,3}",
+                                                             sent[qm.end():vstart])):
+                    qm = None
+            if qm and (qm.start() - vend <= 60 or qm.end() <= vstart):
                 q = _qtext(qm)
                 after = [c for p, c in marks if p >= qm.end()][:1]
                 pool = after + [c for _, c in marks if c not in after] if after else [c for _, c in marks]

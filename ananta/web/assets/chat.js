@@ -22,7 +22,8 @@ function careFor(meta) {
   const crisis = isCrisis(meta);
   const card = crisisCard(meta.resources || [], { crisis });
   if (card) return card;
-  if (!crisis && meta.risk !== 'elevated') return null;
+  // 'unknown': the model could not assess the message, so a quiet link to helplines is offered
+  if (!crisis && meta.risk !== 'elevated' && meta.risk !== 'unknown') return null;
   const slot = h('div.care-slot');
   slot.append(careNote(async () => {
     try {
@@ -174,7 +175,17 @@ function pendingReply(t, { onAsk, onDone, isPrivate = false }) {
         const top = careSlot.getBoundingClientRect().top + window.scrollY - 76;
         window.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }, 200);
-    } else if (t.safety.level === 'elevated') careSlot.append(careNote(async () => {
+    } else if (t.safety.level === 'elevated' || t.safety.level === 'unknown') careSlot.append(careNote(async () => {
+      try {
+        const c = crisisCard(await get('/api/resources'), { crisis: false });
+        if (c) careSlot.replaceChildren(c);
+      } catch (e) { toast(e.message); }
+    }));
+  };
+  // When no reply could be produced, nothing has read the message for risk: offer helplines quietly (final review F5).
+  const offerHelp = () => {
+    if (careSlot.childElementCount) return;
+    careSlot.append(careNote(async () => {
       try {
         const c = crisisCard(await get('/api/resources'), { crisis: false });
         if (c) careSlot.replaceChildren(c);
@@ -213,6 +224,7 @@ function pendingReply(t, { onAsk, onDone, isPrivate = false }) {
       }
       case 'error':
         stage.replaceWith(errorBox(ev.message, () => { art.remove(); onDone && onDone({ retry: t.content }); }, ev.status));
+        offerHelp();
         markUnverified();
         announce('The reply could not be completed.');
         break;
@@ -224,6 +236,7 @@ function pendingReply(t, { onAsk, onDone, isPrivate = false }) {
             button('Ask again', () => { art.remove(); onDone && onDone({ retry: t.content }); }, { cls: 'btn btn-small' })));
           markUnverified();
         } else if (!t.final) {
+          offerHelp();
           // the stream ended without its checked reply (and without an error event)
           if (!t.error && stage.isConnected) stage.replaceWith(h('div.reply-error', h('p.muted', 'The reply ended before it was finished.'),
             button('Ask again', () => { art.remove(); onDone && onDone({ retry: t.content }); }, { cls: 'btn btn-small' })));

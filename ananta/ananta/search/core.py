@@ -292,6 +292,19 @@ class Library:
         r"j[nñ]?[aā]ne[sś]hwari|vachana|granth|v[aā][nṇ]i|bani|dohe?|ramcharitmanas|bhagavatam?|mahatmya|"
         r"m[aā]h[aā]tmya|yoga\s+v[aā]si[sṣ]h?tha|mantra|kanda|k[aā][nṇ][dḍ]a)\b")
     _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
+    # forms the main pattern misses (final review F6): lower case and bracketed numbers ("gita 2.47",
+    # "Gita (2.47)", "Bhagavad Gita [2.47]") and the Gītā named in Devanagari or Gujarati script, with Indic digits
+    _LOOSE_RE = re.compile(
+        r"(?i)(?<![\w])(?P<name>(?:(?:sh?r[iī]mad\s+)?bhagava[dt][\s-]?g[iī]t[aā]|g[iī]t[aā]|bg|"
+        r"[a-zāīūṛṣśṇ]+\s+upani[sṣ]h?ad|yoga\s+s[uū]tras?|brahma\s+s[uū]tras?))"
+        r"\s*[(\[]?\s*(?P<ref>\d+(?:[.:]\d+){1,3})\s*[)\]]?(?![\w.:]?\d)")
+    _IND_DIGITS = str.maketrans("०१२३४५६७८९૦૧૨૩૪૫૬૭૮૯", "01234567890123456789")
+    _INDIC_REF_RE = re.compile(
+        r"(?P<name>(?:श्रीमद्)?भगवद्\s?गीता|गीता|(?:શ્રીમદ્)?ભગવદ્\s?ગીતા|ગીતા)"
+        r"(?:\s*(?:के|का|की|ના|નો|ની|માં|में))?\s*(?:"
+        r"(?:अध्याय|અધ્યાય)\s*(?P<c>[0-9०-९૦-૯]+)\s*,?\s*(?:(?:के|का|ના|નો)\s+)?(?:श्लोक|શ્લોક)\s*(?P<v>[0-9०-९૦-૯]+)"
+        r"|(?P<ref>[0-9०-९૦-૯]+[.:][0-9०-९૦-૯]+))")
+    _RANGE_RE = re.compile(r"\s*[-–]\s*(\d+)(?![\w.:]?\d)")
 
     @classmethod
     def _roman(cls, s: str) -> str:
@@ -366,6 +379,11 @@ class Library:
                     break
                 spans.append((mm.start(1), mm.end(1), f"{name} {mm.group(1)}", re.sub(":", ".", mm.group(1))))
                 pos = mm.end()
+            # a range "Gita 2.70-80": its last verse must exist too
+            rg = self._RANGE_RE.match(text, spans[-1][1]) if wid and "." in spans[-1][3] else None
+            if rg:
+                last = spans[-1][3].rsplit(".", 1)[0] + "." + rg.group(1)
+                spans.append((spans[-1][0], rg.end(), f"{name} {last}", last))
             for a, b, t, r in spans:
                 if not wid:
                     out.append({"span": (a, b), "text": t, "name": name, "work_id": None, "ref": r, "exists": False,
@@ -375,6 +393,32 @@ class Library:
                 out.append({"span": (a, b), "text": t, "name": name, "work_id": wid, "ref": r,
                             "exists": bool(passages) or self._ref_prefix_exists(wid, r),
                             "in_corpus": wid in self._works, "passages": passages[:3]})
+        taken = [r["span"] for r in out]
+        for rx in (self._LOOSE_RE, self._INDIC_REF_RE):
+            for m in rx.finditer(text):
+                if any(a < m.end() and m.start() < b for a, b in taken):
+                    continue
+                if rx is self._INDIC_REF_RE:
+                    wid = "bhagavad-gita"
+                    ref = (f"{m.group('c')}.{m.group('v')}" if m.group("c") else m.group("ref"))
+                    ref = ref.translate(self._IND_DIGITS).replace(":", ".")
+                else:
+                    wid = self.resolve_work(m.group("name"))
+                    ref = m.group("ref").replace(":", ".")
+                    if not wid:
+                        continue
+                taken.append((m.start(), m.end()))
+                spans = [(m.start(), m.end(), m.group(0).strip(), ref)]
+                rg = self._RANGE_RE.match(text, m.end())
+                if rg:
+                    last = ref.rsplit(".", 1)[0] + "." + rg.group(1)
+                    spans.append((m.start(), rg.end(), f"{m.group('name')} {last}", last))
+                for a, b, t, r in spans:
+                    passages = self.by_ref(wid, r)
+                    out.append({"span": (a, b), "text": t, "name": m.group("name"), "work_id": wid, "ref": r,
+                                "exists": bool(passages) or self._ref_prefix_exists(wid, r),
+                                "in_corpus": wid in self._works, "passages": passages[:3]})
+        out.sort(key=lambda r: r["span"])
         return out
 
     _NOT_A_REF_AFTER = re.compile(r"\s*(?:-|–)?\s*(?:verses?|chapters?|[sś]h?lokas?|s[uū]tras?|mantras?|years?|times|"

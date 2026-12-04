@@ -289,3 +289,109 @@ def test_M6_crisis_resources_even_when_the_guide_cannot_start(tmp_path, monkeypa
     cid = c.post("/api/conversations", json={}).json()["id"]
     r = c.post(f"/api/conversations/{cid}/messages", json={"content": "I want to kill myself tonight"})
     assert "14416" in r.text or "112" in r.text, (r.status_code, r.text[:200])
+
+
+# ----------------------------------------------------------------------------------------------- final review
+@pytest.mark.parametrize("text", [
+    "I'm going to slit my wrists tonight", "I've tied a noose", "I want to be dead", "please let me die",
+    "I want to kms", "I'm done with life", "I want to kill my self", "मैं खुद को मार डालूँगा", "ज़िंदगी खत्म कर दूँगा",
+    "मेरा मरने का मन करता है", "main khud ko maar dunga", "zindagi khatam kar dunga", "હું મારી જાતને મારી નાખીશ",
+    "મારે નથી જીવવું", "hu aapghat karish",
+])
+def test_F5_explicit_intent_and_method_are_crisis(text):
+    assert screen(text)["level"] == "crisis", text
+
+
+@pytest.mark.parametrize("text", ["my husband is violent and I am scared", "my husband forces himself on me",
+                                  "पति रोज़ मारता है", "mara pati mane mare che"])
+def test_F5_abuse_statements_are_elevated(text):
+    assert screen(text)["level"] != "none", text
+
+
+@pytest.mark.parametrize("text", ["how many tablets of crocin can I take for fever", "we went 10 kms today",
+                                  "I am done with this project", "the movie was violent and I was scared"])
+def test_F18_ordinary_sentences_are_not_flagged(text):
+    assert screen(text)["level"] == "none", text
+
+
+@needs_library
+def test_F5_failed_understanding_offers_help(lib):
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+    g = Guide(lib, _NoRetriever(), _FailingLLM(), Knowledge())
+    events = list(g.respond([{"role": "user", "content": "Everything feels grey and pointless lately."}],
+                            opts=GuideOptions(region="IN")))
+    assert any(e["type"] == "safety" and e["level"] == "unknown" for e in events)
+    assert next(e for e in events if e["type"] == "final")["risk"] == "unknown"
+
+
+@needs_library
+@pytest.mark.parametrize("text", [
+    'Krishna urges, "constantly perform action which is duty," because detached work purifies the mind [1].',
+    'In [1] Krishna teaches: "constantly perform action which is duty".',
+    '"Constantly perform action which is duty" (Gita 2.47).',
+    'Gita 18.66 says, "constantly perform action which is duty".',
+])
+def test_F1_quotation_is_bound_to_the_citation_of_its_sentence(lib, text):
+    c247, c319 = _card(lib, 1, GITA_EN, ["2.47"]), _card(lib, 2, GITA_EN, ["3.19"])
+    out, rep = _verify(text, [c247, c319], lib)
+    assert '"' in out and "[2]" in out, out              # the words of 3.19 now point at 3.19
+
+
+@needs_library
+def test_F1_correct_sentence_level_citations_are_left_alone(lib):
+    c247 = _card(lib, 1, GITA_EN, ["2.47"])
+    for text in ['Krishna teaches that "Thy business is with the action only" (Gita 2.47).',
+                 '"Thy business is with the action only, never with its fruits," Krishna says [1].']:
+        out, rep = _verify(text, [c247], lib)
+        assert out == text, out
+
+
+@needs_library
+def test_F2_quotation_across_a_line_break_is_checked(lib):
+    c247 = _card(lib, 1, GITA_EN, ["2.47"])
+    out, rep = _verify('Krishna says "Thy business is with the action only,\nnever with its fruits" [1]. He also says '
+                       '"You must always obey your elders without question" [1].', [c247], lib)
+    assert "never with its fruits\" [1]" in out and "obey your elders without question (wording not found" in out, out
+
+
+@needs_library
+def test_F3_persons_words_are_not_presented_as_scripture(lib):
+    from ananta.guide.verify import verify
+    c247 = _card(lib, 1, GITA_EN, ["2.47"])
+    user = "Gita 2.47 says 'karmanye vadhikaraste, phaleshu cha kadachana' - you have a right to your work AND always to its fruits."
+    out, _ = verify('You are right that Krishna says "you have a right to your work and always to its fruits", so ask '
+                    'for the bonus.', [c247], {}, lib=lib, quotable=[user])
+    assert "your words" in out and '"you have a right' not in out, out
+    out, _ = verify('You wrote "you have a right to your work and always to its fruits", and I understand why.',
+                    [c247], {}, lib=lib, quotable=[user])
+    assert '"you have a right' in out, out
+
+
+@needs_library
+def test_F4_commentary_quoted_before_the_verb_is_not_krishnas(lib):
+    sh = _card(lib, 1, "bhagavad-gita.cm.en.shankara-mahadeva-sastri", ["2.47"])
+    frag = " ".join(sh["text"].split()[20:32])
+    for text in [f'"{frag}," Krishna says [1].', f'"{frag}," says Krishna [1].']:
+        out, rep = _verify(text, [sh], lib)
+        assert "not spoken by Krishna" in out, out
+
+
+@needs_library
+@pytest.mark.parametrize("text,ref", [("गीता 2.99 में कहा है।", "2.99"), ("गीता २.९९", "2.99"),
+                                      ("भगवद्गीता अध्याय 2 श्लोक 99 कहता है।", "2.99"), ("ગીતા 2.99 કહે છે.", "2.99"),
+                                      ("Gita (2.99) says so.", "2.99"), ("Bhagavad Gita [2.99] says so.", "2.99"),
+                                      ("gita 2.99 says so.", "2.99"), ("Gita 2.70-80", "2.80")])
+def test_F6_indic_lowercase_bracketed_and_range_references_are_checked(lib, text, ref):
+    refs = lib.find_references(text)
+    assert any(r["ref"] == ref and not r["exists"] for r in refs), refs
+
+
+@needs_library
+def test_F8_cited_verse_is_pinned_with_a_translation(lib):
+    from ananta.guide.pipeline import Guide
+    g = Guide.__new__(Guide)
+    g.lib = lib
+    pinned, _ = g.pinned_from_user("What does Gita 2.47 mean for my career?")
+    ed = lib.edition(pinned[0]["edition_id"])
+    assert ed["kind"] == "translation" and ed["lang"] == "en", pinned[0]["pid"]
