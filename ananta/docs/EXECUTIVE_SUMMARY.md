@@ -24,7 +24,20 @@ network. Its four parts:
 
 ## The numbers
 
-⟨FILLED IN BELOW ONCE THE FINAL BUILD AND BENCHMARK COMPLETE⟩
+| | |
+|---|---|
+| Works in the master catalog | **1,905**, each with an acquisition status (`catalog/CATALOG_REPORT.md`) |
+| Of those, in the library | **313** (138 with a complete, validated edition; 145 unvalidated; 30 partial) |
+| Library after a full install | ⟨LIBRARY⟩ |
+| Bundled in this repository (redistributable only) | 80 editions of 47 works, 82,634 passages (`corpus/SOURCES.md`) |
+| Licence and source records | 58 sources (`catalog/sources.json`); a licence and rights class on every edition |
+| Doctrinal map | 212 concepts; 30 contested questions with each school's position, cited |
+| Narrative notes and study paths | 167 narrative episodes; 8 study paths with 92 readings |
+| Evaluation scenarios | 237 in 33 categories, 56 of them with safety labels (`eval/scenarios.jsonl`) |
+| Automated tests | 174 passing (`tests/`) |
+| Retrieval | ⟨RETRIEVAL⟩ |
+| Conversation benchmark | ⟨BENCHMARK⟩ |
+| Safety screens, held-out set | ⟨SAFETY⟩ |
 
 ## What makes it different
 
