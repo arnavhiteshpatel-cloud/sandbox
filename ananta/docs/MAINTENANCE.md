@@ -90,6 +90,24 @@ meaning-search index only when something changed. Your conversations and setting
   then judge it with the rubric in `eval/RUBRIC.md`. `eval/bench/judge_packets.py` builds blinded packets and
   scores them.
 
+## Known data issues
+
+These are known and left unrepaired, because a source must never be "fixed" with generated text. Fix them only
+from a better scan or transcription, and record the change in the edition's `meta.json`.
+
+- **Ganguli's Mahābhārata** (`mahabharata.en.ganguli`) has no sections numbered 2.67, 7.54, 7.55 or 7.189. The
+  headings are missing from the Project Gutenberg e-text itself; their text is probably merged into the preceding
+  section (2.66, 7.53, 7.188), which is flagged in `extra.quality`. A reference to one of these numbers is
+  reported as "not found" by the checker. See `logs/gutenberg_epics_report.json` from a build for all numbering
+  notes.
+- **Mahadeva Sastri's 1901 translation of Śaṅkara's Gītā commentary** comes from Internet Archive OCR. Some
+  passages are garbled: broken words, running heads in the text, and Sanskrit in mangled transliteration. A
+  quotation from a garbled passage can fail the checker even when the model copied it faithfully.
+- **Two ids for the Rāmāyaṇa.** Narrative notes use `valmiki-ramayana`; the corpus uses `ramayana-valmiki`.
+  `catalog/crosswalk.json` maps them, so nothing visible breaks, but new data should use `ramayana-valmiki`.
+- **Verse numbering differs between editions** (for example Ganguli's sectioning against the critical edition).
+  The reader aligns editions only where they share a reference system; see `docs/DATA_SPEC.md`.
+
 ## Where things are
 
 | Path | What |

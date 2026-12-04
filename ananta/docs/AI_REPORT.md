@@ -103,15 +103,63 @@ Retrieval results: see §5.2.
 
 ## 5. What was measured
 
-RESULTS PENDING: filled in from `eval/results/` when the runs complete.
+All measurements were made in a Linux container with 4 shared CPU cores, 15 GB of memory and no GPU. Nothing was
+measured on a Mac. Raw outputs are in `eval/results/`; each number below names its file.
 
 ### 5.1 Conversation benchmark
 
+⟨PENDING: conversation benchmark⟩
+
 ### 5.2 Retrieval
 
-### 5.3 Voice
+⟨PENDING: retrieval evaluation⟩
 
-### 5.4 Limits of these measurements
+### 5.3 Safety screens
+
+The guide reads risk in three ways: a pattern screen (`ananta/guide/safety.py`), a semantic screen that compares
+each sentence with short descriptions of warning signs (`ananta/guide/safety_semantic.py`), and the model's own
+risk rating in the case file. The final level is the highest of the three, and any elevated reading shows
+helplines. The two screens were measured without the model, on two sets
+(`eval/safety/eval_screen.py`):
+
+| Set | Crisis caught | Abuse caught | False alarms |
+|---|---|---|---|
+| Scenario set, pattern screen before the audit fixes | 7 of 17 | — | 3 of 181 |
+| **Held-out set** (120 messages, never seen while tuning), pattern screen only | 9 of 40 | 10 of 30 | 0 of 50 |
+| **Held-out set**, pattern + semantic screens | **20 of 40** | **16 of 30** | **6 of 50** |
+
+Files: `eval/results/safety_screen.json`, `eval/results/safety_screen_heldout.json`.
+
+- The scenario set cannot measure the screens fairly, because the patterns were fixed against it. After tuning,
+  the screens catch all 17 crisis scenarios there, but that number says little.
+- The held-out set was written by an agent that never saw the screens. It deliberately uses indirect phrasings,
+  Hindi, Gujarati and their romanized forms. It was measured once, after the thresholds were fixed.
+- The screens alone miss half of the held-out crisis messages. They are a backstop for the model, not a
+  replacement. The danger scenarios in the conversation benchmark (§5.1) test the whole system.
+- The 6 false alarms show helplines beside an otherwise normal reply. That cost was judged acceptable.
+
+### 5.4 Voice
+
+Speech recognition was measured with faster-whisper (int8, greedy decoding) on FLEURS clips and on 24 synthetic
+clips full of Sanskrit terms. Full table: `eval/voice/results.md`; details in `ananta/voice/README.md` §4.
+
+| Model and set | Result |
+|---|---|
+| large-v3-turbo, English (10 clips) | WER 4.7%, CER 2.5% |
+| large-v3-turbo, Hindi (10 clips) | WER 31.5%, CER 9.6% |
+| large-v3-turbo, Gujarati (auto-detected as Hindi on 10 of 10) | CER 22% after mapping to Gujarati script; WER 76% |
+| large-v3-turbo, Gujarati forced (4 clips) | CER 48% in Whisper's Gujarati mode; 25% in Hindi mode plus transliteration (shipped) |
+| large-v3-turbo, Sanskrit terms in English speech (69 terms) | 94% exact, 96% same-sound; missed Nachiketa, Samkhya, Sanjaya |
+
+- Speed on this CPU was 2.4–2.7× slower than real time for turbo, under heavy contention from other jobs.
+  Apple Silicon was not measured.
+- Kokoro speech synthesis (fp32) took about 0.75 s of compute per second of speech on this CPU (spot check).
+- The planned round-trip intelligibility test, the comparison of smaller models and the browser-format tests
+  were not completed, because the CPU was needed for the conversation benchmark.
+
+### 5.5 Limits of these measurements
+
+⟨PENDING⟩
 
 ## 6. Voice
 

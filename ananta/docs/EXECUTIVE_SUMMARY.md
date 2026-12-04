@@ -56,4 +56,30 @@ breadth and does not claim to.
 
 ## Honest limits
 
-⟨FILLED IN BELOW⟩
+- **Never run on a Mac or an iPhone.** Everything was built and tested in a Linux container with 4 CPU cores and
+  no GPU. The installer, the launchd service, the MLX speech backend and iPhone pairing are written for Apple
+  hardware but have not been executed on it. The first real install will probably surface small problems.
+- **The local model is the weak link.** ⟨BENCHMARK RESULT⟩ The checker removes unsupported quotations and wrong
+  references, but it cannot make a weak reply wise, and it cannot judge whether a paraphrase is faithful.
+- **The benchmark is small and machine-judged.** 15 of the 237 scenarios were run, each judged by Claude models
+  under a blinded rubric, not by people. The reference system is itself a Claude model, so the judges may favour
+  it. The full scenario set and the scripts are in `eval/` so that larger runs, and human judging, can follow.
+- **The safety screens are a backstop, not a guarantee.** On a held-out set written after tuning, the pattern and
+  semantic screens together caught 20 of 40 crisis messages and 16 of 30 abuse messages on their own, with 6 false
+  alarms in 50 ordinary messages. The model's own risk reading is the main layer. No crisis-line professional has
+  reviewed the screens, the prototypes or the crisis wording, and one should before anyone at risk relies on this.
+- **No scholar has reviewed the interpretations.** The doctrinal map (212 concepts), the 167 narrative notes and
+  the 8 study paths were written by AI agents from public sources and checked by code for references that resolve,
+  not by teachers of the traditions. They should be read as a careful first draft.
+- **Breadth.** 313 of the 1,905 catalogued works are in the library, many only in translation. Vedapath's verse
+  coverage is far larger. Regional-language literature outside Tamil and the commentarial literature are only
+  sampled in the catalog.
+- **Known text defects.** Ganguli's Mahābhārata e-text lacks the headings of sections 2.67, 7.54, 7.55 and 7.189 (their text is probably merged into the preceding sections). Mahadeva
+  Sastri's 1901 translation of Śaṅkara's Gītā commentary comes from OCR and is garbled in places. Neither has been
+  repaired, because repairing a source with generated text is exactly what Ananta must never do.
+- **Gujarati speech recognition is weak.** Even with the best measured route, about a quarter of characters are
+  wrong, so Gujarati speakers will need to correct transcripts. Hindi is usable; English is good.
+- **Copyrighted texts are absent by design.** Modern translations that people actually read today (Gambhirananda,
+  Prabhupāda, Easwaran and others) are not included, because there is no licence to include them.
+- **The brief asked for 40 teams.** The work was done by 21 specialist agents and one integrating engineer, as
+  described above.
