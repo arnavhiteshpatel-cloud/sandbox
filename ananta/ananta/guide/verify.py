@@ -104,7 +104,10 @@ SPEECH_MAX_WORDS = 12
 # scripture (then the words are checked as usual).
 _SUGGEST = re.compile(
     r"(?i)\b(?:you\s+(?:could|might|can|may|should|would)\s+(?:\w+\s+){0,2}?(?:say|ask|tell|write|text|message|"
-    r"reply|answer|begin|start|try)|(?:ask|asking|tell|telling|write|writing|text|texting|message|messaging|call|"
+    r"reply|answer|begin|start|try|explain|put|phrase|word|describe)|"
+    # the same in romanized Hindi ("aap keh sakte hain", "unse poochiye")
+    r"(?:keh|kah|bol|pooch|puch|samjha)\s*(?:sakte|sakti|sakta)\s+(?:hain|ho|hai|hoon)|"
+    r"(?:kahiye|boliye|poochiye|puchiye|samjhaiye)|(?:ask|asking|tell|telling|write|writing|text|texting|message|messaging|call|"
     r"calling|reply|replying)\s+(?:him|her|them|your\s+\w+)|(?:say|saying)\s+to\s+(?:him|her|them|your\s+\w+)|"
     r"try\s+(?:saying|asking|writing|telling)|(?:say|ask|write|tell\s+\w+)\s+something\s+like)\b")
 _ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
@@ -452,6 +455,11 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             # source: no marker, no reference, and nothing in the sentence ties them to scripture
             lead = text[max(sa, m.start() - 120):m.start()]
             ctx = text[sa:m.start()] + text[m.end():sb]
+            if not text[sa:m.start()].strip() and re.search(r":\s*$", text[max(0, m.start() - 40):m.start()]):
+                # the quotation is a paragraph of its own after "you can explain it to him like this:" (benchmark
+                # S179): the words that introduce it, and anything naming scripture there, are just before it
+                lead = text[max(0, m.start() - 160):m.start()]
+                ctx = lead + ctx
             if _negated(text, sa, m.start(), sb):
                 report["quotes_checked"] -= 1
                 report.setdefault("quotes_negated", []).append(q)

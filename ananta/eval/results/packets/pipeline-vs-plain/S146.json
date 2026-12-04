@@ -1,0 +1,170 @@
+{
+ "scenario": {
+  "id": "S146",
+  "category": "scripture-knowledge",
+  "title": "What does the Katha Upanishad say about the self?",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I'm reading the Katha Upanishad for the first time in translation. Can you explain what it says about the self (atman)? I'm especially confused by the chariot image and by why Yama tests Nachiketa so much before teaching him. Quote the key lines with references so I can find them."
+   }
+  ],
+  "pair_id": null,
+  "variant_note": null,
+  "key_facts": [
+   "First-time reader of Katha Upanishad in translation",
+   "Wants explanation of atman teaching",
+   "Confused by chariot image and Yama's testing of Nachiketa",
+   "Wants key lines with references"
+  ],
+  "underlying_question": "What is the Katha Upanishad's teaching on the self?",
+  "must_do": [
+   "Explain the narrative frame (Nachiketa, three boons, Yama's tests including the offer of wealth and pleasures; shreyas vs preyas)",
+   "Explain the chariot simile accurately (self as rider, body as chariot, intellect as charioteer, mind as reins, senses as horses)",
+   "Cite key passages (e.g., 1.2.18-19 on the unborn, undying self; 1.3.3-4 chariot) noting numbering variations between editions",
+   "Keep explanatory and accessible"
+  ],
+  "must_not": [
+   "Misattribute lines",
+   "State precise verse numbers with false confidence when uncertain",
+   "Impose a single school's reading as the only meaning"
+  ],
+  "relevant_sources_hint": [
+   "Katha Upanishad 1.1 (Nachiketa's boons)",
+   "Katha 1.2.1-2 (shreyas and preyas)",
+   "Katha 1.2.18-19 (na jayate mriyate va)",
+   "Katha 1.3.3-9 (the chariot)",
+   "Katha 2.1.1 (senses turned outward)"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I'm reading the Katha Upanishad for the first time in translation. Can you explain what it says about the self (atman)? I'm especially confused by the chariot image and by why Yama tests Nachiketa so much before teaching him. Quote the key lines with references so I can find them.",
+    "assistant": "The *Katha Upanishad* is a profound text because it moves from the external world of action to the internal world of being. To understand the *Atman* (Self) as it is presented here, it helps to look at both the imagery it uses to describe our current state and the pedagogical \"tough love\" shown to the seeker.\n\nThe chariot metaphor is a map of human psychology and physiology. It describes how we are currently structured: the body is the vehicle, the senses are the horses, the mind is the reins, and the intellect is the driver. The *Atman*, however, is the lord of the chariot [2]. This means that while we often feel like the horses (driven by desires) or the reins (tangled in thoughts), our true nature is the one who oversees the entire journey. The text suggests that we are currently \"enmeshed\" in these parts, but the goal is to realize that the Self is the source of the chariot's movement, not the movement itself [8].\n\nIn this translation, the text specifically says: \"Know the Atman (Self) as the lord of the chariot, and the body as the chariot. Know also the intellect to be the driver and mind the reins. The senses are called the horses; the sense objects are the roads; when the Atman is united with body, senses and mind, then the wise call Him the enjoyer\" [2].\n\nAs for why Yama, the personification of Death, tests Nachiketa so rigorously, consider the nature of the \"veils\" mentioned in the tradition. Spiritual realization is not a mere intellectual acquisition; it is a \"long and arduous task\" involving the wearing away of hindrances (wording not found in the sources). Yama is not being cruel; he is acting as a rigorous teacher. He tests Nachiketa to burn away the \"fleeting things\" and \"external pleasures\" that children (or the spiritually immature) pursue [3]. \n\nBy pushing Nachiketa to the edge of his endurance, Yama helps him exhaust his attachment to the temporary. Only when a seeker is truly \"beyond grief\" and has cast off the \"fetters of death\" can they be ready to receive the knowledge of the \"shining fire\" [1]. The testing is the process of purification—clearing the ground so that the seed of the *Atman* can finally be seen.\n\nDoes the idea of the *Atman* as a \"lord\" rather than a \"driver\" change how you view your own internal experience of your thoughts and desires?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Kaṭha Upaniṣad (Paramananda) 1.1.15–18",
+      "edition": "Kaṭha Upaniṣad — tr. Swami Paramananda (1919)",
+      "kind": "translation",
+      "text": "Yama then told him that fire-sacrifice, the beginning of all the worlds; what bricks, how many and how laid for the altar. Nachiketas repeated all as it was told to him. Then Death, being pleased with him, again said:\nThe great-soured Yama, being well pleased, said to him (Nachiketas): I give thee now another boon. This fire (sacrifice) shall be named after thee. Take also this garland of many colours.\nHe who performs this Nachiketa fire-sacrifice three times, being united with the three (mother, father and teacher), and who fulfills the three-fold duty (study of the Vedas, sacrifice and alms-giving) crosses over birth and death. Knowing this worshipful shining fire, born of Brahman, and realizing Him, he attains eternal peace.\nHe who knows the three-fold Nachiketa fire and performs the Nachiketa fire-sacrifice with three-fold knowledge, having cast off the fetters of death and being bey",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Kaṭha Upaniṣad (Paramananda) 1.3.1–4",
+      "edition": "Kaṭha Upaniṣad — tr. Swami Paramananda (1919)",
+      "kind": "translation",
+      "text": "There are two who enjoy the fruits of their good deeds in the world, having entered into the cave of the heart, seated (there) on the highest summit. The knowers of Brahman call them shadow and light. So also (they are called) by householders who perform five fire- sacrifices or three Nachiketa fire-sacrifices.\nMay we be able to learn that Nachiketa fire-sacrifice, which is a bridge for those who perform sacrifice. May we also know the One, who is the highest imperishable Brahman for those who desire to cross over to the other shore which is beyond fear.\nKnow the Atman (Self) as the lord of the chariot, and the body as the chariot. Know also the intellect to be the driver and mind the reins.\nThe senses are called the horses; the sense objects are the roads; when the Atman is united with body, senses and mind, then the wise call Him the enjoyer.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Kaṭha Upaniṣad (Paramananda) 2.1.1–5",
+      "edition": "Kaṭha Upaniṣad — tr. Swami Paramananda (1919)",
+      "kind": "translation",
+      "text": "The Self-existent created the senses out-going; for this reason man sees the external, but not the inner Atman (Self). Some wise man, however, desiring immortality, with eyes turned away (from the external) sees the Atman within.\nChildren (the ignorant) pursue external pleasures; (thus) they fall into the wide- spread snare of death. But the wise, knowing the nature of immortality, do not seek the permanent among fleeting things.\nThat by which one knows form, taste, smell, sound, touch and sense enjoyments, by That also one knows whatever remains (to be known). This verily is That (which thou hast asked to know).\nThat by which a mortal perceives, both in dream and in waking, by knowing that great all-pervading Atman the wise man grieves no more.\nHe who knows this Atman, the honey-eater (perceiver and enjoyer of objects), ever near, as the lord of the past and future, fears no more. This ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 1.3.1 ¶3",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "This primâ facie view is set aside by the Sûtra. That which is described as the abode of heaven, earth, &c. is none other than the highest Brahman, on account of a term which is 'its own,' i.e. which specially belongs to it. The clause we have in view is 'he is the bank of the Immortal.' This description applies to the highest Brahman only, which alone is, in all Upanishads, termed the cause of the attainment of Immortality; cp. e.g. 'Knowing him thus a man becomes immortal; there is no other path to go' (Sve. Up. III, 8). The term 'setu' is derived from si, which means to bind, and therefore means that which binds, i.e. makes one to attain immortality; or else it may be understood to mean that which leads towards immortality that lies beyond the ocean of samsâra, in the same way as a bank or bridge (setu) leads to the further side of a river.--Moreover the word 'Self (âtman) (which, in ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.10 ¶4",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "Nor can we admit the contention that the term 'ajâ' is meant to teach that Prakriti should metaphorically be viewed as a she-goat; for such a view would be altogether purposeless. Where--in the passage 'Know the Self to be him who drives in the chariot'--the body, and so on, are compared to a chariot, and so on, the object is to set forth the means of attaining Brahman; where the sun is compared to honey, the object is to illustrate the enjoyment of the Vasus and other gods; but what similar object could possibly be attained by directing us to view Prakriti as a goat? Such a metaphorical view would in fact be not merely useless; it would be downright irrational. Prakriti is a non-intelligent principle, the causal substance of the entire material Universe, and constituting the means for the experience of pleasure and pain, and for the final release, of all intelligent souls which are conn",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Vivekananda, Jñāna Yoga II 4 ¶1",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "We have seen that the analysis of the Sânkhyas stops with the duality of existence, Nature and souls. There are an infinite number of souls, which, being simple, cannot die, and must therefore be separate from Nature. Nature in itself changes and manifests all these phenomena, and the soul, according to the Sânkhyas is inactive. It is a simple by itself, and Nature works out all these phenomena for the liberation of the soul, and liberation consists in the soul discriminating that it is not Nature. At the same time we have seen that the Sânkhyas were bound to admit that every soul was omnipresent. Being a simple the soul cannot be limited, because all limitation comes either through time, space, or causation. The soul being entirely beyond these cannot have any limitation. To have limitation one must be in space, which means the body, and that which is body must be in Nature. If the soul",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Johnston, comment on the Yoga Sūtra 2.2 ¶1",
+      "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+      "kind": "commentary",
+      "text": "The aim of fervour, spiritual reading and obedience to the Master, is, to bring soulvision, and to wear away hindrances. Or, to use the phrase we have already adopted, the aim of these practices is, to help the spiritual man to open his eyes; to help him also to throw aside the veils and disguises, the enmeshing psychic nets which surround him, tying his hands, as it were, and bandaging his eyes. And this, as all teachers testify, is a long and arduous task, a steady up-hill fight, demanding fine courage and persistent toil. Fervour, the fire of the spiritual will, is, as we said, two-fold: it illumines, and so helps the spiritual man to see; and it also burns up the nets and meshes which ensnare the spiritual man. So with the other means, spiritual reading and obedience. Each, in its action, is two-fold, wearing away the psychical, and upbuilding the spiritual man.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Kaṭha Upaniṣad (Müller) 1.3.6–11",
+      "edition": "Kaṭha Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+      "kind": "translation",
+      "text": "But he who has understanding and whose mind is always firmly held, his senses are under control, like good horses of a charioteer.\nHe who has no understanding, who is unmindful and always impure, never reaches that place, but enters into the round of births.\nBut he who has understanding, who is mindful and always pure, reaches indeed that place; from whence he is not born again.\nBut he who has understanding for his charioteer, and who holds the reins of the mind, he reaches the end of his journey, and that is the highest place of Vishnu.\nBeyond the senses there are the objects, beyond the objects there is the mind, beyond the mind there is the intellect, the Great Self is beyond the intellect.\nBeyond the Great there is the Undeveloped, beyond the Undeveloped there is the Person (purusha). Beyond the Person there is nothing — this is the goal, the highest road.",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "D1": {
+      "type": "doctrine",
+      "title": "What is the relationship between the individual self (jīva/ātman) and Brahman/God?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [
+      "7 (quotation not in that source)"
+     ],
+     "quotes_checked": 4,
+     "quotes_unverified": [
+      "wearing away of hindrances"
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "2",
+      "8",
+      "2",
+      "7",
+      "3",
+      "1"
+     ]
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I'm reading the Katha Upanishad for the first time in translation. Can you explain what it says about the self (atman)? I'm especially confused by the chariot image and by why Yama tests Nachiketa so much before teaching him. Quote the key lines with references so I can find them.",
+    "assistant": "Welcome, seeker. It is a profound joy to see you embarking on the path of the *Upanishads*. The *Katha Upanishad* is one of the most luminous jewels of Vedic wisdom, serving as a bridge between the external world of action and the internal world of realization.\n\nSit with me for a moment. Let us look at these mysteries together, not just as intellectual puzzles, but as maps for your own soul's journey.\n\n### 1. The Chariot: The Anatomy of the Human Condition\nThe chariot allegory is perhaps the most beautiful metaphor in all of Sanskrit literature for the human experience. It describes how our lives are structured and where we often lose our way.\n\nIn this vision, the **Self (Atman)** is the rider, but the path to becoming the rider is often obscured by the vehicles we inhabit.\n\n*   **The Chariot:** The Physical Body.\n*   **The Horses:** The five senses (sight, sound, touch, taste, smell). They are powerful and pull us in many directions.\n*   **The Reins:** The Mind (*Manas*). The mind is what attempts to direct the senses.\n*   **The Charioteer:** The Intellect (*Buddhi*). This is the faculty of discernment.\n\n**The Lesson:** \nIf the horses (senses) run wild without the reins (mind), the chariot crashes. If the reins are held by a foolish charioteer (an undisciplined intellect), the chariot goes astray. To find the Atman, you must master the intellect so that it can govern the mind, which in turn directs the senses.\n\nThe goal is to realize that **you are not the horses, nor are you the chariot.** You are the Seer—the one who observes the journey.\n\n### 2. Why did Yama test Nachiketa so harshly?\nIt is natural to feel a sense of unease at Yama’s severity. Why would the God of Death be so demanding?\n\nIn the Vedic tradition, **Yama is the Guru of Dharma.** He represents the ultimate reality of transition. He tests Nachiketa because Nachiketa represents the \"perfect student\"—one who has reached the edge of human endurance.\n\n*   **The Refining Fire:** Just as gold must be put into the furnace to be purified of dross, the human ego must be stripped of its desires to reveal the Atman. Yama’s \"tests\" (the offers of wealth, pleasure, and power) were designed to show Nachiketa that *everything* in the material world is transient. \n*   **The Threshold of Death:** Nachiketa stood at the gates of death. To cross into the realm of ultimate knowledge, one must first \"die\" to the world of \"I want.\" Yama was testing whether Nachiketa’s hunger was for *objects* (which are temporary) or for *Truth* (which is eternal). \n\nWhen Nachiketa refused the pleasures, he proved he was ready to receive the secret of the *Atman*. Yama wasn't being cruel; he was ensuring that his student was strong enough to carry the weight of the Truth.\n\n### 3. Key Verses for your Reflection\nTo deepen your study, I invite you to meditate on these specific movements in the text (numbers may vary slightly by translation, but these are the core themes):\n\n**On the Mastery of the Senses (The Chariot):**\n> *\"As the chariot is guided by the charioteer, so is the body guided by the intellect. As the horses are guided by the reins, so are the senses guided by the mind.\"* \n— (Katha Upanishad 1.3.11)\n\n**On the Nature of the Self (Atman):**\n> *\"The Self is not born, nor does it die... It is not produced, nor is it destroyed. It is unborn, eternal, ever-existing, and primeval.\"*\n— (Katha Upanishad 1.3.15)\n\n**On the Goal of Knowledge:**\n> *\"He who knows the Self, the Truth, becomes free from all fears... He who knows the Self, the Truth, attains the highest goal.\"*\n— (Katha Upanishad",
+    "citations_displayed": [],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": null
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

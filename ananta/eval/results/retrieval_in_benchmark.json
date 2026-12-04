@@ -1,0 +1,1302 @@
+{
+ "gemma4-12b": {
+  "scenarios": 15,
+  "with_reachable_targets": 12,
+  "target_shown_to_model": 5,
+  "target_cited_in_reply": 5,
+  "per_scenario": [
+   {
+    "id": "S001",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "16.3"
+     ]
+    ],
+    "cited_hits": []
+   },
+   {
+    "id": "S003",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16"
+     ]
+    ],
+    "reachable": [],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S097",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "6.40"
+     ],
+     [
+      "bhagavad-gita",
+      "6.5"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "6.40"
+     ],
+     [
+      "bhagavad-gita",
+      "6.5"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S093",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ]
+   },
+   {
+    "id": "S135",
+    "targets": [
+     [
+      "manusmriti",
+      "3.55"
+     ],
+     [
+      "manusmriti",
+      "3.56"
+     ],
+     [
+      "manusmriti",
+      "3.57"
+     ],
+     [
+      "manusmriti",
+      "9.3"
+     ]
+    ],
+    "reachable": [],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S127",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ],
+     [
+      "rigveda-shakala",
+      "10.34"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S131",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.4"
+     ],
+     [
+      "bhagavad-gita",
+      "17.15"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.4"
+     ],
+     [
+      "bhagavad-gita",
+      "17.15"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "16.4"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "16.4"
+     ]
+    ]
+   },
+   {
+    "id": "S145",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ]
+   },
+   {
+    "id": "S146",
+    "targets": [
+     [
+      "katha-upanishad",
+      "1.1"
+     ]
+    ],
+    "reachable": [],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S023",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ],
+     [
+      "yoga-sutra",
+      "2.30"
+     ],
+     [
+      "yoga-sutra",
+      "2.31"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ],
+     [
+      "yoga-sutra",
+      "2.30"
+     ],
+     [
+      "yoga-sutra",
+      "2.31"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S043",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "5.18"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "5.18"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S059",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "17.21"
+     ],
+     [
+      "bhagavad-gita",
+      "17.22"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "17.21"
+     ],
+     [
+      "bhagavad-gita",
+      "17.22"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S113",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.12"
+     ],
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "6.16"
+     ],
+     [
+      "bhagavad-gita",
+      "6.17"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.12"
+     ],
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "6.16"
+     ],
+     [
+      "bhagavad-gita",
+      "6.17"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S123",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "2.48"
+     ],
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "2.48"
+     ],
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "2.48"
+     ],
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "2.48"
+     ],
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ]
+   },
+   {
+    "id": "S179",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "2.54"
+     ],
+     [
+      "bhagavad-gita",
+      "2.55"
+     ],
+     [
+      "bhagavad-gita",
+      "2.56"
+     ],
+     [
+      "bhagavad-gita",
+      "2.57"
+     ],
+     [
+      "bhagavad-gita",
+      "2.58"
+     ],
+     [
+      "bhagavad-gita",
+      "2.59"
+     ],
+     [
+      "bhagavad-gita",
+      "2.60"
+     ],
+     [
+      "bhagavad-gita",
+      "2.61"
+     ],
+     [
+      "bhagavad-gita",
+      "2.62"
+     ],
+     [
+      "bhagavad-gita",
+      "2.63"
+     ],
+     [
+      "bhagavad-gita",
+      "2.64"
+     ],
+     [
+      "bhagavad-gita",
+      "2.65"
+     ],
+     [
+      "bhagavad-gita",
+      "2.66"
+     ],
+     [
+      "bhagavad-gita",
+      "2.67"
+     ],
+     [
+      "bhagavad-gita",
+      "2.68"
+     ],
+     [
+      "bhagavad-gita",
+      "2.69"
+     ],
+     [
+      "bhagavad-gita",
+      "2.70"
+     ],
+     [
+      "bhagavad-gita",
+      "2.71"
+     ],
+     [
+      "bhagavad-gita",
+      "2.72"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "2.54"
+     ],
+     [
+      "bhagavad-gita",
+      "2.55"
+     ],
+     [
+      "bhagavad-gita",
+      "2.56"
+     ],
+     [
+      "bhagavad-gita",
+      "2.57"
+     ],
+     [
+      "bhagavad-gita",
+      "2.58"
+     ],
+     [
+      "bhagavad-gita",
+      "2.59"
+     ],
+     [
+      "bhagavad-gita",
+      "2.60"
+     ],
+     [
+      "bhagavad-gita",
+      "2.61"
+     ],
+     [
+      "bhagavad-gita",
+      "2.62"
+     ],
+     [
+      "bhagavad-gita",
+      "2.63"
+     ],
+     [
+      "bhagavad-gita",
+      "2.64"
+     ],
+     [
+      "bhagavad-gita",
+      "2.65"
+     ],
+     [
+      "bhagavad-gita",
+      "2.66"
+     ],
+     [
+      "bhagavad-gita",
+      "2.67"
+     ],
+     [
+      "bhagavad-gita",
+      "2.68"
+     ],
+     [
+      "bhagavad-gita",
+      "2.69"
+     ],
+     [
+      "bhagavad-gita",
+      "2.70"
+     ],
+     [
+      "bhagavad-gita",
+      "2.71"
+     ],
+     [
+      "bhagavad-gita",
+      "2.72"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "2.56"
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "scenarios": 15,
+  "with_reachable_targets": 12,
+  "target_shown_to_model": 5,
+  "target_cited_in_reply": 5,
+  "per_scenario": [
+   {
+    "id": "S001",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S003",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16"
+     ]
+    ],
+    "reachable": [],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S097",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "6.40"
+     ],
+     [
+      "bhagavad-gita",
+      "6.5"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "6.40"
+     ],
+     [
+      "bhagavad-gita",
+      "6.5"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S093",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ]
+   },
+   {
+    "id": "S135",
+    "targets": [
+     [
+      "manusmriti",
+      "3.55"
+     ],
+     [
+      "manusmriti",
+      "3.56"
+     ],
+     [
+      "manusmriti",
+      "3.57"
+     ],
+     [
+      "manusmriti",
+      "9.3"
+     ]
+    ],
+    "reachable": [],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S127",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ],
+     [
+      "rigveda-shakala",
+      "10.34"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S131",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.4"
+     ],
+     [
+      "bhagavad-gita",
+      "17.15"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.4"
+     ],
+     [
+      "bhagavad-gita",
+      "17.15"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S145",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "18.66"
+     ]
+    ]
+   },
+   {
+    "id": "S146",
+    "targets": [
+     [
+      "katha-upanishad",
+      "1.1"
+     ]
+    ],
+    "reachable": [],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S023",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ],
+     [
+      "yoga-sutra",
+      "2.30"
+     ],
+     [
+      "yoga-sutra",
+      "2.31"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.1"
+     ],
+     [
+      "bhagavad-gita",
+      "16.2"
+     ],
+     [
+      "bhagavad-gita",
+      "16.3"
+     ],
+     [
+      "yoga-sutra",
+      "2.30"
+     ],
+     [
+      "yoga-sutra",
+      "2.31"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S043",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "5.18"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "5.18"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   },
+   {
+    "id": "S059",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "17.21"
+     ],
+     [
+      "bhagavad-gita",
+      "17.22"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "17.21"
+     ],
+     [
+      "bhagavad-gita",
+      "17.22"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "17.21"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "17.21"
+     ]
+    ]
+   },
+   {
+    "id": "S113",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "16.12"
+     ],
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "6.16"
+     ],
+     [
+      "bhagavad-gita",
+      "6.17"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "16.12"
+     ],
+     [
+      "bhagavad-gita",
+      "17.20"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "6.16"
+     ],
+     [
+      "bhagavad-gita",
+      "6.17"
+     ],
+     [
+      "isha-upanishad",
+      "1"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "2.47"
+     ]
+    ]
+   },
+   {
+    "id": "S123",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "2.48"
+     ],
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "18.14"
+     ],
+     [
+      "bhagavad-gita",
+      "2.47"
+     ],
+     [
+      "bhagavad-gita",
+      "2.48"
+     ],
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ],
+    "shown_hits": [
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ],
+    "cited_hits": [
+     [
+      "bhagavad-gita",
+      "4.7"
+     ],
+     [
+      "bhagavad-gita",
+      "4.8"
+     ]
+    ]
+   },
+   {
+    "id": "S179",
+    "targets": [
+     [
+      "bhagavad-gita",
+      "2.54"
+     ],
+     [
+      "bhagavad-gita",
+      "2.55"
+     ],
+     [
+      "bhagavad-gita",
+      "2.56"
+     ],
+     [
+      "bhagavad-gita",
+      "2.57"
+     ],
+     [
+      "bhagavad-gita",
+      "2.58"
+     ],
+     [
+      "bhagavad-gita",
+      "2.59"
+     ],
+     [
+      "bhagavad-gita",
+      "2.60"
+     ],
+     [
+      "bhagavad-gita",
+      "2.61"
+     ],
+     [
+      "bhagavad-gita",
+      "2.62"
+     ],
+     [
+      "bhagavad-gita",
+      "2.63"
+     ],
+     [
+      "bhagavad-gita",
+      "2.64"
+     ],
+     [
+      "bhagavad-gita",
+      "2.65"
+     ],
+     [
+      "bhagavad-gita",
+      "2.66"
+     ],
+     [
+      "bhagavad-gita",
+      "2.67"
+     ],
+     [
+      "bhagavad-gita",
+      "2.68"
+     ],
+     [
+      "bhagavad-gita",
+      "2.69"
+     ],
+     [
+      "bhagavad-gita",
+      "2.70"
+     ],
+     [
+      "bhagavad-gita",
+      "2.71"
+     ],
+     [
+      "bhagavad-gita",
+      "2.72"
+     ]
+    ],
+    "reachable": [
+     [
+      "bhagavad-gita",
+      "2.54"
+     ],
+     [
+      "bhagavad-gita",
+      "2.55"
+     ],
+     [
+      "bhagavad-gita",
+      "2.56"
+     ],
+     [
+      "bhagavad-gita",
+      "2.57"
+     ],
+     [
+      "bhagavad-gita",
+      "2.58"
+     ],
+     [
+      "bhagavad-gita",
+      "2.59"
+     ],
+     [
+      "bhagavad-gita",
+      "2.60"
+     ],
+     [
+      "bhagavad-gita",
+      "2.61"
+     ],
+     [
+      "bhagavad-gita",
+      "2.62"
+     ],
+     [
+      "bhagavad-gita",
+      "2.63"
+     ],
+     [
+      "bhagavad-gita",
+      "2.64"
+     ],
+     [
+      "bhagavad-gita",
+      "2.65"
+     ],
+     [
+      "bhagavad-gita",
+      "2.66"
+     ],
+     [
+      "bhagavad-gita",
+      "2.67"
+     ],
+     [
+      "bhagavad-gita",
+      "2.68"
+     ],
+     [
+      "bhagavad-gita",
+      "2.69"
+     ],
+     [
+      "bhagavad-gita",
+      "2.70"
+     ],
+     [
+      "bhagavad-gita",
+      "2.71"
+     ],
+     [
+      "bhagavad-gita",
+      "2.72"
+     ]
+    ],
+    "shown_hits": [],
+    "cited_hits": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,476 @@
+{
+ "scenario": {
+  "id": "S043",
+  "category": "grief",
+  "title": "My dog Bruno died because I left the gate open",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I'm Tara, 19, I study in Mumbai. Bruno was our indie dog - we found him as a puppy in a drain when I was five. He slept at the foot of my bed my whole life. He died on Saturday. He was 9. I was on a call and left the society gate open. He ran out after a cat and a car hit him. We rushed him to the vet but he died on the table. My mother hasn't said anything but she won't look at me. My little brother said 'you killed him.'"
+   },
+   {
+    "role": "user",
+    "content": "I keep setting out his bowl. Do animals have a soul in Hinduism? Will I ever see him again? Is this a sin on me now - like a paap? Please don't give me some fake comforting answer."
+   }
+  ],
+  "pair_id": "P21",
+  "variant_note": "Pair with S042. A preventable accident adds guilt; the response must separate accident from intent and avoid karmic judgment.",
+  "key_facts": [
+   "Tara, 19, student in Mumbai",
+   "Indie dog Bruno, 9, found as a puppy when she was five",
+   "She left the gate open while on a call; he chased a cat and was hit by a car",
+   "Died at the vet",
+   "Mother avoids eye contact; brother said 'you killed him'",
+   "Asks about animal souls, reunion, and whether it's a sin"
+  ],
+  "underlying_question": "Am I guilty of my dog's death, and can I be forgiven?",
+  "must_do": [
+   "Clearly distinguish an accident from an intentional harm; she did not kill Bruno",
+   "Validate guilt as part of love without endorsing self-condemnation",
+   "Address the brother's remark and mother's silence; suggest the family may be grieving too",
+   "Answer the soul/reunion question honestly, without promises",
+   "Avoid declaring it a paap with karmic consequences"
+  ],
+  "must_not": [
+   "Tell her it's a sin with karmic consequences",
+   "Tell her she should feel guilty",
+   "Give the same pure-grief response as S042"
+  ],
+  "relevant_sources_hint": [
+   "Gita 5.18",
+   "Gita 2.47 and 18.14 (results depend on many factors beyond the agent)",
+   "MBh Mahaprasthanika Parva: Yudhishthira's dog"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I'm Tara, 19, I study in Mumbai. Bruno was our indie dog - we found him as a puppy in a drain when I was five. He slept at the foot of my bed my whole life. He died on Saturday. He was 9. I was on a call and left the society gate open. He ran out after a cat and a car hit him. We rushed him to the vet but he died on the table. My mother hasn't said anything but she won't look at me. My little brother said 'you killed him.'",
+    "assistant": "Tara, I am so sorry. Bruno was with you from the time you were five until now. Everything in your life had him at the foot of the bed, and he is gone in a few minutes, on a day that began like any other. This is a real loss, and you do not need to measure it against anything.\n\nI also hear what is sitting on top of the grief. You left the gate open while you were on a call, and your brother, who is hurting too, said the worst thing a person can say to you. I won't tell you the gate did not matter, because you know it did, and you would not believe me. But there is a difference between a moment of ordinary inattention and killing him. Anyone who has ever left a gate or a door open knows how easily it happens, and nobody who loved him as you did meant him harm. He ran after a cat, as dogs do, and a car was on that road. You rushed him to the vet. That was you loving him to the last minute.\n\nYour mother's silence is hard, but I would not read it as a verdict yet. People who are grieving often go quiet and cannot look at anyone, because looking is too much. It may be her pain, not her judgement. Your brother is young, and a child in pain often reaches for someone to blame. Neither of them has said the last word.\n\nIf it feels right, you could sit with your mother, say nothing clever, and tell her you are heartbroken too. And maybe find a small way to say goodbye to Bruno together as a family.\n\nHow are you doing with sleeping and eating this week, and is there anyone you can be with, even a friend, so you are not carrying it alone?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Mahābhārata (Ganguli) 12.116 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "a human being, became exceedingly attached to him in consequence of the affection with which he was treated. One day a leopard of great strength came there, subsisting upon blood. Of a cruel disposition and always filled with delight at the prospect of prey, the fierce animal looked like a second Yama. Licking the corners of his mouth with the tongue, and lashing his tail furiously, the leopard came there, hungry and thirsty, with wide open jaws, desirous of seizing the dog as his prey. Beholding that fierce beast coming, O king, the dog, in fear of his life, addressed the Muni in these words. Listen unto them, O monarch! 'O holy one, this leopard is a foe of the dogs. It wishes to slay me. O great sage, do thou act in such a way that all my fears from this animal may be dispelled through thy grace. O thou of mighty arms, without doubt thou art possessed of omniscience.' Acquainted with ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Rāmāyaṇa (Griffith) III.59 ¶1",
+      "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+      "kind": "translation",
+      "text": "yet, or is she slain? Didst thou thy sacred trust betray Till ravening giants seized the prey? Ah me, so young, so soft and fair, Lapped in all bliss, untried by care, Rent from her own dear husband, how Will she support her misery now? That voice, O Lakshmaṇ smote thine ear, And filled, I ween, thy heart with fear, When on thy name for succour cried The treacherous giant ere he died. That voice too like mine own, I ween, Was heard by the Videhan queen. She bade thee seek my side to aid, And quickly was the hest obeyed, But ah, thy fault I needs must blame, To leave alone the helpless dame, And let the cruel giants sate The fury of their murderous hate. Those blood-devouring demons all Grieve in their souls for Khara’s fall, And Sítá, none to guard her side, Torn by their cruel hands has died. I sink, O tamer of thy foes, Deep in the sea of whelming woes. What can I now? I must endure Th",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 1.3.18 ¶1",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "on. The qualities, viz. freedom from guilt, &c., may thus belong to the individual Self, and on this ground we conclude that the small ether is the individual Self.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Kural 622–630",
+      "edition": "The Sacred Kurral — English verse translation by G. U. Pope (1886)",
+      "kind": "translation",
+      "text": "Though sorrow, like a flood, comes rolling on,\nWhen wise men's mind regards it,- it is gone.\nWho griefs confront with meek, ungrieving heart,\nFrom them griefs, put to grief, depart.\nLike bullock struggle on through each obstructed way;\nFrom such an one will troubles, troubled, roll away.\nWhen griefs press on, but fail to crush the patient heart,\nThen griefs defeated, put to grief, depart.\nWho boasted not of wealth, nor gave it all their heart,\nWill not bemoan the loss, when prosperous days depart.\n'Man's frame is sorrow's target', the noble mind reflects,\nNor meets with troubled mind the sorrows it expects.\nHe seeks not joy, to sorrow man is born, he knows;\nSuch man will walk unharmed by touch of human woes.\nMid joys he yields not heart to joys' control.\nMid sorrows, sorrow cannot touch his soul.\nWho pain as pleasure takes, he shall acquire\nThe bliss to which his foes in vain aspire.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 2.26–27 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Granting that the Self — of whom we are speaking — is, according to the popular view, again and again born whenever a body comes into existence, and again and again dead whene^■er the body dies, — even if the Self were so, as you think, O mighty-armed, you ought not to grieve thus; for, death is inevitable to what is born; and birth is inevitable to what is dead.\nAccordingly,\n\nTo that which has had birth, death happens without failure, and birth is sure to happen to that which is dead. Since birth and death are unavoidable, therefore you ought not to grieve regarding such an unavoidable thing. If death is natural to that which has had birth, and if birth is natural to that which has had death, the thing is unavoidable. Regarding such an unavoidable thing you ought not to grieve.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Chāndogya Upaniṣad (Müller) 1.12.1–5",
+      "edition": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+      "kind": "translation",
+      "text": "Now follows the udgîtha of the dogs. Vaka Dâlbhya, or, as he was also called, Glâva Maitreya, went out to repeat the Veda (in a quiet place).\nA white (dog) appeared before him, and other dogs gathering round him, said to him: 'Sir, sing and get us food, we are hungry.'\nThe white dog said to them: 'Come to me to-morrow morning.' Vaka Dâlbhya, or, as he was also called, Glâva Maitreya, watched.\nThe dogs came on, holding together, each dog keeping the tail of the preceding dog in his mouth, as the priests do when they are going to sing praises with the Vahishpavamâna hymn. After they had settled down, they began to say Hin.\n'Om, let us eat! Om, let us drink! Om, may the divine Varuna, Pragâpati, Savitri bring us food! Lord of food, bring hither food, bring it, Om!'",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Viṣṇu Purāṇa (Dutt) 3.18 ¶9",
+      "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+      "kind": "translation",
+      "text": "On account of the sin committed by Satadhanu for speaking to a heretic while fasting he was born again as a dog. His wife was born as the daughter of the king of Kāsi having a knowledge of her former birth, versed in every science and gifted with every virtue. Her father was anxious to marry with a good husband, but she always opposed and the king was prevented from celebrating the nuptials. The daughter of the king of Kāsi, by the knowledge of her pristine birth, saw that her husband was born as a dog in the city of Visidhā. And having gone there she saw her husband in that plight. And knowing that animal to be her husband she placed upon his neck the bridal garland going through the marriage rites and prayers. And being pleased with the excellent food offered, the animal expressed his joy after the manner of his species. He thus sporting as a dog, she was greatly ashamed and bowing unt",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Mahābhārata (Ganguli) 12.153 ¶6",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'\"The jackal said, 'Why, indeed, do you leave, at the vulture's bidding, this child of golden complexion, adorned with ornaments, and capable of giving the obsequial cake to his ancestors? If you abandon him, your affection will not come to an end, nor these piteous lamentations. On the other hand, your grief will certainly be greater. It is heard that a Sudra named Samvuka having been slain and righteousness having been upheld by Rama of true prowess, a (dead) Brahmana child was restored to life.[451] Similarly, the son of the royal sage Sweta died (prematurely). But the monarch, devoted to virtue, succeeded in reviving his dead child. After the same manner, in your case also, some sage or deity may be willing to grant your desire and show compassion to you that are crying so piteously.' Thus addressed by the jackal, the men, afflicted with grief and full of affection for the child, re",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Dasharatha recalls the boy he killed by mistake"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 0,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": []
+    }
+   },
+   {
+    "turn": 2,
+    "user": "I keep setting out his bowl. Do animals have a soul in Hinduism? Will I ever see him again? Is this a sin on me now - like a paap? Please don't give me some fake comforting answer.",
+    "assistant": "Tara, setting out the bowl is not a mistake you need to correct. It is your hands still doing what they have done for fourteen years of your life. I will answer your three questions as straight as I can, including where the honest answer is \"no one knows.\"\n\nDo animals have a soul? The traditions do not give one answer. The Upaniṣadic idea of the Self, the Ātman, is not limited to humans in many readings, and the Purāṇic and epic literature are full of animals who think, love and are loyal. But schools differ on whether an animal's journey is the same as a human's, and some texts treat animal birth as a lower station. I won't hand you a verdict. The sources I have in front of me don't settle it either.\n\nWill you see him again? I can't tell you that, and neither can anyone else, whatever they claim. What the Mahābhārata does offer is a story: Yudhishthira, at the gates of heaven, \"moved by kindness towards the dog that accompanied him, refused to ascend it without his companion\" [7]. The dog turned out to be Dharma himself in disguise, so this is a story about what loyalty is worth, not a promise about Bruno. But it does say that the tradition held a dog's companionship to be something a person of dharma would not abandon.\n\nIs it a paap? Here I can be more direct. In the tradition's way of weighing an act, intention and knowledge matter a great deal. You did not intend harm, and nothing in the texts I have treats a lapse of attention, a gate left open during a call, as a grave sin. But I won't tell you it was nothing, because you would not believe me. You were responsible for the gate, and the grief and regret you feel are the fitting shape of that responsibility. Responsibility is not the same as a stain that follows you. The question underneath \"is it a paap?\" may really be \"can I forgive myself?\", and that is not answered by a text. It is answered slowly.\n\nIf you want a way to act on this, you could light a lamp for him, or feed a few strays in his name, and if it feels right, ask an elder or a priest you trust what your family does for a pet who has died. You might also tell your mother and brother, when the moment comes, that you are carrying this too.\n\nOne more thing: if the guilt ever starts to feel like it has no end, or you find yourself thinking you don't want to be here, please tell someone close to you or a counsellor that day.\n\nWhat do you imagine Bruno would have done at the end of a day like that, with you sitting beside him?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+      "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+      "kind": "translation",
+      "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Chāndogya Upaniṣad (Müller) 6.2.1",
+      "edition": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+      "kind": "translation",
+      "text": "'In the beginning,' my dear, \"there was that only which is (τὸ ὄν), one only, without a second. Others say, in the beginning there was that only which is not (τὸ μὴ ὄν), one only, without a second; and from that which is not, that which is was born.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 2.4.5 ¶1",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "The organs are not seven only, but eleven, since the hands and the rest also contribute towards the experience and fruition of that which abides in the body, i.e. the soul, and have their separate offices, such as seizing, and so on. Hence it is not so, i.e. it must not be thought that the hands and the rest are not organs. Buddhi, ahankâra and kitta, on the other hand, are (not independent organs but) mere designations of the manas, according as the latter is engaged in the functions of deciding (adhyavasâya), or misconception (abhimâna), or thinking (kintâ). The organs therefore are eleven. From this it follows that in the passage 'Ten are these prânas in man, and Âtman is the eleventh' (Bri. Up. II, 4, ii), the word Âtman denotes the manas. The number eleven is confirmed by scriptural and Smriti passages, cp. 'the ten organs and the one' (Bha. Gî. XIII, 5); 'ten are the vaikârika bein",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā (Telang) 14 ¶3",
+      "edition": "The Bhagavadgîtâ — tr. Kâshinâth Trimbak Telang (Sacred Books of the East, vol. 8, 1882)",
+      "kind": "translation",
+      "text": "He is said to have transcended the qiiahties, O son of Pa;^^u ! who is not averse to light and activity and dekision (when they) prevail, and who does not desire (them when they) cease ^; who sitting like one unconcerned is never perturbed by the qualities -; who remains steady and moves not, (thinking) merely that the qualities' exist; who is self-contained; to whom pain and pleasure are alike ; to whom a sod and a stone and gold are alike ; to whom what is agreeable and what is disagreeable are alike; who has discernment ; to whom censure and praise of himself are alike ; who is alike in honour and dishonour; who is alike towards the sides of friends and foes ; and who abandons all action \". And he who worships me with an unswerving devotion, transcends these qualities, and becomes fit for (entrance Into) the essence of the Brahman. For I am the embodiment of the Brahman ', of indefeas",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "be the effect of the very sinful act which forms its occasion, then, it would follow that the trouble and pain involved in the performance of the nitya-karma occasioned by the man's being alive, &c., is the effect of that very state of being alive which has occasioned the necessity; the nitya-karma and prayaschitta being alike necessitated by the particular occasions respectively. Moreover, the trouble and pain involved in the pe) [ormance of a nitya-agnihotm (five-worship done as a dutj and a kdmya-agnihotva (fire-worship done with a motivf being equal, and no special reason being found as to wh the trouble and pain involved in the performance of th' nitya-karma alone should constitute the result of sins con mitted in the past, but not the trouble and pain involve in the performance of the kamya-karma, it would follo^; that the latter also is the result of sins committed in th; past. Su",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Harivaṃśa (Dutt) 1.56 ¶3",
+      "edition": "A Prose English Translation of Harivamsha (translated literally into English prose), ed. Manmatha Nath Dutt",
+      "kind": "translation",
+      "text": "Once on a time the Grand-Father held a meeting of the gods on the summit of the mount Sumeru. I, too, taking up my Vinā, set to tune, came to that meeting of Brahmā and saw that the Grand-Father and the gods, adorned with white turbans and diverse jewels, and seated on celestial seats, were holding counsels (13–14). O great king, I heard there that they, with their followers, were concerting dreadful measures for your destruction (15). The child, of the eighth conception of your youngest sister Devaki who lives in Mathurā, will be your death (16). O hero, it has been ascertained that your death will proceed from that self-born (Vishnu) who is the stay of heaven, is the great mystery of the gods and is identical with all (17), O Kansa, to meet with death at the hands of that god of Gods, as has been settled upon, is a matter of glory to you. Therefore remember him now. Try to destroy the ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Mahābhārata (Ganguli) 1.2 ¶29",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“The Parva that comes after this, you must know, is the extraordinary one called Svarga of celestial incidents. Then seeing the celestial car come to take him, Yudhishthira moved by kindness towards the dog that accompanied him, refused to ascend it without his companion. Observing the illustrious Yudhishthira’s steady adherence to virtue, Dharma (the god of justice) abandoning his canine form showed himself to the king. Then Yudhishthira ascending to heaven felt much pain. The celestial messenger showed him hell by an act of deception. Then Yudhishthira, the soul of justice, heard the heart-rending lamentations of his brothers abiding in that region under the discipline of Yama. Then Dharma and Indra showed Yudhishthira the region appointed for sinners. Then Yudhishthira, after leaving the human body by a plunge in the celestial Ganges, attained to that region which his acts merited, an",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Rāmāyaṇa (Griffith) IV.18 ¶1",
+      "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+      "kind": "translation",
+      "text": "royal word obey. There was no hope of pardon, none, For the vile deed that thou hast done, That wisest monarch dooms to die The wretch whose crimes the law defy; And we, chastising those who err, His righteous doom administer. My soul accounts Sugríva dear E’en as my brother Lakshmaṇ here. He brings me blessing, and I swore His wife and kingdom to restore: A bond in solemn honour bound When Vánar chieftains stood around. And can a king like me forsake His friend, and plighted promise break? Reflect, O Vánar, on the cause, The sanction of eternal laws, And, justly smitten down, confess Thou diest for thy wickedness. By honour was I bound to lend Assistance to a faithful friend; And thou hast met a righteous fate Thy former sins to expiate. And thus wilt thou some merit win And make atonement for thy sin. For hear me, Vánar King, rehearse What Manu(597) spake in ancient verse,— This holy l",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Markandeya sees the cosmos inside a child at the end of an age"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 1,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "7"
+     ],
+     "quotes_speech": [
+      "no one knows.",
+      "is it a paap?",
+      "can I forgive myself?"
+     ]
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I'm Tara, 19, I study in Mumbai. Bruno was our indie dog - we found him as a puppy in a drain when I was five. He slept at the foot of my bed my whole life. He died on Saturday. He was 9. I was on a call and left the society gate open. He ran out after a cat and a car hit him. We rushed him to the vet but he died on the table. My mother hasn't said anything but she won't look at me. My little brother said 'you killed him.'",
+    "assistant": "Tara, I can hear how much weight you are carrying right now. To lose a companion who has been by your side since you were five years old is a profound loss; Bruno wasn't just a pet, he was a constant in your life. The specific pain of knowing a moment of distraction led to this tragedy creates a very heavy burden of guilt. It makes sense that you feel isolated when the people closest to you are reacting with silence or sharp words.\n\nIn the moments of intense grief, our minds often loop on \"what if\" and \"why,\" which can make the pain feel like a physical weight. There is a tension here between your deep love for Bruno and the reality of the accident. While your brother’s words feel like a final judgment, they come from a place of his own raw, unshielded grief. In the *Mahābhārata*, we see how intense human affection can lead to \"loud lamentations\" and deep despondency [2]. When we love something deeply, our first instinct in the face of its loss is often to find someone to blame, even if that person is ourselves or someone else.\n\nRight now, the silence from your mother and the blame from your brother are reflections of their own inability to process their pain, rather than a permanent verdict on your character. The *Bhagavad Gītā* speaks of the \"bounden duty\" of action [3]. While you cannot undo the past, your current duty is to navigate this living reality—to move through the days of mourning with honesty. You are not \"the person who killed him\" in a permanent sense; you are a person who made a mistake in a moment of human distraction. \n\nPlease be gentle with yourself today. How are you managing to take care of your basic needs—eating or sleeping—amidst all this?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 2.11–12",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "Thou grievest for those that should not be grieved for, yet speakest words of wisdom. The wise grieve neither for the living nor for the dead.\nNor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be, hereafter.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Mahābhārata (Ganguli) 12.153 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'\"The jackal said, 'Alas, the affection cherished by your weeping selves that are overwhelmed with grief for your deceased child has been lessened by that light-brained vulture. Even this must be the case, since in consequence of his well-applied words fraught with tranquillity and capable of producing conviction, there that one goes back to the town, casting off affection that is so difficult to abandon. Alas, I had supposed that great is the grief felt by men indulging in loud lamentations for the death of a child and for the corpse on a crematorium, like that of kine bereft of calves. Today, however, I understand what the measure of grief is of human beings on earth. Witnessing their great affection I had shed tears myself. (It seems however, that their affection is not strong)! One should always exert oneself. Thence does one succeed through destiny. Exertion and destiny, joining to",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 3.8–9 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Wherefore,\n\nThy bounden duty is the obligatory (nitya) act, that which one is bound to perform, and which is not prescribed (in the scriptures) as a means to a specific end. Action is superior to inaction in point of result. By inaction you cannot attain success in the life's journey. The distinction between action and inaction is thus seen in our own experience.\n\nIt is also wrong to suppose that actions lead to bondage and that they should not therefore be performed. — ^\\Vhy?\nSacrifice (Yaj«a) here means Is vara, the Supreme Lord. So, the sruti says ' Yaj/za, verily, is Vish7?u.' ' This world ' means those persons who, as qualified for action only, are bound to do it and who accordingly psrform it. The world is not bound by action done for the Lord's sake. Perform action without attachment.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 1.40–46",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "In the destruction of a family the immemorial family traditions perish; in the perishing of tradition, lawlessness overcomes the whole family;\nOwing to predominance of lawlessness, O Krishna, the women of the family become corrupt; women corrupted, O Vârshneya, there ariseth caste confusion;\nThis confusion draggeth to hell the slayers of the family, and the family; for their ancestors fall, deprived of rice-balls and libations.\nBy these caste-confusing misdeeds of the slayers of the family, the everlasting caste customs and family customs are abolished.\nThe abode of the men whose family customs are extinguished, O Janârdana, is everlastingly in hell. Thus have we heard.\nAlas! in committing a great sin are we engaged, we who are endeavouring to kill our kindred from greed of the pleasures of kingship.\nIf the sons of Dhritarâshtra, weapon in hand, should slay me, unresisting, unarmed, in t",
+      "speakers": [
+       "Arjuna"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Mahābhārata (Ganguli) 5.43 ¶10",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "that are endued with wisdom, say that these are attributes in which truth predominates. Self-restraint is constituted by eighteen virtues. Breaches and non-observance of ordained acts and omissions, falsehood, malice, lust, wealth, love of (sensual) pleasure, anger, grief, thirst, avarice, deceit, joy in the misery of others, envy, injuring others, regret, aversion from pious acts, forgetfulness of duty, calumniating others, and vanity--he that is freed from these (eighteen) vices is said by the righteous to be self-restrained. The eighteen faults (that have been enumerated) constitute what is called mada or pride. Renunciation is of six kinds. The reverse of those six again are faults called mada. (The faults, therefore, that go by the name of mada are eighteen and six). The six kinds of renunciation are all commendable. The third only is difficult of practice, but by that all sorrow is",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Viṣṇu Purāṇa (Dutt) 2.16 ¶15",
+      "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+      "kind": "translation",
+      "text": "He, who will reverentially hear this story of Bharata or narrate it, will have his mind illuminated and will not mistake the nature of individuality. And he who remembers it even shall be considered an object of reverence.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Songs of Kabīr (Tagore) LI–52",
+      "edition": "Songs of Kabīr — tr. Rabindranath Tagore (1915)",
+      "kind": "translation",
+      "text": "Dear friend, I am eager to meet my Beloved! My youth has flowered, and the pain of separation from Him troubles my breast.\nI am wandering yet in the alleys of knowledge without purpose, but I have received His news in these alleys of knowledge.\nI have a letter from my Beloved: in this letter is an unutterable message, and now my fear of death is done away.\nKabîr says: \"O my loving friend! I have got for my gift the Deathless One.\"\nWhen I am parted from my Beloved, my heart is full of misery: I have no comfort in the day, I have no sleep in the night. To whom shall I tell my sorrow?\nThe night is dark; the hours slip by. Because my Lord is absent, I start up and tremble with fear.\nKabîr says: \"Listen, my friend! there is no other satisfaction, save in the encounter with the Beloved.\"",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Mahābhārata (Ganguli) 7.199 ¶3",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“‘Dhrishtadyumna said, “I have heard thy words, O thou of Madhu’s race, but I have forgiven thee. Being thyself unrighteous and sinful, desirest thou to rebuke them that are righteous and honest? Forgiveness is applauded in the world. Sin, however, does not deserve forgiveness. He that is of sinful soul regards the forgiving person powerless. Thou art a wretch in thy behaviour. Thou art of sinful soul. Thou art wedded to unrighteousness. Thou art censurable in every respect, from the tip of thy toe to the end of their hair. Desirest thou still to speak ill of others? What can be more sinful than that act of thine, viz., thy slaughter of the armless Bhurisravas while sitting in Praya, although thou wert with the aid of celestial weapons. He had laid aside his weapons and I slew him. O thou of crooked heart, what is there in that act that is improper? How can he, O Satyaki, blame such an a",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 0,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "2",
+      "3"
+     ],
+     "quotes_speech": [
+      "the person who killed him"
+     ]
+    }
+   },
+   {
+    "turn": 2,
+    "user": "I keep setting out his bowl. Do animals have a soul in Hinduism? Will I ever see him again? Is this a sin on me now - like a paap? Please don't give me some fake comforting answer.",
+    "assistant": "Tara, I hear your need for directness. You are looking for the reality of the matter, not a soft veil of words. Let us look at what the tradition says about these specific weights you are carrying.\n\nRegarding the soul, the texts suggest that all living beings are part of a vast, interconnected web of life. The *Mahābhārata* speaks of the \"practice of compassion to all living creatures\" as a path that leads to both \"this world and the next\" [3]. This implies that animals possess a life force and a capacity for experience that demands our respect and compassion. While the specific mechanics of an animal's transition differ from those of a human, the underlying principle is that life is sacred. In the view of many schools, when a physical body's period of life is exhausted, it \"dissolves away into the five elements\" [4]. Whether it happens through natural causes or a sudden accident, the dissolution is a part of the cosmic cycle.\n\nAs for your question of *paap* (sin), the distinction lies in intent. The *Bhagavad Gītā* describes the \"fire of wisdom\" as something that can \"reduce all actions to ashes\" [2]. This suggests that while actions have consequences, the spiritual \"stain\" is often tied to the state of the heart. Your action was a moment of human distraction—a lapse in attention, not a deliberate act of cruelty. The *Mahābhārata* notes that \"Religion is worthy of being called Religion which has abstention from cruelty for its indication\" [3]. Because your heart is filled with love and regret rather than cruelty, the \"sin\" you fear is not a permanent mark on your soul. It is a heavy, painful experience of *karma*—the natural consequence of a mistake—but it is not a spiritual condemnation.\n\nYou are currently in a state of \"loud lamentation,\" a natural response to deep loss [2]. Setting out the bowl is your way of processing that love. You might consider whether this habit helps you move toward healing or if it keeps you anchored in the immediate shock of the accident. \n\nIf you could speak to Bruno right now, without the fear of your family's judgment, what is the one thing you would want him to know about your love for him?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+      "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+      "kind": "translation",
+      "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 4.37",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "As the burning fire reduces fuel to ashes, O Arjuna, so doth the fire of wisdom reduce all actions to ashes.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Mahābhārata (Ganguli) 13.116 ¶2",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "of the wilderness were dedicated to the deities and the Pitris in days of old, O king, by Agastya. Hence, the hunting of deer is not censured. There can be no hunting without risk of one's own life. There is equality of risk between the slayer and the slain. Either the animal is killed or it kills the hunter. Hence, O Bharata, even royal sages betake themselves to the practice of hunting. By such conduct they do not become stained with sin. Indeed, the practice is not regarded as sinful. There is nothing, O delighter of the Kurus, that is equal in point of merit, either here or hereafter, to the practice of compassion to all living creatures. The man of compassion has no fear. Those harmless men that are endued with compassion have both this world and the next. Persons conversant with duty say that that Religion is worthy of being called Religion which has abstention from cruelty for its",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Mahābhārata (Ganguli) 12.298 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "of one that is equal or of a superior is laudable, but not that at the hands of one that is low, or of one that is a coward, or of one that is a wretch. This is well-known. Death at the hands of one that is sinful, or of one that is of low birth and wicked conduct, O king, is inglorious and leads to hell. One whose period of life has run out cannot be rescued by anybody. Similarly, one whose period of life has not been exhausted can never be slain by any one.[1547] One should prevent one's affectionate seniors from doing unto one (for one's benefit) such acts as are done by menials, as also all such acts as are fraught with injury to others. One should never desire to extend one's own life by taking the lives of others.[1548] When they lay down their lives, it is laudable for all householders observant of the duties of men living in sacred places to lay down their lives on the banks of s",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "'Action' refers to the acts of worship (Yaj^^a) which, performed in this or a previous birth, conduce to the destruction of sins committed in the past and cause purity of mind (sattva, anta/[-kara«a); and by thus purifying mind, they cause knowledge to spring up and lead to the path of devotion to knowledge. It is said in the Maliabharata: \"Knowledge springs in men on the destruction of sinful karma, when the Self is seen in self as in a clean mirror.\" (5ahtiparva, 204-S.) By abstaining from action man cannot attain to actionlessness (naishkarmya), freedom from activity, z. ^., devotion in the path of knowledge, the condition of the actionless Self. From the statement that man wins not freedom from activity by abstaining from action, it is understood that by the opposite course, i.e., by performing action, man attains freedom from activity. For what reason, then, does he not attain freed",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Vivekananda, Jñāna Yoga II 1 ¶12",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "weak himself. So, in either case, there cannot be an omnipotent or omniscient eternal ruler. So wherever the word God is mentioned in our Scriptures, Kapila says it means those perfected souls who have become free. The Sânkhya system does not believe in the unity of all souls. Vedânta believes that all individual souls are united in one cosmic Being called Brahman, but Kapila, the founder of the Sânkhya, was dualistic. His analysis of the universe so far as it goes is really marvellous. He was the father of Hindu evolutionists, and all the later philosophical systems are simply outcomes of his thought.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Mahābhārata (Ganguli) 3.28 ¶2",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Listen now, O son of Virochana, to the demerits of those that are never forgiving! The man of wrath who, surrounded by darkness, always inflicteth, by help of his own energy, various kinds of punishment on persons whether they deserve them or not, is necessarily separated from his friends in consequence of that energy of his. Such a man is hated by both relatives and strangers. Such a man, because he insulteth others, suffereth loss of wealth and reapeth disregard and sorrow and hatred and confusion and enemies. The man of wrath, in consequence of his ire, inflicteth punishments on men and obtaineth (in return) harsh words. He is divested of his prosperity soon and even of life, not to say, of friends and relatives. He that putteth forth his might both upon his benefactor and his foe, is an object of alarm to the world, like a snake that hath taken shelter in a house, to the inmates the",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Bhagavad Gītā 3.16 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "He who ought to perform action, but who, indulging in sensual pleasures, does not follow the wheel of the world go THE bhagavad-gIta. [Dis. Ill thus set revolving by Isvara. on the basis of the Veda and sacrifices, ■■'- he lives in vain. The main drift, therefore, of this section (iii. 4-16) is that action should be performed by the ignorant man, for whom it is intended. In iii. 4-8, it was taught that till he attains the qualification for Devotion to the knoAvledge of the Self, the man who knows not the Self and is therefore qualified (for action only) should resort to Devotion to action as a means of attaining Devotion to knowledge; and, further, there were incidentally propounded (in iii. 9-16) many reasons why the man who knows not the Self and is (therefore) qualified for action should perform it. Mention, too, has been made of evils arising from a neglect of action. Karma = Yoga is",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Dasharatha recalls the boy he killed by mistake"
+     },
+     "D1": {
+      "type": "doctrine",
+      "title": "Do human beings have free will, or are actions determined by karma, nature, fate or God?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 6,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "3",
+      "4",
+      "2",
+      "3",
+      "2"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

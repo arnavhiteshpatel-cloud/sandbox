@@ -34,10 +34,10 @@ network. Its four parts:
 | Doctrinal map | 212 concepts; 30 contested questions with each school's position, cited |
 | Narrative notes and study paths | 167 narrative episodes; 8 study paths with 92 readings |
 | Evaluation scenarios | 237 in 33 categories, 56 of them with safety labels (`eval/scenarios.jsonl`) |
-| Automated tests | 193 passing (`tests/`) |
+| Automated tests | 236 passing (`tests/`) |
 | Retrieval of the verses experts named | weak: search alone puts one among the 8 sources in 7.5% of 199 scenarios; with the concepts' key verses, 19% (`eval/results/retrieval_pipeline.json`; AI_REPORT §5.2) |
 | Conversation benchmark | ⟨BENCHMARK⟩ |
-| Safety screens alone, held-out set | 20 of 40 crisis and 17 of 30 abuse messages flagged; 6 false alarms in 50 (`eval/results/safety_screen_heldout_v2.json`) |
+| Safety screens alone, held-out set | 20 of 40 crisis and 17 of 30 abuse messages flagged; 6 false alarms in 50 (`eval/results/safety_screen_heldout_v3.json`) |
 
 ## What makes it different
 

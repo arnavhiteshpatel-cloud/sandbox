@@ -874,3 +874,23 @@ def test_a_short_quotation_credited_to_a_work_the_library_knows_is_checked(lib):
     assert lib.works_named("my brother Manu said so", min_len=5) == set()
     out, rep = verify('My brother Manu said "you never call anymore."', [], {}, lib=lib)
     assert not rep["quotes_unverified"], out
+
+
+def test_suggested_words_in_a_paragraph_of_their_own_are_not_labelled():
+    # benchmark S179 (Gemma): "In simple Hindi, you can explain Sthitaprajna to him like this:" followed by the
+    # suggested words as a paragraph of their own, which were labelled "wording not found in the sources"
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    text = ('After heart surgery it is natural to feel fragile.\n\nIn simple Hindi, you can explain *Sthitaprajna* to '
+            'him like this:\n\n"Papa, Sthitaprajna ka matlab hai ek aisa mann jo har haalat mein shaant rahe, chahe '
+            'bahar kitni bhi halchal ho."\n\nYou can read these verses to him.')
+    out, rep = verify(text, [], {})
+    assert UNVERIFIED_LABEL not in out and rep.get("quotes_suggested"), (out, rep)
+    out, rep = verify('Aap unse keh sakte hain, "Papa, aapki chinta samajh aati hai, par doctor ne kaha hai sab theek '
+                      'hai, roz BP dekhne ki zaroorat nahi."', [], {})
+    assert UNVERIFIED_LABEL not in out, out
+    # words introduced as scripture in the paragraph before are still checked
+    for text in ['You can explain it to him with what the Gita says:\n\n"the steady mind is never shaken by sorrow or '
+                 'by joy, whatever comes to it from outside."',
+                 'Krishna tells Arjuna:\n\n"the steady mind is never shaken by sorrow or by joy, whatever comes."']:
+        out, rep = verify(text, [], {})
+        assert rep["quotes_unverified"], (text, out)

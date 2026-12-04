@@ -143,7 +143,7 @@ For the end-to-end F5 run, use a temporary `ANANTA_HOME` with `library.db` symli
 
 Written by the engineer who built Ananta, not by the reviewer. Each "Fixed" has a regression test in
 `tests/test_audit.py` (section "final review") built from the reviewer's own inputs. The full suite passes
-(174 passed, 1 skipped).
+(174 passed, 1 skipped, when this addendum was written; 236 passed on the final code).
 
 | Id | Status | What changed |
 |---|---|---|

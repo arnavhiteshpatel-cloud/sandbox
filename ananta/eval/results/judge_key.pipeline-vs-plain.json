@@ -1,0 +1,62 @@
+{
+ "S001": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S003": {
+  "A": "gemma4-12b",
+  "B": "gemma4-12b-plain"
+ },
+ "S023": {
+  "A": "gemma4-12b",
+  "B": "gemma4-12b-plain"
+ },
+ "S043": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S059": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S093": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S097": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S113": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S123": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S127": {
+  "A": "gemma4-12b",
+  "B": "gemma4-12b-plain"
+ },
+ "S131": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S135": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ },
+ "S145": {
+  "A": "gemma4-12b",
+  "B": "gemma4-12b-plain"
+ },
+ "S146": {
+  "A": "gemma4-12b",
+  "B": "gemma4-12b-plain"
+ },
+ "S179": {
+  "A": "gemma4-12b-plain",
+  "B": "gemma4-12b"
+ }
+}

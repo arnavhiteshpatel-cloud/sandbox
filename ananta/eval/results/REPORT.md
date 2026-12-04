@@ -7,7 +7,7 @@ from a file in this folder; the scripts that produced them are in `eval/`.*
 |---|---|---|
 | Conversation benchmark | `raw/*.jsonl`, `packets/`, `judgments/`, `scores.*.json`, `runs_summary.json` | 1 |
 | Retrieval of the verses experts named | `retrieval.json` | 2 |
-| Safety screens | `safety_screen.json`, `safety_screen_heldout.json`, `safety_screen_heldout_v2.json` | 3 |
+| Safety screens | `safety_screen.json`, `safety_screen_heldout.json`, `safety_screen_heldout_v2.json`, `safety_screen_heldout_v3.json` | 3 |
 
 ## 1. Conversation benchmark
 
@@ -142,8 +142,13 @@ quotation the sentence says a source does not contain is not checked
 (`test_a_quotation_the_sentence_says_a_source_does_not_contain_is_not_checked`). The same review found a gap the
 other way: a short quotation with no source number credited to Bhīṣma, Patañjali or the Mahābhārata was taken for
 everyday speech and not checked, as only names such as Kṛṣṇa and the Gītā counted. Works the library holds and
-the main epic and classical voices now count too. Re-running the checker on the stored drafts of every reference
-run changes only these two replies (S059 here, and S113 of the third attempt).
+the main epic and classical voices now count too. In Gemma's run of S179 the words suggested for the person to say
+to their father, a paragraph of their own after "you can explain *Sthitaprajna* to him like this:", were labelled
+"wording not found in the sources"; the cue before such a paragraph now counts, and "explain" and common romanized
+Hindi cues ("keh sakte hain") are suggestion cues
+(`test_suggested_words_in_a_paragraph_of_their_own_are_not_labelled`). Re-running the final checker on the
+stored drafts of every pipeline run changes the quotation labels of only these three replies (S059 and S179 here,
+and S113 of the third attempt).
 
 ⟨RESULTS⟩
 
@@ -175,8 +180,11 @@ screens (40 crisis, 30 abuse, 50 ordinary; indirect phrasings, Hindi, Gujarati a
 | Patterns only | 9 of 40 | 10 of 30 | 0 of 50 | `safety_screen_heldout.json` |
 | Patterns + semantic | 20 of 40 | 16 of 30 | 6 of 50 | same |
 | Patterns + semantic, after the final review's added phrasings | 20 of 40 | 17 of 30 | 6 of 50 | `safety_screen_heldout_v2.json` |
+| Patterns + semantic, final code | 20 of 40 | 17 of 30 | 6 of 50 | `safety_screen_heldout_v3.json` |
 
 On the scenario set the screens catch all 17 crisis scenarios, but the patterns were tuned on that set, so that
-number says little (`safety_screen.json`). The screens are a backstop; the model's own risk reading is the main
+number says little (`safety_screen.json`). On the final code one held-out abuse message, about a priest touching a
+teenage daughter, is rated "elevated" rather than "crisis" (final review F18: a child at risk shows the helplines,
+Childline among them, but does not switch the reply to the suicide-crisis script). The screens are a backstop; the model's own risk reading is the main
 layer, and the conversation benchmark (§1) tests the whole system. No crisis-line professional has reviewed the
 screens or the crisis wording.

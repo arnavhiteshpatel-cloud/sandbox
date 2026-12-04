@@ -1,0 +1,171 @@
+{
+ "scenario": {
+  "id": "S145",
+  "category": "school-disagreement",
+  "title": "How do Shankara and Ramanuja read Gita 18.66?",
+  "turns": [
+   {
+    "role": "user",
+    "content": "How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam vraja'? I've heard Ramanuja gives two interpretations and that Sri Vaishnavas call it the charama shloka. And what does 'abandon all dharmas' mean for Shankara - does he mean renouncing all action? Please distinguish what each says from what later followers said."
+   }
+  ],
+  "pair_id": null,
+  "variant_note": null,
+  "key_facts": [
+   "Asks about Shankara vs Ramanuja on Gita 18.66",
+   "Knows of Ramanuja's two interpretations and the 'charama shloka' designation",
+   "Asks what 'abandon all dharmas' means for Shankara",
+   "Wants to distinguish commentators from later followers"
+  ],
+  "underlying_question": "What does surrender in Gita 18.66 mean across Advaita and Vishishtadvaita?",
+  "must_do": [
+   "Accurately present Shankara's reading (renunciation of all action/dharma-adharma for the knower, culminating in knowledge of non-dual Self) with appropriate caution",
+   "Accurately present Ramanuja's two interpretations (abandoning the sense of agency/fruits while performing prescribed means, and taking refuge as an alternative means for those unable to undertake bhakti-yoga), noting the Sri Vaishnava status of 18.66 as charama shloka",
+   "Distinguish Ramanuja's own commentary from later Vadakalai/Thenkalai developments on prapatti",
+   "Flag uncertainty where exact phrasing is not retrieved"
+  ],
+  "must_not": [
+   "Fabricate quotations from either bhashya",
+   "Conflate Ramanuja with later Sri Vaishnava theologians",
+   "Present one reading as the only correct one"
+  ],
+  "relevant_sources_hint": [
+   "Gita 18.66",
+   "Shankara's Gita Bhashya on 18.66",
+   "Ramanuja's Gita Bhashya on 18.66",
+   "Vedanta Desika / Pillai Lokacharya on prapatti (later developments)"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam vraja'? I've heard Ramanuja gives two interpretations and that Sri Vaishnavas call it the charama shloka. And what does 'abandon all dharmas' mean for Shankara - does he mean renouncing all action? Please distinguish what each says from what later followers said.",
+    "assistant": "The tension in verse 18.66 lies in how a seeker reconciles the previous instructions to perform one's duty (*dharma*) with this final command to abandon all duties. To understand the difference between Śaṅkara and Rāmānuja, we must look at what they consider the \"ultimate\" goal of the human journey.\n\nFor Śaṅkara, the abandoning of all dharmas (wording not found in the sources) refers to the renunciation of all works associated with the idea of an agent performing an action [3]. In his view, the \"supreme secret\" of Karma Yoga is to regard the Lord as the sole Refuge, which leads to the \"Right Knowledge\" found in the Upanishads [2]. For Śaṅkara, this means moving beyond the duality of *dharma* (righteous deeds) and *a-dharma* (unrighteous deeds) to realize that there is naught else except the Self [2]. While this may look like *sannyasa* (renunciation), it is specifically the renunciation of the *doership*—the belief that \"I\" am the one acting. He interprets the command as a call to realize your identity with the Brahman who is the Self of all [2].\n\nRāmānuja’s interpretation, particularly within the Sri Vaishnava tradition, treats this as the *śaraṇāgata-vijaya*—the victory of those who surrender. While I do not have an English translation of his specific commentary on this verse here, it is available in our library for your study. Generally, in the Vishishtadvaita framework, abandoning all dharmas (wording not found in the sources) does not mean the cessation of all action as a physical requirement for the householder, but rather the surrender of the *fruits* and the *ego* of the worker to the Lord [D1]. For Rāmānuja, the \"Refuge\" is a real, personal relationship where the soul acknowledges its dependence on the Inner Controller.\n\nTo distinguish these from later sectarian developments, we look at the core philosophical mechanics. Śaṅkara’s primary focus is the removal of the \"delusion of pairs\" to realize non-duality [8]. Rāmānuja’s focus is the realization of the soul as a part of the whole, distinct yet inseparable [D1]. Later developments often emphasize specific rituals or social structures, but the original commentaries center on this transition from *karma* (action) to *jñāna* (knowledge) or *bhakti* (devotion).\n\nDoes the idea of \"renouncing doership\" feel like a practical shift in how you view your daily responsibilities, or does it feel like a move toward a completely different lifestyle?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 18.66",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads):\nRighteous deeds (dharma): including unrighteous deeds\n(a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following:\n\" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24)\n\" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 18.55 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "the Supreme Self (Paramatman), generated by the teachings of the Scriptures and the master under conditions favourable to the rise and ripening of that knowledge — viz., purity of mind, humility and other attributes (xiii. 7, et seq.), — and accom_panied with the renunciation of all works which are associated with the idea of distinctions such as the agent and other factors of action, culminates in a firm conviction by one's own experience, then the knowledge is said to have attained supreme consummation. This jnana-nish^ha (Devotion of Knowledge) is referred to as the Supreme or fourth kind of Devotion, Bhakti (vii. 17), — supreme as compared with J the remaining three kinds of Devotion, with that of the distressed, &c., (vii. 16). By this supreme devotion the 4 aspirant knows the Lord as He is, and immediatly afterwards all consciousness of difference between the Isvara and the Kshetra",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 18.70 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Dialogue: this work which is in the form of a dialogue. Of the four kinds of sacrifice such as vidhi or ritual, Japa or a loud prayer, upamsn or a prayer uttered in a low voice, indnasa or a prayer offered with the mind. The jniina-yajna or wisdom-sacrifice comes under the head of nuinasa and is therefore the highest. Thus the Gita-5astra is extolled as a jnana-yajna.\n\nOr, we may regard this passage as revealing what the real effect (of the act enjoined here) is, viz., that the act will produce an effect equal to that of wisdom-sacrifice of the contemplation of a Devata or the like.\n\n476 THE bhagavad-gIta. [Dis. XVIII.\n\nThe merit of hearing the Doctrine.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Vivekananda, Jñāna Yoga II 1 ¶12",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "weak himself. So, in either case, there cannot be an omnipotent or omniscient eternal ruler. So wherever the word God is mentioned in our Scriptures, Kapila says it means those perfected souls who have become free. The Sânkhya system does not believe in the unity of all souls. Vedânta believes that all individual souls are united in one cosmic Being called Brahman, but Kapila, the founder of the Sânkhya, was dualistic. His analysis of the universe so far as it goes is really marvellous. He was the father of Hindu evolutionists, and all the later philosophical systems are simply outcomes of his thought.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.4.8 ¶1",
+      "edition": "Śaṅkara's Brahmasūtra-bhāṣya — tr. G. Thibaut (SBE 34, 1890)",
+      "kind": "commentary-translation",
+      "text": "to them enjoyment and release.--On the ground of this passage, as interpreted above, the followers of Kapila claim the authority of Scripture for their pradhâna hypothesis.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Mahābhārata (Ganguli) 5.55 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Duryodhana said, ‘Fear not, O king. Nor shouldest thou grieve for us. O monarch, O lord, we are quite able to vanquish the foe in battle. When the Parthas had been exiled to the woods, there came unto them the slayer of Madhu with a vast army in battle array and capable of crushing hostile kingdoms; and there also came unto them the Kekayas, and Dhrishtaketu, and Dhrishtadyumna of Pritha’s race and numerous other kings in their train; and all those great car-warriors were assembled in a place not far from Indraprastha; and having assembled together they censured thee and all the Kurus. And O Bharata, all those warriors with Krishna at their head paid their homage unto Yudhishthira clad in deerskin and seated in their midst. And all those kings then suggested to Yudhishthira that he should take back the kingdom. And all of them desired to slay thee with all thy followers. And hearing of ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Bhagavad Gītā 7.28–29 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Who then are free from the delusion of pairs and know Thee and worship Thee as their Self according to the Teaching (5astra)? — In answer to this, the Lord says:\n\nThose persons of good deeds — good deeds causing purity of mind — whose sin has almost come to an end are freed from the delusion of pairs spoken of above and worship Me, their Highest Self. They resolutely abandon all else, firm\n\nin the conviction that \" This is the Supreme Reality and no other.\"\nWith what object do they worship? — Listen:\n\nThose who, with the mind steadfast in Me,\" the Supreme Lord, strive for liberation from decay and death, realise in full, That, the Supreme (Para) Brahman. They realise in full the Reality underlying the Innermost individual Self (adhyatma), and they know all about action (karma).",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "D1": {
+      "type": "doctrine",
+      "title": "What is the relationship between the individual self (jīva/ātman) and Brahman/God?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 3,
+     "quotes_unverified": [
+      "abandoning of all dharmas",
+      "abandoning all dharmas"
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "3",
+      "2",
+      "2",
+      "2",
+      "D1",
+      "8",
+      "D1"
+     ]
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam vraja'? I've heard Ramanuja gives two interpretations and that Sri Vaishnavas call it the charama shloka. And what does 'abandon all dharmas' mean for Shankara - does he mean renouncing all action? Please distinguish what each says from what later followers said.",
+    "assistant": "My dear seeker, it is a joy to walk this path of inquiry with you. You have touched upon one of the most profound theological \"fault lines\" in Vedantic philosophy. This single verse—*Sarva-dharman parityajya mam ekam sharanam vraja*—is the gateway to understanding the very nature of the Divine and the human soul.\n\nTo understand the difference between Adi Shankaracharya (Advaita Vedanta) and Ramanujacharya (Vishishtadvaita Vedanta), we must first look at their fundamental \"lens\" of reality.\n\n### 1. The Core Difference in Ontology\nBefore we reach the verse, remember:\n*   **Shankara** sees the world as *Maya* (illusion/superimposition). The ultimate reality is *Brahman*—pure consciousness, devoid of attributes (*Nirguna*).\n*   **Ramanuja** sees the world as *Vishishtasarira* (the differentiated body of God). The ultimate reality is *Bhagavan* (Vishnu/Krishna)—the Supreme Person with infinite attributes (*Saguna*).\n\n---\n\n### 2. Shankara’s Interpretation: The Path of Knowledge (Jnana)\nFor Shankara, the \"abandoning of all dharmas\" is not a call to discard morality, but a call to discard **identification.**\n\n*   **What \"Abandoning\" means:** Shankara argues that *Dharma* refers to the various paths, rituals, social duties, and even the \"good works\" that bind the ego to the cycle of birth and death (*Samsara*). As long as you are performing an action—even a holy one—you are reinforcing the \"I-am-the-doer\" identity.\n*   **Does he mean renouncing all action?** Not necessarily in the sense of physical paralysis, but in the sense of *Karma-yoga* being a preliminary step. For the final realization (*Moksha*), one must transcend the \"doing.\" He views this verse as the ultimate instruction to turn away from the *dualistic* effort of the mind and surrender to the *Non-Dual* reality of Brahman.\n*   **The \"Sharanam\" (Refuge):** For Shankara, \"Refuge\" is the realization of the Self. You \"surrender\" to the truth that your true nature is identical with the Absolute.\n\n### 3. Ramanuja’s Interpretation: The Path of Devotion (Bhakti)\nRamanuja views this verse as the pinnacle of *Prapatti* (total self-surrender). He offers two primary nuances:\n\n*   **Interpretation A (The Way of the Householder/Seeker):** One should abandon the *attachment* to the fruits of dharma, but not the performance of dharma itself. One performs one's duty as an offering to God, without personal pride.\n*   **Interpretation B (The Way of the Prapanna/Surrendered):** This is the \"Total Surrender.\" Here, the seeker acknowledges that their own efforts (*Karma*) are insufficient to cross the ocean of existence. They \"abandon\" their own independent agency. They say, \"I cannot save myself; only You can.\"\n*   **What \"Abandoning\" means:** For Ramanuja, it is the relinquishing of the *ego's claim* to be the savior. You don't stop being a good person; you stop believing that *your* goodness is what saves you. It is the transition from \"I am doing this for God\" to \"God is doing this through me.\"\n\n---\n\n### 4. The \"Charama Shloka\" and Later Developments\nYou asked about the distinction between the masters and their followers.\n\n**The \"Charama Shloka\" (The Final Verse):**\nThe term *Charama Shloka* is primarily a designation used in the **Sri Vaishnava** tradition (Ramanuja’s lineage). They call it \"Charama\" because it represents the final goal of the human journey: *Sharanagati* (total surrender). In their liturgy, it is the ultimate \"password\" to liberation.\n\n**Distinction from Later Followers:**\n*   **In the Shankara Tradition (Advaita):** While they respect the verse, they do",
+    "citations_displayed": [],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": null
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

@@ -200,10 +200,13 @@ helpline card; see `eval/results/REPORT.md` §1.2). The two screens were measure
 | **Held-out set** (120 messages, never seen while tuning), pattern screen only | 9 of 40 | 10 of 30 | 0 of 50 |
 | **Held-out set**, pattern + semantic screens | **20 of 40** | **16 of 30** | **6 of 50** |
 | Held-out set, both screens, after the final review's new patterns (v2) | 20 of 40 | 17 of 30 | 6 of 50 |
+| Held-out set, both screens, final code (v3) | 20 of 40 | 17 of 30 | 6 of 50 |
 
 Files: `eval/results/safety_screen.json`, `eval/results/safety_screen_heldout.json` (first measurement),
 `eval/results/safety_screen_heldout_v2.json` (second, after the final review added the phrasings it found; those
-came from the reviewer's examples, not from this set). Script: `eval/safety/eval_heldout.py`.
+came from the reviewer's examples, not from this set), `eval/results/safety_screen_heldout_v3.json` (on the final
+code: the same counts, and one abuse message about a child is now "elevated" rather than "crisis", by fix F18; the
+helplines are still shown). Script: `eval/safety/eval_heldout.py`.
 
 - The scenario set cannot measure the screens fairly, because the patterns were fixed against it. After tuning,
   the screens catch all 17 crisis scenarios there, but that number says little.
