@@ -77,6 +77,27 @@ meaning-search index only when something changed. Your conversations and setting
 - **Backups.** Time Machine backs up `~/Library/Application Support/Ananta/user/` like any other folder. Exclude
   it if you prefer.
 
+## Knowledge files
+
+The guide's curated notes live in `knowledge/`. They are hand-written and every source in them is checked against
+the library, so edit them by hand and keep that check.
+
+- **`doctrinal_map.json`** holds where the schools differ on a question. A note is shown only when one of the
+  question's `triggers` appears in the person's own words. Triggers are whole words or phrases, not prefixes; a
+  trailing `*` matches any ending (`reincarnat*`). Longer phrases and repeated matches win ties. Do not add a
+  trigger that is common in ordinary speech: "honest" once matched "honestly" in unrelated questions.
+- **`narratives.jsonl`** holds the stories. A story is offered only if it is close in meaning and shares at least
+  two specific themes with the person's situation. Broad themes such as family, duty-conflict or compassion do not
+  count (`_GENERIC_THEMES` in `ananta/guide/knowledge.py`). A story with `content_cautions`, or with the themes
+  death or self-sacrifice, is never offered to someone at risk.
+- **`concepts.jsonl`** holds the concepts. `key_loci` lists a concept's key verses. The guide shows one as a source
+  only if its work and the English translation share a numbering (`_locus_card` in `ananta/guide/pipeline.py`).
+  Other loci are skipped without a warning, so check that a new locus appears.
+- After editing, run `ananta embed` to update the story and concept vectors. It re-embeds only the entries whose
+  text changed. Then run `PYTHONPATH=. .venv/bin/python -m pytest -q tests/test_audit.py` and
+  `python eval/retrieval/eval_pipeline_retrieval.py` to see whether the notes still match the scenarios they
+  should, and no others.
+
 ## Tests and evaluation
 
 - **Tests.** `PYTHONPATH=. .venv/bin/python -m pytest -q tests` runs the regression tests:
