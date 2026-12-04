@@ -939,3 +939,16 @@ def test_a_person_at_risk_is_never_offered_a_passage_commending_death(lib):
     assert [c["work_id"] for c in cards] == ["bhagavad-gita"], [c["label"] for c in cards]
     cards, _, _ = g.retrieve(dict(base, risk="none", risk_kind="none"), msgs, GuideOptions(concept_verses=0))
     assert {c["work_id"] for c in cards} == {"tirukkural", "bhagavad-gita"}, [c["label"] for c in cards]
+
+
+def test_earlier_replies_reach_the_model_without_their_source_numbers():
+    # benchmark S043 (Gemma): source numbers restart each turn, and a phrase from the first turn's [2] was quoted
+    # under the second turn's [2], a different passage
+    from ananta.guide.pipeline import Guide
+    g = Guide.__new__(Guide)
+    hist = [{"role": "user", "content": "My dog died [1]."},
+            {"role": "assistant", "content": "Grief is love [2]. See the story [N1] and [C1]."},
+            {"role": "user", "content": "Will I see him again?"}]
+    msgs = g._compose_messages(hist, "ctx")
+    assert msgs[2] == {"role": "assistant", "content": "Grief is love. See the story and."}
+    assert msgs[1]["content"] == "My dog died [1]." and "Will I see him again?" in msgs[3]["content"]

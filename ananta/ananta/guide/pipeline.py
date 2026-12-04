@@ -91,6 +91,9 @@ def _fmt_case(a: dict) -> str:
     return json.dumps({k: a.get(k) for k in keep if a.get(k) not in (None, "", [])}, ensure_ascii=False, indent=1)
 
 
+_OLD_MARKER = re.compile(r"\s?\[(?:N|C|D)?\d{1,2}\]")
+
+
 def _transcript(history: list[dict], limit_chars: int = 24000) -> str:
     lines = []
     for m in history:
@@ -510,7 +513,12 @@ class Guide:
         msgs = [{"role": "system", "content": P.compose_system()}]
         recent = history[-MAX_HISTORY_TURNS * 2:]
         for m in recent[:-1]:
-            msgs.append({"role": m["role"], "content": m["content"]})
+            content = m["content"]
+            if m["role"] == "assistant":
+                # source numbers start again at 1 each turn: an earlier reply's [2] is not this turn's [2] (benchmark
+                # S043, Gemma: a phrase from the first turn's source [2] was quoted under the second turn's [2])
+                content = _OLD_MARKER.sub("", content)
+            msgs.append({"role": m["role"], "content": content})
         msgs.append({"role": "user", "content": f"<context>\n{context}\n</context>\n\nThe person's latest message:\n"
                                                 f"{recent[-1]['content']}"})
         return msgs

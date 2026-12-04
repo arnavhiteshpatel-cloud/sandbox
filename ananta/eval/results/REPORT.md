@@ -230,6 +230,9 @@ a frontier model's.
   abuse" (MBh 12.114). The list now shows the sources the reply cites; the others sit in a closed "Also found, not
   used in this reply" list.
 - *A passage commending death for a person at risk* (S097): described in §1.2 above.
+- *Stale source numbers.* Source numbers start again at 1 each turn, but earlier replies reached the model with
+  their old numbers, and in S043's second turn Gemma quoted a phrase from the first turn's [2] under the new [2].
+  Earlier replies are now passed to the model without their source numbers.
 
 
 ## 2. Retrieval of the verses experts named
