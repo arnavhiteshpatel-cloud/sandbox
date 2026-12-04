@@ -928,7 +928,8 @@ def ingest_rigveda(books: range = range(1, 11)) -> list[str]:
                 if n is not None and not (exp <= n <= exp + 1) and nxt == exp + 1:
                     printed, n = n, exp    # misprinted number between two correct ones ('16' for 18)
                     renumbered.append(f"{prefix}.{n} (printed {printed})")
-                if n is not None and exp <= n <= exp + 1:
+                # a larger jump is accepted when the numbering continues from it (verses absent from the e-text)
+                if n is not None and (exp <= n <= exp + 1 or (n > exp and nxt in (None, n + 1))):
                     if n > exp:
                         issues.append(f"gap {prefix}: expected {exp}, found {n}")
                     exp = n + 1

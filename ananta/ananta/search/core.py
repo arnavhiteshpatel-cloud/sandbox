@@ -270,9 +270,35 @@ class Library:
             al[fold(k)] = v
         return al
 
+    _NAME = r"(?P<name>(?:[A-Z][\w'’āīūṛṝḷṅñṭḍṇśṣṃḥĀĪŪṚṢŚ\-]*\.?\s?){1,4}?)"
+    # lower-case only (except Chapter/Verse/Book): "Sutra" or "Kanda" capitalised is part of a title
+    _UNIT = r"(?:[Cc]hapter|[Cc]h\.|adhy[aā]ya|[Cc]anto|[Bb]ook|ma[nṇ][dḍ]ala|k[aā][nṇ][dḍ]a|sarga|skandha|parva)"
+    _VERSE = r"(?:[Vv]erses?|vv?\.|[sś]h?lokas?|s[uū]tras?|mantras?|stanzas?)"
+    _NUM = r"(?:\d+|[IVXL]{1,6})"
     _REF_RE = re.compile(
-        r"(?P<name>(?:[A-Z][\w'’āīūṛṝḷṅñṭḍṇśṣṃḥĀĪŪṚṢŚ\-]*\.?\s?){1,4}?)\s*"
-        r"(?:\(\w+\)\s*)?(?:chapter\s+|ch\.\s*|verse\s+)?(?P<ref>\d+(?:[.:,]\s?\d+){0,3})")
+        _NAME + r",?\s*(?:\(\w+\)\s*)?(?:"
+        + _UNIT + r"\s*(?P<c1>" + _NUM + r")\s*,?\s*" + _VERSE + r"\s*(?P<v1>\d+)"        # chapter 2, verse 47
+        + r"|" + _UNIT + r"\s*(?P<c2>" + _NUM + r")(?![.:]?\d)"                         # chapter 2
+        + r"|" + _VERSE + r"\s*(?P<r3>\d+(?:[.:]\d+){0,3})"                             # verse 2.47
+        + r"|(?P<ref>(?:\d+|[IVXL]{1,6}(?=[.:]\d))(?:[.:]\d+){0,3})"                    # 2.47, II.47, 18:66
+        + r")(?![\w.:]?\d)")
+    _MORE_RE = re.compile(r"\s*(?:,|;|&|and)\s*(\d+(?:[.:]\d+){1,3})(?![\w.:]?\d)")
+    # words that make an unknown capitalised name look like a scripture title (only these are labelled as
+    # unverifiable references; "Python 3.11" or "Step 2.1" are left alone)
+    _SCRIPTURE_WORD = re.compile(
+        r"(?i)\b(?:n[iī]ti|s[uū]tras?|upani[sṣ]h?ad|pur[aā][nṇ]a|g[iī]t[aā]|sm[rṛ]i?ti|sa[mṃ]hit[aā]|veda|"
+        r"[sś]h?[aā]stra|[sś]atak(?:a|am)|br[aā]hma[nṇ]a|[aā]ra[nṇ]yaka|r[aā]m[aā]ya[nṇ]a|mah[aā]bh[aā]rata|bh[aā][sṣ]ya|"
+        r"k[aā]rik[aā]|parva|stotra|s[uū]kta|[aā]gama|tantra|kural|tirumantiram|prabandham|dasbodh|"
+        r"j[nñ]?[aā]ne[sś]hwari|vachana|granth|v[aā][nṇ]i|bani|dohe?|ramcharitmanas|bhagavatam?|mahatmya|"
+        r"m[aā]h[aā]tmya|yoga\s+v[aā]si[sṣ]h?tha|mantra|kanda|k[aā][nṇ][dḍ]a)\b")
+    _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
+
+    @classmethod
+    def _roman(cls, s: str) -> str:
+        if s.isdigit():
+            return s
+        vals = [cls._ROMAN[c] for c in s.upper()]
+        return str(sum(-v if i + 1 < len(vals) and v < vals[i + 1] else v for i, v in enumerate(vals)))
 
     def resolve_work(self, name: str) -> str | None:
         key = fold(name.strip(" .,:;()"))
@@ -290,34 +316,74 @@ class Library:
         return None
 
     def find_references(self, text: str) -> list[dict]:
-        """Find citation-like strings ('Gita 2.47', 'Katha Upanishad 1.2.23', 'BG 18:66') in free text and
-        check each against the corpus. Returns [{span, name, work_id, ref, exists, passages}]."""
+        """Find citation-like strings ('Gita 2.47', 'Katha Upanishad 1.2.23', 'BG 18:66', 'Gita II.47',
+        'Bhagavad Gita, chapter 2, verse 47', 'Gita 2.47, 3.19') in free text and check each against the corpus.
+        Returns [{span, text, name, work_id, ref, exists, in_corpus, passages}]. A reference to a scripture-like
+        title the library cannot resolve is returned with work_id None, so callers can label it as unchecked."""
         out = []
         for m in self._REF_RE.finditer(text):
-            name, ref = m.group("name").strip(), m.group("ref")
-            wid = self.resolve_work(name)
-            if not wid:
-                continue
-            # trim leading words that are not part of the work's name ("See Gita 2.47" → "Gita 2.47")
-            words = name.split()
-            for i in range(len(words)):
-                if fold(" ".join(words[i:]).strip(" .,:;()")) in self._aliases:
-                    if i:
-                        cut = m.group(0).find(words[i])
-                        name = " ".join(words[i:])
-                        m_start, m_text = m.start() + cut, m.group(0)[cut:]
-                        break
-                    break
+            name = m.group("name").strip()
+            if m.group("c1"):
+                ref = f"{self._roman(m.group('c1'))}.{m.group('v1')}"
+            elif m.group("c2"):
+                ref = self._roman(m.group("c2"))
             else:
-                i = 0
-            if not i:
-                m_start, m_text = m.start(), m.group(0)
-            ref_n = re.sub(r"[:,]\s?", ".", ref).replace(" ", "")
-            passages = self.by_ref(wid, ref_n)
-            out.append({"span": (m_start, m.end()), "text": m_text, "name": name, "work_id": wid,
-                        "ref": ref_n, "exists": bool(passages) or self._ref_prefix_exists(wid, ref_n),
-                        "in_corpus": wid in self._works, "passages": passages[:3]})
+                raw = m.group("r3") or m.group("ref")
+                head, _, rest = re.sub(r":", ".", raw).partition(".")
+                ref = self._roman(head) + ("." + rest if rest else "")
+                if not (m.group("r3") or "." in ref) and self._bare_number_is_not_a_ref(name, text, m.end()):
+                    continue
+            wid = self.resolve_work(name)
+            m_start, m_text = m.start(), m.group(0)
+            words = name.split()
+            if wid:
+                # trim leading words that are not part of the work's name ("See Gita 2.47" → "Gita 2.47")
+                for i in range(len(words)):
+                    if fold(" ".join(words[i:]).strip(" .,:;()")) in self._aliases:
+                        if i:
+                            cut = m.group(0).find(words[i])
+                            name = " ".join(words[i:])
+                            m_start, m_text = m.start() + cut, m.group(0)[cut:]
+                        break
+            else:
+                if not self._SCRIPTURE_WORD.search(name) or "." not in ref:
+                    continue
+                while words and words[0].lower() in ("as", "see", "in", "the", "according", "to", "per", "cf.", "cf",
+                                                     "also", "and", "from", "then", "this", "that", "both", "his",
+                                                     "her", "their", "our", "my", "your", "a", "an", "of"):
+                    words = words[1:]
+                if not words:
+                    continue
+                cut = m.group(0).find(words[0])
+                name = " ".join(words)
+                m_start, m_text = m.start() + cut, m.group(0)[cut:]
+            spans = [(m_start, m.end(), m_text.strip(), ref)]
+            # a list continuing the same work: "Gita 2.47, 3.19 and 18.66"
+            pos = m.end()
+            while wid:
+                mm = self._MORE_RE.match(text, pos)
+                if not mm:
+                    break
+                spans.append((mm.start(1), mm.end(1), f"{name} {mm.group(1)}", re.sub(":", ".", mm.group(1))))
+                pos = mm.end()
+            for a, b, t, r in spans:
+                if not wid:
+                    out.append({"span": (a, b), "text": t, "name": name, "work_id": None, "ref": r, "exists": False,
+                                "in_corpus": False, "passages": []})
+                    continue
+                passages = self.by_ref(wid, r)
+                out.append({"span": (a, b), "text": t, "name": name, "work_id": wid, "ref": r,
+                            "exists": bool(passages) or self._ref_prefix_exists(wid, r),
+                            "in_corpus": wid in self._works, "passages": passages[:3]})
         return out
+
+    _NOT_A_REF_AFTER = re.compile(r"\s*(?:-|–)?\s*(?:verses?|chapters?|[sś]h?lokas?|s[uū]tras?|mantras?|years?|times|"
+                                  r"days?|hours?|teachings?|names?|forms?|people|million|thousand|hundred|percent|%)\b",
+                                  re.I)
+
+    def _bare_number_is_not_a_ref(self, name: str, text: str, end: int) -> bool:
+        """'the Gita's 700 verses' or 'Gita 18 chapters' is a count, not a citation."""
+        return bool(re.search(r"['’]s$", name.strip())) or bool(self._NOT_A_REF_AFTER.match(text, end))
 
     def _ref_prefix_exists(self, wid: str, ref: str) -> bool:
         """A chapter-level citation ('Gita 2') exists if any passage ref starts with it."""

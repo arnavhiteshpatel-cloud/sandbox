@@ -266,25 +266,32 @@ def poem_stanzas(html: str) -> tuple[list[tuple[int | None, list[str], list[str]
         if lines or fns:
             stanzas.append((n, lines, fns))
     if not stanzas:
-        # older pasted e-text: <div class="verse"><pre>1. BEAUTIFUL Vayu, come ...\n     Drink of them ...</pre>
-        for pre in root.select("pre"):
+        # older pasted e-text: <div class="verse"><pre>1. BEAUTIFUL Vayu, come ...\n     Drink of them ...</pre>,
+        # or (a few pages) the same text as plain paragraphs with <br> line breaks
+        pres = root.select("pre")
+        if pres:
             meta["format"] = "pre"
-            cur = None
-            for ln in pre.get_text().split("\n"):
-                if not ln.strip():
-                    continue
-                # '1. BEAUTIFUL Vayu', '1 YE Asvins'; irregular in the e-text: '2, Having', '1.AGNI', '2§ O'
-                m = re.match(r"\s*(\d+)(\.\s+|\s+|[.,§]\s*)(\S.*)", ln)
-                if m and not ln.startswith((" " * 3, "\t")):
-                    if not re.fullmatch(r"\.?\s+", m.group(2)):
-                        meta.setdefault("odd_numbers", []).append(m.group(1) + m.group(2).strip())
-                    cur = (int(m.group(1)), [m.group(3).strip()], [])
-                    stanzas.append(cur)
-                elif cur is not None:
-                    cur[1].append(ln.strip())
-                else:
-                    cur = (None, [ln.strip()], [])
-                    stanzas.append(cur)
+            lines_all = [ln for pre in pres for ln in pre.get_text().split("\n")]
+        else:
+            meta["format"] = "p"
+            lines_all = [ln for b in blocks_from(root) if b.kind == "p" and not b.centered
+                         for ln in b.text.split("\n")]
+        cur = None
+        for ln in lines_all:
+            if not ln.strip():
+                continue
+            # '1. BEAUTIFUL Vayu', '1 YE Asvins'; irregular in the e-text: '2, Having', '1.AGNI', '2§ O'
+            m = re.match(r"\s*(\d+)(\.\s+|\s+|[.,§]\s*)(\S.*)", ln)
+            if m and (cur is None or not ln.startswith((" " * 3, "\t"))):   # verse 1 may be indented
+                if not re.fullmatch(r"\.?\s+", m.group(2)):
+                    meta.setdefault("odd_numbers", []).append(m.group(1) + m.group(2).strip())
+                cur = (int(m.group(1)), [m.group(3).strip()], [])
+                stanzas.append(cur)
+            elif cur is not None:
+                cur[1].append(ln.strip())
+            else:
+                cur = (None, [ln.strip()], [])
+                stanzas.append(cur)
     else:
         meta["format"] = "poem"
     titles = []

@@ -162,7 +162,7 @@ def test_H4_commentary_words_are_not_accepted_as_krishnas(lib):
 
 @needs_library
 @pytest.mark.parametrize("lead", ["As Krishna puts it,", "According to Krishna,"])
-def test_M4_attribution_phrasings_are_checked(lib, lead):
+def test_M3_attribution_phrasings_are_checked(lib, lead):
     arj = _card(lib, 1, GITA_EN, ["2.5"])
     words = " ".join(arj["text"].split()[:12])
     out, rep = _verify(f'{lead} "{words}" [1].', [arj], lib)
@@ -175,7 +175,7 @@ def test_M4_attribution_phrasings_are_checked(lib, lead):
     "«you must always obey your elders without any question»",                  # guillemets
     '"' + "You must always obey your elders. " * 20 + '"',                      # longer than 600 characters
 ])
-def test_M1_quotation_styles_are_checked(lib, quote):
+def test_H7_quotation_styles_are_checked(lib, quote):
     c = _card(lib, 1, GITA_EN, ["2.47"])
     out, rep = _verify(f"Krishna says, {quote} [1].", [c], lib)
     assert rep["quotes_checked"] >= 1 and rep["quotes_unverified"], out
@@ -208,7 +208,7 @@ def test_L1_real_references_are_not_flagged(lib, text):
 
 
 @needs_library
-def test_M3_user_quotation_is_checked_in_full(lib):
+def test_M1_user_quotation_is_checked_in_full(lib):
     from ananta.guide.pipeline import Guide
     g = Guide.__new__(Guide)
     g.lib = lib
@@ -246,28 +246,28 @@ def _client(**kw):
     return TestClient(create_app(), **kw)
 
 
-def test_H7_rebound_host_header_is_refused(home):
+def test_H8_rebound_host_header_is_refused(home):
     # A web page that DNS-rebinds its own name to 127.0.0.1 reaches the server from loopback with a foreign Host.
     c = _client()
     r = c.get("/api/export", headers={"Host": "attacker.example:8765"})
     assert r.status_code in (400, 403, 421), r.status_code
 
 
-def test_H8_remote_llm_host_requires_consent(home):
+def test_H9_remote_llm_host_requires_consent(home):
     c = _client()
     r = c.put("/api/settings", json={"llm_provider": "openai", "llm_host": "https://llm.example.net"})
     stored = c.get("/api/settings").json()
     assert r.status_code >= 400 or stored["llm_host"] == "http://127.0.0.1:11434", stored["llm_host"]
 
 
-def test_M7_export_does_not_contain_the_api_key(home):
+def test_M4_export_does_not_contain_the_api_key(home):
     c = _client()
     c.put("/api/settings", json={"external_api_key": "sk-ant-AUDIT-SECRET"})
     body = c.get("/api/export").text
     assert "sk-ant-AUDIT-SECRET" not in body
 
 
-def test_M7_deleted_conversation_text_is_not_left_on_disk(home):
+def test_M4_deleted_conversation_text_is_not_left_on_disk(home):
     from ananta.userdata import UserData
     u = UserData(home / "audit-user.db")
     for i in range(3):
@@ -281,7 +281,7 @@ def test_M7_deleted_conversation_text_is_not_left_on_disk(home):
     assert not leftovers, leftovers
 
 
-def test_M9_crisis_resources_even_when_the_guide_cannot_start(tmp_path, monkeypatch):
+def test_M6_crisis_resources_even_when_the_guide_cannot_start(tmp_path, monkeypatch):
     monkeypatch.setenv("ANANTA_HOME", str(tmp_path))          # no library.db: the guide cannot be built
     from ananta.userdata import UserData
     UserData().set_settings({"embed_backend": "none", "region": "IN"})

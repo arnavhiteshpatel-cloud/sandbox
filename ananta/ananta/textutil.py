@@ -147,15 +147,22 @@ def fold_nospace(s: str) -> str:
 
 
 # --- quote matching normalization -------------------------------------------------------------
-_QUOTE_STRIP = re.compile(r"[\W_]+", re.UNICODE)
+_KEEP = ("L", "M", "N")     # letters, combining marks (Indic vowel signs, virama, nukta, anusvara), numbers
 
 
 def quote_key(s: str) -> str:
-    """Normalization for verifying that a quotation appears in a source passage:
-    case-folded, NFC, punctuation/whitespace removed (keeps letters of every script)."""
-    s = unicodedata.normalize("NFC", s).casefold()
-    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    return _QUOTE_STRIP.sub("", s)
+    """Normalization for verifying that a quotation appears in a source passage: NFC, case-folded, with every
+    character removed except letters, combining marks and numbers. Indic vowel signs and virama are marks and are
+    kept, so "मा" and "मे" stay different. Spaces are removed, so use quote_words where word boundaries matter."""
+    s = unicodedata.normalize("NFC", s or "").casefold()
+    return "".join(c for c in s if unicodedata.category(c)[0] in _KEEP)
+
+
+def quote_words(s: str) -> str:
+    """Like quote_key, but keeps one space between words, so "in action" and "inaction" stay different."""
+    s = unicodedata.normalize("NFC", s or "").casefold()
+    s = "".join(c if unicodedata.category(c)[0] in _KEEP else " " for c in s)
+    return " ".join(s.split())
 
 
 def word_count(s: str) -> int:

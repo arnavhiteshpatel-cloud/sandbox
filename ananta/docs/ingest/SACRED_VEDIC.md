@@ -60,9 +60,9 @@ All editions are `rights_class: redistributable`, `lang: en`, `script: Latn`.
 | `yajnavalkya-smriti.en.roer-montriou` | 702 (333 verse, 369 note) | adhyāya.śloka (Book I selected ślokas, Book II 1–307) | partial | yes |
 | `sarvadarshana-sangraha.en.cowell-gough` | 1692 (1229 prose, 463 note) | chapter.p<n>, `prologue.p<n>` | complete | yes |
 | `vivekananda-jnana-yoga-2.en.vedanta-society` | 88 prose | lecture.p<n> (0 = Introduction, 1–7) | complete | yes |
-| `rigveda-shakala.en.griffith` | RV_PASSAGES | mandala.sukta.rc | RV_COMPLETE | RV_VALIDATED |
+| `rigveda-shakala.en.griffith` | 10532 (10505 verse, 27 note) | maṇḍala.sūkta.ṛc, e.g. 10.90.1; notes `<verse>.n<k>` | partial | **no** (unproofread e-text) |
 
-Ingested in total: 26 editions and RV_TOTAL passages.
+Ingested in total: 26 editions and 18,957 passages (8,425 without the Ṛgveda).
 
 Edition details:
 
@@ -94,6 +94,51 @@ Edition details:
 * **Vivekananda**: *Jñāna Yoga, Part II* (PG #72368; lectures given 1896, published New York 1907). New work
   id `vivekananda-jnana-yoga-2`, `kind: original`.
 * **Griffith, Ṛgveda** (Wikisource, *The Hymns of the Rigveda*, 2nd ed. 1896): see the Ṛgveda section below.
+
+## Ṛgveda (Griffith)
+
+* **Source.** English Wikisource, *The Hymns of the Rigveda* (R. T. H. Griffith, 2nd ed., 1896): one page per
+  hymn, `Book N/Hymn M`, found through each Book page's sub-page links. All 1,028 hymn pages (including the
+  Vālakhilya, VIII.49–59) were read, with no 404s.
+* **Page formats.** `extra.ws_format` records the format of each page.
+  * `pre` (1,023 pages): an older pasted plain e-text. It has no diacritics and none of Griffith's notes, and
+    gives the first word of each hymn in capitals.
+  * `poem` (4 pages, e.g. I.1 and I.32): transcribed from the 1896 scans. Griffith's notes there are `note`
+    passages (`<verse>.n<k>`, or `<hymn>.n<k>` for hymn-level notes).
+  * `p` (1 page, X.90, the Puruṣa-sūkta): the same e-text as plain paragraphs.
+* **Refs.** Griffith's own numbering, which is the standard Śākala maṇḍala.sūkta.ṛc, so refs align with
+  `rigveda-shakala.sa.dcs`. There is one exception: Griffith numbers the dvipadā hymns I.65–70 by paired
+  stanzas (5/5/5/5/5/6 against the ṛc counts 10/10/10/10/10/11), and refs there follow Griffith.
+  * Verse 1 is often unnumbered (it opens with a drop capital) and is taken as 1.
+  * `path` gives Book, hymn and verse. `extra.source_url` gives the hymn page.
+* **Counts against the standard.** Hymns per maṇḍala match the standard 191/43/62/58/87/75/104/103/114/191,
+  except that I.179 is missing. Verses per maṇḍala match the standard Śākala counts (10,552 in all) in
+  maṇḍalas 2, 3, 4, 6, 7 and 8. Every difference is explained:
+  * **I: 1,970 of 2,006.** The dvipadā pairing accounts for −30. I.179 (6 verses) is absent: the Wikisource
+    page has only J. B. Hare's note that the hymn was "only found in the Appendix, with certain lines translated
+    in Latin", and that note is not taken as text.
+  * **V: 726 of 727.** V.55.8 has no number in the e-text, so it stays inside 5.55.7.
+  * **IX: 1,107 of 1,108.** IX.7.9 has no number, so it stays inside 9.7.8.
+  * **X: 1,745 of 1,754.** X.61.5–9 and X.86.16–17 are absent from the e-text. These are probably verses Griffith
+    left untranslated, but this was not checked against the printed book. X.48.7 and X.132.5 have no number, so
+    they stay inside the preceding verse.
+  * DCS refs for the Ṛgveda are half-verse sentences (1.1 has 10, 1.2 has 16), so there was no per-hymn DCS
+    comparison.
+* **Irregular numbers in the e-text**, recorded in `validation_notes`:
+  * misprints read in sequence and kept in `extra.printed_number`: I.91 "16" for 18, V.44 "11" for 14,
+    VIII.82 "2§" for 29;
+  * numbers printed as "2,", "6,", "12," or "1.AGNI" (II.10, II.28, III.8, V.32, VIII.48), read as numbers.
+* **Unnumbered verses are flagged.** Verses with at least twice their hymn's usual number of lines are listed
+  in `validation_notes`, because they may contain an unnumbered verse. There are 8, and the only false
+  positives are X.106.5–8 (Wilson's long-lined rendering).
+* **Text quirks.** OCR slips such as "1 have", "1ndra" and "Fbr" are kept as in the e-text. Griffith's Latin
+  rendering of I.126.6–7 is kept.
+* **Completeness and validation.** `completeness: partial` (I.179 and the verses above are missing), and
+  `validated: false`: almost all pages are an unproofread pasted e-text, and some scan pages are at
+  ProofreadPage quality 1–2.
+  * Spot checks: 10/10 in the ingester, and 20/20 in a strict independent check (exact characters,
+    whitespace ignored) against the cached pages.
+  * No navigation or boilerplate passages, no duplicate refs.
 
 ## Granularity and text handling
 
@@ -151,7 +196,7 @@ Edition details:
   * Müller Kaṭha: the transcription numbers I.3.15–17 as 18–20. They were read in sequence (Kaṭha I.3 has 17).
   * Johnston 2.5 and 3.34 and Yājñavalkya 2.129–132 have no period after the number, and Yājñavalkya
     2.151 and 2.175 have no space after it. A lenient pattern was used for these two texts.
-  * Griffith 1.91 prints "16" for 18.
+  * Griffith (Ṛgveda): see the Ṛgveda section for misprinted and unnumbered verses.
 * **Aitareya (Müller)**: the Wikisource page is a pasted, typed e-text, not scan-backed. Diacritics are
   simplified and some verse numbers are missing: Āraṇyaka 1.3.3.1, 3.2.3.3 and 3.2.4.5 have no number in
   the e-text, so their text stays with the preceding verse or becomes `.p<n>` prose. Both editions are

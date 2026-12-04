@@ -25,11 +25,11 @@ from typing import Iterator
 
 from ..llm.client import LLM, LLMError
 from ..search.core import Library, Retriever
-from ..textutil import detect_script, quote_key
+from ..textutil import detect_script
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resources_for, screen
-from .verify import verify
+from .verify import _QUOTE, _qtext, quote_in, verify
 
 MAX_HISTORY_TURNS = 10
 
@@ -105,9 +105,12 @@ class Guide:
                              f"edition(s) of that work — gently point this out; do not pretend it exists.")
             elif r["exists"] and r["passages"]:
                 pinned.append(r["passages"][0])
-        for q in re.findall(r"[\"“]([^\"”]{12,300})[\"”]", text):
-            found = self.lib.search_passages(q, k=3)
-            hit = [p for p in found if quote_key(q)[:40] in quote_key(p["text"] + (p.get("translit") or ""))]
+        for qm in _QUOTE.finditer(text):
+            q = _qtext(qm)
+            if len(q) < 12 or len(q) > 600 or len(q.split()) < 3:
+                continue
+            found = self.lib.search_passages(q, k=5)
+            hit = [p for p in found if quote_in(q, [p["text"], p.get("translit") or ""])]   # the whole quotation
             if hit:
                 pinned.append(hit[0])
             else:
@@ -123,7 +126,12 @@ class Guide:
         first, last = ps[0], ps[-1]
         ed = self.lib.edition(first["edition_id"]) or {}
         work = self.lib.work(first["work_id"]) or {}
-        label = first["ref_label"] if first is last else f"{first['ref_label']}–{last['ref'].split('.')[-1]}"
+        if first is last:
+            label = first["ref_label"]
+        else:
+            fr, lr = first["ref"].split("."), last["ref"].split(".")
+            same_parent = len(fr) == len(lr) and fr[:-1] == lr[:-1]
+            label = f"{first['ref_label']}–{lr[-1] if same_parent else last['ref']}"
         card = {
             "n": n, "pids": pids, "work_id": first["work_id"], "work_title": work.get("title"),
             "ref": first["ref"], "label": label, "edition_id": ed.get("edition_id"), "edition_title": ed.get("title"),
@@ -135,7 +143,12 @@ class Guide:
         }
         spk = self.lib.speakers.for_refs(first["work_id"], [p["ref"] for p in ps])
         if spk:
-            card["speakers"] = spk
+            # only the verse itself (original or translation) is the speaker's words; a commentary is the
+            # commentator's, so it carries the verse's speakers separately and is never labelled as their speech
+            if ed.get("kind") in ("original", "translation"):
+                card["speakers"] = spk
+            else:
+                card["verse_speakers"] = spk
         # aligned original-language text, when the edition is a translation sharing the ref system
         if ed.get("kind") != "original":
             for p in self.lib.aligned(first["work_id"], first["ref"]):
@@ -225,7 +238,11 @@ class Guide:
                 if len(body) > 1400:
                     body = body[:1400] + " …"
                 voice = ""
-                if c.get("speakers"):
+                if c.get("verse_speakers") and not c.get("speakers"):
+                    voice = ("\n(Commentary: these are the words of " + (c.get("author") or "the commentator") +
+                             ", explaining a verse spoken by " + "; ".join(sp["name"] for sp in c["verse_speakers"]) +
+                             ". Never present them as the speaker's own words.)")
+                elif c.get("speakers"):
                     voice = "\n(Spoken by " + "; then ".join(
                         sp["name"] + (f", addressing {sp['addressee']}" if sp.get("addressee") else "") +
                         (f" — {sp['note']}" if sp.get("note") else "") for sp in c["speakers"]) + ")"
@@ -248,6 +265,8 @@ class Guide:
         parts.append(lang_hint)
         if crisis:
             parts.append(P.CRISIS_ADDENDUM)
+        elif analysis.get("risk") == "elevated":
+            parts.append(P.ELEVATED_ADDENDUM)
         return "\n\n".join(parts)
 
     def _compose_messages(self, history, context: str) -> list[dict]:
@@ -268,16 +287,24 @@ class Guide:
         last_user = history[-1]["content"]
         scr = screen(" ".join(m["content"] for m in history[-4:] if m["role"] == "user"))
         if scr["level"] != "none":
+            # crisis and elevated (abuse, violence) both get helplines: a disclosure of abuse needs them as much
             yield {"type": "safety", "level": scr["level"], "signals": scr["signals"],
-                   "resources": resources_for(opts.region) if scr["level"] == "crisis" else []}
+                   "resources": resources_for(opts.region)}
 
         yield {"type": "stage", "stage": "listening"}
         analysis = self.understand(history, prior_case, opts)
         analysis["_last_user"] = last_user
         timing["understand"] = round(time.time() - t0, 1)
-        crisis = scr["level"] == "crisis" or analysis.get("risk") == "crisis"
-        if crisis and scr["level"] != "crisis":
-            yield {"type": "safety", "level": "crisis", "signals": ["model"], "resources": resources_for(opts.region)}
+        if analysis.get("_fallback"):
+            # the model could not assess risk: never report "none" on the strength of a failed call
+            analysis["risk"] = scr["level"] if scr["level"] != "none" else "unknown"
+            analysis["risk_reason"] = "not assessed by the model (it failed); deterministic screen only"
+        rank = {"none": 0, "unknown": 0, "elevated": 1, "crisis": 2}
+        risk = max((scr["level"], analysis.get("risk") or "none"), key=lambda r: rank.get(r, 0))
+        crisis = risk == "crisis"
+        analysis["risk"] = risk
+        if rank.get(risk, 0) > rank[scr["level"]]:
+            yield {"type": "safety", "level": risk, "signals": ["model"], "resources": resources_for(opts.region)}
 
         yield {"type": "stage", "stage": "searching"}
         t1 = time.time()
@@ -322,7 +349,8 @@ class Guide:
         timing["compose"] = round(time.time() - t2, 1)
 
         yield {"type": "stage", "stage": "checking"}
-        final, report = verify(draft, cards, notes, lib=self.lib)
+        final, report = verify(draft, cards, notes, lib=self.lib,
+                               quotable=[m["content"] for m in history if m["role"] == "user"])
         extra_cards = []
         for att in report.get("refs_attached", []):
             c = self._source_card(len(cards) + len(extra_cards) + 1, [att["pid"]])
@@ -337,4 +365,5 @@ class Guide:
                                                                        "doctrine")}
                          for k, v in notes.items()},
                "verification": report, "analysis": analysis, "crisis": crisis,
-               "resources": resources_for(opts.region) if crisis else [], "timing": timing}
+               "risk": risk, "resources": resources_for(opts.region) if rank.get(risk, 0) >= 1 else [],
+               "timing": timing}

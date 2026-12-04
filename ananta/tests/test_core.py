@@ -96,7 +96,7 @@ def test_verify_quotes_markers_refs_speakers(lib):
             f'Krishna says that you should not be familiar with the divine [1]. See Gita 19.5 [7].')
     out, rep = verify(text, [c1, c2], {}, lib=lib)
     assert rep["quotes_checked"] == 2 and len(rep["quotes_unverified"]) == 1
-    assert "(paraphrase)" in out                                  # invented quote demoted
+    assert "(wording not found in the sources)" in out           # invented quote demoted, marker dropped
     assert "7" in rep["markers_removed"]                          # marker to a non-existent source removed
     assert rep["refs_not_found"] == ["Gita 19.5"]                 # non-existent verse flagged in text
     assert any(f["said"] == "Krishna" and f["speaker"] == "Arjuna" for f in rep["attributions_fixed"])

@@ -17,42 +17,112 @@ from __future__ import annotations
 
 import re
 
-from ..textutil import quote_key
+from ..textutil import quote_key, quote_words
 
 _MARK = re.compile(r"\[(N|C|D)?(\d{1,2})\]")
 _SPEECH = re.compile(r"\b(?:says|said|say|tells|told|teaches|taught|declares|declared|replies|replied|asks|asked|"
                      r"explains|explained|reminds|reminded|answers|answered|speaks|spoke|urges|urged|counsels|"
                      r"counsell?ed|assures|assured|promises|promised|warns|warned|instructs|instructed|advises|"
                      r"advised|cries|cried|confesses|confessed|pleads|pleaded|prays|prayed|admits|admitted|"
-                     r"exclaims|exclaimed|insists|insisted|responds|responded|proclaims|proclaimed|states|stated)\b")
+                     r"exclaims|exclaimed|insists|insisted|responds|responded|proclaims|proclaimed|states|stated|"
+                     r"puts\s+it|put\s+it|observes|observed|notes|noted|points\s+out|pointed\s+out|"
+                     r"writes|wrote|sings|sang|commands|commanded|announces|announced|laments|lamented)\b")
+# phrasings where the speaker's name follows: "According to Krishna, ..."
+_LEAD = re.compile(r"\b(?:according\s+to|in\s+the\s+words\s+of|as\s+per|in\s+the\s+voice\s+of)\b", re.I)
 _POSS_NOUN = re.compile(r"^\s*(?:own\s+)?(?:words?|teachings?|reply|answer|counsel|response|question|plea|prayer|"
                         r"advice|instructions?|promise|confession|statement|declaration|assurance|lament|vow)\b",
                         re.I)
 _TOKEN = re.compile(r"[^\W\d_]+(?:['’]s)?")
-_QUOTE = re.compile(r"[\"“]([^\"“”]{3,600}?)[\"”]")
+# quotation styles: straight and curly double quotes, curly single quotes, guillemets, low-high quotes
+_QUOTE = re.compile(r'"([^"\n]{2,3000}?)"|“([^“”]{2,3000}?)”|‘((?:[^‘’]|’(?=\w)){2,3000}?)’(?!\w)'
+                    r"|«\s*([^«»]{2,3000}?)\s*»|„([^„“”]{2,3000}?)[“”]")
+_ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
+_INDIC = re.compile("[\u0900-\u0DFF]")
+MIN_QUOTE_WORDS = 3
+UNVERIFIED_LABEL = " (wording not found in the sources)"
 
 
-def _source_keys(src: dict) -> list[str]:
-    keys = [quote_key(src.get("text", ""))]
-    for k in ("translit", "original_text", "original_translit"):
-        if src.get(k):
-            keys.append(quote_key(src[k]))
-    return keys
+def _qtext(m: re.Match) -> str:
+    return next(g for g in m.groups() if g is not None)
 
 
-def _matches(quote: str, keys: list[str]) -> bool:
-    frags = [quote_key(f) for f in re.split(r"\s*(?:\.\.\.|…)\s*", quote) if f.strip()]
-    frags = [f for f in frags if len(f) >= 6]
+def _source_texts(src: dict) -> list[str]:
+    return [src[k] for k in ("text", "translit", "original_text", "original_translit") if src.get(k)]
+
+
+_HAY_CACHE: dict[int, tuple] = {}
+
+
+def _hays(text: str) -> tuple[str, str]:
+    h = _HAY_CACHE.get(id(text))
+    if h is None or h[0] is not text:
+        h = (text, " " + quote_words(text) + " ", quote_key(text))
+        if len(_HAY_CACHE) > 512:
+            _HAY_CACHE.clear()
+        _HAY_CACHE[id(text)] = h
+    return h[1], h[2]
+
+
+def quote_in(quote: str, texts: list[str]) -> bool:
+    """True if every fragment of the quotation (split at ellipses) occurs, in order and on word boundaries, in ONE
+    of the texts. Indic-script fragments are compared without spaces (word division in Sanskrit is editorial) but
+    with all vowel signs and viramas."""
+    frags = [f for f in _ELLIPSIS.split(quote) if quote_words(f)]
     if not frags:
-        return True
-    return all(any(f in k for k in keys) for f in frags)
+        return False
+    for t in texts:
+        if not t:
+            continue
+        words_hay, key_hay = _hays(t)
+        pos_w = pos_k = 0
+        ok = True
+        for f in frags:
+            if _INDIC.search(f):
+                k = quote_key(f)
+                i = key_hay.find(k, pos_k)
+                if i < 0:
+                    ok = False
+                    break
+                pos_k = i + len(k)
+            else:
+                k = " " + quote_words(f) + " "
+                i = words_hay.find(k, pos_w)
+                if i < 0:
+                    ok = False
+                    break
+                pos_w = i + len(k) - 1
+        if ok:
+            return True
+    return False
 
 
-def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None) -> tuple[str, dict]:
-    """sources: list in marker order ([1] = sources[0]); notes: {'N1': {...}, 'C1': {...}}."""
-    report = {"markers_removed": [], "quotes_checked": 0, "quotes_unverified": [], "refs_checked": 0,
-              "refs_not_found": [], "refs_attached": [], "attributions_checked": 0, "attributions_fixed": [],
-              "used": []}
+def _matches(quote: str, src: dict) -> bool:
+    return quote_in(quote, _source_texts(src))
+
+
+def _markers_after(text: str, pos: int) -> list[re.Match]:
+    """Plain [n] markers directly after a quotation (allowing closing punctuation and spaces)."""
+    out = []
+    m = re.match(r"[\s.,;:!?)’'\"”»]{0,4}", text[pos:])
+    p = pos + (m.end() if m else 0)
+    while True:
+        mm = _MARK.match(text, p)
+        if not mm:
+            break
+        out.append(mm)
+        p = mm.end()
+        sp = re.match(r"[\s,]{0,2}", text[p:])
+        p += sp.end() if sp else 0
+    return out
+
+
+def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
+           quotable: list[str] | None = None) -> tuple[str, dict]:
+    """sources: list in marker order ([1] = sources[0]); notes: {'N1': {...}, 'C1': {...}}.
+    quotable: other texts that may be quoted without a source marker (the person's own messages)."""
+    report = {"markers_removed": [], "quotes_checked": 0, "quotes_unverified": [], "quotes_repointed": [],
+              "refs_checked": 0, "refs_not_found": [], "refs_unchecked": [], "refs_attached": [],
+              "attributions_checked": 0, "attributions_fixed": [], "used": []}
     n_src = len(sources)
 
     # 1. markers
@@ -69,32 +139,82 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None) -> 
         return ""
     text = _MARK.sub(fix_marker, text)
 
-    # 2. quotations
-    all_keys = [k for s in sources for k in _source_keys(s)]
+    def check(q: str, cited: list[int]) -> tuple[bool, int | None]:
+        """(verified, index of the source to point the marker at)"""
+        if cited:
+            for i in cited:
+                if _matches(q, sources[i]):
+                    return True, i
+            for i in range(n_src):                      # right words, wrong marker: point at the real source
+                if i not in cited and _matches(q, sources[i]):
+                    return True, -1 - i
+            return False, None
+        if any(_matches(q, c) for c in sources):
+            return True, None
+        if quotable and quote_in(q, quotable):           # the person's own words, quoted back to them
+            return True, None
+        return False, None
+
+    # 2a. Markdown blockquotes: a block of lines starting with ">" presents its text as a quotation
+    def fix_block(m):
+        block = m.group(0)
+        body = " ".join(re.sub(r"^\s*>\s?", "", ln) for ln in block.splitlines())
+        marks = [mm for mm in _MARK.finditer(body) if mm.group(1) is None]
+        tail = text[m.end():m.end() + 40]
+        marks += [mm for mm in _markers_after(tail, 0) if mm.group(1) is None]
+        q = _MARK.sub("", body).strip().strip('"“”‘’«»').strip()
+        if len(re.findall(r"\w+", q)) < MIN_QUOTE_WORDS:
+            return block
+        report["quotes_checked"] += 1
+        cited = [int(mm.group(2)) - 1 for mm in marks if 1 <= int(mm.group(2)) <= n_src]
+        ok, where = check(q, cited)
+        if ok:
+            return block
+        report["quotes_unverified"].append(q)
+        return _MARK.sub("", body).strip() + UNVERIFIED_LABEL
+    text = re.sub(r"(?m)(?:^[ \t]*>.*(?:\n|$))+", lambda m: fix_block(m) + ("\n" if m.group(0).endswith("\n") else ""),
+                  text)
+
+    # 2b. inline quotations
     out, last = [], 0
     for m in _QUOTE.finditer(text):
-        q = m.group(1)
-        if len(re.findall(r"\w+", q)) < 4:
+        q = _qtext(m)
+        if len(re.findall(r"\w+", q)) < MIN_QUOTE_WORDS:
+            continue
+        if UNVERIFIED_LABEL.strip() in text[m.end():m.end() + 40]:
             continue
         report["quotes_checked"] += 1
-        after = text[m.end():m.end() + 12]
-        cited = _MARK.search(after)
-        keys = all_keys
-        if cited and cited.group(1) is None:
-            idx = int(cited.group(2)) - 1
-            if 0 <= idx < n_src:
-                keys = _source_keys(sources[idx]) + all_keys
-        if _matches(q, keys):
+        marks = [mm for mm in _markers_after(text, m.end()) if mm.group(1) is None]
+        cited = [int(mm.group(2)) - 1 for mm in marks if 1 <= int(mm.group(2)) <= n_src]
+        ok, where = check(q, cited)
+        if ok and (where is None or where >= 0):
             continue
-        report["quotes_unverified"].append(q)
         out.append(text[last:m.start()])
-        out.append(q.strip() + " (paraphrase)")
+        if ok:                                           # re-point the marker to the source that has the words
+            real = -1 - where
+            out.append(m.group(0))
+            end = m.end()
+            if marks:
+                out.append(text[m.end():marks[0].start()] + f"[{real + 1}]")
+                end = marks[-1].end()
+            report["quotes_repointed"].append({"quote": q, "from": [c + 1 for c in cited], "to": real + 1})
+            last = end
+            continue
+        # not found: drop the quotation marks AND the marker, so the words are not presented as the source's
+        report["quotes_unverified"].append(q)
+        out.append(q.strip() + UNVERIFIED_LABEL)
         last = m.end()
+        if marks:
+            out.append(text[m.end():marks[0].start()])
+            for mm in marks:
+                report["markers_removed"].append(f"{mm.group(2)} (quotation not in that source)")
+            last = marks[-1].end()
     out.append(text[last:])
     text = "".join(out)
 
     # 3. speaker attributions
-    if lib is not None and getattr(lib, "speakers", None) is not None and any(c.get("speakers") for c in sources):
+    if lib is not None and getattr(lib, "speakers", None) is not None and \
+            any(c.get("speakers") or c.get("verse_speakers") for c in sources):
         text = _check_attributions(text, sources, lib.speakers, report)
 
     # 4. prose references
@@ -103,16 +223,19 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None) -> 
         shift = 0
         for r in lib.find_references(text):
             report["refs_checked"] += 1
-            if not r["in_corpus"]:
-                continue  # a work we do not hold: cannot verify either way; left as is
-            if not r["exists"]:
+            a, b = r["span"]
+            insert = ""
+            if not r.get("work_id") or not r["in_corpus"]:
+                report["refs_unchecked"].append(r["text"])
+                insert = " (not verified: this work is not in the library)"
+            elif not r["exists"]:
                 report["refs_not_found"].append(r["text"])
-                a, b = r["span"]
                 insert = " (this reference could not be verified in the library)"
-                text = text[:b + shift] + insert + text[b + shift:]
-                shift += len(insert)
             elif (r["work_id"], r["ref"]) not in cited_refs and r["passages"]:
                 report["refs_attached"].append({"text": r["text"], "pid": r["passages"][0]["pid"]})
+            if insert:
+                text = text[:b + shift] + insert + text[b + shift:]
+                shift += len(insert)
     text = re.sub(r"[ \t]+([.,;:])", r"\1", text)
     text = re.sub(r"  +", " ", text)
     return text.strip(), report
@@ -126,9 +249,9 @@ def _sentences(text: str) -> list[tuple[int, int]]:
     while i < n:
         ch = text[i]
         end = None
-        if ch == "“":
+        if ch in "“«":
             inq = True
-        elif ch == "”":
+        elif ch in "”»":
             inq = False
             if i > 0 and text[i - 1] in ".!?":
                 end = i + 1
@@ -171,35 +294,53 @@ def _name_before(seg: str, speakers, wid: str):
     return None
 
 
+def _speaker_ids(c: dict) -> set[str]:
+    return {sp["id"] for sp in c.get("speakers") or []} | {x for sp in c.get("speakers") or [] for x in sp.get("also", [])}
+
+
 def _check_attributions(text: str, sources: list[dict], speakers, report: dict) -> str:
     edits: list[tuple[int, int, str]] = []        # (start, end, replacement) on `text`
     appends: list[tuple[int, str]] = []           # (position, note)
+
+    def checkable(c):
+        return c.get("speakers") or c.get("verse_speakers")
+
     for sa, sb in _sentences(text):
         sent = text[sa:sb]
         found = []
         for vm in _SPEECH.finditer(sent):
             found.append((vm.start(), vm.end(), "verb"))
+        for lm in _LEAD.finditer(sent):
+            found.append((lm.start(), lm.end(), "lead"))
         for tm in _TOKEN.finditer(sent):
             if re.search(r"['’]s$", tm.group(0)) and _POSS_NOUN.match(sent[tm.end():]):
                 found.append((tm.end(), tm.end(), "poss"))
-        for vstart, vend, how in found:
-            # which passages does this attribution point at? a quote right after the verb, else the sentence's markers
-            targets = []
+        marks = [(mm.start(), sources[int(mm.group(2)) - 1]) for mm in _MARK.finditer(sent)
+                 if mm.group(1) is None and 1 <= int(mm.group(2)) <= len(sources)]
+        # speakers of every verse cited in this sentence: a name that speaks in any of them is not "corrected"
+        sentence_valid = set().union(*[_speaker_ids(c) for _, c in marks]) if marks else set()
+        for vstart, vend, how in sorted(found):
+            # which passage does this attribution point at? a quotation right after it binds strictly; otherwise
+            # the clause's own marker (the first one after the verb, else the last one before it)
+            targets, by_quote = [], False
             qm = _QUOTE.search(sent, vend)
             if qm and qm.start() - vend <= 60:
-                targets = [c for c in sources if c.get("speakers") and _matches(qm.group(1), _source_keys(c))]
+                q = _qtext(qm)
+                after = [c for p, c in marks if p >= qm.end()][:1]
+                pool = after + [c for _, c in marks if c not in after] if after else [c for _, c in marks]
+                targets = [c for c in pool if checkable(c) and _matches(q, c)][:1]
+                by_quote = bool(targets)
             if not targets:
-                for mm in _MARK.finditer(sent):
-                    if mm.group(1) is None and 1 <= int(mm.group(2)) <= len(sources):
-                        c = sources[int(mm.group(2)) - 1]
-                        if c.get("speakers"):
-                            targets.append(c)
+                nxt = [c for p, c in marks if p >= vend]
+                prv = [c for p, c in marks if p < vstart]
+                pick = nxt[:1] or prv[-1:]
+                targets = [c for c in pick if checkable(c)]
             for c in targets:
                 wid = c.get("work_id")
-                hit = _name_before(sent[:vstart], speakers, wid)
+                hit = _name_before(sent[:vstart], speakers, wid) if how != "lead" else None
                 if not hit:
-                    m2 = re.match(r"\s+((?:the Lord)|[^\W\d_]+)", sent[vend:])   # "says Kṛṣṇa"
-                    if how == "verb" and m2:
+                    m2 = re.match(r"\s+((?:the Lord)|(?:(?:Śrī|Sri|Shri)\s+)?[^\W\d_]+)", sent[vend:])
+                    if how in ("verb", "lead") and m2:
                         sid = speakers.resolve_alias(m2.group(1), wid)
                         if sid:
                             hit = (vend + m2.start(1), vend + m2.end(1), m2.group(1), sid)
@@ -207,15 +348,25 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
                     continue
                 a, b, surface, sid = hit
                 report["attributions_checked"] += 1
-                valid = {sp["id"] for sp in c["speakers"]} | {x for sp in c["speakers"] for x in sp.get("also", [])}
-                if sid in valid:
+                if c.get("verse_speakers") and not c.get("speakers"):
+                    # a commentary card: its words are the commentator's, not the verse's speaker's
+                    if by_quote:
+                        who = c.get("author") or "a commentator"
+                        appends.append((sb, f" (These words are from {who}'s commentary on {c.get('label')}, "
+                                            f"not spoken by {surface}.)"))
+                        report["attributions_fixed"].append({"said": surface, "speaker": who, "source": c.get("label"),
+                                                             "action": "commentary, not speech"})
+                    break
+                valid = _speaker_ids(c)
+                if sid in valid or (not by_quote and sid in sentence_valid):
                     continue
                 true_names = [sp["name"] for sp in c["speakers"]]
                 fix = {"said": surface, "speaker": " / ".join(true_names), "source": c.get("label")}
                 object_zone = sent[vend:vend + 25]
                 true_in_object = any(speakers.resolve_alias(t.group(0), wid) in valid
                                      for t in _TOKEN.finditer(object_zone))
-                if len(c["speakers"]) == 1 and not c["speakers"][0].get("also") and not true_in_object:
+                single = len(c["speakers"]) == 1 and not c["speakers"][0].get("also")
+                if single and not true_in_object and len(marks) <= 1:
                     edits.append((sa + a, sa + b, c["speakers"][0]["name"]))
                     fix["action"] = "name corrected"
                 else:
@@ -224,8 +375,14 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
                     fix["action"] = "clarification added"
                 report["attributions_fixed"].append(fix)
                 break
-    # apply from the end so offsets stay valid; drop overlapping edits
-    ops = sorted([(a, b, r) for a, b, r in edits] + [(p, p, note) for p, note in appends], key=lambda x: -x[0])
+    # apply from the end so offsets stay valid; drop overlapping edits and repeated notes
+    seen = set()
+    ops = []
+    for a, b, r in sorted([(a, b, r) for a, b, r in edits] + [(p, p, note) for p, note in appends], key=lambda x: -x[0]):
+        if (a, r) in seen:
+            continue
+        seen.add((a, r))
+        ops.append((a, b, r))
     last_start = len(text) + 1
     for a, b, r in ops:
         if b > last_start:

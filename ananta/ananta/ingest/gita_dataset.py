@@ -39,6 +39,11 @@ PD_IN_ORIGIN = {"Swami Sivananda": "public domain in India since 2024 (author d.
                                    "in some other countries",
                 "Shri Purohit Swami": "public domain in India and the UK (author d. 1941); US status unclear"}
 INCLUDE_RESTRICTED = os.environ.get("ANANTA_INCLUDE_RESTRICTED") == "1"
+# The project's source registry (catalog/sources.json, "gita-json-gita-gita") says to exclude all modern translations
+# and commentaries from this dataset, and the site it was scraped from grants no permission. So even the works that
+# may be public domain in India (Sivananda, Purohit Swami) and the chapter summaries of uncertain provenance are
+# skipped unless the owner opts in (ANANTA_INCLUDE_MODERN=1, or `ananta fetch-texts --include-modern`).
+INCLUDE_MODERN = INCLUDE_RESTRICTED or os.environ.get("ANANTA_INCLUDE_MODERN") == "1"
 
 TRANSLATIONS = {
     # authorName: (slug, lang, rights_note, year)
@@ -165,7 +170,7 @@ def run() -> list[str]:
     # 3. translations
     trs = json.loads((d / "translation.json").read_text(encoding="utf-8"))
     for author, (slug, lang, rights_note, year) in TRANSLATIONS.items():
-        if author not in PD_IN_ORIGIN and not INCLUDE_RESTRICTED:
+        if (author not in PD_IN_ORIGIN and not INCLUDE_RESTRICTED) or not INCLUDE_MODERN:
             continue
         rc = "personal-use" if author in PD_IN_ORIGIN else "restricted"
         if author in PD_IN_ORIGIN:
@@ -191,7 +196,7 @@ def run() -> list[str]:
         rows = [c for c in cms if c["authorName"] == author and c["lang"] == langname]
         if not rows:
             continue
-        if modern and author not in PD_IN_ORIGIN and not INCLUDE_RESTRICTED:
+        if modern and ((author not in PD_IN_ORIGIN and not INCLUDE_RESTRICTED) or not INCLUDE_MODERN):
             continue
         if modern and author in PD_IN_ORIGIN:
             lic, rc = f"Modern commentary; {PD_IN_ORIGIN[author]}", "personal-use"
@@ -217,7 +222,9 @@ def run() -> list[str]:
                               extra={"school": school}))
         made.append(e.edition_id)
 
-    # 5. chapter summaries (modern, personal use) — used for orientation, never quoted as scripture
+    # 5. chapter summaries (modern, provenance uncertain) — opt-in only; used for orientation, never quoted
+    if not INCLUDE_MODERN:
+        return made
     e = Edition(edition_id="bhagavad-gita.en.chapter-summaries", title="Bhagavad Gītā — chapter summaries (modern)",
                 lang="en", kind="summary", license="Modern summaries in gita/gita dataset; provenance uncertain",
                 rights_class="personal-use", attribution="Chapter summaries via the gita/gita dataset", **common)

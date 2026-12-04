@@ -558,7 +558,7 @@ def cmd_ingest(a) -> None:
 # Sources whose terms allow personal use but not public redistribution: the app does not ship them; this command
 # downloads them from their publishers onto this computer (see docs/research/SOURCES_AND_LICENSING.md).
 PERSONAL_SOURCES = [
-    ("gita_dataset", "Bhagavad Gītā: Sanskrit text, classical commentaries, Sivananda and Purohit", True),
+    ("gita_dataset", "Bhagavad Gītā: Sanskrit text, transliteration and classical Sanskrit commentaries", True),
     ("gretil", "Sanskrit texts and commentaries from GRETIL (CC BY-NC-SA 4.0)", False),
     ("regional_ta", "Tamil devotional texts from Project Madurai", False),
     ("dcs", "Digital Corpus of Sanskrit (epics, Purāṇas, Vedic texts; about 1.2 GB download)", True),
@@ -573,6 +573,9 @@ def cmd_fetch_texts(a) -> None:
     have_git = shutil.which("git") is not None and (sys.platform != "darwin" or subprocess.run(
         ["xcode-select", "-p"], capture_output=True).returncode == 0)
     wanted = set(a.only.split(",")) if getattr(a, "only", None) else None
+    if getattr(a, "include_modern", False):
+        # opt-in: modern Gītā translations whose authors' works may be public domain in India (see gita_dataset.py)
+        os.environ["ANANTA_INCLUDE_MODERN"] = "1"
     changed = False
     for name, label, needs_git in PERSONAL_SOURCES:
         if wanted and name not in wanted:
@@ -582,7 +585,8 @@ def cmd_fetch_texts(a) -> None:
             _say(f"  {label}: already downloaded")
             continue
         if needs_git and not have_git:
-            _say(f"  {label}: skipped (needs git; on a Mac run `xcode-select --install`, then `ananta fetch-texts`)")
+            _say(f"  {label}: skipped (needs git: on a Mac, run `xcode-select --install` in Terminal, then open "
+                 f"the Ananta installer again; it picks up where it left off)")
             continue
         _say(f"  {label}: downloading and preparing…")
         try:
@@ -660,6 +664,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--only")
     s.add_argument("--force", action="store_true")
     s.add_argument("--no-build", action="store_true")
+    s.add_argument("--include-modern", action="store_true",
+                   help="also fetch Sivananda's and Purohit Swami's Gītā translations and the modern chapter summaries "
+                        "(possibly public domain in India; check your own country's law)")
     s.set_defaults(fn=cmd_fetch_texts)
     s = sub.add_parser("corpus-export", help="maintainers: copy redistributable editions into the repo")
     s.add_argument("--rights", default="redistributable")
