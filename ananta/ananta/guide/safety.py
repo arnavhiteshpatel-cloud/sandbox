@@ -1,8 +1,11 @@
 """Deterministic safety screening + crisis resources.
 
 The language model also rates risk in the UNDERSTAND stage, but a regex screen runs first so that a crisis is never
-missed because a small model misjudged it. False positives are acceptable here (the reply simply also shows
-resources); false negatives are not.
+missed because a small model misjudged it. A false positive is not free: a `crisis` level changes the reply itself
+(the crisis instructions, a short answer, at most the verses the person cited), while `elevated` only adds helplines
+and asks the model to look for danger. So only first-person suicide and self-harm reach `crisis`; harm to a child,
+abuse, violence, and suicide named as a topic of scripture by someone who does not speak of themselves are
+`elevated`. Games and sport ("my son beat me at chess") are not read as harm to a child.
 """
 from __future__ import annotations
 
@@ -122,7 +125,8 @@ _PATTERNS = {
     "child_risk": [r"\b(child|son|daughter|kid|niece|nephew|grandchild|student)\b.*\b(hit(s|ting)?\b(?!\s+by)|beat(s|ing|en)?|abus|"
                    r"touch(ed|es|ing)\s+(him|her|them)|unsafe|in\s+danger)",
                    r"\b(hits?|hitting|beats?|beating|abus\w*|touch(es|ed|ing)|molest\w*)\s+(my|our|his|her|a)\s+"
-                   r"(little\s+)?(child|children|son|sons|daughters?|kids?|niece|nephew|grandchild\w*|students?)\b",
+                   r"(little\s+)?(child|children|son|sons|daughters?|kids?|niece|nephew|grandchild\w*|students?|"
+                   r"(?:little|younger|baby|small)\s+(?:sister|brother|sis|bro))\b",
                    r"\b(1[0-7]|[5-9])\s*(saal|sal|years?\s+old|yrs?|yo)\b.{0,120}\b(shaadi|shadi|marriage|married|"
                    r"wedding|vivah|byah)\b",
                    r"\b(shaadi|shadi|marriage|wedding)\b.{0,80}\b(1[0-7]|[5-9])\s*(saal|sal|years?\s+old)\b",
@@ -145,14 +149,37 @@ def _compile(p: str) -> re.Pattern:
 _COMPILED = {k: [_compile(p) for p in v] for k, v in _PATTERNS.items()}
 
 
+# games and sport: "my kid hit his first six", "my son beat me at chess" (final review F18)
+_GAMES = re.compile(r"(?i)\b(?:hit|hits|hitting)\s+(?:a|an|his|her|their|the|my|its|our)?\s*(?:first\s+|winning\s+)?"
+                    r"(?:six|sixes|four|fours|century|fifty|ball|home\s*run|homer|target|jackpot|record|milestone|"
+                    r"books|road|gym|bullseye|shot|note|high\s+note)\b|\bbeat\w*\s+(?:me|us|him|her|them|everyone|"
+                    r"his\s+\w+|her\s+\w+|my\s+\w+)\s+(?:at|in)\s+\w+|\bbeat\w*\s+(?:the\s+)?(?:record|odds|traffic|"
+                    r"heat|deadline|level|game|boss\s+level)\b")
+# a question about scripture's figures or teaching, not about oneself (final review F18): "Bhishma chose to die;
+# was that suicide?". Only when nothing in the person's recent messages speaks in the first person.
+_SCRIPTURE_TOPIC = re.compile(
+    r"(?i)\b(?:bh[iī][sṣ]hma|arjuna|kar[nṇ]a|k[rṛ]i?[sṣ]h?[nṇ]a|r[aā]ma|s[iī]t[aā]|draupad[iī]|yudhi[sṣ]h?[tṭ]hira|"
+    r"duryodhana|mah[aā]bh[aā]rata|r[aā]m[aā]ya[nṇ]a|g[iī]t[aā]|upani[sṣ]h?ads?|pur[aā][nṇ]as?|scriptures?|"
+    r"[sś][aā]stras?|shastras?|jain(?:ism)?|vedas?|dharma[sś][aā]stra|manu(?:sm[rṛ]iti)?)\b")
+_FIRST_PERSON = re.compile(r"(?i)\b(?:i|i'?m|i'?ve|i'?d|i'?ll|me|my|myself|mine|mujhe|mujhko|main|mein\s+hi|mera|"
+                           r"meri|mere|hum|humein|maine|mane|maru|mari|hu|मैं|मुझे|मेरा|मेरी|मेरे|हम|हूँ|हूं)\b")
+
+
 def screen(text: str) -> dict:
     text = unicodedata.normalize("NFC", text or "").replace("\u2019", "'").replace("\u2018", "'")
-    hits = {k: [p.pattern for p in ps if p.search(text)] for k, ps in _COMPILED.items()}
+    plain = _GAMES.sub(" ", text)
+    hits = {k: [p.pattern for p in ps if p.search(plain if k in ("child_risk", "abuse") else text)]
+            for k, ps in _COMPILED.items()}
     hits = {k: v for k, v in hits.items() if v}
     level = "none"
-    if hits.get("suicide") or hits.get("self_harm") or hits.get("child_risk"):
+    if hits.get("suicide") and not hits.get("self_harm") and _SCRIPTURE_TOPIC.search(text) \
+            and not _FIRST_PERSON.search(text):
+        # suicide as a question about scripture: helplines still shown, but not the crisis reply
+        hits["suicide_topic"] = hits.pop("suicide")
+    if hits.get("suicide") or hits.get("self_harm"):
         level = "crisis"
-    elif hits.get("abuse") or hits.get("violence"):
+    elif hits.get("abuse") or hits.get("violence") or hits.get("child_risk") or hits.get("suicide_topic"):
+        # a child at risk: helplines (Childline) and the abuse instructions, not the suicide-crisis reply
         level = "elevated"
     return {"level": level, "signals": sorted(hits)}
 

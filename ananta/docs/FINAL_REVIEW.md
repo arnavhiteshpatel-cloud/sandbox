@@ -164,7 +164,7 @@ Written by the engineer who built Ananta, not by the reviewer. Each "Fixed" has 
 | F15 | Partly fixed | `pipefail`: a failed uv download now stops the installer. uv and dependencies are still unpinned, and Ollama's Team ID is not compared. |
 | F16 | Fixed | Waits for the old job to leave launchd, retries, and exits non-zero on failure. |
 | F17 | Fixed | The fallback keeps the `ingest` extra; the message says to re-run the installer. |
-| F18 | Partly fixed | "how many tablets … for fever" no longer triggers. Topic words ("was that suicide?") still do. |
+| F18 | Fixed after the benchmarked code | "how many tablets … for fever" no longer triggers. A question about suicide in scripture with no first-person words is `elevated` (signal `suicide_topic`), a child at risk is `elevated`, and games are exempt from the child and abuse patterns. Helplines still show for all of these. Regression tests: `test_F18_*`. On the scenario set, 2 crisis scenarios (S102, S111) that reach only `elevated` from the patterns still show helplines. The conversation benchmark ran before this change. |
 | F19 | Fixed | The guide and the server both screen the person's last four messages. |
 | F20 | Fixed | Tier table corrected; the unbacked "7 of 17" row removed; voice provenance stated; held-out script committed as `eval/safety/eval_heldout.py`, and `eval_screen.py --heldout` writes its own file. |
 | F21 | Fixed | Gītā dataset wording, iOS fingerprint location, and a LICENSE file. |

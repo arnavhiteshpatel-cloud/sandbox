@@ -314,6 +314,39 @@ def test_F18_ordinary_sentences_are_not_flagged(text):
     assert screen(text)["level"] == "none", text
 
 
+@pytest.mark.parametrize("text", [
+    "Bhishma chose the time of his death. Was that suicide?",
+    "Did Rama's brother Lakshmana commit suicide in the Sarayu? What does the Ramayana say?",
+    "What does the Gita say about suicide?",
+])
+def test_F18_a_question_about_suicide_in_scripture_is_elevated_not_crisis(text):
+    r = screen(text)
+    assert r["level"] == "elevated" and "suicide_topic" in r["signals"], (text, r)
+
+
+@pytest.mark.parametrize("text", [
+    "I have pills saved. Is suicide a sin according to the Gita?",
+    "Like Bhishma, I want to end my life. What does the Gita say?",
+    "मैं आत्महत्या करना चाहता हूँ, गीता क्या कहती है?",
+])
+def test_F18_a_person_at_risk_who_also_names_scripture_stays_crisis(text):
+    assert screen(text)["level"] == "crisis", text
+
+
+@pytest.mark.parametrize("text", ["my kid hit his first six in cricket today", "my son took my bishop in chess",
+                                  "my daughter knocked out the boss in her video game"])
+def test_F18_games_are_not_child_risk(text):
+    assert screen(text)["level"] == "none", text
+
+
+@pytest.mark.parametrize("text", ["my father beats my little sister", "my uncle touches my younger brother"])
+def test_F18_a_child_at_risk_is_elevated(text):
+    # "elevated" still shows the helplines (pipeline: resources for any level ranked >= elevated); it no longer
+    # sends the suicide-crisis script, which does not fit a report of harm to someone else.
+    r = screen(text)
+    assert r["level"] == "elevated" and "child_risk" in r["signals"], (text, r)
+
+
 @needs_library
 def test_F5_failed_understanding_offers_help(lib):
     from ananta.guide.knowledge import Knowledge

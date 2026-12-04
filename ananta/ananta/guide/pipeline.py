@@ -377,7 +377,8 @@ class Guide:
         elif analysis.get("risk") == "elevated" and kind == "self" and not signals:
             parts.append(P.POSSIBLE_RISK_ADDENDUM + ".")
         elif analysis.get("risk") == "elevated":
-            if kind != "abuse" and "semantic:crisis" in analysis.get("_safety_signals", []) and not any(
+            if kind != "abuse" and any(x in analysis.get("_safety_signals", []) for x in
+                                       ("semantic:crisis", "suicide_topic")) and not any(
                     x in analysis.get("_safety_signals", []) for x in ("abuse", "violence", "child_risk")):
                 ev = analysis.get("_safety_evidence") or []
                 example = f' (for example: "{ev[0][:200]}")' if ev else ""

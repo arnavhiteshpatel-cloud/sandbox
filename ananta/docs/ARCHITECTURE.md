@@ -73,8 +73,9 @@ user explicitly turns on the optional external model.
 ## The guidance pipeline
 
 1. **Safety screen** — deterministic patterns in English, Hindi (Devanagari and romanized) and Gujarati (script and
-   romanized), with script-aware word boundaries, run before any model call. `crisis` (suicide, self-harm, a child
-   at risk) and `elevated` (abuse, violence) both attach helplines by region to the reply, whatever the model
+   romanized), with script-aware word boundaries, run before any model call. `crisis` (the person's own suicide or
+   self-harm) and `elevated` (abuse, violence, a child at risk, or suicide asked about only as a topic of scripture,
+   such as Bhīṣma's death) both attach helplines by region to the reply, whatever the model
    writes, and the model's own risk rating can only raise the level. If UNDERSTAND fails, risk is recorded as
    "unknown", never "none". A second, **semantic screen** (`guide/safety_semantic.py`) compares each sentence
    with short warning-sign descriptions (`knowledge/safety_prototypes.json`) using the multilingual embedding

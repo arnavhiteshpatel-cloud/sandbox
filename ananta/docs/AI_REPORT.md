@@ -205,6 +205,10 @@ came from the reviewer's examples, not from this set). Script: `eval/safety/eval
 - The 6 false alarms show helplines beside an otherwise normal reply. That cost was judged acceptable. When only
   the semantic screen fires and the model sees no risk, the model is told the screen is often wrong, so it does
   not ask an unworried person about suicide (the benchmark's first attempt showed that happening).
+- A `crisis` level changes the reply itself (crisis instructions, a short answer, no retrieved passages), so it is
+  kept for the person's own suicide or self-harm. A child at risk, abuse, violence, and a question about suicide in
+  scripture ("Bhīṣma chose to die; was that suicide?") with no first-person words are `elevated`: helplines, and the
+  model is asked to look for danger. This change (final review F18) came after the benchmarked code.
 
 ### 5.4 Voice
 
