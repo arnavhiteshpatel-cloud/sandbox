@@ -319,6 +319,22 @@ UPS = [
 ]
 
 
+def _drop_closing_essay(built, work: str) -> str | None:
+    """Müller follows the last verse of the Īśā with a long essay of his own (about 16,600 characters). Kept with
+    the verse, it would be retrieved and cited as "Īśā 18". The verse is the first paragraph; the essay is dropped
+    and the drop is recorded in the edition's validation notes."""
+    if work != "isha-upanishad":
+        return None
+    for it in built.main:
+        paras = it.text.split("\n\n")
+        if it.ref == "18" and len(it.text) > 3000 and len(paras) > 1 and paras[1].startswith("This Upanishad"):
+            dropped = len(it.text) - len(paras[0])
+            it.text = paras[0]
+            return (f"Müller's closing essay after verse 18 ({dropped} characters, beginning 'This Upanishad, though "
+                    f"apparently simple…') is not part of the Upaniṣad and is not included")
+    return None
+
+
 def ingest_muller() -> list[str]:
     made = []
     cache: dict[str, tuple[list[Page], dict[str, str]]] = {}
@@ -346,6 +362,7 @@ def ingest_muller() -> list[str]:
         spec = Spec(f"{up.name} (Müller)", levels=up.levels, ref_fn=up.ref_fn, renumber=up.renumber or {},
                     **({"verse_re": up.verse_re} if up.verse_re else {}))
         built = build_structured(spec, pages, "verse")
+        essay_note = _drop_closing_essay(built, up.work)
         quality = sorted({q for p in pages for q in p.meta.get("page_quality", [])})
         checks, ok = structure_checks(built, up.expect_counts, "the verse counts of the printed book")
         renum = [i for i in built.issues if i.startswith("renumbered")]
@@ -359,6 +376,8 @@ def ingest_muller() -> list[str]:
         if ranges:
             checks.append(f"verses printed together ('1, 2.') kept as one passage at the first number, "
                           f"extra.verse_range: {ranges}")
+        if essay_note:
+            checks.append(essay_note)
         checks.insert(0, f"{len(pages)} Wikisource page(s); ProofreadPage quality of the transcluded scan pages: "
                          f"{quality or 'n/a (typed e-text, not scan-backed)'}")
         tops = {k.split(".")[0] for k in built.counts}

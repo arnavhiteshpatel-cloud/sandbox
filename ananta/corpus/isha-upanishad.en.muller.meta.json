@@ -16,13 +16,13 @@
  "script": "Latn",
  "completeness": "complete",
  "validated": true,
- "validation_notes": "1 Wikisource page(s); ProofreadPage quality of the transcluded scan pages: [4]; numbered units 18 in 1 sections; numbering gaps 0; all 1 sections match the verse counts of the printed book; passages by kind {'verse': 18, 'note': 19}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10",
+ "validation_notes": "1 Wikisource page(s); ProofreadPage quality of the transcluded scan pages: [4]; numbered units 18 in 1 sections; numbering gaps 0; all 1 sections match the verse counts of the printed book; passages by kind {'verse': 18, 'note': 19}; navigation-only passages: 0; PG/Wikisource boilerplate in passages: 0; spot checks (10 seeded random passages, 8-word chunks vs the raw cached source): 10/10 Müller's closing essay after verse 18 (16654 characters, beginning 'This Upanishad, though apparently simple…') is not part of the Upaniṣad and is not included.",
  "notes": "Müller's italic letters (his notation for ṭ, ḍ, ṇ, c, j etc.) appear as plain letters. Müller's explanatory sentences between verses are kept with the verse they follow. Transcription from English Wikisource; the transcribed text is a public-domain work (Wikisource site content is CC BY-SA 4.0).",
  "ingester": "ananta.ingest.sacred_vedic",
  "ingested_at": "2026-12-04T02:25:52+00:00",
  "stats": {
   "passages": 37,
-  "chars": 21652,
+  "chars": 4998,
   "duplicate_refs": 0
  }
 }
