@@ -105,7 +105,8 @@ user explicitly turns on the optional external model.
      ignored, word boundaries are not, ellipsis fragments must all come from that one source and in order, and
      Indic text keeps its vowel signs. Words found in a different source get their marker re-pointed. Words found
      nowhere lose their quotation marks and their marker and are labelled "(wording not found in the sources)".
-     The person's own words may be quoted back to them;
+     The person's own words may be quoted back to them, and words offered for the person to say ("ask him: …",
+     with no marker and no scripture named in the sentence) are listed as suggestions rather than checked;
    * speaker attributions ("Krishna says …", "As Krishna puts it", "According to Krishna") are bound to their own
      clause's marker or quotation and checked against that passage's speakers; commentary quoted as the verse
      speaker's words is flagged. Speaker data exists only for the Bhagavad Gītā;

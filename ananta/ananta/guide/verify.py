@@ -42,6 +42,14 @@ _SCRIPTURE_VOICE = re.compile(
     r"(?i)\b(?:k[rṛ]i?[sṣ]h?[nṇ]a|arjuna|the\s+lord|bhagavan|bhagwan|god|g[iī]t[aā]|upani[sṣ]h?ads?|scriptures?|"
     r"vedas?|r[aā]ma|[sś]iva|shiva|vy[aā]sa|sanjaya|the\s+(?:verse|text|sloka|shloka|sutra))\b")
 USER_WORDS_LABEL = " (these are your words, not the scripture's)"
+# words offered for the person to say ("ask him: "Papa, are you all right?""): quoted, but not a quotation of a
+# source. Only a second-person speech cue just before the quotation counts, and never in a sentence that names
+# scripture (then the words are checked as usual).
+_SUGGEST = re.compile(
+    r"(?i)\b(?:you\s+(?:could|might|can|may|should|would)\s+(?:\w+\s+){0,2}?(?:say|ask|tell|write|text|message|"
+    r"reply|answer|begin|start|try)|(?:ask|asking|tell|telling|write|writing|text|texting|message|messaging|call|"
+    r"calling|reply|replying)\s+(?:him|her|them|your\s+\w+)|(?:say|saying)\s+to\s+(?:him|her|them|your\s+\w+)|"
+    r"try\s+(?:saying|asking|writing|telling)|(?:say|ask|write|tell\s+\w+)\s+something\s+like)\b")
 _ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
 _INDIC = re.compile("[\u0900-\u0DFF]")
 MIN_QUOTE_WORDS = 3
@@ -240,6 +248,14 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             continue
         if ok and (where is None or where >= 0):
             continue
+        if not ok and not marks:
+            # words suggested for the person to say, not presented as a source (no marker, no reference, a
+            # second-person speech cue just before, and no scripture named in the sentence)
+            lead = text[max(sa, m.start() - 120):m.start()]
+            if _SUGGEST.search(lead) and not _SCRIPTURE_VOICE.search(text[sa:m.start()] + text[m.end():sb]):
+                report["quotes_checked"] -= 1
+                report.setdefault("quotes_suggested", []).append(q)
+                continue
         out.append(text[last:m.start()])
         if ok:                                           # re-point the marker to the source that has the words
             real = -1 - where

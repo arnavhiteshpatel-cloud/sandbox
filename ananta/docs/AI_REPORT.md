@@ -54,6 +54,10 @@ The verification report is stored with every reply and shown in the interface ("
 - It checks who speaks only where speaker data exists (the Bhagavad Gītā). It recognises references in the common
   English forms ("Gita 2.47", "gita (2.47)", "BG II.47", "Bhagavad Gita, chapter 2, verse 47", ranges such as
   "2.47-50"), and Gītā references in Devanagari or Gujarati script, not every possible phrasing.
+- Words the reply offers for the person to say ("ask him: \"Papa, are you all right?\"") are not checked when they
+  carry no source number or verse reference, follow a second-person cue such as "ask him" or "you could say", and
+  their sentence names no scripture. The report lists them separately. A model could, in principle, slip an
+  invented "quotation" into that shape; it would then be shown as advice, not as scripture.
 
 ## 3. Model selection
 

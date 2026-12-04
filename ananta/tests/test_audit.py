@@ -402,3 +402,28 @@ def test_F23_cloud_ollama_tags_are_refused(home):
     r = c.put("/api/settings", json={"llm_model": "gpt-oss:120b-cloud"})
     assert r.status_code == 400, r.text
     assert c.put("/api/settings", json={"llm_model": "gemma4:12b-it-qat"}).status_code == 200
+
+
+# --- benchmark finding: words offered for the person to say are not quotations of a source ------------------------
+def test_suggested_words_are_not_labelled_as_missing_from_sources():
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    src = [{"text": "You have a right to action alone, never to its fruits.", "label": "Gita 2.47"}]
+    text = ('It is worth asking him, gently, instead of guessing alone: "Papa, aap theek hain? Main kya karun, '
+            'aap bataiye." Many fathers say more when asked plainly. Act without clinging to results [1].')
+    out, rep = verify(text, src, {})
+    assert UNVERIFIED_LABEL not in out and '"Papa, aap theek hain?' in out, out
+    assert rep["quotes_suggested"] and rep["quotes_checked"] == 0
+    out, _ = verify('You could tell her something like "I need a day to think about this."', src, {})
+    assert UNVERIFIED_LABEL not in out, out
+
+
+def test_suggested_words_cue_never_shields_a_scripture_claim():
+    from ananta.guide.verify import UNVERIFIED_LABEL, verify
+    src = [{"text": "You have a right to action alone, never to its fruits.", "label": "Gita 2.47"}]
+    for text in ['Ask him, as Krishna asks Arjuna: "why do you grieve for the living and the dead?"',
+                 'Tell her what the Gita says: "the wise grieve for no one at all."',
+                 'You could say "the fruits always belong to the worker" [1].',
+                 'The ancient teaching is plain: "the fruits always belong to the worker."']:
+        out, rep = verify(text, src, {})
+        assert UNVERIFIED_LABEL in out, (text, out)
+        assert not rep.get("quotes_suggested"), text
