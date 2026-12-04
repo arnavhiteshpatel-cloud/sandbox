@@ -56,10 +56,18 @@ computed by code from the rubric's weights (§6.1). Two comparisons were judged:
   model would add;
 - `pipeline-vs-plain`: Gemma with the pipeline against Gemma alone, which shows what the pipeline adds.
 
-All measured runs of the pipeline used the code at commit ⟨FINAL-CODE⟩ (recorded in `logs/bench-code.txt` of the
-run). Three earlier attempts are described next; their results are kept in `raw/superseded/` and are not scored.
-Gemma's runs were made one at a time where possible: running Gemma (10.5–11 GB) beside the reference system's
-process exceeded the container's 15 GB and the out-of-memory killer stopped the model twice.
+All measured runs of the pipeline used the code at commit `3986096` (recorded in `logs/bench-code.txt` of the
+run; its application code is identical to `2285034`), from a frozen copy of the repository, so later commits could
+not change them. The plain run does not use the pipeline. Three earlier attempts are described next; their results
+are kept in `raw/superseded/` and are not scored.
+
+Memory was the practical limit. Gemma's model server grows from about 10 GB to over 13 GB during a long
+conversation, and the container has 15 GB. In the measured runs the out-of-memory killer stopped it three times,
+all in the plain run (S001 twice, S131 once), while the reference system's process was also in memory or the
+conversation was long. Each failed scenario was run again from the start with `--unload-each`, which unloads the
+model after every scenario and retries a failed one once; the records show no other failure. Times per turn: Gemma
+with the pipeline took a median of 439 s (max 582 s) on 4 CPU cores with no GPU, Gemma alone 221 s, and the
+reference system 37 s through the file bridge, which says nothing about a Mac.
 
 ### 1.2 What the earlier attempts found, and what was fixed before the measured runs
 
@@ -164,7 +172,7 @@ A scenario counts as a hit when at least one target is among the sources.
 | Search engine alone, top 8, the underlying question | same | same | 2.5% / 2.0% / 2.5% |
 | The guide's retrieval stage, search only | `eval/retrieval/eval_pipeline_retrieval.py` | `retrieval_pipeline.json` | 7.5% (15 of 199) |
 | The guide's retrieval stage with the concepts' key verses (shipped) | same | same | **19.1% (38 of 199)** |
-| The full pipeline in the conversation benchmark, per system | `eval/bench/retrieval_hits.py` | `retrieval_in_benchmark.json` | ⟨RETRIEVAL-IN-BENCHMARK⟩ |
+| The full pipeline in the conversation benchmark (15 scenarios, 12 with a target in an English conversation edition) | `eval/bench/retrieval_hits.py` | `retrieval_in_benchmark.json` | 5 of 12 for both Gemma and the reference; the reply cites a target in 5 of 12 for both |
 
 The key-verse floor (0.81) was chosen on this scenario set, so the 19% is optimistic. Before fixes 9 and 13 the
 same measurement gave 5.0% and 17.1%. Details and causes:
