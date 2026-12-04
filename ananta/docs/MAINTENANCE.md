@@ -47,6 +47,25 @@ meaning-search index only when something changed. Your conversations and setting
    `conversation`. Translations and commentaries in English get it by default.
 5. Add or update the work in `catalog/works/*.jsonl`, so the catalog shows it as acquired.
 
+## Texts downloaded on your Mac
+
+- `ananta fetch-texts` downloads the collections licensed for personal use only (GRETIL, the Digital Corpus of
+  Sanskrit, Project Madurai, the Gītā dataset's Sanskrit layers) from their publishers. It then rebuilds the
+  library. The installer runs it, and running it again is safe: finished sources are skipped. Use `--force` to
+  fetch again and `--only gretil,dcs` to pick sources.
+- `ananta fetch-texts --include-modern` also adds Sivananda's and Purohit Swami's Gītā translations and the modern
+  chapter summaries. They may be public domain in India; check the law where you live.
+- Maintainers: `ananta corpus-export` copies the redistributable editions into the repository's `corpus/`, and
+  `python tools/corpus_sources.py` regenerates `corpus/SOURCES.md`.
+
+## iPhone pairing
+
+- Settings › Use on iPhone shows a pairing link and QR code. A link works once and expires after 15 minutes;
+  "Make a new link" creates another.
+- "Unpair all devices" signs every phone out. Each phone then needs a new link.
+- `ananta cert` prints the certificate authority's SHA-256 fingerprint. Before trusting the certificate on the
+  iPhone, compare it with the fingerprint shown there (Settings › General › About › Certificate Trust Settings).
+
 ## Backups and privacy
 
 - **Export.** Settings › Privacy › Export saves all conversations, memory, notes, bookmarks and journal entries as
@@ -58,8 +77,14 @@ meaning-search index only when something changed. Your conversations and setting
 
 ## Tests and evaluation
 
-- **Tests.** `PYTHONPATH=. .venv/bin/python -m pytest -q tests` runs the core regression tests: text folding,
-  safety screen, reference resolution, the citation verifier and speaker attribution.
+- **Tests.** `PYTHONPATH=. .venv/bin/python -m pytest -q tests` runs the regression tests:
+  - text folding, the safety screen, reference resolution, the citation verifier and speaker attribution;
+  - the API, including Host/Origin checks, consent, pairing, export and delete;
+  - the independent audit's tests (`tests/test_audit.py`).
+- **Safety screen.** `python eval/safety/eval_screen.py` compares the screen with the scenario authors' labels.
+  `--heldout` scores the pattern screen alone on the held-out set. Change the screens only with a professional's
+  review, and measure again on fresh held-out messages: once a set has been used to tune, it is no longer
+  held out.
 - **Retrieval evaluation.** Run `python eval/retrieval/eval_retrieval.py`.
 - **Conversation benchmark.** Run `python eval/bench/run_bench.py --system <label> --model <ollama tag> --ids …`,
   then judge it with the rubric in `eval/RUBRIC.md`. `eval/bench/judge_packets.py` builds blinded packets and
@@ -77,3 +102,5 @@ meaning-search index only when something changed. Your conversations and setting
 | `…/tls/` | iPhone certificate authority and server certificate (`ca.key` never leaves the Mac) |
 | `…/logs/` | Server and install logs |
 | `~/Library/LaunchAgents/org.ananta.server.plist` | Login service |
+
+**Uninstall:** double-click `Uninstall Ananta.command`. It asks before deleting your data.
