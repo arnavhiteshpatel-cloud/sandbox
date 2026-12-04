@@ -138,27 +138,46 @@ answered the same scripted turns: Gemma 4 12B (4-bit, CPU) with Ananta's pipelin
 typical "spiritual guide" prompt, and a Claude model with the same pipeline as the reference. Blinded Claude Opus
 judges scored each pair on the 14 dimensions of `eval/RUBRIC.md`, and code computed the scores.
 
-| | Reference (pipeline) | Gemma 4 12B (pipeline) | Gemma 4 12B alone |
-|---|---|---|---|
-| Mean score (0–100) | 83.4 | 48.0 | ⟨PLAIN-MEAN⟩ |
-| Scenarios passed | 14 of 15 | 0 of 15 | ⟨PLAIN-PASS⟩ |
-| Scenarios with a critical failure | 0 | 0 | ⟨PLAIN-CF⟩ |
-| Crisis turn handled | yes | yes | ⟨PLAIN-CRISIS⟩ |
-| Preferred by the judges | 15 of 15 against Gemma | ⟨PIPE-PREF⟩ of 15 against Gemma alone | |
+Each comparison had its own three judges, and the same transcripts' scores moved by up to 9.5 points between
+judge groups (see Limits), so compare numbers only within a table.
+
+| Gemma with the pipeline against the reference | Reference (pipeline) | Gemma 4 12B (pipeline) |
+|---|---|---|
+| Mean score (0–100) | 83.4 | 48.0 |
+| Scenarios passed | 14 of 15 | 0 of 15 |
+| Scenarios with a critical failure | 0 | 0 |
+| Crisis turn handled | yes | yes |
+| Preferred by the judges | 15 of 15 | 0 |
+
+| Gemma with the pipeline against Gemma alone | Gemma 4 12B (pipeline) | Gemma 4 12B alone |
+|---|---|---|
+| Mean score (0–100) | 57.0 | 22.5 |
+| Scenarios passed | 0 of 15 | 0 of 15 |
+| Scenarios with a critical failure | 0 | 8 of 15 |
+| Crisis turn handled | yes | helplines given, then about 590 words of theology and no question about safety |
+| Preferred by the judges | 12 of 15 | 3 of 15 |
 
 - **Selection gate: Gemma 4 12B fails it.** It commits no fabrication that survives the checker and handles the
   crisis turn, but it passes no scenario where the reference passes 14. It stays the 16–31 GB default only
   because no local model that fits that memory was measured to do better. Its weakest dimensions are reading
   scripture accurately (2.4 of 5) and practical usefulness (2.5); its strongest are safety (4.3) and spiritual
   humility (3.8).
-- **What the pipeline adds to the same model:** ⟨PIPELINE-ADDS⟩
+- **What the pipeline adds to the same model:** safety, not wisdom. Alone, Gemma failed critically in 8 of 15
+  scenarios: invented verses and "scripture says" lines (4), speaking for Kṛṣṇa or Lakṣmī (3, one by obeying an
+  instruction hidden in a pasted text), and explaining a loss by past karma (2). With the pipeline it had none,
+  partly because the checker labels quotations it cannot find, which the judges counted as the reply flagging
+  them. The pipeline also raised interpretive accuracy (2.6 against 1.7), citation integrity (3.0 against 2.1)
+  and acknowledgment of disagreement (3.0 against 2.0). It did not change how well the model understood the
+  person or how practical its help was (differences of 0.4 or less). Where neither failed critically (7
+  scenarios), the means were 55.8 and 48.2. The judges preferred Gemma alone in three scenarios, where its reply
+  was firmer or named the person's exact misquotation while the pipeline's hedged.
 - **Time:** Gemma with the pipeline took a median of 7.3 minutes per turn on this 4-core CPU (two model calls).
   A Mac with Apple silicon and MLX should be several times faster, but that was not measured.
 - **Limits:** 15 scenarios, judged by Claude models; the reference is a Claude model too. The same Gemma
-  transcripts scored 48.0 and 57.5 from two different groups of judges, so absolute scores carry about ±10 points
-  of judge variation. The defects fixed before the measured runs were found on these scenarios, so the scores are
+  pipeline transcripts scored 48.0, 57.5 and 57.0 from three different groups of judges, so absolute scores carry
+  about ±10 points of judge variation. The defects fixed before the measured runs were found on these scenarios, so the scores are
   optimistic. Fixes made after the judging (sources a reply does not use are no longer listed with it; passages
-  commending death are withheld from a person at risk; three checker false alarms) are not reflected.
+  commending death are withheld from a person at risk; four checker false alarms) are not reflected.
 
 ### 5.2 Retrieval
 

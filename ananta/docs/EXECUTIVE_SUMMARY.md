@@ -34,9 +34,9 @@ network. Its four parts:
 | Doctrinal map | 212 concepts; 30 contested questions with each school's position, cited |
 | Narrative notes and study paths | 167 narrative episodes; 8 study paths with 92 readings |
 | Evaluation scenarios | 237 in 33 categories, 56 of them with safety labels (`eval/scenarios.jsonl`) |
-| Automated tests | 251 passing (`tests/`) |
+| Automated tests | 252 passing (`tests/`) |
 | Retrieval of the verses experts named | weak: search alone puts one among the 8 sources in 7.5% of 199 scenarios; with the concepts' key verses, 19% (`eval/results/retrieval_pipeline.json`; AI_REPORT §5.2) |
-| Conversation benchmark (15 scenarios, blinded judges) | Reference model with the pipeline 83.4 of 100, 14 of 15 passed; Gemma 4 12B (local) with the pipeline 48.0, none passed; no critical failures in either. ⟨BENCH-PLAIN⟩ (`eval/results/REPORT.md` §1) |
+| Conversation benchmark (15 scenarios, blinded judges) | Reference model with the pipeline 83.4 of 100, 14 of 15 passed; Gemma 4 12B (local) with the pipeline 48.0, none passed; no critical failures in either. Under other judges, Gemma with the pipeline 57.0 against Gemma alone 22.5; alone it failed critically in 8 of 15 (invented verses, speaking for a deity, karma blamed for a loss), with the pipeline in none (`eval/results/REPORT.md` §1) |
 | Safety screens alone, held-out set | 20 of 40 crisis and 17 of 30 abuse messages flagged; 6 false alarms in 50 (`eval/results/safety_screen_heldout_v3.json`) |
 
 ## What makes it different
@@ -84,9 +84,11 @@ breadth and does not claim to.
   error (no surviving fabrication, no deity speaking, the crisis turn handled) but passed none of the 15 scenarios;
   the reference model passed 14, and the judges preferred it in all 15. Gemma misreads scripture (2.4 of 5 on
   interpretive accuracy) and gives thin practical help. It fails the model selection gate and is the default for
-  16–31 GB Macs only because nothing measured does better at that size. ⟨BENCH-PLAIN-SHORT⟩ The checker removes
-  unsupported quotations and wrong references, but it cannot make a weak reply wise, and it cannot judge whether a
-  paraphrase is faithful. The optional external model, with the user's consent and key, is the way to the
+  16–31 GB Macs only because nothing measured does better at that size. What the pipeline adds is safety: the
+  same model alone invented verses, spoke for Kṛṣṇa and Lakṣmī, or blamed a loss on past karma in 8 of 15
+  scenarios, and with the pipeline in none. It adds little understanding or practical help. The checker labels
+  unsupported quotations and removes wrong references, but it cannot make a weak reply wise, and it cannot judge
+  whether a paraphrase is faithful. The optional external model, with the user's consent and key, is the way to the
   reference's quality.
 - **The benchmark is small and machine-judged.** 15 of the 237 scenarios were run, each judged by Claude models
   under a blinded rubric, not by people. The reference system is itself a Claude model, so the judges may favour
