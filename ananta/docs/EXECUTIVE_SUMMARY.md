@@ -86,7 +86,7 @@ breadth and does not claim to.
   under a blinded rubric, not by people. The reference system is itself a Claude model, so the judges may favour
   it. The full scenario set and the scripts are in `eval/` so that larger runs, and human judging, can follow.
 - **The safety screens are a backstop, not a guarantee.** On a held-out set written after tuning, the pattern and
-  semantic screens together caught 20 of 40 crisis messages and 16 of 30 abuse messages on their own, with 6 false
+  semantic screens together caught 20 of 40 crisis messages and 17 of 30 abuse messages on their own, with 6 false
   alarms in 50 ordinary messages. The model's own risk reading is the main layer. No crisis-line professional has
   reviewed the screens, the prototypes or the crisis wording, and one should before anyone at risk relies on this.
 - **No scholar has reviewed the interpretations.** The doctrinal map (212 concepts), the 167 narrative notes and
