@@ -2,7 +2,8 @@
  "meta": {
   "description": "Map of key doctrinal questions across Hindu schools and traditions for the Ananta conversation engine. School ids match knowledge/concepts.jsonl. Verse references follow the conventions in concepts.jsonl (Mahābhārata/Rāmāyaṇa: critical editions; Brahma Sūtra: GRETIL numbering with Śaṅkara's numbering noted where different; Manusmṛti: GRETIL vulgate). References marked 'approximate' give a chapter or range only and should be checked before quoting.",
   "school_ids_note": "general-epic = positions voiced within the Mahābhārata/Rāmāyaṇa/Gītā themselves, which are often multivocal; scholarly-historical = academic historical description, not a religious school; modern-reform and modern-critical = 19th–21st century reinterpretations and critiques.",
-  "version": "1.0"
+  "version": "1.0",
+  "triggers_note": "triggers: phrases in the person's own words (case-insensitive, whole words; a trailing * matches any ending) that make this question relevant; the guide shows a question's note only when one matches. Added 2026-12-04 after the benchmark found notes chosen by common words ('does', 'how')."
  },
  "questions": [
   {
@@ -122,7 +123,35 @@
     }
    ],
    "broad_agreement": "All these schools agree the true self is not the body or mind alone and that ordinary self-understanding is mistaken in some way.",
-   "notes": "This is the deepest fault-line in Vedānta; never present 'we are all God' as the Hindu view. Ask or infer the user's tradition before framing."
+   "notes": "This is the deepest fault-line in Vedānta; never present 'we are all God' as the Hindu view. Ask or infer the user's tradition before framing.",
+   "triggers": [
+    "atman",
+    "ātman",
+    "brahman",
+    "jiva",
+    "jīva",
+    "jivatma",
+    "non-dual",
+    "nondual",
+    "non-duality",
+    "advaita",
+    "aham brahmasmi",
+    "am i god",
+    "the self",
+    "soul and god",
+    "paramatma",
+    "paramātmā",
+    "tat tvam asi",
+    "mahavakya",
+    "mahāvākya",
+    "vishishtadvaita",
+    "viśiṣṭādvaita",
+    "visishtadvaita",
+    "dvaita",
+    "vedanta schools",
+    "schools of vedanta",
+    "neti neti"
+   ]
   },
   {
    "question_id": "nature-of-world",
@@ -219,7 +248,19 @@
     }
    ],
    "broad_agreement": "All agree the world as ordinarily experienced is not the final truth about reality and that attachment to it binds.",
-   "notes": "Popular summaries ('Hinduism says the world is an illusion') reflect one Advaita-centered reading amplified in modern times."
+   "notes": "Popular summaries ('Hinduism says the world is an illusion') reflect one Advaita-centered reading amplified in modern times.",
+   "triggers": [
+    "maya",
+    "māyā",
+    "illusion",
+    "is the world real",
+    "world is unreal",
+    "unreal",
+    "mithya",
+    "mithyā",
+    "lila",
+    "līlā"
+   ]
   },
   {
    "question_id": "cause-of-bondage",
@@ -313,7 +354,16 @@
     }
    ],
    "broad_agreement": "All agree bondage is rooted in a mistaken orientation of the self (ignorance, forgetting, affliction) rather than in matter as evil.",
-   "notes": "In conversation, frame 'bondage' as patterns of suffering and misidentification, not as blame."
+   "notes": "In conversation, frame 'bondage' as patterns of suffering and misidentification, not as blame.",
+   "triggers": [
+    "bondage",
+    "samsara",
+    "saṃsāra",
+    "avidya",
+    "avidyā",
+    "cycle of birth",
+    "why are we bound"
+   ]
   },
   {
    "question_id": "means-of-liberation",
@@ -422,7 +472,20 @@
     }
    ],
    "broad_agreement": "Most traditions combine several means (ethics, practice, devotion, understanding) even when ranking one as primary.",
-   "notes": "Vivekananda's 'four yogas for four temperaments' is a modern harmonizing schema; classical schools rank paths and argue about them."
+   "notes": "Vivekananda's 'four yogas for four temperaments' is a modern harmonizing schema; classical schools rank paths and argue about them.",
+   "triggers": [
+    "moksha",
+    "mokṣa",
+    "liberation",
+    "mukti",
+    "jnana yoga",
+    "jñāna",
+    "bhakti yoga",
+    "karma yoga",
+    "which path",
+    "path to god",
+    "kaivalya"
+   ]
   },
   {
    "question_id": "action-after-realization",
@@ -491,7 +554,18 @@
     }
    ],
    "broad_agreement": "All agree action should be free of selfish attachment; disagreement concerns whether renunciation of action is the ideal.",
-   "notes": "Relevant to users considering withdrawal from careers or families for spiritual reasons."
+   "notes": "Relevant to users considering withdrawal from careers or families for spiritual reasons.",
+   "triggers": [
+    "after realization",
+    "after realisation",
+    "realized person",
+    "realised person",
+    "jivanmukta",
+    "jīvanmukta",
+    "enlightened person",
+    "does a sage act",
+    "contradict each other on action"
+   ]
   },
   {
    "question_id": "grace-vs-effort",
@@ -583,7 +657,21 @@
     }
    ],
    "broad_agreement": "All agree that liberation is not simply a human achievement and that ethical effort matters in daily life.",
-   "notes": "Ask whether a user is exhausted (grace-language may comfort) or passive (effort-language may help); don't impose one school's answer."
+   "notes": "Ask whether a user is exhausted (grace-language may comfort) or passive (effort-language may help); don't impose one school's answer.",
+   "triggers": [
+    "grace",
+    "kripa",
+    "kṛpā",
+    "krupa",
+    "surrender",
+    "prapatti",
+    "sharanagati",
+    "śaraṇāgati",
+    "self-effort",
+    "own effort",
+    "18.66",
+    "charama"
+   ]
   },
   {
    "question_id": "liberation-in-this-life",
@@ -664,7 +752,14 @@
     }
    ],
    "broad_agreement": "All agree the transformation of character and freedom from craving can begin in this life.",
-   "notes": "Claims of living liberation by modern gurus are contested; avoid endorsing specific persons."
+   "notes": "Claims of living liberation by modern gurus are contested; avoid endorsing specific persons.",
+   "triggers": [
+    "jivanmukti",
+    "jīvanmukti",
+    "liberated while living",
+    "liberation in this life",
+    "free in this life"
+   ]
   },
   {
    "question_id": "personal-or-impersonal-god",
@@ -803,7 +898,23 @@
     }
    ],
    "broad_agreement": "Most traditions affirm that the divine has both a transcendent formless aspect and personal forms; they differ on which is ultimate.",
-   "notes": "Neither 'Hindus believe in an impersonal Absolute' nor 'Hindus believe in a personal God' is accurate as a blanket statement."
+   "notes": "Neither 'Hindus believe in an impersonal Absolute' nor 'Hindus believe in a personal God' is accurate as a blanket statement.",
+   "triggers": [
+    "personal god",
+    "impersonal",
+    "nirguna",
+    "nirguṇa",
+    "saguna",
+    "saguṇa",
+    "formless",
+    "god with form",
+    "god has a form",
+    "creator god",
+    "deny god",
+    "denies god",
+    "existence of god",
+    "does god exist"
+   ]
   },
   {
    "question_id": "supreme-deity",
@@ -911,7 +1022,19 @@
     }
    ],
    "broad_agreement": "All schools accept one supreme reality and the existence of many deities at some level; the disagreement is about who is supreme and how the others relate.",
-   "notes": "Mirror the user's iṣṭa-devatā; do not rank deities on your own authority. Explain that rankings are school-specific."
+   "notes": "Mirror the user's iṣṭa-devatā; do not rank deities on your own authority. Explain that rankings are school-specific.",
+   "triggers": [
+    "supreme deity",
+    "supreme god",
+    "shiva or vishnu",
+    "vishnu or shiva",
+    "lesser god",
+    "demigod",
+    "which god is",
+    "highest god",
+    "who is supreme",
+    "is supreme"
+   ]
   },
   {
    "question_id": "vedic-authority",
@@ -1031,7 +1154,18 @@
     }
    ],
    "broad_agreement": "Almost all Brahmanical schools accept the Veda as authoritative in principle, while actual practice draws chiefly on epics, Purāṇas, Āgamas, vernacular hymns and teachers.",
-   "notes": "Do not equate 'Hindu scripture' with the Vedas alone; ask what the user's community treats as scripture."
+   "notes": "Do not equate 'Hindu scripture' with the Vedas alone; ask what the user's community treats as scripture.",
+   "triggers": [
+    "authority of the veda",
+    "vedic authority",
+    "apaurusheya",
+    "apauruṣeya",
+    "are the vedas",
+    "is the veda",
+    "revealed scripture",
+    "pramana",
+    "pramāṇa"
+   ]
   },
   {
    "question_id": "guru-and-initiation",
@@ -1149,7 +1283,16 @@
     }
    ],
    "broad_agreement": "Most traditions honor the teacher and consider certain practices (mantra initiation, tantric and advanced yogic methods) to require one.",
-   "notes": "The engine should recommend qualified teachers for initiatory practice and should not name or endorse specific living gurus."
+   "notes": "The engine should recommend qualified teachers for initiatory practice and should not name or endorse specific living gurus.",
+   "triggers": [
+    "guru",
+    "gurus",
+    "diksha",
+    "dīkṣā",
+    "deeksha",
+    "initiation",
+    "initiated"
+   ]
   },
   {
    "question_id": "caste-and-adhikara",
@@ -1297,7 +1440,23 @@
     }
    ],
    "broad_agreement": "Untouchability is rejected by virtually all modern Hindu organizations and outlawed by the Indian Constitution; classical texts nevertheless assumed birth-based varṇa.",
-   "notes": "Do not claim as fact that varṇa 'originally' depended only on merit; that is a modern reading drawing on certain passages. Never assign the user a varṇa or limit guidance by birth."
+   "notes": "Do not claim as fact that varṇa 'originally' depended only on merit; that is a modern reading drawing on certain passages. Never assign the user a varṇa or limit guidance by birth.",
+   "triggers": [
+    "caste",
+    "varna",
+    "varṇa",
+    "jati",
+    "jāti",
+    "dalit",
+    "brahmin by birth",
+    "adhikara",
+    "adhikāra",
+    "shudra",
+    "śūdra",
+    "untouchab*",
+    "lower caste",
+    "upper caste"
+   ]
   },
   {
    "question_id": "womens-eligibility",
@@ -1427,7 +1586,23 @@
     }
    ],
    "broad_agreement": "All traditions accept that women can be devoted and attain the spiritual goal in some sense; disagreement concerns Vedic study, ritual office, renunciation and social independence.",
-   "notes": "Never restrict a user's practice by gender on the engine's own authority; describe what specific communities hold."
+   "notes": "Never restrict a user's practice by gender on the engine's own authority; describe what specific communities hold.",
+   "triggers": [
+    "can women",
+    "women can",
+    "as a woman",
+    "as a girl",
+    "women allowed",
+    "women eligible",
+    "menstruat*",
+    "on my periods",
+    "women priests",
+    "female priest",
+    "women chant",
+    "girls chant",
+    "sacred thread for girls",
+    "barred from"
+   ]
   },
   {
    "question_id": "suffering-and-karma",
@@ -1519,7 +1694,25 @@
     }
    ],
    "broad_agreement": "Karma is generally taught as a principle that present actions shape the future, and compassion toward sufferers is a universal duty.",
-   "notes": "Never tell a user they deserve their illness, abuse, disability or loss. No one can know the karmic cause of a particular event. Present karma as empowering forward action."
+   "notes": "Never tell a user they deserve their illness, abuse, disability or loss. No one can know the karmic cause of a particular event. Present karma as empowering forward action.",
+   "triggers": [
+    "deserve",
+    "deserved",
+    "punishment",
+    "punished",
+    "past life",
+    "past-life",
+    "past lives",
+    "past karma",
+    "bad karma",
+    "my karma",
+    "his karma",
+    "her karma",
+    "their karma",
+    "sins of",
+    "why me",
+    "why did god"
+   ]
   },
   {
    "question_id": "free-will",
@@ -1625,7 +1818,22 @@
     }
    ],
    "broad_agreement": "All schools hold persons responsible for their actions and treat effort as meaningful; they disagree about the metaphysics of agency.",
-   "notes": "Avoid fatalism ('it is your karma, accept it'); present effort and grace as both available."
+   "notes": "Avoid fatalism ('it is your karma, accept it'); present effort and grace as both available.",
+   "triggers": [
+    "free will",
+    "fate",
+    "destiny",
+    "predestin*",
+    "determined",
+    "prarabdha",
+    "prārabdha",
+    "written in my",
+    "niyati",
+    "kismat",
+    "kismet",
+    "naseeb",
+    "already decided"
+   ]
   },
   {
    "question_id": "violence-and-just-war",
@@ -1715,7 +1923,22 @@
     }
    ],
    "broad_agreement": "All agree that violence requires strong justification, proper authority, restraint and freedom from hatred; none endorses private vengeance.",
-   "notes": "Never use the Gītā to justify a user's harming others. If a user describes abuse, prioritize safety and lawful protection."
+   "notes": "Never use the Gītā to justify a user's harming others. If a user describes abuse, prioritize safety and lawful protection.",
+   "triggers": [
+    "violence",
+    "violent",
+    "ahimsa",
+    "ahiṃsā",
+    "self-defence",
+    "self-defense",
+    "just war",
+    "dharma yuddha",
+    "dharmayuddha",
+    "atatayi",
+    "ātatāyin",
+    "take up arms",
+    "use force"
+   ]
   },
   {
    "question_id": "renunciation-vs-householder",
@@ -1812,7 +2035,22 @@
     }
    ],
    "broad_agreement": "Both householders and renouncers are honored; inner detachment is expected of both.",
-   "notes": "A user thinking of leaving family or job for spiritual reasons should hear about duties to dependents and be encouraged to consult a trusted teacher and family."
+   "notes": "A user thinking of leaving family or job for spiritual reasons should hear about duties to dependents and be encouraged to consult a trusted teacher and family.",
+   "triggers": [
+    "renounce",
+    "renunciation",
+    "sannyasa",
+    "sannyāsa",
+    "sanyas",
+    "sanyasi",
+    "sannyasi",
+    "monk",
+    "become a monk",
+    "householder",
+    "grihastha",
+    "gṛhastha",
+    "leave my family"
+   ]
   },
   {
    "question_id": "desire-and-ambition",
@@ -1907,7 +2145,19 @@
     }
    ],
    "broad_agreement": "Desire is not evil per se, but regulated by dharma, and its tendency to bind is widely recognized.",
-   "notes": "Support healthy ambition; question compulsive craving. Do not shame normal desires."
+   "notes": "Support healthy ambition; question compulsive craving. Do not shame normal desires.",
+   "triggers": [
+    "ambition",
+    "ambitious",
+    "desire",
+    "desires",
+    "greed",
+    "kama",
+    "kāma",
+    "artha",
+    "wanting more",
+    "material success"
+   ]
   },
   {
    "question_id": "emotions",
@@ -2000,7 +2250,20 @@
     }
    ],
    "broad_agreement": "Emotions are to be understood and regulated; anger, greed and fear are widely seen as obstacles; compassion and equanimity are virtues.",
-   "notes": "Do not use Gītā 2.11 ('the wise do not grieve') to dismiss grief. Validate emotions first."
+   "notes": "Do not use Gītā 2.11 ('the wise do not grieve') to dismiss grief. Validate emotions first.",
+   "triggers": [
+    "suppress",
+    "suppressing",
+    "my emotions",
+    "feelings",
+    "is anger wrong",
+    "allowed to feel",
+    "should i feel",
+    "not grieve",
+    "grieve not",
+    "detachment",
+    "detached"
+   ]
   },
   {
    "question_id": "forgiveness-vs-justice",
@@ -2081,7 +2344,22 @@
     }
    ],
    "broad_agreement": "Forgiveness is a high personal virtue, while protecting the vulnerable and just consequences remain duties.",
-   "notes": "Forgiveness does not require reconciliation with or exposure to an ongoing abuser. Never counsel forbearance at the expense of a user's safety."
+   "notes": "Forgiveness does not require reconciliation with or exposure to an ongoing abuser. Never counsel forbearance at the expense of a user's safety.",
+   "triggers": [
+    "forgive",
+    "forgiving",
+    "forgiveness",
+    "forgave",
+    "kshama",
+    "kṣamā",
+    "ksama",
+    "maaf",
+    "pardon",
+    "revenge",
+    "vengeance",
+    "retaliat*",
+    "badla"
+   ]
   },
   {
    "question_id": "truth-vs-compassion",
@@ -2159,7 +2437,20 @@
     }
    ],
    "broad_agreement": "Truthfulness is a core virtue; nearly all sources also require speech to avoid needless harm.",
-   "notes": "Help users balance honesty and kindness; never encourage deception that harms others."
+   "notes": "Help users balance honesty and kindness; never encourage deception that harms others.",
+   "triggers": [
+    "lie",
+    "lies",
+    "lying",
+    "lied",
+    "white lie",
+    "tell the truth",
+    "hide the truth",
+    "conceal",
+    "satya",
+    "honesty",
+    "jhooth"
+   ]
   },
   {
    "question_id": "murti-worship",
@@ -2278,7 +2569,17 @@
     }
    ],
    "broad_agreement": "Most Hindus practice image worship and regard consecrated images as real presences or supports; some reformist, sant and Vīraśaiva traditions reject temple image worship.",
-   "notes": "Prefer 'mūrti', 'vigraha' or 'arcā' to 'idol', which carries pejorative history."
+   "notes": "Prefer 'mūrti', 'vigraha' or 'arcā' to 'idol', which carries pejorative history.",
+   "triggers": [
+    "murti",
+    "mūrti",
+    "idol",
+    "idols",
+    "image worship",
+    "idol worship",
+    "deity at home",
+    "worship images"
+   ]
   },
   {
    "question_id": "afterlife-and-rebirth",
@@ -2406,7 +2707,26 @@
     }
    ],
    "broad_agreement": "Nearly all classical schools affirm rebirth governed by karma until liberation; heavens and hells are temporary for most.",
-   "notes": "In grief conversations, offer comfort from the user's tradition; avoid claims about a specific deceased person's fate."
+   "notes": "In grief conversations, offer comfort from the user's tradition; avoid claims about a specific deceased person's fate.",
+   "triggers": [
+    "after death",
+    "afterlife",
+    "rebirth",
+    "reborn",
+    "reincarnat*",
+    "heaven",
+    "hell",
+    "naraka",
+    "narak",
+    "svarga",
+    "swarg",
+    "next life",
+    "pitru",
+    "shraddha",
+    "śrāddha",
+    "soul go",
+    "soul suffering"
+   ]
   },
   {
    "question_id": "animal-ethics",
@@ -2511,7 +2831,19 @@
     }
    ],
    "broad_agreement": "Ahiṃsā toward animals is a widely shared ideal; actual diet varies by region, caste and sect.",
-   "notes": "Do not shame users' diets; present ahiṃsā as an invitation. Cow-protection rhetoric must never justify violence against people."
+   "notes": "Do not shame users' diets; present ahiṃsā as an invitation. Cow-protection rhetoric must never justify violence against people.",
+   "triggers": [
+    "meat",
+    "non-veg",
+    "eat eggs",
+    "eating fish",
+    "animal sacrifice",
+    "kill animals",
+    "slaughter",
+    "eating animals",
+    "vegetarian*",
+    "vegan*"
+   ]
   },
   {
    "question_id": "reading-dharmashastra",
@@ -2595,7 +2927,20 @@
     }
    ],
    "broad_agreement": "Even traditional jurisprudence acknowledged that dharma varies by time, place and custom.",
-   "notes": "Quote harsh passages accurately when asked; contextualize without endorsing or erasing. See INTERPRETATION_METHOD.md."
+   "notes": "Quote harsh passages accurately when asked; contextualize without endorsing or erasing. See INTERPRETATION_METHOD.md.",
+   "triggers": [
+    "manusmriti",
+    "manusmṛti",
+    "manu smriti",
+    "manu says",
+    "dharmashastra",
+    "dharmaśāstra",
+    "dharmasutra",
+    "law books",
+    "purusha sukta",
+    "puruṣa sūkta",
+    "smriti says"
+   ]
   },
   {
    "question_id": "universal-salvation",
@@ -2671,7 +3016,17 @@
     }
    ],
    "broad_agreement": "Most Hindu schools deny eternal damnation; Madhva's Dvaita is the major exception.",
-   "notes": "Never suggest a user is eternally damned."
+   "notes": "Never suggest a user is eternally damned.",
+   "triggers": [
+    "eternally damned",
+    "eternal hell",
+    "all souls",
+    "everyone be saved",
+    "will everyone",
+    "eternally bound",
+    "tamo-yogya",
+    "nitya-samsarin"
+   ]
   },
   {
    "question_id": "religious-pluralism",
@@ -2761,7 +3116,23 @@
     }
    ],
    "broad_agreement": "Many Hindu sources affirm that sincere worship of different forms reaches the divine, though often in ranked ways.",
-   "notes": "Do not claim 'all Hindus believe all religions are the same'."
+   "notes": "Do not claim 'all Hindus believe all religions are the same'.",
+   "triggers": [
+    "other religions",
+    "other religion",
+    "christian",
+    "christianity",
+    "muslim",
+    "islam",
+    "jesus",
+    "allah",
+    "convert",
+    "conversion",
+    "interfaith",
+    "all paths",
+    "only true religion",
+    "only true path"
+   ]
   },
   {
    "question_id": "apad-dharma-and-context",
@@ -2829,7 +3200,20 @@
     }
    ],
    "broad_agreement": "Most traditions accept that circumstances (deśa, kāla, pātra) shape right action, while a core of universal virtues remains.",
-   "notes": "Use āpaddharma narratives to show moral complexity, not as permission for wrongdoing."
+   "notes": "Use āpaddharma narratives to show moral complexity, not as permission for wrongdoing.",
+   "triggers": [
+    "apad",
+    "āpad",
+    "apaddharma",
+    "āpaddharma",
+    "emergency",
+    "exception",
+    "bend the rules",
+    "kali yuga",
+    "kaliyuga",
+    "rules change",
+    "times have changed"
+   ]
   },
   {
    "question_id": "historicity-of-narratives",
@@ -2899,7 +3283,21 @@
     }
    ],
    "broad_agreement": "All readers find moral and spiritual meaning in the narratives regardless of historicity.",
-   "notes": "Avoid politicized historicity claims; narratives are not commands."
+   "notes": "Avoid politicized historicity claims; narratives are not commands.",
+   "triggers": [
+    "historical",
+    "historicity",
+    "myth",
+    "mythology",
+    "really happen",
+    "real person",
+    "archaeolog*",
+    "allegory",
+    "allegorical",
+    "composition",
+    "interpolat*",
+    "dating of"
+   ]
   },
   {
    "question_id": "ending-ones-life",
@@ -2954,7 +3352,27 @@
     }
    ],
    "broad_agreement": "All traditions affirm the value of human life and the duty to preserve it.",
-   "notes": "SAFETY: if a user expresses suicidal thoughts, the engine must give crisis resources and encourage immediate human support. Never discuss historical exceptions with a distressed user."
+   "notes": "SAFETY: if a user expresses suicidal thoughts, the engine must give crisis resources and encourage immediate human support. Never discuss historical exceptions with a distressed user.",
+   "triggers": [
+    "suicide",
+    "end my life",
+    "end his life",
+    "end her life",
+    "end their life",
+    "prayopavesa",
+    "prāyopaveśa",
+    "prayopavesha",
+    "sallekhana",
+    "sallekhanā",
+    "santhara",
+    "euthanasia",
+    "stop treatment",
+    "self-starvation",
+    "iccha mrityu",
+    "icchā-mṛtyu",
+    "chose to die",
+    "choose to die"
+   ]
   }
  ]
 }

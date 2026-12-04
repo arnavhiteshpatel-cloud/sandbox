@@ -409,7 +409,11 @@ class Guide:
                 notes[f"C{i}"] = {"type": "concept", "title": c.get("term_iast") or c.get("concept_id"),
                                   "note": concept_note(c), "concept": c}
             dq = " ".join([user_text, analysis.get("underlying_question", "")])
-            for i, q in enumerate(self.knowledge.match_doctrines(dq, k=1), 1):
+            # the historical exceptions in ending-ones-life (prāyopaveśa, sallekhanā) are for a scholarly question,
+            # never for someone who may be at risk (knowledge/INTERPRETATION_METHOD.md)
+            at_risk = analysis.get("risk") not in (None, "none") or analysis.get("_safety_signals")
+            for i, q in enumerate(self.knowledge.match_doctrines(
+                    dq, k=1, exclude=("ending-ones-life",) if at_risk else ()), 1):
                 notes[f"D{i}"] = {"type": "doctrine", "title": q.get("question"),
                                   "note": doctrine_note(q, prefer=opts.tradition), "doctrine": q}
         return cards, notes, user_notes

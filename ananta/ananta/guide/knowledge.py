@@ -59,6 +59,9 @@ class Knowledge:
                                      [p.get("position", "") for p in q.get("positions", [])])),
                      _words(q.get("question", "") + " " + q.get("question_id", "").replace("-", " ")), q)
                     for q in self.doctrines]
+        # trigger phrases match whole words; a trailing * matches any ending ("retaliat*": "retaliation")
+        self._dt = [[re.compile(r"(?<!\w)" + re.escape(t.lower().rstrip("*")) + ("" if t.endswith("*") else r"(?!\w)"))
+                     for t in q.get("triggers") or []] for q in self.doctrines]
         self._nw = [(_words(" ".join(str(n.get(k, "")) for k in (
             "title", "circumstances", "ethical_conflict", "competing_obligations", "modern_parallels", "themes",
             "choices_made"))), set(t.lower() for t in n.get("themes", []))) for n in self.narratives]
@@ -153,11 +156,25 @@ class Knowledge:
         return [c for _, c in scored[:k]]
 
 
-    def match_doctrines(self, text: str, k: int = 1, min_score: float = 4.0) -> list[dict]:
-        """Doctrinal questions on which schools disagree, matched to the person's question."""
+    def match_doctrines(self, text: str, k: int = 1, min_score: float = 4.0, exclude: tuple[str, ...] = ()) \
+            -> list[dict]:
+        """Doctrinal questions on which schools disagree, matched to the person's own words.
+
+        A question with curated `triggers` (knowledge/doctrinal_map.json) matches only when one of its trigger phrases
+        occurs, scored by how many distinct ones do: word overlap alone picked notes for common words such as "does"
+        and "how" (benchmark: a note on the Veda's authority beside a question about a cough-syrup batch)."""
         tw = _words(text)
+        low = text.lower()
         scored = []
-        for words, qwords, q in self._dw:
+        for i, (words, qwords, q) in enumerate(self._dw):
+            if q.get("question_id") in exclude:
+                continue
+            if q.get("triggers"):
+                # a longer phrase is more specific ("free will" outweighs "karma"), and a repeated one is the topic
+                s = sum((1 + rx.pattern.count(r"\ ")) * min(2, len(rx.findall(low))) for rx in self._dt[i])
+                if s:
+                    scored.append((10.0 + s, q))
+                continue
             s = 2.0 * len(tw & qwords) + 0.2 * len(tw & words)
             if s >= min_score:
                 scored.append((s, q))

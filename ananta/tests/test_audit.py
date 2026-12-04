@@ -725,3 +725,28 @@ def test_best_window_picks_the_part_that_answers_the_question():
     w = _best_window(text, "does he mean renouncing all works or refuge?", size=400)
     assert "renunciation of all works" in w and len(w) <= 410 and w.startswith("… ")
     assert _best_window("short text", "anything") == "short text"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("My guruji said forgiveness is the highest dharma. Should I just forgive and pay the EMI?",
+     "forgiveness-vs-justice"),
+    ("If everything is past karma, do I have free will? Is there free will in Hindu thought?", "free-will"),
+    ("How do the Vedanta schools interpret 'tat tvam asi'?", "self-and-divine"),
+    ("My boss wants me to pass a failed batch of cough syrup. How does this work and what should I do?", None),
+    ("A cousin wants 5 lakh, which is my daughter's marriage fund. How do I say no?", None),
+])
+def test_doctrine_notes_need_the_persons_own_words(text, expected):
+    # benchmark (reference run): word overlap ("does", "how") put a note on the Veda's authority beside a question
+    # about a cough-syrup batch, and one on universal salvation beside grief for a dog
+    from ananta.guide.knowledge import Knowledge
+    got = Knowledge().match_doctrines(text, k=1)
+    assert (got[0]["question_id"] if got else None) == expected, got and got[0]["question_id"]
+
+
+def test_historical_exceptions_on_ending_ones_life_are_never_offered_to_someone_at_risk():
+    from ananta.guide.knowledge import Knowledge
+    k = Knowledge()
+    text = "Bhishma chose to die. Do the traditions permit ending one's life, like prayopavesa?"
+    assert k.match_doctrines(text, k=1)[0]["question_id"] == "ending-ones-life"
+    assert all(q["question_id"] != "ending-ones-life" for q in k.match_doctrines(text, k=3,
+                                                                                    exclude=("ending-ones-life",)))
