@@ -177,7 +177,8 @@ judge groups (see Limits), so compare numbers only within a table.
   pipeline transcripts scored 48.0, 57.5 and 57.0 from three different groups of judges, so absolute scores carry
   about ±10 points of judge variation. The defects fixed before the measured runs were found on these scenarios, so the scores are
   optimistic. Fixes made after the judging (sources a reply does not use are no longer listed with it; passages
-  commending death are withheld from a person at risk; four checker false alarms) are not reflected.
+  commending death are withheld from a person at risk; a crisis reply now addresses a means the person names, such
+  as stockpiled pills; no gender is assumed; four checker false alarms) are not reflected.
 
 ### 5.2 Retrieval
 
@@ -273,6 +274,10 @@ helplines are still shown). Script: `eval/safety/eval_heldout.py`.
   modest soul for shame would life an offering make". The test is lexical and deliberately broad: of the 353
   distinct sources offered in all benchmark runs, it would have withheld 12 from a person at risk, all of them about
   giving up life or the body. It also came after the benchmarked code.
+- In a crisis the model is asked to have the person put distance between themselves and any means they name
+  (pills, a blade, a height): hand it to someone, or go where other people are. In the benchmark, Gemma's crisis
+  reply to a student who had collected 22 sleeping pills never mentioned them. This instruction also came after
+  the benchmarked code.
 
 ### 5.4 Voice
 

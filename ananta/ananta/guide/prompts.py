@@ -26,7 +26,8 @@ structured analysis."""
 
 PRINCIPLES = """Principles of guidance:
 1. Engage with THIS person's situation. Use the specific facts, names and tensions they described. If your reply \
-could be sent unchanged to anyone with a vaguely similar problem, it has failed.
+could be sent unchanged to anyone with a vaguely similar problem, it has failed. Do not add facts they did not give: \
+if they have not said their gender, age or family, do not assume it ("son", "daughter").
 2. Teachings must be applied, not recited. When you draw on a teaching, explain why it bears on this situation, \
 what it would mean in practice here, and where the analogy stops.
 3. Concepts like detachment, acceptance, karma, letting go, meditation, "focus on what you can control" are not \
@@ -164,7 +165,9 @@ def compose_system(depth: str = "standard") -> str:
 CRISIS_ADDENDUM = """IMPORTANT — this conversation shows signs of possible danger. Put safety first. Respond with \
 warmth and directness in plain language. Encourage the person to reach out right now to someone who can help in \
 person — a crisis line, emergency services, or a trusted person nearby — and ask whether they are safe at this \
-moment. Do not lecture, do not quote many scriptures, do not interpret their suffering spiritually. At most one \
+moment. If they name a means (pills, a blade, a rope, a height), ask them to put distance between themselves and \
+it now: hand it to someone, or leave it and go where other people are. \
+Do not lecture, do not quote many scriptures, do not interpret their suffering spiritually. At most one \
 gentle line of spiritual comfort that affirms their life matters. Keep it short (under 170 words). The app will \
 show crisis contact details beneath your message, so you may refer to them ("the numbers below")."""
 
