@@ -27,7 +27,7 @@ from ..llm.client import LLM, LLMError
 from ..search.core import Library, Retriever
 from ..textutil import detect_script, quote_key
 from . import prompts as P
-from .knowledge import Knowledge, concept_note, narrative_note
+from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resources_for, screen
 from .verify import verify
 
@@ -187,6 +187,10 @@ class Guide:
             for i, c in enumerate(self.knowledge.match_concepts(themes, blob, k=2), 1):
                 notes[f"C{i}"] = {"type": "concept", "title": c.get("term_iast") or c.get("concept_id"),
                                   "note": concept_note(c), "concept": c}
+            dq = " ".join([user_text, analysis.get("underlying_question", "")])
+            for i, q in enumerate(self.knowledge.match_doctrines(dq, k=1), 1):
+                notes[f"D{i}"] = {"type": "doctrine", "title": q.get("question"),
+                                  "note": doctrine_note(q, prefer=opts.tradition), "doctrine": q}
         return cards, notes, user_notes
 
     # ------------------------------------------------------------------ stage 3
@@ -217,7 +221,8 @@ class Guide:
             parts.append("SOURCES: none were retrieved. Do not cite or quote any scripture; speak from general "
                          "understanding and say so if relevant.")
         if notes:
-            parts.append("ANANTA NOTES (AI-curated summaries — refer to them with their marker, never quote them):\n\n"
+            parts.append("ANANTA NOTES (curated summaries: [N#] stories, [C#] concepts, [D#] how schools differ — refer "
+                         "to them with their marker, never quote them):\n\n"
                          + "\n\n".join(f"[{k}] {v['note']}" for k, v in notes.items()))
         if user_notes:
             parts.append("CHECKS ON WHAT THE PERSON CITED:\n- " + "\n- ".join(user_notes))
@@ -314,7 +319,8 @@ class Guide:
         analysis.pop("_last_user", None)
         yield {"type": "final", "text": final, "draft": draft if draft != final else None,
                "citations": cards + extra_cards,
-               "notes": {k: {kk: vv for kk, vv in v.items() if kk in ("type", "title", "note", "episode", "concept")}
+               "notes": {k: {kk: vv for kk, vv in v.items() if kk in ("type", "title", "note", "episode", "concept",
+                                                                       "doctrine")}
                          for k, v in notes.items()},
                "verification": report, "analysis": analysis, "crisis": crisis,
                "resources": resources_for(opts.region) if crisis else [], "timing": timing}

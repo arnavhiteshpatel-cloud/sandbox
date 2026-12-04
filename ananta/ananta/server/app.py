@@ -159,6 +159,21 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                              if lan and lan_info else None),
                 "catalog": st.catalog.summary()}
 
+    @app.post("/api/lan")
+    def set_lan(request: Request, body: dict = Body(...)):
+        """Turn iPhone access on/off. Only from this computer. The server restarts itself to open or close the
+        network listeners (under the login service, launchd starts it again within a few seconds)."""
+        if request.client and request.client.host not in ("127.0.0.1", "::1", "testclient"):
+            raise HTTPException(403, "Only from this computer")
+        enabled = bool(body.get("enabled"))
+        st.settings = Settings.load(st.user.set_settings({"lan_enabled": enabled}))
+        if enabled == lan:
+            return {"lan": lan, "restarting": False}
+        import os
+        threading.Timer(1.0, lambda: os._exit(75)).start()
+        return {"lan": enabled, "restarting": True,
+                "note": "Ananta is restarting to apply this; reload the page in a few seconds."}
+
     @app.get("/api/pair-qr.svg")
     def pair_qr(request: Request):
         """QR code of the pairing link, for the iPhone camera. Only shown on this computer itself."""

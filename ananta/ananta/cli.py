@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import socket
 import subprocess
@@ -268,6 +269,11 @@ def cmd_cert(a) -> None:
     _say(f"Certificate authority: {ca}\nServer certificate for: {', '.join(names + ips)}")
 
 
+def ram_gb_() -> float:
+    from .config import ram_gb
+    return ram_gb()
+
+
 def cmd_setup(a) -> None:
     from .config import recommended_llm
     t0 = time.time()
@@ -293,17 +299,36 @@ def cmd_setup(a) -> None:
         else:
             cmd_embed(argparse.Namespace(backend="onnx", model=None))
     if not a.no_model:
-        tag = a.model or recommended_llm().get("ollama_tag")
+        from .userdata import UserData
+        rec = recommended_llm()
+        # MLX-format tags (nvfp4/mxfp8) need Apple Silicon and a recent Ollama; fall back through the tier's
+        # alternates, then a GGUF model that runs anywhere.
+        chain = [a.model] if a.model else [rec.get("ollama_tag")] + rec.get("alternates", [])
+        if platform.machine() != "arm64":
+            chain = [t for t in chain if t and not re.search(r"nvfp4|mxfp8|mxfp4", t)] + ["qwen3.5:4b-q4_K_M"]
+        chain += ["gemma4:12b-it-qat" if ram_gb_() >= 14 else "qwen3.5:4b-q4_K_M"]
+        chain = [t for i, t in enumerate(chain) if t and t not in chain[:i]]
         if not ollama_up():
             _say("Ollama is not running, so the language model was not downloaded yet. Start Ollama and run setup "
                  "again (the installer does this for you).")
-        elif any(m == tag or m.split(":")[0] == tag for m in ollama_models()):
-            _say(f"Language model {tag} is already installed.")
         else:
-            ollama_pull(tag)
-        if a.model:
-            from .userdata import UserData
-            UserData().set_settings({"llm_model": a.model})
+            have = ollama_models()
+            chosen = next((t for t in chain if t in have), None)
+            if chosen:
+                _say(f"Language model {chosen} is already installed.")
+            else:
+                for t in chain:
+                    if ollama_pull(t):
+                        chosen = t
+                        break
+                    _say(f"  {t} is not available here; trying the next option…")
+            if chosen:
+                cur = UserData().get_settings().get("llm_model")
+                if a.model or not cur or cur not in ollama_models():
+                    UserData().set_settings({"llm_model": chosen})
+                _say(f"Ananta will use {chosen}.")
+            else:
+                _say("No language model could be downloaded. Check the internet connection and run setup again.")
     _say(f"Setup finished in {time.time() - t0:.0f}s.")
 
 
@@ -377,6 +402,9 @@ def cmd_serve(a) -> None:
     import uvicorn
 
     from .server.app import create_app
+    from .config import Settings
+    from .userdata import UserData
+    a.lan = a.lan or Settings.load(UserData().get_settings()).lan_enabled
     lan_info = None
     if a.lan:
         names, ips = lan_names()

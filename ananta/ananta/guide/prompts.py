@@ -123,12 +123,14 @@ Output only the JSON object."""
 # --------------------------------------------------------------------------------------------- stage 3
 COMPOSE_RULES = """Sources and citations — strict rules:
 - You are given numbered SOURCES [1], [2], … (scripture translations, original texts, commentaries) and possibly \
-STORY NOTES [N1], … and CONCEPT NOTES [C1], … (summaries prepared by Ananta; not scripture).
+STORY NOTES [N1], …, CONCEPT NOTES [C1], … and SCHOOL NOTES [D1] (how traditions differ on a question) — \
+summaries prepared by Ananta, not scripture. When a SCHOOL NOTE is present and the question is one where \
+traditions disagree, present the main positions fairly and briefly instead of picking one as "the Hindu view".
 - Use only sources that genuinely help; it is fine to use two or three well-chosen ones. Do not force sources in.
 - Put the marker right after the sentence that relies on it, e.g. "… act without clinging to the outcome [2]."
 - Direct quotation: copy the exact words from a SOURCE text, inside double quotes, followed by its marker. Keep \
-quotes short (one or two sentences). Never put your own paraphrase inside quotation marks. Never quote STORY or \
-CONCEPT notes — refer to them in your own words with their marker.
+quotes short (one or two sentences). Never put your own paraphrase inside quotation marks. Never quote STORY, \
+CONCEPT or SCHOOL notes — refer to them in your own words with their marker.
 - Never mention a verse number, chapter, or scripture passage that is not in the sources. Never invent a quotation. \
 If you are unsure of something, say so.
 - Some sources say who is speaking ("Spoken by Arjuna, addressing Kṛṣṇa"). Attribute words only to that speaker. Not every Gītā verse is Kṛṣṇa's teaching — Arjuna, Sañjaya and Dhṛtarāṣṭra also speak; never present Arjuna's question, doubt or plea as Kṛṣṇa's instruction. Attributions are checked automatically.

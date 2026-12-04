@@ -19,7 +19,7 @@ import re
 
 from ..textutil import quote_key
 
-_MARK = re.compile(r"\[(N|C)?(\d{1,2})\]")
+_MARK = re.compile(r"\[(N|C|D)?(\d{1,2})\]")
 _SPEECH = re.compile(r"\b(?:says|said|say|tells|told|teaches|taught|declares|declared|replies|replied|asks|asked|"
                      r"explains|explained|reminds|reminded|answers|answered|speaks|spoke|urges|urged|counsels|"
                      r"counsell?ed|assures|assured|promises|promised|warns|warned|instructs|instructed|advises|"
@@ -141,7 +141,7 @@ def _sentences(text: str) -> list[tuple[int, int]]:
         elif ch in ".!?" and not inq:
             end = i + 1
         if end is not None:
-            m = re.match(r"(?:\s*\[(?:N|C)?\d{1,2}\])+", text[end:])
+            m = re.match(r"(?:\s*\[(?:N|C|D)?\d{1,2}\])+", text[end:])
             if m:
                 end += m.end()
             spans.append((start, end))

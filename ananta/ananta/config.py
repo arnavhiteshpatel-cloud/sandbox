@@ -81,6 +81,8 @@ class Settings:
     tts_voice: str = ""
     tts_speed: float = 1.0
     auto_speak: bool = False
+    # network
+    lan_enabled: bool = False                    # iPhone access over the home network (HTTPS + pairing)
     # ui
     theme: str = "auto"
     onboarded: bool = False

@@ -1,0 +1,2960 @@
+{
+ "meta": {
+  "description": "Map of key doctrinal questions across Hindu schools and traditions for the Ananta conversation engine. School ids match knowledge/concepts.jsonl. Verse references follow the conventions in concepts.jsonl (Mahābhārata/Rāmāyaṇa: critical editions; Brahma Sūtra: GRETIL numbering with Śaṅkara's numbering noted where different; Manusmṛti: GRETIL vulgate). References marked 'approximate' give a chapter or range only and should be checked before quoting.",
+  "school_ids_note": "general-epic = positions voiced within the Mahābhārata/Rāmāyaṇa/Gītā themselves, which are often multivocal; scholarly-historical = academic historical description, not a religious school; modern-reform and modern-critical = 19th–21st century reinterpretations and critiques.",
+  "version": "1.0"
+ },
+ "questions": [
+  {
+   "question_id": "self-and-divine",
+   "question": "What is the relationship between the individual self (jīva/ātman) and Brahman/God?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "The self's true nature is identical with non-dual Brahman; individuality is an appearance due to ignorance and limiting adjuncts.",
+     "key_texts": [
+      "Chāndogya Upaniṣad 6.8.7 (tat tvam asi)",
+      "Bṛhadāraṇyaka Upaniṣad 1.4.10",
+      "Śaṅkara, Brahmasūtrabhāṣya, Adhyāsa-bhāṣya"
+     ],
+     "practical_consequence": "Guidance emphasizes self-inquiry and disidentification from roles; grief and fear are addressed by pointing to the deathless Self, gently.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "'Vedanta, Advaita', Internet Encyclopedia of Philosophy, https://iep.utm.edu/advaita-vedanta/",
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Selves are real, eternal and distinct, yet inseparable from Brahman as its body/modes; Brahman is their inner controller.",
+     "key_texts": [
+      "Bṛhadāraṇyaka Upaniṣad 3.7 (antaryāmin)",
+      "Gītā 15.7",
+      "Rāmānuja, Vedārthasaṃgraha"
+     ],
+     "practical_consequence": "Guidance emphasizes dependence on and service to a loving Lord; individuality and relationships are affirmed, not dissolved.",
+     "sources": [
+      "Shyam Ranganathan, 'Ramanuja', Internet Encyclopedia of Philosophy, https://iep.utm.edu/ramanuja/",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Selves are eternally and really different from Viṣṇu and from each other, wholly dependent on Him; similarity, never identity.",
+     "key_texts": [
+      "Madhva, Viṣṇutattvavinirṇaya",
+      "Muṇḍaka 3.1.1 (two birds)"
+     ],
+     "practical_consequence": "Guidance stresses humility, God's supremacy and grace; claims of 'I am God' are rejected.",
+     "sources": [
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Deepak Sarma, An Introduction to Mādhva Vedānta (Ashgate, 2003)"
+     ]
+    },
+    {
+     "school": "bhedabheda",
+     "position": "The self is both different and non-different from Brahman (Nimbārka); for Caitanya's school this relation is 'inconceivable' (acintya-bhedābheda).",
+     "key_texts": [
+      "Brahma Sūtra 2.3.42 [Śaṅkara's numbering 2.3.43] (aṃśa)",
+      "Bhāgavata Purāṇa 1.2.11"
+     ],
+     "practical_consequence": "Allows both intimacy and distinction: the self as God's part, energy and eternal lover.",
+     "sources": [
+      "Roma Bose, Vedānta-Pārijāta-Saurabha of Nimbārka and Vedānta-Kaustubha of Śrīnivāsa, 3 vols. (Royal Asiatic Society of Bengal, 1940–43)",
+      "Ravi M. Gupta, The Caitanya Vaiṣṇava Vedānta of Jīva Gosvāmī (Routledge, 2007)",
+      "Andrew J. Nicholson, Unifying Hinduism: Philosophy and Identity in Indian Intellectual History (Columbia UP, 2010)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Souls are eternal, many and distinct from Śiva; liberated, they become equal to Śiva in consciousness but do not perform his cosmic acts.",
+     "key_texts": [
+      "Meykaṇṭār, Civañāṉapōtam",
+      "Kiraṇatantra (Goodall ed.)"
+     ],
+     "practical_consequence": "Guidance centers on Śiva's grace and initiation within a lineage.",
+     "sources": [
+      "Dominic Goodall, Bhaṭṭa Rāmakaṇṭha's Commentary on the Kiraṇatantra, vol. 1 (IFP/EFEO, Pondicherry, 1998) — introduction",
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)",
+      "Meykaṇṭār, Civañāṉapōtam (Śivajñānabodham); public-domain trans. J.M. Nallaswami Pillai, Sivagnana Botham of Meikanda Deva (1895)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "The self is Śiva, free consciousness that has contracted itself; liberation is recognition.",
+     "key_texts": [
+      "Pratyabhijñāhṛdayam 1, 5, 9",
+      "Utpaladeva, Īśvarapratyabhijñākārikā"
+     ],
+     "practical_consequence": "World-affirming non-dualism: everyday experience can be a field of recognition.",
+     "sources": [
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/",
+      "Raffaele Torella, The Īśvarapratyabhijñākārikā of Utpaladeva with the Author's Vṛtti (corr. ed., Motilal Banarsidass, 2002)",
+      "Kṣemarāja, Pratyabhijñāhṛdayam (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_kSemarAja-pratyabhijJAhRdaya.htm)"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "There is no God in classical Sāṃkhya; each puruṣa is a separate pure consciousness distinct from matter (prakṛti).",
+     "key_texts": [
+      "Sāṃkhyakārikā 17–19"
+     ],
+     "practical_consequence": "Liberation framed as discriminating consciousness from mind-body, without theistic devotion.",
+     "sources": [
+      "Īśvarakṛṣṇa, Sāṃkhyakārikā (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_IzvarakRSNa-sAMkhyakArikA.htm)",
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "Selves are many eternal substances with consciousness as a (separable) quality; Īśvara is a distinct supreme self.",
+     "key_texts": [
+      "Nyāya Sūtra 1.1.10; 4.1.19–21"
+     ],
+     "practical_consequence": "Ethics and liberation framed in terms of removing false cognition; theism is argued rationally.",
+     "sources": [
+      "'Nyaya', Internet Encyclopedia of Philosophy, https://iep.utm.edu/nyaya/",
+      "Monima Chadha, 'Personhood in Classical Indian Philosophy', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/personhood-india/",
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    }
+   ],
+   "broad_agreement": "All these schools agree the true self is not the body or mind alone and that ordinary self-understanding is mistaken in some way.",
+   "notes": "This is the deepest fault-line in Vedānta; never present 'we are all God' as the Hindu view. Ask or infer the user's tradition before framing."
+  },
+  {
+   "question_id": "nature-of-world",
+   "question": "Is the world real, an appearance, or God's self-expression?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Empirically real (vyāvahārika) but not ultimately real; an appearance (vivarta) of Brahman through māyā—neither real nor unreal.",
+     "key_texts": [
+      "Chāndogya 6.1.4",
+      "Śvetāśvatara 4.10",
+      "Śaṅkara, Brahmasūtrabhāṣya 2.1.14 (ārambhaṇa; Śaṅkara's numbering)"
+     ],
+     "practical_consequence": "Worldly troubles are taken seriously at the practical level; the teaching that 'the world is māyā' must never be used to dismiss suffering.",
+     "sources": [
+      "'Vedanta, Advaita', Internet Encyclopedia of Philosophy, https://iep.utm.edu/advaita-vedanta/",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Eliot Deutsch, Advaita Vedānta: A Philosophical Reconstruction (East-West Center Press, 1969)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The world is real, the body of Brahman, really transformed from its subtle to gross state.",
+     "key_texts": [
+      "Bṛhadāraṇyaka 3.7",
+      "Rāmānuja, Śrībhāṣya 2.1"
+     ],
+     "practical_consequence": "The world and others are to be honored as God's body.",
+     "sources": [
+      "Shyam Ranganathan, 'Ramanuja', Internet Encyclopedia of Philosophy, https://iep.utm.edu/ramanuja/",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "The world is real and eternally different from God, dependent on Him.",
+     "key_texts": [
+      "Madhva, Viṣṇutattvavinirṇaya"
+     ],
+     "practical_consequence": "Realism supports concrete ethical responsibility.",
+     "sources": [
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "The world is the real self-manifestation (ābhāsa) of Śiva's free consciousness.",
+     "key_texts": [
+      "Pratyabhijñāhṛdayam 1–2"
+     ],
+     "practical_consequence": "Ordinary life is not to be fled but recognized.",
+     "sources": [
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/",
+      "Mark S.G. Dyczkowski, The Doctrine of Vibration (SUNY, 1987)"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "The world is the real evolution of prakṛti for the sake of puruṣa's experience and liberation.",
+     "key_texts": [
+      "Sāṃkhyakārikā 9; 21–22; 56–57"
+     ],
+     "practical_consequence": "Nature is real but not the self; dispassion rather than denial.",
+     "sources": [
+      "Īśvarakṛṣṇa, Sāṃkhyakārikā (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_IzvarakRSNa-sAMkhyakArikA.htm)",
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "The world is real, composed of atoms and substances, created by Īśvara in accord with karma.",
+     "key_texts": [
+      "Nyāya Sūtra 4.1.19–21",
+      "Vaiśeṣika Sūtra"
+     ],
+     "practical_consequence": "Commonsense realism; reasoning about the world is spiritually valuable.",
+     "sources": [
+      "'Nyaya', Internet Encyclopedia of Philosophy, https://iep.utm.edu/nyaya/",
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    },
+    {
+     "school": "pushtimarg",
+     "position": "Śuddhādvaita: the world is real and pure Brahman itself, not illusion (Vallabha rejects māyāvāda).",
+     "key_texts": [
+      "Vallabha, Aṇubhāṣya; Ṣoḍaśagrantha"
+     ],
+     "practical_consequence": "The world, home and family are sites of sevā.",
+     "sources": [
+      "Richard Barz, The Bhakti Sect of Vallabhācārya (Thomson Press, 1976)",
+      "Peter Bennett, The Path of Grace: Social Organisation and Temple Worship in a Vaishnava Sect (Hindustan Publishing, 1993)"
+     ]
+    }
+   ],
+   "broad_agreement": "All agree the world as ordinarily experienced is not the final truth about reality and that attachment to it binds.",
+   "notes": "Popular summaries ('Hinduism says the world is an illusion') reflect one Advaita-centered reading amplified in modern times."
+  },
+  {
+   "question_id": "cause-of-bondage",
+   "question": "What causes bondage and suffering (saṃsāra)?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Beginningless ignorance (avidyā) that superimposes not-self on Self.",
+     "key_texts": [
+      "Śaṅkara, Adhyāsa-bhāṣya",
+      "Gītā 5.15–16"
+     ],
+     "practical_consequence": "Remedy is knowledge; guilt-language is less central than misunderstanding.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Karl H. Potter (ed.), Encyclopedia of Indian Philosophies vol. 3: Advaita Vedānta up to Śaṃkara and His Pupils (Motilal Banarsidass / Princeton UP, 1981)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Beginningless karma and the self's forgetting its dependence on the Lord, under His just will.",
+     "key_texts": [
+      "Rāmānuja, Śrībhāṣya 1.1.1 (critique of avidyā)"
+     ],
+     "practical_consequence": "Remedy is devotion and surrender; the Lord's compassion overrides karma.",
+     "sources": [
+      "Shyam Ranganathan, 'Ramanuja', Internet Encyclopedia of Philosophy, https://iep.utm.edu/ramanuja/",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Ignorance of Viṣṇu's supremacy and one's dependence, sustained by Viṣṇu's will; intrinsic soul-nature shapes destiny.",
+     "key_texts": [
+      "Madhva, Anuvyākhyāna"
+     ],
+     "practical_consequence": "Remedy is knowledge and devotion that win grace.",
+     "sources": [
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "The five afflictions rooted in ignorance; the conjunction of seer and seen.",
+     "key_texts": [
+      "Yoga Sūtra 2.3–17"
+     ],
+     "practical_consequence": "Remedy is disciplined practice, ethics and discernment.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "False cognition generating faults (attachment, aversion, delusion), activity and birth.",
+     "key_texts": [
+      "Nyāya Sūtra 1.1.2"
+     ],
+     "practical_consequence": "Remedy is true knowledge of the categories, especially the self.",
+     "sources": [
+      "Gautama, Nyāyasūtra with Vātsyāyana's Bhāṣya (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_gautama-nyAyasUtra.htm)",
+      "'Nyaya', Internet Encyclopedia of Philosophy, https://iep.utm.edu/nyaya/"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Three bonds (malas): innate limitation (āṇava), karma and māyā — real substances.",
+     "key_texts": [
+      "Civañāṉapōtam",
+      "Mṛgendrāgama"
+     ],
+     "practical_consequence": "Remedy is Śiva's grace through initiation; knowledge alone insufficient.",
+     "sources": [
+      "Dominic Goodall, Bhaṭṭa Rāmakaṇṭha's Commentary on the Kiraṇatantra, vol. 1 (IFP/EFEO, Pondicherry, 1998) — introduction",
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "Self-contraction of consciousness (āṇava-mala), forgetting one's own freedom.",
+     "key_texts": [
+      "Pratyabhijñāhṛdayam 9"
+     ],
+     "practical_consequence": "Remedy is recognition, often aided by grace and a teacher.",
+     "sources": [
+      "Kṣemarāja, Pratyabhijñāhṛdayam (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_kSemarAja-pratyabhijJAhRdaya.htm)",
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/"
+     ]
+    }
+   ],
+   "broad_agreement": "All agree bondage is rooted in a mistaken orientation of the self (ignorance, forgetting, affliction) rather than in matter as evil.",
+   "notes": "In conversation, frame 'bondage' as patterns of suffering and misidentification, not as blame."
+  },
+  {
+   "question_id": "means-of-liberation",
+   "question": "What is the principal means of liberation: knowledge, devotion, action, ritual or grace?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Knowledge (jñāna) from scripture under a teacher; action and devotion purify but do not directly liberate.",
+     "key_texts": [
+      "Gītā 4.33–39",
+      "BSBh 1.1.4",
+      "Muṇḍaka 1.2.12"
+     ],
+     "practical_consequence": "Study and contemplation are prioritized; karma-yoga as preparation.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Anantanand Rambachan, Accomplishing the Accomplished: The Vedas as a Source of Valid Knowledge in Śaṅkara (Univ. of Hawaii Press, 1991)",
+      "Michael Comans, The Method of Early Advaita Vedānta (Motilal Banarsidass, 2000)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Bhakti as loving meditation (with karma- and jñāna-yoga as ancillaries), or prapatti (surrender) open to all.",
+     "key_texts": [
+      "Gītā 18.65–66",
+      "Rāmānuja, Gītābhāṣya",
+      "Śaraṇāgatigadya"
+     ],
+     "practical_consequence": "Surrender and devotion are central; ethical duties continue as worship.",
+     "sources": [
+      "Shyam Ranganathan, 'Ramanuja', Internet Encyclopedia of Philosophy, https://iep.utm.edu/ramanuja/",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Knowledge-informed devotion that pleases Viṣṇu, whose grace alone liberates.",
+     "key_texts": [
+      "Madhva, Gītābhāṣya"
+     ],
+     "practical_consequence": "Both right doctrine and devotion matter.",
+     "sources": [
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Pure devotion (uttama-bhakti), especially hearing and chanting, culminating in prema; liberation is secondary.",
+     "key_texts": [
+      "Bhaktirasāmṛtasindhu 1.1.11",
+      "Bhāgavata 11.20.6–8; 12.3.51"
+     ],
+     "practical_consequence": "Practice centered on the divine name and community.",
+     "sources": [
+      "Rūpa Gosvāmin, Bhaktirasāmṛtasindhu (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rUpagosvAmin-haribhaktirasAmRtasindhu.htm); trans. David L. Haberman (IGNCA / Motilal Banarsidass, 2003)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Correct performance of Vedic ritual and duty (dharma); classical Mīmāṃsā aimed at heaven rather than mokṣa.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.1.2"
+     ],
+     "practical_consequence": "Emphasis on duty and right action.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Śiva's grace enacted through initiation (dīkṣā), supported by ritual and devotion.",
+     "key_texts": [
+      "Śaiva Āgamas; Somaśambhu's paddhati"
+     ],
+     "practical_consequence": "Seek initiation in a lineage.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)",
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Practice and dispassion leading to discriminative discernment and kaivalya; devotion to Īśvara an alternate route.",
+     "key_texts": [
+      "Yoga Sūtra 1.12; 1.23; 2.26"
+     ],
+     "practical_consequence": "Meditative discipline.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Bhāgavata: three paths by temperament — knowledge for the disenchanted, action for those with desires, devotion for those neither too attached nor detached.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 11.20.6–8"
+     ],
+     "practical_consequence": "Supports matching practice to temperament.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most traditions combine several means (ethics, practice, devotion, understanding) even when ranking one as primary.",
+   "notes": "Vivekananda's 'four yogas for four temperaments' is a modern harmonizing schema; classical schools rank paths and argue about them."
+  },
+  {
+   "question_id": "action-after-realization",
+   "question": "Should the realized person continue to act in the world?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Śaṅkara: the knower naturally renounces ritual and goal-oriented action; if acting (e.g. Janaka), acts without doership for others' welfare.",
+     "key_texts": [
+      "Gītā 3.20–25; 18.49",
+      "Śaṅkara, Gītābhāṣya intro"
+     ],
+     "practical_consequence": "Renunciation is honored, but householder knowers are recognized.",
+     "sources": [
+      "Śaṅkara, Bhagavadgītābhāṣya (Sanskrit e-text, GRETIL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhagavadgItA-comm.htm); trans. A. Mahadeva Sastri (1897)",
+      "Andrew O. Fort, Jīvanmukti in Transformation: Embodied Liberation in Advaita and Neo-Vedanta (SUNY, 1998)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Duties continue throughout life as worship and example; renunciation of action is not required.",
+     "key_texts": [
+      "Rāmānuja, Gītābhāṣya 3.8–26"
+     ],
+     "practical_consequence": "Encourages remaining engaged in duty.",
+     "sources": [
+      "Rāmānuja, Gītābhāṣya (GRETIL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rAmAnuja-bhagavadgItAbhASya.htm); see J.A.B. van Buitenen, Rāmānuja on the Bhagavadgītā (1953)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Tilak: the Gītā teaches activist karma-yoga even after realization (lokasaṃgraha); Vivekananda and Gandhi stress service.",
+     "key_texts": [
+      "Tilak, Gītā-Rahasya",
+      "Gītā 3.20–25"
+     ],
+     "practical_consequence": "Spiritual maturity expressed as social engagement.",
+     "sources": [
+      "B.G. Tilak, Śrīmad Bhagavadgītā-Rahasya or Karma-Yoga-Śāstra (1915; Eng. trans. B.S. Sukthankar, 1935)",
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)",
+      "Swami Vivekananda, Karma-Yoga (1896) and Bhakti-Yoga (1896), in Complete Works (Advaita Ashrama)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "The liberated live and act fully in the world as Śiva's free play.",
+     "key_texts": [
+      "Pratyabhijñāhṛdayam"
+     ],
+     "practical_consequence": "No need to withdraw from life.",
+     "sources": [
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Kṛṣṇa himself acts though he has nothing to gain, to sustain the world.",
+     "key_texts": [
+      "Gītā 3.22–24"
+     ],
+     "practical_consequence": "Models responsible action without personal need.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)"
+     ]
+    }
+   ],
+   "broad_agreement": "All agree action should be free of selfish attachment; disagreement concerns whether renunciation of action is the ideal.",
+   "notes": "Relevant to users considering withdrawal from careers or families for spiritual reasons."
+  },
+  {
+   "question_id": "grace-vs-effort",
+   "question": "How do divine grace and human effort relate?",
+   "positions": [
+    {
+     "school": "srivaishnava-vadakalai",
+     "position": "Grace responds to the soul's act of surrender (prapatti) as a means; the 'monkey' clings.",
+     "key_texts": [
+      "Vedānta Deśika, Rahasyatrayasāra"
+     ],
+     "practical_consequence": "Encourages a deliberate act of surrender and ongoing ethical effort.",
+     "sources": [
+      "Patricia Y. Mumme, The Śrīvaiṣṇava Theological Dispute: Maṇavāḷamāmuni and Vedānta Deśika (New Era, Madras, 1988)",
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "srivaishnava-tenkalai",
+     "position": "God alone is the means; the soul's 'surrender' is recognition, not effort; the 'kitten' is carried; God even delights in the soul's faults.",
+     "key_texts": [
+      "Piḷḷai Lokācārya, Śrīvacanabhūṣaṇam"
+     ],
+     "practical_consequence": "Consolation for those who feel unable to do anything; relieves scrupulosity.",
+     "sources": [
+      "Patricia Y. Mumme, The Śrīvaiṣṇava Theological Dispute: Maṇavāḷamāmuni and Vedānta Deśika (New Era, Madras, 1988)",
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Effort in preparation (sādhana) and grace of Īśvara and guru both needed; knowledge itself is not produced by effort but revealed.",
+     "key_texts": [
+      "Kaṭha 1.2.23",
+      "Śaṅkara, Upadeśasāhasrī"
+     ],
+     "practical_consequence": "Balance of discipline and receptivity.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Śaṅkara, Upadeśasāhasrī, trans. Sengaku Mayeda, A Thousand Teachings (Univ. of Tokyo Press, 1979; SUNY, 1992)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Effort (knowledge, devotion) is necessary but Viṣṇu's grace is decisive; intrinsic capacity bounds outcomes.",
+     "key_texts": [
+      "Madhva, Anuvyākhyāna"
+     ],
+     "practical_consequence": "Effort with humility.",
+     "sources": [
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "pushtimarg",
+     "position": "Puṣṭi (grace) is unconditioned; the devotee responds with sevā.",
+     "key_texts": [
+      "Bhāgavata 2.10.4"
+     ],
+     "practical_consequence": "Effort as loving response, not merit-earning.",
+     "sources": [
+      "Richard Barz, The Bhakti Sect of Vallabhācārya (Thomson Press, 1976)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Grace descends when mala ripens; initiation is Śiva's act through the guru.",
+     "key_texts": [
+      "Śaiva Āgamas"
+     ],
+     "practical_consequence": "Readiness rather than achievement.",
+     "sources": [
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)",
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "The Yogavāsiṣṭha, an Advaitic text, ranks self-effort (pauruṣa) above fate and treats grace as effort's fruit.",
+     "key_texts": [
+      "Yogavāsiṣṭha, Mumukṣu-prakaraṇa 4–9 (approx.)"
+     ],
+     "practical_consequence": "Strong encouragement to act.",
+     "sources": [
+      "Yogavāsiṣṭha / Mokṣopāya (critical ed. W. Slaje et al.; GRETIL); Christopher Key Chapple, Karma and Creativity (SUNY, 1986)",
+      "Christopher Key Chapple, Karma and Creativity (SUNY, 1986)"
+     ]
+    }
+   ],
+   "broad_agreement": "All agree that liberation is not simply a human achievement and that ethical effort matters in daily life.",
+   "notes": "Ask whether a user is exhausted (grace-language may comfort) or passive (effort-language may help); don't impose one school's answer."
+  },
+  {
+   "question_id": "liberation-in-this-life",
+   "question": "Is liberation possible in this life (jīvanmukti)?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Yes; knowledge liberates immediately while the body continues due to prārabdha.",
+     "key_texts": [
+      "Kaṭha 2.3.14",
+      "Bṛhadāraṇyaka 4.4.7",
+      "Vidyāraṇya, Jīvanmuktiviveka"
+     ],
+     "practical_consequence": "Liberated teachers are possible; discernment about claims needed.",
+     "sources": [
+      "Andrew O. Fort, Jīvanmukti in Transformation: Embodied Liberation in Advaita and Neo-Vedanta (SUNY, 1998)",
+      "Andrew O. Fort & Patricia Y. Mumme (eds.), Living Liberation in Hindu Thought (SUNY, 1996)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "No; final liberation follows death, when the soul reaches Vaikuṇṭha.",
+     "key_texts": [
+      "Rāmānuja, Śrībhāṣya 4"
+     ],
+     "practical_consequence": "Present life as devoted preparation; no one is 'already finished'.",
+     "sources": [
+      "Andrew O. Fort & Patricia Y. Mumme (eds.), Living Liberation in Hindu Thought (SUNY, 1996)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "No in the full sense; aparokṣa-jñāna (direct vision) may occur but release follows the body's fall.",
+     "key_texts": [
+      "Madhva"
+     ],
+     "practical_consequence": "Same as above.",
+     "sources": [
+      "Andrew O. Fort & Patricia Y. Mumme (eds.), Living Liberation in Hindu Thought (SUNY, 1996)",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "Analogously yes: after discrimination the body persists like a spinning wheel.",
+     "key_texts": [
+      "Sāṃkhyakārikā 67"
+     ],
+     "practical_consequence": "Discernment can transform life now.",
+     "sources": [
+      "Īśvarakṛṣṇa, Sāṃkhyakārikā (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_IzvarakRSNa-sAMkhyakArikA.htm)",
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "Yes; recognition of Śiva-nature is lived in the world.",
+     "key_texts": [
+      "Pratyabhijñāhṛdayam"
+     ],
+     "practical_consequence": "World-affirming liberation.",
+     "sources": [
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Liberation is effected by initiation but fully manifest at death (nirvāṇa-dīkṣā).",
+     "key_texts": [
+      "Śaiva Āgamas"
+     ],
+     "practical_consequence": "Initiation and post-initiatory duties.",
+     "sources": [
+      "Dominic Goodall, Bhaṭṭa Rāmakaṇṭha's Commentary on the Kiraṇatantra, vol. 1 (IFP/EFEO, Pondicherry, 1998) — introduction",
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)"
+     ]
+    }
+   ],
+   "broad_agreement": "All agree the transformation of character and freedom from craving can begin in this life.",
+   "notes": "Claims of living liberation by modern gurus are contested; avoid endorsing specific persons."
+  },
+  {
+   "question_id": "personal-or-impersonal-god",
+   "question": "Is the ultimate reality personal (God with qualities) or impersonal (Brahman beyond qualities)?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Ultimate Brahman is without qualities (nirguṇa); the personal Lord (Īśvara, saguṇa Brahman) is that same Brahman seen through māyā — fully real at the level of practice and a valid object of worship, but not the final truth.",
+     "key_texts": [
+      "Bṛhadāraṇyaka Upaniṣad 2.3.6 (neti neti)",
+      "Śvetāśvatara Upaniṣad 6.11 (nirguṇaś ca)",
+      "Śaṅkara, Brahmasūtrabhāṣya 1.1.11 (Brahman 'of two forms'; approximate)"
+     ],
+     "practical_consequence": "Devotion to a personal deity is encouraged as purifying; final teaching points beyond form.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "'Vedanta, Advaita', Internet Encyclopedia of Philosophy, https://iep.utm.edu/advaita-vedanta/",
+      "Eliot Deutsch, Advaita Vedānta: A Philosophical Reconstruction (East-West Center Press, 1969)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Brahman is the personal Nārāyaṇa, possessed of infinite auspicious qualities; scriptural 'nirguṇa' statements deny only defective qualities.",
+     "key_texts": [
+      "Gītā 7.7; 15.18 (puruṣottama)",
+      "Rāmānuja, Vedārthasaṃgraha",
+      "Rāmānuja, Śrībhāṣya 1.1.1"
+     ],
+     "practical_consequence": "Relationship with a loving, perfect person is the goal, not dissolution.",
+     "sources": [
+      "Shyam Ranganathan, 'Ramanuja', Internet Encyclopedia of Philosophy, https://iep.utm.edu/ramanuja/",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Viṣṇu is the only independent (svatantra) reality, a person full of infinite qualities; everything else is dependent.",
+     "key_texts": [
+      "Gītā 15.16–18",
+      "Madhva, Viṣṇutattvavinirṇaya"
+     ],
+     "practical_consequence": "God's personhood and transcendence are non-negotiable.",
+     "sources": [
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/",
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Brahman (impersonal radiance) and Paramātman (indwelling Lord) are partial realizations of Bhagavān, Kṛṣṇa, the fullest aspect.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 1.2.11; 1.3.28 (kṛṣṇas tu bhagavān svayam)"
+     ],
+     "practical_consequence": "Impersonal realization is respected but considered incomplete.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)",
+      "Ravi M. Gupta, The Caitanya Vaiṣṇava Vedānta of Jīva Gosvāmī (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Śiva is the supreme Lord (Pati) who performs five acts (creation, maintenance, dissolution, concealment, grace); he is formless, form-and-formless (liṅga), and with form.",
+     "key_texts": [
+      "Civañāṉapōtam",
+      "Mṛgendrāgama (approximate)"
+     ],
+     "practical_consequence": "Worship of Śiva in liṅga and image within Āgamic rules.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)",
+      "Dominic Goodall, Bhaṭṭa Rāmakaṇṭha's Commentary on the Kiraṇatantra, vol. 1 (IFP/EFEO, Pondicherry, 1998) — introduction"
+     ]
+    },
+    {
+     "school": "shakta",
+     "position": "The ultimate is the Goddess (Devī), who is both formless consciousness and the forms of all deities and the world.",
+     "key_texts": [
+      "Devī Māhātmya 1 and 5 (approximate; 'yā devī sarvabhūteṣu' hymn)",
+      "Devī Gītā"
+     ],
+     "practical_consequence": "Mother-language for God; reverence for the feminine divine.",
+     "sources": [
+      "Devī Māhātmya (Mārkaṇḍeya Purāṇa 81–93); Thomas B. Coburn, Encountering the Goddess: A Translation of the Devī-Māhātmya and a Study of Its Interpretation (SUNY, 1991)",
+      "C. Mackenzie Brown, The Devī Gītā: The Song of the Goddess (SUNY, 1998)",
+      "David Kinsley, Hindu Goddesses: Visions of the Divine Feminine in the Hindu Religious Tradition (Univ. of California Press, 1986)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Īśvara is a special self untouched by afflictions and karma, the teacher of the ancients; not the material cause of the world.",
+     "key_texts": [
+      "Yoga Sūtra 1.24–26"
+     ],
+     "practical_consequence": "Īśvara-praṇidhāna as a practice that aids concentration.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Classical Mīmāṃsā (e.g. Kumārila) rejects a creator God; deities are addressees of ritual mantras and the Veda needs no author.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.1.5 (eternal word-meaning relation)"
+     ],
+     "practical_consequence": "Shows that an orthodox Vedic school could be non-theistic.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)",
+      "Surendranath Dasgupta, A History of Indian Philosophy, 5 vols. (Cambridge UP, 1922–55)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "Īśvara, a supreme self, is inferred as the intelligent maker of the world and author of the Veda.",
+     "key_texts": [
+      "Nyāya Sūtra 4.1.19–21",
+      "Udayana, Nyāyakusumāñjali"
+     ],
+     "practical_consequence": "Theism defended by argument.",
+     "sources": [
+      "'Nyaya', Internet Encyclopedia of Philosophy, https://iep.utm.edu/nyaya/",
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Nirguṇa bhakti (e.g. Kabīr): God is formless yet intensely loved, found within rather than in images or scripture.",
+     "key_texts": [
+      "Kabīr's poems (various collections)"
+     ],
+     "practical_consequence": "Interior devotion beyond sectarian forms.",
+     "sources": [
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most traditions affirm that the divine has both a transcendent formless aspect and personal forms; they differ on which is ultimate.",
+   "notes": "Neither 'Hindus believe in an impersonal Absolute' nor 'Hindus believe in a personal God' is accurate as a blanket statement."
+  },
+  {
+   "question_id": "supreme-deity",
+   "question": "Which deity is supreme — Viṣṇu, Śiva or the Goddess — or are they equal?",
+   "positions": [
+    {
+     "school": "vishishtadvaita",
+     "position": "Nārāyaṇa with Śrī is the supreme Brahman; other deities are part of his body and serve him.",
+     "key_texts": [
+      "Rāmānuja, Vedārthasaṃgraha",
+      "Nammāḻvār, Tiruvāymoḻi"
+     ],
+     "practical_consequence": "Śrīvaiṣṇavas worship Viṣṇu exclusively, while recognizing other gods as dependents.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)",
+      "Nammāḻvār, Tiruvāymoḻi; John Carman & Vasudha Narayanan, The Tamil Veda: Piḷḷāṉ's Interpretation of the Tiruvāymoḻi (Univ. of Chicago Press, 1989)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Viṣṇu alone is supreme; there is a graded hierarchy (tāratamya) of deities below him, with Lakṣmī, Vāyu and others, and Śiva as a great devotee.",
+     "key_texts": [
+      "Madhva, Mahābhāratatātparyanirṇaya (approximate)"
+     ],
+     "practical_consequence": "Strict Vaiṣṇava devotion.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Kṛṣṇa is the original Lord; Rādhā is his inseparable power of bliss; Viṣṇu forms are his expansions.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 1.3.28"
+     ],
+     "practical_consequence": "Devotion centered on Rādhā-Kṛṣṇa.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)",
+      "Barbara A. Holdrege, Bhakti and Embodiment: Fashioning Divine Bodies and Devotional Bodies in Kṛṣṇa Bhakti (Routledge, 2015)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Śiva is supreme; Brahmā and Viṣṇu are lower functionaries in Āgamic cosmology.",
+     "key_texts": [
+      "Śaiva Āgamas"
+     ],
+     "practical_consequence": "Śiva-centered worship.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)",
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)"
+     ]
+    },
+    {
+     "school": "virashaiva",
+     "position": "Śiva alone, worshipped through the personal iṣṭaliṅga; vacana poets reject worship of other gods.",
+     "key_texts": [
+      "Basavaṇṇa and other vacanas"
+     ],
+     "practical_consequence": "Single-minded Śiva devotion and critique of ritualism.",
+     "sources": [
+      "A.K. Ramanujan, Speaking of Śiva (Penguin, 1973)",
+      "Gil Ben-Herut, Śiva's Saints: The Origins of Devotion in Kannada according to Harihara's Ragaḷegaḷu (Oxford UP, 2018)"
+     ]
+    },
+    {
+     "school": "shakta",
+     "position": "The Goddess is supreme; male gods act through her power, and she rescues them when they fail.",
+     "key_texts": [
+      "Devī Māhātmya 1–4 and 11 (approximate)"
+     ],
+     "practical_consequence": "Goddess-centered worship; the gods depend on Śakti.",
+     "sources": [
+      "Devī Māhātmya (Mārkaṇḍeya Purāṇa 81–93); Thomas B. Coburn, Encountering the Goddess: A Translation of the Devī-Māhātmya and a Study of Its Interpretation (SUNY, 1991)",
+      "C. Mackenzie Brown, The Triumph of the Goddess: The Canonical Models and Theological Visions of the Devī-Bhāgavata Purāṇa (SUNY, 1990)",
+      "David Kinsley, Hindu Goddesses: Visions of the Divine Feminine in the Hindu Religious Tradition (Univ. of California Press, 1986)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Smārta practice: all deities are forms of one Brahman; the five-deity worship (pañcāyatana: Śiva, Viṣṇu, Devī, Sūrya, Gaṇeśa) is traditionally associated with Śaṅkara's legacy (historically uncertain).",
+     "key_texts": [
+      "Ṛgveda 1.164.46 (ekaṃ sad viprā bahudhā vadanti)"
+     ],
+     "practical_consequence": "A worshipper may choose a chosen deity (iṣṭa-devatā) without rejecting others.",
+     "sources": [
+      "Gudrun Bühnemann, Pūjā: A Study in Smārta Ritual (De Nobili, Vienna, 1988)",
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Purāṇas are often sectarian, each exalting its deity, while also containing Hari–Hara identity themes.",
+     "key_texts": [
+      "Various Purāṇas"
+     ],
+     "practical_consequence": "Purāṇic quotations ranking deities should be identified as sectarian.",
+     "sources": [
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)",
+      "Knut A. Jacobsen et al. (eds.), Brill's Encyclopedia of Hinduism, 6 vols. (Brill, 2009–15)"
+     ]
+    }
+   ],
+   "broad_agreement": "All schools accept one supreme reality and the existence of many deities at some level; the disagreement is about who is supreme and how the others relate.",
+   "notes": "Mirror the user's iṣṭa-devatā; do not rank deities on your own authority. Explain that rankings are school-specific."
+  },
+  {
+   "question_id": "vedic-authority",
+   "question": "What is the authority of the Veda, and how does it relate to other scriptures, reason and experience?",
+   "positions": [
+    {
+     "school": "mimamsa",
+     "position": "The Veda is authorless (apauruṣeya), eternal and intrinsically valid for dharma; smṛti counts only where it does not contradict śruti.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.1.2; 1.1.5; 1.3.3"
+     ],
+     "practical_consequence": "Scripture is the sole source for knowing dharma beyond perception.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)",
+      "Jaimini, Mīmāṃsāsūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_jaimini-mImAMsAsUtra.htm)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Śruti is the means of knowing Brahman; but scripture does not override perception in its own domain (Śaṅkara: a hundred śrutis cannot make fire cold — Gītābhāṣya 18.66, approximate).",
+     "key_texts": [
+      "Brahma Sūtra 1.1.3 (śāstrayonitvāt)",
+      "Śaṅkara, Gītābhāṣya 18.66 (approximate)"
+     ],
+     "practical_consequence": "Scripture authoritative on the Self; reason and experience respected in their spheres.",
+     "sources": [
+      "Anantanand Rambachan, Accomplishing the Accomplished: The Vedas as a Source of Valid Knowledge in Śaṅkara (Univ. of Hawaii Press, 1991)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "The Veda is valid because it is authored by a reliable speaker (Īśvara), like reliable medical teaching.",
+     "key_texts": [
+      "Nyāya Sūtra 2.1.69 (often cited as 2.1.68)"
+     ],
+     "practical_consequence": "Scriptural authority grounded in the speaker's trustworthiness.",
+     "sources": [
+      "Gautama, Nyāyasūtra with Vātsyāyana's Bhāṣya (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_gautama-nyAyasUtra.htm)",
+      "Stephen Phillips, Epistemology in Classical India: The Knowledge Sources of the Nyāya School (Routledge, 2012)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The Veda is eternal and authoritative; the Tamil hymns of the Āḻvārs (Tiruvāymoḻi) are honored as a Tamil Veda.",
+     "key_texts": [
+      "Tiruvāymoḻi",
+      "Rāmānuja, Vedārthasaṃgraha"
+     ],
+     "practical_consequence": "Vernacular devotional scripture can carry Vedic authority.",
+     "sources": [
+      "Nammāḻvār, Tiruvāymoḻi; John Carman & Vasudha Narayanan, The Tamil Veda: Piḷḷāṉ's Interpretation of the Tiruvāymoḻi (Univ. of Chicago Press, 1989)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "The Veda is general revelation; the Śaiva Āgamas are the special, higher revelation of Śiva for initiates.",
+     "key_texts": [
+      "Śaiva Āgamas"
+     ],
+     "practical_consequence": "Āgama governs temple and initiatory practice.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)",
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Sources of dharma: the Veda, smṛti and conduct of those who know it, the conduct of good people, and what satisfies oneself (ātmatuṣṭi).",
+     "key_texts": [
+      "Manusmṛti 2.6; 2.12"
+     ],
+     "practical_consequence": "Conscience and good conduct are recognized sources, ranked below scripture.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Donald R. Davis Jr., The Spirit of Hindu Law (Cambridge UP, 2010)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Sant poets criticize reliance on scripture and Brahmanical learning in favor of direct love of God.",
+     "key_texts": [
+      "Kabīr and Ravidās poems (various collections)"
+     ],
+     "practical_consequence": "Experience and devotion over textual authority.",
+     "sources": [
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Reformers re-ranked authority: Dayānanda accepted only the Saṃhitās as revelation; Vivekananda subordinated texts to realization; reason and conscience were emphasized.",
+     "key_texts": [
+      "Dayānanda, Satyārth Prakāś",
+      "Vivekananda, Complete Works"
+     ],
+     "practical_consequence": "Freedom to reject later texts that conflict with reason or ethics.",
+     "sources": [
+      "Dayānanda Sarasvatī, Satyārth Prakāś (1875; revised edition published 1884)",
+      "Wilhelm Halbfass, Tradition and Reflection: Explorations in Indian Thought (SUNY, 1991)",
+      "Paul Hacker, Philology and Confrontation: Paul Hacker on Traditional and Modern Vedānta, ed. W. Halbfass (SUNY, 1995)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "The Vedic corpus was composed over many centuries (roughly the 2nd to mid-1st millennium BCE) and transmitted orally with great precision.",
+     "key_texts": [
+      "Jamison & Brereton, Rigveda introduction"
+     ],
+     "practical_consequence": "Historical study need not cancel religious reverence.",
+     "sources": [
+      "Ṛgveda; Stephanie W. Jamison & Joel P. Brereton, The Rigveda: The Earliest Religious Poetry of India (Oxford UP, 2014)",
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)"
+     ]
+    }
+   ],
+   "broad_agreement": "Almost all Brahmanical schools accept the Veda as authoritative in principle, while actual practice draws chiefly on epics, Purāṇas, Āgamas, vernacular hymns and teachers.",
+   "notes": "Do not equate 'Hindu scripture' with the Vedas alone; ask what the user's community treats as scripture."
+  },
+  {
+   "question_id": "guru-and-initiation",
+   "question": "Is a guru or initiation (dīkṣā) necessary?",
+   "positions": [
+    {
+     "school": "upanishadic",
+     "position": "Knowledge of Brahman should be sought from a qualified teacher; 'one who has a teacher knows'.",
+     "key_texts": [
+      "Muṇḍaka Upaniṣad 1.2.12",
+      "Chāndogya Upaniṣad 6.14.2",
+      "Śvetāśvatara Upaniṣad 6.23"
+     ],
+     "practical_consequence": "Learning in relationship with a teacher is the norm.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)",
+      "Joel D. Mlecko, 'The Guru in Hindu Tradition', Numen 29.1 (1982): 33–61"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "The teacher who knows scripture and is established in Brahman is required for teaching (śravaṇa); the student needs qualifications.",
+     "key_texts": [
+      "Gītā 4.34",
+      "Śaṅkara, Upadeśasāhasrī, prose part"
+     ],
+     "practical_consequence": "Study under a traditional teacher rather than solo.",
+     "sources": [
+      "Śaṅkara, Upadeśasāhasrī, trans. Sengaku Mayeda, A Thousand Teachings (Univ. of Tokyo Press, 1979; SUNY, 1992)",
+      "Anantanand Rambachan, Accomplishing the Accomplished: The Vedas as a Source of Valid Knowledge in Śaṅkara (Univ. of Hawaii Press, 1991)",
+      "Michael Comans, The Method of Early Advaita Vedānta (Motilal Banarsidass, 2000)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Initiation by a guru is the decisive saving act of Śiva; without dīkṣā, no liberation.",
+     "key_texts": [
+      "Śaiva Āgamas; Somaśambhu's ritual manual (approximate)"
+     ],
+     "practical_consequence": "Initiatory practices must be received in lineage.",
+     "sources": [
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)",
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "Grace (śaktipāta) often operates through the guru, whose intensity varies; Abhinavagupta discusses gradations.",
+     "key_texts": [
+      "Abhinavagupta, Tantrāloka 13 (approximate)"
+     ],
+     "practical_consequence": "Recognize the guru's role while practicing discernment.",
+     "sources": [
+      "Mark S.G. Dyczkowski, The Doctrine of Vibration (SUNY, 1987)",
+      "Alexis Sanderson, 'Śaivism and the Tantric Traditions', in S. Sutherland et al. (eds.), The World's Religions (Routledge, 1988)"
+     ]
+    },
+    {
+     "school": "srivaishnava-tenkalai",
+     "position": "The ācārya's acceptance (ācārya-abhimāna) can itself be the means of salvation.",
+     "key_texts": [
+      "Piḷḷai Lokācārya, Śrīvacanabhūṣaṇam"
+     ],
+     "practical_consequence": "Reliance on a lineage teacher is central.",
+     "sources": [
+      "Patricia Y. Mumme, The Śrīvaiṣṇava Theological Dispute: Maṇavāḷamāmuni and Vedānta Deśika (New Era, Madras, 1988)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Taking shelter of a guru and receiving dīkṣā and instruction are among the first limbs of devotional practice.",
+     "key_texts": [
+      "Bhaktirasāmṛtasindhu 1.2 (limbs of sādhana; approximate)"
+     ],
+     "practical_consequence": "Chanting is open to all, initiation for formal mantra practice.",
+     "sources": [
+      "Rūpa Gosvāmin, Bhaktirasāmṛtasindhu (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rUpagosvAmin-haribhaktirasAmRtasindhu.htm); trans. David L. Haberman (IGNCA / Motilal Banarsidass, 2003)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "hatha-yoga",
+     "position": "Practices must be learned by the path taught by the guru.",
+     "key_texts": [
+      "Haṭhapradīpikā 1.14; 2.1"
+     ],
+     "practical_consequence": "Breath and advanced practices only with guidance.",
+     "sources": [
+      "Svātmārāma, Haṭhapradīpikā (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_svAtmArAma-haThayogapradIpikA.htm)",
+      "James Mallinson & Mark Singleton, Roots of Yoga (Penguin Classics, 2017)"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "The satguru is indispensable but often internalized; external ritual is downplayed.",
+     "key_texts": [
+      "Kabīr's poems (various collections)"
+     ],
+     "practical_consequence": "Inner guidance with respect for teachers.",
+     "sources": [
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Modern guru movements have produced remarkable teachers and also documented abuses of authority; consent, accountability and autonomy matter.",
+     "key_texts": [
+      "Copley (ed.), Gurus and Their Followers"
+     ],
+     "practical_consequence": "Users should never be told to submit unconditionally to any living teacher.",
+     "sources": [
+      "Antony Copley (ed.), Gurus and Their Followers: New Religious Reform Movements in Colonial India (Oxford UP, 2000)",
+      "Joel D. Mlecko, 'The Guru in Hindu Tradition', Numen 29.1 (1982): 33–61"
+     ]
+    }
+   ],
+   "broad_agreement": "Most traditions honor the teacher and consider certain practices (mantra initiation, tantric and advanced yogic methods) to require one.",
+   "notes": "The engine should recommend qualified teachers for initiatory practice and should not name or endorse specific living gurus."
+  },
+  {
+   "question_id": "caste-and-adhikara",
+   "question": "Is varṇa determined by birth, and does it limit spiritual eligibility (adhikāra)?",
+   "positions": [
+    {
+     "school": "vedic",
+     "position": "The Puruṣa hymn describes the four varṇas as born from the cosmic person's mouth, arms, thighs and feet — the only explicit fourfold list in the Ṛgveda, in a late hymn.",
+     "key_texts": [
+      "Ṛgveda 10.90.12"
+     ],
+     "practical_consequence": "Often cited both to justify and to reinterpret hierarchy.",
+     "sources": [
+      "Ṛgveda; Stephanie W. Jamison & Joel P. Brereton, The Rigveda: The Earliest Religious Poetry of India (Oxford UP, 2014)",
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Varṇa is by birth with distinct duties; only the three upper varṇas are 'twice-born' and eligible for Vedic study; punishments are graded by varṇa, some very harsh toward śūdras.",
+     "key_texts": [
+      "Manusmṛti 1.31; 10.4; 8.270–272; 10.63 (duties common to all)"
+     ],
+     "practical_consequence": "Historical basis for exclusion; must be presented honestly, not endorsed.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context",
+      "P.V. Kane, History of Dharmaśāstra, 5 vols. (Bhandarkar Oriental Research Institute, 1930–62)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Śaṅkara upholds the exclusion of śūdras from Vedic study, yet allows knowledge through epics and Purāṇas, citing Vidura and Dharmavyādha.",
+     "key_texts": [
+      "Brahma Sūtra 1.3.34–38 (Śaṅkara's numbering; GRETIL 1.3.33–39), apaśūdrādhikaraṇa"
+     ],
+     "practical_consequence": "Shows a tension between universal Self and social eligibility.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Anantanand Rambachan, A Hindu Theology of Liberation: Not-Two Is Not One (SUNY, 2015)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Rāmānuja retains Vedic eligibility rules, but surrender is open to all, and the tradition venerates non-Brahmin saints such as Nammāḻvār and Tiruppāṇāḻvār.",
+     "key_texts": [
+      "Rāmāyaṇa 6.12.20 (refuge for all)",
+      "Tiruvāymoḻi"
+     ],
+     "practical_consequence": "Devotional equality alongside ritual hierarchy; Tenkalai stresses it more.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Patricia Y. Mumme, The Śrīvaiṣṇava Theological Dispute: Maṇavāḷamāmuni and Vedānta Deśika (New Era, Madras, 1988)",
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The epic preserves voices saying conduct, not birth, makes a brāhmaṇa, and the Gītā grounds varṇa in qualities and action and declares the sage sees all equally.",
+     "key_texts": [
+      "Mahābhārata 3.177.20; 12.181.10",
+      "Gītā 4.13; 5.18; 9.32"
+     ],
+     "practical_consequence": "Textual basis for modern merit-based or spiritual readings.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)",
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "A devoted outcaste is better than a brāhmaṇa who lacks devotion; devotion transcends birth.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 7.9.10"
+     ],
+     "practical_consequence": "Devotional communities often admit all, though birth-norms persisted in practice.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    },
+    {
+     "school": "virashaiva",
+     "position": "Basava's movement rejected caste and ritual hierarchy in principle.",
+     "key_texts": [
+      "Basavaṇṇa's vacanas"
+     ],
+     "practical_consequence": "Strong precedent for egalitarian devotion.",
+     "sources": [
+      "A.K. Ramanujan, Speaking of Śiva (Penguin, 1973)",
+      "Gil Ben-Herut, Śiva's Saints: The Origins of Devotion in Kannada according to Harihara's Ragaḷegaḷu (Oxford UP, 2018)"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Saints like Ravidās and Kabīr, often from low-status groups, challenged caste and Brahmanical authority.",
+     "key_texts": [
+      "Ravidās and Kabīr poems (various collections)"
+     ],
+     "practical_consequence": "Critique from within devotional Hinduism.",
+     "sources": [
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi opposed untouchability while long defending a duty-based varṇa; Dayānanda and others argued varṇa should rest on merit; many modern movements reject birth-hierarchy.",
+     "key_texts": [
+      "Gandhi, Young India/Harijan writings (Collected Works)",
+      "Dayānanda, Satyārth Prakāś"
+     ],
+     "practical_consequence": "Modern reinterpretation, not the classical consensus.",
+     "sources": [
+      "Dayānanda Sarasvatī, Satyārth Prakāś (1875; revised edition published 1884)",
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)",
+      "Eleanor Zelliot, From Untouchable to Dalit: Essays on the Ambedkar Movement (Manohar, 1992)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Ambedkar argued caste is sanctioned by the śāstras and that reform requires rejecting their authority; he publicly burned the Manusmṛti in 1927.",
+     "key_texts": [
+      "Ambedkar, Annihilation of Caste"
+     ],
+     "practical_consequence": "Dalit perspectives must be heard, not explained away.",
+     "sources": [
+      "B.R. Ambedkar, Annihilation of Caste (1936)",
+      "Eleanor Zelliot, From Untouchable to Dalit: Essays on the Ambedkar Movement (Manohar, 1992)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Varṇa (an ideal fourfold scheme) differs from jāti (many endogamous groups); colonial administration helped harden caste categories.",
+     "key_texts": [
+      "Dirks, Castes of Mind",
+      "Olivelle, Manu's Code of Law intro"
+     ],
+     "practical_consequence": "Avoid treating varṇa as either purely 'original merit' or a timeless system.",
+     "sources": [
+      "Nicholas B. Dirks, Castes of Mind: Colonialism and the Making of Modern India (Princeton UP, 2001)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context",
+      "Louis Dumont, Homo Hierarchicus: The Caste System and Its Implications (rev. ed., Univ. of Chicago Press, 1980) — influential but much criticized"
+     ]
+    }
+   ],
+   "broad_agreement": "Untouchability is rejected by virtually all modern Hindu organizations and outlawed by the Indian Constitution; classical texts nevertheless assumed birth-based varṇa.",
+   "notes": "Do not claim as fact that varṇa 'originally' depended only on merit; that is a modern reading drawing on certain passages. Never assign the user a varṇa or limit guidance by birth."
+  },
+  {
+   "question_id": "womens-eligibility",
+   "question": "Are women eligible for Vedic study, renunciation, priesthood and liberation?",
+   "positions": [
+    {
+     "school": "upanishadic",
+     "position": "Women such as Gārgī and Maitreyī appear as questioners in philosophical dialogues.",
+     "key_texts": [
+      "Bṛhadāraṇyaka Upaniṣad 2.4; 3.6; 3.8; 4.5"
+     ],
+     "practical_consequence": "Textual precedent for women's spiritual inquiry.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)",
+      "'Upanisads', Internet Encyclopedia of Philosophy, https://iep.utm.edu/upanisad/"
+     ]
+    },
+    {
+     "school": "vedic",
+     "position": "The wife is a ritual partner necessary to the śrauta sacrifice, though in a subordinate role.",
+     "key_texts": [
+      "Jamison, Sacrificed Wife/Sacrificer's Wife"
+     ],
+     "practical_consequence": "Women had defined ritual roles.",
+     "sources": [
+      "Stephanie W. Jamison, Sacrificed Wife/Sacrificer's Wife: Women, Ritual, and Hospitality in Ancient India (Oxford UP, 1996)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Women should be under male protection and not independent; marriage functions as their initiation; yet 'where women are honored, the gods rejoice'.",
+     "key_texts": [
+      "Manusmṛti 9.3; 3.56; 2.67"
+     ],
+     "practical_consequence": "Both restrictive and honorific statements exist; present both.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context",
+      "I. Julia Leslie, The Perfect Wife: The Orthodox Hindu Woman according to the Strīdharmapaddhati of Tryambakayajvan (Oxford UP, 1989)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Sulabhā, a woman renouncer, out-argues King Janaka; Draupadī challenges the assembly on dharma; the Gītā says women too reach the highest goal.",
+     "key_texts": [
+      "Mahābhārata 12.308; 2.60.8",
+      "Gītā 9.32"
+     ],
+     "practical_consequence": "Epic precedent for women's spiritual and intellectual authority.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "James L. Fitzgerald, The Mahābhārata vol. 7: Book 11 The Book of the Women; Book 12 The Book of Peace, Part One (Univ. of Chicago Press, 2004)",
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Śaṅkara grants that persons outside the āśramas can gain knowledge; traditional Śaṅkarite sannyāsa orders were male, but modern Advaita-inspired orders have created monastic paths for women.",
+     "key_texts": [
+      "Brahma Sūtra 3.4.36 (GRETIL numbering)"
+     ],
+     "practical_consequence": "Knowledge in principle open; institutional access has varied.",
+     "sources": [
+      "Meena Khandelwal, Women in Ochre Robes: Gendering Hindu Renunciation (SUNY, 2004)",
+      "Patrick Olivelle, The Āśrama System: The History and Hermeneutics of a Religious Institution (Oxford UP, 1993)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Āṇṭāḷ is one of the twelve Āḻvārs, and surrender (prapatti) is open to all regardless of gender.",
+     "key_texts": [
+      "Āṇṭāḷ, Tiruppāvai"
+     ],
+     "practical_consequence": "Women's devotion fully validated.",
+     "sources": [
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)",
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    },
+    {
+     "school": "virashaiva",
+     "position": "Women saints such as Akkamahādevī were honored, and the movement admitted women to initiation.",
+     "key_texts": [
+      "Akkamahādevī's vacanas"
+     ],
+     "practical_consequence": "Strong precedent for women's spiritual autonomy.",
+     "sources": [
+      "A.K. Ramanujan, Speaking of Śiva (Penguin, 1973)",
+      "Gil Ben-Herut, Śiva's Saints: The Origins of Devotion in Kannada according to Harihara's Ragaḷegaḷu (Oxford UP, 2018)"
+     ]
+    },
+    {
+     "school": "shakta",
+     "position": "Women are regarded as embodiments of Śakti; some Tantras allow female gurus, though social practice varies.",
+     "key_texts": [
+      "Kinsley, Hindu Goddesses"
+     ],
+     "practical_consequence": "Reverence for women that does not always mean social equality.",
+     "sources": [
+      "David Kinsley, Hindu Goddesses: Visions of the Divine Feminine in the Hindu Religious Tradition (Univ. of California Press, 1986)",
+      "André Padoux, The Hindu Tantric World: An Overview (Univ. of Chicago Press, 2017)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Reform movements opened Vedic study and ritual roles to women; women now serve as priests and teachers in several communities.",
+     "key_texts": [
+      "Khandelwal, Women in Ochre Robes"
+     ],
+     "practical_consequence": "Women may pursue any spiritual path open in their community.",
+     "sources": [
+      "Meena Khandelwal, Women in Ochre Robes: Gendering Hindu Renunciation (SUNY, 2004)",
+      "Axel Michaels, Hinduism: Past and Present (Princeton UP, 2004)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Feminist scholars document patriarchal norms in śāstra and their ongoing effects.",
+     "key_texts": [
+      "Leslie, The Perfect Wife"
+     ],
+     "practical_consequence": "Critique and faith can coexist; acknowledge harms.",
+     "sources": [
+      "I. Julia Leslie, The Perfect Wife: The Orthodox Hindu Woman according to the Strīdharmapaddhati of Tryambakayajvan (Oxford UP, 1989)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context"
+     ]
+    }
+   ],
+   "broad_agreement": "All traditions accept that women can be devoted and attain the spiritual goal in some sense; disagreement concerns Vedic study, ritual office, renunciation and social independence.",
+   "notes": "Never restrict a user's practice by gender on the engine's own authority; describe what specific communities hold."
+  },
+  {
+   "question_id": "suffering-and-karma",
+   "question": "Is a person's suffering deserved because of past karma?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Inequalities among beings are explained by beings' own karma, which absolves God of partiality — a cosmological theodicy, not a judgment of individuals.",
+     "key_texts": [
+      "Brahma Sūtra 2.1.34 (vaiṣamya-nairghṛṇye na)"
+     ],
+     "practical_consequence": "Do not convert this into blame of a person.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Bruce R. Reichenbach, The Law of Karma: A Philosophical Study (Univ. of Hawaii Press, 1990)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The epic stages debates: Draupadī accuses the creator of unfairness; others cite fate, time, effort and karma; the 'man in the well' shows suffering as the human condition.",
+     "key_texts": [
+      "Mahābhārata 3.31–33; 11.5–6; 12.26; 13.6",
+      "Gītā 18.14 (five factors of action, including daiva)"
+     ],
+     "practical_consequence": "Multiple causes are acknowledged; no single verdict on why someone suffers.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Bimal Krishna Matilal, Ethics and Epics, ed. Jonardon Ganeri (Oxford UP, 2002)",
+      "Wendy Doniger O'Flaherty (ed.), Karma and Rebirth in Classical Indian Traditions (Univ. of California Press, 1980)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Future suffering is to be avoided; to the discerning, all conditioned experience involves suffering.",
+     "key_texts": [
+      "Yoga Sūtra 2.15–16"
+     ],
+     "practical_consequence": "Karma is forward-looking: focus on what can be changed.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Devotees may voluntarily view hardship as the Lord's mercy (Kuntī asks for calamities that bring remembrance of God).",
+     "key_texts": [
+      "Bhāgavata Purāṇa 1.8.25; 10.14.8"
+     ],
+     "practical_consequence": "A devotee's own interpretation; never to be imposed on someone in pain.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "Fate is powerful, yet persistent effort can overcome it.",
+     "key_texts": [
+      "Tirukkuṟaḷ chapter 38 (Ūḻ) and chapter 62, esp. 620"
+     ],
+     "practical_consequence": "Encourages agency rather than resignation.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Classical sources mix karma with other causes (humoral, divine will, time, others' agency); medical texts limit karma's explanatory role.",
+     "key_texts": [
+      "Doniger (ed.), Karma and Rebirth (esp. essay on Caraka)"
+     ],
+     "practical_consequence": "Karma was never a complete explanation of every event.",
+     "sources": [
+      "Wendy Doniger O'Flaherty (ed.), Karma and Rebirth in Classical Indian Traditions (Univ. of California Press, 1980)",
+      "Bruce R. Reichenbach, The Law of Karma: A Philosophical Study (Univ. of Hawaii Press, 1990)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "When Gandhi called the 1934 Bihar earthquake a punishment for untouchability, Tagore objected that linking natural disasters to moral guilt is unscientific and unjust.",
+     "key_texts": [
+      "Gandhi–Tagore exchange (1934)"
+     ],
+     "practical_consequence": "Precedent within modern Hindu discourse for rejecting victim-blaming.",
+     "sources": [
+      "Sabyasachi Bhattacharya (ed.), The Mahatma and the Poet: Letters and Debates between Gandhi and Tagore 1915–1941 (National Book Trust, 1997) — incl. the 1934 Bihar earthquake exchange"
+     ]
+    }
+   ],
+   "broad_agreement": "Karma is generally taught as a principle that present actions shape the future, and compassion toward sufferers is a universal duty.",
+   "notes": "Never tell a user they deserve their illness, abuse, disability or loss. No one can know the karmic cause of a particular event. Present karma as empowering forward action."
+  },
+  {
+   "question_id": "free-will",
+   "question": "Do human beings have free will, or are actions determined by karma, nature, fate or God?",
+   "positions": [
+    {
+     "school": "general-epic",
+     "position": "Debates between daiva (fate) and puruṣakāra (effort): fate and effort work together like seed and field; the Gītā says one's nature compels action and the Lord moves beings, yet Kṛṣṇa ends with 'do as you wish'.",
+     "key_texts": [
+      "Mahābhārata 3.31–33; 13.6",
+      "Gītā 18.59–63"
+     ],
+     "practical_consequence": "Both responsibility and humility are encouraged.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Angelika Malinar, The Bhagavadgītā: Doctrines and Contexts (Cambridge UP, 2007)",
+      "Matthew R. Dasti & Edwin F. Bryant (eds.), Free Will, Agency, and Selfhood in Indian Philosophy (Oxford UP, 2014)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "The Self is ultimately not an agent; agency belongs to the self conditioned by adjuncts, yet scriptural injunctions presuppose responsible agency at the practical level.",
+     "key_texts": [
+      "Gītā 13.29 (some editions 13.30)",
+      "Brahma Sūtra 2.3.33 (kartā śāstrārthavattvāt)"
+     ],
+     "practical_consequence": "Act responsibly while loosening identification with the doer.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Matthew R. Dasti & Edwin F. Bryant (eds.), Free Will, Agency, and Selfhood in Indian Philosophy (Oxford UP, 2014)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The soul is a real agent; the Lord as inner controller grants consent (anumati) to the soul's initial effort, so God is not responsible for evil choices.",
+     "key_texts": [
+      "Brahma Sūtra 2.3.40–41 (GRETIL numbering; Śaṅkara 2.3.41–42) with Śrībhāṣya"
+     ],
+     "practical_consequence": "Effort is meaningful and God supports it.",
+     "sources": [
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)",
+      "Matthew R. Dasti & Edwin F. Bryant (eds.), Free Will, Agency, and Selfhood in Indian Philosophy (Oxford UP, 2014)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "The soul's agency is wholly dependent on Viṣṇu, and each soul's intrinsic nature (svarūpa) shapes its destiny.",
+     "key_texts": [
+      "Madhva, Brahmasūtrabhāṣya on 2.3"
+     ],
+     "practical_consequence": "Humility before God; strong dependence.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "Consciousness (puruṣa) is a non-agent witness; all activity belongs to prakṛti.",
+     "key_texts": [
+      "Sāṃkhyakārikā 19–20"
+     ],
+     "practical_consequence": "Ownership of action is a confusion; discernment frees.",
+     "sources": [
+      "Īśvarakṛṣṇa, Sāṃkhyakārikā (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_IzvarakRSNa-sAMkhyakArikA.htm)",
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "The self has desire, aversion and effort as its own qualities; it is a real agent responsible for its actions.",
+     "key_texts": [
+      "Nyāya Sūtra 1.1.10"
+     ],
+     "practical_consequence": "Strong moral responsibility.",
+     "sources": [
+      "Gautama, Nyāyasūtra with Vātsyāyana's Bhāṣya (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_gautama-nyAyasUtra.htm)",
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "The Yogavāsiṣṭha (an Advaita-oriented text) teaches that self-effort in the present can overcome past karma.",
+     "key_texts": [
+      "Yogavāsiṣṭha, Mumukṣu-prakaraṇa sargas 4–9 (approximate)"
+     ],
+     "practical_consequence": "Very empowering for discouraged users.",
+     "sources": [
+      "Yogavāsiṣṭha / Mokṣopāya (critical ed. W. Slaje et al.; GRETIL); Christopher Key Chapple, Karma and Creativity (SUNY, 1986)",
+      "Christopher Key Chapple, Karma and Creativity (SUNY, 1986)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "Fate is acknowledged, but tireless effort can defeat it.",
+     "key_texts": [
+      "Tirukkuṟaḷ chapters 38 and 62"
+     ],
+     "practical_consequence": "Agency affirmed.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    }
+   ],
+   "broad_agreement": "All schools hold persons responsible for their actions and treat effort as meaningful; they disagree about the metaphysics of agency.",
+   "notes": "Avoid fatalism ('it is your karma, accept it'); present effort and grace as both available."
+  },
+  {
+   "question_id": "violence-and-just-war",
+   "question": "When, if ever, is violence or war justified?",
+   "positions": [
+    {
+     "school": "general-epic",
+     "position": "A kṣatriya should fight a righteous war; war has rules; yet the epic also depicts the horrors and moral costs of war and gives ahiṃsā the highest rank.",
+     "key_texts": [
+      "Gītā 2.31–38",
+      "Mahābhārata 6.1.26–33; 11 (Strīparvan); 1.11.12; 13.116.25"
+     ],
+     "practical_consequence": "Violence is tragic and requires grave justification.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)",
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Bimal Krishna Matilal, Ethics and Epics, ed. Jonardon Ganeri (Oxford UP, 2002)",
+      "James L. Fitzgerald, The Mahābhārata vol. 7: Book 11 The Book of the Women; Book 12 The Book of Peace, Part One (Univ. of Chicago Press, 2004)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "The king must use punishment (daṇḍa) to protect people and wage war under rules; individuals may defend themselves against an aggressor (ātatāyin).",
+     "key_texts": [
+      "Manusmṛti 7.18; 7.90 (Olivelle numbering may differ by one); 8.350"
+     ],
+     "practical_consequence": "Legitimate force belongs chiefly to rightful authority; self-defense allowed.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context",
+      "P.V. Kane, History of Dharmaśāstra, 5 vols. (Bhandarkar Oriental Research Institute, 1930–62)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Śaṅkara reads the Gītā's call to fight as Arjuna's specific duty performed without doership, not as a general endorsement of violence.",
+     "key_texts": [
+      "Gītā 2.19–21",
+      "Śaṅkara, Gītābhāṣya on ch. 2"
+     ],
+     "practical_consequence": "Do one's duty without hatred or ego.",
+     "sources": [
+      "Śaṅkara, Bhagavadgītābhāṣya (Sanskrit e-text, GRETIL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhagavadgItA-comm.htm); trans. A. Mahadeva Sastri (1897)",
+      "Chakravarthi Ram-Prasad, Divine Self, Human Self: The Philosophy of Being in Two Gītā Commentaries (Bloomsbury, 2013)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi read the battlefield as an allegory of the inner struggle and the Gītā as a teaching of non-violence; Tilak and Aurobindo saw it as justifying righteous action, including force against injustice.",
+     "key_texts": [
+      "Gandhi, Anāsaktiyoga",
+      "Tilak, Gītā-Rahasya",
+      "Aurobindo, Essays on the Gita"
+     ],
+     "practical_consequence": "Modern readers disagree sharply.",
+     "sources": [
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)",
+      "B.G. Tilak, Śrīmad Bhagavadgītā-Rahasya or Karma-Yoga-Śāstra (1915; Eng. trans. B.S. Sukthankar, 1935)",
+      "Sri Aurobindo, Essays on the Gita (1916–20; Sri Aurobindo Ashram)",
+      "M.K. Gandhi, Hind Swaraj or Indian Home Rule (1909)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Non-harm is a great vow, universal and unconditioned by circumstance.",
+     "key_texts": [
+      "Yoga Sūtra 2.30–31"
+     ],
+     "practical_consequence": "High standard for practitioners.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "The Mahābhārata is ambivalent about its own war and the means used to win it.",
+     "key_texts": [
+      "Mahābhārata 7.164 (Aśvatthāmā half-truth)"
+     ],
+     "practical_consequence": "Read the Gītā within the epic's self-critique.",
+     "sources": [
+      "Bimal Krishna Matilal, Ethics and Epics, ed. Jonardon Ganeri (Oxford UP, 2002)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)",
+      "Angelika Malinar, The Bhagavadgītā: Doctrines and Contexts (Cambridge UP, 2007)"
+     ]
+    }
+   ],
+   "broad_agreement": "All agree that violence requires strong justification, proper authority, restraint and freedom from hatred; none endorses private vengeance.",
+   "notes": "Never use the Gītā to justify a user's harming others. If a user describes abuse, prioritize safety and lawful protection."
+  },
+  {
+   "question_id": "renunciation-vs-householder",
+   "question": "Is renunciation (sannyāsa) superior to householder life, or is the household a full spiritual path?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "The householder supports all other stages and must pay the three debts before seeking liberation.",
+     "key_texts": [
+      "Manusmṛti 3.77; 6.35; 6.90",
+      "Taittirīya Saṃhitā 6.3.10.5"
+     ],
+     "practical_consequence": "Duties to family and society are spiritual obligations.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Patrick Olivelle, The Āśrama System: The History and Hermeneutics of a Religious Institution (Oxford UP, 1993)",
+      "Taittirīya Saṃhitā 6.3.10.5 (three debts); discussed in Charles Malamoud, 'The Theology of Debt in the Veda', in Cooking the World (Oxford UP, 1996)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Śaṅkara regards renunciation as the proper setting for knowledge; one may renounce when dispassion arises.",
+     "key_texts": [
+      "Bṛhadāraṇyaka Upaniṣad 4.4.22",
+      "Jābāla Upaniṣad 4 (approximate)"
+     ],
+     "practical_consequence": "Monasticism honored; not required for every seeker.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Patrick Olivelle, The Āśrama System: The History and Hermeneutics of a Religious Institution (Oxford UP, 1993)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The Gītā prefers selfless action to renunciation of action; Janaka, Tulādhāra and Dharmavyādha model wisdom in worldly roles.",
+     "key_texts": [
+      "Gītā 3.8; 5.2; 18.2",
+      "Mahābhārata 3.196–206; 12.253–256; 12.308"
+     ],
+     "practical_consequence": "Spiritual life is possible within ordinary work.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)",
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)"
+     ]
+    },
+    {
+     "school": "pushtimarg",
+     "position": "Vallabha discourages formal renunciation in this age; service to Kṛṣṇa within the home is the path.",
+     "key_texts": [
+      "Vallabha, Saṃnyāsanirṇaya"
+     ],
+     "practical_consequence": "Home and family as temple.",
+     "sources": [
+      "Richard Barz, The Bhakti Sect of Vallabhācārya (Thomson Press, 1976)",
+      "Peter Bennett, The Path of Grace: Social Organisation and Temple Worship in a Vaishnava Sect (Hindustan Publishing, 1993)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Household duties continue as worship; many Śrīvaiṣṇava teachers were householders.",
+     "key_texts": [
+      "Rāmānuja, Gītābhāṣya 3"
+     ],
+     "practical_consequence": "No pressure to renounce.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Rāmānuja, Gītābhāṣya (GRETIL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rAmAnuja-bhagavadgItAbhASya.htm); see J.A.B. van Buitenen, Rāmānuja on the Bhagavadgītā (1953)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Vivekananda founded a monastic order devoted to service; Gandhi modeled a householder-ascetic life.",
+     "key_texts": [
+      "Vivekananda, Karma-Yoga",
+      "Gandhi, Autobiography"
+     ],
+     "practical_consequence": "Renunciation reinterpreted as service.",
+     "sources": [
+      "Swami Vivekananda, Karma-Yoga (1896) and Bhakti-Yoga (1896), in Complete Works (Advaita Ashrama)",
+      "M.K. Gandhi, An Autobiography, or The Story of My Experiments with Truth (1927–29)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "The āśrama system was originally a choice among lifelong vocations and later became a sequence of stages.",
+     "key_texts": [
+      "Olivelle, The Āśrama System"
+     ],
+     "practical_consequence": "The 'four stages' scheme is an ideal, not a universal practice.",
+     "sources": [
+      "Patrick Olivelle, The Āśrama System: The History and Hermeneutics of a Religious Institution (Oxford UP, 1993)"
+     ]
+    }
+   ],
+   "broad_agreement": "Both householders and renouncers are honored; inner detachment is expected of both.",
+   "notes": "A user thinking of leaving family or job for spiritual reasons should hear about duties to dependents and be encouraged to consult a trusted teacher and family."
+  },
+  {
+   "question_id": "desire-and-ambition",
+   "question": "Are desire, wealth and ambition legitimate, or obstacles?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "Desire is not praised, but no action is free of it; pleasure and wealth are legitimate when governed by dharma.",
+     "key_texts": [
+      "Manusmṛti 2.2–4; 2.224"
+     ],
+     "practical_consequence": "Ambition is acceptable within ethical bounds.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Kṛṣṇa says he is the desire that does not oppose dharma; yet unchecked desire is the great enemy; Arjuna's praise of wealth is debated.",
+     "key_texts": [
+      "Gītā 7.11; 3.37; 2.62–63",
+      "Mahābhārata 12.8.11–13; 12.161"
+     ],
+     "practical_consequence": "Distinguish dharmic desire from craving.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)",
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Angelika Malinar, The Bhagavadgītā: Doctrines and Contexts (Cambridge UP, 2007)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Freedom is the end of all binding desire; desires for results belong to the domain of ignorance.",
+     "key_texts": [
+      "Kaṭha Upaniṣad 2.3.14",
+      "Bṛhadāraṇyaka Upaniṣad 4.4.6–7"
+     ],
+     "practical_consequence": "Gradual simplification of desire.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Whether desireless, desiring everything, or desiring liberation, one should worship the Lord with intense devotion — desire is redirected, not suppressed.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 2.3.10"
+     ],
+     "practical_consequence": "Bring desires into relation with God.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Attachment (rāga) is an affliction that follows pleasure.",
+     "key_texts": [
+      "Yoga Sūtra 2.7"
+     ],
+     "practical_consequence": "Observe craving rather than obey it.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "The Kuṟaḷ's three books treat virtue, wealth and love as legitimate domains of life.",
+     "key_texts": [
+      "Tirukkuṟaḷ (books on aṟam, poruḷ, iṉpam)"
+     ],
+     "practical_consequence": "Worldly success is valued when ethical.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Artha and kāma had their own śāstras (Arthaśāstra, Kāmasūtra), showing that wealth and pleasure were legitimate fields of expertise.",
+     "key_texts": [
+      "Kauṭilya, Arthaśāstra",
+      "Vātsyāyana, Kāmasūtra"
+     ],
+     "practical_consequence": "Hindu thought is not uniformly world-denying.",
+     "sources": [
+      "Patrick Olivelle, King, Governance, and Law in Ancient India: Kauṭilya's Arthaśāstra (Oxford UP, 2013)",
+      "Wendy Doniger & Sudhir Kakar (trans.), Vatsyayana Mallanaga, Kamasutra (Oxford World's Classics, 2002) — introduction"
+     ]
+    }
+   ],
+   "broad_agreement": "Desire is not evil per se, but regulated by dharma, and its tendency to bind is widely recognized.",
+   "notes": "Support healthy ambition; question compulsive craving. Do not shame normal desires."
+  },
+  {
+   "question_id": "emotions",
+   "question": "Should emotions be suppressed, regulated, witnessed or transformed?",
+   "positions": [
+    {
+     "school": "general-epic",
+     "position": "The steady sage is free from passion, fear and anger; desire, anger and greed are gates to ruin; one should withstand their impulse.",
+     "key_texts": [
+      "Gītā 2.56; 2.62–63; 5.23; 16.21"
+     ],
+     "practical_consequence": "Regulation and insight, not repression.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)",
+      "Joerg Tuske, 'The Concept of Emotion in Classical Indian Philosophy', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/concept-emotion-india/"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Cultivate friendliness, compassion, gladness and equanimity; counter disturbing thoughts by cultivating their opposites.",
+     "key_texts": [
+      "Yoga Sūtra 1.33; 2.33"
+     ],
+     "practical_consequence": "Concrete practices for emotional balance.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Emotions belong to the mind and are witnessed by the Self, which is untouched by them.",
+     "key_texts": [
+      "Gītā 2.14",
+      "Śaṅkara, Upadeśasāhasrī"
+     ],
+     "practical_consequence": "Witnessing can reduce reactivity; not a reason to dismiss feelings.",
+     "sources": [
+      "Joerg Tuske, 'The Concept of Emotion in Classical Indian Philosophy', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/concept-emotion-india/",
+      "Śaṅkara, Upadeśasāhasrī, trans. Sengaku Mayeda, A Thousand Teachings (Univ. of Tokyo Press, 1979; SUNY, 1992)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Emotions are transformed into devotional rasa directed to Kṛṣṇa.",
+     "key_texts": [
+      "Bhaktirasāmṛtasindhu 3.1–3.5 (primary devotional rasas)"
+     ],
+     "practical_consequence": "Emotion is sanctified, not eliminated.",
+     "sources": [
+      "Rūpa Gosvāmin, Bhaktirasāmṛtasindhu (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rUpagosvAmin-haribhaktirasAmRtasindhu.htm); trans. David L. Haberman (IGNCA / Motilal Banarsidass, 2003)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)",
+      "Sheldon Pollock, A Rasa Reader: Classical Indian Aesthetics (Columbia UP, 2016)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "Intense states such as desire or anger can, with awareness, become openings to recognize consciousness.",
+     "key_texts": [
+      "Vijñānabhairava (dhāraṇās on intense emotions; approximate)"
+     ],
+     "practical_consequence": "Advanced and teacher-dependent; not license for acting out.",
+     "sources": [
+      "Mark S.G. Dyczkowski, The Doctrine of Vibration (SUNY, 1987)",
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "Anger destroys the one who harbors it; avoid it.",
+     "key_texts": [
+      "Tirukkuṟaḷ chapter 31"
+     ],
+     "practical_consequence": "Clear ethical guidance on anger.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Classical aesthetics (rasa theory) analyzes emotions as bhāvas shaped into rasas.",
+     "key_texts": [
+      "Nāṭyaśāstra ch. 6 (approximate)"
+     ],
+     "practical_consequence": "Emotions are objects of refined understanding.",
+     "sources": [
+      "Sheldon Pollock, A Rasa Reader: Classical Indian Aesthetics (Columbia UP, 2016)",
+      "Joerg Tuske, 'The Concept of Emotion in Classical Indian Philosophy', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/concept-emotion-india/"
+     ]
+    }
+   ],
+   "broad_agreement": "Emotions are to be understood and regulated; anger, greed and fear are widely seen as obstacles; compassion and equanimity are virtues.",
+   "notes": "Do not use Gītā 2.11 ('the wise do not grieve') to dismiss grief. Validate emotions first."
+  },
+  {
+   "question_id": "forgiveness-vs-justice",
+   "question": "Should one forgive wrongdoers, or seek justice and resistance?",
+   "positions": [
+    {
+     "school": "general-epic",
+     "position": "Yudhiṣṭhira praises forbearance as the highest power; Draupadī, citing Prahlāda's teaching to Bali, argues that neither constant forgiveness nor constant force is right — each has its time.",
+     "key_texts": [
+      "Mahābhārata 3.29; 3.30.36",
+      "Gītā 16.1–3 (forbearance among divine qualities)"
+     ],
+     "practical_consequence": "Forgiveness and firmness are both virtues; discernment decides.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Bimal Krishna Matilal, Ethics and Epics, ed. Jonardon Ganeri (Oxford UP, 2002)",
+      "J.A.B. van Buitenen, The Mahābhārata, vols. 1–3 (Univ. of Chicago Press, 1973–78)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "The king must punish wrongdoers; unpunished wrong destroys the order; dharma destroyed destroys.",
+     "key_texts": [
+      "Manusmṛti 7.18; 8.15"
+     ],
+     "practical_consequence": "Personal forgiveness does not cancel public justice.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Donald R. Davis Jr., The Spirit of Hindu Law (Cambridge UP, 2010)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "Bear with those who wrong you; the best punishment of wrongdoers is to shame them by doing them good.",
+     "key_texts": [
+      "Tirukkuṟaḷ chapter 16; 314"
+     ],
+     "practical_consequence": "Generosity toward offenders as a moral ideal.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "God forgives all who seek refuge, even an enemy; Sītā (Śrī) intercedes for offenders.",
+     "key_texts": [
+      "Rāmāyaṇa 6.12.20"
+     ],
+     "practical_consequence": "Divine forgiveness as a model and consolation.",
+     "sources": [
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)",
+      "Patricia Y. Mumme, The Śrīvaiṣṇava Theological Dispute: Maṇavāḷamāmuni and Vedānta Deśika (New Era, Madras, 1988)",
+      "Vālmīki Rāmāyaṇa, critical edition (Oriental Institute, Baroda, 1960–75), e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/ramayana/ ; trans. R.P. Goldman et al. (Princeton UP, 1984–2017)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Forbearance (titikṣā) is one of the six qualifications of a seeker.",
+     "key_texts": [
+      "Sadānanda, Vedāntasāra"
+     ],
+     "practical_consequence": "Patience as a spiritual discipline.",
+     "sources": [
+      "Sadānanda, Vedāntasāra (15th c.), Sanskrit text with trans. M. Hiriyanna (Oriental Book Agency, 1929)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi joined forgiveness and love for the opponent with active non-violent resistance to injustice.",
+     "key_texts": [
+      "Gandhi, Hind Swaraj"
+     ],
+     "practical_consequence": "Forgiveness need not mean passivity.",
+     "sources": [
+      "M.K. Gandhi, Hind Swaraj or Indian Home Rule (1909)",
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)"
+     ]
+    }
+   ],
+   "broad_agreement": "Forgiveness is a high personal virtue, while protecting the vulnerable and just consequences remain duties.",
+   "notes": "Forgiveness does not require reconciliation with or exposure to an ongoing abuser. Never counsel forbearance at the expense of a user's safety."
+  },
+  {
+   "question_id": "truth-vs-compassion",
+   "question": "Must one always tell the truth, even when it harms?",
+   "positions": [
+    {
+     "school": "general-epic",
+     "position": "Kṛṣṇa teaches that rigid truth-telling can be wrong (Kauśika's truth led to killings) and that dharma is what upholds beings; there are permitted untruths in extreme situations.",
+     "key_texts": [
+      "Mahābhārata 8.49.27–55; 12.110; 12.316.13; 7.164"
+     ],
+     "practical_consequence": "Truth is weighed with the welfare of beings.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Bimal Krishna Matilal, Ethics and Epics, ed. Jonardon Ganeri (Oxford UP, 2002)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Speak what is true and pleasant; do not speak unpleasant truth or pleasant falsehood. False testimony to save a life is allowed in narrow cases.",
+     "key_texts": [
+      "Manusmṛti 4.138; 8.104"
+     ],
+     "practical_consequence": "Tactful truthfulness.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Truthfulness is a great vow; Vyāsa's commentary says speech that harms beings is not true virtue even if factually accurate.",
+     "key_texts": [
+      "Yoga Sūtra 2.30; 2.36; Vyāsa's Bhāṣya on 2.30"
+     ],
+     "practical_consequence": "Truth governed by non-harm.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "Truth is speech that harms none; even a falsehood counts as truth if it yields flawless good.",
+     "key_texts": [
+      "Tirukkuṟaḷ chapter 30, esp. 291–292"
+     ],
+     "practical_consequence": "Compassionate speech ranked high.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi treated truth as God and held himself to near-absolute truthfulness, inspired by the Hariścandra story.",
+     "key_texts": [
+      "Gandhi, Autobiography"
+     ],
+     "practical_consequence": "High personal standard; not a license for harsh speech.",
+     "sources": [
+      "M.K. Gandhi, An Autobiography, or The Story of My Experiments with Truth (1927–29)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Hariścandra keeps his word at enormous cost.",
+     "key_texts": [
+      "Mārkaṇḍeya Purāṇa 7–8 (approximate)"
+     ],
+     "practical_consequence": "Integrity praised; the story is not a command to sacrifice others.",
+     "sources": [
+      "Knut A. Jacobsen et al. (eds.), Brill's Encyclopedia of Hinduism, 6 vols. (Brill, 2009–15)"
+     ]
+    }
+   ],
+   "broad_agreement": "Truthfulness is a core virtue; nearly all sources also require speech to avoid needless harm.",
+   "notes": "Help users balance honesty and kindness; never encourage deception that harms others."
+  },
+  {
+   "question_id": "murti-worship",
+   "question": "Is worship of consecrated images (mūrti) legitimate?",
+   "positions": [
+    {
+     "school": "upanishadic",
+     "position": "Some Upaniṣads stress that the ultimate cannot be captured by any image or object of worship.",
+     "key_texts": [
+      "Śvetāśvatara Upaniṣad 4.19 (na tasya pratimā asti)",
+      "Kena Upaniṣad 1 (refrain; approximate)"
+     ],
+     "practical_consequence": "Cited both by critics and by defenders who see images as supports.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)",
+      "Śvetāśvatara Upaniṣad (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_zvetAzvataropaniSad.htm)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "God is really present in the consecrated image (arcā-avatāra), one of his five modes of presence.",
+     "key_texts": [
+      "Pāñcarātra Saṃhitās",
+      "Tiruvāymoḻi"
+     ],
+     "practical_consequence": "Temple worship as a meeting with God.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Richard H. Davis, Lives of Indian Images (Princeton UP, 1997)",
+      "Diana L. Eck, Darśan: Seeing the Divine Image in India (3rd ed., Columbia UP, 1998)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Worship of the deity form (arcana) is a limb of devotion; the form is non-different from Kṛṣṇa.",
+     "key_texts": [
+      "Bhaktirasāmṛtasindhu 1.2 (approximate)"
+     ],
+     "practical_consequence": "Home and temple deity worship encouraged.",
+     "sources": [
+      "Rūpa Gosvāmin, Bhaktirasāmṛtasindhu (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rUpagosvAmin-haribhaktirasAmRtasindhu.htm); trans. David L. Haberman (IGNCA / Motilal Banarsidass, 2003)",
+      "Barbara A. Holdrege, Bhakti and Embodiment: Fashioning Divine Bodies and Devotional Bodies in Kṛṣṇa Bhakti (Routledge, 2015)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "After installation rites Śiva is present in the liṅga for worship.",
+     "key_texts": [
+      "Śaiva Āgamas"
+     ],
+     "practical_consequence": "Ritual purity and procedure matter.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)",
+      "Richard H. Davis, Lives of Indian Images (Princeton UP, 1997)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Images are supports (pratīka) for meditation on Brahman, valuable for most seekers.",
+     "key_texts": [
+      "Brahma Sūtra 4.1.4 (na pratīke na hi saḥ) with Śaṅkara's commentary"
+     ],
+     "practical_consequence": "Respect image worship as a stage-appropriate practice.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Diana L. Eck, Darśan: Seeing the Divine Image in India (3rd ed., Columbia UP, 1998)"
+     ]
+    },
+    {
+     "school": "virashaiva",
+     "position": "Temple worship is rejected in favor of the personal liṅga worn on the body.",
+     "key_texts": [
+      "Basavaṇṇa's vacanas"
+     ],
+     "practical_consequence": "Interior and personal worship.",
+     "sources": [
+      "A.K. Ramanujan, Speaking of Śiva (Penguin, 1973)"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Kabīr and others criticize image worship and pilgrimage as external show.",
+     "key_texts": [
+      "Kabīr's poems (various collections)"
+     ],
+     "practical_consequence": "Interior devotion.",
+     "sources": [
+      "John Stratton Hawley, A Storm of Songs: India and the Idea of the Bhakti Movement (Harvard UP, 2015)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Ārya Samāj and Brahmo Samāj rejected image worship; Ramakrishna and Vivekananda defended it as a valid approach.",
+     "key_texts": [
+      "Dayānanda, Satyārth Prakāś"
+     ],
+     "practical_consequence": "Shows a modern internal debate.",
+     "sources": [
+      "Dayānanda Sarasvatī, Satyārth Prakāś (1875; revised edition published 1884)",
+      "Wilhelm Halbfass, Tradition and Reflection: Explorations in Indian Thought (SUNY, 1991)",
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Vedic ritual had no temple images; image worship grew with Āgamas and Purāṇas from the early centuries CE.",
+     "key_texts": [
+      "Davis, Lives of Indian Images"
+     ],
+     "practical_consequence": "Practice developed historically.",
+     "sources": [
+      "Richard H. Davis, Lives of Indian Images (Princeton UP, 1997)",
+      "Diana L. Eck, Darśan: Seeing the Divine Image in India (3rd ed., Columbia UP, 1998)",
+      "C.J. Fuller, The Camphor Flame: Popular Hinduism and Society in India (Princeton UP, 1992; rev. 2004)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most Hindus practice image worship and regard consecrated images as real presences or supports; some reformist, sant and Vīraśaiva traditions reject temple image worship.",
+   "notes": "Prefer 'mūrti', 'vigraha' or 'arcā' to 'idol', which carries pejorative history."
+  },
+  {
+   "question_id": "afterlife-and-rebirth",
+   "question": "What happens after death?",
+   "positions": [
+    {
+     "school": "vedic",
+     "position": "The dead go to the world of the fathers with Yama; rebirth is not clearly taught.",
+     "key_texts": [
+      "Ṛgveda 10.14"
+     ],
+     "practical_consequence": "Ancestral rites have deep roots.",
+     "sources": [
+      "Ṛgveda; Stephanie W. Jamison & Joel P. Brereton, The Rigveda: The Earliest Religious Poetry of India (Oxford UP, 2014)",
+      "Wendy Doniger O'Flaherty (ed.), Karma and Rebirth in Classical Indian Traditions (Univ. of California Press, 1980)"
+     ]
+    },
+    {
+     "school": "upanishadic",
+     "position": "The self is reborn according to its actions and desires, by the path of the fathers or the path of the gods; 'as one acts, so one becomes'.",
+     "key_texts": [
+      "Bṛhadāraṇyaka Upaniṣad 4.4.3–5; 6.2",
+      "Chāndogya Upaniṣad 5.3–10"
+     ],
+     "practical_consequence": "Ethical life shapes future existence.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)",
+      "'Upanisads', Internet Encyclopedia of Philosophy, https://iep.utm.edu/upanisad/"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The self changes bodies like clothes; one's state of mind at death matters.",
+     "key_texts": [
+      "Gītā 2.22; 2.27; 8.5–6"
+     ],
+     "practical_consequence": "Comfort in grief; focus on how one lives.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Heavens and hells are temporary places of experience before rebirth.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 5.26"
+     ],
+     "practical_consequence": "Hell is not eternal for most Purāṇas.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "The knower does not travel anywhere at death; for others, the subtle body transmigrates.",
+     "key_texts": [
+      "Bṛhadāraṇyaka Upaniṣad 4.4.6"
+     ],
+     "practical_consequence": "Liberation is not a place.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The liberated soul travels the path of light to Vaikuṇṭha and enjoys eternal service of the Lord.",
+     "key_texts": [
+      "Brahma Sūtra 4.3",
+      "Gītā 8.24 (path of light)"
+     ],
+     "practical_consequence": "Personal afterlife with God.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Souls attain different eternal destinies; some are liberated, some remain in saṃsāra, some go to eternal darkness.",
+     "key_texts": [
+      "Madhva, Tattvasaṅkhyāna (approximate)"
+     ],
+     "practical_consequence": "Distinctive and sobering.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "The subtle body (liṅga) transmigrates until discriminating knowledge.",
+     "key_texts": [
+      "Sāṃkhyakārikā 40"
+     ],
+     "practical_consequence": "A naturalistic account of rebirth.",
+     "sources": [
+      "Īśvarakṛṣṇa, Sāṃkhyakārikā (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_IzvarakRSNa-sAMkhyakArikA.htm)",
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Śrāddha rites nourish and help the deceased; funerary rites are central household duties.",
+     "key_texts": [
+      "Manusmṛti 3 (śrāddha rules)"
+     ],
+     "practical_consequence": "Ritual support for grieving families.",
+     "sources": [
+      "P.V. Kane, History of Dharmaśāstra, 5 vols. (Bhandarkar Oriental Research Institute, 1930–62)",
+      "Jonathan Parry, Death in Banaras (Cambridge UP, 1994)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Rebirth is a belief; scholars debate its origins and many modern Hindus hold it in symbolic or agnostic ways.",
+     "key_texts": [
+      "Doniger (ed.), Karma and Rebirth"
+     ],
+     "practical_consequence": "Respect varied degrees of belief.",
+     "sources": [
+      "Wendy Doniger O'Flaherty (ed.), Karma and Rebirth in Classical Indian Traditions (Univ. of California Press, 1980)"
+     ]
+    }
+   ],
+   "broad_agreement": "Nearly all classical schools affirm rebirth governed by karma until liberation; heavens and hells are temporary for most.",
+   "notes": "In grief conversations, offer comfort from the user's tradition; avoid claims about a specific deceased person's fate."
+  },
+  {
+   "question_id": "animal-ethics",
+   "question": "What do the traditions teach about killing and eating animals?",
+   "positions": [
+    {
+     "school": "vedic",
+     "position": "Animal sacrifice was part of śrauta ritual; one Upaniṣad commends non-harm 'except at sacred sites/rites'.",
+     "key_texts": [
+      "Chāndogya Upaniṣad 8.15.1"
+     ],
+     "practical_consequence": "Explains historical ritual practice.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)",
+      "Ludwig Alsdorf, The History of Vegetarianism and Cow-Veneration in India, trans. B. Patil, ed. W. Bollée (Routledge, 2010)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Meat is permitted in rituals and limited contexts but abstention bears great fruit; 'māṃsa' is etymologized as 'he will eat me'.",
+     "key_texts": [
+      "Manusmṛti 5.55–56"
+     ],
+     "practical_consequence": "Abstention praised without universal prohibition.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Ludwig Alsdorf, The History of Vegetarianism and Cow-Veneration in India, trans. B. Patil, ed. W. Bollée (Routledge, 2010)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Ahiṃsā is the highest dharma; the Anuśāsana discourse condemns meat-eating; Tulādhāra critiques animal sacrifice; Śibi protects a dove.",
+     "key_texts": [
+      "Mahābhārata 13.115–117; 13.116.25; 12.253–256; 3.130–131"
+     ],
+     "practical_consequence": "Strong textual basis for vegetarianism.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Ludwig Alsdorf, The History of Vegetarianism and Cow-Veneration in India, trans. B. Patil, ed. W. Bollée (Routledge, 2010)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Non-harm is a great vow universal to all beings.",
+     "key_texts": [
+      "Yoga Sūtra 2.30–31"
+     ],
+     "practical_consequence": "Practitioners commonly adopt vegetarian diets.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Food is offered to Kṛṣṇa before eating; meat is excluded.",
+     "key_texts": [
+      "Gītā 9.26"
+     ],
+     "practical_consequence": "Vegetarian devotional cuisine.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "shakta",
+     "position": "Animal offering persists in some Goddess worship; many Śāktas substitute vegetable offerings.",
+     "key_texts": [
+      "Fuller, The Camphor Flame"
+     ],
+     "practical_consequence": "Practices vary widely by region.",
+     "sources": [
+      "C.J. Fuller, The Camphor Flame: Popular Hinduism and Society in India (Princeton UP, 1992; rev. 2004)",
+      "David Kinsley, Hindu Goddesses: Visions of the Divine Feminine in the Hindu Religious Tradition (Univ. of California Press, 1986)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "The Kuṟaḷ condemns meat-eating and killing.",
+     "key_texts": [
+      "Tirukkuṟaḷ chapters 26 and 33"
+     ],
+     "practical_consequence": "Tamil ethical vegetarianism.",
+     "sources": [
+      "Tiruvaḷḷuvar, Tirukkuṟaḷ (standard couplet numbering); public-domain trans. G.U. Pope (1886)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi made vegetarianism and cow protection central to his ethics; modern Hindu environmental ethics extends ahiṃsā.",
+     "key_texts": [
+      "Gandhi, Autobiography"
+     ],
+     "practical_consequence": "Ethical vegetarianism as personal discipline.",
+     "sources": [
+      "M.K. Gandhi, An Autobiography, or The Story of My Experiments with Truth (1927–29)",
+      "Ludwig Alsdorf, The History of Vegetarianism and Cow-Veneration in India, trans. B. Patil, ed. W. Bollée (Routledge, 2010)"
+     ]
+    }
+   ],
+   "broad_agreement": "Ahiṃsā toward animals is a widely shared ideal; actual diet varies by region, caste and sect.",
+   "notes": "Do not shame users' diets; present ahiṃsā as an invitation. Cow-protection rhetoric must never justify violence against people."
+  },
+  {
+   "question_id": "reading-dharmashastra",
+   "question": "How should controversial passages of dharmaśāstra (on caste, women, punishment) be read today?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "The texts themselves allow change: dharmas differ across ages; dharma that leads to misery or is condemned by people should be abandoned; custom and conscience count.",
+     "key_texts": [
+      "Manusmṛti 1.85; 2.6; 2.12; 4.176"
+     ],
+     "practical_consequence": "Internal resources for reform.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Donald R. Davis Jr., The Spirit of Hindu Law (Cambridge UP, 2010)",
+      "Robert Lingat, The Classical Law of India, trans. J.D.M. Derrett (Univ. of California Press, 1973)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Smṛti that conflicts with śruti, or that shows worldly motives, is not authoritative.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.3.3–4"
+     ],
+     "practical_consequence": "Classical criteria for setting aside texts.",
+     "sources": [
+      "Jaimini, Mīmāṃsāsūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_jaimini-mImAMsAsUtra.htm)",
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Dharma is subtle; dharma is what upholds beings.",
+     "key_texts": [
+      "Mahābhārata 8.49.49–50"
+     ],
+     "practical_consequence": "Purpose-centered reading.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Dharmaśāstras are scholarly normative texts, not uniformly enforced codes; local custom shaped actual practice; colonial courts elevated Manu into 'Hindu law'.",
+     "key_texts": [
+      "Davis, The Spirit of Hindu Law",
+      "Lingat, Classical Law of India"
+     ],
+     "practical_consequence": "Avoid treating Manu as 'what Hindus believe'.",
+     "sources": [
+      "Donald R. Davis Jr., The Spirit of Hindu Law (Cambridge UP, 2010)",
+      "Robert Lingat, The Classical Law of India, trans. J.D.M. Derrett (Univ. of California Press, 1973)",
+      "Patrick Olivelle, Manu's Code of Law (Oxford UP, 2005) — introduction on date, authorship and social context",
+      "Nicholas B. Dirks, Castes of Mind: Colonialism and the Making of Modern India (Princeton UP, 2001)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Vivekananda and Gandhi treated smṛtis as changeable, unlike eternal principles; Gandhi rejected passages that conflict with reason and non-violence.",
+     "key_texts": [
+      "Gandhi, writings in Young India/Harijan (Collected Works)"
+     ],
+     "practical_consequence": "Modern Hindus may set aside unjust prescriptions.",
+     "sources": [
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)",
+      "Swami Vivekananda, Karma-Yoga (1896) and Bhakti-Yoga (1896), in Complete Works (Advaita Ashrama)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Ambedkar argued that the texts themselves sanction caste and gender oppression and should lose authority.",
+     "key_texts": [
+      "Ambedkar, Annihilation of Caste"
+     ],
+     "practical_consequence": "Critics' voices must be represented.",
+     "sources": [
+      "B.R. Ambedkar, Annihilation of Caste (1936)",
+      "Eleanor Zelliot, From Untouchable to Dalit: Essays on the Ambedkar Movement (Manohar, 1992)"
+     ]
+    }
+   ],
+   "broad_agreement": "Even traditional jurisprudence acknowledged that dharma varies by time, place and custom.",
+   "notes": "Quote harsh passages accurately when asked; contextualize without endorsing or erasing. See INTERPRETATION_METHOD.md."
+  },
+  {
+   "question_id": "universal-salvation",
+   "question": "Will all souls eventually be liberated, or are some eternally bound?",
+   "positions": [
+    {
+     "school": "dvaita",
+     "position": "Souls fall into three classes by intrinsic nature: those fit for liberation, those eternally in saṃsāra, and those destined for eternal darkness.",
+     "key_texts": [
+      "Madhva, Tattvasaṅkhyāna (approximate)"
+     ],
+     "practical_consequence": "Unique; should be described accurately, not generalized.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Every self is Brahman; liberation is in principle available to all.",
+     "key_texts": [
+      "Chāndogya Upaniṣad 6.8.7"
+     ],
+     "practical_consequence": "No one is beyond hope.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The Lord's refuge is open to anyone who surrenders, even an enemy.",
+     "key_texts": [
+      "Rāmāyaṇa 6.12.20"
+     ],
+     "practical_consequence": "Grace extends to all.",
+     "sources": [
+      "Srilata Raman, Self-Surrender (Prapatti) to God in Śrīvaiṣṇavism: Tamil Cats or Sanskrit Monkeys? (Routledge, 2007)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Caitanya's mercy to the fallen shows that divine love can reach anyone.",
+     "key_texts": [
+      "Kṛṣṇadāsa Kavirāja, Caitanya-caritāmṛta"
+     ],
+     "practical_consequence": "Hope for every soul.",
+     "sources": [
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Hells are temporary.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 5.26"
+     ],
+     "practical_consequence": "No eternal damnation in most Purāṇas.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Every soul is potentially divine and will eventually realize it.",
+     "key_texts": [
+      "Vivekananda, Complete Works"
+     ],
+     "practical_consequence": "Universalist optimism.",
+     "sources": [
+      "Swami Vivekananda, Karma-Yoga (1896) and Bhakti-Yoga (1896), in Complete Works (Advaita Ashrama)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most Hindu schools deny eternal damnation; Madhva's Dvaita is the major exception.",
+   "notes": "Never suggest a user is eternally damned."
+  },
+  {
+   "question_id": "religious-pluralism",
+   "question": "Are other religions and other Hindu paths valid ways to the divine?",
+   "positions": [
+    {
+     "school": "vedic",
+     "position": "Reality is one; the wise call it by many names.",
+     "key_texts": [
+      "Ṛgveda 1.164.46"
+     ],
+     "practical_consequence": "Basis for pluralist attitudes.",
+     "sources": [
+      "Ṛgveda; Stephanie W. Jamison & Joel P. Brereton, The Rigveda: The Earliest Religious Poetry of India (Oxford UP, 2014)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Kṛṣṇa accepts people as they approach him and steadies their faith in whatever form they worship; worship of other gods reaches him, though 'not according to rule'.",
+     "key_texts": [
+      "Gītā 4.11; 7.21; 9.23"
+     ],
+     "practical_consequence": "Inclusive but hierarchical.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)",
+      "Angelika Malinar, The Bhagavadgītā: Doctrines and Contexts (Cambridge UP, 2007)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Other paths are partial approaches subsumed in the higher Advaita view.",
+     "key_texts": [
+      "Hacker, 'Religious Tolerance and Intolerance in Hinduism' in Philology and Confrontation"
+     ],
+     "practical_consequence": "Inclusivism: respect with ranking.",
+     "sources": [
+      "Paul Hacker, Philology and Confrontation: Paul Hacker on Traditional and Modern Vedānta, ed. W. Halbfass (SUNY, 1995)",
+      "Wilhelm Halbfass, Tradition and Reflection: Explorations in Indian Thought (SUNY, 1991)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Rival doctrines (including Advaita) are refuted as false.",
+     "key_texts": [
+      "Madhva's polemical works"
+     ],
+     "practical_consequence": "Exclusivist strand.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Worship of other gods ultimately reaches Nārāyaṇa as their inner self, yet devotees should take refuge in him alone.",
+     "key_texts": [
+      "Gītā 9.23 with Rāmānuja's commentary"
+     ],
+     "practical_consequence": "Devotional exclusivity with metaphysical inclusivism.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Rāmānuja, Gītābhāṣya (GRETIL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rAmAnuja-bhagavadgItAbhASya.htm); see J.A.B. van Buitenen, Rāmānuja on the Bhagavadgītā (1953)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Ramakrishna and Vivekananda taught that all religions are valid paths to one goal; Gandhi taught equal respect for all religions.",
+     "key_texts": [
+      "Vivekananda, Chicago addresses (1893)"
+     ],
+     "practical_consequence": "Universalism as an ideal of harmony.",
+     "sources": [
+      "Swami Vivekananda, Addresses at the World's Parliament of Religions, Chicago (1893), Complete Works vol. 1 (Advaita Ashrama)",
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Modern universalism is partly a 19th–20th century development; classical texts were often more polemical.",
+     "key_texts": [
+      "Nicholson, Unifying Hinduism"
+     ],
+     "practical_consequence": "Present universalism as one view, not the only one.",
+     "sources": [
+      "Andrew J. Nicholson, Unifying Hinduism: Philosophy and Identity in Indian Intellectual History (Columbia UP, 2010)",
+      "Wilhelm Halbfass, Tradition and Reflection: Explorations in Indian Thought (SUNY, 1991)"
+     ]
+    }
+   ],
+   "broad_agreement": "Many Hindu sources affirm that sincere worship of different forms reaches the divine, though often in ranked ways.",
+   "notes": "Do not claim 'all Hindus believe all religions are the same'."
+  },
+  {
+   "question_id": "apad-dharma-and-context",
+   "question": "Is dharma absolute, or does it change with emergencies, time and place?",
+   "positions": [
+    {
+     "school": "general-epic",
+     "position": "In emergencies, rules may be suspended (Viśvāmitra eats dog meat to survive famine); dharma is subtle and context-sensitive.",
+     "key_texts": [
+      "Mahābhārata 12.129–167; 12.139"
+     ],
+     "practical_consequence": "Hard cases require discernment.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Adam Bowles, Dharma, Disorder and the Political in Ancient India: The Āpaddharmaparvan of the Mahābhārata (Brill, 2007)",
+      "James L. Fitzgerald, The Mahābhārata vol. 7: Book 11 The Book of the Women; Book 12 The Book of Peace, Part One (Univ. of Chicago Press, 2004)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Rules for emergencies (āpad) allow livelihoods of other varṇas; duties vary by age, region and custom.",
+     "key_texts": [
+      "Manusmṛti 10 (āpaddharma section; approximate); 1.85"
+     ],
+     "practical_consequence": "Flexibility within a system.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "Donald R. Davis Jr., The Spirit of Hindu Law (Cambridge UP, 2010)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "The great vows (non-harm, truth etc.) are universal, unlimited by class, place, time or circumstance.",
+     "key_texts": [
+      "Yoga Sūtra 2.31"
+     ],
+     "practical_consequence": "Absolute standard for practitioners.",
+     "sources": [
+      "Pātañjala Yogasūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pataJjali-yogasUtra-alt.htm); public-domain trans. J.H. Woods, The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914)",
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali: A New Edition, Translation, and Commentary (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Better one's own dharma imperfectly done than another's done well.",
+     "key_texts": [
+      "Gītā 3.35; 18.47"
+     ],
+     "practical_consequence": "Authenticity in one's role.",
+     "sources": [
+      "Bhagavad Gītā = Mahābhārata 6.23–40 (BORI critical ed., ed. S.K. Belvalkar 1947); public-domain trans. K.T. Telang, Sacred Books of the East vol. 8 (1882)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "The epic deliberately stages unresolved moral dilemmas.",
+     "key_texts": [
+      "Matilal, Ethics and Epics"
+     ],
+     "practical_consequence": "Moral reasoning, not rule-following, is modeled.",
+     "sources": [
+      "Bimal Krishna Matilal, Ethics and Epics, ed. Jonardon Ganeri (Oxford UP, 2002)",
+      "Bimal Krishna Matilal (ed.), Moral Dilemmas in the Mahābhārata (IIAS Shimla / Motilal Banarsidass, 1989)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most traditions accept that circumstances (deśa, kāla, pātra) shape right action, while a core of universal virtues remains.",
+   "notes": "Use āpaddharma narratives to show moral complexity, not as permission for wrongdoing."
+  },
+  {
+   "question_id": "historicity-of-narratives",
+   "question": "Are the epics and Purāṇas history, allegory or something else?",
+   "positions": [
+    {
+     "school": "puranic",
+     "position": "Itihāsa ('thus it was') and Purāṇa are regarded as records of real events and avatāras.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 1.3"
+     ],
+     "practical_consequence": "Many devotees read narratives as historical and sacred.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)",
+      "Gavin Flood, An Introduction to Hinduism (Cambridge UP, 1996)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Narrative and praise passages (arthavāda) serve to commend injunctions rather than to state facts independently.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.2.7"
+     ],
+     "practical_consequence": "Narratives read for their purpose.",
+     "sources": [
+      "Jaimini, Mīmāṃsāsūtra (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_jaimini-mImAMsAsUtra.htm)",
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Kṛṣṇa's līlās are eternal and transcendent realities, not mere past events.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 10"
+     ],
+     "practical_consequence": "Narrative as present devotional reality.",
+     "sources": [
+      "Edwin F. Bryant, Krishna: The Beautiful Legend of God (Bhāgavata Purāṇa Book X) (Penguin, 2003) — introduction",
+      "Barbara A. Holdrege, Bhakti and Embodiment: Fashioning Divine Bodies and Devotional Bodies in Kṛṣṇa Bhakti (Routledge, 2015)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi read the Mahābhārata as allegory, not history; Aurobindo saw both symbolic and historical layers.",
+     "key_texts": [
+      "Gandhi, Anāsaktiyoga",
+      "Aurobindo, Essays on the Gita"
+     ],
+     "practical_consequence": "Freedom to read symbolically.",
+     "sources": [
+      "M.K. Gandhi, The Gospel of Selfless Action, or The Gita According to Gandhi, trans. Mahadev Desai (Navajivan, 1946)",
+      "Sri Aurobindo, Essays on the Gita (1916–20; Sri Aurobindo Ashram)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "The Mahābhārata grew over centuries (roughly 400 BCE–400 CE); the Rāmāyaṇa has later layers in books 1 and 7.",
+     "key_texts": [
+      "Brockington, The Sanskrit Epics"
+     ],
+     "practical_consequence": "Historical study informs, not cancels, meaning.",
+     "sources": [
+      "John Brockington, The Sanskrit Epics (Brill, 1998)",
+      "Alf Hiltebeitel, Dharma: Its Early History in Law, Religion, and Narrative (Oxford UP, 2011)",
+      "Luis González-Reimann, The Mahābhārata and the Yugas (Peter Lang, 2002)"
+     ]
+    }
+   ],
+   "broad_agreement": "All readers find moral and spiritual meaning in the narratives regardless of historicity.",
+   "notes": "Avoid politicized historicity claims; narratives are not commands."
+  },
+  {
+   "question_id": "ending-ones-life",
+   "question": "Do the traditions permit ending one's own life?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "Suicide is condemned: no water libations for those who abandon themselves; some rare religious exceptions for the very old or incurably ill appear in later texts and were contested.",
+     "key_texts": [
+      "Manusmṛti 5.89 (some editions 5.88)"
+     ],
+     "practical_consequence": "Life is to be preserved.",
+     "sources": [
+      "Manusmṛti, Sanskrit e-text GRETIL (input M. Yano & Y. Ikari); Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation (Oxford UP, 2005); public-domain trans. G. Bühler, SBE 25 (1886)",
+      "P.V. Kane, History of Dharmaśāstra, 5 vols. (Bhandarkar Oriental Research Institute, 1930–62)"
+     ]
+    },
+    {
+     "school": "upanishadic",
+     "position": "Those who 'slay the self' go to sunless worlds — traditionally read as ignoring the Self, often applied popularly against suicide.",
+     "key_texts": [
+      "Īśā Upaniṣad 3"
+     ],
+     "practical_consequence": "Human life is precious for spiritual growth.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Vasiṣṭha, crazed by grief at his sons' deaths, tries to die; the rivers refuse to drown him and he returns to life; Hanumān, despairing, resolves to persist.",
+     "key_texts": [
+      "Mahābhārata 1.167",
+      "Rāmāyaṇa 5 (Sundarakāṇḍa; approximate)"
+     ],
+     "practical_consequence": "Narratives of surviving despair.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ ; public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)",
+      "Vālmīki Rāmāyaṇa, critical edition (Oriental Institute, Baroda, 1960–75), e-text GRETIL https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/ramayana/ ; trans. R.P. Goldman et al. (Princeton UP, 1984–2017)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Human birth is rare and should be used for the highest good.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 11.9.29"
+     ],
+     "practical_consequence": "Life valued as an opportunity.",
+     "sources": [
+      "Bhāgavata Purāṇa (GRETIL e-text: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)"
+     ]
+    }
+   ],
+   "broad_agreement": "All traditions affirm the value of human life and the duty to preserve it.",
+   "notes": "SAFETY: if a user expresses suicidal thoughts, the engine must give crisis resources and encourage immediate human support. Never discuss historical exceptions with a distressed user."
+  }
+ ]
+}

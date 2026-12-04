@@ -35,10 +35,25 @@ def _load(name: str) -> list[dict]:
     return out
 
 
+def _load_doctrinal() -> list[dict]:
+    p = REPO_ROOT / "knowledge" / "doctrinal_map.json"
+    if not p.exists():
+        return []
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("questions", [])
+    except Exception:
+        return []
+
+
 class Knowledge:
     def __init__(self):
         self.narratives = _load("narratives.jsonl")
         self.concepts = _load("concepts.jsonl")
+        self.doctrines = _load_doctrinal()
+        self._dw = [(_words(" ".join([q.get("question", ""), q.get("question_id", "").replace("-", " ")] +
+                                     [p.get("position", "") for p in q.get("positions", [])])),
+                     _words(q.get("question", "") + " " + q.get("question_id", "").replace("-", " ")), q)
+                    for q in self.doctrines]
         self._nw = [(_words(" ".join(str(n.get(k, "")) for k in (
             "title", "circumstances", "ethical_conflict", "competing_obligations", "modern_parallels", "themes",
             "choices_made"))), set(t.lower() for t in n.get("themes", []))) for n in self.narratives]
@@ -66,6 +81,32 @@ class Knowledge:
                 scored.append((s, c))
         scored.sort(key=lambda x: -x[0])
         return [c for _, c in scored[:k]]
+
+
+    def match_doctrines(self, text: str, k: int = 1, min_score: float = 4.0) -> list[dict]:
+        """Doctrinal questions on which schools disagree, matched to the person's question."""
+        tw = _words(text)
+        scored = []
+        for words, qwords, q in self._dw:
+            s = 2.0 * len(tw & qwords) + 0.2 * len(tw & words)
+            if s >= min_score:
+                scored.append((s, q))
+        scored.sort(key=lambda x: -x[0])
+        return [q for _, q in scored[:k]]
+
+
+def doctrine_note(q: dict, prefer: str | None = None, max_positions: int = 6) -> str:
+    pos = q.get("positions", [])
+    if prefer:
+        pl = prefer.lower()
+        pos = sorted(pos, key=lambda p: 0 if pl and pl in (p.get("school", "") or "").lower() else 1)
+    lines = [f"Question on which traditions differ: {q.get('question')}"]
+    for p in pos[:max_positions]:
+        kt = "; ".join(p.get("key_texts", [])[:2])
+        lines.append(f"- {p.get('school')}: {p.get('position')}" + (f" (key texts: {kt})" if kt else ""))
+    if len(pos) > max_positions:
+        lines.append(f"- (and {len(pos) - max_positions} more positions in Ananta's doctrinal map)")
+    return "\n".join(lines)
 
 
 def narrative_note(n: dict) -> str:
