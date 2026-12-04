@@ -12,14 +12,25 @@ const PAGE = 60;
 const sectionKey = (p) => (p.path && p.path.length > 1 ? p.path.slice(0, -1).join(' › ') : '');
 
 // ------------------------------------------------------------------ reader
+// Reading opened from a private conversation (…?private=1) is not added to the reading history; the flag follows
+// every link inside the reader and the passage view.
+const isPrivateReading = (ctx) => ctx.query.get('private') === '1';
+const pq = (priv, sep = '?') => (priv ? `${sep}private=1` : '');
+const privateNote = (priv) => (priv ? h('p.small.muted.row.tight', icon('lock', { size: 14 }), h('span', 'Opened from a private conversation — not added to your reading history.')) : null);
+
 export async function readerView(ctx) {
   const eid = ctx.params[0];
   const pid = ctx.query.get('pid');
+  const priv = isPrivateReading(ctx);
+  // opened from a study path: mark where the reading ends, and lead back to the path
+  const until = ctx.query.has('until') ? parseInt(ctx.query.get('until'), 10) : null;
+  const pathId = ctx.query.get('path');
+  const pathBack = pathId ? `/paths/${encodeURIComponent(pathId)}${ctx.query.get('step') ? `?step=${encodeURIComponent(ctx.query.get('step'))}` : ''}` : null;
   let start = Math.max(0, parseInt(ctx.query.get('seq') || '0', 10) || 0);
   let target = null;
   if (pid) {
     try {
-      const pd = await get(`/api/library/passage/${encodeURIComponent(pid)}`);
+      const pd = await get(`/api/library/passage/${encodeURIComponent(pid)}${pq(priv)}`);
       target = pd.passage.pid;
       start = Math.max(0, pd.passage.seq - 4);
     } catch { /* fall back to the beginning */ }
@@ -60,7 +71,7 @@ export async function readerView(ctx) {
     // keep the place: the same reference in the other edition, when it exists
     const top = [...list.querySelectorAll('.passage')].find((x) => x.getBoundingClientRect().bottom > 120);
     const ref = top && top.dataset.ref;
-    go(`/read/${encodeURIComponent(edSelect.value)}` + (ref ? `?pid=${encodeURIComponent(edSelect.value + ':' + ref)}` : '?seq=0'));
+    go(`/read/${encodeURIComponent(edSelect.value)}` + (ref ? `?pid=${encodeURIComponent(edSelect.value + ':' + ref)}` : '?seq=0') + pq(priv, '&'));
   });
 
   let firstSeq = first.passages.length ? first.passages[0].seq : start;
@@ -78,11 +89,16 @@ export async function readerView(ctx) {
       const isTarget = target && (target === x.pid || target === 'seq:' + x.seq);
       const refShort = x.ref && x.ref.length < 14 ? x.ref : (x.path && x.path[x.path.length - 1]) || '';
       out.push(h('a.passage' + (x.kind === 'commentary' ? '.p-commentary' : '') + (['note', 'colophon'].includes(x.kind) ? '.p-note' : '') + (isTarget ? '.target' : ''),
-        { href: `#/passage/${encodeURIComponent(x.pid)}`, 'data-seq': x.seq, 'data-ref': x.ref, 'aria-label': `${x.ref_label || x.ref} — open passage` },
+        { href: `#/passage/${encodeURIComponent(x.pid)}${pq(priv)}`, 'data-seq': x.seq, 'data-ref': x.ref, 'aria-label': `${x.ref_label || x.ref} — open passage` },
         h('span.p-ref', refShort),
         h('span.p-body',
           scriptText(x.text, x.lang, { cls: 'p-text' }),
           x.translit ? scriptText(x.translit, 'sa', { cls: 'p-translit iast' }) : null)));
+      if (until !== null && x.seq === until) {
+        out.push(h('div.reading-end', { role: 'note' }, h('span.ornament', { 'aria-hidden': 'true' }, '॥'),
+          h('p', 'End of this reading.'),
+          pathBack ? h('a.btn.btn-small', { href: '#' + pathBack }, icon('back', { size: 18 }), h('span', 'Back to the study path')) : null));
+      }
     }
     return out;
   }
@@ -131,7 +147,8 @@ export async function readerView(ctx) {
       h('h1.reader-title.serif', ed.title),
       h('div.reader-meta', h('span.badge.kind-' + k.cls, k.long), h('span.badge.badge-lang', langName(ed.lang)), h('span.badge.badge-quiet', { title: r.label }, r.short),
         ed.author ? h('span.small.muted', ed.author) : null),
-      h('div.reader-tools', edSelect, h('div.row', translitToggle, sizeCtl))),
+      h('div.reader-tools', edSelect, h('div.row', translitToggle, sizeCtl)),
+      privateNote(priv)),
     topMore, list, sentinel,
     h('p.reader-attrib.small.muted', ed.attribution || ''));
 
@@ -140,13 +157,14 @@ export async function readerView(ctx) {
     const t = list.querySelector('.target');
     if (t) t.scrollIntoView({ block: 'center' });
   });
-  return { el, title: `${wTitle} — reading`, topbar: { title: wTitle, back: `/library/${encodeURIComponent(ed.work_id)}` }, destroy() { io.disconnect(); }, keepScroll: false };
+  return { el, title: `${wTitle} — reading`, topbar: { title: wTitle, back: pathBack || `/library/${encodeURIComponent(ed.work_id)}` }, destroy() { io.disconnect(); }, keepScroll: false };
 }
 
 // ------------------------------------------------------------------ passage view
 export async function passageView(ctx) {
   const pid = ctx.params[0];
-  const d = await get(`/api/library/passage/${encodeURIComponent(pid)}`);
+  const priv = isPrivateReading(ctx);
+  const d = await get(`/api/library/passage/${encodeURIComponent(pid)}${pq(priv)}`);
   const p = d.passage, ed = d.edition || {}, work = d.work || {};
   const wTitle = workTitle(work, [ed]);
   const k = kindInfo(ed.kind);
@@ -164,7 +182,7 @@ export async function passageView(ctx) {
     const ak = kindInfo(a.edition.kind);
     return h('article.parallel-card.kind-' + ak.cls, { 'data-lang': a.lang || a.edition.lang },
       h('header.parallel-head',
-        h('a.parallel-ed', { href: `#/passage/${encodeURIComponent(a.pid)}` }, a.edition.title),
+        h('a.parallel-ed', { href: `#/passage/${encodeURIComponent(a.pid)}${pq(priv)}` }, a.edition.title),
         h('span.row.tight', h('span.badge.kind-' + ak.cls, ak.short), h('span.badge.badge-lang', langName(a.lang || a.edition.lang)))),
       scriptText(a.text, a.lang || a.edition.lang, { cls: 'parallel-text' }),
       a.translit ? scriptText(a.translit, 'sa', { cls: 'iast parallel-translit' }) : null,
@@ -187,7 +205,7 @@ export async function passageView(ctx) {
   const commentaryList = h('div.commentaries', commentaries.map((a) => h('details.commentary',
     h('summary', h('span.commentary-title', a.edition.title), h('span.row.tight', a.edition.author ? h('span.small.muted', a.edition.author) : null, h('span.badge.badge-lang', langName(a.lang || a.edition.lang))), icon('chevronDown', { size: 18, cls: 'disclose' })),
     scriptText(a.text, a.lang || a.edition.lang, { cls: 'commentary-text' }),
-    h('a.small', { href: `#/passage/${encodeURIComponent(a.pid)}` }, 'Open this commentary passage'))));
+    h('a.small', { href: `#/passage/${encodeURIComponent(a.pid)}${pq(priv)}` }, 'Open this commentary passage'))));
 
   // ---- notes
   const notesBox = h('div.notes-box');
@@ -230,13 +248,14 @@ export async function passageView(ctx) {
 
   const context = (d.context || []).filter((c) => c.pid !== pid);
   const before = context.filter((c) => c.seq < p.seq), after = context.filter((c) => c.seq > p.seq);
-  const ctxItem = (c) => h('a.context-item', { href: `#/passage/${encodeURIComponent(c.pid)}` }, h('span.p-ref', c.ref), scriptText(c.text.length > 420 ? c.text.slice(0, 420) + '…' : c.text, c.lang, { cls: 'context-text' }));
+  const ctxItem = (c) => h('a.context-item', { href: `#/passage/${encodeURIComponent(c.pid)}${pq(priv)}` }, h('span.p-ref', c.ref), scriptText(c.text.length > 420 ? c.text.slice(0, 420) + '…' : c.text, c.lang, { cls: 'context-text' }));
 
   const el = h('div.page.passage-page',
     h('div.passage-main',
       h('a.caps.reader-work', { href: `#/library/${encodeURIComponent(p.work_id)}` }, wTitle),
       h('h1.passage-label.serif', p.ref_label || p.ref),
       h('div.reader-meta', h('span.badge.kind-' + k.cls, k.long), h('span.small.muted', ed.title)),
+      privateNote(priv),
       before.length ? h('div.context.before', before.map(ctxItem)) : null,
       h('div.passage-focus',
         scriptText(p.text, p.lang, { cls: 'focus-text' }),
@@ -244,7 +263,7 @@ export async function passageView(ctx) {
       after.length ? h('div.context.after', after.map(ctxItem)) : null,
       h('div.passage-actions',
         button('Ask Ananta about this verse', ask, { cls: 'btn btn-primary btn-small', icon: 'chat' }),
-        h('a.btn.btn-small', { href: `#/read/${encodeURIComponent(p.edition_id)}?pid=${encodeURIComponent(pid)}` }, icon('book', { size: 18 }), h('span', 'Read in context')),
+        h('a.btn.btn-small', { href: `#/read/${encodeURIComponent(p.edition_id)}?pid=${encodeURIComponent(pid)}${pq(priv, '&')}` }, icon('book', { size: 18 }), h('span', 'Read in context')),
         bookmarkBtn,
         button('Add a note', () => noteEditor(), { cls: 'btn btn-small', icon: 'note' })),
       notesBox,
@@ -258,5 +277,5 @@ export async function passageView(ctx) {
 
   const onResize = () => grid.classList.toggle('stacked', layout === 'stacked' || isNarrow());
   window.addEventListener('resize', onResize);
-  return { el, title: p.ref_label, topbar: { title: p.ref_label, back: `/read/${encodeURIComponent(p.edition_id)}?pid=${encodeURIComponent(pid)}` }, destroy() { window.removeEventListener('resize', onResize); } };
+  return { el, title: p.ref_label, topbar: { title: p.ref_label, back: `/read/${encodeURIComponent(p.edition_id)}?pid=${encodeURIComponent(pid)}${pq(priv, '&')}` }, destroy() { window.removeEventListener('resize', onResize); } };
 }

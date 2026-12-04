@@ -17,12 +17,14 @@ route(/^\/library\/(.+)$/, lazy('./library.js', 'workView'));
 route(/^\/read\/(.+)$/, lazy('./reader.js', 'readerView'));
 route(/^\/passage\/(.+)$/, lazy('./reader.js', 'passageView'));
 route(/^\/catalog$/, lazy('./catalog.js', 'catalogView'));
+route(/^\/paths$/, lazy('./paths.js', 'pathsView'));
+route(/^\/paths\/(.+)$/, lazy('./paths.js', 'pathView'));
 route(/^\/study$/, lazy('./study.js', 'studyView'));
 route(/^\/settings$/, lazy('./settings.js', 'settingsView'));
 
 const NAV = [
   { href: '#/conversations', label: 'Conversations', icon: 'chat', match: /^\/(conversations|c\/)/ },
-  { href: '#/library', label: 'Library', icon: 'books', match: /^\/(library|read|passage|catalog)/ },
+  { href: '#/library', label: 'Library', icon: 'books', match: /^\/(library|read|passage|catalog|paths)/ },
   { href: '#/study', label: 'Study', icon: 'book', match: /^\/study/ },
   { href: '#/settings', label: 'Settings', icon: 'sliders', match: /^\/settings/ },
 ];

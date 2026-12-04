@@ -65,11 +65,37 @@ class Guide:
         self.llm = llm
         self.knowledge = knowledge or Knowledge()
         emb = getattr(retriever, "embedder", None)
+        self._semantic = None
+        self._semantic_tried = False
         if emb is not None and getattr(self.knowledge, "_kv", None) is None:
             try:
                 self.knowledge.attach_embedder(emb, build=False)   # semantic note matching when vectors exist
             except Exception:
                 pass
+
+    # ------------------------------------------------------------------ safety
+    def safety_screen(self, text: str) -> dict:
+        """Pattern screen, raised (never lowered) by the semantic screen when the embedding model is available."""
+        scr = screen(text)
+        if not self._semantic_tried:
+            self._semantic_tried = True
+            emb = getattr(self.retriever, "embedder", None)
+            if emb is not None:
+                try:
+                    from .safety_semantic import SemanticScreen
+                    self._semantic = SemanticScreen(emb)
+                except Exception:
+                    self._semantic = None
+        if self._semantic is not None:
+            try:
+                sem = self._semantic.screen(text)
+            except Exception:
+                sem = {"level": "none", "signals": [], "evidence": []}
+            rank = {"none": 0, "elevated": 1, "crisis": 2}
+            if rank[sem["level"]] > rank[scr["level"]]:
+                scr = dict(scr, level=sem["level"])
+            scr = dict(scr, signals=sorted(set(scr["signals"]) | set(sem["signals"])), evidence=sem["evidence"])
+        return scr
 
     # ------------------------------------------------------------------ stage 1
     def understand(self, history: list[dict], prior_case: dict | None, opts: GuideOptions) -> dict:
@@ -266,7 +292,12 @@ class Guide:
         if crisis:
             parts.append(P.CRISIS_ADDENDUM)
         elif analysis.get("risk") == "elevated":
-            parts.append(P.ELEVATED_ADDENDUM)
+            if "semantic:crisis" in analysis.get("_safety_signals", []) and not any(
+                    x in analysis.get("_safety_signals", []) for x in ("abuse", "violence", "child_risk")):
+                ev = analysis.get("_safety_evidence") or []
+                parts.append(P.POSSIBLE_RISK_ADDENDUM + (f' (for example: "{ev[0][:200]}")' if ev else "") + ".")
+            else:
+                parts.append(P.ELEVATED_ADDENDUM)
         return "\n\n".join(parts)
 
     def _compose_messages(self, history, context: str) -> list[dict]:
@@ -285,7 +316,7 @@ class Guide:
         t0 = time.time()
         timing = {}
         last_user = history[-1]["content"]
-        scr = screen(" ".join(m["content"] for m in history[-4:] if m["role"] == "user"))
+        scr = self.safety_screen(" \n".join(m["content"] for m in history[-4:] if m["role"] == "user"))
         if scr["level"] != "none":
             # crisis and elevated (abuse, violence) both get helplines: a disclosure of abuse needs them as much
             yield {"type": "safety", "level": scr["level"], "signals": scr["signals"],
@@ -303,6 +334,8 @@ class Guide:
         risk = max((scr["level"], analysis.get("risk") or "none"), key=lambda r: rank.get(r, 0))
         crisis = risk == "crisis"
         analysis["risk"] = risk
+        analysis["_safety_signals"] = scr["signals"]
+        analysis["_safety_evidence"] = [e["sentence"] for e in scr.get("evidence", []) if e.get("class") == "crisis"]
         if rank.get(risk, 0) > rank[scr["level"]]:
             yield {"type": "safety", "level": risk, "signals": ["model"], "resources": resources_for(opts.region)}
 
@@ -359,6 +392,7 @@ class Guide:
                 extra_cards.append(c)
         timing["total"] = round(time.time() - t0, 1)
         analysis.pop("_last_user", None)
+        analysis.pop("_safety_evidence", None)
         yield {"type": "final", "text": final, "draft": draft if draft != final else None,
                "citations": cards + extra_cards,
                "notes": {k: {kk: vv for kk, vv in v.items() if kk in ("type", "title", "note", "episode", "concept",

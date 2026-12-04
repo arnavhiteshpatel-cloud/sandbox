@@ -104,10 +104,10 @@ async function journal(ctx) {
     if (!entries.length) listEl.replaceChildren(h('li', emptyState('Your journal is empty', 'A private place to write. Nothing is shared with Ananta unless you choose “Connect to teachings”.')));
   };
 
-  function edit(entry = null) {
-    const title = h('input.text-input.journal-title', { value: entry ? entry.title : '', placeholder: 'Title (optional)', 'aria-label': 'Title' });
+  function edit(entry = null, prefill = null) {
+    const title = h('input.text-input.journal-title', { value: entry ? entry.title : (prefill && prefill.title) || '', placeholder: 'Title (optional)', 'aria-label': 'Title' });
     const text = h('textarea.text-area.journal-text', { placeholder: 'Write freely…', 'aria-label': 'Journal entry' });
-    text.value = entry ? entry.text : '';
+    text.value = entry ? entry.text : (prefill && prefill.text) || '';
     autogrow(text);
     const status = h('span.small.muted', { 'aria-live': 'polite' }, entry ? `Last saved ${fmtDate(entry.updated)}` : 'Not saved yet');
     let current = entry ? { ...entry } : null;
@@ -147,12 +147,19 @@ async function journal(ctx) {
       h('p.tiny.faint', '“Connect to teachings” starts a new conversation with this entry — only when you press it.'));
     editorSlot.replaceChildren(editor);
     text.focus();
+    if (prefill) text.setSelectionRange(text.value.length, text.value.length);
     editor.scrollIntoView({ block: 'nearest' });
   }
 
   drawList();
   wrap.append(h('div.row.between.journal-bar', h('p.small.muted', 'Private reflections. Kept only on your Mac.'), button('New entry', () => edit(), { cls: 'btn btn-primary btn-small', icon: 'plus' })), editorSlot, listEl);
   if (openId) { const e = entries.find((x) => x.id === openId); if (e) edit(e); }
+  else if (state.journalPrefill) {
+    // "Write in journal" from a study path: a new, unsaved entry that starts with the question
+    const pre = state.journalPrefill;
+    state.journalPrefill = null;
+    edit(null, pre);
+  }
   return wrap;
 }
 const firstLine = (t) => (t || '').split('\n')[0].slice(0, 80);

@@ -11,17 +11,41 @@ import { renderText, wireCitations, sourcesList, verificationPanel, crisisCard, 
 import { STAGES } from './names.js';
 import { player } from './audio.js';
 
+// ------------------------------------------------------------------ support resources
+const isCrisis = (x) => !!(x && (x.crisis || x.risk === 'crisis' || x.level === 'crisis'));
+
+/**
+ * Helplines that belong with a reply: whatever resources the server attached (crisis, abuse, violence), shown
+ * again whenever the conversation is opened. With a risk flagged but no resources, a quiet "Show helplines" note.
+ */
+function careFor(meta) {
+  const crisis = isCrisis(meta);
+  const card = crisisCard(meta.resources || [], { crisis });
+  if (card) return card;
+  if (!crisis && meta.risk !== 'elevated') return null;
+  const slot = h('div.care-slot');
+  slot.append(careNote(async () => {
+    try {
+      const c = crisisCard(await get('/api/resources'), { crisis });
+      if (c) slot.replaceChildren(c);
+    } catch (e) { toast(e.message); }
+  }));
+  return slot;
+}
+
 // ------------------------------------------------------------------ reply (final)
-/** A finished assistant reply. meta: {citations, notes, verification, crisis, resources, timing, model}. */
-export function replyView(text, meta = {}, { onAsk = null, draftChanged = false, animate = false } = {}) {
+/** A finished assistant reply. meta: {citations, notes, verification, crisis, risk, resources, timing, model}. */
+export function replyView(text, meta = {}, { onAsk = null, draftChanged = false, animate = false, isPrivate = false } = {}) {
   const data = { citations: meta.citations || [], notes: meta.notes || {} };
   const art = h('article.reply' + (animate ? '.fade-in' : ''), { 'aria-label': 'Ananta’s reply' });
-  if (meta.crisis && meta.resources && meta.resources.length) art.append(crisisCard(meta.resources));
+  const care = careFor(meta);
+  if (care) art.append(care);
   const body = renderText(text, h('div.reply-text.serif'));
   art.append(body);
-  wireCitations(art, () => data, { onAsk });
+  wireCitations(art, () => data, { onAsk, isPrivate });
 
-  const verify = h('div.reply-verify', { hidden: true }, verificationPanel(meta.verification, { draftChanged }));
+  const verify = h('div.reply-verify', { hidden: true }, verificationPanel(meta.verification, { draftChanged }),
+    meta.fallback ? h('p.small.muted.reply-fallback', `This message was prepared in advance, because Ananta could not write a reply${meta.unavailable ? `: ${meta.unavailable}` : '.'}`) : null);
   const tools = h('div.reply-tools');
   const speakBtn = speakButton(text, art);
   const checkBtn = iconButton('shield', 'How this was checked', () => {
@@ -88,7 +112,9 @@ function speechSlot(art) {
 }
 
 // ------------------------------------------------------------------ reply (in progress)
-function pendingReply(t, { onAsk, onDone }) {
+const UNVERIFIED = 'Unverified draft: not checked against sources';
+
+function pendingReply(t, { onAsk, onDone, isPrivate = false }) {
   const art = h('article.reply.pending', { 'aria-busy': 'true', 'aria-label': 'Ananta is replying' });
   const careSlot = h('div.care-slot');
   const stageText = h('span.stage-text', STAGES[t.stage] || t.stage);
@@ -97,16 +123,36 @@ function pendingReply(t, { onAsk, onDone }) {
   const slowNote = h('p.slow-note', { hidden: true },
     'Local models can take a few minutes on your Mac. You can keep reading in the ',
     h('a', { href: '#/library' }, 'Library'), ' — the reply will be waiting here.');
+  // The text streams in before it is checked: say so while it is written (H7).
+  const draftLabel = h('p.draft-label', { hidden: true }, icon('info', { size: 14 }),
+    h('span', 'Draft — quotations and references are checked when it is finished'));
   const body = h('div.reply-text.serif.streaming');
-  art.append(careSlot, stage, body, slowNote);
+  art.append(careSlot, stage, draftLabel, body, slowNote);
   const data = { citations: t.sources, notes: t.notes };
-  wireCitations(art, () => data, { onAsk });
+  wireCitations(art, () => data, { onAsk, isPrivate });
 
   const live = $('#chat-live');
   const announce = (s) => { if (live) live.textContent = s; };
   let raf = 0;
+  let unfinished = false;      // ended without a checked final: the draft is no longer drawn
+  // An error or Stop before the checked reply arrived: the draft is never shown as if it were a reply. It is folded
+  // away under a clear label, without citation markers.
+  const markUnverified = () => {
+    if (unfinished) return;
+    unfinished = true;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    draftLabel.remove();
+    if (!t.draft || !t.draft.trim()) { body.remove(); return; }
+    body.replaceWith(h('details.unverified-draft',
+      h('summary', icon('info', { size: 16 }), h('span', UNVERIFIED)),
+      h('p.small.muted', 'The reply stopped before its quotations and references were checked against the texts. Do not rely on it as a quotation of scripture.'),
+      renderText(plainText(t.draft), h('div.reply-text.serif'))));
+  };
   const drawDraft = () => {
     raf = 0;
+    if (unfinished) return;
+    draftLabel.hidden = false;
     renderText(t.draft, body);
     // the caret sits at the end of the last line, not on a line of its own
     let last = body.lastElementChild;
@@ -118,8 +164,9 @@ function pendingReply(t, { onAsk, onDone }) {
   let holdScroll = false;
   const showSafety = () => {
     if (!t.safety || careSlot.childElementCount) return;
-    if (t.safety.resources && t.safety.resources.length) {
-      careSlot.append(crisisCard(t.safety.resources));
+    const card = crisisCard(t.safety.resources || [], { crisis: isCrisis(t.safety) });
+    if (card) {
+      careSlot.append(card);
       holdScroll = true;
       // after the view has mounted and made its own initial scroll
       setTimeout(() => {
@@ -129,8 +176,8 @@ function pendingReply(t, { onAsk, onDone }) {
       }, 200);
     } else if (t.safety.level === 'elevated') careSlot.append(careNote(async () => {
       try {
-        const res = await get('/api/resources');
-        careSlot.replaceChildren(crisisCard(res));
+        const c = crisisCard(await get('/api/resources'), { crisis: false });
+        if (c) careSlot.replaceChildren(c);
       } catch (e) { toast(e.message); }
     }));
   };
@@ -155,10 +202,10 @@ function pendingReply(t, { onAsk, onDone }) {
       case 'final': {
         cancelAnimationFrame(raf);
         const f = ev;
-        const meta = { citations: f.citations, notes: f.notes, verification: f.verification, crisis: f.crisis,
+        const meta = { citations: f.citations, notes: f.notes, verification: f.verification, crisis: f.crisis, risk: f.risk,
           resources: f.resources && f.resources.length ? f.resources : (t.safety && t.safety.resources) || [], timing: f.timing,
-          model: modelName() };
-        const finalEl = replyView(f.text, meta, { onAsk, draftChanged: !!(f.draft && f.draft !== f.text), animate: true });
+          fallback: f.fallback, unavailable: f.unavailable, model: f.fallback ? null : modelName() };
+        const finalEl = replyView(f.text, meta, { onAsk, draftChanged: !!(f.draft && f.draft !== f.text), animate: true, isPrivate });
         art.replaceWith(finalEl);
         announce('Reply ready.');
         if (state.settings && state.settings.auto_speak) voiceStatus().then((vs) => { if (vs.tts && vs.tts.ok) finalEl.querySelector('.speak-btn')?.click(); });
@@ -166,18 +213,21 @@ function pendingReply(t, { onAsk, onDone }) {
       }
       case 'error':
         stage.replaceWith(errorBox(ev.message, () => { art.remove(); onDone && onDone({ retry: t.content }); }, ev.status));
-        body.classList.remove('streaming');
-        body.querySelector('.caret')?.remove();
+        markUnverified();
         announce('The reply could not be completed.');
         break;
       case 'done':
         clearInterval(timer);
         art.removeAttribute('aria-busy');
         if (ev.aborted && !t.final) {
-          stage.replaceWith(h('div.reply-error', h('p.muted', 'Stopped.'),
+          if (stage.isConnected) stage.replaceWith(h('div.reply-error', h('p.muted', 'Stopped.'),
             button('Ask again', () => { art.remove(); onDone && onDone({ retry: t.content }); }, { cls: 'btn btn-small' })));
-          body.classList.remove('streaming');
-          body.querySelector('.caret')?.remove();
+          markUnverified();
+        } else if (!t.final) {
+          // the stream ended without its checked reply (and without an error event)
+          if (!t.error && stage.isConnected) stage.replaceWith(h('div.reply-error', h('p.muted', 'The reply ended before it was finished.'),
+            button('Ask again', () => { art.remove(); onDone && onDone({ retry: t.content }); }, { cls: 'btn btn-small' })));
+          markUnverified();
         }
         onDone && onDone({});
         off();
@@ -250,6 +300,7 @@ export async function chatView(ctx) {
   function attach(t) {
     const p = pendingReply(t, {
       onAsk,
+      isPrivate,
       onDone: ({ retry }) => {
         comp.setBusy(false);
         if (retry) { comp.setText(retry); comp.focus(); }
@@ -272,7 +323,7 @@ export async function chatView(ctx) {
   const msgs = conv.messages || [];
   for (const m of msgs) {
     if (m.role === 'user') thread.append(userMessage(m));
-    else thread.append(replyView(m.content, m.meta || {}, { onAsk }));
+    else thread.append(replyView(m.content, m.meta || {}, { onAsk, isPrivate }));
   }
   const t = getTurn(cid);
   if (t && !t.done) attach(t);

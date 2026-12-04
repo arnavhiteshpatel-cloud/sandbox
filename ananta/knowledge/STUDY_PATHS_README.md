@@ -8,7 +8,7 @@ open reflection questions, and notes where commentaries or schools read the pass
 - **Validation:** `tools/validate_study_paths.py` checks every reading against the library database. The current
   run reports 0 failures and 0 warnings (see [Validation](#validation)).
 - **Quotations:** none in `orientation` text. The reader reads the passage itself.
-- **Status:** not committed to git.
+- **Status:** committed; served by `GET /api/study-paths` and shown under Library › Study paths.
 
 | path_id | Level | Steps | Main editions |
 |---|---|---|---|

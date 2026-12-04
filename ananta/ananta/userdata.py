@@ -2,9 +2,12 @@
 
 Private sessions are held only in memory (see server) and never written here.
 Memory items are only stored when the user explicitly approves them; they can be reviewed, edited and deleted.
+Deleted rows are overwritten (PRAGMA secure_delete) and the write-ahead log is emptied after each deletion, so
+deleted text does not linger in free pages or in user.db-wal.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import threading
@@ -29,7 +32,12 @@ CREATE TABLE IF NOT EXISTS journal(id TEXT PRIMARY KEY, title TEXT, text TEXT, c
     linked TEXT);
 CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, pid TEXT, edition_id TEXT, opened REAL);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS devices(id TEXT PRIMARY KEY, token_hash TEXT UNIQUE, label TEXT, created REAL);
+CREATE TABLE IF NOT EXISTS study_progress(path_id TEXT, step INTEGER, read_at REAL, PRIMARY KEY(path_id, step));
 """
+
+# Settings that are secrets: never exported, never returned by the API.
+SECRET_SETTINGS = ("external_api_key",)
 
 
 def _id() -> str:
@@ -56,6 +64,7 @@ class UserData:
         self.lock = threading.Lock()
         self.db = sqlite3.connect(self.path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA secure_delete=ON")          # deleted content is overwritten, not just unlinked
         self.db.executescript(SCHEMA)
         self.db.commit()
         self._migrate_settings()
@@ -69,6 +78,15 @@ class UserData:
     def _all(self, sql, args=()):
         with self.lock:
             return [dict(r) for r in self.db.execute(sql, args).fetchall()]
+
+    def _scrub(self) -> None:
+        """After deleting personal data: copy the zeroed pages into user.db and empty the write-ahead log, which
+        still holds the earlier versions of those pages."""
+        with self.lock:
+            try:
+                self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchall()
+            except sqlite3.Error:
+                pass
 
     # -------------------------------------------------------------- settings
     def get_settings(self) -> dict:
@@ -139,8 +157,11 @@ class UserData:
         self._q("UPDATE conversations SET title=? WHERE id=?", (title, cid))
 
     def delete_conversation(self, cid: str) -> None:
-        self._q("DELETE FROM messages WHERE conversation_id=?", (cid,))
-        self._q("DELETE FROM conversations WHERE id=?", (cid,))
+        with self.lock:
+            self.db.execute("DELETE FROM messages WHERE conversation_id=?", (cid,))
+            self.db.execute("DELETE FROM conversations WHERE id=?", (cid,))
+            self.db.commit()
+        self._scrub()
 
     # -------------------------------------------------------------- memory (opt-in)
     def memory(self, enabled_only: bool = False) -> list[dict]:
@@ -161,6 +182,7 @@ class UserData:
 
     def delete_memory(self, mid: str) -> None:
         self._q("DELETE FROM memory WHERE id=?", (mid,))
+        self._scrub()
 
     # -------------------------------------------------------------- study
     def bookmarks(self) -> list[dict]:
@@ -173,6 +195,7 @@ class UserData:
 
     def delete_bookmark(self, bid: str) -> None:
         self._q("DELETE FROM bookmarks WHERE id=?", (bid,))
+        self._scrub()
 
     def notes(self, pid: str | None = None) -> list[dict]:
         if pid:
@@ -190,6 +213,7 @@ class UserData:
 
     def delete_note(self, nid: str) -> None:
         self._q("DELETE FROM notes WHERE id=?", (nid,))
+        self._scrub()
 
     def journal(self) -> list[dict]:
         return self._all("SELECT * FROM journal ORDER BY updated DESC")
@@ -205,6 +229,7 @@ class UserData:
 
     def delete_journal(self, jid: str) -> None:
         self._q("DELETE FROM journal WHERE id=?", (jid,))
+        self._scrub()
 
     def log_open(self, pid: str, edition_id: str) -> None:
         self._q("INSERT INTO history(pid,edition_id,opened) VALUES(?,?,?)", (pid, edition_id, time.time()))
@@ -216,19 +241,71 @@ class UserData:
     def delete_history(self, pid: str | None = None) -> int:
         """Forget one passage from the reading history (every time it was opened), or all of it."""
         cur = self._q("DELETE FROM history WHERE pid=?", (pid,)) if pid else self._q("DELETE FROM history")
+        self._scrub()
+        return cur.rowcount
+
+    # -------------------------------------------------------------- study paths: steps marked read (nothing else)
+    def study_progress(self, path_id: str | None = None) -> dict[str, list[int]]:
+        rows = (self._all("SELECT path_id, step FROM study_progress WHERE path_id=? ORDER BY step", (path_id,))
+                if path_id else self._all("SELECT path_id, step FROM study_progress ORDER BY path_id, step"))
+        out: dict[str, list[int]] = {}
+        for r in rows:
+            out.setdefault(r["path_id"], []).append(r["step"])
+        return out
+
+    def set_step_read(self, path_id: str, step: int, read: bool = True) -> list[int]:
+        if read:
+            self._q("INSERT INTO study_progress(path_id,step,read_at) VALUES(?,?,?) ON CONFLICT(path_id,step) DO NOTHING",
+                    (path_id, int(step), time.time()))
+        else:
+            self._q("DELETE FROM study_progress WHERE path_id=? AND step=?", (path_id, int(step)))
+        return self.study_progress(path_id).get(path_id, [])
+
+    # -------------------------------------------------------------- paired devices (LAN mode)
+    # Only a hash of each device's cookie token is stored, so reading user.db does not let anyone pose as a device.
+    @staticmethod
+    def _token_hash(token: str) -> str:
+        return hashlib.sha256(str(token).encode()).hexdigest()
+
+    def add_device(self, token: str, label: str = "") -> dict:
+        did, now = _id(), time.time()
+        self._q("INSERT INTO devices(id,token_hash,label,created) VALUES(?,?,?,?)",
+                (did, self._token_hash(token), label, now))
+        return {"id": did, "label": label, "created": now}
+
+    def device_for_token(self, token: str | None) -> dict | None:
+        if not token:
+            return None
+        rows = self._all("SELECT id, label, created FROM devices WHERE token_hash=?", (self._token_hash(token),))
+        return rows[0] if rows else None
+
+    def devices(self) -> list[dict]:
+        return self._all("SELECT id, label, created FROM devices ORDER BY created DESC")
+
+    def delete_devices(self, did: str | None = None) -> int:
+        """Unpair one device, or every device."""
+        cur = self._q("DELETE FROM devices WHERE id=?", (did,)) if did else self._q("DELETE FROM devices")
         return cur.rowcount
 
     # -------------------------------------------------------------- export / erase
     def export_all(self) -> dict:
+        """Everything the person wrote or kept, for them to take away. Secrets (the external API key) are masked."""
         out = {"exported_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "conversations": []}
         for c in self.conversations():
             out["conversations"].append(self.conversation(c["id"]))
-        for t in ("memory", "bookmarks", "notes", "journal", "settings"):
-            out[t] = self._all(f"SELECT * FROM {t}")
+        for t in ("memory", "bookmarks", "notes", "journal", "history", "study_progress"):
+            out[t] = self._all(f"SELECT * FROM {t} ORDER BY rowid")
+        settings = []
+        for r in self._all("SELECT * FROM settings ORDER BY key"):
+            if r["key"] in SECRET_SETTINGS:
+                r["value"] = json.dumps("set" if json.loads(r["value"] or "null") else "")
+            settings.append(r)
+        out["settings"] = settings
         return out
 
     def erase_all(self) -> None:
-        for t in ("messages", "conversations", "memory", "bookmarks", "notes", "journal", "history"):
+        for t in ("messages", "conversations", "memory", "bookmarks", "notes", "journal", "history", "study_progress"):
             self._q(f"DELETE FROM {t}")
         with self.lock:
             self.db.execute("VACUUM")
+        self._scrub()

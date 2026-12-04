@@ -38,7 +38,8 @@ export async function libraryView(ctx) {
   const sub = h('p.page-sub');
   const el = h('div.page',
     h('div.page-head', h('div', h('h1.page-title', 'Library'), sub),
-      h('div.row', h('a.btn.btn-quiet.btn-small', { href: '#/catalog' }, icon('catalog', { size: 18 }), h('span', 'Catalogue')),
+      h('div.row', h('a.btn.btn-quiet.btn-small', { href: '#/paths' }, icon('route', { size: 18 }), h('span', 'Study paths')),
+        h('a.btn.btn-quiet.btn-small', { href: '#/catalog' }, icon('catalog', { size: 18 }), h('span', 'Catalogue')),
         h('a.btn.btn-quiet.btn-small', { href: '#/study' }, icon('book', { size: 18 }), h('span', 'Study')))),
     form, results, browse);
 

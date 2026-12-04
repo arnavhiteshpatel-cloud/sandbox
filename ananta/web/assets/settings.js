@@ -194,7 +194,10 @@ function modelSection(s) {
         'Leave empty to use the recommendation for your Mac. Larger models reply more thoughtfully but more slowly.'),
       s.llm_model ? button('Use the recommended model', async () => { input.value = ''; await save({ llm_model: '' }); }, { cls: 'btn btn-quiet btn-small' }) : null);
   }).catch((e) => box.replaceChildren(h('p.muted', e.message)));
-  return section('model', 'Model', 'Ananta thinks with a language model that runs on your Mac. Nothing you write is sent anywhere.', box);
+  const external = !!(s.external_destination && s.external_consent);
+  return section('model', 'Model', external
+    ? 'An external model is turned on (see External model below), so what you write is sent to it. Turn it off to use the language model on your Mac again.'
+    : 'Ananta thinks with a language model that runs on your Mac. Nothing you write is sent anywhere.', box);
 }
 
 // ------------------------------------------------------------------ iPhone
@@ -202,6 +205,24 @@ const ON_MAC = ['127.0.0.1', 'localhost', '[::1]', '::1'].includes(location.host
 
 function iphoneSection() {
   const box = h('div.form-stack', spinner());
+  let expiryTimer = 0;
+
+  // Paired devices: each has its own cookie; unpairing all of them takes effect at once.
+  function devicesBlock(n) {
+    if (!ON_MAC || !n) return null;
+    return h('div.row.between',
+      h('span.small', `${n} paired device${n === 1 ? '' : 's'} can open Ananta over Wi-Fi.`),
+      button('Unpair all devices', async () => {
+        const ok = await confirmDialog('Unpair every device?', { confirmLabel: 'Unpair all', danger: true,
+          detail: 'Phones and tablets paired with this Mac lose access at once. To use one again, pair it with a new link.' });
+        if (!ok) return;
+        try {
+          const r = await del('/api/devices');
+          toast(r.removed ? `Unpaired ${r.removed} device${r.removed === 1 ? '' : 's'}` : 'No devices were paired');
+        } catch (e) { toast('Could not unpair: ' + e.message); }
+        draw();
+      }, { cls: 'btn btn-danger btn-small', icon: 'trash' }));
+  }
 
   async function draw(force = true) {
     let st;
@@ -215,27 +236,40 @@ function iphoneSection() {
       parts.push(h('p.row.tight', icon('check', { size: 16 }), h('span', 'This device is paired with your Mac.')));
     }
     if (!st.lan) {
-      if (ON_MAC) parts.push(h('p.small.muted', 'Off: Ananta can only be opened on this Mac.'));
-      box.replaceChildren(...parts);
+      if (ON_MAC) parts.push(h('p.small.muted', 'Off: Ananta can only be opened on this Mac.'), devicesBlock(st.paired_devices));
+      box.replaceChildren(...parts.filter(Boolean));
       return;
     }
     if (ON_MAC) {
       const pair = lu ? lu.pair_url : null;
+      const expires = (lu && lu.pair_expires) || st.pair_expires;
+      const mins = expires ? Math.max(0, Math.round((expires * 1000 - Date.now()) / 60000)) : null;
       parts.push(h('p.small.muted', 'Your Mac must be awake and on the same Wi-Fi network as your iPhone.'),
         h('ol.steps',
           lu && lu.ca_url ? h('li', h('strong', 'Trust this Mac (once). '), 'Scan this code with the iPhone camera (it opens in Safari), or type the address into Safari, then install the certificate profile:',
             h('div.pair-qr', h('img', { src: '/api/ca-qr.svg', alt: 'QR code for the certificate address', width: 176, height: 176, onerror: (e) => e.target.parentElement.remove() })),
             h('p.big-url.mono', lu.ca_url),
             'Then go to Settings › General › About › Certificate Trust Settings and turn on “Ananta local CA”.') : null,
-          h('li', h('strong', 'Pair. '), 'Scan this code with the iPhone camera, or open the link on the phone.',
-            pair ? h('div.pair-qr', h('img', { src: '/api/pair-qr.svg', alt: 'QR code for the pairing link', width: 196, height: 196, onerror: (e) => e.target.parentElement.remove() })) : null,
+          h('li', h('strong', 'Pair. '), 'Scan this code with the iPhone camera, or open the link on the phone. Each link pairs one device, once, and stops working after 15 minutes.',
+            pair ? h('div.pair-qr', h('img', { src: `/api/pair-qr.svg?v=${encodeURIComponent(String(expires || Date.now()))}`, alt: 'QR code for the pairing link', width: 196, height: 196, onerror: (e) => e.target.parentElement.remove() })) : null,
             pair ? h('div.row.nowrap', h('input.text-input.mono', { value: pair, readonly: true, 'aria-label': 'Pairing link' }),
               button('Copy', async () => toast((await copyText(pair)) ? 'Link copied' : 'Could not copy'), { cls: 'btn' }))
-              : (st.pair_url_path ? h('p', 'Open ', h('code', st.pair_url_path), ' at this Mac’s local https address.') : null)),
+              : (st.pair_url_path ? h('p', 'Open ', h('code', st.pair_url_path), ' at this Mac’s local https address.') : null),
+            h('div.row.tight',
+              mins !== null ? h('span.small.muted', mins > 0 ? `This link expires in about ${mins} minute${mins === 1 ? '' : 's'}.` : 'This link has expired.') : null,
+              button('Make a new link', async () => {
+                try { await post('/api/pair/new', {}); draw(); } catch (e) { toast('Could not make a new link: ' + e.message); }
+              }, { cls: 'btn btn-quiet btn-small' }))),
           h('li', h('strong', 'Add to Home Screen '), '(Share › Add to Home Screen) for a full-screen Ananta.')),
-        h('p.small.muted', 'Keep the pairing link private: anyone on your Wi-Fi with it could open your Ananta.'));
+        h('p.small.muted', 'Keep the pairing link private until it is used: anyone on your Wi-Fi with it could pair their device.'));
+      // show a fresh link when this one expires
+      if (expires) {
+        clearTimeout(expiryTimer);
+        expiryTimer = setTimeout(() => { if (box.isConnected) draw(); }, Math.max(5000, expires * 1000 - Date.now() + 1000));
+      }
     }
-    box.replaceChildren(...parts);
+    parts.push(devicesBlock(st.paired_devices));
+    box.replaceChildren(...parts.filter(Boolean));
   }
 
   async function setLan(on) {
@@ -284,7 +318,7 @@ function privacySection() {
   }, { cls: 'btn btn-danger', icon: 'trash', attrs: { disabled: true } });
   confirmInput.addEventListener('input', () => { eraseBtn.disabled = confirmInput.value.trim() !== 'ERASE'; });
   return section('privacy', 'Privacy & data', 'Your conversations, memory, notes and journal are stored only on your Mac, in Ananta’s own folder. Nothing is sent over the internet unless you turn on an external model below.',
-    field('Export', h('div', h('a.btn', { href: '/api/export', download: 'ananta-export.json' }, icon('download', { size: 18 }), h('span', 'Export all my data'))), 'A single JSON file with your conversations, memory, bookmarks, notes, journal and settings.'),
+    field('Export', h('div', h('a.btn', { href: '/api/export', download: 'ananta-export.json' }, icon('download', { size: 18 }), h('span', 'Export all my data'))), 'A single JSON file with your conversations, memory, bookmarks, notes, journal, reading history and settings. A saved API key is not included.'),
     field('Erase', h('div.row.nowrap', confirmInput, eraseBtn), 'Type ERASE to enable the button.'));
 }
 
@@ -295,24 +329,47 @@ const externalModel = (cur) => cur.external_model || cur.effective_external_mode
 function externalSection(s) {
   const on = s.llm_provider === 'anthropic' && s.external_consent;
   const wrap = h('div.form-stack');
-  const draw = () => {
+  // the local model (llm_model) was never touched, so there is nothing to restore; a server elsewhere is replaced
+  // by the Ollama on this Mac
+  const useLocal = (label = 'Turn off — use the local model again', resetHost = false) => button(label, async () => {
+    await save({ llm_provider: 'ollama', external_consent: false, ...(resetHost ? { llm_host: 'http://127.0.0.1:11434' } : {}) }, 'Using the model on your Mac');
+    draw();
+  }, { cls: 'btn btn-primary' });
+  const draw = async () => {
     const cur = state.settings;
+    const dest = cur.external_destination;
     const active = cur.llm_provider === 'anthropic' && cur.external_consent;
+    // Where conversations go is decided on the Mac only, never from a paired phone.
+    if (!ON_MAC) {
+      wrap.replaceChildren(
+        dest && cur.external_consent ? h('div.note-card.warn', icon('external', { size: 18 }), h('p', h('strong', 'On. '), `Replies are written by an external model (${dest.host}). Your messages leave your Mac with each reply — including in private sessions.`)) : null,
+        h('p.small.muted', 'The external model can only be turned on or off on the Mac itself, not from a paired device.'));
+      return;
+    }
     if (active) {
       wrap.replaceChildren(
         h('div.note-card.warn', icon('external', { size: 18 }), h('p', h('strong', 'On. '), `Replies are currently written by Anthropic’s ${externalModel(cur)} model. Your messages and the retrieved passages leave your Mac with each reply — including in private sessions.`)),
-        button('Turn off — use the local model again', async () => {
-          // the local model (llm_model) was never touched, so there is nothing to restore
-          await save({ llm_provider: 'ollama', external_consent: false }, 'External model turned off');
-          draw();
-        }, { cls: 'btn btn-primary' }));
+        useLocal());
       return;
     }
+    // Another destination (an OpenAI-compatible server, or Ollama on another computer), set up outside this page.
+    if (dest && dest.provider !== 'anthropic') {
+      wrap.replaceChildren(
+        h('div.note-card.warn', icon('external', { size: 18 }), h('p', h('strong', cur.external_consent ? 'On. ' : 'Paused. '),
+          cur.external_consent ? `Replies are written by the model server at ${dest.host}; your messages are sent there with each reply.`
+            : `Ananta is set to use the model server at ${dest.host}, which is not on this Mac. Nothing is sent there until you agree to it, so Ananta can’t reply.`)),
+        h('div.row', useLocal('Use the model on this Mac', true)));
+      return;
+    }
+    let disc;
+    try { disc = await get('/api/external/disclosure?provider=anthropic'); }
+    catch (e) { wrap.replaceChildren(h('p.muted', 'Could not load what would be sent: ' + e.message)); return; }
     const key = h('input.text-input.mono', { type: 'password', placeholder: cur.external_api_key === 'set' ? 'A key is saved (enter a new one to replace it)' : 'API key', 'aria-label': 'API key', autocomplete: 'off', spellcheck: 'false' });
     const model = h('input.text-input.mono', { value: externalModel(cur), 'aria-label': 'Model name', spellcheck: 'false' });
     const consent = h('input', { type: 'checkbox', id: 'ext-consent' });
     const enable = button('Turn on external model', async () => {
-      const values = { llm_provider: 'anthropic', external_consent: true, external_model: model.value.trim() };
+      // the consent is stored with the disclosure shown here (its digest); the server refuses consent without it
+      const values = { llm_provider: 'anthropic', external_consent: true, external_disclosure: disc.digest, external_model: model.value.trim() };
       if (key.value.trim()) values.external_api_key = key.value.trim();
       await save(values, 'External model turned on');
       draw();
@@ -320,12 +377,10 @@ function externalSection(s) {
     const sync = () => { enable.disabled = !(consent.checked && (key.value.trim() || cur.external_api_key === 'set')); };
     key.addEventListener('input', sync); consent.addEventListener('change', sync);
     wrap.replaceChildren(
-      h('div.disclosure',
-        h('p', h('strong', 'What would be sent. '), 'Each time you send a message: the conversation so far (up to the last ten exchanges), Ananta’s private summary of your situation, the scripture passages retrieved from your library, your tradition if set, and your remembered items if memory is on.'),
-        h('p', h('strong', 'To whom. '), 'Anthropic (the Claude models), over the internet, using your own API key. Their data and retention policies apply, not Ananta’s.'),
-        h('p', h('strong', 'Cost. '), 'Anthropic bills your account for every reply; “Deeper reflection” uses several requests per reply.'),
-        h('p', h('strong', 'Privacy. '), 'Private sessions are sent too while this is on. Your library, journal, notes and bookmarks are never sent.')),
-      field('API key', key, 'Stored only in Ananta’s settings on your Mac.'),
+      cur.llm_provider === 'anthropic' ? h('div.note-card.warn', icon('info', { size: 18 }), h('p', h('strong', 'Paused. '), 'The external model is selected, but nothing is sent until you agree to what is described below. Until then Ananta can’t reply.')) : null,
+      cur.llm_provider === 'anthropic' ? h('div.row', useLocal('Use the model on this Mac instead')) : null,
+      h('div.disclosure', (disc.items || []).map((it) => h('p', h('strong', it.title + ' '), it.text))),
+      field('API key', key, 'Stored only in Ananta’s settings on your Mac. It is never included in an export.'),
       field('Model', model),
       h('label.check-row', consent, h('span', 'I understand what will be sent and to whom, and I agree.')),
       h('div.row', enable));

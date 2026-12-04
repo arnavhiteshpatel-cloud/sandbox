@@ -10,6 +10,7 @@ export const state = {
   voiceAt: 0,
   pending: null,       // {text, via, depth} message to send when a conversation view opens
   prefill: null,       // text to place in the next composer
+  journalPrefill: null, // {title, text} for a new journal entry (a study path's reflection question)
 };
 
 export function onSettings(fn) { listeners.add(fn); return () => listeners.delete(fn); }

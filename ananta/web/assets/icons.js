@@ -46,6 +46,7 @@ const P = {
   phone: '<rect x="7" y="3.5" width="10" height="17" rx="2.2"/><path d="M11 17.5h2"/>',
   catalog: '<path d="M5 5.5h14"/><path d="M5 10h14"/><path d="M5 14.5h9"/><path d="M5 19h6"/>',
   history: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/><path d="M12 8v4.2l2.8 1.8"/>',
+  route: '<circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="6" r="2"/><path d="M8.5 18h6.5a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
 };
 
 /** Returns a fresh <svg> element for the named icon. */

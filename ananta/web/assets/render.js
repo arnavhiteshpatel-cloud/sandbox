@@ -14,10 +14,15 @@ function inline(s) {
   out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(^|[\s(])\*(?!\s)([^*]+?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
   out = out.replace(/(^|[\s(])_(?!\s)([^_]+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+  out = out.replace(/\s?\((wording not found in the sources)\)/g,
+    ' <span class="annot warn" title="These words were presented as a quotation, but they are not in the cited source, so the quotation marks and the citation were removed.">($1)</span>');
+  // replies saved before December 2026 marked unverified quotations this way
   out = out.replace(/\s?\((paraphrase)\)/g,
     ' <span class="annot" title="This quotation could not be verified word for word in the sources, so it is shown as a paraphrase.">(paraphrase)</span>');
   out = out.replace(/\s?\((this reference could not be verified in the library)\)/g,
     ' <span class="annot warn" title="Ananta checked this reference against the library and could not find it.">($1)</span>');
+  out = out.replace(/\s?\((not verified: this work is not in the library)\)/g,
+    ' <span class="annot warn" title="This work is not in your library, so Ananta could not check the reference.">($1)</span>');
   // citation markers → chips; runs of adjacent markers sit together
   out = out.replace(/\s*((?:\[(?:N|C|D)?\d{1,2}\])+)/g, (all, run) => {
     const chips = [...run.matchAll(MARKER)].map((m) => {
@@ -71,7 +76,21 @@ export function lookup(ref, data) {
 }
 
 // ------------------------------------------------------------------ source card
-export function sourceCard(item, { onAsk = null, onClose = null, compact = false } = {}) {
+/** Route suffix that keeps reading opened from a private conversation out of the reading history. */
+export const privateQuery = (isPrivate, sep = '?') => (isPrivate ? `${sep}private=1` : '');
+
+// Who speaks the verse. Only the verse itself (`speakers`) is labelled as speech; a commentary card carries the
+// verse's speakers as `verse_speakers`, and its words are the commentator's.
+function speakerLine(item) {
+  const names = (list) => list.map((sp) => sp.name + (sp.addressee ? `, addressing ${sp.addressee}` : '')).join('; ');
+  if (item.speakers && item.speakers.length) return h('p.source-speaker', `Spoken by ${names(item.speakers)}`);
+  if (item.verse_speakers && item.verse_speakers.length) {
+    return h('p.source-speaker', `Commentary on words of ${item.verse_speakers.map((sp) => sp.name).join('; ')} — the commentator’s words, not theirs`);
+  }
+  return null;
+}
+
+export function sourceCard(item, { onAsk = null, onClose = null, compact = false, isPrivate = false } = {}) {
   if (item._note) return noteCard(item, { onAsk, onClose });
   const k = kindInfo(item.kind);
   const pid = (item.pids || [])[0];
@@ -95,6 +114,7 @@ export function sourceCard(item, { onAsk = null, onClose = null, compact = false
       onClose ? iconButton('close', 'Close source', onClose, { cls: 'source-close' }) : null),
     h('h3.source-label.serif', item.label || item.work_title || 'Source'),
     h('p.source-edition', [item.edition_title, item.author && !(item.edition_title || '').includes(item.author) ? item.author : null].filter(Boolean).join(' · ')),
+    speakerLine(item),
     text,
     longText ? moreButton(folded) : null,
     item.translit && !item.original_text ? h('div.source-translit', scriptText(item.translit, 'sa', { cls: 'iast' })) : null,
@@ -103,8 +123,8 @@ export function sourceCard(item, { onAsk = null, onClose = null, compact = false
     item.mentioned_only ? h('p.small.muted', 'This passage was referred to in the reply and attached so you can check it.') : null,
     h('p.source-rights', h('span.rights-tag', r.short), ' ', item.attribution || ''),
     compact ? null : h('div.source-actions',
-      pid ? button('Read in context', () => go(`/read/${encodeURIComponent(item.edition_id)}?pid=${encodeURIComponent(pid)}`), { cls: 'btn btn-small', icon: 'book' }) : null,
-      pid ? button('Compare translations', () => go(`/passage/${encodeURIComponent(pid)}`), { cls: 'btn btn-small', icon: 'columns' }) : null,
+      pid ? button('Read in context', () => go(`/read/${encodeURIComponent(item.edition_id)}?pid=${encodeURIComponent(pid)}${privateQuery(isPrivate, '&')}`), { cls: 'btn btn-small', icon: 'book' }) : null,
+      pid ? button('Compare translations', () => go(`/passage/${encodeURIComponent(pid)}${privateQuery(isPrivate)}`), { cls: 'btn btn-small', icon: 'columns' }) : null,
       pid ? saveButton(pid, item.label) : null,
       onAsk ? button('Ask about this', () => onAsk(`About ${item.label}${item.text ? ` (“${item.text.slice(0, 140).trim()}${item.text.length > 140 ? '…' : ''}”)` : ''}: `), { cls: 'btn btn-small', icon: 'chat' }) : null));
   return card;
@@ -163,7 +183,8 @@ function saveButton(pid, label) {
  * Makes citation chips inside `root` open their source: inline beneath the paragraph on wide screens,
  * as a bottom sheet on phones. `getData()` returns {citations, notes} (it may change while streaming).
  */
-export function wireCitations(root, getData, { onAsk = null } = {}) {
+export function wireCitations(root, getData, { onAsk = null, isPrivate = false } = {}) {
+  const priv = () => !!(typeof isPrivate === 'function' ? isPrivate() : isPrivate);
   let open = null;   // {ref, card, chip, closer}
   function closeInline() {
     if (!open) return;
@@ -183,7 +204,7 @@ export function wireCitations(root, getData, { onAsk = null } = {}) {
     const item = lookup(ref, getData());
     if (!item) { toast('This source is not available yet.'); return; }
     if (isNarrow()) {
-      const s = openSheet(sourceCard(item, { onAsk: onAsk && ((t) => { s.close(); onAsk(t); }) }), { label: `Source ${ref}` });
+      const s = openSheet(sourceCard(item, { onAsk: onAsk && ((t) => { s.close(); onAsk(t); }), isPrivate: priv() }), { label: `Source ${ref}` });
       return;
     }
     const sameChip = open && open.chip === chip;
@@ -193,7 +214,7 @@ export function wireCitations(root, getData, { onAsk = null } = {}) {
     let anchor = chip;
     while (anchor.parentElement && !anchor.parentElement.matches('.reply-text, .sources-items, .inline-host')) anchor = anchor.parentElement;
     const closer = () => closeInline();
-    const card = sourceCard(item, { onAsk, onClose: closer });
+    const card = sourceCard(item, { onAsk, onClose: closer, isPrivate: priv() });
     card.classList.add('inline-card');
     anchor.after(card);
     chip.setAttribute('aria-expanded', 'true');
@@ -241,14 +262,24 @@ export function verificationLines(v) {
   let headline;
   if (!q) headline = 'There were no direct quotations to check.';
   else if (!u) headline = `${q} ${plural(q, 'quotation', 'quotations')} checked against the texts — ${plural(q, 'it matches', 'all match')} the sources word for word.`;
-  else headline = `${q} ${plural(q, 'quotation', 'quotations')} checked against the texts; ${u} changed to a paraphrase because ${plural(u, 'it', 'they')} could not be verified word for word.`;
-  const removed = (v.markers_removed || []).length;
+  else headline = `${q} ${plural(q, 'quotation', 'quotations')} checked against the texts; ${u} ${plural(u, 'was', 'were')} not found in the cited source, so ${plural(u, 'it is', 'they are')} no longer shown as ${plural(u, 'a quotation', 'quotations')}.`;
+  const repointed = v.quotes_repointed || [];
+  if (repointed.length) {
+    lines.push(`${repointed.length} ${plural(repointed.length, 'quotation was', 'quotations were')} credited to the wrong source; the citation now points to the passage that contains the words (${repointed.map((r) => `[${(r.from || []).join(', ')}] → [${r.to}]`).join('; ')}).`);
+  }
+  const removedAll = v.markers_removed || [];
+  const removedForQuote = removedAll.filter((m) => /quotation not in that source/.test(String(m))).length;
+  const removed = removedAll.length - removedForQuote;
   if (removed) lines.push(`${removed} citation ${plural(removed, 'marker was', 'markers were')} removed because ${plural(removed, 'it', 'they')} pointed to no source.`);
+  if (removedForQuote) lines.push(`${removedForQuote} citation ${plural(removedForQuote, 'marker was', 'markers were')} removed with the unverified ${plural(removedForQuote, 'quotation', 'quotations')}.`);
   const nf = (v.refs_not_found || []).length;
   if (nf) lines.push(`${nf} scripture ${plural(nf, 'reference', 'references')} could not be found in the library and ${plural(nf, 'is', 'are')} flagged in the text: ${(v.refs_not_found || []).join(', ')}.`);
+  const unchecked = v.refs_unchecked || [];
+  if (unchecked.length) lines.push(`${unchecked.length} ${plural(unchecked.length, 'reference names a work', 'references name works')} that ${plural(unchecked.length, 'is', 'are')} not in your library, so ${plural(unchecked.length, 'it', 'they')} could not be checked and ${plural(unchecked.length, 'is', 'are')} marked “not verified” in the text: ${unchecked.join(', ')}.`);
   const att = (v.refs_attached || []).length;
   if (att) lines.push(`${att} ${plural(att, 'reference', 'references')} mentioned in the reply ${plural(att, 'was', 'were')} attached as ${plural(att, 'a source', 'sources')} so you can read ${plural(att, 'it', 'them')}.`);
-  if (v.refs_checked && !nf) lines.push(`${v.refs_checked} written ${plural(v.refs_checked, 'reference', 'references')} to scripture checked — found in the library.`);
+  const found = (v.refs_checked || 0) - nf - unchecked.length;
+  if (found > 0 && !nf && !unchecked.length) lines.push(`${found} written ${plural(found, 'reference', 'references')} to scripture checked — found in the library.`);
   const used = (v.used || []).length;
   if (used) lines.push(`Every citation number in the reply points to a passage you can open (${used} cited).`);
   return { headline, lines, unverified: v.quotes_unverified || [] };
@@ -259,7 +290,7 @@ export function verificationPanel(v, { draftChanged = false } = {}) {
   return h('div.verify-panel',
     h('p.verify-head', icon('shield', { size: 18 }), h('span', headline)),
     lines.length ? h('ul.verify-lines', lines.map((l) => h('li', l))) : null,
-    unverified.length ? h('div.verify-unverified', h('p.caps', 'Shown as paraphrase'), unverified.map((q) => h('p.serif.small', `“${q}”`))) : null,
+    unverified.length ? h('div.verify-unverified', h('p.caps', 'Not found in the cited source'), unverified.map((q) => h('p.serif.small', `“${q}”`))) : null,
     draftChanged ? h('p.small.muted', 'The text you saw while it was being written was adjusted by these checks.') : null,
     h('p.small.muted', 'Checks are automatic and literal: they confirm wording and references against your library — not interpretation. Read the sources and trust your own understanding.'));
 }
@@ -283,8 +314,11 @@ function telLinks(contact) {
   return frag;
 }
 
-/** A calm, clearly visible card with helplines (resources come from the server's safety event). */
-export function crisisCard(resources) {
+/**
+ * A calm, clearly visible card with helplines (resources come from the server: the safety event, the final reply,
+ * or a saved reply). `crisis` false = abuse or violence rather than thoughts of suicide or self-harm.
+ */
+export function crisisCard(resources, { crisis = true } = {}) {
   const regions = (resources || []).filter((r) => r && r.items && r.items.length);
   if (!regions.length) return null;
   const list = h('div.care-list');
@@ -295,8 +329,10 @@ export function crisisCard(resources) {
   const tabs = h('div.care-tabs', { role: 'group', 'aria-label': 'Region' },
     regions.map((r, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => show(i) }, r.label)));
   const card = h('section.care-card', { 'aria-label': 'Support is available' },
-    h('h2.care-title.serif', 'You don’t have to carry this alone'),
-    h('p', 'If you are thinking about ending your life, might hurt yourself, or are in danger, please reach out to someone now. You can call or text — you don’t need the right words.'),
+    h('h2.care-title.serif', crisis ? 'You don’t have to carry this alone' : 'You don’t have to face this alone'),
+    h('p', crisis
+      ? 'If you are thinking about ending your life, might hurt yourself, or are in danger, please reach out to someone now. You can call or text — you don’t need the right words.'
+      : 'If someone is hurting you, or you are not safe where you are, these helplines can listen and help you think about what to do next. If you are in danger right now, call emergency services.'),
     regions.length > 1 ? tabs : null,
     list);
   show(0);

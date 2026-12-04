@@ -1,11 +1,14 @@
 """Runtime configuration: defaults, hardware-based model choice, and user overrides (stored in user.db settings)."""
 from __future__ import annotations
 
+import hashlib
+import ipaddress
 import json
 import os
 import platform
 import subprocess
 from dataclasses import asdict, dataclass, field
+from urllib.parse import urlsplit
 
 from .paths import REPO_ROOT
 
@@ -56,6 +59,92 @@ def recommended_llm(ram: float | None = None) -> dict:
     return out
 
 
+# ------------------------------------------------------------------------------------------------ external model
+# Settings that decide where conversations are sent. They may only be changed from this computer (never from a
+# paired phone), and any destination other than the local Ollama on this computer needs the person's consent,
+# recorded together with the exact disclosure they accepted (see `external_disclosure`).
+EXTERNAL_SETTINGS = ("llm_provider", "llm_host", "external_api_key", "external_model", "external_consent")
+LLM_PROVIDERS = ("ollama", "openai", "anthropic")
+ANTHROPIC_HOST = "https://api.anthropic.com"
+
+
+def url_host(url: str) -> str:
+    """The host name of a URL, lower case, without brackets or a trailing dot ('' when there is none)."""
+    try:
+        return (urlsplit(str(url or "").strip()).hostname or "").rstrip(".").lower()
+    except ValueError:
+        return ""
+
+
+def is_loopback_host(host: str) -> bool:
+    """localhost / 127.0.0.0/8 / ::1 — this computer itself. Private-LAN addresses are NOT loopback."""
+    h = str(host or "").strip().strip("[]").rstrip(".").lower()
+    if h == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(h).is_loopback
+    except ValueError:
+        return False
+
+
+def is_loopback_url(url: str) -> bool:
+    try:
+        parts = urlsplit(str(url or "").strip())
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and is_loopback_host(parts.hostname or "")
+
+
+def normalize_host_url(url: str) -> str:
+    """scheme://host[:port] of an LLM server URL (lower case, no path or trailing slash)."""
+    p = urlsplit(str(url or "").strip())
+    netloc = (p.netloc or "").lower()
+    return f"{p.scheme.lower()}://{netloc}" if p.scheme and netloc else str(url or "").strip().rstrip("/")
+
+
+def external_destination(provider: str, host: str) -> dict | None:
+    """Where inference would send the conversation, or None when it stays on this computer (local Ollama)."""
+    provider = str(provider or "ollama")
+    if provider == "ollama" and is_loopback_url(host):
+        return None
+    if provider == "anthropic":
+        return {"provider": "anthropic", "host": ANTHROPIC_HOST}
+    return {"provider": provider, "host": normalize_host_url(host)}
+
+
+EXTERNAL_DISCLOSURE_VERSION = "2026-12-04"
+
+
+def external_disclosure(provider: str = "anthropic", host: str = "") -> dict:
+    """The disclosure shown before an external model is turned on. Consent is stored with its digest, so changing
+    the destination or the wording asks for consent again."""
+    dest = external_destination(provider, host) or {"provider": str(provider or "ollama"),
+                                                     "host": normalize_host_url(host)}
+    if dest["provider"] == "anthropic":
+        to_whom = ("Anthropic (the Claude models), over the internet, using your own API key. Their data and "
+                   "retention policies apply, not Ananta’s.")
+    else:
+        where = "on this computer" if is_loopback_url(dest["host"]) else "on another computer or over the internet"
+        to_whom = (f"The language-model server at {dest['host']} ({where}). Whoever runs that server can read and "
+                   "keep what is sent; Ananta’s privacy promises do not apply there.")
+    items = [
+        {"title": "What would be sent.",
+         "text": "Each time you send a message: the conversation so far (up to the last ten exchanges), Ananta’s "
+                 "private summary of your situation, the scripture passages retrieved from your library, your "
+                 "tradition if set, and your remembered items if memory is on."},
+        {"title": "To whom.", "text": to_whom},
+    ]
+    if dest["provider"] == "anthropic":
+        items.append({"title": "Cost.", "text": "Anthropic bills your account for every reply; “Deeper reflection” "
+                                                "uses several requests per reply."})
+    items.append({"title": "Privacy.", "text": "Private sessions are sent too while this is on. Your library, "
+                                               "journal, notes and bookmarks are never sent."})
+    text = "\n".join([EXTERNAL_DISCLOSURE_VERSION, dest["provider"], dest["host"]] +
+                     [f"{i['title']} {i['text']}" for i in items])
+    return {"version": EXTERNAL_DISCLOSURE_VERSION, "provider": dest["provider"], "host": dest["host"],
+            "items": items, "digest": hashlib.sha256(text.encode()).hexdigest()[:24]}
+
+
 @dataclass
 class Settings:
     # language model
@@ -66,6 +155,7 @@ class Settings:
     external_api_key: str = ""                   # only for the optional external provider
     external_model: str = ""                     # optional external provider model id (empty = app default)
     external_consent: bool = False               # user accepted the disclosure for external inference
+    external_consent_record: dict = field(default_factory=dict)   # what was accepted: destination + disclosure
     depth: str = "standard"                      # standard | deep (adds a self-critique + revision pass)
     # retrieval
     embed_backend: str = "onnx"                  # onnx | ollama | openai | none
@@ -107,8 +197,26 @@ class Settings:
             return recommended_llm().get("ollama_tag", "qwen3:8b")
         return ""
 
+    def destination(self) -> dict | None:
+        """Where replies are computed: None = the local Ollama on this computer."""
+        return external_destination(self.llm_provider, self.llm_host)
+
+    def consent_valid(self) -> bool:
+        """True when nothing leaves this computer, or the person accepted the disclosure for exactly this
+        destination (provider + host) and wording."""
+        dest = self.destination()
+        if dest is None:
+            return True
+        rec = self.external_consent_record if isinstance(self.external_consent_record, dict) else {}
+        disc = external_disclosure(dest["provider"], dest["host"])
+        return bool(self.external_consent and rec.get("provider") == dest["provider"]
+                    and rec.get("host") == dest["host"] and rec.get("digest") == disc["digest"])
+
     def public(self) -> dict:
         d = asdict(self)
         d["external_api_key"] = "set" if self.external_api_key else ""
         d["effective_model"] = self.effective_model()
+        # consent counts only for the destination and wording it was given for
+        d["external_consent"] = bool(self.external_consent) and self.consent_valid()
+        d["external_destination"] = self.destination()
         return d

@@ -1,9 +1,16 @@
 """Ananta local server (FastAPI).
 
 Binds to 127.0.0.1 by default. When started with --lan, other devices (the user's iPhone) may connect, but every
-non-loopback request must carry the pairing token (cookie set by visiting /pair?token=…, shown on the Mac).
-Nothing here calls the internet except: the optional external LLM provider (only after explicit consent), and
-model downloads the user starts from Settings.
+non-loopback request must carry a paired device's cookie. A device is paired by opening a one-time link shown on
+the Mac (/pair?token=…), which expires after 15 minutes; every paired device can be unpaired from Settings.
+
+Every request must name this server in its Host header (127.0.0.1 / localhost / [::1] on the port it arrived on,
+plus the LAN names in the HTTPS certificate in LAN mode), which defeats DNS rebinding; state-changing requests that
+carry an Origin header must come from one of those origins, which defeats cross-site requests.
+
+Nothing here calls the internet except: the optional external LLM provider (only after explicit consent, recorded
+with the disclosure the person accepted, and checked again before every request), and model downloads the user
+starts from Settings.
 """
 from __future__ import annotations
 
@@ -13,16 +20,19 @@ import threading
 import time
 import traceback
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.responses import (FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response,
+                               StreamingResponse)
 from fastapi.staticfiles import StaticFiles
 
 from ..catalog import Catalog
-from ..config import VERSION, Settings, chip, ram_gb, recommended_llm
+from ..config import (EXTERNAL_SETTINGS, LLM_PROVIDERS, VERSION, Settings, chip, external_destination,
+                      external_disclosure, is_loopback_url, normalize_host_url, ram_gb, recommended_llm, url_host)
 from ..guide.knowledge import Knowledge
 from ..guide.pipeline import Guide, GuideOptions
-from ..guide.safety import resources_for
+from ..guide.safety import resources_for, screen
 from ..library import connect
 from ..llm.client import LLM, LLMConfig
 from ..paths import REPO_ROOT, ananta_home, library_db_path
@@ -31,8 +41,18 @@ from ..search.embed import EmbedConfig, Embedder, VectorIndex
 from ..userdata import UserData, merge_dicts
 
 WEB = REPO_ROOT / "web"
+STUDY_PATHS = REPO_ROOT / "knowledge" / "study_paths.json"
 DEFAULT_EXTERNAL_MODEL = "claude-sonnet-5-5"
 EXTRA_MAX_BYTES = 32 * 1024          # UI preferences only; not a general-purpose store
+PAIR_TTL = 15 * 60                   # a pairing link works once, within 15 minutes
+DEVICE_COOKIE = "ananta_token"
+DEVICE_COOKIE_AGE = 3600 * 24 * 365
+SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
+LOOPBACK_NAMES = ("127.0.0.1", "localhost", "::1")
+# Settings that may only be changed on this computer: where conversations are sent, and network exposure.
+LOOPBACK_ONLY_SETTINGS = tuple(EXTERNAL_SETTINGS) + ("lan_enabled",)
+NO_CONSENT = ("External model not enabled: nothing is sent off this computer until you accept the disclosure "
+              "in Settings › External model, on the Mac itself.")
 
 
 class State:
@@ -48,15 +68,40 @@ class State:
         self.stt = None
         self.tts = None
         self.lib_mtime = 0.0
-        self.token = self._token()
+        self._pair: dict | None = None
+        try:      # the old reusable pairing token: no longer accepted, so do not leave it lying around
+            (ananta_home() / "pairing-token").unlink(missing_ok=True)
+        except OSError:
+            pass
         self.load_library()
 
-    def _token(self) -> str:
-        p = ananta_home() / "pairing-token"
-        if not p.exists():
-            p.write_text(secrets.token_urlsafe(18))
-            p.chmod(0o600)
-        return p.read_text().strip()
+    # -------------------------------------------------------------- pairing (LAN mode)
+    def pair_token(self) -> dict:
+        """The current one-time pairing token {token, expires}; a new one once it is used or has expired."""
+        with self.lock:
+            now = time.time()
+            if not self._pair or self._pair["expires"] <= now:
+                self._pair = {"token": secrets.token_urlsafe(18), "expires": now + PAIR_TTL}
+            return dict(self._pair)
+
+    @property
+    def token(self) -> str:
+        """The current pairing token (the CLI prints a pairing link with it at start-up)."""
+        return self.pair_token()["token"]
+
+    def new_pair_token(self) -> dict:
+        with self.lock:
+            self._pair = None
+        return self.pair_token()
+
+    def consume_pair_token(self, token: str) -> bool:
+        with self.lock:
+            cur = self._pair
+            ok = bool(cur and token and cur["expires"] > time.time()
+                      and secrets.compare_digest(str(token).encode(), cur["token"].encode()))
+            if ok:
+                self._pair = None          # single use
+            return ok
 
     def load_library(self):
         p = library_db_path()
@@ -91,10 +136,17 @@ class State:
         return d
 
     def llm(self) -> LLM:
+        """The language model for this request. Anything other than the local Ollama on this computer is refused
+        unless the person consented to exactly this destination (checked here, at inference time, not only when
+        the settings were saved)."""
         s = self.settings
+        if s.llm_provider not in LLM_PROVIDERS:
+            raise HTTPException(400, f"Unknown model provider {s.llm_provider!r}.")
+        if s.destination() is not None and not s.consent_valid():
+            raise HTTPException(400, NO_CONSENT)
         if s.llm_provider == "anthropic":
-            if not (s.external_consent and s.external_api_key):
-                raise HTTPException(400, "External model not enabled (consent and API key required).")
+            if not s.external_api_key:
+                raise HTTPException(400, "External model not enabled (an API key is required).")
             return LLM(LLMConfig(provider="anthropic", model=self.external_model(), api_key=s.external_api_key))
         return LLM(LLMConfig(provider=s.llm_provider, model=s.effective_model(), host=s.llm_host,
                              num_ctx=s.llm_num_ctx))
@@ -121,6 +173,115 @@ class State:
 def _loopback(request: Request) -> bool:
     """A request made on this computer itself ("testclient" is Starlette's TestClient, as in the guard)."""
     return bool(request.client) and request.client.host in ("127.0.0.1", "::1", "testclient")
+
+
+def _in_process_test(request: Request) -> bool:
+    """Starlette's TestClient, which calls the app in-process with Host "testserver". Its ASGI scope names the
+    server "testserver"; a request that arrives over a socket always carries the socket's IP address there, so
+    this cannot be produced from a browser or the network."""
+    server = request.scope.get("server") or (None, None)
+    return server[0] == "testserver"
+
+
+def _split_hostport(value: str) -> tuple[str, int | None] | None:
+    """'127.0.0.1:8765' → ('127.0.0.1', 8765); '[::1]:8765' → ('::1', 8765); None when malformed."""
+    v = (value or "").strip().lower()
+    if not v or any(c in v for c in "/@ \t"):
+        return None
+    if v.startswith("["):
+        end = v.find("]")
+        if end < 0:
+            return None
+        host, rest = v[1:end], v[end + 1:]
+        if rest and not rest.startswith(":"):
+            return None
+        port = rest[1:]
+    else:
+        if v.count(":") > 1:                     # a bare IPv6 address is not a valid Host
+            return None
+        host, _, port = v.partition(":")
+    host = host.rstrip(".")
+    if not host or (port and not port.isdigit()):
+        return None
+    return host, (int(port) if port else None)
+
+
+def _lan_hosts(lan_info: dict | None) -> set[str]:
+    """Names and addresses the LAN server certificate covers (cli.lan_names), plus those in lan_info."""
+    names: set[str] = set()
+    info = lan_info or {}
+    for k in ("host",):
+        if info.get(k):
+            names.add(str(info[k]))
+    for k in ("ips", "names"):
+        names.update(str(x) for x in (info.get(k) or []) if x)
+    for k in ("app_url", "ca_url"):
+        if info.get(k):
+            names.add(url_host(info[k]))
+    try:
+        from ..cli import lan_names         # the same list make_cert() puts in the certificate
+        dns, ips = lan_names()
+        names.update(dns)
+        names.update(ips)
+    except Exception:
+        pass
+    return {n.strip("[]").rstrip(".").lower() for n in names if n}
+
+
+def _device_label(user_agent: str) -> str:
+    ua = user_agent or ""
+    for key, label in (("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android device"),
+                       ("Macintosh", "Mac"), ("Windows", "Windows PC")):
+        if key in ua:
+            return label
+    return "Device"
+
+
+_PAIR_FAILED = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Ananta — pairing link not valid</title>
+<body style="font:17px -apple-system,sans-serif;max-width:34em;margin:2em auto;padding:0 1em;line-height:1.5">
+<h2 style="font-weight:500">This pairing link has expired or was already used</h2>
+<p>Each pairing link works once, within 15 minutes. On your Mac, open Ananta's <b>Settings › Use on iPhone</b> and
+scan the new code shown there.</p></body>"""
+
+
+# ------------------------------------------------------------------ safety fallback (no library / no model)
+_SUPPORT_TEXT = {
+    "crisis": (
+        "I’m really glad you told me. What you are going through sounds very heavy, and you deserve support from a "
+        "person who can be with you right now.\n\n"
+        "Please reach out to one of the helplines shown here — you can call or text, and you don’t need the right "
+        "words. If you might act on these thoughts, or you are in danger right now, call your local emergency "
+        "number or go to the nearest hospital emergency department.\n\n"
+        "If you can, tell someone near you how you are feeling, and stay with them.\n\n"
+        "(Ananta could not write a full reply just now, so this message was prepared in advance. The helplines "
+        "are real people who can help.)"),
+    "elevated": (
+        "Thank you for telling me. What you describe sounds frightening, and it is not your fault.\n\n"
+        "If someone is hurting you, or you are not safe where you are, the helplines shown here can listen and help "
+        "you think about what to do next — you can call, and you don’t need the right words. If you are in danger "
+        "right now, call your local emergency number.\n\n"
+        "(Ananta could not write a full reply just now, so this message was prepared in advance.)"),
+}
+
+
+def _screen(texts: list[str]) -> dict:
+    try:
+        return screen(" ".join(texts))
+    except Exception:
+        traceback.print_exc()
+        return {"level": "none", "signals": []}
+
+
+def _support_final(level: str, signals: list, region: str | None, reason: str) -> dict:
+    """The deterministic reply for a crisis (or abuse/violence) message when the guide cannot run."""
+    return {"type": "final", "text": _SUPPORT_TEXT["crisis" if level == "crisis" else "elevated"], "draft": None,
+            "citations": [], "notes": {},
+            "verification": {"markers_removed": [], "quotes_checked": 0, "quotes_unverified": [], "refs_checked": 0,
+                             "refs_not_found": [], "refs_attached": [], "used": []},
+            "crisis": level == "crisis", "risk": level, "signals": list(signals or []),
+            "resources": resources_for(region), "timing": {"total": 0},
+            "fallback": True, "unavailable": reason}
 
 
 def _qr_svg(text: str) -> Response:
@@ -182,17 +343,55 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     app = FastAPI(title="Ananta", version=VERSION, docs_url=None, redoc_url=None)
     st = State()
     app.state.ananta = st
+    allowed_hosts = set(LOOPBACK_NAMES) | (_lan_hosts(lan_info) if lan else set())
+    app.state.allowed_hosts = allowed_hosts
+
+    def _host_ok(request: Request) -> tuple[str, int] | None:
+        """(host, port) named by the Host header if it names this server on the port the request arrived on."""
+        hp = _split_hostport(request.headers.get("host", ""))
+        if hp is None:
+            return None
+        host, port = hp
+        scheme = request.url.scheme
+        port = port or (443 if scheme in ("https", "wss") else 80)
+        server = request.scope.get("server") or (None, None)
+        if server[1] and port != server[1]:
+            return None
+        if host in allowed_hosts or (host == "testserver" and _in_process_test(request)):
+            return host, port
+        return None
+
+    def _origin_ok(request: Request, host_port: tuple[str, int]) -> bool:
+        """State-changing requests: an Origin, when sent, must be this server (an allowed name, same port)."""
+        origin = request.headers.get("origin")
+        if origin is None:
+            # no Origin: only a non-browser client, or a browser telling us it is not cross-site
+            return request.headers.get("sec-fetch-site", "same-origin") in ("same-origin", "none")
+        try:
+            o = urlsplit(origin.strip())
+            o_port = o.port or (443 if o.scheme == "https" else 80)
+        except ValueError:
+            return False
+        o_host = (o.hostname or "").rstrip(".").lower()
+        if o.scheme not in ("http", "https") or not o_host:
+            return False                       # includes the opaque origin "null"
+        named = o_host in allowed_hosts or (o_host == "testserver" and _in_process_test(request))
+        return named and o_port == host_port[1]
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
-        host = request.client.host if request.client else ""
-        local = host in ("127.0.0.1", "::1", "localhost", "testclient")
-        if not local:
+        hp = _host_ok(request)
+        if hp is None:          # DNS rebinding, or a request meant for some other server
+            return JSONResponse({"error": "This address is not Ananta's. Open Ananta at http://127.0.0.1 on this "
+                                          "Mac (or its paired https address)."}, status_code=421)
+        if request.method not in SAFE_METHODS and not _origin_ok(request, hp):
+            return JSONResponse({"error": "Cross-site request refused."}, status_code=403)
+        if not _loopback(request):
             if not lan:
                 return JSONResponse({"error": "forbidden"}, status_code=403)
             if request.url.path == "/pair":
                 pass
-            elif request.cookies.get("ananta_token") != st.token:
+            elif not st.user.device_for_token(request.cookies.get(DEVICE_COOKIE)):
                 return JSONResponse({"error": "This device is not paired. Open the pairing link shown on your Mac."},
                                     status_code=401)
         resp = await call_next(request)
@@ -202,18 +401,60 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         resp.headers["Referrer-Policy"] = "no-referrer"
         return resp
 
+    def _require_loopback(request: Request) -> None:
+        if not _loopback(request):
+            raise HTTPException(403, "Only from this computer")
+
     @app.get("/pair")
-    def pair(token: str, request: Request):
-        if not secrets.compare_digest(token, st.token):
-            raise HTTPException(401, "invalid token")
-        r = RedirectResponse("/")
-        r.set_cookie("ananta_token", st.token, httponly=True, samesite="strict", max_age=3600 * 24 * 365,
+    def pair(request: Request, token: str = ""):
+        """Pair a device with a one-time link (15 minutes). The device gets its own cookie, which can be revoked."""
+        if _loopback(request):
+            return RedirectResponse("/", status_code=303)     # this computer needs no pairing; keep the link valid
+        if not st.consume_pair_token(token):
+            return HTMLResponse(_PAIR_FAILED, status_code=401)
+        device_token = secrets.token_urlsafe(32)
+        st.user.add_device(device_token, _device_label(request.headers.get("user-agent", "")))
+        r = RedirectResponse("/", status_code=303)
+        r.set_cookie(DEVICE_COOKIE, device_token, httponly=True, samesite="strict", max_age=DEVICE_COOKIE_AGE,
                      secure=request.url.scheme == "https")
         return r
 
+    def _pair_info() -> dict:
+        p = st.pair_token()
+        return {"pair_url_path": f"/pair?token={p['token']}",
+                "pair_url": f"{lan_info['app_url']}/pair?token={p['token']}" if lan_info else None,
+                "expires": p["expires"], "ttl": PAIR_TTL}
+
+    @app.post("/api/pair/new")
+    def pair_new(request: Request):
+        """A fresh pairing link (the previous one stops working). Only from this computer, with LAN mode on."""
+        _require_loopback(request)
+        if not lan:
+            raise HTTPException(404)
+        st.new_pair_token()
+        return _pair_info()
+
+    @app.get("/api/devices")
+    def devices(request: Request):
+        _require_loopback(request)
+        return {"devices": st.user.devices()}
+
+    @app.delete("/api/devices")
+    def unpair_all(request: Request):
+        """Unpair every device (each must open a new pairing link), and retire the current pairing link."""
+        _require_loopback(request)
+        removed = st.user.delete_devices()
+        st.new_pair_token()
+        return {"ok": True, "removed": removed}
+
+    @app.delete("/api/devices/{did}")
+    def unpair(did: str, request: Request):
+        _require_loopback(request)
+        return {"ok": True, "removed": st.user.delete_devices(did)}
+
     # ------------------------------------------------------------------ status & settings
     @app.get("/api/status")
-    def status():
+    def status(request: Request):
         st.load_library()
         llm_h = {}
         try:
@@ -224,13 +465,20 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         if st.retriever:
             emb = {"dense": st.retriever.dense_ready,
                    "model": st.settings.embed_model if st.retriever.dense_ready else None}
+        # the pairing link is shown only on this computer: a paired phone cannot mint links for other devices
+        pi = _pair_info() if (lan and _loopback(request)) else None
+        lan_urls = None
+        if lan and lan_info:
+            lan_urls = {**lan_info, **({"pair_url": pi["pair_url"], "pair_expires": pi["expires"]} if pi else {})}
         return {"version": VERSION, "ram_gb": round(ram_gb(), 1), "chip": chip(),
                 "library": st.lib.stats() if st.lib else None, "embeddings": emb,
-                "llm": {"provider": st.settings.llm_provider, "model": st.model_in_use(), **llm_h},
+                "llm": {"provider": st.settings.llm_provider, "model": st.model_in_use(),
+                        "external": st.settings.destination() is not None, **llm_h},
                 "recommended_llm": recommended_llm(), "lan": lan,
-                "pair_url_path": f"/pair?token={st.token}" if lan else None,
-                "lan_urls": ({**lan_info, "pair_url": f"{lan_info['app_url']}/pair?token={st.token}"}
-                             if lan and lan_info else None),
+                "pair_url_path": pi["pair_url_path"] if pi else None,
+                "pair_expires": pi["expires"] if pi else None,
+                "paired_devices": len(st.user.devices()) if _loopback(request) else None,
+                "lan_urls": lan_urls,
                 "catalog": st.catalog.summary()}
 
     @app.post("/api/lan")
@@ -250,10 +498,10 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
 
     @app.get("/api/pair-qr.svg")
     def pair_qr(request: Request):
-        """QR code of the pairing link, for the iPhone camera. Only shown on this computer itself."""
+        """QR code of the current one-time pairing link, for the iPhone camera. Only shown on this computer."""
         if not (lan and lan_info) or not _loopback(request):
             raise HTTPException(404)
-        return _qr_svg(f"{lan_info['app_url']}/pair?token={st.token}")
+        return _qr_svg(_pair_info()["pair_url"])
 
     @app.get("/api/ca-qr.svg")
     def ca_qr(request: Request):
@@ -266,12 +514,66 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     def get_settings():
         return st.public_settings()
 
+    @app.get("/api/external/disclosure")
+    def get_disclosure(provider: str = "anthropic", host: str = ""):
+        """What the person must read and accept before conversations may leave this computer. Its `digest` is sent
+        back with `external_consent: true` and stored with the consent."""
+        if provider not in LLM_PROVIDERS:
+            raise HTTPException(400, "unknown provider")
+        return external_disclosure(provider, host or st.settings.llm_host)
+
+    def _external_rules(request: Request, clean: dict, values: dict) -> None:
+        """Where conversations go: only changed from this computer, and never to anything but the local Ollama
+        without consent to that exact destination, given together with the disclosure (H9)."""
+        cur = st.settings
+        changing = [k for k in LOOPBACK_ONLY_SETTINGS if k in clean and clean[k] != getattr(cur, k, None)]
+        if changing and not _loopback(request):
+            raise HTTPException(403, "The model, external-model and network settings can only be changed on the Mac "
+                                     "itself.")
+        if "llm_provider" in clean and clean["llm_provider"] not in LLM_PROVIDERS:
+            raise HTTPException(400, f"llm_provider must be one of {', '.join(LLM_PROVIDERS)}")
+        if "llm_host" in clean:
+            h = str(clean["llm_host"] or "").strip().rstrip("/") or Settings().llm_host
+            try:
+                parts = urlsplit(h)
+                ok = parts.scheme in ("http", "https") and bool(parts.hostname)
+            except ValueError:
+                ok = False
+            if not ok:
+                raise HTTPException(400, "llm_host must be an http(s) address")
+            clean["llm_host"] = h
+        if "external_consent" in clean:
+            clean["external_consent"] = bool(clean["external_consent"])
+        provider = clean.get("llm_provider", cur.llm_provider)
+        host = clean.get("llm_host", cur.llm_host)
+        dest = external_destination(provider, host)
+        if clean.get("external_consent"):
+            disc = external_disclosure(provider, host)
+            if values.get("external_disclosure") != disc["digest"]:
+                raise HTTPException(400, "Consent must be given on the disclosure screen (Settings › External model, "
+                                         "on the Mac). Reload Settings and try again.")
+            clean["external_consent_record"] = {
+                "provider": disc["provider"], "host": disc["host"], "digest": disc["digest"],
+                "version": disc["version"], "accepted_at": time.time(), "disclosure": disc["items"]}
+        elif "external_consent" in clean or dest != cur.destination():
+            # turned off, or a different destination without consent for it: nothing is sent until it is given
+            clean["external_consent"] = False
+            clean["external_consent_record"] = {}
+        if "llm_host" in clean and clean["llm_host"] != cur.llm_host and not is_loopback_url(clean["llm_host"]):
+            rec = clean.get("external_consent_record", cur.external_consent_record) or {}
+            consented = clean.get("external_consent", cur.external_consent)
+            if not (consented and rec.get("host") == normalize_host_url(clean["llm_host"])
+                    and rec.get("provider") == provider):
+                raise HTTPException(400, f"Sending conversations to {normalize_host_url(clean['llm_host'])} needs "
+                                         "your consent first: accept the disclosure in Settings › External model.")
+
     @app.put("/api/settings")
-    def put_settings(values: dict = Body(...)):
+    def put_settings(request: Request, values: dict = Body(...)):
         """Update settings. Unknown keys are ignored. `extra` (UI preferences shared by the user's devices) is
         merged key by key rather than replaced; a null value removes a key. `external_model` names the external
-        (Anthropic) model; `llm_model` is the local one."""
-        allowed = (set(Settings().__dict__) - {"extra"}) | {"external_model"}
+        (Anthropic) model; `llm_model` is the local one. Provider, host, key, external model and consent can only
+        be changed from this computer; consent needs the `external_disclosure` digest the person was shown."""
+        allowed = (set(Settings().__dict__) - {"extra", "external_consent_record"}) | {"external_model"}
         clean = {k: v for k, v in values.items() if k in allowed}
         if clean.get("external_api_key") == "set":
             clean.pop("external_api_key")
@@ -280,6 +582,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             clean["external_model"] = clean.pop("llm_model")   # older clients sent the external model here
         if "external_model" in clean:
             clean["external_model"] = str(clean["external_model"] or "").strip()
+        _external_rules(request, clean, values)
         extra = values.get("extra")
         if extra is not None:
             if not isinstance(extra, dict):
@@ -371,43 +674,89 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             if len(history) == 1:
                 st.user.rename_conversation(cid, content[:60] + ("…" if len(content) > 60 else ""))
         s = st.settings
+        region = s.region or None
+        # screen first, deterministically: a crisis is answered with help even when the guide cannot run (M6)
+        scr = _screen([m["content"] for m in history[-8:] if m["role"] == "user"][-4:])
+        level = scr.get("level", "none")
+
+        def save_reply(text: str, meta: dict, case: dict | None) -> None:
+            if private:
+                conv["messages"].append({"role": "assistant", "content": text, "meta": meta, "created": time.time()})
+                if case is not None:
+                    conv["case_file"] = case
+            else:
+                st.user.add_message(cid, "assistant", text, meta)
+                if case is not None:
+                    st.user.set_case_file(cid, case)
+
+        def sse(ev: dict) -> str:
+            return f"data: {json.dumps(ev, ensure_ascii=False)}\n\n"
+
+        def support_events(reason: str, announce: bool = True):
+            """Deterministic support reply + helplines, saved like any reply."""
+            f = _support_final(level, scr.get("signals"), region, reason)
+            if announce:
+                yield sse({"type": "safety", "level": level, "signals": f["signals"], "resources": f["resources"]})
+            save_reply(f["text"], {k: f[k] for k in ("citations", "notes", "verification", "crisis", "risk",
+                                                     "resources", "timing", "fallback", "unavailable")}
+                       | {"model": None, "external": False}, None)
+            yield sse(f)
+            yield sse({"type": "done"})
+
         memory = [m["text"] for m in st.user.memory(enabled_only=True)] if (s.memory_enabled and not private) else []
-        opts = GuideOptions(depth=body.get("depth") or s.depth, max_sources=s.max_sources, region=s.region or None,
+        opts = GuideOptions(depth=body.get("depth") or s.depth, max_sources=s.max_sources, region=region,
                             tradition=s.tradition or None, memory=memory)
-        guide = st.guide()
+        try:
+            guide = st.guide()
+        except Exception as ex:
+            if level in ("crisis", "elevated"):
+                reason = ex.detail if isinstance(ex, HTTPException) else str(ex)
+                return StreamingResponse(support_events(str(reason)), media_type="text/event-stream",
+                                         headers={"X-Accel-Buffering": "no", "Cache-Control": "no-store"})
+            raise
 
         def events():
             final = None
+            risk = level if level in ("crisis", "elevated") else "none"
+            safety_resources: list = []
             try:
                 for ev in guide.respond(history, prior_case=conv.get("case_file"), opts=opts):
                     if ev["type"] in ("sources", "final"):
                         for card in ev.get("items" if ev["type"] == "sources" else "citations") or []:
                             _expand_original(guide.lib, card)
+                    if ev["type"] == "safety":
+                        if ev.get("level") == "crisis" or (ev.get("level") == "elevated" and risk != "crisis"):
+                            risk = ev["level"]
+                        if ev.get("resources"):
+                            safety_resources = ev["resources"]
                     if ev["type"] == "final":
                         final = ev
+                        # Helplines shown while the reply was written stay with it, and are saved with it (H1).
+                        resources = (ev.get("resources") or safety_resources
+                                     or (resources_for(region) if risk in ("crisis", "elevated")
+                                         or ev.get("risk") in ("crisis", "elevated") else []))
+                        final["resources"] = resources
+                        final.setdefault("risk", "crisis" if ev.get("crisis") else risk)
                         out = {k: v for k, v in ev.items() if k not in ("analysis",)}
-                        yield f"data: {json.dumps(out, ensure_ascii=False)}\n\n"
+                        yield sse(out)
                     else:
-                        yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n"
+                        yield sse(ev)
             except Exception as ex:  # surface errors to the UI instead of a dead stream
                 traceback.print_exc()
-                yield f"data: {json.dumps({'type': 'error', 'message': str(ex)})}\n\n"
+                if final is None and (level in ("crisis", "elevated") or risk in ("crisis", "elevated")):
+                    yield from support_events(str(ex), announce=not safety_resources)
+                    return
+                yield sse({"type": "error", "message": str(ex)})
                 return
             if final:
-                meta = {"citations": final["citations"], "notes": final["notes"],
-                        "verification": final["verification"], "crisis": final["crisis"],
-                        "resources": final["resources"], "timing": final["timing"],
-                        "model": st.model_in_use(),
-                        "external": st.settings.llm_provider == "anthropic"}
-                case = {k: v for k, v in final["analysis"].items() if not k.startswith("_")}
-                if private:
-                    conv["messages"].append({"role": "assistant", "content": final["text"], "meta": meta,
-                                             "created": time.time()})
-                    conv["case_file"] = case
-                else:
-                    st.user.add_message(cid, "assistant", final["text"], meta)
-                    st.user.set_case_file(cid, case)
-            yield "data: {\"type\": \"done\"}\n\n"
+                meta = {"citations": final.get("citations") or [], "notes": final.get("notes") or {},
+                        "verification": final.get("verification"), "crisis": bool(final.get("crisis")),
+                        "risk": final.get("risk"), "resources": final.get("resources") or [],
+                        "timing": final.get("timing"), "model": st.model_in_use(),
+                        "external": st.settings.destination() is not None}
+                case = {k: v for k, v in (final.get("analysis") or {}).items() if not k.startswith("_")}
+                save_reply(final["text"], meta, case)
+            yield sse({"type": "done"})
 
         return StreamingResponse(events(), media_type="text/event-stream",
                                  headers={"X-Accel-Buffering": "no", "Cache-Control": "no-store"})
@@ -505,7 +854,9 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         return {"edition": {k: v for k, v in ed.items() if k != "json"}, "passages": [L._row(r) for r in rows]}
 
     @app.get("/api/library/passage/{pid:path}")
-    def passage(pid: str):
+    def passage(pid: str, private: bool = False):
+        """One passage with its parallel editions. `private=1` (opened from a private conversation): not
+        recorded in the reading history."""
         L = lib()
         p = L.passage(pid)
         if not p:
@@ -517,7 +868,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             ae = L.edition(a["edition_id"]) or {}
             a["edition"] = {k: ae.get(k) for k in ("edition_id", "title", "kind", "author", "lang", "rights_class",
                                                    "attribution")}
-        st.user.log_open(pid, p["edition_id"])
+        if not private:
+            st.user.log_open(pid, p["edition_id"])
         return {"passage": p, "edition": {k: v for k, v in ed.items() if k != "json"},
                 "work": {k: v for k, v in (L.work(p["work_id"]) or {}).items() if k != "json"},
                 "aligned": aligned, "context": L.neighbours(pid, 2, 2)}
@@ -633,6 +985,47 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         st.private.clear()
         return {"ok": True}
 
+    # ------------------------------------------------------------------ study paths
+    def _find_path(path_id: str) -> dict:
+        p = next((x for x in _study_paths().get("paths", []) if x.get("path_id") == path_id), None)
+        if not p:
+            raise HTTPException(404, "study path not found")
+        return p
+
+    @app.get("/api/study-paths")
+    def study_paths():
+        """The guided study paths (knowledge/study_paths.json): id, title, level, description, number of steps, and
+        how many steps the person has marked read. No streaks, points or badges."""
+        prog = st.user.study_progress()
+        return [{"id": p["path_id"], "path_id": p["path_id"], "title": p.get("title"), "level": p.get("level"),
+                 "description": p.get("summary"), "summary": p.get("summary"),
+                 "n_steps": len(p.get("steps") or []), "n_read": len(prog.get(p["path_id"], []))}
+                for p in _study_paths().get("paths", [])]
+
+    @app.get("/api/study-paths/{path_id}")
+    def study_path(path_id: str):
+        """One path in full, each reading resolved to an edition and a passage range the reader can open."""
+        p = _find_path(path_id)
+        st.load_library()
+        read = set(st.user.study_progress(path_id).get(path_id, []))
+        steps = [{**s, "n": s.get("step"), "read": s.get("step") in read,
+                  "readings": [_resolve_reading(st.lib, r) for r in s.get("readings") or []]}
+                 for s in p.get("steps") or []]
+        return {**{k: v for k, v in p.items() if k != "steps"}, "id": p["path_id"], "description": p.get("summary"),
+                "n_steps": len(steps), "n_read": len(read), "library": st.lib is not None, "steps": steps}
+
+    @app.put("/api/study-paths/{path_id}/steps/{step}")
+    def mark_step(path_id: str, step: int, body: dict = Body(default={})):
+        """Mark a step read (or not). In a private session (`private: true`) nothing is recorded."""
+        p = _find_path(path_id)
+        if not any(s.get("step") == step for s in p.get("steps") or []):
+            raise HTTPException(404, "no such step")
+        if body.get("private"):
+            return {"ok": True, "recorded": False,
+                    "read_steps": st.user.study_progress(path_id).get(path_id, [])}
+        return {"ok": True, "recorded": True,
+                "read_steps": st.user.set_step_read(path_id, step, bool(body.get("read", True)))}
+
     @app.get("/api/resources")
     def resources(region: str | None = None):
         return resources_for(region or st.settings.region or None)
@@ -708,6 +1101,60 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             return FileResponse(WEB / "index.html")
 
     return app
+
+
+# ------------------------------------------------------------------ study paths
+_study_cache: dict = {"mtime": None, "data": {"version": None, "paths": []}}
+
+
+def _study_paths() -> dict:
+    """knowledge/study_paths.json (see knowledge/STUDY_PATHS_README.md), re-read when it changes."""
+    try:
+        m = STUDY_PATHS.stat().st_mtime
+    except OSError:
+        return {"version": None, "paths": []}
+    if _study_cache["mtime"] != m:
+        _study_cache["data"] = json.loads(STUDY_PATHS.read_text(encoding="utf-8"))
+        _study_cache["mtime"] = m
+    return _study_cache["data"]
+
+
+def _resolve_reading(L: Library | None, r: dict) -> dict:
+    """Where to read a study-path reading: the `edition_hint` edition, or else the first English edition (then any
+    edition) of the work that holds both refs in order. Adds the edition and the passage range (pids and seqs, in
+    seq order) for the reader; `found` is False when the library holds no edition with the range."""
+    out = {**r, "found": False, "edition_id": None, "edition_title": None, "edition_lang": None,
+           "edition_kind": None, "work_title": None, "pid_from": None, "pid_to": None, "seq_from": None,
+           "seq_to": None, "n_passages": 0, "label": None, "hint_used": False}
+    wid, ref_from, ref_to = r.get("work_id"), r.get("ref_from"), r.get("ref_to") or r.get("ref_from")
+    if L is None or not wid or not ref_from:
+        return out
+    eds = L.editions_of(wid)
+    cands = [r["edition_hint"]] if r.get("edition_hint") else []
+    cands += [e["edition_id"] for e in eds if e.get("lang") == "en" and e["edition_id"] not in cands]
+    cands += [e["edition_id"] for e in eds if e["edition_id"] not in cands]
+    for eid in cands:
+        ed = L.edition(eid)
+        if not ed or ed.get("work_id") != wid:
+            continue
+        a = L.db.execute("SELECT pid, seq, ref_label FROM passages WHERE work_id=? AND ref=? AND edition_id=? "
+                         "ORDER BY seq LIMIT 1", (wid, ref_from, eid)).fetchone()
+        b = L.db.execute("SELECT pid, seq, ref_label FROM passages WHERE work_id=? AND ref=? AND edition_id=? "
+                         "ORDER BY seq DESC LIMIT 1", (wid, ref_to, eid)).fetchone()
+        if not (a and b and a["seq"] <= b["seq"]):
+            continue
+        n = L.db.execute("SELECT count(*) FROM passages WHERE edition_id=? AND seq BETWEEN ? AND ?",
+                         (eid, a["seq"], b["seq"])).fetchone()[0]
+        label = a["ref_label"] or f"{wid} {ref_from}"
+        if b["pid"] != a["pid"]:
+            label += f"–{ref_to}"
+        w = L.work(wid) or {}
+        out.update(found=True, edition_id=eid, edition_title=ed.get("title"), edition_lang=ed.get("lang"),
+                   edition_kind=ed.get("kind"), work_title=w.get("title"), pid_from=a["pid"], pid_to=b["pid"],
+                   seq_from=a["seq"], seq_to=b["seq"], n_passages=n, label=label,
+                   hint_used=eid == r.get("edition_hint"))
+        return out
+    return out
 
 
 def _guess_category(L: Library, work_id: str) -> str | None:

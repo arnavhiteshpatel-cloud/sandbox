@@ -2,7 +2,7 @@
 // It NEVER caches /api responses — conversations and scripture always come live from the local server.
 // Strategy: network first (the server is local and fast, so updates show at once), cache as fallback.
 
-const CACHE = 'ananta-shell-v3';
+const CACHE = 'ananta-shell-v4';
 const SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -11,6 +11,7 @@ const SHELL = [
   '/assets/icons.js', '/assets/names.js', '/assets/render.js', '/assets/turns.js', '/assets/composer.js',
   '/assets/audio.js', '/assets/home.js', '/assets/conversations.js', '/assets/chat.js', '/assets/voice.js',
   '/assets/library.js', '/assets/reader.js', '/assets/catalog.js', '/assets/study.js', '/assets/settings.js',
+  '/assets/paths.js',
   '/assets/onboarding.js',
   '/assets/icons/mark.svg', '/assets/icons/icon.svg', '/assets/icons/icon-180.png', '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',

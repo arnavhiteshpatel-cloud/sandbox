@@ -257,7 +257,9 @@ export async function voiceView(ctx) {
     offTurn && offTurn();
     set('thinking');
     const showCare = () => {
-      if (t.safety && t.safety.resources && t.safety.resources.length && !careSlot.childElementCount) careSlot.append(crisisCard(t.safety.resources));
+      if (!t.safety || careSlot.childElementCount) return;
+      const card = crisisCard(t.safety.resources || [], { crisis: t.safety.level === 'crisis' });
+      if (card) careSlot.append(card);
     };
     showCare();
     offTurn = t.listen((ev) => {
@@ -271,7 +273,11 @@ export async function voiceView(ctx) {
 
   function onFinal(f) {
     replyData = { citations: f.citations || [], notes: f.notes || {} };
-    if (f.crisis && f.resources && f.resources.length && !careSlot.childElementCount) careSlot.append(crisisCard(f.resources));
+    // helplines come with the reply for a crisis and for abuse or violence alike
+    if (!careSlot.childElementCount) {
+      const card = crisisCard(f.resources || [], { crisis: !!f.crisis || f.risk === 'crisis' });
+      if (card) careSlot.append(card);
+    }
     const text = renderText(f.text, h('div.reply-text.serif'));
     const details = h('details.voice-reply', { open: !avail.output },
       h('summary', icon('chevronRight', { size: 16, cls: 'disclose' }), h('span', 'Read the reply')),
@@ -285,7 +291,8 @@ export async function voiceView(ctx) {
       sub.textContent = 'Spoken replies aren’t set up on your Mac yet — the reply is shown below.';
     }
   }
-  wireCitations(panel, () => replyData, { onAsk: (t) => { state.prefill = t; go(cid ? `/c/${encodeURIComponent(cid)}` : '/'); } });
+  wireCitations(panel, () => replyData, { onAsk: (t) => { state.prefill = t; go(cid ? `/c/${encodeURIComponent(cid)}` : '/'); },
+    isPrivate: () => !!cid && cid.startsWith('p_') });
 
   const offPlayer = p.on((ev) => {
     if (ev.owner !== 'voice') return;

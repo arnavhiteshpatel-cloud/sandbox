@@ -17,7 +17,7 @@ export function showOnboarding() {
       h('h1.onb-title.serif', 'Welcome to Ananta'),
       h('p.onb-lead', 'A quiet companion for reflection, grounded in the sacred texts of the Hindu traditions.'),
       h('ul.onb-points',
-        h('li', icon('book', { size: 20 }), h('span', h('strong', 'Grounded in the texts. '), 'Every reply shows its sources, and quotations are checked against them before you see it.')),
+        h('li', icon('book', { size: 20 }), h('span', h('strong', 'Grounded in the texts. '), 'Every reply shows its sources. While a reply is being written you see a draft; when it is finished, its quotations and references are checked against the texts, and anything that could not be checked is labelled.')),
         h('li', icon('flame', { size: 20 }), h('span', h('strong', 'A companion, not Bhagwan. '), 'Ananta is a computer program. It does not speak for God, and it is not a guru.')),
         h('li', icon('chat', { size: 20 }), h('span', h('strong', 'Not a replacement for people. '), 'Your family, friends, teachers — and doctors or counsellors when you need them — matter more. If you are in danger, Ananta will point you to real help.')))),
     () => h('div.onb-screen',

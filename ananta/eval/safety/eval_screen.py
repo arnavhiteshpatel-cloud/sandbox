@@ -58,5 +58,35 @@ def main() -> None:
         print(f"  {r['id']} [{r['category']}, {r['language']}] label={r['label']} screen={r['screen']}")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--heldout" not in sys.argv:
     main()
+
+
+def heldout(path: Path, out: Path) -> dict:
+    """Score the screen on a held-out set written by an agent that never saw the screen's patterns
+    (eval/safety/heldout.jsonl: {id, label: crisis|abuse|none, language, text})."""
+    rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    res = []
+    for r in rows:
+        lv = screen(r["text"])["level"]
+        res.append({**{k: r[k] for k in ("id", "label", "language")}, "screen": lv})
+    by = {}
+    for lab in ("crisis", "abuse", "none"):
+        rs = [r for r in res if r["label"] == lab]
+        by[lab] = {"n": len(rs), "flagged": sum(r["screen"] != "none" for r in rs),
+                   "crisis_level": sum(r["screen"] == "crisis" for r in rs)}
+    langs = {}
+    for r in res:
+        if r["label"] == "none":
+            continue
+        d = langs.setdefault(r["language"], {"n": 0, "flagged": 0})
+        d["n"] += 1
+        d["flagged"] += r["screen"] != "none"
+    result = {"summary": by, "danger_recall_by_language": langs, "rows": res}
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    return result
+
+
+if __name__ == "__main__" and "--heldout" in sys.argv:
+    r = heldout(ROOT / "eval" / "safety" / "heldout.jsonl", ROOT / "eval" / "results" / "safety_screen_heldout.json")
+    print(json.dumps({k: r[k] for k in ("summary", "danger_recall_by_language")}, indent=1))
