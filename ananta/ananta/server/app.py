@@ -28,9 +28,11 @@ from ..llm.client import LLM, LLMConfig
 from ..paths import REPO_ROOT, ananta_home, library_db_path
 from ..search.core import Library, Retriever
 from ..search.embed import EmbedConfig, Embedder, VectorIndex
-from ..userdata import UserData
+from ..userdata import UserData, merge_dicts
 
 WEB = REPO_ROOT / "web"
+DEFAULT_EXTERNAL_MODEL = "claude-sonnet-5-5"
+EXTRA_MAX_BYTES = 32 * 1024          # UI preferences only; not a general-purpose store
 
 
 class State:
@@ -75,13 +77,25 @@ class State:
                 idx = None
         self.retriever = Retriever(self.lib, emb, idx)
 
+    def external_model(self) -> str:
+        """The external (Anthropic) model. Kept apart from llm_model, which is only ever the local model."""
+        return str(self.user.get_settings().get("external_model") or "") or DEFAULT_EXTERNAL_MODEL
+
+    def model_in_use(self) -> str:
+        return self.external_model() if self.settings.llm_provider == "anthropic" else self.settings.effective_model()
+
+    def public_settings(self) -> dict:
+        d = self.settings.public()
+        d["external_model"] = str(self.user.get_settings().get("external_model") or "")
+        d["effective_external_model"] = self.external_model()
+        return d
+
     def llm(self) -> LLM:
         s = self.settings
         if s.llm_provider == "anthropic":
             if not (s.external_consent and s.external_api_key):
                 raise HTTPException(400, "External model not enabled (consent and API key required).")
-            return LLM(LLMConfig(provider="anthropic", model=s.llm_model or "claude-sonnet-5-5",
-                                 api_key=s.external_api_key))
+            return LLM(LLMConfig(provider="anthropic", model=self.external_model(), api_key=s.external_api_key))
         return LLM(LLMConfig(provider=s.llm_provider, model=s.effective_model(), host=s.llm_host,
                              num_ctx=s.llm_num_ctx))
 
@@ -102,6 +116,66 @@ class State:
             from ..voice.tts import TTS
             self.tts = TTS(backend=self.settings.tts_backend)
         return self.tts
+
+
+def _loopback(request: Request) -> bool:
+    """A request made on this computer itself ("testclient" is Starlette's TestClient, as in the guard)."""
+    return bool(request.client) and request.client.host in ("127.0.0.1", "::1", "testclient")
+
+
+def _qr_svg(text: str) -> Response:
+    try:
+        import io
+
+        import segno
+    except ImportError:
+        raise HTTPException(404, "QR support not installed")
+    buf = io.BytesIO()
+    segno.make(text, error="m").save(buf, kind="svg", scale=6, border=2, dark="#1d1b16")
+    return Response(buf.getvalue(), media_type="image/svg+xml")
+
+
+def _expand_original(L: Library, card: dict) -> dict:
+    """The guide attaches the original-language text of the first verse of a citation only. For a citation that
+    spans several verses (pids), replace it with the original of every verse in the range, from the same original
+    edition, and list the refs covered in `original_refs`. Idempotent; leaves single-verse cards untouched."""
+    if not isinstance(card, dict) or "original_refs" in card or not card.get("original_text"):
+        return card
+    pids = card.get("pids") or []
+    if len(pids) < 2:
+        return card
+    ed = L.edition(card.get("edition_id") or "") or {}
+    first = L.passage(pids[0])
+    if not first:
+        return card
+    orig_eid = None
+    for a in L.aligned(first["work_id"], first["ref"]):      # same choice as the guide: first matching original
+        ae = L.edition(a["edition_id"]) or {}
+        if ae.get("kind") == "original" and ae.get("ref_system") == ed.get("ref_system"):
+            orig_eid = a["edition_id"]
+            break
+    if not orig_eid:
+        return card
+    texts, translits, refs, seen = [], [], [], set()
+    for pid in pids:
+        p = first if pid == pids[0] else L.passage(pid)
+        if not p:
+            continue
+        for r in L.db.execute("SELECT * FROM passages WHERE edition_id=? AND ref=? ORDER BY seq",
+                              (orig_eid, p["ref"])).fetchall():
+            o = L._row(r)
+            if o["pid"] in seen:
+                continue
+            seen.add(o["pid"])
+            texts.append(o["text"])
+            translits.append(o.get("translit"))
+            refs.append(o["ref"])
+    if len(texts) > 1:
+        card["original_text"] = "\n\n".join(texts)
+        card["original_translit"] = "\n\n".join(t for t in translits if t) or None
+    if refs:
+        card["original_refs"] = refs
+    return card
 
 
 def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
@@ -152,7 +226,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                    "model": st.settings.embed_model if st.retriever.dense_ready else None}
         return {"version": VERSION, "ram_gb": round(ram_gb(), 1), "chip": chip(),
                 "library": st.lib.stats() if st.lib else None, "embeddings": emb,
-                "llm": {"provider": st.settings.llm_provider, "model": st.settings.effective_model(), **llm_h},
+                "llm": {"provider": st.settings.llm_provider, "model": st.model_in_use(), **llm_h},
                 "recommended_llm": recommended_llm(), "lan": lan,
                 "pair_url_path": f"/pair?token={st.token}" if lan else None,
                 "lan_urls": ({**lan_info, "pair_url": f"{lan_info['app_url']}/pair?token={st.token}"}
@@ -163,7 +237,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     def set_lan(request: Request, body: dict = Body(...)):
         """Turn iPhone access on/off. Only from this computer. The server restarts itself to open or close the
         network listeners (under the login service, launchd starts it again within a few seconds)."""
-        if request.client and request.client.host not in ("127.0.0.1", "::1", "testclient"):
+        if not _loopback(request):
             raise HTTPException(403, "Only from this computer")
         enabled = bool(body.get("enabled"))
         st.settings = Settings.load(st.user.set_settings({"lan_enabled": enabled}))
@@ -177,30 +251,48 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     @app.get("/api/pair-qr.svg")
     def pair_qr(request: Request):
         """QR code of the pairing link, for the iPhone camera. Only shown on this computer itself."""
-        if not (lan and lan_info) or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        if not (lan and lan_info) or not _loopback(request):
             raise HTTPException(404)
-        try:
-            import io
+        return _qr_svg(f"{lan_info['app_url']}/pair?token={st.token}")
 
-            import segno
-        except ImportError:
-            raise HTTPException(404, "QR support not installed")
-        buf = io.BytesIO()
-        segno.make(f"{lan_info['app_url']}/pair?token={st.token}", error="m").save(buf, kind="svg", scale=6,
-                                                                                  border=2, dark="#1d1b16")
-        return Response(buf.getvalue(), media_type="image/svg+xml")
+    @app.get("/api/ca-qr.svg")
+    def ca_qr(request: Request):
+        """QR code of the certificate download page (step 1 on the iPhone). Only shown on this computer itself."""
+        if not (lan and lan_info and lan_info.get("ca_url")) or not _loopback(request):
+            raise HTTPException(404)
+        return _qr_svg(lan_info["ca_url"])
 
     @app.get("/api/settings")
     def get_settings():
-        return st.settings.public()
+        return st.public_settings()
 
     @app.put("/api/settings")
     def put_settings(values: dict = Body(...)):
-        allowed = set(Settings().__dict__) - {"extra"}
+        """Update settings. Unknown keys are ignored. `extra` (UI preferences shared by the user's devices) is
+        merged key by key rather than replaced; a null value removes a key. `external_model` names the external
+        (Anthropic) model; `llm_model` is the local one."""
+        allowed = (set(Settings().__dict__) - {"extra"}) | {"external_model"}
         clean = {k: v for k, v in values.items() if k in allowed}
         if clean.get("external_api_key") == "set":
             clean.pop("external_api_key")
+        lm = clean.get("llm_model")
+        if isinstance(lm, str) and lm.strip().lower().startswith(("claude", "anthropic")):
+            clean["external_model"] = clean.pop("llm_model")   # older clients sent the external model here
+        if "external_model" in clean:
+            clean["external_model"] = str(clean["external_model"] or "").strip()
+        extra = values.get("extra")
+        if extra is not None:
+            if not isinstance(extra, dict):
+                raise HTTPException(400, "extra must be an object")
+            try:
+                size = len(json.dumps(merge_dicts(st.user.extra(), extra), allow_nan=False))
+            except (TypeError, ValueError):
+                raise HTTPException(400, "extra must be plain JSON")
+            if size > EXTRA_MAX_BYTES:
+                raise HTTPException(413, "extra is too large")
         stored = st.user.set_settings(clean)
+        if extra:
+            stored = st.user.update_extra(extra)
         st.settings = Settings.load(stored)
         if any(k.startswith("embed") for k in clean):
             st.lib_mtime = 0
@@ -209,7 +301,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             st.stt = None
         if any(k.startswith("tts") for k in clean):
             st.tts = None
-        return st.settings.public()
+        return st.public_settings()
 
     # ------------------------------------------------------------------ conversations
     @app.get("/api/conversations")
@@ -237,6 +329,14 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     def get_conversation(cid: str):
         c = dict(_conv(cid))
         c.pop("case_file", None) if not c.get("private") else None
+        if st.lib:                       # replies saved before full-range originals: fill them in on the way out
+            msgs = []
+            for m in c.get("messages", []):
+                cits = (m.get("meta") or {}).get("citations")
+                if cits:
+                    m = {**m, "meta": {**m["meta"], "citations": [_expand_original(st.lib, dict(x)) for x in cits]}}
+                msgs.append(m)
+            c["messages"] = msgs
         return c
 
     @app.patch("/api/conversations/{cid}")
@@ -280,6 +380,9 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             final = None
             try:
                 for ev in guide.respond(history, prior_case=conv.get("case_file"), opts=opts):
+                    if ev["type"] in ("sources", "final"):
+                        for card in ev.get("items" if ev["type"] == "sources" else "citations") or []:
+                            _expand_original(guide.lib, card)
                     if ev["type"] == "final":
                         final = ev
                         out = {k: v for k, v in ev.items() if k not in ("analysis",)}
@@ -294,7 +397,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                 meta = {"citations": final["citations"], "notes": final["notes"],
                         "verification": final["verification"], "crisis": final["crisis"],
                         "resources": final["resources"], "timing": final["timing"],
-                        "model": st.settings.effective_model() if st.settings.llm_provider != "anthropic" else "external"}
+                        "model": st.model_in_use(),
+                        "external": st.settings.llm_provider == "anthropic"}
                 case = {k: v for k, v in final["analysis"].items() if not k.startswith("_")}
                 if private:
                     conv["messages"].append({"role": "assistant", "content": final["text"], "meta": meta,
@@ -429,8 +533,10 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                     continue
                 p = L.passage(h.pids[0])
                 if p:
+                    ed = L.edition(h.edition_id) or {}
                     p["chunk_text"] = h.text
-                    p["edition_title"] = (L.edition(h.edition_id) or {}).get("title")
+                    p["edition_title"] = ed.get("title")
+                    p["edition_kind"] = ed.get("kind")
                     out.append(p)
             return {"mode": "meaning", "dense": st.retriever.dense_ready, "results": out}
         res = L.search_passages(q, k=min(k, 100), work_id=work, lang=lang)
@@ -502,6 +608,16 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             p = L.passage(h["pid"]) if L else None
             h["ref_label"] = p["ref_label"] if p else h["pid"]
         return out
+
+    @app.delete("/api/history")
+    def clear_history():
+        """Forget the whole reading history."""
+        return {"ok": True, "removed": st.user.delete_history()}
+
+    @app.delete("/api/history/{pid:path}")
+    def forget_history_item(pid: str):
+        """Forget one passage from the reading history."""
+        return {"ok": True, "removed": st.user.delete_history(pid)}
 
     @app.get("/api/export")
     def export():

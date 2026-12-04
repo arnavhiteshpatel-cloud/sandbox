@@ -103,10 +103,15 @@ ADJACENT_WORKS = {"kathasaritsagara", "vetala-panchavimshati", "hitopadesha", "p
                   "natyashastra", "arthashastra"}
 
 
+# Editions kept out of guidance retrieval for quality reasons (uncorrected OCR with uncertain verse placement);
+# still readable in the library. A cleaner edition of the same text is in conversation scope.
+STUDY_EDITIONS = {"bhagavad-gita.en.swarupananda", "bhagavad-gita.en.mahadeva-sastri"}
+
+
 def _retrieval_scope(meta: dict, work: dict | None = None) -> str:
     """'conversation' editions feed guidance retrieval; 'study' editions are library/search only."""
     notes = meta.get("notes") or ""
-    if "retrieval=study" in notes:
+    if "retrieval=study" in notes or meta.get("edition_id") in STUDY_EDITIONS:
         return "study"
     if "retrieval=conversation" in notes:
         return "conversation"

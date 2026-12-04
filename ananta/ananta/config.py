@@ -64,6 +64,7 @@ class Settings:
     llm_host: str = "http://127.0.0.1:11434"
     llm_num_ctx: int = 16384
     external_api_key: str = ""                   # only for the optional external provider
+    external_model: str = ""                     # optional external provider model id (empty = app default)
     external_consent: bool = False               # user accepted the disclosure for external inference
     depth: str = "standard"                      # standard | deep (adds a self-critique + revision pass)
     # retrieval

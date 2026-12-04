@@ -87,7 +87,8 @@ def _card(lib, n, eid, refs):
 
 def test_verify_quotes_markers_refs_speakers(lib):
     from ananta.guide.verify import verify
-    eid = next(e["edition_id"] for e in lib.editions_of("bhagavad-gita") if e["lang"] == "en" and e["kind"] == "translation")
+    eid = next(e["edition_id"] for e in lib.editions_of("bhagavad-gita") if e["lang"] == "en" and e["kind"] == "translation"
+               and lib.passage(f"{e['edition_id']}:2.47"))
     c1 = _card(lib, 1, eid, ["11.41", "11.42"])
     c2 = _card(lib, 2, eid, ["2.47"])
     real = c2["text"].split(".")[0][:60]

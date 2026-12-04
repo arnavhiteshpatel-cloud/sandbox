@@ -37,6 +37,20 @@ def fts_query(text: str, mode: str = "or") -> str:
     return joiner.join(f'"{t}"' for t in terms)
 
 
+# Library word search for plain English queries: prefer passages a reader of English can read.
+_READER_LANGS = ("en",)                      # languages of the interface / of most readers' queries
+_ENGLISH_KIND_WEIGHT = {"translation": 1.0, "commentary-translation": 0.95, "commentary": 0.9, "summary": 0.7,
+                        "word-meanings": 0.6, "original": 0.5}
+
+
+def _english_word_query(query: str, folded_key: str) -> bool:
+    """True for short plain-ASCII word queries ("karma", "karma yoga", "fruits"). Indic script or IAST diacritics
+    mean a Sanskrit lookup, and so does a long run of letters such as "uttishthata jagrata" (an ASCII-spelled verse
+    is 12+ letters once folded): those keep the original-first ordering. Longer English phrases rarely match the
+    Indic index at all, so their order is decided by the word matches either way."""
+    return bool(query.strip()) and query.isascii() and len(folded_key) < 12
+
+
 @dataclass
 class Hit:
     chunk_id: int
@@ -164,9 +178,15 @@ class Library:
 
     def search_passages(self, query: str, k: int = 30, work_id: str | None = None,
                         lang: str | None = None, kinds: tuple[str, ...] | None = None) -> list[dict]:
-        """Library search: English/Latin full text + Indic/Sanskrit folded lookup, merged."""
+        """Library search: English/Latin full text + Indic/Sanskrit folded lookup, merged.
+
+        Short plain-English queries ("karma", "fruits") lead with translations and commentaries in English, since
+        Sanskrit originals in IAST match the same letters and, being short, would otherwise win on BM25. Indic-script,
+        IAST and long ASCII-spelled Sanskrit queries keep the original-text-first ordering."""
         results: dict[int, float] = {}
         q = fts_query(query, mode="and")
+        key = fold_nospace(query)
+        english = _english_word_query(query, key)
         filt, args = "", []
         if work_id:
             filt += " AND p.work_id=?"
@@ -174,15 +194,19 @@ class Library:
         if lang:
             filt += " AND p.lang=?"
             args.append(lang)
+        fts_sql = ("SELECT p.id, bm25(fts_passages) FROM fts_passages JOIN passages p ON p.id=fts_passages.rowid "
+                   "WHERE fts_passages MATCH ? {filt} ORDER BY bm25(fts_passages) LIMIT ?")
         if q:
-            try:
-                for rid, s in self.db.execute(
-                        f"SELECT p.id, bm25(fts_passages) FROM fts_passages JOIN passages p ON p.id=fts_passages.rowid "
-                        f"WHERE fts_passages MATCH ? {filt} ORDER BY bm25(fts_passages) LIMIT ?", (q, *args, k)):
-                    results[rid] = -s
-            except sqlite3.OperationalError:
-                pass
-        key = fold_nospace(query)
+            passes = [(filt, args)]
+            if english and not lang:      # make sure English passages are among the candidates at all
+                passes.append((filt + f" AND p.lang IN ({','.join('?' * len(_READER_LANGS))})",
+                               [*args, *_READER_LANGS]))
+            for f, a in passes:
+                try:
+                    for rid, s in self.db.execute(fts_sql.format(filt=f), (q, *a, k)):
+                        results[rid] = -s
+                except sqlite3.OperationalError:
+                    pass
         if len(key) >= 4:
             for (rid,) in self.db.execute(
                     f"SELECT p.id FROM fts_indic f JOIN passages p ON p.id=f.rowid WHERE f.key LIKE ? {filt} LIMIT ?",
@@ -199,6 +223,13 @@ class Library:
             p["score"] = s
             p["edition_kind"] = ed["kind"]
             out.append(p)
+        if english:
+            # word matches in passages the reader can read first (BM25 weighted by kind: translations, then
+            # commentaries), then other word matches, then Sanskrit/Indic matches of the same letters
+            out.sort(key=lambda p: (p["score"] == 50.0, p["lang"] not in _READER_LANGS,
+                                    -p["score"] * _ENGLISH_KIND_WEIGHT.get(p["edition_kind"], 0.6),
+                                    KIND_RANK.get(p["edition_kind"], 9)))
+            return out[:k]
         out.sort(key=lambda p: (-p["score"] if p["score"] != 50.0 else 0, KIND_RANK.get(p["edition_kind"], 9)))
         # originals first for Indic matches
         out.sort(key=lambda p: (0 if p["score"] == 50.0 and p["edition_kind"] == "original" else 1))

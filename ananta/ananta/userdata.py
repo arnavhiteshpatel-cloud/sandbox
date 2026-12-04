@@ -36,6 +36,20 @@ def _id() -> str:
     return uuid.uuid4().hex[:16]
 
 
+def merge_dicts(base: dict, patch: dict) -> dict:
+    """Nested dicts merge key by key (so two devices changing different preferences don't overwrite each other);
+    a value of None removes the key; anything else replaces."""
+    out = dict(base)
+    for k, v in patch.items():
+        if v is None:
+            out.pop(k, None)
+        elif isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = merge_dicts(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
 class UserData:
     def __init__(self, path=None):
         self.path = path or user_db_path()
@@ -44,6 +58,7 @@ class UserData:
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         self.db.commit()
+        self._migrate_settings()
 
     def _q(self, sql, args=()):
         with self.lock:
@@ -64,6 +79,28 @@ class UserData:
             self._q("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                     (k, json.dumps(v)))
         return self.get_settings()
+
+    def extra(self) -> dict:
+        cur = self.get_settings().get("extra")
+        return cur if isinstance(cur, dict) else {}
+
+    def update_extra(self, patch: dict) -> dict:
+        """Merge `patch` into the free-form `extra` settings (UI preferences shared by the user's devices)."""
+        return self.set_settings({"extra": merge_dicts(self.extra(), patch)})
+
+    def _migrate_settings(self) -> None:
+        """v2: the external (Anthropic) model gets its own `external_model` setting; `llm_model` is only ever the
+        local model. Older versions kept a Claude model id in `llm_model` while the external provider was on (and
+        sometimes left it there after it was turned off), which would then be sent to Ollama."""
+        cur = self.get_settings()
+        if "external_model" in cur:
+            return
+        llm_model = str(cur.get("llm_model") or "")
+        looks_external = llm_model.lower().startswith(("claude", "anthropic"))
+        upd = {"external_model": llm_model if (looks_external or cur.get("llm_provider") == "anthropic") else ""}
+        if upd["external_model"]:
+            upd["llm_model"] = ""          # the local model falls back to the hardware recommendation
+        self.set_settings(upd)
 
     # -------------------------------------------------------------- conversations
     def create_conversation(self, title: str = "New conversation") -> dict:
@@ -175,6 +212,11 @@ class UserData:
     def reading_history(self, limit: int = 50) -> list[dict]:
         return self._all("SELECT pid, edition_id, max(opened) AS opened FROM history GROUP BY pid "
                          "ORDER BY opened DESC LIMIT ?", (limit,))
+
+    def delete_history(self, pid: str | None = None) -> int:
+        """Forget one passage from the reading history (every time it was opened), or all of it."""
+        cur = self._q("DELETE FROM history WHERE pid=?", (pid,)) if pid else self._q("DELETE FROM history")
+        return cur.rowcount
 
     # -------------------------------------------------------------- export / erase
     def export_all(self) -> dict:

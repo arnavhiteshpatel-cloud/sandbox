@@ -42,6 +42,16 @@ user explicitly turns on the optional external model.
   "Gita 13.1" and "Katha 1.3.14" resolve correctly.
 * **Speakers** — for dialogue texts whose sources mark each change of speaker (*X uvāca*), `speakers` records who
   speaks each verse (`knowledge/speakers.json`). Used on source cards and to catch misattribution.
+* **Retrieval scope** — each edition is either *conversation* (its chunks may be retrieved and quoted in guidance)
+  or *study* (readable and searchable in the library only). Conversation scope is limited to human English
+  translations and commentaries: untranslated originals (Sanskrit, Tamil, Marathi, …) are never handed to the
+  model to translate on the fly, because that would place an unverified AI translation next to scripture.
+  Secular story and nīti collections (Kathāsaritsāgara, Hitopadeśa, Vetāla tales) and catalog entries of category
+  `adjacent-literature` are study-only. Editions can override this with `retrieval=…` in their notes.
+* **Catalog ↔ corpus** — the bibliographic catalog (`catalog/works/*.jsonl`, about 2,000 researched entries) and
+  the corpus use partly different ids. `catalog/crosswalk.json` maps corpus work ids to catalog ids, and
+  `catalog/same_as.json` folds duplicate catalog entries. Acquisition status is computed from what is actually in
+  the library and never hand-asserted (`ananta/catalog.py`).
 
 ## Search
 
@@ -70,7 +80,10 @@ user explicitly turns on the optional external model.
    "understand" and "write" are separate calls.
 3. **RETRIEVE** — hybrid search for each query, verses the person cited (checked: a non-existent verse becomes a
    note telling the model to say so), quotations the person typed (searched; unverifiable ones are flagged),
-   curated narrative episodes [N#] and concept notes [C#].
+   curated narrative episodes [N#], concept notes [C#] and, for questions on which schools disagree, a school
+   note [D#] laying out the positions. Narratives and concepts are matched by embedding similarity between the case
+   file and each entry's short situation descriptions (`modern_parallels`, `user_situation_triggers`), with a
+   strict floor: at most one story is offered, and only when it fits. Lexical matching is the fallback.
 4. **COMPOSE** — streamed. The model sees numbered sources with labels, edition, kind, speaker and original text,
    plus the case file, and strict citation rules (quote only exact words from a source; never cite a verse that
    was not provided).
@@ -103,6 +116,14 @@ the fully local mode is unaffected. See `docs/research/MODELS_AND_VOICE.md` and 
 * Private sessions are held in memory only. Memory across conversations is off by default; each remembered item
   is visible, editable and deletable. Export and erase-all are in Settings.
 * No analytics, no telemetry, no external fonts or scripts.
+
+## Texts and licences
+
+The app bundles only editions whose terms allow redistribution (`corpus/`, rights class `redistributable`).
+Collections licensed for personal use only — GRETIL (CC BY-NC-SA), the Digital Corpus of Sanskrit, Project
+Madurai, the gita/gita dataset — are downloaded by the installer from their publishers onto the user's own Mac
+(`ananta fetch-texts`), so the app works fully with the bundled texts and gains Sanskrit originals, classical
+commentaries and Tamil texts once that step finishes. Restricted material is never ingested by default.
 
 ## Extending the corpus
 

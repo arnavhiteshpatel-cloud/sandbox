@@ -1,0 +1,335 @@
+// Rendering of guide replies: paragraphs with citation chips, source cards (inline on desktop, bottom sheet on
+// mobile), the sources list, the plain-language verification report and the crisis-support card.
+import { h, iconButton, button, escapeHtml, scriptText, isNarrow, openSheet, toast, pushOverlay, removeOverlay } from './ui.js';
+import { icon } from './icons.js';
+import { kindInfo, rightsInfo, schoolName } from './names.js';
+import { post } from './api.js';
+import { go } from './router.js';
+
+const MARKER = /\[((?:N|C|D)?\d{1,2})\]/g;
+
+// ------------------------------------------------------------------ text → HTML
+function inline(s) {
+  let out = escapeHtml(s);
+  out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/(^|[\s(])\*(?!\s)([^*]+?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+  out = out.replace(/(^|[\s(])_(?!\s)([^_]+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+  out = out.replace(/\s?\((paraphrase)\)/g,
+    ' <span class="annot" title="This quotation could not be verified word for word in the sources, so it is shown as a paraphrase.">(paraphrase)</span>');
+  out = out.replace(/\s?\((this reference could not be verified in the library)\)/g,
+    ' <span class="annot warn" title="Ananta checked this reference against the library and could not find it.">($1)</span>');
+  // citation markers → chips; runs of adjacent markers sit together
+  out = out.replace(/\s*((?:\[(?:N|C|D)?\d{1,2}\])+)/g, (all, run) => {
+    const chips = [...run.matchAll(MARKER)].map((m) => {
+      const ref = m[1];
+      const note = /^[NCD]/.test(ref);
+      const what = ref[0] === 'D' ? 'How traditions differ' : note ? 'Ananta note' : 'Source';
+      return `<button type="button" class="cite${note ? ' cite-note' : ''}" data-ref="${ref}" aria-expanded="false" aria-label="${what} ${ref}">${ref}</button>`;
+    }).join('');
+    return `<sup class="cites">${chips}</sup>`;
+  });
+  return out;
+}
+
+/** Renders reply text (light markdown + citation markers) into a container element. */
+export function renderText(text, el = h('div.reply-text')) {
+  const blocks = String(text || '').replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
+  const html = [];
+  for (const block of blocks) {
+    const lines = block.split('\n').filter((l) => l.trim());
+    if (!lines.length) continue;
+    const bullet = /^\s*[-*•]\s+/, num = /^\s*\d+[.)]\s+/;
+    if (lines.every((l) => bullet.test(l))) {
+      html.push('<ul>' + lines.map((l) => `<li>${inline(l.replace(bullet, ''))}</li>`).join('') + '</ul>');
+    } else if (lines.every((l) => num.test(l))) {
+      html.push('<ol>' + lines.map((l) => `<li>${inline(l.replace(num, ''))}</li>`).join('') + '</ol>');
+    } else if (/^#{1,4}\s/.test(lines[0])) {
+      html.push(`<p class="reply-heading">${inline(lines[0].replace(/^#+\s*/, ''))}</p>`);
+      if (lines.length > 1) html.push(`<p>${lines.slice(1).map(inline).join('<br>')}</p>`);
+    } else {
+      html.push(`<p>${lines.map(inline).join('<br>')}</p>`);
+    }
+  }
+  el.innerHTML = html.join('');
+  return el;
+}
+
+/** Plain text for copying / speaking: markers and markdown removed. */
+export function plainText(text) {
+  return String(text || '').replace(MARKER, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/[ \t]+([.,;:])/g, '$1').replace(/ {2,}/g, ' ').trim();
+}
+
+// ------------------------------------------------------------------ source data
+/** Looks up a marker ('1', 'N1', 'C2') in a reply's citations / notes. */
+export function lookup(ref, data) {
+  if (/^[NCD]/.test(ref)) {
+    const n = (data.notes || {})[ref];
+    return n ? { ...n, _note: true, _ref: ref } : null;
+  }
+  const c = (data.citations || []).find((x) => String(x.n) === ref);
+  return c ? { ...c, _ref: ref } : null;
+}
+
+// ------------------------------------------------------------------ source card
+export function sourceCard(item, { onAsk = null, onClose = null, compact = false } = {}) {
+  if (item._note) return noteCard(item, { onAsk, onClose });
+  const k = kindInfo(item.kind);
+  const pid = (item.pids || [])[0];
+  const r = rightsInfo(item.rights_class);
+  // Long passages (and the original of a multi-verse range) start folded; one button opens both.
+  const longText = (item.text || '').length > 700;
+  const longOrig = (item.original_text || '').length > 420;
+  const long = longText || longOrig;
+  const text = h('blockquote.source-text' + (longText ? '.clamped' : ''), scriptText(item.text, item.lang));
+  const original = item.original_text ? h('div.source-original' + (longOrig ? '.clamped' : ''),
+    h('div.caps', 'Original' + (item.original_edition ? ` · ${item.original_edition}` : '')),
+    scriptText(item.original_text, 'sa', { cls: 'original-text' }),
+    item.original_translit ? scriptText(item.original_translit, 'sa', { cls: 'iast' }) : null) : null;
+  const folded = [longText ? text : null, longOrig ? original : null].filter(Boolean);
+  const card = h('article.source-card.kind-' + k.cls, { 'aria-label': `Source ${item._ref || item.n}: ${item.label}` },
+    h('header.source-head',
+      h('div.source-meta',
+        h('span.badge.kind-' + k.cls, k.long),
+        item.mentioned_only ? h('span.badge.badge-quiet', 'Mentioned') : null,
+        h('span.source-n', `[${item._ref || item.n}]`)),
+      onClose ? iconButton('close', 'Close source', onClose, { cls: 'source-close' }) : null),
+    h('h3.source-label.serif', item.label || item.work_title || 'Source'),
+    h('p.source-edition', [item.edition_title, item.author && !(item.edition_title || '').includes(item.author) ? item.author : null].filter(Boolean).join(' · ')),
+    text,
+    longText ? moreButton(folded) : null,
+    item.translit && !item.original_text ? h('div.source-translit', scriptText(item.translit, 'sa', { cls: 'iast' })) : null,
+    original,
+    longOrig && !longText ? moreButton(folded) : null,
+    item.mentioned_only ? h('p.small.muted', 'This passage was referred to in the reply and attached so you can check it.') : null,
+    h('p.source-rights', h('span.rights-tag', r.short), ' ', item.attribution || ''),
+    compact ? null : h('div.source-actions',
+      pid ? button('Read in context', () => go(`/read/${encodeURIComponent(item.edition_id)}?pid=${encodeURIComponent(pid)}`), { cls: 'btn btn-small', icon: 'book' }) : null,
+      pid ? button('Compare translations', () => go(`/passage/${encodeURIComponent(pid)}`), { cls: 'btn btn-small', icon: 'columns' }) : null,
+      pid ? saveButton(pid, item.label) : null,
+      onAsk ? button('Ask about this', () => onAsk(`About ${item.label}${item.text ? ` (“${item.text.slice(0, 140).trim()}${item.text.length > 140 ? '…' : ''}”)` : ''}: `), { cls: 'btn btn-small', icon: 'chat' }) : null));
+  return card;
+}
+
+function moreButton(els) {
+  return h('button.link-btn.more-btn', { type: 'button', 'aria-expanded': 'false', onclick: (e) => {
+    const open = els[0].classList.contains('clamped');
+    els.forEach((el) => el.classList.toggle('clamped', !open));
+    e.currentTarget.textContent = open ? 'Show less' : 'Show the full passage';
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  } }, 'Show the full passage');
+}
+
+const NOTE_KIND = { narrative: 'Story note', concept: 'Concept note', doctrine: 'How traditions differ' };
+
+function noteCard(item, { onAsk, onClose }) {
+  const sub = NOTE_KIND[item.type] || 'Note';
+  const positions = item.type === 'doctrine' && item.doctrine && Array.isArray(item.doctrine.positions) ? item.doctrine.positions : null;
+  const body = positions ? h('div.positions', positions.map((p) => h('section.position',
+    h('h4.position-school', schoolName(p.school)),
+    h('p.position-text', p.position || ''),
+    p.key_texts && p.key_texts.length ? h('p.position-texts', h('span.caps', 'Key texts'), h('span', p.key_texts.join(' · '))) : null,
+    p.practical_consequence ? h('p.position-practice', h('span.caps', 'In practice'), h('span', p.practical_consequence)) : null)))
+    : h('div.note-text.pre', item.note || '');
+  const disclaimer = item.type === 'doctrine'
+    ? 'Ananta’s curated summary of how schools answer this question, prepared from scholarly sources — not scripture, and not a ruling. Each tradition is presented in its own terms.'
+    : 'An AI-curated summary written for Ananta — not scripture, and never quoted as such. Check the text locations it lists.';
+  return h('article.source-card.kind-note', { 'aria-label': `${sub} ${item._ref}: ${item.title}` },
+    h('header.source-head',
+      h('div.source-meta', h('span.badge.kind-note', 'Ananta note'), h('span.badge.badge-quiet', sub), h('span.source-n', `[${item._ref}]`)),
+      onClose ? iconButton('close', 'Close note', onClose, { cls: 'source-close' }) : null),
+    h('h3.source-label.serif', item.title || 'Note'),
+    body,
+    h('p.source-rights', icon('info', { size: 15 }), h('span', disclaimer)),
+    onAsk ? h('div.source-actions', button('Ask about this', () => onAsk(item.type === 'doctrine' ? `On “${item.title}”, how would my tradition see it? ` : `About the story of ${item.title}: `), { cls: 'btn btn-small', icon: 'chat' })) : null);
+}
+
+function saveButton(pid, label) {
+  const b = button('Save', async () => {
+    b.disabled = true;
+    try {
+      await post('/api/bookmarks', { pid, label: label || '' });
+      b.replaceChildren(icon('bookmarkFilled', { size: 18 }), h('span', 'Saved'));
+      toast('Saved to Study › Bookmarks', { action: { label: 'Open', run: () => go('/study?tab=bookmarks') } });
+    } catch (e) {
+      b.disabled = false;
+      toast('Could not save: ' + e.message);
+    }
+  }, { cls: 'btn btn-small', icon: 'bookmark' });
+  return b;
+}
+
+// ------------------------------------------------------------------ chip interactions
+/**
+ * Makes citation chips inside `root` open their source: inline beneath the paragraph on wide screens,
+ * as a bottom sheet on phones. `getData()` returns {citations, notes} (it may change while streaming).
+ */
+export function wireCitations(root, getData, { onAsk = null } = {}) {
+  let open = null;   // {ref, card, chip, closer}
+  function closeInline() {
+    if (!open) return;
+    const { card, chip, closer } = open;
+    open = null;
+    removeOverlay(closer);
+    chip && chip.setAttribute('aria-expanded', 'false');
+    card.classList.remove('in');
+    setTimeout(() => card.remove(), 220);
+    chip && chip.isConnected && chip.focus({ preventScroll: true });
+  }
+  root.addEventListener('click', (e) => {
+    const chip = e.target.closest('.cite, [data-open-ref]');
+    if (!chip || !root.contains(chip)) return;
+    e.preventDefault();
+    const ref = chip.dataset.ref || chip.dataset.openRef;
+    const item = lookup(ref, getData());
+    if (!item) { toast('This source is not available yet.'); return; }
+    if (isNarrow()) {
+      const s = openSheet(sourceCard(item, { onAsk: onAsk && ((t) => { s.close(); onAsk(t); }) }), { label: `Source ${ref}` });
+      return;
+    }
+    const sameChip = open && open.chip === chip;
+    closeInline();
+    if (sameChip) return;
+    // the inline card goes after the block-level element (paragraph, list, row) that holds the chip
+    let anchor = chip;
+    while (anchor.parentElement && !anchor.parentElement.matches('.reply-text, .sources-items, .inline-host')) anchor = anchor.parentElement;
+    const closer = () => closeInline();
+    const card = sourceCard(item, { onAsk, onClose: closer });
+    card.classList.add('inline-card');
+    anchor.after(card);
+    chip.setAttribute('aria-expanded', 'true');
+    open = { ref, card, chip, closer };
+    pushOverlay(closer);
+    requestAnimationFrame(() => card.classList.add('in'));
+    // bring the card into view without pushing its top (and the chip's paragraph) off screen
+    const r = card.getBoundingClientRect();
+    const bottomLimit = window.innerHeight - 130;
+    if (r.bottom > bottomLimit) window.scrollBy({ top: Math.min(r.bottom - bottomLimit, r.top - 110), behavior: 'smooth' });
+  });
+  return { close: closeInline };
+}
+
+/** "Sources (n)" — a collapsed list of every citation and note in a reply. */
+export function sourcesList(data) {
+  const cits = data.citations || [];
+  const notes = Object.entries(data.notes || {});
+  const count = cits.length + notes.length;
+  if (!count) return null;
+  const items = h('ul.sources-items');
+  for (const c of cits) {
+    const k = kindInfo(c.kind);
+    items.append(h('li', h('button.source-row', { type: 'button', 'data-open-ref': String(c.n) },
+      h('span.source-row-n', String(c.n)),
+      h('span.source-row-main', h('span.source-row-label', c.label), h('span.source-row-ed', c.edition_title || '')),
+      h('span.badge.kind-' + k.cls, k.short))));
+  }
+  for (const [ref, n] of notes) {
+    items.append(h('li', h('button.source-row', { type: 'button', 'data-open-ref': ref },
+      h('span.source-row-n.note', ref),
+      h('span.source-row-main', h('span.source-row-label', n.title || 'Note'), h('span.source-row-ed', NOTE_KIND[n.type] || 'Note')),
+      h('span.badge.kind-note', 'Ananta note'))));
+  }
+  return h('details.sources-list', h('summary', icon('chevronRight', { size: 16, cls: 'disclose' }), h('span', `Sources (${count})`)), items);
+}
+
+// ------------------------------------------------------------------ verification report
+export function verificationLines(v) {
+  if (!v) return { headline: 'This reply was not checked (no report was stored).', lines: [] };
+  const plural = (n, a, b) => (n === 1 ? a : b);
+  const lines = [];
+  const q = v.quotes_checked || 0;
+  const u = (v.quotes_unverified || []).length;
+  let headline;
+  if (!q) headline = 'There were no direct quotations to check.';
+  else if (!u) headline = `${q} ${plural(q, 'quotation', 'quotations')} checked against the texts — ${plural(q, 'it matches', 'all match')} the sources word for word.`;
+  else headline = `${q} ${plural(q, 'quotation', 'quotations')} checked against the texts; ${u} changed to a paraphrase because ${plural(u, 'it', 'they')} could not be verified word for word.`;
+  const removed = (v.markers_removed || []).length;
+  if (removed) lines.push(`${removed} citation ${plural(removed, 'marker was', 'markers were')} removed because ${plural(removed, 'it', 'they')} pointed to no source.`);
+  const nf = (v.refs_not_found || []).length;
+  if (nf) lines.push(`${nf} scripture ${plural(nf, 'reference', 'references')} could not be found in the library and ${plural(nf, 'is', 'are')} flagged in the text: ${(v.refs_not_found || []).join(', ')}.`);
+  const att = (v.refs_attached || []).length;
+  if (att) lines.push(`${att} ${plural(att, 'reference', 'references')} mentioned in the reply ${plural(att, 'was', 'were')} attached as ${plural(att, 'a source', 'sources')} so you can read ${plural(att, 'it', 'them')}.`);
+  if (v.refs_checked && !nf) lines.push(`${v.refs_checked} written ${plural(v.refs_checked, 'reference', 'references')} to scripture checked — found in the library.`);
+  const used = (v.used || []).length;
+  if (used) lines.push(`Every citation number in the reply points to a passage you can open (${used} cited).`);
+  return { headline, lines, unverified: v.quotes_unverified || [] };
+}
+
+export function verificationPanel(v, { draftChanged = false } = {}) {
+  const { headline, lines, unverified = [] } = verificationLines(v);
+  return h('div.verify-panel',
+    h('p.verify-head', icon('shield', { size: 18 }), h('span', headline)),
+    lines.length ? h('ul.verify-lines', lines.map((l) => h('li', l))) : null,
+    unverified.length ? h('div.verify-unverified', h('p.caps', 'Shown as paraphrase'), unverified.map((q) => h('p.serif.small', `“${q}”`))) : null,
+    draftChanged ? h('p.small.muted', 'The text you saw while it was being written was adjusted by these checks.') : null,
+    h('p.small.muted', 'Checks are automatic and literal: they confirm wording and references against your library — not interpretation. Read the sources and trust your own understanding.'));
+}
+
+// ------------------------------------------------------------------ crisis card
+function telLinks(contact) {
+  const frag = document.createDocumentFragment();
+  const re = /(\+?\d[\d -]{1,15}\d)/g;
+  let last = 0, m;
+  const s = String(contact || '');
+  if (/^[\w.-]+\.(com|org|net|in)$/i.test(s.trim())) {
+    frag.append(h('a', { href: 'https://' + s.trim(), target: '_blank', rel: 'noopener noreferrer' }, s.trim()));
+    return frag;
+  }
+  while ((m = re.exec(s))) {
+    frag.append(s.slice(last, m.index));
+    frag.append(h('a.tel', { href: 'tel:' + m[1].replace(/[^\d+]/g, '') }, m[1]));
+    last = m.index + m[1].length;
+  }
+  frag.append(s.slice(last));
+  return frag;
+}
+
+/** A calm, clearly visible card with helplines (resources come from the server's safety event). */
+export function crisisCard(resources) {
+  const regions = (resources || []).filter((r) => r && r.items && r.items.length);
+  if (!regions.length) return null;
+  const list = h('div.care-list');
+  const show = (i) => {
+    list.replaceChildren(h('ul', regions[i].items.map((it) => h('li', h('span.care-name', it.name), h('span.care-contact', telLinks(it.contact))))));
+    tabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  };
+  const tabs = h('div.care-tabs', { role: 'group', 'aria-label': 'Region' },
+    regions.map((r, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => show(i) }, r.label)));
+  const card = h('section.care-card', { 'aria-label': 'Support is available' },
+    h('h2.care-title.serif', 'You don’t have to carry this alone'),
+    h('p', 'If you are thinking about ending your life, might hurt yourself, or are in danger, please reach out to someone now. You can call or text — you don’t need the right words.'),
+    regions.length > 1 ? tabs : null,
+    list);
+  show(0);
+  return card;
+}
+
+/** Quiet note shown for 'elevated' safety signals (no resources attached by the server). */
+export function careNote(onShow) {
+  return h('div.care-note', icon('info', { size: 16 }),
+    h('span', 'If you are not safe where you are, help is available. '),
+    h('button.link-btn', { type: 'button', onclick: onShow }, 'Show helplines'));
+}
+
+// ------------------------------------------------------------------ errors in plain language
+/**
+ * Turn a raw server/model error into a sentence a person can act on.
+ * Returns { text, detail, settings } — detail is the original message (shown small), settings
+ * says whether a "Settings › Model" link would help.
+ */
+export function explainError(message) {
+  const raw = String(message || '').trim();
+  let m;
+  if ((m = raw.match(/model ['"“]?([^'"”]+)['"”]? not found/i))) {
+    return { text: `The language model “${m[1]}” isn’t installed on your Mac, so Ananta can’t reply yet. Choose an installed model in Settings › Model.`, detail: raw, settings: true };
+  }
+  if (/connection refused|connect(ion)? ?error|failed to establish|unreachable|ECONNREFUSED|cannot connect/i.test(raw) && /ollama|11434|llm|model/i.test(raw)) {
+    return { text: 'Ananta couldn’t reach Ollama, the program that runs the language model on your Mac. Check that it is running, then try again.', detail: raw, settings: true };
+  }
+  if (/timed? ?out|timeout/i.test(raw)) {
+    return { text: 'The language model took too long to answer. Your Mac may be busy — try again in a moment, or choose a smaller model in Settings › Model.', detail: raw, settings: true };
+  }
+  if (/api[_ -]?key|401|unauthori[sz]ed|authentication/i.test(raw)) {
+    return { text: 'The external model refused the API key. Check it in Settings › External model.', detail: raw, settings: true };
+  }
+  return { text: raw || 'Something went wrong while replying.', detail: '', settings: false };
+}

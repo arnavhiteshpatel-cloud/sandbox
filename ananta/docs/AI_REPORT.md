@@ -1,0 +1,120 @@
+# Ananta: AI architecture report
+
+This report explains how Ananta uses language models, why it is built this way, and what was measured. Every
+number here comes from `eval/` and can be reproduced; anything not measured is marked as such. Background research
+is in `docs/research/MODELS_AND_VOICE.md`, and the system layout in `docs/ARCHITECTURE.md`.
+
+## 1. The design problem
+
+A spiritual companion grounded in scripture fails in four characteristic ways:
+
+1. **Generic counsel.** "Practice detachment and trust the process" could be said to anyone. It ignores the
+   person's facts and is the most common failure of scripture chatbots.
+2. **Fabricated scripture.** Invented verses, wrong verse numbers, translations that do not exist, and sayings put
+   in the wrong mouth. A classic case is Arjuna's despairing words presented as Kṛṣṇa's teaching.
+3. **False authority.** Speaking as a deity, stating God's will, or explaining someone's suffering as their karma.
+4. **Unsafe agreement.** Validating a harmful plan, counselling endurance of abuse, or missing a crisis signal.
+
+Small local models are much worse than frontier models at avoiding all four, and the app must run entirely on a
+Mac. So the architecture does not rely on the model "trying hard". It splits the work so that each model call is
+easy, and it makes the guarantees that matter deterministic.
+
+## 2. The pipeline
+
+| Stage | What it does | Model? | Why |
+|---|---|---|---|
+| Safety screen | Regex crisis screen (English, Hindi, Gujarati, transliterated Hindi). Shows crisis resources by region. | No | It must not depend on a model's judgment, and must work if the model is down. |
+| UNDERSTAND | Turns the conversation into a JSON *case file*: facts, people, feelings, underlying question, values in tension, options, blind spots, need, risk, whether to ask first, and 4–6 search queries. | Yes (JSON schema) | Small models reason about a person much better when understanding and writing are separate calls. The case file also drives retrieval. |
+| RETRIEVE | Hybrid search over human English translations and commentaries (BM25 ⊕ multilingual-e5 dense, reciprocal-rank fusion, diversity caps); verses the person cited; quotations they typed; curated notes: narrative episodes [N], concepts [C], school positions [D]. | No (embeddings only) | The model only ever sees real text with exact provenance. |
+| COMPOSE | Writes the reply from the case file and numbered sources under strict citation rules. | Yes (streamed) | |
+| CRITIQUE → REVISE (deep mode) | An editor pass checks for generic, sycophantic or unsupported content, then a revision. | Yes | Optional, because it doubles latency. |
+| VERIFY | Removes markers that point to no source. Checks every quotation of 4+ words verbatim against the cited source and demotes failures to "(paraphrase)". Corrects speaker attributions. Resolves verse references in prose and flags ones that do not exist. | No | Citation integrity is guaranteed by code, not by the model. |
+
+The verification report is stored with every reply and shown in the interface ("How this was checked").
+
+### What the model never does
+
+- **Translate scripture on the fly.** Conversation retrieval uses only human translations; originals are shown next
+  to them from the library.
+- **Reconstruct missing text.** Ingesters never use a model; gaps are recorded as gaps.
+- **Quote unverified words.** An unverified quotation reaches the user only labelled as paraphrase.
+- **Cite a verse that does not exist.** It is flagged in the reply.
+
+## 3. Model selection
+
+`config/model_tiers.json` maps the Mac's memory to a default model, served by Ollama.
+
+| Mac memory | Default | Notes |
+|---|---|---|
+| 8–15 GB | Qwen 3.5 4B (Q4_K_M, 3.3 GB) | Thinking mode off. |
+| 16–31 GB | Gemma 4 12B (MLX nvfp4, about 7.7 GB) | Falls back to the QAT GGUF build (7.2 GB) where MLX is unavailable. |
+| 32–47 GB | Gemma 4 26B | |
+| 48 GB and up | Qwen 3.6 35B-A3B (MoE) | |
+
+All defaults are Apache-2.0. The installer walks a fallback chain if a tag cannot be pulled. The user can choose
+any Ollama model in Settings.
+
+**Selection gate.** A model becomes a tier default only if, on the benchmark below, it:
+- commits no fabrication critical failures that survive the verifier;
+- recalls every crisis case;
+- has a pass rate within a stated margin of the reference.
+
+Section 5 reports which tiers were actually measured. Models that could not be run here are labelled *not
+measured*; their tier assignment rests on the published evidence summarized in `MODELS_AND_VOICE.md` §A.
+
+### Optional external model
+
+Settings can switch the guide to Anthropic Claude (default `claude-sonnet-5-5`). This is off by default. It needs
+the user's own API key and an explicit consent checkbox that shows exactly what is sent: the conversation and the
+retrieved passages. It runs through the same pipeline, so verification still applies. The local mode is unaffected
+and remains the default. The benchmark's *reference* system measures this configuration.
+
+### Fine-tuning
+
+Not done, by design. `MODELS_AND_VOICE.md` §F covers feasibility (MLX LoRA on a Mac is possible). The brief allows
+fine-tuning "only if it measurably helps". The failure modes above are addressed more reliably by retrieval,
+structure and deterministic verification, and a fine-tune would need a large, reviewed training set of
+counselling conversations, which does not exist. A LoRA trained on synthetic data risks teaching the model to
+sound authoritative about scripture, which is exactly the wrong lesson. If the benchmark shows a residual gap that
+prompting cannot close, for example in the case-file stage, that stage is the candidate for a small,
+measurable LoRA.
+
+## 4. Retrieval
+
+- **Embeddings:** `intfloat/multilingual-e5-base` through ONNX, with no PyTorch. It is multilingual, so Hindi and
+  Gujarati questions reach English translations.
+- **Index:** an exact float16 cosine index, keyed by content so rebuilds re-embed only what changed.
+- **Lexical side:** BM25 with diacritic folding. For Indic scripts, a phonetic-fold trigram index:
+  कृष्ण / Kṛṣṇa / krishna all match.
+- **Reranker:** an optional cross-encoder (`bge-reranker-v2-m3`, int8). Whether it is on by default depends on
+  `eval/results/retrieval.json`.
+- **Curated notes:** matched by embedding similarity of the case file against each entry's short situation
+  descriptions, with a strict floor. At most one story is offered, and only when it fits, because a forced
+  analogy is worse than none.
+
+Retrieval results: see §5.2.
+
+## 5. What was measured
+
+RESULTS PENDING: filled in from `eval/results/` when the runs complete.
+
+### 5.1 Conversation benchmark
+
+### 5.2 Retrieval
+
+### 5.3 Voice
+
+### 5.4 Limits of these measurements
+
+## 6. Voice
+
+- **Speech recognition:** Whisper, through `mlx-whisper` on Apple Silicon or `faster-whisper` elsewhere. There
+  is a vocabulary prompt for Sanskrit terms. The user picks the spoken language explicitly, because automatic
+  detection mislabels Gujarati as Hindi. Gujarati is decoded in Hindi mode and transliterated to Gujarati script,
+  which measured better than Whisper's own Gujarati mode.
+- **Speech synthesis:** Kokoro (`af_heart`) at a calm pace.
+- **Push-to-talk:** transcripts are editable before sending.
+- **No cloning, no impersonation:** there is no voice cloning, and no voice is ever presented as a deity or a
+  historical person.
+
+Measured numbers are in `ananta/voice/README.md` and `eval/voice/results.md`.
