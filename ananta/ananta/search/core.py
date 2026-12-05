@@ -470,16 +470,17 @@ class Retriever:
     def search(self, query: str, k: int = 12, per_work: int = 3, per_edition: int = 2,
                exclude_works: set[str] | None = None, only_works: set[str] | None = None,
                modes: tuple[str, ...] = ("bm25", "dense"), rerank: bool = False,
-               rerank_pool: int = 30) -> list[Hit]:
+               rerank_pool: int = 30, qvec=None) -> list[Hit]:
         """Hybrid search. With rerank=True (and a reranker configured), the top `rerank_pool` fused candidates are
-        re-scored by the cross-encoder before the diversity rules pick the final k."""
+        re-scored by the cross-encoder before the diversity rules pick the final k. `qvec`: the query's embedding when
+        the caller has already computed it."""
         rankings = []
         bm = self.lib.bm25_chunks(query, k=60) if "bm25" in modes else []
         rankings.append([c for c, _ in bm])
         dense_rank: list[int] = []
         if self.dense_ready and "dense" in modes:
             try:
-                qv = self.embedder.embed_query(query)
+                qv = qvec if qvec is not None else self.embedder.embed_query(query)
                 dense_rank = [c for c, _ in self.index.search(qv, k=60)]
                 rankings.append(dense_rank)
             except Exception:

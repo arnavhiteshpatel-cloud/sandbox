@@ -101,6 +101,11 @@ class Embedder:
         p = QUERY_PREFIX.get(self.cfg.model, "")
         return self._embed([p + text])[0]
 
+    def embed_queries(self, texts: list[str]) -> np.ndarray:
+        """Several queries in one batch (the guide's case file, search plan and the person's words)."""
+        p = QUERY_PREFIX.get(self.cfg.model, "")
+        return self._embed([p + t for t in texts]) if texts else np.zeros((0, 1), dtype=np.float32)
+
     def available(self) -> bool:
         try:
             self._embed(["ping"])
