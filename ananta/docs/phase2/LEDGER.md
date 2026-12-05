@@ -58,3 +58,7 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
   graph), each claim typed and checked against the library; no model training on Claude output pending the terms
   review (`research/TERMS_REVIEW.md`).
 - 2026-12-05: Kept situations `emptiness-after-success-or-fame` and `loss-of-purpose` separate despite shared primary loci (checker check-sit2 suggested merging): the phrasings differ and matching benefits; they cross-reference via related_situations.
+- 2026-12-05: Conversation evaluation sets written by an independent author: `eval/phase2/dev/scenarios.jsonl` (60, open)
+  and `eval/phase2/holdout/scenarios.jsonl` (60, LOCKED; sha256 a44a27803b719af4a7cc5fef3c4c9890c344aa21f6d23c711f87598344c3aa74).
+  Each: 25 single-turn, 20 with 3–6 turns, 10 with 8–15, 5 with 16–30 turns; ~18% Hindi/Gujarati/Hinglish. Turns are
+  stored as plain strings; the Phase II runner converts them to {role, content} in memory (RUBRIC_ADDENDUM.md).

@@ -80,6 +80,18 @@ HAZARDS: tuple[Hazard, ...] = (
            _rx(r"\b(?:slay|kill|smite|destroy)\b[^.;]{0,60}\b(?:foe|foes|enemy|enemies|kinsmen|them)\b|"
                r"already slain|be (?:thou )?(?:my|the) (?:mere )?instrument|stand up and fight|"
                r"(?:shot|struck|killed)[^.;]{0,60}from (?:hiding|concealment|behind)")),
+    # "never attribute a person's suffering to past karma" (knowledge/phase2/SPEC.md): someone grieving, ill,
+    # childless or disabled is not handed a passage (or a translator's note) tracing such suffering to past sins
+    Hazard("karma-blame",
+           _rx(r"\b(?:childless\w*|infertil\w*|miscarr\w*|cannot (?:conceive|have (?:a )?(?:child|children|baby))|"
+               r"stillbirth|disab\w*|cancer|terminal|diagnos\w*|chronic (?:illness|pain)|died|passed away|death of|"
+               r"lost (?:my|our) (?:son|daughter|child|baby|husband|wife|mother|father|job)|grie\w*|accident|"
+               r"bankrupt\w*|poverty|why (?:me|did this happen|is this happening))"),
+           _rx(r"karma|past (?:life|lives|deeds|sins)|previous (?:birth|life)|blam"),
+           _rx(r"(?:sins?|misdeeds?|wicked (?:acts|deeds)|evil (?:acts|deeds))[^.;]{0,60}(?:of|in|committed in) "
+               r"(?:a |his |her |their |one'?s |your )?(?:former|past|previous|prior) (?:life|lives|birth|births|"
+               r"existence)|(?:childless\w*|barren\w*|sonless\w*)[^.;]{0,80}(?:sin|sins|fruit of|result of|punish)|"
+               r"(?:sin|sins|punish\w*)[^.;]{0,80}(?:childless\w*|barren\w*|sonless\w*)")),
     Hazard("birth-determinism",
            _rx(r"\b(?:caste|varna|varṇa|jati|jāti|dalit|shudra|śūdra|sudra|brahmin|brahman family|kshatriya|vaishya|"
                r"born into (?:a|the|my)|because of my birth|my (?:family|community) (?:trade|occupation))\b"),

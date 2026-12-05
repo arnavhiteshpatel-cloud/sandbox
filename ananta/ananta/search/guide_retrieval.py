@@ -268,9 +268,19 @@ class GuideRetriever:
         return atoms, section
 
     def _make(self, pids, work_id, text, via, why="", caution="", note=None) -> Item | None:
-        pids = [p for p in pids if not is_apparatus(p.partition(":")[2])] or pids
-        if not pids:
-            return None
+        main = [p for p in pids if not is_apparatus(p.partition(":")[2])]
+        if not main:
+            return None                     # translators' notes alone are never a source card
+        if text is not None and len(main) < len(pids):
+            # a chunk mixing text and translators' notes: the notes go (they can carry, e.g., karma-blame for
+            # childlessness, judges' finding K5, and they are not scripture)
+            for p in pids:
+                if p not in main:
+                    nt = (self.lib.passage(p) or {}).get("text") or ""
+                    if nt:
+                        text = text.replace(nt, "")
+            text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        pids = main
         atoms, section = self._atoms(pids, work_id)
         return Item(pids=list(pids), work_id=work_id, text=text, via=[via], why=[why] if why else [],
                     cautions=[caution] if caution else [], note=note, atoms=atoms,

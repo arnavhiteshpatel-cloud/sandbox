@@ -454,7 +454,6 @@ def parse(text: str, bes: dict, ref_vocab: set | None = None) -> Parsed:
         units = units_of(kept, vocab, P.stats)
         placed = assign(ch, units, bes, P.issues)
         verse_at = {id(u): (a, b) for u, a, b in placed}
-        units = _late_footnotes(units, verse_at, notes, P.stats)
         cur_key = (ch, 0)
         intro_buf: list[str] = []
         for u in units:

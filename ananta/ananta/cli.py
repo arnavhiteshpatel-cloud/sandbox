@@ -169,7 +169,42 @@ def lan_names() -> tuple[list[str], list[str]]:
             ips.append(ip)
     except Exception:
         pass
+    if tailscale_opted_in():      # optional: the person installed Tailscale and asked for it (`ananta cert --tailscale on`)
+        ips += [ip for ip in tailscale_ips() if ip not in ips]
     return names, ips
+
+
+# Optional, user-installed private network (Tailscale) for use away from home. Off unless the person turns it on;
+# Ananta never installs or configures Tailscale and adds no relay of its own. When on, this Mac's own Tailscale
+# address (one IP in 100.64.0.0/10) is added to the certificate and to the names the server answers to.
+TAILSCALE_FLAG = "tailscale-on"
+
+
+def tailscale_opted_in() -> bool:
+    try:
+        return (ananta_home() / "tls" / TAILSCALE_FLAG).exists()
+    except OSError:
+        return False
+
+
+def parse_tailscale_ips(ifconfig_text: str) -> list[str]:
+    """IPv4 addresses in Tailscale's range (100.64.0.0/10) from `ifconfig` output ("inet 100.x.y.z --> …")."""
+    import ipaddress
+    out = []
+    for m in re.finditer(r"^\s*inet\s+(\d+\.\d+\.\d+\.\d+)", ifconfig_text or "", re.M):
+        try:
+            if ipaddress.ip_address(m.group(1)) in ipaddress.ip_network("100.64.0.0/10") and m.group(1) not in out:
+                out.append(m.group(1))
+        except ValueError:
+            continue
+    return out
+
+
+def tailscale_ips() -> list[str]:
+    try:
+        return parse_tailscale_ips(subprocess.run(["ifconfig"], capture_output=True, text=True, timeout=5).stdout)
+    except Exception:
+        return []
 
 
 def _name_constraints(names: list[str] | None = None, ips: list[str] | None = None):
@@ -412,6 +447,18 @@ def model_fits_or_explain(tag: str, num_ctx: int | None = None, download: bool =
 
 
 def cmd_cert(a) -> None:
+    ts = getattr(a, "tailscale", None)
+    if ts:
+        flag = tls_dir() / TAILSCALE_FLAG
+        if ts == "on":
+            if not tailscale_ips():
+                sys.exit("No Tailscale address found on this Mac. Install Tailscale, sign in, connect, then try again.")
+            flag.write_text("on\n")
+        else:
+            flag.unlink(missing_ok=True)
+        a.force = True            # the certificate authority's scope changes, so make a new one
+        _say(f"Tailscale access turned {ts}. A new certificate is made now: on the iPhone, remove the old Ananta "
+             "profile and install the new one, then pair again (see docs/IPHONE.md).")
     ca, crt, _ = make_cert(force=getattr(a, "force", False))
     names, ips = lan_names()
     _say(f"Certificate authority: {ca}\nSHA-256 fingerprint: {ca_fingerprint(ca)}\n"
@@ -825,7 +872,9 @@ def cmd_serve(a) -> None:
     lan_info = None
     if a.lan:
         names, ips = lan_names()
-        host = next((n for n in names if n.endswith(".local")), ips[-1])
+        ts = tailscale_ips() if tailscale_opted_in() else []
+        # with the optional Tailscale route on, links and QR codes use the Tailscale address (works at home too)
+        host = ts[0] if ts and ts[0] in ips else next((n for n in names if n.endswith(".local")), ips[-1])
         lan_info = {"host": host, "ips": ips[1:], "app_url": f"https://{host}:{a.lan_port}",
                     "ca_url": f"http://{host}:{a.ca_port}/ca"}
     app = create_app(lan=a.lan, lan_info=lan_info)
@@ -1098,6 +1147,8 @@ def main(argv: list[str] | None = None) -> None:
     s.set_defaults(fn=cmd_model)
     s = sub.add_parser("cert")
     s.add_argument("--force", action="store_true")
+    s.add_argument("--tailscale", choices=["on", "off"],
+                   help="optional: also accept this Mac's Tailscale address (for use away from home)")
     s.set_defaults(fn=cmd_cert)
     sub.add_parser("voice-setup").set_defaults(fn=cmd_voice_setup)
     s = sub.add_parser("ingest")
