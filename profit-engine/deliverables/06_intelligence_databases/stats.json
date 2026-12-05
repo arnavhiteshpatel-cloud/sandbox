@@ -1,0 +1,71 @@
+{
+ "generated": "2026-12-05",
+ "window": "signals dated 2026-11-05 to 2026-12-04 (30-day backfill)",
+ "tables": {
+  "records": 4942,
+  "entities": 3733,
+  "entity_ids": 2640,
+  "signals": 6155,
+  "snapshots": 114199,
+  "scores": 5944
+ },
+ "signals_by_type": {
+  "authority_pending": 1879,
+  "building_permit": 1712,
+  "new_motor_carrier": 1167,
+  "authority_granted": 723,
+  "business_license": 514,
+  "federal_contract_award": 160
+ },
+ "signals_by_state": {
+  "IL": 3794,
+  "IN": 717,
+  "MO": 469,
+  "KY": 457,
+  "WI": 404,
+  "IA": 272,
+  "FL": 6,
+  "NJ": 4,
+  "CA": 4,
+  "VA": 3,
+  "TX": 3,
+  "OH": 3,
+  "KS": 3,
+  "PA": 2,
+  "NY": 2,
+  "NM": 2,
+  "NC": 2,
+  "MI": 2,
+  "DE": 2,
+  "SC": 1,
+  "NV": 1,
+  "MN": 1,
+  "CO": 1
+ },
+ "tiers_by_need": {
+  "equipment_finance": {
+   "B": 28,
+   "C": 330,
+   "D": 777
+  },
+  "commercial_insurance": {
+   "A": 7,
+   "B": 401,
+   "C": 1042,
+   "D": 1236
+  },
+  "working_capital": {
+   "A": 4,
+   "B": 13,
+   "C": 345,
+   "D": 1761
+  }
+ },
+ "records_by_source": {
+  "chi_business_licenses": 514,
+  "chi_permits": 412,
+  "fmcsa_census": 3769,
+  "louisville_permits": 87,
+  "usaspending_awards": 160
+ }
+}
