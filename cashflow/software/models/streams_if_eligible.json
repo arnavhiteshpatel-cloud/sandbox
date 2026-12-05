@@ -1,0 +1,400 @@
+{
+ "_note": "ONLY IF ELIGIBLE. The finalists plus two red-team RT5 streams that apply only to some owners: W3b-05 lodger (needs an owned home or written landlord consent, a spare bedroom, insurer consent and willingness to share the home; loss up to $6,000 if a lodger has to be removed, booked at d90) and W3a-01 sperm donation (male, about 18-39, within about 30 minutes of one of about 17 bank metros; p_work 0.2 is the chance of being accepted). Their p_work is conditional on that eligibility. W3b-03 parking is left out: it uses the same spot as O-02 and adds at most about $190 a month. Inputs copied from the red teams' verdicts.json (subjective ESTIMATES). p_work = 1 - p_fail. Sniffspot and Neighbor share an 'owner_property' shock (no suitable property) of 0.3; their p_work is raised so each stream's own chance of working is unchanged. Monthly net is before income tax.",
+ "risk_groups": {
+  "owner_property": 0.3
+ },
+ "streams": [
+  {
+   "id": "N-01 plasma",
+   "hours_week": 3.5,
+   "p_work": 0.7,
+   "risk_group": null,
+   "cash_before_revenue": 0,
+   "max_loss": 20,
+   "monthly_net": {
+    "d30": [
+     250,
+     550,
+     780
+    ],
+    "d60": [
+     180,
+     370,
+     440
+    ],
+    "d90": [
+     170,
+     370,
+     440
+    ],
+    "d180": [
+     150,
+     360,
+     440
+    ],
+    "d365": [
+     120,
+     340,
+     440
+    ]
+   },
+   "redteam": {
+    "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+    "score": 74,
+    "p250": 0.5,
+    "p500": 0.1,
+    "p1000": 0.0,
+    "p_fail": 0.3
+   }
+  },
+  {
+   "id": "N-02 user_research",
+   "hours_week": 1.0,
+   "p_work": 0.55,
+   "risk_group": null,
+   "cash_before_revenue": 0,
+   "max_loss": 0,
+   "monthly_net": {
+    "d30": [
+     0,
+     50,
+     200
+    ],
+    "d60": [
+     0,
+     100,
+     250
+    ],
+    "d90": [
+     25,
+     120,
+     300
+    ],
+    "d180": [
+     25,
+     120,
+     300
+    ],
+    "d365": [
+     25,
+     120,
+     300
+    ]
+   },
+   "redteam": {
+    "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+    "score": 60,
+    "p250": 0.12,
+    "p500": 0.03,
+    "p1000": 0.01,
+    "p_fail": 0.45
+   }
+  },
+  {
+   "id": "C-03 mtg_buylist",
+   "hours_week": 2.5,
+   "p_work": 0.4,
+   "risk_group": null,
+   "cash_before_revenue": 400,
+   "max_loss": 150,
+   "monthly_net": {
+    "d30": [
+     -60,
+     30,
+     80
+    ],
+    "d60": [
+     0,
+     80,
+     200
+    ],
+    "d90": [
+     0,
+     95,
+     250
+    ],
+    "d180": [
+     0,
+     100,
+     300
+    ],
+    "d365": [
+     0,
+     90,
+     300
+    ]
+   },
+   "redteam": {
+    "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+    "score": 55,
+    "p250": 0.15,
+    "p500": 0.04,
+    "p1000": 0.01,
+    "p_fail": 0.6
+   },
+   "loss_horizon": "d60"
+  },
+  {
+   "id": "G-01 payroll_referrals",
+   "hours_week": 0.4,
+   "p_work": 0.2,
+   "risk_group": null,
+   "cash_before_revenue": 12,
+   "max_loss": 12,
+   "monthly_net": {
+    "d30": [
+     0,
+     0,
+     0
+    ],
+    "d60": [
+     0,
+     0,
+     0
+    ],
+    "d90": [
+     0,
+     0,
+     50
+    ],
+    "d180": [
+     0,
+     20,
+     120
+    ],
+    "d365": [
+     0,
+     40,
+     250
+    ]
+   },
+   "redteam": {
+    "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+    "score": 41,
+    "p250": 0.05,
+    "p500": 0.02,
+    "p1000": 0.01,
+    "p_fail": 0.8
+   }
+  },
+  {
+   "id": "K-01 wordpress_care",
+   "hours_week": 1.0,
+   "p_work": 0.3,
+   "risk_group": null,
+   "cash_before_revenue": 0,
+   "max_loss": 10,
+   "monthly_net": {
+    "d30": [
+     0,
+     0,
+     75
+    ],
+    "d60": [
+     0,
+     70,
+     150
+    ],
+    "d90": [
+     0,
+     70,
+     220
+    ],
+    "d180": [
+     0,
+     150,
+     300
+    ],
+    "d365": [
+     0,
+     150,
+     450
+    ]
+   },
+   "redteam": {
+    "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+    "score": 37,
+    "p250": 0.15,
+    "p500": 0.05,
+    "p1000": 0.01,
+    "p_fail": 0.7
+   }
+  },
+  {
+   "id": "O-01 sniffspot",
+   "hours_week": 1.5,
+   "p_work": 0.286,
+   "risk_group": "owner_property",
+   "cash_before_revenue": 0,
+   "max_loss": 50,
+   "monthly_net": {
+    "d30": [
+     0,
+     0,
+     100
+    ],
+    "d60": [
+     0,
+     60,
+     200
+    ],
+    "d90": [
+     0,
+     120,
+     350
+    ],
+    "d180": [
+     0,
+     160,
+     450
+    ],
+    "d365": [
+     0,
+     175,
+     550
+    ]
+   },
+   "redteam": {
+    "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+    "score": 47,
+    "p250": 0.1,
+    "p500": 0.03,
+    "p1000": 0.01,
+    "p_fail": 0.8
+   }
+  },
+  {
+   "id": "O-02 neighbor_storage",
+   "hours_week": 0.25,
+   "p_work": 0.357,
+   "risk_group": "owner_property",
+   "cash_before_revenue": 0,
+   "max_loss": 0,
+   "monthly_net": {
+    "d30": [
+     0,
+     0,
+     0
+    ],
+    "d60": [
+     0,
+     0,
+     100
+    ],
+    "d90": [
+     0,
+     60,
+     150
+    ],
+    "d180": [
+     0,
+     90,
+     250
+    ],
+    "d365": [
+     0,
+     100,
+     300
+    ]
+   },
+   "redteam": {
+    "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+    "score": 48,
+    "p250": 0.08,
+    "p500": 0.02,
+    "p1000": 0.005,
+    "p_fail": 0.75
+   }
+  },
+  {
+   "id": "W3b-05 lodger",
+   "hours_week": 0.5,
+   "p_work": 0.75,
+   "risk_group": null,
+   "cash_before_revenue": 300,
+   "max_loss": 6000,
+   "loss_horizon": "d90",
+   "monthly_net": {
+    "d30": [
+     0,
+     0,
+     500
+    ],
+    "d60": [
+     0,
+     545,
+     975
+    ],
+    "d90": [
+     310,
+     545,
+     975
+    ],
+    "d180": [
+     310,
+     545,
+     975
+    ],
+    "d365": [
+     250,
+     520,
+     950
+    ]
+   },
+   "redteam": {
+    "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+    "score": 64,
+    "p250": 0.65,
+    "p500": 0.45,
+    "p1000": 0.08,
+    "p_fail": 0.25,
+    "id": "W3b-05"
+   }
+  },
+  {
+   "id": "W3a-01 sperm_donation",
+   "hours_week": 2.0,
+   "p_work": 0.2,
+   "risk_group": null,
+   "cash_before_revenue": 0,
+   "max_loss": 0,
+   "loss_horizon": "d30",
+   "monthly_net": {
+    "d30": [
+     0,
+     0,
+     150
+    ],
+    "d60": [
+     0,
+     100,
+     400
+    ],
+    "d90": [
+     0,
+     600,
+     1200
+    ],
+    "d180": [
+     0,
+     650,
+     1400
+    ],
+    "d365": [
+     0,
+     650,
+     1400
+    ]
+   },
+   "redteam": {
+    "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+    "score": 55,
+    "p250": 0.15,
+    "p500": 0.12,
+    "p1000": 0.04,
+    "p_fail": 0.8,
+    "id": "W3a-01"
+   }
+  }
+ ]
+}
