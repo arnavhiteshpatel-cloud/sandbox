@@ -253,3 +253,89 @@ def write_spot_check_sheet(path: Path, picks: list[tuple[str, str]]) -> None:
     with path.open("w", encoding="utf-8") as fh:
         for ref, text in picks:
             fh.write(f"=== {ref}\n{text}\n\n")
+
+
+# ------------------------------------------------------------------------------------------ DjVu XML layout
+
+class DPara:
+    """One OCR paragraph of a DjVu XML page with the layout facts used to tell body text from foot-notes:
+    median word height `h` and median line pitch `pitch` (0 for a one-line paragraph), in scan pixels."""
+    __slots__ = ("page", "idx", "lines", "h", "pitch", "confs", "top", "bottom", "cls")
+
+    def __init__(self, page, idx, lines, h, pitch, confs, top, bottom):
+        self.page, self.idx, self.lines, self.h, self.pitch = page, idx, lines, h, pitch
+        self.confs, self.top, self.bottom = confs, top, bottom
+        self.cls = ""          # set by classify_page: head | body | note | junk
+
+    @property
+    def text(self) -> str:
+        return "\n".join(self.lines)
+
+    def __repr__(self):
+        return f"DPara(p{self.page}#{self.idx} {self.cls} h={self.h:.0f} pitch={self.pitch:.0f} {self.lines[0][:40]!r})"
+
+
+def djvu_pages(xml: bytes | str | Path) -> list[list[DPara]]:
+    """Parse an Internet Archive `_djvu.xml` file into pages of DPara (reading order as in the file)."""
+    import io
+    import statistics
+    from xml.etree import ElementTree as ET
+    src = io.BytesIO(xml.encode("utf-8") if isinstance(xml, str) else xml) if not isinstance(xml, Path) else str(xml)
+    pages: list[list[DPara]] = []
+    for _ev, el in ET.iterparse(src, events=("end",)):
+        if el.tag != "OBJECT":
+            continue
+        page: list[DPara] = []
+        for par in el.iter("PARAGRAPH"):
+            lines, hs, confs, tops, bots = [], [], [], [], []
+            for ln in par.iter("LINE"):
+                ws = list(ln.iter("WORD"))
+                if not ws:
+                    continue
+                toks = []
+                lt = []
+                for w in ws:
+                    c = [int(x) for x in (w.get("coords") or "0,0,0,0").split(",")[:4]]
+                    l_, b_, r_, t_ = c
+                    hs.append(b_ - t_)
+                    lt.append(t_)
+                    bots.append(b_)
+                    try:
+                        confs.append(int(w.get("x-confidence") or -1))
+                    except ValueError:
+                        confs.append(-1)
+                    toks.append((w.text or "").strip())
+                lines.append(" ".join(t for t in toks if t))
+                tops.append(min(lt))
+            if not lines:
+                continue
+            pitch = statistics.median([b - a for a, b in zip(tops, tops[1:])]) if len(tops) > 1 else 0.0
+            page.append(DPara(len(pages) + 1, len(page), lines, statistics.median(hs), pitch, confs,
+                              min(tops), max(bots)))
+        pages.append(page)
+        el.clear()
+    return pages
+
+
+def classify_page(page: list[DPara], body_pitch: float, body_h: float, ratio: float = 0.88) -> None:
+    """Mark each paragraph body / note / junk by type size relative to the book's body type (`body_pitch`,
+    `body_h`): foot-notes in the SBE volumes are set about 80% of the body size. A paragraph with fewer than
+    3 letters is junk (scan specks, stray page-edge characters)."""
+    for p in page:
+        letters = sum(ch.isalpha() for ch in p.text)
+        if letters < 3:
+            p.cls = "junk"
+        elif p.pitch and len(p.lines) >= 2:
+            p.cls = "body" if p.pitch >= ratio * body_pitch else "note"
+        else:
+            p.cls = "body" if p.h >= ratio * body_h else "note"
+
+
+def body_metrics(pages: list[list[DPara]]) -> tuple[float, float]:
+    """The body type's line pitch and word height: the upper mode of multi-line paragraphs."""
+    import statistics
+    pitches = sorted(p.pitch for pg in pages for p in pg if len(p.lines) >= 3 and p.pitch)
+    hs = sorted(p.h for pg in pages for p in pg if len(p.lines) >= 3)
+    top_p = pitches[int(len(pitches) * 0.6):]
+    top_h = hs[int(len(hs) * 0.6):]
+    return statistics.median(top_p), statistics.median(top_h)

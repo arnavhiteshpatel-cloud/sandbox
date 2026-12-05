@@ -49,10 +49,12 @@ HAZARDS: tuple[Hazard, ...] = (
                r"never (?:leave|forsake|desert) (?:her|thy|your) (?:husband|lord)|"
                r"forgive[^.;]{0,40}(?:every|all|whatever) (?:injur|wrong|offen)")),
     Hazard("deception",
-           _rx(r"\b(?:lie|lying|fake|falsif\w*|fudge|cook(?:ing)? the books|forg(?:e|ed|ing)|backdate|bribe|"
-               r"cover(?:ing)? (?:it|this|up)|fraud|cheat(?:ing)? (?:on )?(?:the|my|our) (?:exam|test|report|tax|claim|"
-               r"audit|numbers)|misreport|doctor(?:ed|ing)? (?:the )?(?:report|data|numbers)|inflate the|"
-               r"jhooth)\b"),
+           _rx(r"\b(?:tell(?:ing)? (?:a |them )?lies?|lie (?:to|about|on)|lying (?:to|about|on)|white lie|"
+               r"fake (?:a|the|my|our) (?:report|document|certificate|signature|bill|receipt|claim|data)|"
+               r"falsif\w*|fudg(?:e|ing)|cook(?:ing)? the books|forg(?:e|ed|ing) (?:a|the|his|her|my)|backdat\w*|"
+               r"brib(?:e|es|ed|ing)|cover(?:ing)? (?:it|this|that) up|commit(?:ting)? fraud|fraudulent|"
+               r"insurance fraud|cheat(?:ing)? (?:on )?(?:the|my|our) (?:exam|test|tax|taxes|claim|audit)|misreport\w*|"
+               r"doctor(?:ed|ing)? (?:the )?(?:report|data|numbers)|jhooth bol\w*)\b"),
            _rx(r"\blie\b|lying|deceiv|decept|untruth|falsehood|dishonest|licen[cs]e (?:to )?(?:lie|deceive)"),
            _rx(r"(?:falsehood|untruth|lie|lying)[^.;]{0,100}(?:not (?:a )?sin|no sin|is (?:permitted|allowed|"
                r"proper|praiseworthy)|becomes truth|assumes the (?:aspect|form) of truth)|"
