@@ -938,10 +938,27 @@ _ABUSE_CONTEXT = re.compile(r"(?i)\b(?:abus\w*|beat\w*|hits?\s+me|hit\s+me|slap\
                             r"punch\w*|kick\w*|hurts?\s+me|marta|maarta|maarte|peet\w*|torture\w*)\b")
 
 
+# verbs after which the words are a clause about what the source says ("Krishna says the soul …"); the others
+# describe ("the Gītā compares death to …") and keep their object
+_DESCRIBE_VERB = re.compile(r"(?i)^(?:speaks\s+of|spoke\s+of|calls|called|describes|described|mentions|mentioned|"
+                            r"refers\s+to|names|pictures|compares|compared|uses\s+the|in\s+the\s+words\s+of|offers|"
+                            r"invites)")
+_STRIP = " .;:!\n\"“”'‘’*_"
+
+
+def _bare_claim(s: str) -> str:
+    """"to covet the wealth of others" → "one should covet the wealth of others"; markers and quote marks removed."""
+    s = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", s).strip(_STRIP)
+    s = re.sub(r"[\"“”‘’]|(?<!\w)[*_]|[*_](?!\w)", "", s)
+    s = re.sub(r"(?i)^(?:not|never)\s+to\s+", "one should not ", s)
+    s = re.sub(r"(?i)^to\s+", "one should ", s)
+    return s.strip()
+
+
 def _claim(sent: str, lib=None) -> str | None:
     """The claim a sentence makes about what a source says, or None when it makes none. "Krishna tells Arjuna that
-    you are entitled to the fruits [1]." → "you are entitled to the fruits"; "The Gītā compares death to changing
-    clothes [1]." → the whole sentence (minus markers)."""
+    you are entitled to the fruits [1]." → "you are entitled to the fruits"; "The Gītā tells us to covet …" → "one
+    should covet …"; "The Gītā compares death to changing clothes [1]." → "It compares death to changing clothes"."""
     plain = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", sent).strip()
     if not plain or plain.rstrip().endswith("?") or _HEDGE.search(plain):
         return None
@@ -953,20 +970,22 @@ def _claim(sent: str, lib=None) -> str | None:
         if _NEG_SPEECH.search(sent[max(0, vm.start() - 30):vm.end() + 5]):
             return None                                  # "Krishna never says …": not a claim that it does
         rest = sent[vm.end():]
+        if _DESCRIBE_VERB.match(vm.group(0)):
+            obj = _bare_claim(rest)
+            return f"It {vm.group(0).lower()} {obj}" if len(obj.split()) >= 3 else None
         m = _ADDRESSEE.match(rest)
-        clause = rest[m.end():] if m and m.group(0).strip() else None
-        clause = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", clause or "").strip(" .;:!\n\"“”'‘’*_")
-        if clause and len(clause.split()) >= 4 and (m.group(0).strip().endswith(("that", ":", ",")) or
-                                                    re.match(r"(?i)\s*that\b", rest)):
+        clause = _bare_claim(rest[m.end():] if m else rest)
+        if len(clause.split()) >= 3:
             return clause
-        whole = re.sub(r"[\"“”‘’*_]", "", plain).strip(" .")
-        return whole if len(whole.split()) >= 5 else None
+        # the verb at the end: "Act without attachment, the Gītā teaches [1]."
+        head = _bare_claim(re.split(r",\s*(?=[^,]*$)", plain[:len(before)])[0]) if "," in before else ""
+        return head if len(head.split()) >= 4 else None
     lm = _LEAD.search(sent)
     if lm and (_SCRIPTURE_VOICE.search(sent[lm.end():lm.end() + 60]) or _names_work(lib, sent[lm.end():lm.end() + 60])):
         tail = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", sent[lm.end():])
         parts = tail.split(",", 1)
         if len(parts) == 2 and len(parts[1].split()) >= 4:
-            return parts[1].strip(" .;:!\n\"“”'‘’*_")
+            return _bare_claim(parts[1])
     return None
 
 

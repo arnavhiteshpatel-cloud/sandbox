@@ -14,8 +14,12 @@ This command checks every part of the app and tells you what to do for any failu
 - the meaning-search index, and whether it matches the library
 - that Ollama is running and the model is downloaded
 - the voice modules
-- the iPhone certificate
+- the iPhone certificate (with its fingerprint), and whether it was made by an older version with too broad a scope
 - the login service
+- that your private files (user data, logs, certificate keys) can be read only by your own account, and whether a
+  saved external-model API key is in the macOS Keychain
+- that downloaded models match the checksums pinned in `config/model_pins.json`, and that the program files are
+  unchanged since installation
 
 ## Common problems
 
@@ -27,15 +31,37 @@ This command checks every part of the app and tells you what to do for any failu
 | Search by meaning finds nothing; word search works | The index is missing or stale (doctor reports it). Run `ananta embed`. It only embeds what changed. |
 | The iPhone shows "not paired" | Open the pairing link or QR from the Mac again. Each pairing link sets a cookie on that phone only. |
 | No microphone on iPhone | The page must be the **https** address, and the certificate must be trusted under Settings › General › About › Certificate Trust Settings. |
-| The iPhone can't reach the Mac | Both must be on the same Wi-Fi, and the Mac must be awake. Allow "python" in macOS Firewall if asked. The Mac's address can change; run `ananta cert` after a network change (serve also does this automatically). |
+| The iPhone can't reach the Mac | Both must be on the same Wi-Fi, and the Mac must be awake. Allow "python" in macOS Firewall if asked. Use the `.local` address: the certificate covers only the Mac's name and the address it had when the certificate was made, so after the Mac's address changes the address form stops working. To cover a new address, run `ananta cert --force` and install the new certificate on the iPhone (remove the old one). |
+| "A reply is still being written in this conversation" | Ananta writes one reply at a time per conversation. Wait for the current reply (or reload the page, which stops it), then send again. |
+| Export or erase says "only on the Mac itself" | Both are deliberately unavailable from a paired iPhone. Use Settings on the Mac. |
 | Voice says it is unavailable | Run `ananta voice-setup` while online, then read the messages. Text conversation still works. |
 
 ## Updating
 
-Download and unzip the new version anywhere, and run its **Install Ananta.command**. It copies the new program
-over the installed one (keeping its Python environment). It is safe to re-run: it updates the libraries, copies any new texts, and rebuilds the library and
-meaning-search index only when something changed. Your conversations and settings live in
+Ananta does not check for updates by itself (that would mean contacting a server). To update, download and unzip
+the new version anywhere, and run its **Install Ananta.command**. It copies the new program over the installed one
+(keeping its Python environment). It is safe to re-run: it updates the libraries, copies any new texts, and
+rebuilds the library and meaning-search index only when something changed. Your conversations and settings live in
 `~/Library/Application Support/Ananta/user/` and are never touched by updates.
+
+What the installer checks (see `docs/phase2/changes/security.md`):
+
+- **uv** is a fixed version, downloaded from its GitHub release and compared with the SHA-256 written in the
+  installer. It is kept in `~/Library/Application Support/Ananta/tools/`.
+- **Python libraries** come from `uv.lock`: exact versions, each file checked against its recorded SHA-256
+  (`uv sync --locked`). If `uv.lock` does not match `pyproject.toml`, the install stops.
+- **Ollama**, when the installer downloads it, is a fixed version checked against its SHA-256, Apple's
+  notarization, and Ollama's own developer ID (Team ID `3MU9H2V9Y9`).
+- **Models** are compared with `config/model_pins.json` (`ananta verify-models`).
+- The installed program files are recorded (`ananta verify-install --record`); `ananta verify-install` and
+  `ananta doctor` report any file changed since.
+
+Ananta's own download is not signed: check that you downloaded it from the project's official page.
+
+For maintainers, updating a pin: change the dependency in `pyproject.toml`, run `uv lock`, run the tests, and
+commit `uv.lock`. For uv or Ollama, download the new file, compute `shasum -a 256`, and update the version and
+checksum at the top of `Install Ananta.command` (for Ollama, also confirm `codesign -dv` shows Team ID
+`3MU9H2V9Y9`). For a model, record the new revision and file hashes in `config/model_pins.json`.
 
 ## Adding texts
 
@@ -64,18 +90,33 @@ meaning-search index only when something changed. Your conversations and setting
 - Settings › Use on iPhone shows a pairing link and QR code. A link works once and expires after 15 minutes;
   "Make a new link" creates another.
 - "Unpair all devices" signs every phone out. Each phone then needs a new link.
-- `ananta cert` prints the certificate authority's SHA-256 fingerprint. Before trusting the certificate on the
-  iPhone, compare it with the fingerprint shown there (Settings › General › VPN & Device Management › the Ananta
-  profile › More Details).
+- `ananta cert` prints the certificate authority's SHA-256 fingerprint; Settings › Use on iPhone and the
+  certificate download page show it too. The certificate is downloaded over plain http (the phone trusts nothing
+  yet), so before trusting it on the iPhone, compare the fingerprint shown there (Settings › General › VPN & Device
+  Management › the Ananta profile › More Details) with the one on the Mac.
+- The certificate authority can vouch only for this Mac's own names and the address it had when the certificate
+  was made, not for other devices on the network. `ananta doctor` flags a certificate made by an older version,
+  which allowed whole private networks: run `ananta cert --force`, remove the old profile from the iPhone and
+  install the new one.
+- A paired phone stays paired until it is unpaired on the Mac (or "Erase everything" is used). Unpair a phone you
+  lose or give away.
 
 ## Backups and privacy
 
-- **Export.** Settings › Privacy › Export saves all conversations, memory, notes, bookmarks and journal entries as
-  JSON.
-- **Erase.** Settings › Privacy › Erase everything removes all personal data. It requires typing ERASE.
+- **Export.** Settings › Privacy & data › Export saves all conversations, memory, notes, bookmarks and journal
+  entries as JSON. Only on the Mac itself, not from a paired iPhone.
+- **Erase.** Settings › Privacy & data › Erase everything removes all personal data, every paired device, a saved
+  API key (also from the Keychain), the consent to an external model, your personal settings and Ananta's logs.
+  It keeps the scripture library and the choice of local model. It requires typing ERASE and works only on the Mac.
+  (`POST /api/erase` with `"scope": "content"` removes only the content.)
 - **What is private.** Private sessions are never written to disk. Memory is off unless you turn it on.
+  Conversation titles do not repeat what you wrote: they are dated ("Conversation · 5 Dec, 14:32"); rename one if
+  you like.
+- **At rest.** `user/user.db` and the logs can be read only by your macOS account (folders 0700, files 0600). They
+  are not encrypted by Ananta: turn on FileVault (System Settings › Privacy & Security) so the disk is encrypted. A
+  saved external-model API key is kept in the macOS Keychain, not in `user.db`.
 - **Backups.** Time Machine backs up `~/Library/Application Support/Ananta/user/` like any other folder. Exclude
-  it if you prefer.
+  it if you prefer, or encrypt the backup disk.
 
 ## Knowledge files
 

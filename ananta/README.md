@@ -61,8 +61,12 @@ Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type
 or more gives much better conversations); 10–45 GB free disk space, depending on the model.
 
 **Uninstall:** double-click **Uninstall Ananta.command** in the folder. It stops Ananta and removes it from
-login items and Applications, then asks before deleting your data (conversations and notes; export them first in
-Settings if you want to keep them).
+login items and Applications, then asks before deleting your data (conversations and notes, and a saved API key in
+your keychain; export them first in Settings if you want to keep them).
+
+**Your data on the Mac:** conversations are stored in Ananta's folder, readable only by your macOS account, but not
+encrypted by Ananta; turn on FileVault to encrypt the disk. Export and erase are available on the Mac only, not
+from a paired iPhone.
 
 ## Use it on your iPhone
 
@@ -74,7 +78,8 @@ In Ananta on your Mac, open **Settings › Use on iPhone** and follow the steps:
 3. Scan the pairing QR code.
 4. In Safari, choose **Share › Add to Home Screen**.
 
-Only devices you pair this way can connect. The Mac must be awake and on the same Wi-Fi.
+Only devices you pair this way can connect. The Mac must be awake and on the same Wi-Fi. Before you trust the
+certificate on the iPhone, check that its fingerprint matches the one Settings shows on the Mac.
 
 ## Choosing the language model
 
@@ -83,8 +88,8 @@ better conversations: read `docs/AI_REPORT.md` §5 and `eval/results/` for what 
 can change the model in Settings.
 
 An external model (Anthropic Claude) is optional and **off by default**. If you turn it on, your conversation and
-the retrieved passages are sent to that provider. This requires your own API key and explicit consent, and may
-cost money. The fully local mode keeps working regardless.
+the retrieved passages are sent to that provider. This requires your own API key (kept in the macOS Keychain) and
+explicit consent, and may cost money. The fully local mode keeps working regardless.
 
 ## What is in the library
 

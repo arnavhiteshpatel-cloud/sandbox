@@ -151,14 +151,19 @@ the fully local mode is unaffected. See `docs/research/MODELS_AND_VOICE.md` and 
 
 * The server binds to 127.0.0.1. LAN mode (for the iPhone) is opt-in and HTTPS-only. Every non-loopback request
   must carry a per-device pairing cookie, obtained from a single-use link shown on the Mac that expires after 15
-  minutes. Devices can be unpaired one at a time or all at once. The local CA is name-constrained to local names
-  and private addresses, and `ananta cert` shows its fingerprint.
+  minutes. Devices can be unpaired one at a time or all at once. The local CA is name-constrained to this Mac's
+  own names and addresses, and its fingerprint is shown on the Mac and on the certificate page for comparison.
 * Every request's Host header must name this computer, and state-changing requests from another origin are
-  refused. This blocks DNS-rebinding and cross-site requests. Settings that could send data off the Mac (provider,
-  host, API key, consent) can be changed only on the Mac itself.
+  refused. This blocks DNS-rebinding and cross-site requests. Every response forbids framing and carries a
+  Content-Security-Policy that allows scripts and connections to this server only. Settings that could send data
+  off the Mac (provider, host, API key, consent) can be changed only on the Mac itself, and the model client itself
+  refuses any non-local destination unless the server marks it as consented.
 * Private sessions are held in memory only. Memory across conversations is off by default; each remembered item
-  is visible, editable and deletable. Export and erase-all are in Settings.
-* No analytics, no telemetry, no external fonts or scripts.
+  is visible, editable and deletable. Export and erase are in Settings, on the Mac only; "erase everything" also
+  removes paired devices, the API key, consent and personal settings.
+* `user.db` and logs are owner-only (0700/0600); the external API key is in the macOS Keychain. Conversation titles
+  are neutral dates, not the first words of a message. One reply is written at a time per conversation.
+* No analytics, no telemetry, no external fonts or scripts. Threat model: `docs/phase2/changes/security.md`.
 
 ## Texts and licences
 
