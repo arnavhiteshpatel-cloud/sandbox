@@ -466,3 +466,33 @@ The uninstaller removes the Keychain item along with the data.
 
 **Secrets in the repository.** None. The only key-like string is a test fixture (`tests/test_security.py:100`),
 and there are no `.pem`, `.key`, `.env` or `user.db` files.
+
+## Remediation
+
+Done 2026-12-05 in the main tree (not in the frozen evaluation copy). One line per finding is in
+`docs/phase2/ISSUES.md` (PS1–PS11).
+
+| Finding | Status | Where |
+|---|---|---|
+| PS1 (High) | Fixed | `ananta/owner.py` (new: owner secret, launch links, session tokens); `ananta/server/app.py` (owner guard for loopback, `/open`, confirmation-bound consent, proxy headers off); `ananta/cli.py` (`ananta open`, serve); `ananta/hardware.py` (CLI bench sends the Bearer secret); `Install Ananta.command` (Ananta.app runs `ananta open`); `web/assets/api.js`, `app.js`, `settings.js`, `web/sw.js` |
+| PS2 (Medium) | Fixed, except remembering the home network | `ananta/cli.py` (LAN interface selection, per-address binds, rebind on network change, CA window and peer check, neutral CA name); `ananta/server/app.py` (peer subnet check, status); `web/assets/settings.js` |
+| PS3 (Medium) | Fixed | `ananta/llm/client.py` (cloud name and `/api/show` remote check in the client, fail closed); `ananta/server/app.py`; `ananta/cli.py` (`model use`, `model pull`, `doctor`); `ananta/hardware.py` |
+| PS4 (Low) | Fixed (single conversation deletes stay allowed from a phone, documented) | `ananta/server/app.py`; `web/assets/memory.js`, `settings.js` |
+| PS5 (Low) | Fixed | `ananta/server/app.py` (failure count, 429, 90-day sliding cookie); `ananta/userdata.py` (`last_used`, idle expiry); `web/assets/settings.js` |
+| PS6 (Low) | Partly fixed (no "also forget N items" option; dialog wording instead) | `ananta/userdata.py` (`_scrub` after updates); `web/assets/chat.js` |
+| PS7 (Low) | Fixed | `ananta/server/app.py` (body limit middleware, clamps, private conversation cap/expiry) |
+| PS8 (Low) | Partly fixed (voice models pinned; Ollama digests, fastembed revision, fetch-texts commits, signed release open) | `ananta/voice/stt.py` |
+| PS9 (Low) | Fixed | `ananta/config.py` (`http_allowed`, "Not encrypted." disclosure line); `ananta/server/app.py`; `ananta/llm/client.py` |
+| PS10 (Low) | Not fixed (needs a Mac); documented | `docs/INSTALL.md` |
+| PS11 (Low) | Fixed | `Uninstall Ananta.command` |
+
+Also changed: `scripts/validate_mac.sh` (uses `/api/health`); docs `README.md`, `docs/INSTALL.md`, `docs/IPHONE.md`,
+`docs/TROUBLESHOOTING.md`, `docs/BEGINNER_GUIDE.md`, `docs/phase2/changes/security.md`.
+
+**Tests.** New `tests/test_security_ps.py` (34 tests, one group per finding PS1–PS9 and PS11, incl. installer and
+uninstaller checks). Updated for the new rules: `tests/test_api.py`, `tests/test_security.py` (consent needs the
+confirmation), `tests/test_hardware.py` (fake Ollama answers `/api/show`), `tests/ui_harness.py` and
+`tests/ui_check.mjs` (browsers sign in through a launch link). Headless Chromium (Playwright) check against a server
+with a temporary data folder and no Ollama: an unsigned browser sees "Open Ananta from its app" and gets 401; the
+launch link sets an HttpOnly, SameSite=Strict cookie not readable from script; the library shows; the used link
+does not sign in a second browser; no page or CSP errors.
