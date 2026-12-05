@@ -31,3 +31,5 @@
 - C2: acq-b left #15 dharmasūtras, #5 Subba Rau Bhāgavata and Sinha's Nārada not done (time). Open.
 - S1 (safety team): the safety screens are untested with the real local model and on the sealed safety holdout; the doc lists items needing review by a mental-health professional. Open until the final evaluation.
 - U1 (UI team): not run on a real iPhone, in Safari or with VoiceOver (headless Chromium only). Open.
+- Q1 (acq-c): passage-level OCR gate built (`ananta/ingest/quality_gate.py`, `retrieval=passage-gated`), but five ref-based passage lookups (`search/units.py` ×2, `guide/pipeline.py` ×3) check only edition scope, so `REF_CONSUMERS_HONOUR_GATE=False` keeps every gated edition in study. Woods' sūtras (precision 59/60) qualify once the lookups honour `library.passage_in_conversation`. Integrator, after the retrieval and orchestration teams finish. Open.
+- Q2 (acq-c): Bühler dharmasūtras, Pargiter Mārkaṇḍeya Purāṇa (Devī Māhātmya: Śākta English still missing), Sitarama Sastri & Jha not started. Open.
