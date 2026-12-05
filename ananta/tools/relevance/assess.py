@@ -110,7 +110,8 @@ class Bench:
         return t[:n] + ("…" if len(t) > n else "")
 
     # ------------------------------------------------------------------ search
-    def bm25_passages(self, text: str, k: int, work: str | None, raw: bool = False) -> list[tuple[str, float]]:
+    def bm25_passages(self, text: str, k: int, work: str | None, raw: bool = False,
+                      notes: bool = False) -> list[tuple[str, float]]:
         q = text if raw else fts_or(text)
         if not q:
             return []
@@ -121,7 +122,10 @@ class Bench:
             args.append(work)
         sql = (f"SELECT p.pid, bm25(fts_passages) s FROM fts_passages JOIN passages p ON p.id=fts_passages.rowid "
                f"WHERE fts_passages MATCH ? AND p.edition_id IN ({self._ed_in}){filt} ORDER BY s LIMIT ?")
-        return [(r[0], -r[1]) for r in self.db.execute(sql, (*args, k))]
+        rows = [(r[0], -r[1]) for r in self.db.execute(sql, (*args, k if notes else k * 6))]
+        if not notes:      # translators' notes are short and win on BM25; leave them out unless asked
+            rows = [r for r in rows if not is_apparatus(r[0].partition(":")[2])]
+        return rows[:k]
 
     def retriever(self):
         if self._retr is None:
@@ -153,13 +157,13 @@ class Bench:
         return out[:k]
 
     def search(self, text: str, mode: str, k: int, work: str | None, qid: str | None, chars: int,
-               raw: bool = False) -> None:
+               raw: bool = False, notes: bool = False) -> None:
         if mode == "bm25":
-            ranked = self.bm25_passages(text, k, work, raw)
+            ranked = self.bm25_passages(text, k, work, raw, notes)
         elif mode == "dense":
             ranked = self.dense_passages(text, k, work)
         else:
-            a = [p for p, _ in self.bm25_passages(text, 60, work, raw)]
+            a = [p for p, _ in self.bm25_passages(text, 60, work, raw, notes)]
             b = [p for p, _ in self.dense_passages(text, 60, work)]
             sc: dict[str, float] = {}
             for lst in (a, b):
@@ -400,6 +404,7 @@ def main() -> None:
     s.add_argument("--qid", help="mark loci already judged for this query")
     s.add_argument("--chars", type=int, default=300)
     s.add_argument("--raw", action="store_true", help="pass the text as an FTS5 query (AND, NEAR, \"phrases\")")
+    s.add_argument("--notes", action="store_true", help="include translators' notes (left out by default)")
     sh = sub.add_parser("show")
     sh.add_argument("work_id")
     sh.add_argument("ref")
@@ -432,7 +437,7 @@ def main() -> None:
     a = ap.parse_args()
     b = Bench(Path(a.qrels))
     if a.cmd == "search":
-        b.search(a.text, a.mode, a.k, a.work, a.qid, a.chars, a.raw)
+        b.search(a.text, a.mode, a.k, a.work, a.qid, a.chars, a.raw, a.notes)
     elif a.cmd == "show":
         b.show(a.work_id, a.ref, a.context, a.full, a.chars, a.notes)
     elif a.cmd == "concept":
