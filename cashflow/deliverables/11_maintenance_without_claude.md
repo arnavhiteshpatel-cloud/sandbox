@@ -20,7 +20,7 @@ Nothing recommended in this mission needs an AI subscription to operate.
 |---|---|---|
 | Scanner log says `exit 3` / `SourceChanged` | Card Kingdom or Mana Pool changed its file format | Stop the scanner (`launchctl unload ...`). The card test is optional, so leaving it off loses nothing. A Python-literate friend can update the field names in `buylist/fetch.py` and `core.py` |
 | Scanner log says `exit 4` | Download failed three times | Nothing to do; tomorrow's run retries |
-| Scanner uses a lot of memory | The Mana Pool file is about 300 MB | Normal: about 1.2 GB for about 1 minute. Close other apps, or skip a day |
+| Scanner uses a lot of memory | The Mana Pool file is about 300 MB | Normal: up to about 450 MB for about a minute. It parses from disk in small chunks |
 | Ledger refuses a plasma visit | It would break the 2-in-7-days / 2-days-apart rule | Check the date. Use `--force` only if the visit really happened |
 | Ledger shows a mistaken entry | Typo | `python3 -m ledger list`, then `delete ID`, then re-enter |
 | Dashboard didn't update | Mac was asleep or the job was unloaded | Run `python3 -m ledger report` by hand; check `launchctl list` |

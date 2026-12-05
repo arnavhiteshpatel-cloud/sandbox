@@ -7,7 +7,7 @@ Everything here runs on your Mac, read-only or local-only.
 | Tool | What it is for | Needs | Runs |
 |---|---|---|---|
 | `cashflow/software/cashflow_ledger` | Track every stream's real net profit, hours, tax set-aside and stop rules; plasma visit spacing; nightly dashboard and backup | macOS system `python3` (3.9+) | nightly at 20:07 via launchd |
-| `cashflow/software/buylist_scanner` | The free 14-day Stage A test for the card-buylist idea (C-03): daily price join and pass/kill verdict | macOS system `python3`, about 1.2 GB RAM for about 1 minute a day | daily at 09:17 via launchd |
+| `cashflow/software/buylist_scanner` | The free 14-day Stage A test for the card-buylist idea (C-03): daily price join and pass/kill verdict | macOS system `python3`, about 450 MB RAM for about a minute a day | daily at 09:17 via launchd |
 | `cashflow/software/models/portfolio_sim.py` | Re-run the portfolio odds when your real numbers replace the estimates | `python3` | by hand |
 | `cashflow/software/opportunity_db` | Rebuild the master opportunity database (SQLite/CSV/XLSX) after edits | `python3`; `openpyxl` only for the XLSX | by hand |
 | `newrev/kalshi-itf` (preserved) | The read-only prediction-market monitor and paper-trading record. **It never trades.** | Python 3.11+ (python.org or Homebrew) | at login via launchd |

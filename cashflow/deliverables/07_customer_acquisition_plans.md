@@ -119,6 +119,60 @@ Labels:
   - Neighbor: no inquiry in 60 days.
 - **Approval needed:** yes. A listing is publishing, and the host account is account creation. Cost $0. Reversible: delist.
 
+## W3b-05 Lodger in a spare room: the renter searches room sites (VALIDATE; only if you have the room and the right)
+
+- **Who pays.** People looking for a room to rent month to month: students, interns, travelling nurses, new arrivals.
+  - OBSERVED: SpareRoom's Q1 2026 report covers about 63,000 ads, with average asking room rents of $736–1,511 a month depending on the metro. These are asking rents; achieved rents are lower.
+  - Furnished Finder is aimed at travelling nurses on 1–3 month contracts.
+- **How to reach them.** List the room on SpareRoom or Furnished Finder, plus personal networks. Renters come to the listing.
+- **Acquisition cost.** $0 to list on the free tiers. Optional paid boosts are not needed for the test. About 1 h to compare local listings and write the ad, then about 2–4 h of viewings before signing. Steady state is about 0.5 h a week.
+- **What must be true.** All of these:
+  - you own the home, or have your landlord's written consent;
+  - a lockable spare bedroom;
+  - no HOA or lease bar;
+  - a written answer from your home insurer that a lodger is covered;
+  - you are genuinely willing to share your home with a stranger.
+- **Rules.**
+  - Read your state's lodger and eviction rules first. In New York, anyone staying 30+ days needs a court order to be removed (RPAPL 768). Most states treat a lodger as a tenant.
+  - Use a written lodger agreement and screen applicants lawfully. Fair-housing law applies to advertising, with some exemptions for shared owner-occupied homes; check yours.
+  - Rent is taxable. Depreciation on the room is recaptured when you sell the home.
+- **Cheapest test** (RT5), 1 h, $0: find 10+ comparable rooms within 3 miles (pass if 5+ ask $600 or more), get the insurer's answer in writing, and read your state's rule. Then list for 21 days.
+- **Stop when** (in the ledger):
+  - under 2 enquiries that pass an ID and income prescreen in 21 days; or
+  - no signed agreement with first month and deposit received by day 60.
+- **Maximum loss.** About $6,000 if a lodger stops paying and must be removed through the courts (RT5 estimate). The deposit and screening reduce it.
+- **Approval needed:** yes. A listing is publishing, and the listing account is account creation; the agreement is a contract. Cost $0 to list. Reversible before signing; after signing, only under the agreement's notice terms and the law.
+
+## W3a-01 Sperm donation: apply to a bank (VALIDATE; only if eligible)
+
+- **Who pays.** Commercial sperm banks (OBSERVED and VERIFIED, from the banks' own pages):
+  - Seattle Sperm Bank about $100 a donation;
+  - Sperm Bank of California about $100;
+  - Fairfax Cryobank $150;
+  - California Cryobank states a $200 average.
+  - Donors give 1–3 times a week for 6–12 months.
+- **How to reach them.** One truthful online application to the nearest bank. No selling.
+- **Acquisition cost.** $0. About 20 minutes for the self-check and application, then screening visits over 2–3 months. The first specimen is unpaid.
+- **What must be true.** All of these:
+  - male, about 18–39;
+  - meets the bank's education bar;
+  - within about 30 minutes of one of about 17 bank locations;
+  - free in business hours;
+  - accepts that offspring may identify you. Banks use ID release at 18, and consumer DNA tests defeat anonymity anyway.
+- **The real obstacle is acceptance.** Under 4% of applicants complete screening (VERIFIED: Cryos, 11,700 applicants), and California Cryobank says under 1%. The model treats the chance of being accepted as about 20% for someone who meets all the conditions above.
+- **Stop when:** no bank within 30 minutes, any rejection, or not cleared and paid by day 120.
+- **Approval needed:** yes. The application creates an account and shares health information. Cost $0. Reversible: withdraw at any time, though donations already made can't be recalled.
+- **Stacking:** about 2 h a week. With plasma at 2 visits a week, the total goes over the 5 h cap. RT5's fitting stack is plasma once a week plus 2 donations a week.
+
+## Smaller conditional options (not in the main plan)
+
+- **W3b-03 Parking spot (PROMISING).** Uses the same spare spot as O-02 Neighbor and adds about $70–190 a month at best, only in dense parking-scarce areas.
+  - Test, 15 min: find 3+ comparable spots at $100+ a month within half a mile, and get a written fee from the managing company before listing.
+  - Stop if there is no enquiry in 60 days.
+- **W3a-09 Stool donation (PROMISING; coordinator verdict, not red-teamed).** Only relevant within about 10 minutes of a programme in the Twin Cities.
+  - First step: a free phone call to confirm the programme is still recruiting. The last report of recruiting is from 2023.
+- **W3a-03 University studies (REJECTED as a planned stream).** Registering on ResearchMatch or a local university board costs nothing, and the occasional study stacks with plasma. Don't plan income around it.
+
 ---
 
 ## Rejected because acquisition failed
