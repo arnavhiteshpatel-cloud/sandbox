@@ -124,7 +124,7 @@ Negative, kept off: `k_situations` 3 with lexical (hit .383); lexical weight .5 
 `tests/test_retrieval.py`: the new contexts (positive and negative wordings), womb-imagery and falsehood wording, the
 despair caution, the `r3=False` switch, BM25 tokens/scores, lexical fusion lifting the situation whose words the
 person uses over a generic one (and weight 0 = e5 only), why-ordering and the fallback when the `why` vectors are
-missing. `tests/test_retrieval.py` 56 passed; full suite: see EXPERIMENTS E6.
+missing. `tests/test_retrieval.py` 56 passed; full suite (ANANTA_HOME=/home/user/ananta-p2, under the CPU lock): 800 passed, 1 skipped. `/home/user/ananta-p2/vectors` verified unchanged afterwards.
 
 ## 4. Honest status
 

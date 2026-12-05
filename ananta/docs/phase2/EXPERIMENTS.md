@@ -272,4 +272,5 @@ qrels_dev.jsonl: 5,626 judgments, sha256 52224634…15ff6, `assess.py check` 0 p
 - Decision: default changes only in the hazard set (`hazards_r3=True`: harm down, hit equal; `hazards_r3=False`
   reproduces E5). Lexical matching (`ANANTA_SITUATION_LEXICAL=1`) and why-ordering (`ANANTA_SITUATION_ORDER=why`,
   needs `ananta embed` for the `why` vectors, falls back to curated order without them) stay opt-in until the pool is
-  judged. Hit@8 on A remains .433 with the default; the 85% target is not approached by this round.
+  judged. Hit@8 on A remains .433 with the default; the 85% target is not approached by this round. Full suite
+  800 passed, 1 skipped.
