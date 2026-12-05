@@ -1,0 +1,167 @@
+TEAM D - EXISTING BUYER DEMAND (requests with budgets) - FINDINGS
+Retrieved 2026-12-05. Read-only throughout: no sign-ups, proposals, messages, saves or bids. The Upwork
+connector was used only for find_jobs search/get and get_tool_help. (findings.md write was refused by the
+harness; per protocol this is findings.txt.)
+
+1. BOTTOM LINE
+- No standardized task type found on open freelance marketplaces passes the owner's gates.
+  - Where software can do the whole job, buyers post $5-$75 and get 20-50+ proposals. Examples: DXF->cutting
+    PDF, Loom->MP4, product CSV uploads, subtitles, vectorising, bank statements, PDF->Excel.
+  - Where budgets are healthy ($250-$15,000) and competition is thin, the work needs credentials or judgement:
+    EDI/Medicaid consultants, CPA/EA e-filing, Planon/Commvault/Kajabi specialists, accounting migrations.
+  - This held on every platform and category sampled (OBSERVED: 53 logged Upwork posts plus about 90 more
+    viewed; 67 Freelancer.com task-type scans covering more than 2,000 projects).
+- Strongest demand evidence found: federal transcription award records (PSC R603).
+  - 276 awards in FY2026 worth $124M; 116 were <= $25k; 9 sampled small awards drew 1-5 offers
+    (OBSERVED, USAspending API).
+  - But most of the money is court, medical or law-enforcement transcription. These fail the <=15-min-QA test
+    and need SAM registration, and first revenue would take more than 30 days.
+  - Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE, low confidence.
+- Best budget-to-competition niche on a marketplace: one-off accounting-data migrations, often prompted by a
+  product shutting down.
+  - Example: Lloyds Business Finance Assistant closes 2026-12-14; a UK buyer posted $800 fixed with 10-15
+    proposals and 10 interviewed (OBSERVED).
+  - Posts in this category run $250-$800 with 5-20 proposals, but volume is only about 3/week and spread
+    across many software pairs. It needs bookkeeping competence and more than 15 min of QA.
+  - Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE, low confidence.
+- Count: 34 ideas recorded; 31 REJECT; 3 PROMISING BUT REQUIRES ADDITIONAL EVIDENCE; none BUILD/VALIDATE.
+
+2. METHOD AND DATA (raw files in this folder)
+- Upwork connector (find_jobs): about 22 title/category/filter searches, newest-first.
+  - Weekly volume estimated from the created_date span of the newest results; competition from proposals_tier.
+  - One get call to read the Connects cost.
+  - File: upwork_samples.csv (53 rows logged).
+- Freelancer.com public API projects/0.1/projects/all: 67 keyword queries, newest-first, titles filtered to the
+  task type.
+  - Computed: posts/week (last 30 d), median fixed budget, median bids, and the share awarded or in progress at
+    14-90 days (an award-rate proxy).
+  - File: freelancer_com_scan.csv.
+- USAspending API: FY2026 awards for PSC R603 (transcription) and D311 (data conversion).
+  - number_of_offers_received fetched for 15 small R603 awards.
+  - File: federal_R603_sample.csv.
+- Reddit r/forhire and r/slavelabour: BLOCKED (scripts get a 302/HTML page). Not assessed; no claims made.
+- PeoplePerHour: empty JS page. Guru: HTTP 403. Not assessed.
+- Web search: the shared search budget ran out after 1 query (DOJ Title II deadline). GTFS RFQs, upcoming
+  software sunsets, Thomasnet and ProZ were NOT researched as a result.
+- Caveats:
+  - The Upwork search has no date filter, so weekly volume is ESTIMATED from date spans.
+  - The account is on Freelancer Basic, so Upwork shows proposal tiers only, not exact counts or competing bids.
+  - Freelancer.com complete/work_in_progress is only a proxy for awards.
+
+3. SURVEY (kill list; numbers OBSERVED 2026-12-05 unless labelled)
+FL = Freelancer.com median bids/budget over the last 30 days; UW = Upwork.
+D-04 DXF/CAD clean-up and export: UW ~10 DXF posts in 16 d, mostly design; pure conversions $20-$75 (the $20
+     two-file job was hired the same day) with 20-50 proposals; FL 2.6/wk, $75, 44 bids. Software can do it,
+     but the price is commodity level. REJECT.
+D-05 PDF->DWG: FL 14.2/wk, $140, 43 bids; mostly scans that need redrawing. REJECT.
+D-06 GIS/shapefile/KML: UW 0 "shapefile" titles; ~10 GIS posts in 11 d, all analysis or annotation; FL 1.4/wk,
+     53 bids. REJECT.
+D-07 EDI/X12 mapping: UW 6 EDI-title posts Sep 30-Dec 4, all engineering or consultant roles; FL 0.2/wk. REJECT.
+D-08 PDF accessibility remediation: UW agency project (1,500-2,500 pages Jan-Apr 2027) at $6-15/h with 20-50
+     proposals; FL 0.2/wk at $19. Overlaps prior M08. New evidence: the DOJ Title II deadline moved to
+     April 2027 (interim final rule, Federal Register 2026-04-20; THIRD-PARTY via search listing). REJECT.
+D-09 QuickBooks/Xero bookkeeping and "conversion": UW ~10 QuickBooks posts in about 16 h; $5-48/h; 15-50+
+     proposals; FL 7.7/wk, 43 bids. Judgement work. REJECT.
+D-10 Bank statement->Excel/QBO: UW 3 posts in 5 weeks; FL $20 median, 41 bids. REJECT.
+D-11 Shopify/Amazon/eBay product upload: $3-18/h; 750 Amazon products for $75; 10-50+ proposals. REJECT.
+D-12 Store/site migrations (Wix, Squarespace, Woo, Magento, BigCommerce): FL 154-240 median bids. REJECT.
+D-13 Schema/JSON-LD: FL 0 posts. No demand. REJECT.
+D-14 Google Merchant Center fixes: UW ~10 in 15 d, $80-500, 20-50 proposals; appeals need judgement. REJECT.
+D-15 Transcription (marketplace): UW titles are mostly human-only AI-training annotation at $5-30. REJECT
+     (also prior Apify transcription).
+D-16 Subtitles/captions: UW ~10 in 11 d, mostly $5-25, 10-50+ proposals; FL 1.9/wk. REJECT.
+D-17 Municipal meeting minutes: competitor All About Town already sells AI-drafted minutes to local governments
+     and hires QA at $5-8/h (UW post). REJECT.
+D-18 Vectorising: FL 103-108 bids, $20-92. REJECT.
+D-19 Embroidery digitizing: $10-20, 30 bids. REJECT.
+D-20 KDP/EPUB/LaTeX formatting: 30-58 bids. Prior KDP failure. REJECT.
+D-21 Fillable PDF forms: 123 bids. REJECT.
+D-22 Power BI / data cleaning: 53 bids. Confirms the prior generic data-services finding. REJECT.
+D-23 Invoice/PDF->Excel extraction: 51-93 bids. Prior #36. REJECT.
+D-24 DMARC/SPF: FL 4.9/wk, $120, 41 bids. Prior #36. REJECT.
+D-25 Podcast editing: $90, 35 bids. REJECT.
+D-26 Patent drawings: lowest-bid FL category with volume (23.5 bids, $268, 1.4/wk), but needs drafting
+     judgement. REJECT.
+D-27 Drone orthomosaic / lidar: UW 1 orthomosaic post ($75, 10-15 proposals); FL 0.2-0.7/wk. No volume. REJECT.
+D-28 GTFS feeds: FL 0.5/wk (web maps), 1 bid each. No marketplace volume; public RFQs not researched. REJECT.
+D-29 STL repair / G-code: $20, 19-31 bids. REJECT.
+D-30 Amazon flat files: $75, 38 bids. REJECT.
+D-31 Freelancer.com as a channel: median 19-240 bids; worst competition of all channels. REJECT.
+D-32 Federal data conversion (PSC D311): 10 FY2026 awards, all $130k-$216M IT programmes. REJECT.
+D-33 1099/W-2 e-filing: December results are recruiting noise; seasonal; cheap SaaS competition (prices UNKNOWN). REJECT.
+D-34 Reddit hiring subs, PeoplePerHour, Guru: blocked, empty or 403. Not assessed.
+
+4. PROPOSAL ECONOMICS (why the cheap tasks fail)
+- Applying to the $20 DXF job cost 10 Connects (OBSERVED via get; the account holds 124 Connects on
+  Freelancer Basic).
+- At about $0.15 per Connect (ESTIMATED; Upwork list price from prior knowledge, not re-verified), that is
+  about $1.50 per application.
+- With 20-50 competing proposals and a profile with no reviews, a 3-5% win rate is plausible (ESTIMATED).
+- That means 20-33 proposals per win, i.e. $30-50 in Connects plus 3-5 h of proposals and messages to earn $20
+  (less Upwork's 10-15% fee).
+- All buyer contact happens in Upwork chat, not email.
+
+5. DEEP DIVES
+
+D-01 Federal simplified-acquisition transcription (PSC R603)
+- Demand (OBSERVED, USAspending FY2026): 276 awards, $124.0M, median $33k, 116 awards <= $25k.
+  - Agencies: VA 54, DOJ 45, DoD 42, Treasury 40, SSA 30.
+  - By description: court/hearing 68, medical 23, investigative 10, captioning 4, meetings 2,
+    other/unspecified 166.
+- Competition (OBSERVED): sampled $19k-$25k awards report 1-5 offers; several were "not competed under SAP" or
+  sole source.
+  - Sole proprietors do win (Angela Y Sharpe 7 awards; Jannice L Roy $17,500 DoD verbatim transcription).
+  - Incumbents: eScribers 39 awards, Veterans Command 17, StratComm 14.
+- Software fit: local Whisper-class ASR on an Apple Silicon Mac drafts without Claude. But verbatim legal,
+  investigative or medical work needs a full review pass (ESTIMATED 1-1.5x audio duration, untested).
+  - Fails the 15-min-per-order QA test; accuracy errors carry liability.
+- Acquisition path: SAM.gov registration (free; owner action; time UNKNOWN), then quote on RFQs. We could not
+  count open RFQs: the SAM.gov opportunities API needs a key.
+- Economics (ESTIMATED): one $20k/yr award ≈ $1,667/mo gross.
+  - About 100 audio-h/yr x 1.25 QA ≈ 2.4 h/wk, plus quoting.
+  - $0 until a win; first revenue likely 60-180 days.
+- Gates: fails first revenue <= 30 d and per-order QA; passes start cost; owner hours borderline.
+- Smallest experiment ($0, ~3 h, owner-run):
+  1. Get a free SAM.gov API key.
+  2. Count the last 12 months of R603/"transcription" notices that are small-business, non-court and non-medical.
+  3. Time a full QA pass of Whisper output on 1 h of public federal-meeting audio.
+  - PASS if there are >= 12 eligible RFQs a year and QA takes <= 45 min per audio hour.
+
+D-02 Accounting-data migrations around platform sunsets
+- Demand (OBSERVED, Upwork):
+  - Lloyds BFA->FreeAgent: $800, 10-15 proposals, 10 interviewed.
+  - Wave->ChMeetings: $500, 15-20.
+  - Xero/MYOB migration design: $250, 5-10.
+  - QBO->Sage 50: hourly, 5-10, hired.
+  - QBO bulk load of 30k+9k invoices: 50+.
+  - About 10 migration-titled Accounting posts Nov 12-Dec 4 ≈ 3/wk across many software pairs (ESTIMATED).
+  - The Lloyds BFA sunset produced only ONE Upwork post.
+  - FL: Sage $650 median with 62 bids; QuickBooks Desktop $575 with 59.5 bids.
+- Competitors: S4 Solutions (QB->Odoo, AI-assisted tooling, hiring a CPA at $60-90/h, OBSERVED); importer apps
+  (prices UNKNOWN).
+- Software fit: deterministic export/import scripts handle bulk transfer. Opening balances, chart-of-accounts
+  mapping and reconciliation need judgement (QA ≈ 1-3 h per job, ESTIMATED).
+- Economics (ESTIMATED):
+  - $400 average job, less 10-15% fee and about $30 Connects per win ≈ $310 net.
+  - About 3-6 h per job including proposals.
+  - At ~12 relevant posts/month and a 5-10% new-profile win rate: 0.6-1.2 wins/month ≈ $190-370/mo at
+    0.5-1.5 h/wk.
+  - Below $250 at the low end; could only be one part of a portfolio. Needs owner bookkeeping competence (UNKNOWN).
+- Smallest experiment ($0, 2 h over 4 weeks): log every Upwork Accounting post titled
+  migration/import/convert/transfer (read-only).
+  - PASS if there are >= 4 posts/wk with budget >= $300 and <= 15 proposals, and >= 50% share one software
+    pair that a single script could serve.
+
+D-03 Credential-gated micro-tasks
+- Evidence (OBSERVED):
+  - "US EA/CPA with ProSeries: import .tax2025 file and e-file 1040" for $50 drew fewer than 5 proposals.
+  - The US-based Colorado Medicaid EDI consultant job pays $100/h with 10-15 proposals.
+- Credentials, not software, are what thin out the field. Only relevant if the owner holds one (UNKNOWN).
+
+6. RECOMMENDATIONS
+1) Do not build a "software-fulfilled freelance gig" stream for standardized conversions. The price ceiling
+   ($5-75) and the bid floor (20-50+) are documented above for exactly the tasks where software has an edge.
+   This extends prior #36 and the generic data-services finding.
+2) If one marketplace test is wanted, run D-02's 4-week read-only logging before any build.
+3) Public procurement (D-01) is where few bidders meet real budgets. Hand it to a team with SAM.gov API access,
+   noting that it fails the 30-day and QA criteria as specified.

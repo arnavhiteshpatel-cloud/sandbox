@@ -1,0 +1,181 @@
+TEAM O: UNCONVENTIONAL INCOME MECHANISMS. FINDINGS (2026-12-05)
+(findings.md could not be written in this environment, so this file is used, as the protocol allows)
+
+BOTTOM LINE
+The survey covered 23 mechanisms outside the other teams' categories. One candidate survives
+as a cheap experiment, and only if the owner has the right physical asset: renting a fenced
+yard or piece of land by the hour on Sniffspot (O-01). A related asset-rental route
+(Neighbor.com parking or storage, O-02) and a recurring content subscription for institutional
+staff (O-03) are unproven. Twenty others are rejected. Every software-only mechanism we
+checked was crowded, too small or blocked by rules. The one with the clearest verified revenue,
+a Global Entry slot-alert service (O-04), makes about $150-250 a month for an established
+incumbent.
+
+THE RESEARCH IS INCOMPLETE
+The shared web-search budget (200 searches per turn across all teams) ran out after 10 searches
+by this team. After that we only fetched pages whose URLs we already knew. Many key primary
+pages also blocked our fetcher:
+  - sniffspot.com and help.sniffspot.com: 403
+  - neighbor.com: 403
+  - ebay.com: 403
+  - indiehackers.com: 403
+  - activityconnection.com: 403
+  - old.reddit.com: refused
+  - fool.com: 410
+  - dev.weatherworksinc.com: 401
+  - Maryland Department of Agriculture PDF and Idaho Department of Agriculture page: 404
+  - activitydirectortoolbox.com: outside the session's network allowlist
+These gaps keep O-01 to O-03 at low confidence.
+
+METHOD
+1. Read the protocol, mission, prior findings and evidence standard.
+2. Brainstormed about 40 mechanisms. These included asset rental, captive compliance spend,
+   public-domain content, slot alerts, digital-asset rental, kiosks and hobby picks-and-shovels.
+   We dropped those that overlap other teams' mandates.
+3. Searched for evidence that money changes hands for the most promising ones. TrustMRR
+   (Stripe-verified revenue of tiny operators) proved to be a useful source of disclosed
+   earnings that are better than self-reported figures.
+4. Killed the weak ones with a one-line reason and looked deeper at O-01 and O-04 to O-06.
+
+DEEP DIVES
+
+O-01 Sniffspot private dog-park hosting
+Verdict: VALIDATE WITH A LOW-COST EXPERIMENT (conditional, low confidence)
+
+Mechanism. Dog owners book exclusive use of a private fenced yard or field by the hour through
+Sniffspot, paying per dog per hour. Sniffspot runs search, booking, payment and pricing, and
+pays the host monthly through Stripe.
+
+Demand evidence. All of this is platform marketing or anecdote. We could not observe listing
+review counts because the site returned 403.
+  - Prices are $4-20 per dog per hour, and each extra dog is 50% off. Spots of half an acre or
+    more earn 6x what smaller spots earn, and fenced spots earn 2x unfenced ones. The founder
+    says the most popular spots earn most of their income from repeat guests.
+    (THIRD-PARTY, wkbw.com)
+  - The host fee is about 24.37% + $0.22 per charge, which includes processing.
+    (THIRD-PARTY, search excerpt of help.sniffspot.com article 32)
+  - Sniffspot says some hosts make "$3,000+/mo". Blogs say typical hosts earn $150-600 a
+    month, and one host reported about $530 for a full month. (THIRD-PARTY)
+
+Why it is unusual and fits the gates.
+  - It is not an AI side hustle, so it avoids the earlier failure pattern of new listings that
+    nobody finds. Local supply is scarce, so the marketplace map shows a new spot to nearby
+    dog owners. Etsy and app stores do the opposite.
+  - Start cost is $0 if the fencing already exists.
+  - It runs on the platform's software, with about 1-1.5 hours a week of human work
+    (messages, yard checks, waste pickup).
+
+Economics (ESTIMATED).
+  - $10 per dog per hour and 1.3 dogs per booking give $11.50 per booking-hour.
+  - After about 24.4% in fees, the host keeps about $8.50 per booking-hour.
+
+    Case           Booking-hours per month   Net per month
+    Conservative   10                        ~$75
+    Base           35                        ~$290
+    Optimistic     80                        ~$670
+
+  These figures are before income tax. Base after tax is about $230.
+
+Gates.
+  - Passes on start cost, hours and probably the 30-day first-revenue window.
+  - The $250 net figure is reachable only in the base case or better, and only near
+    population.
+  - It fails completely if the owner has no suitable fenced space of roughly 0.25 acre or
+    more, or does not want strangers on the property.
+
+Risks.
+  - Zoning, HOA rules and homeowner's-insurance exclusions for business use.
+  - Dog bites or fights, and neighbour complaints.
+  - Full dependence on the platform.
+
+Smallest experiment.
+  1. $0, 15 minutes: the owner counts Sniffspot spots within 20 minutes of home and their
+     review counts. Pass: at least 2 spots with 20+ reviews.
+  2. If that passes, list for 30 days. Pass: at least 4 bookings and at least $100 received.
+     Kill: fewer than 2 bookings.
+
+O-02 Neighbor.com and sister platforms
+Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE
+
+This works the same way as O-01, with monthly recurring rent for RV, boat or trailer pads and
+garage storage, and about 15 minutes a week of work. Hipcamp (for land) and EVmatch (for a
+home charger) are the variants. We captured no primary evidence because neighbor.com returned
+403. The $50-150 a month per pad is our ESTIMATE. Check: the owner looks at local listings and
+prices before listing.
+
+O-03 Recurring printable content for institutional staff
+Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE
+
+The idea is daily or weekly large-print "chronicle" sheets, trivia and reminiscence material
+for senior-living activity directors. The same idea applies to weekly packs for pub-trivia
+hosts and construction toolbox-talk leaders. A scheduled script could produce it from
+public-domain and openly licensed sources without Claude.
+  - The category exists: Daily Sparkle (UK) sells such subscriptions to care homes
+    (OBSERVED, no prices shown).
+  - We found no US sales evidence and no proven acquisition route.
+  - It risks repeating the Etsy pattern unless it is sold directly to facilities.
+  - Check: Etsy sales counters for activity-director printables, and whether any US
+    subscription service publishes its facility counts.
+
+O-04 Government appointment-slot alerts (Global Entry)
+Verdict: REJECT
+
+This is the cleanest verified evidence in our set:
+  - Global Entry Texts charges $25 for 30 days. Its Stripe-verified revenue is $150 for the
+    last 30 days, $725 for 3 months and $2,050 for 12 months, from 123k Google impressions a
+    month. (OBSERVED, trustmrr.com)
+  - Starter Story reported that a 2023 rival made about $1,200 a month, mainly from Twitter,
+    influencer shout-outs and Reddit. (THIRD-PARTY)
+  - There are at least 6 competitors.
+The service is fully automated but too small, and a newcomer would not be found. It fails the
+$250 and acquisition gates.
+
+O-05 Pesticide-applicator online CE sold through state approved-provider lists
+Verdict: REJECT
+
+The mechanism is attractive because the state's list is a free acquisition channel and the
+spend is compulsory. However:
+  - Utah's list already names about 20 online providers (OBSERVED).
+  - Universities sell credits at $15-40 (THIRD-PARTY).
+  - Approval is state by state and slow.
+  - A course counts only once per applicator's lifetime (Penn State, THIRD-PARTY).
+It fails the 30-day gate and has no edge.
+
+O-06 NOAA-based snowfall verification for snow contractors
+Verdict: REJECT
+
+The spend is real and recurring:
+  - WeatherWorks Certified Snowfall Totals is sold in location packages with a
+    $6-per-location add-on, integrates with CrewTracker, UtilizeCore and Sitefotos, and claims
+    "thousands" of users (OBSERVED).
+  - Its base plan is reported at about $200 a season (THIRD-PARTY).
+But the product contractors pay for is a meteorologist's certification (SIMA's Weather
+Command, for example). Precip.ai is free to start. An uncertified newcomer has no edge.
+
+ONE-LINE REJECTS (records O-07 to O-23 in opportunities.jsonl)
+  O-07  Toll-free number rental: illegal under 47 CFR 52.107 (OBSERVED).
+  O-08  Shared short codes: carriers ended them (UNKNOWN, not re-verified).
+  O-09  Expired-domain rental: Google's "expired domain abuse" spam policy (OBSERVED); prior C-08.
+  O-10  Kiosks, air pumps, vending, Bitcoin ATM hosting: capital and physical work;
+        crypto-ATM scam vector.
+  O-11  Professional subscription boxes: physical; another team's mandate.
+  O-12  Paid niche directories: two-sided cold start.
+  O-13  Calibration/inspection reminders: overlaps Lapsewatch and the E-series.
+  O-14  Public-domain manual reprints: free copies exist; KDP/eBay; eBay data blocked.
+  O-15  Labour-law poster subscriptions: crowded; history of deceptive solicitations.
+  O-16  Reservation sniping bots: breaks site terms; scalping.
+  O-17  DePIN, Storj, bandwidth or compute rental: earns a few dollars a month.
+  O-18  Car-wrap advertising: sporadic and city-limited.
+  O-19  Hunting-draw application service: manual labour.
+  O-20  Remote online notary: a live-labour job.
+  O-21  Plaque and exemption-filing mailers: misrepresentation risk.
+  O-22  Mac rental to iOS developers: owner needs the Mac.
+  O-23  Inmate photo-mail services: crowded; vulnerable customers.
+
+RECOMMENDATION (RANKED)
+1. O-01 Sniffspot, only if the owner has the space. Start with the $0, 15-minute map check.
+2. O-02 Neighbor, the same check, to stack with O-01 as a passive asset-rental stream.
+3. O-03, only after the owner finds sales evidence. Do not build first.
+
+A useful method note for other teams: TrustMRR publishes Stripe-verified revenue for small
+products and is a better source of disclosed earnings than self-reported income posts.
