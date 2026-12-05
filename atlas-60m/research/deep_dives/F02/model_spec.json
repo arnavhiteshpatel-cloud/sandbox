@@ -1,0 +1,418 @@
+{
+ "id": "F02",
+ "name": "Portable fire-extinguisher inspection & service route (Champaign-Urbana, IL)",
+ "summary": "A licensed Illinois Class A fire-equipment distributor (founder as Class 1 employee) selling annual NFPA 10 extinguisher inspection, 6-year maintenance, recharge/hydro (via a RIN holder) and replacement units to small commercial sites in Champaign County, later adding emergency-light checks, kitchen-suppression (Class B/2K) and partner referrals. Organic growth is slow and largely pays the founder's own labour; the credible scale path is buying retiring owners' tag routes once operating competence is proven.",
+ "model_notes": [
+  "A 'customer' = one serviced site (account) on an annual tag cycle; recurring revenue is that site's annual inspection + pull-through spread monthly.",
+  "Kitchen-suppression revenue is excluded from base (needs Class B licence $1,500 + 2K certification + likely manufacturer authorisation, unverified).",
+  "Delivery staff = licensed field techs (each with a van); first hire is a cash-flow cliff because staff are hired in whole units.",
+  "Route acquisitions (the real scale lever) are NOT in the driver model; see capital_ladder.",
+  "Pricing is grade E: no private-market Illinois per-unit price could be verified from public pages; the $1k test's first job is to collect real invoices."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 7,
+   "b": 5,
+   "o": 4,
+   "unit": "months",
+   "grade": "E",
+   "source": "Validation walk (1-2 mo) + open-book ICC/NAFED FE exam (F02-S015) + OSFM distributor & employee applications reviewed then invoiced (F02-S002,S003,S011) + $1M GL and workers' comp binding (U). OSFM processing time not published (U)."
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "15 h/week in term, ~6-7 h on selling; summers higher. Same hours also deliver service."
+  },
+  "founder_eff_y2p": {
+   "p": 0.3,
+   "b": 0.5,
+   "o": 0.8,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Still premed student through ~year 3; full-time only if he leaves premed track."
+  },
+  "new_cust_per_seller_month": {
+   "p": 6,
+   "b": 12,
+   "o": 20,
+   "unit": "site accounts per FTE-month",
+   "grade": "E",
+   "source": "Walk-in canvass ~40-60 doors/FTE-week reading tag colour/month (tag colours mandated by 41 IAC 251.50, F02-S006); assume 5-8% of doors convert within a month; incumbents (DI Fire, Getz, Illini, Cintas) entrenched. No conversion data verified (U)."
+  },
+  "max_new_cust_per_month": {
+   "p": 20,
+   "b": 40,
+   "o": 80,
+   "unit": "per month",
+   "grade": "E",
+   "source": "Champaign County 4,237 employer establishments, ring of 11 counties 14,932 (CBP 2023, F02-S018); assume ~70% need annual extinguisher service and 8-12%/yr are 'in play' (tag due + dissatisfied/new); a newcomer wins a small fraction."
+  },
+  "rep_ramp_months": {
+   "p": 4,
+   "b": 3,
+   "o": 2,
+   "unit": "months",
+   "grade": "E",
+   "source": "Route-sales rep learning NFPA 10 basics + territory."
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.6,
+   "o": 0.8,
+   "unit": "fraction of founder FTE rate",
+   "grade": "E",
+   "source": "Hired canvassers typically underperform owner; unverified."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 1,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y5": {
+   "p": 1,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y6": {
+   "p": 1,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y7": {
+   "p": 1,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y8": {
+   "p": 1,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y9": {
+   "p": 1,
+   "b": 2,
+   "o": 5,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "reps_y10": {
+   "p": 1,
+   "b": 2,
+   "o": 6,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 10,
+   "b": 15,
+   "o": 24,
+   "unit": "$/site/month",
+   "grade": "E",
+   "source": "Per-site annual: ~5 extinguishers x $10-15 inspection + $25-40 trip + pull-through (recharge, 6-yr, hydro, replacements, signage, emergency-light checks) = ~$120-$290/yr. Private per-unit prices NOT verified (U); federal awards imply $26-112/unit/yr incl. monthly checks (F02-S021,S039); GSA ceiling labour $37.65-88.21/h (F02-S020). Kitchen-system revenue excluded until Class B + 2K + manufacturer authorisation."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 25,
+   "b": 60,
+   "o": 120,
+   "unit": "$/new site",
+   "grade": "E",
+   "source": "First-visit catch-up: missing/expired units, recharges, signage, Class K units; retail 5-lb ABC $46.99-$112.49, Class K $209.99-$266.49 (F02-S034) caps markup."
+  },
+  "monthly_churn": {
+   "p": 0.02,
+   "b": 0.012,
+   "o": 0.007,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "Small-business closures + switching; APi says inspection revenue recurs on 'consistent renewal rates' with contracts mostly <6 months (F02-S030). No local churn data (U)."
+  },
+  "price_growth_per_year": {
+   "p": 0.02,
+   "b": 0.03,
+   "o": 0.05,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "CPI-ish; APi cites pricing improvements (F02-S030)."
+  },
+  "variable_cost_pct": {
+   "p": 0.4,
+   "b": 0.3,
+   "o": 0.22,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Tags/collars/O-rings/agent, subcontracted hydro/recharge from a RIN holder (F02-S002), product COGS on replacements (~55-65% of product price), fuel, card fees. Cintas 'All Other' (mostly fire) gross margin 47.6% incl. tech labour (F02-S032)."
+  },
+  "cac_per_new_cust": {
+   "p": 60,
+   "b": 35,
+   "o": 20,
+   "unit": "$/new site",
+   "grade": "E",
+   "source": "Printing, fuel, CRM, small first-year discount. Mostly founder time (not cash)."
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 4500,
+   "o": 4000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Champaign-Urbana sales/maintenance wages ~$26-28/h (BLS OEWS May 2025, F02-S019) + payroll taxes."
+  },
+  "rep_commission_pct": {
+   "p": 0.08,
+   "b": 0.05,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Typical route-sales commission; unverified."
+  },
+  "founder_delivery_capacity": {
+   "p": 250,
+   "b": 400,
+   "o": 600,
+   "unit": "active sites",
+   "grade": "E",
+   "source": "~8 h/week delivery in term + summer surge; ~0.75-1.25 h per site-visit incl. drive and paperwork; one annual visit per site."
+  },
+  "customers_per_delivery_staff": {
+   "p": 700,
+   "b": 1000,
+   "o": 1400,
+   "unit": "active sites/tech",
+   "grade": "E",
+   "source": "6-9 site-visits/day x ~200 field days, less callbacks/installs; one visit/yr per extinguisher-only site."
+  },
+  "delivery_staff_cost_month": {
+   "p": 7000,
+   "b": 6300,
+   "o": 5600,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Licensed tech $25-30/h (BLS OEWS Champaign-Urbana 49-9071 mean $26.48, 49-9099 $30.18, F02-S019) + taxes/WC + service van lease/fuel; tech needs ICC/NAFED cert + $300 OSFM employee licence (F02-S004)."
+  },
+  "fixed_opex_month_y1": {
+   "p": 1400,
+   "b": 950,
+   "o": 650,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "$1M GL + workers' comp evidence required (F02-S002) ~ $3-8k/yr (U, no quote); OSFM licences $1,200/3 yrs (F02-S004); vehicle allowance, phone, routing/inspection software (~$50-150/mo), tags."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.35,
+   "b": 0.25,
+   "o": 0.15,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Shop/recharge station, second vehicle, bookkeeping as route grows."
+  },
+  "admin_overhead_pct": {
+   "p": 0.08,
+   "b": 0.05,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Bookkeeping, sales-tax filing (ROT/SOT, F02-S038), collections."
+  },
+  "founder_market_wage_year": {
+   "p": 55000,
+   "b": 45000,
+   "o": 40000,
+   "unit": "$/yr",
+   "grade": "E",
+   "source": "Champaign-Urbana maintenance/repair mean $26.48/h ~ $55k FTE (F02-S019); a junior tech/seller ~$40-45k."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 500,
+   "o": 1500,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; reinvest. Draw only after route covers costs."
+  },
+  "owner_draw_start_month": {
+   "p": 36,
+   "b": 24,
+   "o": 18,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.3,
+   "b": 0.25,
+   "o": 0.2,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Pass-through federal+IL (4.95%) + SE tax blended at low income."
+  },
+  "ar_days": {
+   "p": 45,
+   "b": 25,
+   "o": 10,
+   "unit": "days",
+   "grade": "E",
+   "source": "Small businesses often pay on site by card; property managers/schools net 30-60."
+  },
+  "inventory_days": {
+   "p": 45,
+   "b": 30,
+   "o": 20,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Replacement units, agent, tags."
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 15,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": "Supplier terms for a new account likely prepay."
+  },
+  "startup_capex": {
+   "p": 4000,
+   "b": 2500,
+   "o": 1500,
+   "unit": "$",
+   "grade": "E",
+   "source": "Hand tools, scale, tag punch, collar/valve tools, O-rings, 8-12 loaner/replacement units, tags, shelving (no recharge station: subcontract to RIN holder). Excludes OSFM fees/insurance (in opex) and the founder's vehicle."
+  },
+  "capex_pct_revenue": {
+   "p": 0.05,
+   "b": 0.03,
+   "o": 0.02,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "APi capex <1.5% of revenue (F02-S030); small operator buys recharge/hydro gear later."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 2.0,
+   "b": 3.0,
+   "o": 5.0,
+   "unit": "x EBITDA after market wage",
+   "grade": "E",
+   "source": "Small route sale to strategic (Pye-Barker 22 deals H1 2026, F02-S028; APi 14 deals/$233M 2025, F02-S030). Large-cap: Chubb 13.3x LTM adj. EBITDA incl. synergies (14.6x pre-synergy) (F02-S031) - not applicable to a sub-$1M route. Small-route multiples not verified (U)."
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Sole owner unless route acquisition is co-financed."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "OSFM Class A + Class 1 licences ($1,200), year-1 GL/WC insurance deposit, tools, 15-20 loaner/replacement units, NAFED NFPA 10 prep course, mileage",
+   "mechanism": "Turns validated intents into a licensed operating route; no extra customers beyond founder canvassing",
+   "incremental_annual_ebitda": 5000,
+   "classification": "accelerates",
+   "precondition": ">=25 signed intent forms covering >=150 extinguishers at a stated price, and an insurance quote <$6k/yr"
+  },
+  {
+   "amount": 50000,
+   "buys": "Used service van + recharge/6-yr maintenance bench (not hydro), Class B licence + 2K certification, part-time licensed tech for summer surge",
+   "mechanism": "Raises delivery capacity and adds semiannual kitchen-system revenue",
+   "incremental_annual_ebitda": 15000,
+   "classification": "subsidises",
+   "precondition": ">=300 active sites, <1.5%/mo churn, a kitchen-system manufacturer willing to authorise a small distributor (unverified)"
+  },
+  {
+   "amount": 100000,
+   "buys": "Down payment/seller-note package for a small retiring-owner route (~$100-200k revenue) or first full-time tech + van + 12 months runway",
+   "mechanism": "Acquired tag book with existing customers; founder keeps the seller's licensed tech",
+   "incremental_annual_ebitda": 35000,
+   "classification": "accelerates",
+   "precondition": "Founder has run his own licensed route >=12 months, documented retention, and a seller identified from the OSFM licensee list (e.g., 1-2-tech firms)"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquire a 3-7-tech central-Illinois fire-equipment firm (~$0.7-1.5M revenue) with SBA/seller financing",
+   "mechanism": "Buy density; cross-sell kitchen systems/emergency lighting; price discipline",
+   "incremental_annual_ebitda": 150000,
+   "classification": "accelerates",
+   "precondition": "Proven operator record, a general manager or senior tech to run day-to-day (founder still a student), lender acceptance; multiples unverified"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Two to three tuck-in route acquisitions across Champaign/Vermilion/McLean/Macon counties",
+   "mechanism": "Regional platform 15-25 techs; integration on one software stack",
+   "incremental_annual_ebitda": 300000,
+   "classification": "accelerates",
+   "precondition": "First acquisition integrated with retention >90% and EBITDA margin >=15% (Cintas fire-heavy segment op margin 15.3%)"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Regional fire & life-safety platform (extinguishers, kitchen systems, emergency lighting; sprinkler/alarm via licensed managers)",
+   "mechanism": "Buy-and-build competing with Pye-Barker/APi for sellers; exit to them",
+   "incremental_annual_ebitda": 1000000,
+   "classification": "not useful yet",
+   "precondition": "Founder full-time, licensed sprinkler contractor partner (inspector must be 21+), alarm-licensed manager, professional finance team; competes with well-funded consolidators"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~70-90 active sites at ~$15/site/mo plus pull-through, founder doing all work: feasible in year 1-2.",
+  "5000": "~350-450 active sites; founder at full delivery capacity in term-time; needs summer surge or a part-time licensed tech.",
+  "10000": "~800-1,000 sites and one full-time tech + van; ~1.5-2x the founder's canvassing capacity - requires a hired seller or a small route acquisition.",
+  "25000": "~2,000-2,500 sites (2-3 techs) - roughly 15-25% of Champaign County's addressable sites; realistic only via acquisition plus kitchen-system revenue.",
+  "50000": "Regional firm of ~$1.2-1.8M revenue (8-12 techs) across several counties - acquisition-led.",
+  "100000": "~$2.5-3.5M revenue regional platform; comparable to the larger independent central-IL firms (e.g., Getz has 16 licensed employees on the OSFM list).",
+  "83333": "$1M/yr owner earnings requires ~$5-7M revenue at 15-20% margins - a multi-acquisition platform, not an organic route.",
+  "250000": "$3M EBITDA ~ $15-20M revenue platform with sprinkler/alarm - a buy-and-build against Pye-Barker/APi; years 8-12 at best."
+ }
+}

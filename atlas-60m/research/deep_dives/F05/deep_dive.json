@@ -1,0 +1,92 @@
+{
+ "id": "F05",
+ "name": "Flat-fee Google Local Services Ads + Google Ads management for home-service contractors (central Illinois first, then Midwest mid-size metros)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Still the cheapest, fastest route to paid recurring revenue for this founder: no licence, client pays Google directly, owner decides alone, and a pilot can be sold within weeks. Several of the team's supports are weaker on re-checking. (1) Google removed manual LSA lead disputes in July-Aug 2024 and replaced them with automatic credits. It also merged the Guaranteed/Screened badges into one 'Google Verified' badge in Oct 2025 and ended the Google Guarantee for services booked from Dec 7, 2025 (A). These changes remove some of the manual work a manager used to justify a fee. (2) The local market is small. Champaign County has only 97 employer establishments across plumbing/HVAC, roofing and electrical (CBP 2023, A), many of them commercial; seven central-IL counties total 554. (3) The market is not unserved. Of 48 live central-IL contractor sites, 4 credit RYNO/Blue Corona, ~10 reference Thryv, ~6 reference hibu, and 4 already carry Google Ads tags (C). (4) SearchKings sells LSA management month-to-month with no setup fee and calls itself the largest LSA manager. (5) SMB churn is about 5%/month: LocaliQ reports 95% budget retention, and its customer count fell 7% in 2025 (A). Base year-3 SDE is about $40k (the model gives $40k; owner earnings including his own labour ~$40-60k), well below the team's $90k and close to the blind ~$60k.",
+ "business_model": "Sell owner-operated residential HVAC, plumbing, drain/sewer, electrical and roofing contractors (3-40 staff, roughly $0.5-10M revenue) a month-to-month, flat-fee 'Google lead engine' service. It covers: getting the firm through Google Local Services Ads screening and verification (documents, licence and insurance upload, background-check coordination; Google says 3-4 weeks); setting and adjusting the LSA weekly budget, bid mode (Maximize leads / Target CPL / Max per lead), job types, service area and hours; building and running a small Google Search campaign for high-value jobs LSA misses (installs, replacements, roofing); cleaning up the Google Business Profile and running a review-request routine, since reviews and responsiveness drive LSA ranking; call tracking; and a monthly one-page report of leads, booked jobs and cost per booked job. The client owns all ad accounts and pays Google directly by card. The agency invoices $400/month for LSA-only or $750-900/month for LSA + Search, by card/ACH, billed in advance, with no setup fee or a small optional one, cancellable with 30 days' notice. Sales are by phone and in-person walk-ins to owners, using a free 15-minute 'how you show up on Google' audit. Delivery is by the founder until ~9 clients, then by a salaried account manager per ~20 clients.",
+ "icps": [
+  {
+   "name": "ICP1: Owner-operated residential HVAC/plumbing service shop",
+   "firmographics": "3-25 employees, $0.5-5M revenue, 1-3 trucks to 15 trucks, Champaign/McLean/Peoria/Sangamon/Macon/Vermilion counties; NAICS 238220 (CBP 2023: Champaign Co. 53 establishments, 22 with <5 employees). Website built by Thryv/hibu or a local designer, no Google Ads tag visible",
+   "pain": "Seasonal call volume; owner answers phones and runs jobs; pays a directory/SMB vendor with unclear results; not on LSA or LSA paused/unverified",
+   "budget_evidence": "Already pays SMB vendors (Thryv/hibu references on ~16 of 48 sites, F05-S030); LocaliQ's SMB core-platform ARPU is $2,794/month incl. media (F05-S017); search CPL for HVAC ~$128 and plumbing ~$129 (F05-S016)",
+   "source_ids": [
+    "F05-S001",
+    "F05-S016",
+    "F05-S017",
+    "F05-S030"
+   ]
+  },
+  {
+   "name": "ICP2: Growth-minded multi-trade firm already buying Google Ads",
+   "firmographics": "15-60 staff, $3-15M revenue, uses ServiceTitan/CallRail/Podium; Google Ads tag on site (e.g. Morse Mechanical, Covenant Plumbing, Freedom Roofing, Rainforcing Roofing)",
+   "pain": "Paying a local or national agency $1-4k/month with click-based reporting; wants booked-job reporting and lower cost per booked job",
+   "budget_evidence": "Hook Agency clients typically invest $5-8k/month total, Google Ads + LSA from $2,000/month (F05-S012); WebFX $975 or 15% of spend (F05-S013)",
+   "source_ids": [
+    "F05-S012",
+    "F05-S013",
+    "F05-S030"
+   ]
+  },
+  {
+   "name": "ICP3: Small roofing/exterior contractor (storm-season)",
+   "firmographics": "2-15 staff, NAICS 238160 (Champaign Co. 13 establishments; Winnebago 43), residential re-roof/repair",
+   "pain": "Highest search CPL of any home-service trade ($228, F05-S016); lead sellers resell the same lead to several roofers; wants exclusive calls",
+   "budget_evidence": "Roofing jobs are high-ticket; Freedom Roofing and Rainforcing Roofing already run Google Ads tags (F05-S030)",
+   "source_ids": [
+    "F05-S001",
+    "F05-S016",
+    "F05-S030"
+   ]
+  }
+ ],
+ "offer": "'Google Lead Engine' pilot: 60 days at $400/month, client pays Google directly. Covers LSA verification and launch, budget/bid management, GBP clean-up, a review-request routine, call tracking, and a weekly lead log of booked vs unbooked calls. The promise is booked-job reporting, not clicks. After 60 days the client continues at $750/month (LSA + Search) or $400/month (LSA-only), month-to-month with 30 days' notice. The client keeps ownership of all accounts and data.",
+ "pricing": {
+  "our_price": "Pilot $400/mo for 60 days; then LSA-only $400/mo or LSA + Search $750-900/mo; optional $0-250 setup; month-to-month",
+  "rationale": "Under Hook ($2,000+) and close to the WebFX entry floor ($750) and SearchKings' no-setup, month-to-month model, which signals that low-price, low-commitment offers are already normal. A 19-year-old with no case studies cannot charge Hook prices. Booked-job reporting and in-person service are the differentiators. Fee is flat, not a % of spend, so there is no incentive to raise client spend.",
+  "competitor_prices": [
+   {
+    "competitor": "Hook Agency (Google Ads + LSA)",
+    "price": "from $2,000/mo; most clients $5-8k/mo across services",
+    "source_id": "F05-S012",
+    "grade": "C"
+   },
+   {
+    "competitor": "WebFX PPC (incl. LSA on upper plans)",
+    "price": "$750/mo; $975 or 15% of spend; $4,500 or 12%; first-month fees up to $5,800",
+    "source_id": "F05-S013",
+    "grade": "C"
+   },
+   {
+    "competitor": "SearchKings (LSA + Google Ads)",
+    "price": "flat monthly fee (undisclosed), $0 setup, month-to-month, $500 Google credit offer",
+    "source_id": "F05-S014",
+    "grade": "C"
+   },
+   {
+    "competitor": "LocaliQ (Gannett/USA TODAY Co.)",
+    "price": "core platform ARPU $2,794/mo (includes resold media)",
+    "source_id": "F05-S017",
+    "grade": "A"
+   },
+   {
+    "competitor": "Scorpion",
+    "price": "not published; reviewer reports no set prices and lock-in contracts",
+    "source_id": "F05-S031",
+    "grade": "D"
+   },
+   {
+    "competitor": "RYNO Strategic Solutions / Blue Corona",
+    "price": "not published (present on 4 central-IL contractor sites)",
+    "source_id": "F05-S021",
+    "grade": "U"
+   },
+   {
+    "competitor": "Google (self-serve LSA)",
+    "price": "$0 management; pay per lead; ~10 leads/week recommended budget",
+    "source_id": "F05-S005",
+    "grade": "A"
+   }
+  ]
+ }
+}

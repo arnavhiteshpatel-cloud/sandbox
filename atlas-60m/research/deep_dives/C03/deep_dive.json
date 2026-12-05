@@ -1,0 +1,803 @@
+{
+ "id": "C03",
+ "name": "Benchmark C03 - 'Real e-commerce': pH/EC calibration brand (T12-001) vs mini-Pattern reseller (T11-002) vs recurring HVAC-filter + turn-consumables delivery for property managers (T11-003, selected and modelled)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "All three team owner-income estimates were too high. On one driver model with checked fee, price and cost inputs, base year-3 owner earnings (SDE) come out at: filter programme ~$21k (team $55k), pH/EC brand ~$14k (team $45k), mini-Pattern ~$9k (team $60k) - and mini-Pattern also needs a ~$40k cash trough he cannot finance. The blind scorers' $20-30k credible year-3 income is fair for the filter programme (our pick), slightly generous for the pH/EC brand, and generous for mini-Pattern. Their ranks (32, 34, 60 of 76) are fair in order and placement. None of the three beats a recurring B2B retainer service on income, durability, use of capital or exit value (see head_to_head).",
+ "business_model": "Run a standing-order HVAC-filter and 'unit-turn consumables' programme for property managers (PMs), HOAs and small commercial facilities in Champaign-Urbana. (1) Visit or call the maintenance supervisor and record every unit's filter size and change interval in a shared sheet: the free 'filter audit'. (2) Quote a fixed delivered price per filter. MERV 8 1-inch is $6.00-6.50, MERV 11/13 and 2-inch are $9-12. Offer an optional change-out add-on of $4-6 per filter and a turn kit (bulbs, smoke-alarm and 9V batteries, outlet covers) at list prices. (3) Buy filters by the case or pallet from a factory-direct supplier or distributor (Filterbuy Business, Glasfloss via a distributor). Store them in a rented 10x10 unit. (4) Each quarter (or in the August turnover), kit the filters by building and unit, deliver them to the maintenance shop or door, and email a delivery log. If change-out was bought, swap the filters with PM-provided access and photograph each one. (5) Invoice net-30 by ACH or card, and collect Illinois sales tax: PMs are end users. (6) Reorder automatically next cycle. The sale is a standing order with a price that is fixed for 12 months; nothing is sold through a marketplace.",
+ "icps": [
+  {
+   "name": "Campus-area student-housing managers",
+   "firmographics": "Champaign-Urbana PMs with 200-1,600+ units, in-house maintenance teams and an August mass turnover (e.g. Smile Student Living >1,600 apartments; JSM Living >2,800 residents/yr)",
+   "pain": "Hundreds of filters in mixed sizes must be on hand for the August turnover and quarterly; maintenance techs waste time on store runs and wrong sizes",
+   "budget_evidence": "Currently buying retail or online at ~$5-7.50/filter (Filterbuy 12-pack $5.09; AIRx 12-pack $7.50; C03-S029/S031)",
+   "source_ids": [
+    "C03-S034",
+    "C03-S028",
+    "C03-S029",
+    "C03-S031"
+   ]
+  },
+  {
+   "name": "Scattered-site residential managers (single-family homes, duplexes, small buildings)",
+   "firmographics": "Champaign/Urbana/Savoy PMs with 50-400 doors across many addresses (e.g. Ramshaw, Weiner Companies); 37 residential PM establishments in Champaign County (CBP 2023)",
+   "pain": "Tenants skip filter changes, causing HVAC calls; every truck roll to change a filter is costly",
+   "budget_evidence": "Second Nature sells filter delivery through a resident-paid benefits package to 2,500+ PM companies (C03-S032), so PMs and residents already pay for this",
+   "source_ids": [
+    "C03-S028",
+    "C03-S032",
+    "C03-S034"
+   ]
+  },
+  {
+   "name": "Small commercial and institutional facilities",
+   "firmographics": "Housing authority, private dorms (Armory House), offices, churches, small schools in Champaign County; 9 nonresidential PM establishments locally",
+   "pain": "Facilities staff need on-schedule replacement and COI/W-9 compliant vendors",
+   "budget_evidence": "Purchases through procurement pages (HACC) at distributor prices (U)",
+   "source_ids": [
+    "C03-S034",
+    "C03-S028"
+   ]
+  }
+ ],
+ "offer": "Free filter audit, then a 'Filter Programme' standing order: fixed delivered price per filter for 12 months, kitted by unit, delivered on schedule with a log, and net-30 invoicing. Add-ons: change-out labour ($4-6 per filter, E) and turn kits. Pilot: one quarter, no contract, cancel anytime.",
+ "pricing": {
+  "our_price": "$6.00-6.50 per MERV 8 1-inch filter delivered; $9-12 for MERV 11/13 or 2-inch; +$4-6 per filter for change-out; turn kits at cost +35%",
+  "rationale": "The price must sit close to Filterbuy's free-shipped 12-pack ($5.09) because PMs can buy it in two clicks. The premium of about $1-1.40 per filter pays for kitting by unit, scheduled delivery, local substitution of wrong sizes and the delivery log. Team T11's $7.50 assumption is too high for delivery-only (E).",
+  "competitor_prices": [
+   {
+    "competitor": "Filterbuy (DTC, 16x25x1 MERV 8)",
+    "price": "$5.09/filter in a 12-pack; $6.23 in a 6-pack; 5% auto-delivery discount; free shipping",
+    "source_id": "C03-S029",
+    "grade": "C"
+   },
+   {
+    "competitor": "Filterbuy Business",
+    "price": "Quote-only; claims 'up to 40% over buying from distributors'",
+    "source_id": "C03-S030",
+    "grade": "C"
+   },
+   {
+    "competitor": "DiscountFilters (AIRx MERV 8 / 11 / 13)",
+    "price": "$7.50 / $8.33 / $10.41 per filter in 12-packs; fiberglass $5.41",
+    "source_id": "C03-S031",
+    "grade": "C"
+   },
+   {
+    "competitor": "Second Nature (Resident Benefits Package filter delivery)",
+    "price": "Not published; bundled into a resident-paid package",
+    "source_id": "C03-S032",
+    "grade": "C"
+   },
+   {
+    "competitor": "Grainger / Zoro / Home Depot / Amazon Business",
+    "price": "Not retrievable (403); Grainger Endless Assortment runs at 29.9% gross margin",
+    "source_id": "C03-S037",
+    "grade": "U"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Champaign County, IL",
+    "metric": "Residential property manager establishments (NAICS 531311), 2023",
+    "value": "37 (503 employees)",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County, IL",
+    "metric": "Nonresidential property managers (531312)",
+    "value": "9",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Residential property manager establishments",
+    "value": "1,464 (Cook County 849)",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Residential property manager establishments",
+    "value": "60,818",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County, IL",
+    "metric": "HVAC equipment wholesalers (423730), i.e. local supply competitors",
+    "value": "6",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois / Champaign / Cook",
+    "metric": "Nursery and garden centres (444220), the channel for T12-001",
+    "value": "301 / 5 / 41",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois / Champaign / Cook",
+    "metric": "Pet and pet-supply stores (453910), the aquarium channel for T12-001",
+    "value": "367 / 4 / 142",
+    "source_id": "C03-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Largest hydroponics retailer (GrowGeneration) net sales 2025",
+    "value": "$161.7M, -14.4% YoY; 27 stores closed 2024-25",
+    "source_id": "C03-S023",
+    "grade": "A"
+   }
+  ],
+  "notes": "Reachable market for the filter programme within about 60 miles of Champaign: roughly 300-500 accounts (E). This counts the 46 PM establishments plus nonemployer landlords, HOAs, offices, churches and schools. Bloomington-Normal, Decatur and Danville add more. At ~$250/month per account, the whole Champaign County PM universe is worth under $150k/yr revenue even at 100% share (E), which explains the low ceiling. The pH/EC calibration market has no reliable size figure (U). Its physical channels are small (5 garden centres and 4 pet stores in Champaign County) and the hydroponics channel is shrinking (GrowGeneration)."
+ },
+ "competitors": [
+  {
+   "name": "Filterbuy",
+   "pricing": "$5.09-6.23/filter DTC, free shipping; business quotes",
+   "positioning": "US factory-direct, 9 factory-DCs, 100k filters/day",
+   "weakness": "Ships boxes, with no kitting by unit or on-site service; Trustpilot complaints about crushed boxes, sizing errors and porch drops (3.8/5, 9% 1-star)",
+   "source_id": "C03-S039"
+  },
+  {
+   "name": "Second Nature",
+   "pricing": "Bundled into the Resident Benefits Package (not published)",
+   "positioning": "National PM software/benefits platform, 2,500+ PM companies",
+   "weakness": "Resident-facing; Trustpilot 1.8/5 with residents saying filters were 'never received' or the wrong size; PMs must adopt the whole package",
+   "source_id": "C03-S038"
+  },
+  {
+   "name": "Amazon Business / Grainger / Zoro / Home Depot Pro",
+   "pricing": "Online list prices (not retrievable)",
+   "positioning": "Everything-store convenience, net terms",
+   "weakness": "Staff must track sizes, order and carry; no unit-level kitting or local service",
+   "source_id": "C03-S037"
+  },
+  {
+   "name": "Local HVAC wholesalers (6 in Champaign County)",
+   "pricing": "Counter/contractor pricing (U)",
+   "positioning": "Serve HVAC contractors",
+   "weakness": "Counter pickup; not focused on PMs' scheduled consumables",
+   "source_id": "C03-S028"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "In-person visits to leasing/maintenance offices in Champaign-Urbana (walkable from campus) with a printed one-page offer and sizing sheet",
+    "why": "PM offices are clustered on Green, Neil, Wright and Springfield; the maintenance supervisor is the buyer",
+    "cost_per_month": "$40 (printing, mileage)",
+    "expected_conversion": "10-15% of offices visited agree to a free audit; 30-50% of audits become a paid pilot (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Cold calls to published main office lines",
+    "why": "Cheap, fits gaps between classes",
+    "cost_per_month": "$0-15 (Google Voice/phone)",
+    "expected_conversion": "~5% of dials reach the decision-maker and book an audit (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referrals and local landlord associations / HOA boards",
+    "why": "Small-landlord trust network",
+    "cost_per_month": "$0-50",
+    "expected_conversion": "U",
+    "grade": "U"
+   },
+   {
+    "channel": "Public procurement (Housing Authority of Champaign County, schools)",
+    "why": "Published procurement pages",
+    "cost_per_month": "$0",
+    "expected_conversion": "Slow, 3-6 month cycles (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Paid search ('air filter delivery Champaign')",
+    "why": "Low intent volume locally",
+    "cost_per_month": "$0 (not recommended)",
+    "expected_conversion": "U",
+    "grade": "U"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": "25-40 (visits + calls) in term",
+   "reply_or_connect_rate": "20-30% of touches reach the maintenance decision-maker (E)",
+   "meeting_rate": "30-40% of those agree to an audit (E)",
+   "close_rate": "35-50% of audits become a paid pilot; 70-80% of pilots reorder (E)",
+   "cycle_days": "14-60",
+   "grade": "E",
+   "notes": "About 1 new account a month at 0.3 FTE is the base driver. It must be proven in the 90-day test; no published benchmark for this niche was found."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Illinois business registration (REG-1) and Retailers' Occupation Tax collection on direct sales to PMs, who are end users; destination-based rates since 2025",
+   "authority_or_statute": "35 ILCS 120; P.A. 103-983; IDOR",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0 (registration); tax passed through",
+   "source_id": "C03-S024"
+  },
+  {
+   "requirement": "Marketplace facilitator rule: Amazon/Walmart collect IL tax on marketplace sales (relevant to T12-001/T11-002); direct Shopify/wholesale sales are the seller's own duty",
+   "authority_or_statute": "IDOR marketplace facilitator guidance",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "C03-S024"
+  },
+  {
+   "requirement": "General liability insurance (PM vendors usually must provide a COI; $1M/$2M typical)",
+   "authority_or_statute": "Contractual (vendor onboarding)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "~$500-1,200/yr (E)",
+   "source_id": "C03-S034"
+  },
+  {
+   "requirement": "Business-use auto coverage if delivering in own or borrowed car; commercial auto for a van later",
+   "authority_or_statute": "Insurer policy terms / 625 ILCS 5/7-601 mandatory liability",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "U (under-25 driver premium is high)",
+   "source_id": "C03-S034"
+  },
+  {
+   "requirement": "Entry into occupied units for change-outs only with landlord-arranged notice under the lease and local ordinance",
+   "authority_or_statute": "Lease / City of Champaign and Urbana codes (not fetched; 403)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": "0",
+   "source_id": "C03-S034"
+  },
+  {
+   "requirement": "Employer registration (IDES), IL minimum wage and workers' comp when the first driver-installer is hired",
+   "authority_or_statute": "820 ILCS 105; 820 ILCS 305 (not fetched this session)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "Workers' comp ~$500-1,500/yr (E)",
+   "source_id": "C03-S024"
+  },
+  {
+   "requirement": "T12-001 only: HazCom labels and SDS for any formulation classified hazardous; avoid borate pH 10 (use carbonate)",
+   "authority_or_statute": "29 CFR 1910.1200",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0-300 (SDS authoring, E)",
+   "source_id": "C03-S025"
+  },
+  {
+   "requirement": "T12-001 only: DOT hazmat applies only if the material is a designated hazardous material; dilute aqueous buffers generally are not (E)",
+   "authority_or_statute": "49 CFR 171.8 / 172.101",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "C03-S026"
+  },
+  {
+   "requirement": "T12-001 only: Prop 65 warnings for products sold into California if a listed chemical is present; the manufacturer gives the warning or notifies the retailer. Exemption for businesses with fewer than 10 employees (H&S 25249.11(b)) could not be fetched; verify",
+   "authority_or_statute": "Cal. H&S Code 25249.6; 27 CCR 25600.2",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "C03-S027"
+  },
+  {
+   "requirement": "T12-001: Amazon dangerous-goods review may require an SDS or exemption sheet for liquids/chemicals (Seller Central page behind login; U)",
+   "authority_or_statute": "Amazon policy",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "C03-S004"
+  },
+  {
+   "requirement": "T11-002 only: sell only brand-authorised goods; unilateral MAP lawful under Leegin rule of reason; brand agreements may be terminable on 60 days' notice (Pattern)",
+   "authority_or_statute": "FTC antitrust guidance; Pattern 10-K",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "Product liability $1-3k/yr (E, team)",
+   "source_id": "C03-S035"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Filter audit: walk the maintenance shop and sample units; build a unit-by-size sheet",
+    "who": "Founder",
+    "hours_per_unit": "1.5-3 h per account (one-off)",
+    "tools": "Tape measure, Google Sheets, phone camera"
+   },
+   {
+    "step": "Quote and pilot PO",
+    "who": "Founder",
+    "hours_per_unit": "0.5 h",
+    "tools": "Google Docs template, QuickBooks estimate"
+   },
+   {
+    "step": "Purchase by case/pallet; receive into storage unit",
+    "who": "Founder",
+    "hours_per_unit": "~0.02 h per filter",
+    "tools": "Supplier portal, 10x10 storage unit"
+   },
+   {
+    "step": "Kit by building/unit, label",
+    "who": "Founder (later driver-installer)",
+    "hours_per_unit": "~0.5 min per filter (E)",
+    "tools": "Label printer, marker"
+   },
+   {
+    "step": "Deliver to maintenance shop or doors and email a delivery log",
+    "who": "Founder (later driver-installer)",
+    "hours_per_unit": "~0.5-1 h per account per cycle (E)",
+    "tools": "Car/hand truck, Google Forms log"
+   },
+   {
+    "step": "Optional change-out with PM access, photo per unit",
+    "who": "Driver-installer",
+    "hours_per_unit": "6-10 min per filter in multifamily; 20-30 min in scattered homes incl. driving (E)",
+    "tools": "Step stool, photo app"
+   },
+   {
+    "step": "Invoice net-30, collect sales tax, reorder schedule",
+    "who": "Founder",
+    "hours_per_unit": "0.2 h per account per cycle",
+    "tools": "QuickBooks Simple Start, ACH"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "QuickBooks Online Simple Start",
+    "price": "~$35/mo (E; pricing page not fetched)",
+    "purpose": "Invoicing, sales tax, AR"
+   },
+   {
+    "tool": "Google Workspace or free Gmail + Sheets",
+    "price": "$0-7/mo",
+    "purpose": "Audit sheets, logs"
+   },
+   {
+    "tool": "Self-storage 10x10 in Champaign",
+    "price": "~$100-150/mo (E)",
+    "purpose": "Inventory"
+   },
+   {
+    "tool": "Thermal label printer",
+    "price": "~$100-150 one-off (E)",
+    "purpose": "Kitting labels"
+   },
+   {
+    "tool": "General liability policy",
+    "price": "~$40-100/mo (E)",
+    "purpose": "COI for vendor onboarding"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$6.50 per MERV 8 1-inch filter delivered; ~$250/month per account blended (filters + add-ons)",
+  "variable_cost_per_unit": "~$3.40/filter (landed filter $2.80-3.50 E/U + mileage/payment $0.40)",
+  "gross_margin_pct": "~45% blended (filters ~48%, MRO ~30%); ~42% after variable G&A",
+  "cac": "$100 cash + ~6 founder hours per account (E)",
+  "ltv": "~$105/month contribution / 2% monthly churn = ~$5,250 undiscounted (E)",
+  "payback_months": "~1 month on cash CAC; ~2-2.5 months including founder time at $20/h",
+  "grade": "E",
+  "notes": "Volume needed for owner profit (SDE). $5k/month needs ~85-90 accounts plus one driver-installer. $10k/month needs ~170 accounts across several cities. $25k/month needs ~420 accounts, which is not reachable organically. For comparison: T12-001 3-pack on Amazon at $19.99 leaves ~$5.45 contribution before labour (27%): referral 12-15%, FBA large-standard $4.60-5.04 +3.5%, 15% TACoS (E), COGS ~$3.69. On a $10 wholesale 3-pack in a 12-case it is ~53%. T11-002 authorised wholesale: ~8-18% contribution (team worked example), at 5x turns at best (Pattern)."
+ },
+ "answers_28": {
+  "q01": "What is sold: scheduled, unit-kitted HVAC filters (MERV 8-13, 1-inch and 2-inch) and turn consumables, with optional change-out labour, on a standing order. (T12-001 sells pH/EC calibration solutions; T11-002 sells branded goods it buys as an authorised reseller.)",
+  "q02": "Who pays: the PM company, HOA or facility (the maintenance budget). Sometimes it is recharged to residents through a benefits package, as Second Nature does.",
+  "q03": "Why: fewer HVAC service calls and tenant complaints, fewer tech store runs and wrong sizes, and records proving filters were changed. Second Nature claims a 38% cut in HVAC work orders (C, its own marketing).",
+  "q04": "Problem solved: filter changes keep slipping because nobody owns the sizes or the schedule. The programme makes changes happen on time without staff effort.",
+  "q05": "Frequency: quarterly or twice a year, plus the August turnover spike in student housing. It is a recurring standing order.",
+  "q06": "Competitors: Filterbuy (incl. Business), Second Nature, Amazon Business, Grainger/Zoro, Home Depot Pro, 6 local HVAC wholesalers in Champaign County. Also in-house buying at Menards or Lowe's.",
+  "q07": "How incumbents win customers: Filterbuy through national DTC and B2B quote pages; Second Nature through PM-software partnerships and associations (2,500+ PM firms). Local distributors rely on counter relationships. None does local door-to-door audits in C-U (E).",
+  "q08": "Market prices: Filterbuy MERV 8 $5.09 (12-pack) to $6.23 (6-pack) per filter, free shipping. AIRx MERV 8/11/13 12-packs $7.50/$8.33/$10.41 per filter. Our price is $6.00-6.50 delivered.",
+  "q09": "Margins: filter gross margin ~45-48% (E; landed cost $2.80-3.50 is U). After G&A ~42%, i.e. ~$105/account/month. Base net (SDE) margin ~32% in year 3 ($21k on $66k revenue), and ~5% after charging the founder a $45k market wage.",
+  "q10": "Sales cycle: 2-8 weeks from visit to pilot PO; 3-6 months for public bodies.",
+  "q11": "Licences and insurance: IL REG-1 and sales-tax collection, GL insurance with COI, business auto coverage. No trade licence for delivery. Change-outs inside units need the PM's access under the lease. All doable at 19, though insurance for an under-25 driver is costly (U).",
+  "q12": "Credibility: moderate. A 19-year-old is fine for a $500 pilot order if he is reliable. A COI, a written price sheet and a free audit offset his age.",
+  "q13": "Initial capital: ~$500-1,000 (insurance, first cases bought after a PO, printing, mileage).",
+  "q14": "Capital to scale to the realistic ceiling (~$150-250k revenue): ~$30-50k (van, storage bay, inventory, one driver). Beyond that, growth needs acquisitions.",
+  "q15": "What $1,000 validates: whether C-U PMs will place paid, repeat standing orders at $6-6.50 delivered against Filterbuy at $5.09, and the real time per account. Test: 80+ decision-maker contacts, 6 paid accounts, at least 80% second-cycle reorders.",
+  "q16": "What invalidates: fewer than 3 paid accounts after 80+ contacts; PMs only buy below $5.50; delivered cost above $5/filter; under 50% reorder.",
+  "q17": "Founder hours: in term ~12-15 h/week (6-7 selling, 4-6 kitting/delivery, 1-2 admin) for up to ~40 accounts. The August turnover spike needs 30-40 h/week for 2-3 weeks.",
+  "q18": "Can employees do it: yes. Kitting, delivery and change-outs suit an $18-19/h driver-installer. Selling stays with the founder in base because a rep does not pay back.",
+  "q19": "Recurring: yes (standing orders), but commodity churn is likely ~15-35%/yr (E), versus 5-15% for embedded B2B services.",
+  "q20": "What stops copying: very little. Local relationships, unit-level size data and reliability create mild switching costs. Filterbuy or Second Nature could undercut on price but not on presence.",
+  "q21": "Operational risks: wrong-size kits; vehicle and insurance cost for a young driver; August peak capacity; slow-paying PMs (AR 35-50 days); storage space for bulky filters.",
+  "q22": "Likely bottleneck: demand density. Champaign County has only ~46 PM establishments, and the founder's term-time selling capacity is ~1 account a month.",
+  "q23": "What extra capital unlocks: $10k of pallet inventory improves margin once ~15 accounts exist. A van or driver accelerates only after Champaign saturates. Reps and acquisitions are not useful yet (see capital ladder).",
+  "q24": "Recession: defensive. Filters are maintenance-critical and rentals keep running. Price pressure rises as PMs cut costs and switch to Amazon.",
+  "q25": "Failure modes: PMs treat it as a commodity and leave over $0.50/filter; the founder stays the only deliverer and caps out at ~40 accounts; one bad August (late or wrong kits) loses the anchor accounts; under-25 auto insurance eats the margin.",
+  "q26": "Exit: sale to a local HVAC-supply, janitorial or MRO distributor, or to a PM-services firm, at ~2-4x SDE (E; no verified small-route comps). Base year-5 SDE ~$37k implies ~$75-150k enterprise value.",
+  "q27": "Skills built even if it fails: B2B field selling, quoting, purchasing, inventory and route logistics, AR and sales tax, and hiring a first employee. All transfer to any B2B services or distribution business.",
+  "q28": "Can it fund a larger venture: only marginally (~$20-40k/yr). Its real value is a track record: proven paid repeat B2B accounts. That is the precondition the uncle needs before backing a larger, acquisition-led facility-supply or B2B-services platform."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Amazon referral fee for a calibration-solution listing",
+   "team_value": "T12: 8% <=$10 / 15% >$10 (Beauty/HPC rate quoted)",
+   "verified_value": "12% if in Business, Industrial & Scientific Supplies; 15% if in Lawn & Garden or Pet; min $0.30; Pro plan $39.99/mo",
+   "changed": true,
+   "source_id": "C03-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "FBA fulfilment fee for a 3 x 4 oz liquid 3-pack",
+   "team_value": "T11: large standard 1-1.25 lb $5.04",
+   "verified_value": "A 3-bottle pack exceeds small-standard 0.75-inch depth, so it is large standard: 12-16 oz $4.60, 1-1.25 lb $5.04, plus 3.5% fuel/logistics surcharge = ~$4.76-5.22",
+   "changed": false,
+   "source_id": "C03-S003",
+   "grade": "C"
+  },
+  {
+   "claim": "Storage and low-inventory-level fees",
+   "team_value": "$0.78/$2.40 per cu ft; low-inventory fee $0.32-1.11",
+   "verified_value": "$0.78 Jan-Sep / $2.40 Oct-Dec per cu ft; low-inventory-level fee $0.32-2.09/unit below 28 days of supply; returns $3.39-4.66 (large standard)",
+   "changed": true,
+   "source_id": "C03-S003",
+   "grade": "C"
+  },
+  {
+   "claim": "Walmart Marketplace fees",
+   "team_value": "Industrial & Scientific 12%; WFS $3.45 <=1 lb",
+   "verified_value": "Confirmed: I&S 12%, Home/Garden 15%, Pet 15%; WFS $3.45 (<=1 lb), $4.95 (2 lb), +$1 if price <$10; storage $0.75, peak $2.25",
+   "changed": false,
+   "source_id": "C03-S014",
+   "grade": "A"
+  },
+  {
+   "claim": "Amazon fees+ads vs 1P sales",
+   "team_value": "96.6% (Q3 2026)",
+   "verified_value": "Confirmed 96.6% ($66.1B vs $68.5B); 49% of sellers name fees and 46% ads as primary margin concern",
+   "changed": false,
+   "source_id": "C03-S015",
+   "grade": "B"
+  },
+  {
+   "claim": "ACoS / ad-cost benchmark",
+   "team_value": "T11 assumed 12% of sales",
+   "verified_value": "No measured 2026 ACoS benchmark retrievable (several benchmark pages 404). Jungle Scout's planning assumptions are 25% target ACoS and 10% click-to-sale conversion (D). This dive uses 15% TACoS for a new niche listing (E)",
+   "changed": true,
+   "source_id": "C03-S017",
+   "grade": "D"
+  },
+  {
+   "claim": "Competing calibration-solution prices",
+   "team_value": "Atlas Scientific $12.99/125 mL; set $23.99",
+   "verified_value": "Atlas confirmed ($12.99; set $23.99; 3 pouches $9.99). Bluelab pH 4/7 and 2.77 EC: 250 mL $14, 500 mL $23. Hanna pH 4: $18.99-124.99 range; GroLine pH 7.01 sachets 25x20 mL $49.99; HI7030L EC 500 mL $21.99. Apera, General Hydroponics and Amazon/Walmart listings: could not fetch (403/404/503), U",
+   "changed": true,
+   "source_id": "C03-S005",
+   "grade": "C"
+  },
+  {
+   "claim": "Packaging and reagent COGS for T12-001",
+   "team_value": "Bottle $0.38-0.58; chemicals <$0.40 per 125 mL",
+   "verified_value": "Bottle prices confirmed (closure included). ACS KCl 'as low as $87.59' (~500 g) gives ~$0.30/L for a 2.77 mS/cm standard (E), so the chemical cost claim is plausible. Fully loaded 3-pack COGS ~$3.69 before labour (E)",
+   "changed": false,
+   "source_id": "C03-S012",
+   "grade": "C"
+  },
+  {
+   "claim": "Hydroponic retail channel health (T12-001 wholesale channel)",
+   "team_value": "Not assessed",
+   "verified_value": "GrowGeneration 2025 sales $161.7M (-14.4%), net loss $24.0M, 27 stores closed 2024-25; 'significant and prolonged industry downturn'",
+   "changed": true,
+   "source_id": "C03-S023",
+   "grade": "A"
+  },
+  {
+   "claim": "Filter retail benchmark price",
+   "team_value": "Filterbuy MERV 8 $5.09-6.23",
+   "verified_value": "Confirmed; plus AIRx 12-pack $7.50 (MERV 8), $10.41 (MERV 13)",
+   "changed": false,
+   "source_id": "C03-S029",
+   "grade": "C"
+  },
+  {
+   "claim": "B2B delivered price per filter (T11-003)",
+   "team_value": "$7.50 (E)",
+   "verified_value": "$6.00-6.50 (E). Filterbuy ships 12-packs free at $5.09 and its business arm claims up to 40% below distributors, so $7.50 delivery-only is not credible",
+   "changed": true,
+   "source_id": "C03-S030",
+   "grade": "E"
+  },
+  {
+   "claim": "Filter landed cost",
+   "team_value": "$2.60 (E)",
+   "verified_value": "U: no public distributor price; $2.80-3.50 assumed (E)",
+   "changed": true,
+   "source_id": "C03-S030",
+   "grade": "U"
+  },
+  {
+   "claim": "Year-3 base owner income (SDE)",
+   "team_value": "T11-003 $55k; T12-001 $45k; T11-002 $60k",
+   "verified_value": "Same driver model: T11-003 ~$21k; T12-001 ~$14k; T11-002 ~$9k with a ~$40k cash trough. The scorers' $20-30k is fair for T11-003 only",
+   "changed": true,
+   "source_id": "C03-S028",
+   "grade": "E"
+  },
+  {
+   "claim": "Pattern economics (mini-Pattern benchmark)",
+   "team_value": "93% revenue from Amazon; 5.0x turns; >200 brands",
+   "verified_value": "Confirmed. Also: 'a substantial portion of our brand partner agreements provide termination for convenience upon 60 days' notice'; two brands each 17% of purchases",
+   "changed": true,
+   "source_id": "C03-S035",
+   "grade": "A"
+  },
+  {
+   "claim": "Inventory financing availability",
+   "team_value": "8fig >$100k TTM; Kickfurther $400k TTM",
+   "verified_value": "Confirmed. 8fig also needs >=6 months at >=$8k and >$12k average over the last 3 months; Kickfurther $200-400k TTM if major-retailer POs. Neither is available to a pre-revenue founder",
+   "changed": false,
+   "source_id": "C03-S021",
+   "grade": "C"
+  },
+  {
+   "claim": "Thrasio failure",
+   "team_value": "Site says 'no longer operating' (C)",
+   "verified_value": "Confirmed. Also raised a $1B Series D (Oct 2021) and went through Chapter 11, emerging June 2024 with '$90 million in fresh capital' and 'reduced debt', before ceasing operations. Court filing details: U (Kroll site 403)",
+   "changed": true,
+   "source_id": "C03-S019",
+   "grade": "C"
+  },
+  {
+   "claim": "Local market size for T11-003",
+   "team_value": "Not quantified",
+   "verified_value": "Champaign County 37 residential + 9 nonresidential PM establishments; IL 1,464 residential; Cook 849 (CBP 2023)",
+   "changed": true,
+   "source_id": "C03-S028",
+   "grade": "A"
+  },
+  {
+   "claim": "Illinois sales tax / marketplace facilitator",
+   "team_value": "Sales-tax registration needed",
+   "verified_value": "Confirmed. Marketplace facilitators collect on marketplace sales at the destination rate; remote-seller threshold $100k or 200 transactions; destination-based ROT since 2025",
+   "changed": false,
+   "source_id": "C03-S024",
+   "grade": "A"
+  },
+  {
+   "claim": "Second Nature scale (T11-003 competitor)",
+   "team_value": "Named only",
+   "verified_value": "2,500+ PM companies; filter delivery inside a resident-paid package; residents rate it 1.8/5 on Trustpilot (1,106 reviews)",
+   "changed": true,
+   "source_id": "C03-S032",
+   "grade": "C"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "General liability policy, first 2 months (only once a PM asks for a COI)",
+    "usd": 160,
+    "why": "Vendor onboarding requirement; do not buy before a pilot is agreed"
+   },
+   {
+    "item": "First filter cases, bought only against signed pilot POs (e.g. 4 x 12-packs)",
+    "usd": 250,
+    "why": "Fulfil pilots; never stock ahead of orders"
+   },
+   {
+    "item": "Printing: one-page offer, sizing sheets, delivery-log cards",
+    "usd": 40,
+    "why": "Leave-behind for office visits"
+   },
+   {
+    "item": "Mileage/fuel or a car-share for deliveries",
+    "usd": 100,
+    "why": "First deliveries"
+   },
+   {
+    "item": "Hand truck / label tape",
+    "usd": 60,
+    "why": "Kitting"
+   },
+   {
+    "item": "Reserve (unspent unless needed)",
+    "usd": 390,
+    "why": "Do not spend just because the budget exists"
+   }
+  ],
+  "day1": [
+   "List 60 targets: the Champaign PM firms in prospects.csv plus others found on public PM directories, HOAs, the housing authority and private dorms",
+   "Write the 60-second call script and one-page offer",
+   "Make 10 calls to main office lines asking who buys filters"
+  ],
+  "week1": [
+   "40 touches (calls plus walk-ins during office hours)",
+   "Book 6-8 free filter audits",
+   "Ask each PM for current price, source, sizes and change interval; record objections",
+   "Get Filterbuy Business and one distributor quote by email or phone (read-only research until a pilot is signed)"
+  ],
+  "month1": [
+   "3 signed pilot POs with price and quantity",
+   "First delivery done; time per account and per filter measured",
+   "Register REG-1 / sales tax before the first taxable sale",
+   "Get the first invoice paid"
+  ],
+  "day90": [
+   "6+ paying accounts",
+   "At least $1,500/quarter of recurring standing orders booked",
+   "Second-cycle reorders from at least 80% of pilot accounts",
+   "Contribution at least $2.50/filter after mileage; founder time at most 1.5 h per account per cycle"
+  ],
+  "continue_if": "By day 90: 6 or more paying accounts, $1,500 or more per quarter in recurring standing orders, 80% or more of pilots reordering, contribution of $2.50 or more per filter.",
+  "pivot_if": "3-5 paying accounts, or price forced below $5.50/filter. Pivot to change-out labour for scattered-site landlords and HOAs ($4-6/filter labour) or to turn kits, and retest for 60 days.",
+  "kill_if": "Fewer than 3 paying accounts after 80+ decision-maker contacts, under 50% reorder at the second cycle, delivered cost above $5/filter, or cumulative losses above $700.",
+  "why_this_tests_real_demand": "Success requires paid invoices and repeat standing orders at a stated price from organisations that can already buy cheaper online. A website, LLC or logo is not required and does not count."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12 months of records showing 25+ accounts that each paid at least 3 consecutive cycles, monthly churn of 2% or less, and contribution of $100 or more per account per month. Add a second city with 5+ accounts won by a hired part-timer. Only then does $10-50k of inventory or van capital accelerate profit.",
+  "accelerate_vs_subsidise": "Capital accelerates only where the product is already sold and the constraint is margin or delivery capacity: pallet inventory (~$4k/yr gain on $10k), or a van and driver once Champaign is saturated. Capital for reps or marketing subsidises. A rep adding ~$105/account/month of contribution at ~1.75 accounts/month does not cover $4.2k/month within 24 months. Acquisitions ($500k+) are a different business and are not useful until the founder is full-time with a track record."
+ },
+ "recession_behaviour": "Defensive on volume, since filters are maintenance-critical and rental occupancy is sticky, especially student housing. Price pressure rises: PMs push vendor prices down and some go back to Amazon or Filterbuy. Second Nature-type resident-paid bundles may gain. For comparison, T12-001 hobby demand (hydroponics, aquarium) is cyclical, and the hydroponics channel is already in a multi-year downturn. T11-002 depends on discretionary consumer goods and Amazon ad inflation.",
+ "failure_modes": [
+  "Pilots convert but do not reorder because the product is a commodity and PMs switch for $0.50 a filter",
+  "The founder is the only deliverer, so the business caps at ~40 accounts during term",
+  "August turnover peak missed (wrong or late kits), losing an anchor account",
+  "Under-25 auto and commercial insurance costs erase the margin",
+  "AR stretches to 60+ days with small PMs and cash runs out",
+  "Second Nature or Filterbuy undercut locally with scheduled shipping",
+  "(T12-001) Amazon PPC plus fees eat the DTC margin; shop reorders are too small (~$40/month contribution per shop)",
+  "(T11-002) The brand terminates on 60 days' notice after the founder builds the listing; inventory he cannot finance; IP complaints suspend the account"
+ ],
+ "exit": {
+  "path": "Sell the customer list and routes to a local HVAC-supply, janitorial or MRO distributor or a PM-services company, or fold it into a larger B2B services business he builds. Realistic value is $75-150k at base year-5 SDE (~$37k) x 2-4.",
+  "comps": [
+   {
+    "deal_or_benchmark": "Empire Flippers marketplace averages (online businesses incl. FBA)",
+    "multiple": "2.2x net profit typical; 2.4x premium; 3.2x premium >$1M; sells at ~86% of list",
+    "source_id": "C03-S022",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Empire Flippers FBA listings",
+    "multiple": "2.4-4.0x annual net profit (asking)",
+    "source_id": "C03-S022",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Small local distribution / route businesses",
+    "multiple": "2-4x SDE (no verified comps fetched; BizBuySell 403)",
+    "source_id": "C03-S022",
+    "grade": "E"
+   },
+   {
+    "deal_or_benchmark": "Thrasio (Amazon aggregator): $1B Series D 2021, then Chapter 11, then 'no longer operating'",
+    "multiple": "Shows marketplace-brand multiples compress and can fail",
+    "source_id": "C03-S019",
+    "grade": "C"
+   }
+  ]
+ },
+ "realistic_ceiling": "Owner-operated in central Illinois: ~$150-250k revenue and $30-60k SDE (base peak ~$37k in year 5). Optimistic: $0.7M revenue and ~$220k SDE by year 5, needing a full-time founder, 1 rep, multi-city routes and ARPU above $250. Comparators on the same engine: T12-001 ~$14k year-3 base SDE (ceiling ~$100-300k EBITDA only with a broad lab/grow consumables line); T11-002 ~$9k year-3 base, with a ceiling set by inventory capital and Amazon fees.",
+ "pathway_c": "The filter programme is a proving ground, not the vehicle. The path: (1) prove paid repeat B2B accounts and operations at small scale; (2) use the track record and cash to move into a higher-ARPU recurring B2B service, or into an SBA-financed acquisition of a facility-supply or MRO distributor at 3-4x SDE where the programme becomes a cross-sell; (3) only then bring in the uncle's conditional capital for a buy-and-build. Reaching $3M EBITDA through MRO distribution implies ~$30M revenue at Grainger-Zoro-like ~9.5% operating margins, i.e. acquisitions.",
+ "wrong_if": [
+  "Large C-U PMs will pay $7+/filter for kitting and delivery, or $5+ for change-out labour at scale (ARPU above $400/month would make reps pay back)",
+  "Filter landed cost is under $2.50 (pallet pricing from a manufacturer), lifting contribution above 55%",
+  "PMs churn under 10%/yr because unit-level size data and scheduled change-outs become embedded",
+  "T12-001: a new calibration listing can sell 500+ units/month on Amazon at under 15% TACoS, or lab/brewery B2B accounts buy $200+/month (Amazon sales data U)",
+  "T11-002: a brand gives exclusive terms at 55-60% off retail with consignment or net-60 inventory, removing the capital constraint"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, this is [Name]. I run a small local filter service here in Champaign. Who handles furnace filters for your units? ... We do a free filter audit: we record every unit's size, then drop the right filters, kitted by unit, at your shop every quarter, with a log. MERV 8 is $6.25 delivered, net-30, and there's no contract. Could I come by Tuesday or Thursday to do the audit for one building?",
+  "cold_emails": [
+   "Subject: Filters kitted by unit, delivered quarterly. A free audit gets you a unit-by-unit size sheet; MERV 8 is $6.25 delivered, net-30, one-quarter pilot with no contract. Reply with a building and I'll do the audit this week.",
+   "Follow-up 1: Ahead of the August turnover, most C-U managers I talk to buy filters in a rush. I can have yours kitted by unit by July 15. Want me to audit one property?",
+   "Follow-up 2: Closing the loop. If filters aren't a headache, no worries. If they are, the audit is free and you keep the size sheet either way."
+  ],
+  "linkedin_message": "Hi [Name], I run a local filter programme for C-U property managers: free unit-by-unit size audit, quarterly kitted delivery, net-30. Open to a pilot on one building?",
+  "voicemail": "Hi, this is [Name] with a local Champaign filter delivery programme. We audit your units' filter sizes for free and drop kitted filters each quarter at $6.25 delivered. My number is [number]. Thanks.",
+  "discovery_questions": [
+   "Who changes filters today, and how often?",
+   "Where do you buy them and at what price?",
+   "How many sizes do you stock, and how often are they wrong?",
+   "What happens during the August turnover?",
+   "Do you need a COI or W-9 from vendors?",
+   "Would change-out labour be useful for scattered homes?",
+   "Who approves a new vendor and what are the payment terms?"
+  ],
+  "objections": [
+   {
+    "objection": "We just order on Amazon or Filterbuy.",
+    "response": "Keep doing that if it works. We cost about $1 a filter more because the filters arrive sorted by unit, on schedule, with wrong sizes swapped the same day. Try one building for one quarter."
+   },
+   {
+    "objection": "Our maintenance guys handle it.",
+    "response": "Great. We free up their store runs and sorting time; they just install. The audit sheet is yours to keep."
+   },
+   {
+    "objection": "You're a student.",
+    "response": "Yes, and that's why I'm local and quick. I carry $1M liability insurance, invoice net-30, and you can cancel after any quarter."
+   }
+  ],
+  "proposal_outline": "1-page: audit summary (sizes x units), schedule, price per filter by type, optional change-out and turn kit, net-30 terms, COI attached, cancel anytime.",
+  "suppliers_or_partners": [
+   {
+    "name": "Filterbuy Business",
+    "role": "Factory-direct filter supply",
+    "source_id": "C03-S030"
+   },
+   {
+    "name": "Glasfloss Industries (via distributor)",
+    "role": "Filter manufacturer",
+    "source_id": "C03-S033"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "QuickBooks Online Simple Start",
+    "price": "~$35/mo (E)",
+    "purpose": "Invoices, sales tax"
+   },
+   {
+    "tool": "Google Sheets/Forms",
+    "price": "$0",
+    "purpose": "Audits, delivery logs"
+   },
+   {
+    "tool": "Google Voice",
+    "price": "$0",
+    "purpose": "Business line"
+   }
+  ],
+  "student_weekly_schedule": "Mon/Wed 2 h office walk-ins between classes; Tue/Thu 1.5 h calls 9-10:30am; Fri 3 h kitting/delivery in cycle weeks; Sat 2 h audits; Sun 1 h invoicing and metrics. About 12-15 h total, with August turnover blocked for 30-40 h/week.",
+  "weekly_metrics": [
+   {
+    "metric": "Decision-maker conversations",
+    "target": "10"
+   },
+   {
+    "metric": "Audits booked",
+    "target": "2"
+   },
+   {
+    "metric": "Pilot POs signed",
+    "target": "0.5-1"
+   },
+   {
+    "metric": "Reorder rate (rolling)",
+    "target": ">=80%"
+   },
+   {
+    "metric": "Contribution per filter",
+    "target": ">=$2.50"
+   },
+   {
+    "metric": "Founder hours per account per cycle",
+    "target": "<=1.5"
+   }
+  ],
+  "first_10_actions": [
+   "Build target list from prospects.csv plus public PM directories",
+   "Draft call script and one-pager",
+   "10 calls on day 1",
+   "Walk Green St/Wright St offices on day 2",
+   "Book 6 audits",
+   "Get supplier quotes (Filterbuy Business, a distributor)",
+   "Register REG-1 before the first sale",
+   "Bind GL insurance only when a COI is requested",
+   "Deliver the first pilot and time it",
+   "Review day-30 metrics against the thresholds"
+  ]
+ },
+ "head_to_head": {
+  "framing": "Best e-commerce model (T11-003 filter programme) vs a generic recurring B2B service: $1-3k/month retainers, 85-95% annual retention. Both are run through the same driver engine (tools/build_model.py) with the same founder capacity (0.3 FTE selling in year 1, 0.4 after). Service inputs: $2k/month base retainer, 25% variable cost, 1.2 new clients per FTE-month, one delivery hire per 8 clients at $5k/month. All values are E unless noted.",
+  "owner_income": {
+   "filter_programme_base": "Y1 SDE -$0.4k; Y3 $21k on $66k revenue (23 accounts); Y5 $37k on $109k revenue (34 accounts)",
+   "filter_programme_optimistic": "Y3 $103k; Y5 $219k",
+   "b2b_service_base": "Y1 SDE $24k; Y3 $119k on $284k revenue (13 clients); Y5 $232k on $526k revenue (21 clients)",
+   "b2b_service_pessimistic": "Loses money: Y3 -$32k at $1k retainers, 85% retention, 0.8 closes/FTE-month",
+   "per_sale_value": "Filter account ~$105/month contribution; retainer client ~$1,500/month contribution, about 14x more per closed sale"
+  },
+  "durability": {
+   "filter_programme": "~78% annual retention base (2%/month); a commodity with price-transparent substitutes (Filterbuy $5.09, Amazon); recession volume is defensive but price is squeezed",
+   "b2b_service": "85-95% annual retention by premise (0.4-1.3%/month churn); switching costs come from workflow embedding; recession risk depends on whether the service is cost-saving or discretionary"
+  },
+  "capital_usefulness": {
+   "filter_programme": "Low. Demand is capped by ~46 PM establishments in Champaign County and ~4 new accounts/month; a rep does not pay back within 24 months; $10k of inventory adds ~$4k/yr",
+   "b2b_service": "Higher once retention is proven. A delivery hire costing $5k/month supports ~8 clients x $2k x 75% = $12k/month contribution; a rep closing ~0.84 clients/month adds ~$7.5k/month contribution after 6 months against ~$4.2k cost, so capital accelerates"
+  },
+  "exit_value": {
+   "filter_programme": "Y5 base EBITDA after a $45k founder wage ~$19k x 3 = ~$58k; on an SDE basis $37k x 2-4 = $75-150k",
+   "b2b_service": "Y5 base EBITDA after wage ~$214k x 4 = ~$0.86M (generic small B2B service multiples 3-5x EBITDA, E; no comps fetched)"
+  },
+  "verdict": "The recurring B2B service wins on all four dimensions by roughly 5-10x on income and exit value. The filter programme wins only on ease of first sale (a $500 pilot rather than a $2k/month retainer) and on recession volume. The service's advantage holds only if a 19-year-old with no network can actually close $1-3k/month retainers, which is unproven; its pessimistic case loses money. Use the filter programme (or any $1k test) as a cheap proof of selling and operating, not as the long-term vehicle."
+ }
+}

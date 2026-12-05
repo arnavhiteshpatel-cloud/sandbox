@@ -1,0 +1,420 @@
+{
+ "id": "F07",
+ "name": "Lab calibration & certification services (pipette/balance calibration \u2192 NSF/ANSI 49 BSC certification \u2192 ISO 17025 \u2192 regional roll-up), Champaign IL",
+ "summary": "On-site pipette (ISO 8655 gravimetric) and balance calibration for central-Illinois academic, clinical, government and food/ag labs, adding NSF/ANSI 49 biosafety-cabinet certification once the founder (or a hired tech) holds NSF field-certifier accreditation, then ISO/IEC 17025 accreditation to reach regulated customers. Cheap to start (~$6k of equipment after pre-sales) but the pipette tier is a commodity priced at $17.50\u201325 by travelling discounters; the profitable layer (BSC/cleanroom certification) needs an apprenticeship and ~$30\u201340k of test equipment. Realistic outcome is a $0.2\u20131.0M-revenue regional lab-services firm unless used as an acquisition platform.",
+ "model_notes": [
+  "A 'customer' is a lab ACCOUNT (one PI lab, clinic, core facility or plant QC lab) on an annual calibration/certification cycle; recurring revenue is the annualised service value divided by 12, although cash arrives in lumps at visit time.",
+  "Year 1 = pipettes + balances only. BSC certification revenue is folded into recurring_rev_per_cust_month and price_growth_per_year (mix shift) in base/optimistic; pessimistic assumes the founder never obtains NSF accreditation.",
+  "Delivery staff = calibration/certification technicians. The step hire when active accounts pass founder capacity produces a temporary SDE dip \u2014 realistic, because a tech must be hired before full utilisation.",
+  "Hired 'sellers' are account managers; in practice technicians also sell. Base keeps sellers at zero until year 5.",
+  "The BSC test kit (~$30\u201340k) is approximated through capex_pct_revenue rather than as a lump; the capital ladder treats it explicitly.",
+  "UIUC fume-hood testing is done in-house by OSH (F07-S003), so fume-hood revenue is excluded except for non-UIUC labs (e.g., NCAUR spends $12\u201325k/yr, F07-S021).",
+  "Pessimistic runs 10 years for comparability, but the kill rule (validation_1000.kill_if) would stop it within ~6\u201312 months; its cumulative loss is illustrative only."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 6,
+   "b": 3,
+   "o": 2,
+   "unit": "months",
+   "grade": "E",
+   "source": "Pre-sell + buy/borrow 5-place balance after >=150 pipettes committed; pessimistic adds UIUC PO/vendor-setup delay (UIUC requires POs, F07-S002)."
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "15 h/week in term, ~half on selling; weekday lab hours conflict with classes."
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.5,
+   "o": 0.9,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Still a premed student through ~age 22 in base; optimistic = goes near full-time (gap year/drops premed)."
+  },
+  "new_cust_per_seller_month": {
+   "p": 4,
+   "b": 8,
+   "o": 12,
+   "unit": "lab accounts per FTE-month",
+   "grade": "E",
+   "source": "A lab account = one PI lab/clinic/dept. Campus density (UIUC FY24 R&D $906.8M, F07-S038) lets a full-time seller walk buildings; no conversion data exists (U)."
+  },
+  "max_new_cust_per_month": {
+   "p": 8,
+   "b": 15,
+   "o": 25,
+   "unit": "accounts/month",
+   "grade": "E",
+   "source": "Reachable labs within ~90 min: UIUC + Prairie Research Inst. + ~4 Champaign hospitals + Peoria/Springfield/Decatur/Bloomington institutions (F07-S001, prospects.csv). Census undercounts because UIUC/government labs are not in CBP."
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Technical sale; ramp to learn labs and ISO 8655 basics."
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.6,
+   "o": 0.8,
+   "unit": "fraction of FT seller",
+   "grade": "E",
+   "source": "Hired sellers rarely pay back in a $500\u2013900/yr-per-account service; techs usually sell."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "No sellers while founder validates."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired sellers until year 8 (sellers do not pay back at ~$700\u20131,000/yr per account; technicians sell)."
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: one account manager once multi-site."
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 30,
+   "b": 55,
+   "o": 85,
+   "unit": "$/account/month",
+   "grade": "C/E",
+   "source": "Pipettes: on-site market $17.50\u201325.50 single-channel, $38.50\u201350 multichannel (C, F07-S014/S015); federal $30\u201346/pipette (A/E, F07-S018/S023); balances $78\u2013150 (F07-S019/S020/S014). Base account = ~15 pipettes at ~$30 + 0.5 balance (~$490/yr = $41/mo) rising to ~$55\u201370/mo blended once BSC certification ($185\u2013432, F07-S004/S005) is added for ~1 in 3 accounts. Pessimistic = pipette-only academic tier."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 20,
+   "b": 60,
+   "o": 150,
+   "unit": "$/new account",
+   "grade": "E",
+   "source": "First-visit repairs/seal kits/extra instruments; BSC filter changes/decon ($510 at UW, F07-S005) in optimistic."
+  },
+  "monthly_churn": {
+   "p": 0.03,
+   "b": 0.015,
+   "o": 0.008,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "Annual mandated cycle (BSC: DRS 'at least annually', F07-S002) supports retention; academic labs close/move and price-shop against $17.50\u201324 itinerant vendors."
+  },
+  "price_growth_per_year": {
+   "p": 0.02,
+   "b": 0.05,
+   "o": 0.05,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Base includes mix shift toward BSC/ISO 17025 work (model has one price driver); itinerant price rose $22\u2192$24 2024\u21922025 (F07-S014)."
+  },
+  "variable_cost_pct": {
+   "p": 0.22,
+   "b": 0.15,
+   "o": 0.12,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Seals/O-rings ~$1\u20134/pipette, DI water/tips, mileage, aerosol oil, annual calibration of balance/weights/photometer (~$1,515/photometer/yr, F07-S024), payment fees."
+  },
+  "cac_per_new_cust": {
+   "p": 150,
+   "b": 60,
+   "o": 30,
+   "unit": "$/new account",
+   "grade": "E",
+   "source": "Mileage, printed one-pagers, demo days, conference tables; no paid ads."
+  },
+  "rep_cost_month": {
+   "p": 6000,
+   "b": 5500,
+   "o": 5000,
+   "unit": "$/month",
+   "grade": "A/E",
+   "source": "BLS calibration techs mean $32.39/h (F07-S037) as proxy for technical seller; loaded ~20%."
+  },
+  "rep_commission_pct": {
+   "p": 0.05,
+   "b": 0.05,
+   "o": 0.05,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": ""
+  },
+  "founder_delivery_capacity": {
+   "p": 60,
+   "b": 120,
+   "o": 150,
+   "unit": "active accounts",
+   "grade": "E",
+   "source": "~4 h/account/yr (15 pipettes @ ~12 min incl. data + travel); student can deliver ~400\u2013500 h/yr."
+  },
+  "customers_per_delivery_staff": {
+   "p": 200,
+   "b": 250,
+   "o": 180,
+   "unit": "accounts/tech",
+   "grade": "E",
+   "source": "1 tech \u2248 $170\u2013270k/yr revenue capacity (team: ~900 certs \u00d7 $300, E; ~1,700 productive h). Accounts per tech = capacity \u00f7 annual revenue per account, so optimistic (higher $/account) has fewer accounts per tech."
+  },
+  "delivery_staff_cost_month": {
+   "p": 6500,
+   "b": 5200,
+   "o": 4800,
+   "unit": "$/month",
+   "grade": "A/E",
+   "source": "BLS 17-3028: 25th pct $24.06/h, mean $32.39/h (F07-S037) + ~20% burden."
+  },
+  "fixed_opex_month_y1": {
+   "p": 900,
+   "b": 700,
+   "o": 450,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "GL/professional insurance ~$150\u2013300/mo (E; UIUC requires certificate of liability for BSC work, F07-S002), software/asset tracker $50\u2013150, phone/web $50, weights/balance recalibration reserve $100, accounting $100."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.1,
+   "b": 0.15,
+   "o": 0.12,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Adds ISO 17025 accreditation fees (NVLAP $5,750/yr admin fee, F07-S034; UKAS surveillance ~\u00a34.2k/yr, F07-S035) from ~year 2\u20133, vehicle, small office."
+  },
+  "admin_overhead_pct": {
+   "p": 0.07,
+   "b": 0.05,
+   "o": 0.04,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": ""
+  },
+  "founder_market_wage_year": {
+   "p": 55000,
+   "b": 50000,
+   "o": 45000,
+   "unit": "$/yr",
+   "grade": "A/E",
+   "source": "Replacement cost of a calibration technician/manager (BLS mean $67k Chicago MSA, F07-S037), scaled to the founder's role."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 1000,
+   "o": 2000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student living costs largely covered elsewhere; small draw from year 3."
+  },
+  "owner_draw_start_month": {
+   "p": 36,
+   "b": 30,
+   "o": 24,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.28,
+   "b": 0.25,
+   "o": 0.25,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Federal+IL (4.95%) + SE tax on pass-through, blended."
+  },
+  "ar_days": {
+   "p": 60,
+   "b": 45,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": "UIUC pays by PO after service (F07-S002); federal net-30; hospitals 45\u201360."
+  },
+  "inventory_days": {
+   "p": 20,
+   "b": 10,
+   "o": 5,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Seal kits, filters."
+  },
+  "ap_days": {
+   "p": 10,
+   "b": 15,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": ""
+  },
+  "startup_capex": {
+   "p": 9000,
+   "b": 6000,
+   "o": 3500,
+   "unit": "$",
+   "grade": "A/E",
+   "source": "5-place/semi-micro balance $4,303\u20137,336 new (A, F07-S025), evaporation trap, calibrated thermometer/hygrometer/barometer per NIST SOP 14 (F07-S032) ~$400\u2013600, E2 weights ~$400, ISO 8655-6:2022 copy ~$175 (F07-S033), seal kits/tools ~$300. Optimistic = used balance (price U)."
+  },
+  "capex_pct_revenue": {
+   "p": 0.15,
+   "b": 0.12,
+   "o": 0.08,
+   "unit": "fraction of revenue",
+   "grade": "A/E",
+   "source": "BSC test kit ~$30\u201340k (photometer $14,720; Laskin generator $8,044\u201310,227; VelociCalc $3,679 \u2014 F07-S024; DIM/flow hood U) spread over growth; second balance, vehicle."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 2.0,
+   "b": 3.0,
+   "o": 5.0,
+   "unit": "x EBITDA after market wage",
+   "grade": "C/E",
+   "source": "Small owner-operated service 2\u20133x (E). Strategic comps: Transcat paid ~1.0\u20133.0x REVENUE for small calibration labs (e2b, Alliance, TIC-MS; A data, E derivation, F07-S031) and ~3.7x revenue for Essco (F07-S029); EBITDA undisclosed so EBITDA multiple U \u2014 optimistic only with ISO 17025 + route density."
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Bootstrapped; any uncle capital assumed debt-like."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Semi-micro balance + environmental monitors + ISO 8655-6 copy + 12 months GL insurance + seal stock + Eagleson Safety Cabinet Technology course ($1,395)",
+   "mechanism": "Lets the founder fulfil pre-sold pipette/balance work properly (as-found/as-left data at 3 volumes) instead of a 4-point check",
+   "incremental_annual_ebitda": 12000,
+   "classification": "accelerates",
+   "precondition": ">=150 pipettes committed in writing at >=$28 avg from >=8 paying entities (the $1k test passed)"
+  },
+  {
+   "amount": 50000,
+   "buys": "BSC/cleanroom test kit (photometer ~$14.7k, Laskin generator ~$8\u201310k, thermal anemometer ~$3.7k, DIM/flow hood U ~$5\u20138k, misc) + Eagleson Advanced Certification ($2,795) + NSF exam fees (U) + travel",
+   "mechanism": "Adds NSF/ANSI 49 certification at $185\u2013432 per cabinet (F07-S004/S005) to the same lab accounts; ~4\u20135 cabinets/day",
+   "incremental_annual_ebitda": 45000,
+   "classification": "accelerates",
+   "precondition": "Founder or hire holds NSF field-certifier accreditation (20 supervised test reports incl. 5 B2) AND >=150 cabinets under signed LOI/PO within 90 min of Champaign"
+  },
+  {
+   "amount": 100000,
+   "buys": "First full-time technician (~$62k loaded) + vehicle + 9 months runway + ISO/IEC 17025 accreditation (NVLAP $1,000 + $5,750/yr + assessment, or A2LA quote; UKAS benchmark ~\u00a38.5k yr-1)",
+   "mechanism": "Frees founder from weekday field work (class conflict) and opens GLP/CLIA/cGMP customers who require accredited certificates",
+   "incremental_annual_ebitda": 50000,
+   "classification": "accelerates",
+   "precondition": "Founder route >70% utilised for 6 months; >=$120k annualised revenue; retention >85%"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of a retiring regional certifier or pipette/balance shop (~$0.3\u20130.8M revenue) at ~0.8\u20131.5x revenue with seller note, plus integration",
+   "mechanism": "Buys route density, accreditation scope and customer contracts; Transcat paid ~1.0\u20133.0x revenue for small labs (F07-S031), so a small buyer must pay less and fix margins",
+   "incremental_annual_ebitda": 120000,
+   "classification": "accelerates",
+   "precondition": "2+ years of own profitable operations, founder full-time, accredited quality system to absorb the target, an identified willing seller (none identified in this research)"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Two tuck-ins (e.g., Indianapolis or St. Louis certifier + a balance/pipette shop) and an operations manager",
+   "mechanism": "Multi-site route platform across IL/IN/MO",
+   "incremental_annual_ebitda": 250000,
+   "classification": "not useful yet",
+   "precondition": "First acquisition integrated with retained customers and margins >=15% EBITDA"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Midwest lab-compliance roll-up (6\u201310 small certifiers/calibration labs)",
+   "mechanism": "Multiple arbitrage: buy small at ~1x revenue, sell platform to Transcat/TSS/PE",
+   "incremental_annual_ebitda": 900000,
+   "classification": "not useful yet",
+   "precondition": "Proven integration playbook, management team, debt capacity; years 6\u201310 at the earliest"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~$1.5k/month revenue: ~35\u201340 lab accounts (\u2248600 pipettes/yr at ~$30 + some balances) serviced by the founder; achievable in year 1\u20132 if the $1k test passes.",
+  "5000": "~$7\u20138k/month revenue: ~110\u2013130 accounts including a BSC line (\u2248250 cabinets/yr at ~$300) \u2014 requires NSF accreditation and near full-time founder; likely year 3\u20134.",
+  "10000": "~$15\u201318k/month revenue: founder + 1 technician, ~250 accounts, ISO 17025 scope for pipettes/balances, BSC + pharmacy cleanroom work in Champaign\u2013Peoria\u2013Springfield\u2013Decatur.",
+  "25000": "~$40\u201350k/month revenue (~$0.5M/yr): 3\u20134 technicians, accredited, contracts with hospitals/VA/federal labs; probably needs one acquisition or an Indianapolis/St. Louis expansion.",
+  "50000": "~$1M+/yr revenue at ~20% margin after manager: multi-city, 6\u20138 techs; acquisition-dependent.",
+  "100000": "~$2\u20132.5M revenue/yr with management layer \u2014 only via roll-up of several regional certifiers.",
+  "83333": "$1M/yr owner earnings \u2248 $4\u20136M revenue lab-services platform (acquisitions + accredited multi-discipline scope); not plausible organically from Champaign.",
+  "250000": "$3M EBITDA \u2248 $15\u201320M revenue multi-state platform (Transcat's Martin was ~$29M revenue annualised, F07-S030) \u2014 a decade-plus roll-up, capital-dependent."
+ }
+}
