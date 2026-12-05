@@ -286,7 +286,8 @@ class GuideRetriever:
         return self._make(r["pids"], c.work_id, r.get("text"), c.via, c.why, c.caution, note)
 
     def _from_hit(self, h, qvec, query: str) -> Item | None:
-        if self.cfg.narrow_gita and (h.edition_id in PARA_GITA or (h.edition_id == GANGULI and any(
+        eid = getattr(h, "edition_id", None) or (h.pids[0].partition(":")[0] if h.pids else "")
+        if self.cfg.narrow_gita and (eid in PARA_GITA or (eid == GANGULI and any(
                 re.match(r"^6\.(?:2[5-9]|3\d|4[0-2])\.", p.partition(":")[2]) for p in h.pids))):
             n = self.units.narrow_gita_chunk(h.pids, qvec, query, self.cfg.max_verses)
             if n:
