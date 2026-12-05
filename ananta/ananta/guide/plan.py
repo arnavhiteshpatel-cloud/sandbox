@@ -35,7 +35,8 @@ NEED_TEXT = {
     "practical": "something practical. Concrete, prioritised steps fitted to their constraints, with the words to use "
                  "where a conversation is needed; a teaching only where it helps them act",
 }
-# what the interface may pass (GuideOptions.mode) → plan need
+STANCE_LENGTH = {"listen": "short", "think": "medium", "scripture": "long", "practical": "medium"}
+# what the interface may pass (GuideOptions.stance; server/understanding.py STANCES) → plan need
 MODE_ALIASES = {"listen": "listen", "heard": "listen", "be_heard": "listen", "reflect": "listen",
                 "think": "think", "think_it_through": "think", "decide": "think",
                 "scripture": "scripture", "study": "scripture", "texts": "scripture",
@@ -191,9 +192,11 @@ def parse_plan(raw, cards: list[dict], analysis: dict | None = None, mode: str |
             break
     need = raw.get("need") if raw.get("need") in P.PLAN_MODES else CASE_NEED.get(analysis.get("need"), "think")
     cm = chosen_mode(mode)
+    length = raw.get("length") if raw.get("length") in LENGTH_WORDS else None
     if cm:
         need = cm
-    length = raw.get("length") if raw.get("length") in LENGTH_WORDS else None
+        if length is None or (cm == "listen" and length == "long") or (cm == "scripture" and length == "short"):
+            length = STANCE_LENGTH[cm]
     if length is None:
         length = {"listen": "short", "scripture": "long"}.get(need, "medium")
     if need == "listen" and length == "long":
@@ -214,7 +217,8 @@ def render_plan(plan: dict, cards: list[dict]) -> str:
     lines = ["PLAN FOR THIS REPLY (from Ananta's planning step: follow it, write naturally, never mention the plan, "
              "never print its labels):",
              f"- What they need most now: {NEED_TEXT[plan['need']]}." +
-             (" (They chose this themselves.)" if plan.get("chosen_by_person") else "")]
+             (" (They chose this themselves; safety guidance, if any, still comes first.)"
+              if plan.get("chosen_by_person") else "")]
     if plan.get("understanding"):
         lines.append(f"- What is really going on: {plan['understanding']}")
     if plan.get("direct_answer"):

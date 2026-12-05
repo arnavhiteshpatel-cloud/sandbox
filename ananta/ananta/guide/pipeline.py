@@ -98,7 +98,9 @@ class GuideOptions:
     retrieval: str = "phase2"        # "phase2" | "phase1": the Phase I retrieve stage (Guide._retrieve_phase1)
     orchestration: str = "phase2"    # "phase2" | "phase1": Phase I COMPOSE prompt and history window, no PLAN, no KB
     # Phase II orchestration (orchestration team)
-    mode: str | None = None          # what the person chose for this turn: listen | think | scripture | practical
+    # what the person chose for this turn in the interface (server/understanding.py STANCES: listen | think |
+    # scripture | practical); "" or None = no choice, the plan decides. Never overrides safety or a crisis reply.
+    stance: str | None = None
     plan: bool = True                # the PLAN call between RETRIEVE and COMPOSE (orchestration "phase2" only)
     kb_budget_words: int = 550       # checked reading notes / situations / concepts block (kb.py) in COMPOSE
     situation_cards: int = 1         # source cards fetched from the matched situations' primary loci, when missing
@@ -1035,7 +1037,7 @@ class Guide:
         cfg = getattr(getattr(self, "llm", None), "cfg", None)
         fam = M.model_family(getattr(cfg, "model", ""))
         refs = PL.earlier_refs(history)
-        msgs = PL.plan_messages(analysis, history, cards, user_notes, kb_info, mode=opts.mode, family=fam,
+        msgs = PL.plan_messages(analysis, history, cards, user_notes, kb_info, mode=opts.stance, family=fam,
                                 earlier_refs=refs, kb_plain=(kb_info or {}).get("kb_plain"),
                                 used_before=PL.used_before(cards, refs))
         for attempt in range(2):
@@ -1044,7 +1046,7 @@ class Guide:
                 raw = self.llm.chat_json(req, P.PLAN_SCHEMA, temperature=0.2, max_tokens=PL.PLAN_MAX_TOKENS)
             except Exception:
                 continue                                       # malformed or cut-off JSON: one repair attempt
-            return PL.parse_plan(raw, cards, analysis, opts.mode, history[-1]["content"])
+            return PL.parse_plan(raw, cards, analysis, opts.stance, history[-1]["content"])
         return None
 
     # ------------------------------------------------------------------ stage 3
@@ -1108,6 +1110,12 @@ class Guide:
             parts.append(reading)
         if user_notes:
             parts.append("CHECKS ON WHAT THE PERSON CITED:\n- " + "\n- ".join(user_notes))
+        stance = PL.chosen_mode(getattr(opts, "stance", None))
+        if stance and not plan and not crisis:
+            # the person's choice for this turn, when no plan carries it (a plan renders it itself)
+            parts.append(f"The person asked for this in this turn: {PL.NEED_TEXT[stance]}. Shape and length follow "
+                         f"that ({PL.LENGTH_WORDS[PL.STANCE_LENGTH[stance]]}); any safety guidance below still comes "
+                         f"first.")
         script = detect_script(analysis.get("_last_user", ""))
         lang_hint = ("Reply in English unless the person writes mainly in another language; mirror light "
                      "Hindi/Gujarati code-mixing naturally if they use it.")

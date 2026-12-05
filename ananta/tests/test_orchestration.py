@@ -271,7 +271,7 @@ def test_failed_plan_falls_back_to_composing_without_one(lib):
 @needs_library
 def test_persons_choice_reaches_the_plan_and_the_reply(lib):
     llm = _LLM(plan=dict(GOOD_PLAN, need="scripture"))
-    _run(_guide(lib, llm, _cards()), mode="listen")
+    _run(_guide(lib, llm, _cards()), stance="listen")
     assert 'CHOSEN NEED: the person asked for "listen"' in llm.last("plan")[1]["content"]
     assert "to be heard" in llm.last("compose")[-1]["content"]
 
