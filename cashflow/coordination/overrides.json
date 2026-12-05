@@ -1,0 +1,195 @@
+{
+ "verdicts": {
+  "H-01": {
+   "verdict": "REJECT",
+   "source": "redteam/RT2_procurement_data",
+   "reason": "Sole acquisition channel is harvesting provider emails from USAC Open Data, which USAC's privacy policy calls an unauthorized use; the intelligence itself is free (USAC trains providers to use it, free Connect K-12 contract-expiring tool, FFL daily 470 alerts); seasonal and <$250/mo averaged."
+  },
+  "H-03": {
+   "verdict": "REJECT",
+   "source": "redteam/RT2_procurement_data",
+   "reason": "Category 2 is one-time equipment purchasing so there is no expiring contract or price-to-beat; team's FRN counts double-count Original+Current versions (~2x); C2 budgets are already a free USAC tool; contingent on H-01, which fails."
+  },
+  "D-01": {
+   "verdict": "REJECT",
+   "source": "redteam/RT2_procurement_data",
+   "reason": "Only ~3-5 openly competed, non-court/non-medical/non-SDVOSB R603 RFQs per year on SAM.gov (team's own pass bar is 12); most dollars flow via IDIQ/GSA orders or sole source to incumbents; ASR-friendly open jobs draw up to 20 offers; HACI/CUI security duties and 1.5-2.5 owner-h per audio hour."
+  },
+  "D-02": {
+   "verdict": "REJECT",
+   "source": "redteam/RT2_procurement_data",
+   "reason": "Only ~0.3 qualifying posts/week (2 of 16 migration posts in 6.5 weeks meet >=$300 fixed and <=15 proposals) across ~14 software pairs; buyers explicitly hire accountants/CPAs/ProAdvisors for reconciliation judgement; scripted conversion already sold by MMC Convert at A$99-549."
+  },
+  "N-01": {
+   "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Only mechanism with a waiting payer that alone clears $250/mo (twice weekly ~$340-400 pre-tax; first month $500-800 per OBSERVED CSL/Octapharma offers), but it is personal bodily participation contingent on health eligibility and a centre within ~20 min, and costs ~3-4.5 h/week at full frequency; returning-donor pay (~$45-65/visit) is unpublished by operators and changes without notice."
+  },
+  "N-02": {
+   "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Rates are real (OBSERVED: $100/h modal professional, Respondent 5% fee, paid 7-10 business days) but income is selection-limited: User Interviews reports $60M lifetime paid to 6-7.6M registrants and Respondent a 5M+ panel, so it is a lumpy supplement (~$50-150/mo base) that cannot carry $200 alone; truthful screeners only."
+  },
+  "O-01": {
+   "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Entirely conditional on the owner already having a securely fenced ~0.25+ acre space with no HOA/lease/insurance bar, and local demand is unobserved (sniffspot.com 403); fees ~24.4%+$0.22 plus a $2.25+0.25% monthly payout fee, and host insurance terms conflict (policy vs guarantee)."
+  },
+  "O-02": {
+   "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Best $/hour if a renter appears and terms are confirmed (OBSERVED: 4.9%+$0.30 fee, $1M personal-liability Host Guarantee, Stripe payout 2-3 business days), but the owner's spare space is unknown and local prices/occupancy were unobservable (Cloudflare); covers N-22 too."
+  },
+  "N-22": {
+   "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Duplicate of O-02 (Neighbor.com); see O-02."
+  },
+  "N-21": {
+   "verdict": "REJECT",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Owner cannot cause revenue: Carvertise pays $100/mo base only when an advertiser campaign targets his metro and it prefers rideshare/delivery drivers with 2015+ cars (team's '2009+, 30 mi/day' is out of date), and the category is the subject of repeated FTC fake-check scam alerts (2016-2024)."
+  },
+  "O-18": {
+   "verdict": "REJECT",
+   "source": "redteam/RT3_participation_assets",
+   "reason": "Duplicate of N-21 (car-wrap advertising); see N-21."
+  },
+  "G-01": {
+   "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "Miter $1,000/sale, Foundation $100/demo and P4C $100/lead payouts CONFIRMED on primary pages and the converter exists, but converter traffic is unproven; this is a $0 add-on to E02, not a standalone stream"
+  },
+  "K-01": {
+   "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+   "source": "redteam/RT4_small_streams",
+   "reason": "Fulfilment verified (WP Umbrella $2.19/site) and ~$74/site net at $79, but no evidence of any reachable buyer at >=$49/mo except the owner's undocumented warm network (Upwork pays $20/mo)"
+  },
+  "A-01": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "Programme terms require a decision-maker contact or a connection (King Surplus explicit; Rasmus 'connect us'; MFO phone follow-up); a public WARN tip with no relationship is unlikely to be registered as new or paid"
+  },
+  "I-01": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "The incumbent's >=10k downloads come from an app approved 2023-01-23, before paid apps existed (Aug 2024), so they are not purchase evidence; ~10 sauna clones were approved in Nov 2026; a $100/yr fee plus 15% leaves the base case near $0-40/mo"
+  },
+  "K-02": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "Seasonal, with a ceiling of ~$100/mo averaged even in the team's base case; zero buyer demand observed; IRS-confirmed $2,000 threshold shrinks the market; TIN/PII liability"
+  },
+  "L-04": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "No published rep-commission terms; incumbents already market directly to municipalities via associations (NUR flyer); cold outreach to public officials; first payout 4-9+ months via the auditor's unauditable reporting"
+  },
+  "K-03": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "~$20 tickets, ~1-2 Upwork jobs per fortnight, per-state credential and penalty risk; $250/mo needs ~40 seller-state returns a quarter"
+  },
+  "E-11": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "Same mechanism as prior #36: new Fiverr seller vs leaders with 600-900 reviews, free chatbot restoration substitutes, buyer distrust of AI faces; no reachable-buyer evidence"
+  },
+  "M-04": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "Existing eBay gasket stores already list True-compatible made-to-order gaskets at $39.95-49.95 (one shows 3.6K sold); at $45 the reseller net is about -$1/order after eBay fees, fabricator cost, shipping and remakes"
+  },
+  "J-06": {
+   "verdict": "REJECT",
+   "source": "redteam/RT4_small_streams",
+   "reason": "No acquisition route for a non-credentialed seller against certified safety consultants; ~40 h setup tracking proprietary ISN/Avetta protocols; refund and liability risk if RAVS review fails"
+  }
+ },
+ "scores": {
+  "H-01": {
+   "score": 35,
+   "why": "red team RT2_procurement_data"
+  },
+  "H-03": {
+   "score": 18,
+   "why": "red team RT2_procurement_data"
+  },
+  "D-01": {
+   "score": 36,
+   "why": "red team RT2_procurement_data"
+  },
+  "D-02": {
+   "score": 38,
+   "why": "red team RT2_procurement_data"
+  },
+  "N-01": {
+   "score": 74,
+   "why": "red team RT3_participation_assets"
+  },
+  "N-02": {
+   "score": 60,
+   "why": "red team RT3_participation_assets"
+  },
+  "O-01": {
+   "score": 47,
+   "why": "red team RT3_participation_assets"
+  },
+  "O-02": {
+   "score": 48,
+   "why": "red team RT3_participation_assets"
+  },
+  "N-22": {
+   "score": 48,
+   "why": "red team RT3_participation_assets"
+  },
+  "N-21": {
+   "score": 33,
+   "why": "red team RT3_participation_assets"
+  },
+  "O-18": {
+   "score": 33,
+   "why": "red team RT3_participation_assets"
+  },
+  "G-01": {
+   "score": 41,
+   "why": "red team RT4_small_streams"
+  },
+  "K-01": {
+   "score": 37,
+   "why": "red team RT4_small_streams"
+  },
+  "A-01": {
+   "score": 31,
+   "why": "red team RT4_small_streams"
+  },
+  "I-01": {
+   "score": 27,
+   "why": "red team RT4_small_streams"
+  },
+  "K-02": {
+   "score": 27,
+   "why": "red team RT4_small_streams"
+  },
+  "L-04": {
+   "score": 22,
+   "why": "red team RT4_small_streams"
+  },
+  "K-03": {
+   "score": 20,
+   "why": "red team RT4_small_streams"
+  },
+  "E-11": {
+   "score": 20,
+   "why": "red team RT4_small_streams"
+  },
+  "M-04": {
+   "score": 17,
+   "why": "red team RT4_small_streams"
+  },
+  "J-06": {
+   "score": 14,
+   "why": "red team RT4_small_streams"
+  }
+ }
+}
