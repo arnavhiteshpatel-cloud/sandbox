@@ -3,6 +3,7 @@
 Usage: python3 make_overrides.py   then   python3 build_db.py
 Manual coordinator overrides can be kept in coordination/overrides_manual.json (same shape); they win last."""
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,5 +19,8 @@ if manual.exists():
     m = json.loads(manual.read_text())
     for k in ("verdicts", "scores"):
         out[k].update(m.get(k, {}))
-(ROOT / "coordination" / "overrides.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+dest = ROOT / "coordination" / "overrides.json"
+tmp = dest.with_suffix(".json.tmp")
+tmp.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+os.replace(tmp, dest)                       # atomic: a crash can't leave a half-written file
 print(f"{len(out['verdicts'])} verdicts from {len(list((ROOT / 'redteam').glob('*/verdicts.json')))} red teams")

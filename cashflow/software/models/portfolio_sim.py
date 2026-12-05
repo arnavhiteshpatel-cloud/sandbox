@@ -9,7 +9,10 @@ Model per stream s and horizon h (30, 60, 90, 180, 365 days):
     [0, max_loss] (max_loss defaults to 0: a stream with no capital at risk just earns nothing);
   - shared shocks: streams in the same `risk_group` (e.g. the same platform) fail together with probability
     p_group_shock at each run, modelling correlated platform/policy risk;
-  - if it works, monthly net profit at horizon h is drawn from a triangular(cons, base, opt) distribution.
+  - if it works, monthly net profit at horizon h is drawn from a triangular(cons, base, opt) distribution;
+  - optional `tail_risk` {"p": ..., "max_loss": ..., "horizon": "d90"}: a rare loss that can only happen when the
+    stream works (e.g. a lodger who must be removed). With probability p, a one-time loss drawn uniformly from
+    [0, max_loss] is added at that horizon.
 Owner hours are added up per portfolio; portfolios over the hour cap are reported but flagged.
 
 Usage:  python3 portfolio_sim.py streams.json [--runs 20000] [--seed 7] [--max-hours 5] [--out results.json]
@@ -31,8 +34,39 @@ THRESHOLDS = [200, 250, 500, 1000]
 def tri(rng, lo, mode, hi):
     lo, mode, hi = float(lo), float(mode), float(hi)
     if not lo <= mode <= hi:
-        lo, mode, hi = sorted((lo, mode, hi))[0], sorted((lo, mode, hi))[1], sorted((lo, mode, hi))[2]
+        raise ValueError(f"triangle must be conservative <= base <= optimistic, got {lo}, {mode}, {hi}")
     return lo if hi == lo else rng.triangular(lo, hi, mode)
+
+
+def validate(streams, groups):
+    """Reject inputs that would silently give wrong results. Raises SystemExit with a one-line message."""
+    ids = set()
+    for s in streams:
+        sid = s.get("id")
+        if not sid or sid in ids:
+            raise SystemExit(f"stream ids must be present and unique, got {sid!r}")
+        ids.add(sid)
+        for h in HORIZONS:
+            t = s.get("monthly_net", {}).get(h)
+            if not isinstance(t, list) or len(t) != 3:
+                raise SystemExit(f"{sid}: monthly_net.{h} must be [conservative, base, optimistic]")
+            if not float(t[0]) <= float(t[1]) <= float(t[2]):
+                raise SystemExit(f"{sid}: monthly_net.{h} must be conservative <= base <= optimistic, got {t}")
+        if s.get("loss_horizon", "d30") not in HORIZONS:
+            raise SystemExit(f"{sid}: loss_horizon must be one of {HORIZONS}")
+        if not 0 <= s["p_work"] <= 1 or float(s.get("max_loss", 0) or 0) < 0:
+            raise SystemExit(f"{sid}: p_work must be in [0, 1] and max_loss >= 0")
+        g = s.get("risk_group")
+        if g is not None and g not in groups:
+            raise SystemExit(f"{sid}: risk_group {g!r} is not in risk_groups {sorted(groups)}")
+        t = s.get("tail_risk")
+        if t is not None:
+            if set(t) - {"p", "max_loss", "horizon", "why"} or not 0 <= t.get("p", -1) <= 1 \
+                    or float(t.get("max_loss", -1)) < 0 or t.get("horizon", "d90") not in HORIZONS:
+                raise SystemExit(f"{sid}: tail_risk needs p in [0, 1], max_loss >= 0 and horizon in {HORIZONS}")
+    for g, p in groups.items():
+        if not 0 <= p <= 1:
+            raise SystemExit(f"risk group {g!r}: shock probability must be in [0, 1]")
 
 
 def simulate(streams, groups, runs, seed):
@@ -44,10 +78,16 @@ def simulate(streams, groups, runs, seed):
         for s in streams:
             works = rng.random() < s["p_work"] and not shocked.get(s.get("risk_group"), False)
             loss = 0.0 if works else -rng.uniform(0.0, float(s.get("max_loss", 0) or 0))
+            tail, tail_h = 0.0, None
+            if works and s.get("tail_risk"):
+                t = s["tail_risk"]
+                tail_h = t.get("horizon", "d90")
+                if rng.random() < t["p"]:
+                    tail = -rng.uniform(0.0, float(t["max_loss"]))
             for h in HORIZONS:
                 if works:
                     lo, mode, hi = s["monthly_net"][h]
-                    draws[s["id"]][h].append(tri(rng, lo, mode, hi))
+                    draws[s["id"]][h].append(tri(rng, lo, mode, hi) + (tail if h == tail_h else 0.0))
                 else:
                     draws[s["id"]][h].append(loss if h == s.get("loss_horizon", "d30") else 0.0)
     return draws
@@ -76,14 +116,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.streams).read_text())
     streams, groups = cfg["streams"], cfg.get("risk_groups", {})
-    for s in streams:
-        for h in HORIZONS:
-            if h not in s["monthly_net"]:
-                raise SystemExit(f"{s['id']}: monthly_net missing {h}")
-        if s.get("loss_horizon", "d30") not in HORIZONS:
-            raise SystemExit(f"{s['id']}: loss_horizon must be one of {HORIZONS}")
-        if not 0 <= s["p_work"] <= 1 or float(s.get("max_loss", 0) or 0) < 0:
-            raise SystemExit(f"{s['id']}: p_work must be in [0, 1] and max_loss >= 0")
+    validate(streams, groups)
     draws = simulate(streams, groups, a.runs, a.seed)
     tx = lambda x: x * (1 - a.tax_rate) if x > 0 else x
     res = {"label": "ESTIMATED (Monte Carlo over subjective inputs)", "runs": a.runs, "seed": a.seed,

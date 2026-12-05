@@ -13,7 +13,7 @@ Answer four questions. They decide the plan.
 
 | Your answers | Plan |
 |---|---|
-| Centre yes, room yes | Plasma + lodger, plus research if time allows. Best odds: about 80–86% of ≥$250 after tax at 12 months |
+| Centre yes, room yes | Plasma + lodger, plus research if time allows. Best odds: about 81–86% of ≥$250 after tax at 12 months |
 | Centre yes, room no | Plasma + user research, plus Neighbor if you have space. About 46–52% |
 | Centre no, room yes | Lodger + user research. About 74% after tax at 12 months, median about $430 a month, about 1.5 h a week |
 | Centre no, room no | No recommended plan reliably reaches $250. Run the free tests (research panels, scanner Stage A, warm-network WordPress) and expect $100–200 |

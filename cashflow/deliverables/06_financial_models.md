@@ -35,7 +35,7 @@ The model does not capture these correlations; read the results with them in min
 | K-01 WordPress care | PROMISING | 1.0 | $0 / $150 / $450 | 0.70 | $0 | $10 | about $35 | first client month |
 | O-01 Sniffspot | PROMISING, conditional | 1.5 | $0 / $175 / $550 | 0.80 | $0 | $50 | about $27 | first booking |
 | O-02 Neighbor storage | PROMISING, conditional | 0.25 | $0 / $100 / $300 | 0.75 | $0 | $0 | about $90 (asset return) | first renter |
-| W3b-05 Lodger | VALIDATE, conditional | 0.5 | $250 / $520 / $950 | 0.25 | $300 | $6,000 | asset return, not labour | first month's rent, about day 30–60 |
+| W3b-05 Lodger | VALIDATE, conditional | 0.5 | $250 / $520 / $950 | 0.25 | $300 | $300 if no lodger is found; up to $6,000 if one must be removed | asset return, not labour | first month's rent, about day 30–60 |
 | W3a-01 Sperm donation | VALIDATE, conditional | 2.0 | $0 / $650 / $1,400 if accepted | 0.80 | $0 | $0 | about $75 if accepted | first paid donation, about day 60–100 |
 
 $/hour = base net ÷ (hours a week × 4.33), before tax. Customer acquisition cost (CAC) is $0 cash for every stream above. The real acquisition costs are time and rejection rates, set out in 07.
@@ -66,12 +66,13 @@ At 60 and 180 days, plasma + user research after tax is 0.52 and 0.50. P(≥$1,0
 
 | Option | h/week | P(≥$250) at 30 d | at 90 d | at 365 d | P(≥$500) at 365 d | Median at 365 d |
 |---|---|---|---|---|---|---|
-| Lodger alone | 0.5 | 0.08 | 0.75 | 0.72 | 0.20 | $374 |
-| Plasma + lodger | 4.0 | 0.71 | 0.75 | 0.80 | 0.53 | $523 |
-| Plasma + user research + lodger | 5.0 | 0.74 | 0.75 | 0.86 | 0.60 | $577 |
+| Lodger alone | 0.5 | 0.08 | 0.72 | 0.73 | 0.20 | $376 |
+| Plasma + lodger | 4.0 | 0.72 | 0.81 | 0.81 | 0.54 | $527 |
+| Plasma + user research + lodger | 5.0 | 0.74 | 0.85 | 0.86 | 0.61 | $579 |
+| Lodger + user research | 1.5 | 0.15 | 0.72 | 0.74 | 0.34 | $429 |
 | Sperm donation alone | 2.0 | 0.00 | 0.17 | 0.18 | 0.10 | $0 |
 
-- The lodger's mean at 90 days is negative because of the rare $6,000 removal loss booked in that month. The median, not the mean, is the typical outcome. The tail risk is real, and is why the insurer answer and the state-law check come first.
+- **How the lodger's risk is modelled.** If no suitable lodger is found (25%), up to the $300 spent preparing the room is lost. If one is found, there is a 5% chance in the first year that they stop paying and must be removed, costing up to RT5's $6,000. That 5% is a coordinator ESTIMATE, not a red-team figure; the probabilities above barely move with it, but the averages do. The insurer answer, state-law check, screening and deposit exist to keep that tail small.
 - Sperm donation's median is $0 because about 4 out of 5 eligible applicants aren't accepted. If you are accepted, it is worth $600–650 a month.
 
 ## What the numbers say
@@ -79,7 +80,7 @@ At 60 and 180 days, plasma + user research after tax is 0.52 and 0.50. P(≥$1,0
 1. **Only plasma reaches $250 on its own, and only before tax or in the first months.** New-donor bonuses make month 1 worth $500–800. After that, returning-donor pay of about $45–65 a visit gives about $340 a month before tax: roughly $255 after a 25% set-aside, right on the line.
 2. **Plasma + paid user research is the best unconditional plan.** About a 46–52% chance of ≥$250 after tax at 12 months, and about 60–64% of ≥$200, within 4.5–4.8 h a week. It is a coin flip, not a sure thing.
 3. **Without plasma, nothing unconditional reaches $250 reliably.** The best is about 26% after tax. The software-led ideas (card buylist, referral panel, care plans) each add $40–150 in the base case.
-4. **A spare room changes the answer.** If you have one and may rent it, the lodger alone is about a 72% chance of ≥$250 after tax for about 0.5 h a week. Paired with plasma it is about 80%. It carries a large tail risk (removing a non-paying lodger), which the up-front checks are meant to contain.
+4. **A spare room changes the answer.** If you have one and may rent it, the lodger alone is about a 73% chance of ≥$250 after tax for about 0.5 h a week. Paired with plasma it is about 81%. It carries a large tail risk (removing a non-paying lodger), which the up-front checks are meant to contain.
 5. **Nothing here pays a $200 subscription without your own time or assets.** The streams that survived are labour (plasma, studies, donation) or asset rental (room, space). Every "build software and sell it" idea failed on acquisition (see 12).
 
 ## Cash needs

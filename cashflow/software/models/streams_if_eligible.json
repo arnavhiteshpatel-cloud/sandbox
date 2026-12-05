@@ -1,5 +1,5 @@
 {
- "_note": "ONLY IF ELIGIBLE. The finalists plus two red-team RT5 streams that apply only to some owners: W3b-05 lodger (needs an owned home or written landlord consent, a spare bedroom, insurer consent and willingness to share the home; loss up to $6,000 if a lodger has to be removed, booked at d90) and W3a-01 sperm donation (male, about 18-39, within about 30 minutes of one of about 17 bank metros; p_work 0.2 is the chance of being accepted). Their p_work is conditional on that eligibility. W3b-03 parking is left out: it uses the same spot as O-02 and adds at most about $190 a month. Inputs copied from the red teams' verdicts.json (subjective ESTIMATES). p_work = 1 - p_fail. Sniffspot and Neighbor share an 'owner_property' shock (no suitable property) of 0.3; their p_work is raised so each stream's own chance of working is unchanged. Monthly net is before income tax.",
+ "_note": "ONLY IF ELIGIBLE. The finalists plus two red-team RT5 streams that apply only to some owners: W3b-05 lodger (needs an owned home or written landlord consent, a spare bedroom, insurer consent and willingness to share the home; if no lodger is found, up to $300 of preparation is lost at d60; if one is found, a 5% chance (coordinator ESTIMATE) of a removal loss of up to $6,000 at d90) and W3a-01 sperm donation (male, about 18-39, within about 30 minutes of one of about 17 bank metros; p_work 0.2 is the chance of being accepted). Their p_work is conditional on that eligibility. W3b-03 parking is left out: it uses the same spot as O-02 and adds at most about $190 a month. Inputs copied from the red teams' verdicts.json (subjective ESTIMATES). p_work = 1 - p_fail. Sniffspot and Neighbor share an 'owner_property' shock (no suitable property) of 0.3; their p_work is raised so each stream's own chance of working is unchanged. Monthly net is before income tax.",
  "risk_groups": {
   "owner_property": 0.3
  },
@@ -312,8 +312,8 @@
    "p_work": 0.75,
    "risk_group": null,
    "cash_before_revenue": 300,
-   "max_loss": 6000,
-   "loss_horizon": "d90",
+   "max_loss": 300,
+   "loss_horizon": "d60",
    "monthly_net": {
     "d30": [
      0,
@@ -349,6 +349,12 @@
     "p1000": 0.08,
     "p_fail": 0.25,
     "id": "W3b-05"
+   },
+   "tail_risk": {
+    "p": 0.05,
+    "max_loss": 6000,
+    "horizon": "d90",
+    "why": "Coordinator ESTIMATE, not from a red team: about a 1-in-20 chance in the first year that a lodger stops paying and has to be removed, costing up to RT5's $6,000. Only possible once a lodger is found. Failure to find a lodger loses only the ~$300 spent preparing the room."
    }
   },
   {

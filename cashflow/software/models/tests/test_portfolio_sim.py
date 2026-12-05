@@ -46,3 +46,25 @@ def test_cli_tax_and_validation(tmp_path):
     f.write_text(json.dumps({"streams": [S("a", 1.2)]}))
     with pytest.raises(SystemExit):
         ps.main([str(f)])
+
+
+def test_tail_risk_only_hits_working_runs():
+    st = S("l", 0.5, loss=300, tail_risk={"p": 0.1, "max_loss": 6000, "horizon": "d90"})
+    d = ps.simulate([st], {}, 20000, 4)["l"]["d90"]
+    failed = [x for x in d if x == 0]
+    big = [x for x in d if x < -300]                          # only the tail can lose more than $300
+    assert len(failed) / 20000 == pytest.approx(0.5, abs=0.02)
+    assert len(big) / 20000 == pytest.approx(0.5 * 0.1 * (5600 / 6000), abs=0.01)   # 100 + tail < -300
+
+
+@pytest.mark.parametrize("bad", [
+    {"risk_group": "typo"},
+    {"monthly_net": {h: [300, 100, 50] for h in ps.HORIZONS}},
+    {"monthly_net": {h: [100, 100] for h in ps.HORIZONS}},
+    {"tail_risk": {"p": 2, "max_loss": 10}},
+])
+def test_bad_inputs_are_rejected(tmp_path, bad):
+    f = tmp_path / "s.json"
+    f.write_text(json.dumps({"risk_groups": {"g": 0.3}, "streams": [dict(S("a", 0.5), **bad)]}))
+    with pytest.raises(SystemExit):
+        ps.main([str(f)])

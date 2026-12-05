@@ -9,7 +9,7 @@
 **Bottom line**
 - No lead earned **BUILD AND LAUNCH**.
 - The best plan anyone near a plasma centre can start this week is **plasma donation plus paid user-research studies**: $0 up front, about 4.5 h a week. It has about a 46% chance of netting ≥$250 a month after a 25% tax set-aside at 12 months, 60% of ≥$200, and about 68% in the first month thanks to new-donor bonuses.
-- **If you have a spare room you may rent, a lodger is the strongest single option**: about 0.5 h a week, about a 72% chance alone, about 80–86% combined with plasma. It is conditional, and it carries real tenant-law and insurance risk.
+- **If you have a spare room you may rent, a lodger is the strongest single option**: about 0.5 h a week, about a 73% chance alone, about 81–86% combined with plasma. It is conditional, and it carries real tenant-law and insurance risk.
 - All figures are ESTIMATES from red-team inputs. The one-page version is 13.
 
 ## What was done

@@ -1,22 +1,22 @@
 stream / portfolio                                       h/wk  P250@90d  P200@365  P250@365  P500@365  P1k@365  median365
-N-01 plasma                                               3.5      0.62      0.64      0.53      0.00     0.00        262
-N-02 user_research                                        1.0      0.03      0.12      0.03      0.00     0.00         75
-C-03 mtg_buylist                                          2.5      0.00      0.06      0.02      0.00     0.00          0
+N-01 plasma                                               3.5      0.62      0.64      0.54      0.00     0.00        263
+N-02 user_research                                        1.0      0.03      0.11      0.03      0.00     0.00         73
+C-03 mtg_buylist                                          2.5      0.00      0.07      0.02      0.00     0.00          0
 G-01 payroll_referrals                                    0.4      0.00      0.01      0.00      0.00     0.00          0
 K-01 wordpress_care                                       1.0      0.00      0.14      0.09      0.00     0.00          0
 O-01 sniffspot                                            1.5      0.03      0.12      0.09      0.00     0.00          0
 O-02 neighbor_storage                                     0.2      0.00      0.04      0.01      0.00     0.00          0
-W3b-05 lodger                                             0.5      0.75      0.75      0.75      0.50     0.00        499
-W3a-01 sperm_donation                                     2.0      0.18      0.19      0.19      0.15     0.03          0
-N-01 plasma + N-02 user_research + W3b-05 lodger          5.0      0.75      0.93      0.91      0.73     0.22        770
-N-01 plasma + K-01 wordpress_care + W3b-05 lodger         5.0      0.75      0.92      0.90      0.72     0.19        745
-N-01 plasma + G-01 payroll_referrals + O-02 neighbor_st   4.7      0.75      0.92      0.90      0.71     0.18        742
-N-01 plasma + O-02 neighbor_storage + W3b-05 lodger       4.2      0.75      0.92      0.89      0.69     0.16        724
-N-01 plasma + G-01 payroll_referrals + W3b-05 lodger      4.4      0.75      0.91      0.89      0.69     0.14        714
-N-01 plasma + W3b-05 lodger                               4.0      0.75      0.91      0.88      0.67     0.12        697
-N-02 user_research + K-01 wordpress_care + W3b-05 lodge   4.5      0.75      0.86      0.84      0.71     0.20        687
-K-01 wordpress_care + O-01 sniffspot + W3b-05 lodger +    5.0      0.75      0.85      0.84      0.67     0.19        640
-N-02 user_research + C-03 mtg_buylist + K-01 wordpress_   5.0      0.75      0.86      0.83      0.69     0.10        665
-N-02 user_research + O-01 sniffspot + W3b-05 lodger + W   5.0      0.75      0.85      0.83      0.70     0.19        671
-N-02 user_research + K-01 wordpress_care + O-01 sniffsp   4.0      0.75      0.85      0.83      0.68     0.11        655
-K-01 wordpress_care + O-02 neighbor_storage + W3b-05 lo   3.8      0.75      0.84      0.82      0.67     0.17        631
+W3b-05 lodger                                             0.5      0.72      0.75      0.75      0.50     0.00        502
+W3a-01 sperm_donation                                     2.0      0.18      0.19      0.19      0.14     0.03          0
+N-01 plasma + N-02 user_research + W3b-05 lodger          5.0      0.89      0.93      0.91      0.74     0.21        772
+N-01 plasma + K-01 wordpress_care + W3b-05 lodger         5.0      0.88      0.93      0.90      0.72     0.19        749
+N-01 plasma + G-01 payroll_referrals + O-02 neighbor_st   4.7      0.88      0.92      0.90      0.72     0.18        746
+N-01 plasma + O-02 neighbor_storage + W3b-05 lodger       4.2      0.88      0.92      0.89      0.70     0.16        731
+N-01 plasma + G-01 payroll_referrals + W3b-05 lodger      4.4      0.88      0.91      0.89      0.69     0.14        719
+N-01 plasma + W3b-05 lodger                               4.0      0.87      0.91      0.88      0.68     0.12        703
+N-02 user_research + K-01 wordpress_care + W3b-05 lodge   4.5      0.79      0.86      0.84      0.71     0.20        688
+K-01 wordpress_care + O-01 sniffspot + W3b-05 lodger +    5.0      0.78      0.85      0.84      0.68     0.19        647
+N-02 user_research + C-03 mtg_buylist + K-01 wordpress_   5.0      0.77      0.86      0.83      0.69     0.11        666
+N-02 user_research + O-01 sniffspot + W3b-05 lodger + W   5.0      0.79      0.85      0.83      0.71     0.20        671
+K-01 wordpress_care + O-02 neighbor_storage + W3b-05 lo   3.8      0.77      0.84      0.83      0.67     0.17        640
+N-02 user_research + K-01 wordpress_care + O-01 sniffsp   4.0      0.76      0.85      0.83      0.68     0.11        653

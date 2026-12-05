@@ -31,8 +31,8 @@ From `06_financial_models` (Monte Carlo over the red teams' estimates):
 
 | Plan | Who it's for | h/wk | P(≥$250) at 90 d | P(≥$250) at 12 mo | Median at 12 mo |
 |---|---|---|---|---|---|
-| Plasma + user research + lodger | Has a rentable spare room | 5.0 | 0.75 | 0.86 | $577 |
-| Plasma + lodger | Has a rentable spare room | 4.0 | 0.75 | 0.80 | $523 |
+| Plasma + user research + lodger | Has a rentable spare room | 5.0 | 0.85 | 0.86 | $579 |
+| Plasma + lodger | Has a rentable spare room | 4.0 | 0.81 | 0.81 | $527 |
 | Plasma + user research + Neighbor storage | Has spare space | 4.8 | 0.55 | 0.52 | $256 |
 | **Plasma + user research** | **Anyone near a plasma centre** | **4.5** | **0.52** | **0.46** | **$238** |
 | Plasma alone | Anyone near a centre | 3.5 | 0.35 | 0.25 | $197 |

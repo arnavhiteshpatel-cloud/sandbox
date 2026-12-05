@@ -71,7 +71,9 @@ def _num(x):
     t = str(x).strip().replace("\u2212", "-")          # Unicode minus sign
     if t[:1] == "\u2013":                                 # an en dash used as a leading minus
         t = "-" + t[1:]
-    m = re.search(r"(-?)\$?(\d[\d,]*\.?\d*|\.\d+)\s*([kKmM](?![a-zA-Z]))?", t)
+    # A minus counts only at the start or after a space or "(" ("Year-1", "pre-2027" and "COVID-19" are not
+    # negative); k/m must follow the digits directly ("1.5k", "$2m"), so "3 m" or "2 months" stay plain numbers.
+    m = re.search(r"(?:(?<![\w-])(-))?\$?(\d[\d,]*\.?\d*|\.\d+)([kKmM](?![a-zA-Z]))?", t)
     if not m:
         return None
     v = float(m.group(2).replace(",", "")) * {"k": 1e3, "m": 1e6}.get((m.group(3) or "").lower(), 1)
@@ -284,7 +286,9 @@ def build():
     for r in sorted(rej, key=lambda x: x["id"]):
         reason = (r["verdict_reason"] or r["fatal_flaw"] or "no reason recorded").replace("|", "/").replace("\n", " ")
         lines.append(f"| {r['id']} | {r['name'].replace('|', '/')} | {r['verdict_source']} | {reason} |")
-    REJECTS_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp = REJECTS_MD.with_suffix(".md.tmp")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.replace(tmp, REJECTS_MD)
 
     counts = {}
     for r in rows:

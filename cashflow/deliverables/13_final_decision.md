@@ -6,7 +6,7 @@
 
 | If… | Do this | h/week | Up-front cash | Chance of ≥$250 a month after a 25% tax set-aside, at 12 months (ESTIMATED) |
 |---|---|---|---|---|
-| a plasma centre is within about 20 min **and** you have a rentable spare room | **Plasma + lodger** (+ user research if time allows) | 4.0–5.0 | about $300 | about 0.80–0.86 |
+| a plasma centre is within about 20 min **and** you have a rentable spare room | **Plasma + lodger** (+ user research if time allows) | 4.0–5.0 | about $300 | about 0.81–0.86 |
 | a centre is near, no room | **Plasma + paid user research** | 4.5 | $0 | about 0.46 (0.60 for ≥$200) |
 | no centre, rentable room | **Lodger + paid user research** | 1.5 | about $300 | about 0.74 |
 | neither | Free tests only (research panels, card-scanner Stage A, warm-network WordPress care) | 2–5 | $0 | about 0.26 at best |
