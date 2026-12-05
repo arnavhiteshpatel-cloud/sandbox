@@ -1,0 +1,338 @@
+AUDIT 1 - Operation Cashflow software (independent technical audit)
+Date: 2026-12-05. Auditor: Claude (read-only; no audited source file was modified).
+Scratch work: /tmp/claude-0/s/986373651879/scratchpad/audit/
+Interpreters used: CPython 3.9.25 (same minor as macOS system python3), 3.11, 3.12, 3.13.
+Offline data: the real CK pricelist (155,414 rows) and Mana Pool variants (594,157 rows) snapshots. No network fetches
+were made to Card Kingdom or Mana Pool.
+
+Counts: CRITICAL 2, HIGH 3, MEDIUM 10, LOW 13 (28 findings).
+
+=====================================================================================================================
+CRITICAL
+=====================================================================================================================
+
+A-01  CRITICAL  buylist_scanner/buylist/report.py:70 (the error is reported at line 71)
+  Problem: the f-string holds a backslash inside its {...} expression: .replace('<', '\\u003c'). That is a SyntaxError on
+  Python 3.9, 3.10 and 3.11; only 3.12+ allows it. cli.py imports report at the top, so on the macOS system python3
+  (3.9) every command fails. That includes `scan`, `stats` and `trade-add`. The README says "the macOS system python3
+  works".
+  Repro: python3.9 -m py_compile buylist/report.py
+         -> SyntaxError: f-string expression part cannot include a backslash
+         Running deploy/install_mac.sh with python3 -> 3.9 (and launchctl stubbed) aborts at "python3 -m buylist scan"
+         with that error, so no launchd job is installed. If pytest is installed, the installer aborts even earlier, at
+         test collection.
+  Why the tests missed it: they were only ever run on 3.12+. On a patched scratch copy, all 15 tests and a full real
+  scan pass on 3.9 (8.4 s, 1.2 GB peak).
+  Fix: compute it outside the f-string, e.g.
+         payload = json.dumps({...}).replace("<", "\\u003c")
+       and then use {payload} in the template. Add a CI or test step that runs `python3.9 -m compileall`.
+
+A-02  CRITICAL  cashflow_ledger/ledger/report.py:104 (the error is reported at line 105)
+  Problem: the same backslash-in-f-string SyntaxError as A-01. ledger/cli.py imports report at the top, so every
+  ledger command fails on Python 3.9-3.11, including `add`, `visit`, `status` and `next-visit`. The installer aborts at
+  "python3 -m ledger report" and the nightly launchd job is never installed. The plasma spacing guard can't be used at
+  all.
+  Repro: python3.9 -m pytest tests -> "ERROR tests/test_ledger.py ... SyntaxError". The installer simulation fails the
+  same way.
+  Fix: as A-01.
+
+=====================================================================================================================
+HIGH
+=====================================================================================================================
+
+A-03  HIGH  buylist_scanner/buylist/core.py:169-205 (find_opportunities); the key is built at line 180
+  Problem: Card Kingdom often maps different physical products to one Scryfall ID. The scanner de-duplicates the Mana
+  Pool side (VariantIndex marks a key with two rows as None) but not the Card Kingdom side. Each CK row is compared
+  with the Mana Pool ask for that ID, even when the CK SKU is a different card. In the real snapshot, 449 CK rows in
+  the buying band ($1-$100, qty > 0) share (scryfall_id, finish, language) with another CK row. Examples:
+    - Chandra, Pyromaster "SDCC 2013 Promo Foil" (CK pays $85.00) and "SDCC 2014 Promo Foil" ($16.50) share one ID.
+    - Wasteland WC98 "Randy Buehler - Sideboard" ($11) and "Ben Rubin" ($10) share one ID.
+    - Technodrome "0222 - Borderless" ($2.30) carries the ID of the regular TMT #179. The match goes to
+      manapool.com/card/tmt/179, ask $0.99.
+    - Anhelo, the Painter "Secret Lair 2353 - Foil" ($1.50) carries the ID of the NCC #1 deck card (ask $0.29).
+    - "Mystery Booster/The List" reprints carry the original printing's ID: Teferi, Mage of Zhalfir List $0.80 vs TSR
+      $0.40, Spitemare, Mongrel Pack, Salvage.
+  Name, finish and language all agree, so ambiguous() passes. With looser costs (tax 0, no shipping, min_net 0.5),
+  the Technodrome, Anhelo and Wasteland pairs all qualify as "opportunities". In each case the trade would buy the
+  cheap card and send CK a card it pays less for, or would reject.
+  Fix: build a CK-side counter over (sid, finish, lang) for all CK rows, at any qty. Skip as ambiguous any key held by
+  more than one CK row. Also treat "Mystery Booster/The List" and "Not Tournament Legal" (World Championship) CK
+  editions as ambiguous unless the Mana Pool set_code is plst/wcXX. Add a test with two CK rows on one ID.
+
+A-04  HIGH  buylist_scanner/buylist/store.py:185-187 (record_scan), fed by core.py (A-03)
+  Problem: when two CK rows with the same key both qualify, find_opportunities emits two Opportunities with the same
+  key. The INSERT INTO sightings then hits PRIMARY KEY (scan_date, key). The scan dies with an uncaught
+  sqlite3.IntegrityError (exit 1, traceback in scan.log): no report is written, the day is lost, and every following
+  day fails the same way while the pair qualifies.
+  Repro (real CK rows): CK = the two real "Wasteland / World Championships Seattle 1998" rows; MP = one NM EN row for
+  sid 5e4d03f1-... at low_price 600, qty 3; default config:
+    python3 -m buylist --config <cfg> scan --offline ck.json mp.json --date 2026-12-05
+    -> sqlite3.IntegrityError: UNIQUE constraint failed: sightings.scan_date, sightings.key
+  An NM ask near $6 makes both $10 and $11 CK rows qualify under default costs, so this can happen on a normal day.
+  Fix: the A-03 fix removes the cause. Also de-duplicate before the insert, or use INSERT OR REPLACE. Wrap the
+  per-scan work so any exception exits with a documented code.
+
+A-05  HIGH  buylist_scanner/buylist/store.py:238-246 (stage_a "new" count)
+  Problem: "new" counts every day a key crosses the $1.60 line, compared with only the previous scan day. It does not
+  count printings never seen before. A printing whose net wobbles around $1.60 (one ask listing sells, a CK price
+  moves by 5 cents) counts as new each time it comes back. The 48-hour retention test also rewards the wobble. Stage
+  A is the gate for spending real money (Stage B, about $350).
+  Repro (in-memory DB): 24 fixed printings over 9 scan days, alternating net 1.61 / 1.59, with no printing ever new.
+    stage_a -> {'new_last_7_days': 84, 'retained_48h': 1.0, 'status': 'PASS'}
+  Fix: count distinct keys whose first sighting at >= min_net falls inside the window. Equivalently, require that the
+  key was not at >= min_net on any scan in a look-back period (e.g. 14 days). Also use a hysteresis band for "still
+  open". Add a test with flapping data.
+
+=====================================================================================================================
+MEDIUM
+=====================================================================================================================
+
+A-06  MEDIUM  buylist_scanner/buylist/fetch.py:265 (get_text except clause)
+  Problem: only URLError, TimeoutError, ConnectionError and UnicodeDecodeError are retried. None of these is caught:
+    - socket.timeout during r.read(): on Python 3.9 it is not a TimeoutError subclass;
+    - http.client.IncompleteRead (a truncated body);
+    - EOFError or gzip.BadGzipFile (a truncated gzip);
+    - ssl.SSLError raised during read.
+  Each one ends the daily scan with a raw traceback (exit 1). The README promises "Exit code 4: a download failed after
+  3 retries". The loop also sleeps 30 s after the final failed attempt for nothing.
+  Repro: a stub opener whose read() raises each of these. On 3.9 all three tested cases are UNCAUGHT; on 3.13 the
+  timeout is caught but IncompleteRead and EOFError are not.
+  Fix: catch (OSError, http.client.HTTPException, EOFError, ValueError) in get_text. Also catch any non-SourceChanged
+  exception in main() and map it to exit 4. Skip the sleep after the last attempt.
+
+A-07  MEDIUM  buylist_scanner/buylist/core.py:211-225 (plan_basket); README "A $148 basket"
+  Problem: the budget is checked against the bare ask, before sales tax, the 4.2% buyer fee and inbound shipping. The
+  docstring says "under a cash budget". On the real snapshot the "$150" basket has 39 cards at $148.37 ask. The real
+  checkout is 148.37 x 1.112 + 39 x 0.68 = $191.51, 28% over budget. test_basket_respects_budget_and_caps asserts this
+  wrong behaviour (spend_at_ask <= budget).
+  Fix: charge each line ask x (1 + tax + fee) + buy_ship_per_card against the budget, and report the cash total
+  separately from "spend at ask".
+
+A-08  MEDIUM  buylist_scanner/buylist/store.py:248-255 (stage_a verdict)
+  Problem: the "8 scan days" requirement counts all history, not the scans inside the 7-day window. After any gap
+  (the Mac off for a week, or holidays), the verdict uses whatever 0-2 scans fall in the window. A KILL can come from
+  a single scan.
+  Repro: 8 scans on 2026-11-01..08, then one on 2026-12-01 -> status 'KILL' with 1 scan in the window. If the one
+  in-window scan follows a long gap, "fresh" is measured against a weeks-old baseline, which inflates it.
+  Fix: require at least 7 scans in [last-7, last], with the baseline scan no more than 2 days before the window.
+  Otherwise report "insufficient recent scans".
+
+A-09  MEDIUM  cashflow_ledger/ledger/calc.py:133-144 (plasma_violation)
+  Problem: the check runs over every past pair and every 7-day window, not only those that contain the new visit. One
+  forced or mistaken visit in history makes every later visit be refused, forever, unless --force is used. After that
+  the user learns to always use --force, which defeats the safety check.
+  Repro: plasma_violation(['2027-01-04','2027-01-05'], '2027-02-01') -> "2027-01-04 and 2027-01-05 are less than 2
+  days apart".
+  Fix: only report gaps where a or b == new, and only windows whose span includes new.
+
+A-10  MEDIUM  cashflow_ledger/ledger/cli.py:171-175 (cmd_visit) and db.py:34
+  Problem: the visit row is committed before the pay and hours rows are validated. `visit --pay -100` prints [error]
+  and exits 2, but the visit is already stored. Retrying with the correct pay is then refused ("2027-01-04 and
+  2027-01-04 are less than 2 days apart"). Forcing it creates a same-day double visit, which then blocks all future
+  visits (A-09).
+  Repro: shown end to end in the scratch install. `list` shows the orphan visit with no income.
+  Fix: validate all amounts first, then insert visit, income and hours in one transaction.
+
+A-11  MEDIUM  cashflow_ledger/ledger/calc.py:83-86 (count_last_30), README "Daily use" table
+  Problem: the README says to log "converter visits this month" with `count ... sessions 37`. The rule sums counts
+  dated in a trailing 30-day window. If monthly totals are logged at month end, some days' windows hold no entry and
+  the rule shows a false STOP. If running totals are logged mid-month, they are summed twice.
+  Repro: counts 80 on 01-31, 02-28 and 03-31; rule min 50 by_day 60.
+    2027-03-29 pass; 2027-03-30 value 0 -> STOP; 2027-03-31 pass.
+  Entries of 30 then 45 in one month give 75.
+  Fix: define counts as increments (deltas) and say so in the README. Or add a "calendar month" metric and use the
+  latest total per month.
+
+A-12  MEDIUM  models/portfolio_sim.py:7-8 (docstring) vs 44-47 (simulate)
+  Problem: the docstring says a failing stream's "loss is capped at max_loss". max_loss is never read, and
+  cash_before_revenue is only summed for display. A failed stream gets min(0, lo) at each horizon: C-03 fails at
+  -$60 in month 1 and $0 afterwards. Red team RT1's $150 maximum loss and the $400 working capital never reach the
+  results. Portfolio p10, means and P(>= threshold) are therefore biased upward for streams with capital at risk.
+  Fix: on failure, draw a loss in [-max_loss, 0], or apply -max_loss once at the stop horizon. Then make the
+  docstring match the code. Add a test. The model has no tests at all; .pytest_cache shows 0 node ids.
+
+A-13  MEDIUM  newrev kalshi-itf/deploy/com.itfmon.plist and deploy/install_mac.sh; itfmon/notify.py:29
+  Problem: the README says to put the Telegram bot token only in the environment variable ITFMON_TELEGRAM_TOKEN.
+  launchd jobs do not inherit shell environment variables, and the plist has no EnvironmentVariables key. The
+  installed background monitor therefore never sends Telegram alerts. `python -m itfmon test-notify`, run from the
+  user's shell, does succeed, which wrongly suggests alerts work. ITFMON_NTFY_TOPIC has the same problem when it is
+  set only in the environment.
+  Fix: read the token from a chmod-600 file outside the repo (e.g. ~/.config/itfmon/telegram_token). Or have the
+  installer write EnvironmentVariables into the user's plist with mode 600. Make test-notify warn when it is not
+  running under launchd.
+
+A-14  MEDIUM  all three install_mac.sh files (scanner, ledger, kalshi-itf)
+  Problem: macOS privacy protection (TCC) stops launchd agents from reading ~/Documents, ~/Desktop, ~/Downloads and
+  iCloud Drive unless the interpreter has Full Disk Access. If the user unzips or clones into one of these folders
+  (common), the interactive install works but the scheduled job fails with "Operation not permitted".
+  Consequences:
+    - scanner and ledger: the job fails silently every day;
+    - kalshi-itf: RunAtLoad plus KeepAlive turn this into a respawn loop every ~10 s.
+  Fix: in the installers, refuse (or warn) when $DIR is under those folders, and suggest ~/buylist_scanner etc. Note
+  it in the READMEs. For kalshi-itf, add ThrottleInterval and exit with a clear message.
+
+A-15  MEDIUM  buylist_scanner/tests/test_scanner.py and cashflow_ledger/tests/test_ledger.py (test quality)
+  Problem: the tests pass on 3.12+ while the code is broken on the target interpreter (A-01, A-02). Gaps found:
+    - test_basket_respects_budget_and_caps encodes the wrong budget rule (A-07);
+    - no test has two CK rows on one Scryfall ID (A-03, A-04);
+    - no test feeds Stage A wobbling data (A-05) or a scan gap (A-08);
+    - no get_text error-path test (A-06);
+    - no plasma test with a past violation (A-09);
+    - test_cli_offline_end_to_end scans the same data twice and never checks "new" vs "still open".
+  Fix: run the suites under python3.9 (uv or pyenv) and add the cases above.
+
+=====================================================================================================================
+LOW
+=====================================================================================================================
+
+A-16  LOW  newrev kalshi-itf/itfmon/notify.py:35-36
+  Problem: on a network error, `log.warning("telegram failed: %s", e)` writes the requests exception text. That text
+  includes the URL path /bot<TOKEN>/sendMessage, so the bot token lands in plain text in data/itfmon.log. Verified
+  with requests: "...Max retries exceeded with url: /bot123456:SECRETTOKEN/sendMessage".
+  Fix: log type(e).__name__ only, or redact the token.
+
+A-17  LOW  buylist_scanner/buylist/core.py:89-103 (CK_LANG / ck_language)
+  Problem: the patterns have no word boundaries and default to English.
+    - "Khans of Tarkir | Yefim Kligerman" is tagged DE ("german" inside "Kligerman").
+    - "Prerelease Foil - Non-English", LTC Sol Ring "Elven"/"Dwarven" and "Klingon Script" are tagged EN.
+  In this snapshot Mana Pool lists those IDs only under SA/AR/LA/EL/HE/QYA/TLH, so they are missed (false
+  negatives). But one seller listing such an ID as EN would produce a wrong-language comparison.
+  Fix: use \b boundaries. Map "non-english" to None. Add Quenya/Dwarven/Klingon, or treat them as ambiguous.
+
+A-18  LOW  buylist_scanner/buylist/core.py:15-16 and 114 (AMBIGUOUS_NAME_RX applied to the edition)
+  Problem: "neon" matches the set "Kamigawa: Neon Dynasty" and "fracture" matches "Reality Fracture". 2,265 CK rows
+  (402 in the buying band) are dropped as ambiguous, non-foils included. That undercounts Stage A and biases it
+  towards KILL.
+  Fix: match only the variation, or use treatment phrases ("neon ink", "fracture foil").
+
+A-19  LOW  buylist_scanner/buylist/store.py:230 and cli.py:65 (Stage A depends on the Rules filter)
+  Problem: sightings stores only rows that pass rules (min_net, min_margin, max_ck_buy). If the user follows the
+  README ("raise these if early trades disappoint") and sets min_net to 2.00, Stage A's $1.60 count silently loses
+  every printing between $1.60 and $2.00. The 15% margin rule also removes $1.60+ printings that RT1 counted.
+  Fix: store all priced matches with net >= min(stage_a.min_net, rules.min_net), with a "qualifies" flag.
+
+A-20  LOW  buylist_scanner/buylist/cli.py:59,74; store.py (dates)
+  Problem: --date is not validated. `scan --date 2026-12-7` writes the scan row and reports, then crashes in
+  fromisoformat (ValueError traceback). The DB keeps '2026-12-7', which sorts after '2026-12-10' and corrupts the
+  persistence and Stage A ordering. There is also no staleness check: if CK created_at or MP as_of has not changed
+  since the previous scan, the day still counts as a fresh observation, inflating "still open" and retention.
+  Fix: parse --date with date.fromisoformat before doing anything. Warn and skip Stage A when the source timestamps
+  have not changed.
+
+A-21  LOW  buylist_scanner/buylist/core.py:192, 216 (basket quantity) and report.py:334
+  Problem: the basket buys up to 2 copies at low_price when available_quantity >= 2. That quantity most likely counts
+  all NM copies at any price, so a second copy may cost more. The HTML heading says "<= 2 copies each" even when
+  copies_per_printing is changed.
+  Fix: buy only 1 copy at the quoted price unless per-price depth is known; use the config value in the heading.
+
+A-22  LOW  all three install_mac.sh files (the sed line)
+  Problem: the folder path is pasted into a sed replacement that uses # as delimiter.
+    - '#' in the path breaks sed (set -e aborts).
+    - '&' is replaced by the matched text, giving a wrong WorkingDirectory. Verified: "/Users/jo/Cards &
+      Co/buylist_scanner" became "/Users/jo/Cards /Users/YOU/buylist_scanner Co/buylist_scanner".
+  Spaces are fine (verified with "My Ledger"). Also, re-running the scanner installer downloads the 380 MB again
+  (README: "one request per source per day").
+  Fix: write the plist with python3 plistlib or `plutil -replace`; skip the first scan if today's scan exists.
+
+A-23  LOW  newrev kalshi-itf/deploy/install_mac.sh:14; kalshi-itf/.gitignore
+  Problem: `[ -d .venv ] || python -m venv .venv` reuses any existing .venv without checking its Python version. A
+  3.9 venv, or one whose base Homebrew Python was removed, makes the pytest/tomllib step fail. Under launchd with
+  KeepAlive it loops. Also, .venv/ is not in .gitignore, so `git add -A` would commit it.
+  Fix: check `.venv/bin/python -c 'import sys; assert sys.version_info>=(3,11)'`, and recreate the venv on failure.
+  Add .venv/ to .gitignore.
+
+A-24  LOW  cashflow_ledger/ledger/db.py:34 (amount validation)
+  Problem: NaN and infinity pass the `amount < 0` check.
+    - `add income plasma nan` crashes with sqlite3.IntegrityError (an uncaught traceback).
+    - `add income plasma inf` is stored, and from then on status shows "net $inf ... tax set-aside $nan", with the
+      target "met".
+  Fix: require math.isfinite(amount).
+
+A-25  LOW  cashflow_ledger/ledger/calc.py:32 (tax set-aside per positive month)
+  Problem: this matches the README, but it over-reserves when costs and income fall in different months, which is
+  exactly the Stage B pattern. Buy $350 in January, CK pays $400 in February: $100 is set aside on a $50 profit.
+  Fix: offer a year-to-date option: set-aside = rate x max(YTD net, 0) - set-aside already taken.
+
+A-26  LOW  cashflow_ledger/ledger/db.py:54-68 and cli.py:237 (backups)
+  Problem: `report --date X` names the backup after the as-of date, not the day it was taken. It overwrites any real
+  backup of day X with today's database. Backups with a future date never age out of the "newest 30".
+  Fix: always name backups by the real date and time.
+
+A-27  LOW  opportunity_db/build_db.py and make_overrides.py
+  Problems (none affect the current data, which builds cleanly on 3.9: 382 records, 546 evidence items, 0 id
+  collisions, all 23 overrides matched):
+    - build_db.py:219: every column is TEXT, so ORDER BY score / net_d365_base sorts as text ('9.5' > '87.0'). The
+      XLSX gets numbers stored as text.
+    - build_db.py:66 (_num): "−60" (Unicode minus) gives +60; ".5" gives 5; "1.5k" gives 1.5.
+    - build_db.py:112-117: generated IDs (team letter + global counter) can collide with real IDs. A renamed
+      "C-03#2" then misses its override, and overrides for unknown IDs are silently ignored.
+    - make_overrides.py:298: v["score"] raises KeyError if a red-team verdict has no score.
+    - The output is written in place, not atomically.
+  Fix: type the numeric columns REAL; parse the unit-aware forms or flag them; warn on unmatched overrides; use
+  v.get("score").
+
+A-28  LOW  buylist_scanner/buylist/fetch.py:254-264 and cli.py:52-53 (memory)
+  Problem: the whole download is held as bytes (311 MB) and decoded at the same time to a str. One non-ASCII
+  character (U+A789 in the real file) makes CPython store the str at 2 bytes a character: 622 MB. Measured peak: 1.14
+  GB on 3.13 and 1.21 GB on 3.9, close to the README's 1.2 GB. A single non-BMP character (an emoji in a card name)
+  would make the str 1.24 GB and the peak about 1.9 GB, with gzip adding the compressed copy on top. That is fine on
+  16 GB Macs but tight on 8 GB ones.
+  Fix: stream to a temp file, then parse in chunks (incremental raw_decode over a sliding buffer); drop `raw` before
+  decoding.
+
+=====================================================================================================================
+CHECKED AND FOUND FINE
+=====================================================================================================================
+- Net per card: Costs.net matches the README formula exactly. Foils and etched use downgrade_factor_foil. The fee and
+  tax apply to the ask and the shipping is added per card. Margin = net / landed. Spot-checked against hand
+  calculation.
+- Mana Pool side of matching:
+  - one NM row per (sid, finish, language); a duplicate key becomes None, counted as ambiguous (2,615 such keys in
+    the real file);
+  - non-NM conditions are excluded;
+  - multi-ID token-combination rows are rejected by the front-face name check;
+  - JPN and Phyrexian CK rows find the JA/PH Mana Pool rows for the same ID (447 of 473, 51 of 53).
+- The extra foil treatments missing from AMBIGUOUS_FOIL_PROMOS have their own collector numbers and Scryfall IDs in
+  this data, so they pair correctly: gilded, chocobotrackfoil, dragonscalefoil, invisibleink, facetfoil, dazzlefoil,
+  neonink* colours.
+- jsonstream:
+  - gives the same result as json.loads, including on adversarial strings;
+  - malformed input raises ValueError, which becomes SourceChanged (exit 3);
+  - the shape checks catch a missing or short "data" and missing fields.
+- Re-running the same day: record_scan replaces the day atomically, and the "new" status uses the previous date only.
+  First run and empty database: stats, stage_a ("no data" / "collecting") and trade_summary all work. The trade log
+  maths is correct.
+- HTML and CSV safety:
+  - names, editions and meta are HTML-escaped;
+  - links are https-only and quoted;
+  - javascript: URLs are refused;
+  - the embedded JSON escapes '<';
+  - the CSV formula guard is present in all three tools.
+- SQLite growth is negligible: tens to a few hundred sightings a day, a few MB a year. Report files are pruned after
+  60 days.
+- Plasma spacing: plasma_next and plasma_violation are correct for Mon/Wed, Mon+Thu then Mon, Mon+Wed then Mon,
+  same-day visits and back-dated entries, under the README's reading of 21 CFR 640.65 (at least 2 calendar days
+  apart, at most 2 in any 7 consecutive days). Note: dates only, so a 48-hour reading can't be enforced.
+- Stop rules: cumulative metrics are judged at the deadline (later money can't rescue them); trailing-30 metrics run
+  continuously; streams with no start date are skipped. The ledger backup uses the SQLite online backup API, and
+  retention works.
+- Mac deployment:
+  - all three plists parse (plistlib), including the comment before the DOCTYPE;
+  - the scripts use only bash 3.2 and BSD-sed-compatible syntax;
+  - the ledger installer ran twice into a folder with a space in its name (launchctl stubbed): idempotent, valid
+    plist, correct paths;
+  - no secrets in any of the three tools; config.json, config.toml and data are gitignored.
+- Python 3.9: apart from A-01 and A-02 every module imports and all 21 tests pass on 3.9 (verified on a patched
+  scratch copy). There is no `match`, no runtime `X | Y`, no zip(strict=) and no 3.10+ stdlib API in the
+  cashflow tools.
+- kalshi-itf (branch claude/quirky-lovelace-6e696k, HEAD 81d4df0):
+  - no order, portfolio or authentication code;
+  - only GETs to Kalshi's public API; the only POSTs are to ntfy/Telegram;
+  - the installer selects Python 3.11+;
+  - 10/10 tests pass on 3.11;
+  - run_cycle catches network failures, so the install doesn't abort when offline.
+- portfolio_sim:
+  - runs on 3.9 and is deterministic for a seed;
+  - rng.triangular arguments are in the correct (low, high, mode) order;
+  - the risk-group p_work adjustment (0.286 x 0.7 = 0.20) is consistent with the red-team p_fail.
+- opportunity_db builds on 3.9 from a scratch copy; the outputs are deterministic and formula-guarded.

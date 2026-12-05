@@ -1,0 +1,196 @@
+# RT5 red-team report: Wave 3 participation and owner-asset leads
+Red team RT5, Operation Cashflow, 2026-12-05. Read-only: no sign-ups, applications, messages, listings or accounts.
+Scope: W3a-01 sperm donation, W3a-03 university/MRI studies, W3a-02 paid research blood collections,
+W3b-05 monthly lodger, W3b-01 Turo, W3b-03 monthly parking spot.
+
+The owner's sex, age, location, housing and assets are UNKNOWN. Every verdict below is conditional and says on what.
+All money figures are monthly, NET of direct costs, BEFORE income tax, unless stated. (W3b's own figures were
+after tax; I have converted them back to pre-tax so they are comparable with RT3.)
+"Search excerpt" = I read a search-engine summary of the page, not the page; labelled THIRD-PARTY.
+
+## 0. Bottom line
+
+| ID | Verdict | Score | Conditional on |
+|---|---|---|---|
+| W3b-05 Lodger | VALIDATE WITH A LOW-COST EXPERIMENT | 64 | owns/occupies home with a spare bedroom; willing to share the home; lease/HOA/insurer permit |
+| W3a-01 Sperm donation | VALIDATE WITH A LOW-COST EXPERIMENT | 55 | owner is male, ~18-39, education bar met, lives/works near one of ~17 bank metros, accepts offspring/identity consequences |
+| W3b-03 Parking spot | PROMISING BUT REQUIRES ADDITIONAL EVIDENCE | 40 | dense urban core + spare off-street spot + lease/HOA permission |
+| W3a-03 University/MRI studies | REJECT (as a planned stream; opportunistic only) | 40 | n/a - fails materiality even in an academic metro |
+| W3b-01 Turo own car | REJECT | 36 | carve-out: an already-owned, paid-off, idle second car in CA/OR/WA/NY |
+| W3a-02 Research blood collections | REJECT (as stream and as plasma substitute) | 34 | fallback only if no plasma centre at all |
+
+Neither VALIDATE lead is a business. Both are gated on facts about the owner that nobody knows yet, and the
+honest first step for both is a free 15-60 minute self-check, not "launch".
+
+## 1. W3a-01 Sperm donation
+
+### Claim re-verification
+1. Published pay. CONFIRMED, but the team's headline should be read at the LOW end.
+   - California Cryobank (CCB): "Compensation ranges from $100-$300 for a donation that yields vials"; "average of $200 per donation"; paid "by check every other week" (OBSERVED, https://spermbank.com/about/faqs, 2026-12-05).
+   - Sperm Bank California (SBC): "typically earn around $100 per donation"; milestone bonuses during screening "up to $625"; "a portion withheld until program completion" (OBSERVED, https://www.spermbankcalifornia.com/become-sperm-donor/sperm-donor-compensation).
+   - NEW, Seattle Sperm Bank: "Donors receive $100 for each approved donation"; "approval rate is more than 90%"; "up to $1,500 a month"; donors average "6 to 10 samples per month" (OBSERVED, https://www.seattlespermbank.com/faqs/category/donor-questions/).
+   - NEW, Fairfax Cryobank: "$150 per donation visit", "up to $4000 over the 6 month program" (OBSERVED, https://fairfaxcryobank.com/become-a-donor).
+   - Two independent bank pages at ~$100 and one at $150 => realistic per-donation pay $100-150 (VERIFIED range). CCB's $200 average is the outlier and is per donation "that yields vials".
+2. Contract length / frequency. CONFIRMED.
+   - CCB: at least 1/week, up to 3/week, "nine to twelve months" (OBSERVED).
+   - Fairfax: "minimum six-month commitment", once or twice a week (OBSERVED).
+   - Seattle: 1-3/week; "abstain for a minimum of 48 hours prior to donating" (OBSERVED). The abstinence rule caps practical frequency at ~2-3/week.
+   - CCB: donations "only during regular business hours" (OBSERVED) - a real constraint for anyone with a 9-5 job.
+3. Acceptance rate. CONFIRMED low, and possibly lower than the team stated.
+   - Cryos study (11,700+ applicants, Denmark + US): "Less than four in 100" (OBSERVED, Sheffield, https://sheffield.ac.uk/news/less-four-100-men-accepted-be-sperm-donors); UPI gives "3.8%" (OBSERVED, upi.com 2023-01-10). VERIFIED.
+   - Neither page I fetched states the US-only figure; the team's "1.03% US" is UNVERIFIABLE (excerpt only).
+   - CCB brochure: "fewer than 1% of applicants become a donor" (THIRD-PARTY, search excerpt; PDF returned 404).
+   - 54.9% of the Cryos losses were self-withdrawals. For a committed applicant who already passes the online prescreen, acceptance is materially higher than 4%; I put it at 10-25% (ESTIMATED, subjective; no source).
+4. Time to first pay. CONTRADICTS the team's "3-8 weeks".
+   - CCB requirements page: qualification "takes about two to three months", "on average four appointments", and "the first specimen is not compensated" (OBSERVED, https://www.spermbank.com/how-it-works/sperm-donor-requirements).
+   - First routine pay is therefore ~60-100 days from application (ESTIMATED). Exception: SBC pays screening milestones.
+   - Quarantine: 21 CFR 1271.85(d) requires a new specimen and retest "at least 6 months after the date of donation" for anonymous donors (OBSERVED, https://www.law.cornell.edu/cfr/text/21/1271.85). Bank pages show pay per donation, not on release, so quarantine does not delay pay at CCB/Seattle/Fairfax; SBC withholds part until programme completion (OBSERVED). Anyone quitting early at SBC forfeits the withheld part.
+5. Height requirement 5'7"-5'9". UNVERIFIABLE: not on CCB's, Seattle's or Fairfax's pages I fetched (Seattle says height is collected only for matching).
+6. Education: CCB "some college"; Seattle "college degree or currently enrolled"; Fairfax lists high school diploma as sufficient (OBSERVED). So the education bar varies by bank - Fairfax is the least restrictive.
+
+### Geography (how many US metros pay)
+OBSERVED from the banks' own pages: CCB - Portland OR, Spokane, Los Angeles, Los Altos (SF Bay), Orange County, Cambridge (Boston), New York, Greensboro, Durham, Jacksonville. Fairfax - Austin, Washington DC/Fairfax VA, Philadelphia, Miami, Minneapolis/St Paul, Pasadena (LA), Houston. Seattle Sperm Bank - Seattle. SBC - San Diego, Orange County.
+Distinct metros: about 17 (Portland, Spokane, LA/OC, SF Bay, Boston, NYC, Greensboro, Raleigh-Durham, Jacksonville, Austin, DC, Philadelphia, Miami, Twin Cities, Houston, Seattle, San Diego). Others (Xytex, Cryos US, etc.) not checked - UNKNOWN. Outside these metros the lead is $0.
+
+### Time per visit
+Not published by any bank (UNKNOWN). On-site ~15-30 min plus travel 15-30 min each way => ~45-90 min door to door (ESTIMATED). At $100-150 that is ~$70-180/h before travel cost of ~$3-8/visit - the best $/h in this wave if accepted.
+
+### Stacking with plasma
+No federal or bank rule linking semen donation and plasmapheresis was found (UNVERIFIABLE as a negative; no conflict found on CCB, Seattle or Fairfax pages). Time: sperm 2/week (~2-3 h) + plasma 1/week (~1.5-2.5 h) = ~3.5-5 h. Sperm 2/week + plasma 2/week exceeds 5 h/week.
+
+### Tax
+Taxable income (same reasoning as plasma; Green v. Commissioner, THIRD-PARTY via RT3). Whether a bank issues a 1099-NEC (self-employment tax) or 1099-MISC is UNKNOWN; assume SE tax may apply and keep ~70-80%.
+
+### Legal and anonymity, in plain terms
+- Parentage: in states with Uniform-Parentage-Act-style statutes, a donor through a bank/clinic is not a legal parent and cannot be sued for support (THIRD-PARTY: UPA 2017 commentary; ABA attorney quoted that nine states say so expressly). The famous Kansas child-support case (Marotta) involved a private Craigslist donation outside a physician/bank, not a bank (THIRD-PARTY). Bank donation is legally low-risk; private donation is not and is out of scope.
+- Anonymity is no longer something a bank can deliver. Consumer DNA tests (23andMe, Ancestry) let donor-conceived people find donors through relatives even if the donor never tests; Seattle Sperm Bank's own executive was quoted "there's no such thing as anonymity" (THIRD-PARTY, Scientific American / STAT).
+- CCB's FAQ says identifying information (full name, date of birth, last-known address) is released "if a donor-conceived offspring (age 18 or older) should request it" (OBSERVED); its requirements page says nothing is released "without your written consent" (OBSERVED) - i.e. release happens under the consent the donor signs. Fairfax reportedly no longer offers anonymous donation (THIRD-PARTY, aggregator).
+- Colorado law: banks may not collect from donors who refuse identity disclosure to offspring at 18 (gametes collected from 2025-01-01), and out-of-state banks may not supply such gametes to Colorado recipients (OBSERVED, C.R.S. 25-57-105). So even a bank outside Colorado may require ID release.
+- Practical meaning: the owner should assume that genetic children (possibly dozens, across many families) can identify and contact them in 18+ years, and that this cannot be undone. This is a life decision, not a side income decision.
+
+### Economics (ESTIMATED, pre-tax, conditional on acceptance)
+- Conservative accepted case: 1/week x $100 = ~$430 - travel ~$20 = ~$410.
+- Base accepted: 1.5/week x $110 = ~$710 - $30 = ~$680; cap at ~$650.
+- Optimistic: 2.5/week x $130 = ~$1,400.
+- Duration: 6-12 months of donating, after 2-3 months of screening. Not permanent.
+- Unconditional on the owner, the most likely outcome is $0 (not male / not near a bank / not accepted).
+
+### Verdict: VALIDATE WITH A LOW-COST EXPERIMENT. Score 55.
+Score: demand 20/25 (payers publish rates and recruit), acquisition 7/25 (<4% of applicants accepted), net profit 13/15, hours 11/15, capital & risk 6/10 (no capital; irreversible personal consequences), time to revenue 1/5 (60-100 days), durability 1/5 (6-12 months).
+Experiment ($0, 20 min, then ~3 months): owner self-checks sex, age band, education vs the nearest bank's bar, a bank within 30 min, ability to visit in business hours, and acceptance of ID release. If all yes, one truthful application. Pass: cleared to donate within 100 days AND first compensated donation within 120 days. Kill: no bank within 30 min, any rejection, or not cleared by day 120. Never misstate anything; banks verify education, background and health.
+
+## 2. W3a-03 University, hospital and MRI healthy-volunteer studies
+
+### Re-verification
+- UAB: "$150 after completing the study visit" for a visit "lasting up to 4 hours" plus 2 weeks of sleep diaries; posted June 01, 2026 (OBSERVED, uab.edu). CONFIRMED. ~$25-30/h before travel; lower with the diary time.
+- ITHS Seattle healthy-volunteer board, re-fetched 2026-12-05: 16 studies; studies that are BOTH open to a generic healthy adult aged 25-45 AND state pay: ZERO (OBSERVED). The team's "3 with a dollar amount" is correct, but those three are a 25-minute $15 listening test, a $200 shoulder-surgery patient study and a $700+ pregnancy study. This CONTRADICTS the base case of "1-2 studies/month".
+- Johns Hopkins hub: search results list roughly 7-8 healthy-volunteer MRI announcements during 2025 (Jan, Feb, Apr, Jun, Sep, Oct x2, Dec), paying $30/h, $30/session, $130 total (THIRD-PARTY, search excerpts; hub.jhu.edu 403). Even in one of the largest research metros that is ~0.6 relevant postings/month, most with age bands (e.g. 18-45, 17-20 or 50+), each one-off.
+- NIH Clinical Center: no published rate (team OBSERVED; I did not re-fetch, cc.nih.gov 403 to the team).
+- University of Michigan's board is JavaScript-only; I did not probe its API (not documented for public use).
+- Do boards publish enough? No: most boards don't state pay in the listing, and generic-healthy-adult paid studies are a small minority.
+
+### Economics (ESTIMATED)
+In a large academic metro: ~0.3-0.6 eligible paid studies a month x $50-150 => ~$20-80/month pre-tax; travel/parking $5-15 per visit; ~$20-35/h including screening calls and travel. Outside an academic metro: $0.
+
+### Verdict: REJECT as a planned stream (opportunistic only). Score 40.
+Reason: re-fetched evidence shows study supply for one generic healthy adult is far below the team's 1-2/month (ITHS: zero eligible paid studies; JHU: ~0.6 postings/month), so the expected value is ~$20-80/month - immaterial to the $250 goal. It stacks with plasma (no blood draw) and costs nothing to register on ResearchMatch and the local board; take studies if offered, but do not plan on them.
+
+## 3. W3a-02 Red Cross and other paid research blood collections (plasma alternative only)
+
+### Re-verification
+- Red Cross Specialized Donor Program: "up to $350 per collection", ages 18-64, 110-500 lb (THIRD-PARTY: search excerpt of the official page; the page returned 403 to me too, not circumvented). "62 fixed site locations" is from a cell-and-gene-therapy FAQ about leukapheresis and may not equal SDP sites (THIRD-PARTY).
+- Fred Hutch: "up to $300 for Non-Mobilized donation and up to $800 for Mobilized donation"; no blood donation in the last 8 weeks; "there may be a long waiting period before you are contacted"; donations scheduled to research labs' needs (OBSERVED, fredhutch.org). CONFIRMED.
+- 21 CFR 630.15(a)(1)(i): Whole Blood no more than once in 8 weeks; 630.15(b)(6)(i): plasmapheresis deferral of 8 weeks after a unit of Whole Blood, except after 2 days if the device's extracorporeal volume is under 100 mL (OBSERVED, law.cornell.edu). CONFIRMED.
+
+### Economics
+Whole blood / buffy coat at ~$200 at most every 8 weeks => ~$100/month at the regulatory ceiling. Leukapheresis up to $350, frequency set by lab demand (UNKNOWN), and its effect on plasma eligibility is a centre medical-director decision (UNKNOWN). Realistic ~$0-150/month pre-tax (ESTIMATED), 0.3-0.5 h/week averaged.
+
+### Verdict: REJECT. Score 34.
+Reason: even as a plasma substitute it cannot reach $250 (8-week whole-blood rule caps it near $100/month; leukopak frequency is at the payer's discretion with "long" waits), the Red Cross pay page is not directly verifiable (403), and a whole-blood or buffy-coat collection forfeits ~8 weeks of plasma (~15 visits, ~$800 at RT3 rates). Only use: a one-off for an owner with no plasma centre in reach.
+
+## 4. W3b-05 Monthly lodger in a spare room
+
+### Re-verification
+1. SpareRoom Q1 2026 index. CONFIRMED (OBSERVED, https://www.spareroom.com/content/info-statistics/us-rental-index-q1-2026): "almost 63,000 room-offered ads", metros need 250+ ads. Asking rents, not achieved; whether bills are included is not stated. Range: San Antonio $736, Houston $809, Fort Worth $830 ... Boston $1,273, Bay Area $1,353, LA $1,339, Miami $1,341, New York $1,511; Chicago $1,037, Seattle $1,092, DC $1,122. Demand indicator: Chicago roommate demand +31% y/y, Miami +11% (OBSERVED). No seekers-per-room ratio is published.
+2. Furnished Finder fee $199/year per listing, no booking commission. CONFIRMED as THIRD-PARTY: support-page excerpt (official, page 403 to fetch) and Hostfully blog 2026-10-01 agree: $199/listing, $149 add-on unit, auto-renews; tenant screening (KeyCheck) $44.99 paid by applicant by default. Two independent secondary sources agree; still not directly OBSERVED.
+3. Tax. IRS Topic 415: rental income from a dwelling you also use is reported on Schedule E, expenses split between rental and personal use; fewer than 15 rental days => not reported (OBSERVED, irs.gov/taxtopics/tc415). The team MISSED depreciation recapture: depreciation "allowed or allowable" after May 6, 1997 on the rented portion cannot be excluded under the home-sale exclusion and is taxed as unrecaptured Section 1250 gain (up to 25%) on sale - even if the owner never claims it (THIRD-PARTY: IRS FAQ excerpts; current Pub 523 worked example not fetched). Practical effect: claim the depreciation (it lowers tax now) and expect to repay part of it at sale. No self-employment tax for a plain room rental without substantial services (team, IRS Topic 415 basis).
+
+### Landlord-tenant risk (the real downside)
+- Lodger law differs sharply by state:
+  - California: Civil Code 1946.5 lets an owner-occupant with a SINGLE lodger end the arrangement by written notice equal to the rental period (min. 7 days per the courts' self-help page) and then have police remove the lodger as a trespasser under Penal Code 602.3 (THIRD-PARTY: courts self-help and code excerpts; leginfo 403). It does not apply with two or more lodgers. Pending AB 474 (2025-26) would REPEAL 1946.5 - current status UNKNOWN.
+  - New York: RPAPL 768 makes it unlawful (Class A misdemeanor, $1,000-10,000 civil penalty per offence) to remove without a court order any occupant who has lawfully occupied a dwelling for 30 consecutive days or longer; NYC Admin Code 26-521 is parallel (THIRD-PARTY: NY AG and NY courts pages via excerpt). A monthly lodger in NY therefore requires a court proceeding (often a 10-day licensee proceeding under RPAPL 713, sometimes contested as a tenancy).
+  - Most other states: assume the lodger is a tenant who must be evicted through court (ESTIMATED; not checked state by state).
+- Eviction cost/time: $500-5,000+ direct, NY 2-6 months, CA 5-8 weeks, plus lost rent (THIRD-PARTY landlord-software sites; inconsistent; label ESTIMATED). The team's $500-5,000 range is plausible but the top is not a ceiling in NY.
+- Fair housing: owner-occupied shared housing is often exempt from parts of fair-housing law, but advertising rules can still apply; wording of the listing matters (THIRD-PARTY, not verified here).
+
+### Insurance
+- Standard HO-3 forms exclude property of roomers/boarders, and many insurers limit eligibility to an owner-occupant with no more than two roomers/boarders (THIRD-PARTY: Citizens Florida bulletin 2026-03-25; course texts). Some analyses say rental income above a threshold can fall within the "business" definition and its liability exclusion (THIRD-PARTY). Requirement: written confirmation or an endorsement from the insurer before listing; budget $10-30/month (team estimate, unverified). The lodger needs their own renter's policy.
+
+### Safety and screening
+Screening: ID verification, income (2.5-3x rent), prior-landlord reference, credit/eviction report paid by applicant, video call and in-person viewing, written lodger agreement with notice terms, security deposit within state limits, lock on the owner's own bedroom, no cash. Unscreened mid-term "travel professional" enquiries include known rental-scam patterns (overpayment, refund requests) - accept no overpayments. Residual risk (personal safety, theft, damage, conflict) cannot be screened to zero and lands on the owner's household.
+
+### Hours and vacancy
+Setup 10-15 h in month 1 (photos, listing, 10-20 enquiries, 3-5 viewings, checks, agreement) = ~3-4 h/week for 3-4 weeks. Steady state ~0.5 h/week. Each re-let 5-8 h; with mid-term (travel-nurse) tenants re-letting every 3 months, vacancy and hours rise (ESTIMATED 1-2 vacant months a year).
+
+### Economics (ESTIMATED, pre-tax)
+- Base: rent $800 x 11/12 = $733 - utilities $75 - insurance $20 - wear $25 - listing $17 = ~$595; minus a bad-tenant reserve ($3,000 event every ~5 years = $50) => ~$545.
+- Conservative: $650 x 10/12 = $542 - $150 - $80 reserve => ~$310.
+- Optimistic (NYC/Bay/LA/Miami/Boston): $1,250 x 11.5/12 - $170 - $50 => ~$975.
+- Cash before revenue: $0 if the room is furnished; $300-800 for bed/desk/lock if not; $199 if Furnished Finder is used.
+- Max loss: ~$5,000-8,000 (contested eviction + 3-6 months lost rent + damage) (ESTIMATED).
+
+### Verdict: VALIDATE WITH A LOW-COST EXPERIMENT. Score 64.
+Score: demand 19/25 (63k asking ads - asking, not achieved), acquisition 18/25, net 14/15, hours 11/15, capital & risk 3/10 (eviction, safety, insurance), time to revenue 3/5 (~30-45 days), durability 4/5.
+Conditional on: owning (or written landlord consent) a home with a spare bedroom, no HOA/lease bar, insurer written OK, and genuine willingness to live with a stranger. If any is false: $0.
+Experiment ($0, 1 h): (a) 10+ comparable SpareRoom/Furnished Finder/Craigslist rooms within 3 miles; pass if 5+ at >= $600 asking; (b) written insurer answer; (c) read state lodger/eviction rule (if NY or a tenant-protective city, price in a court eviction). Then list 21 days: pass >= 5 enquiries that pass an income/ID prescreen; kill < 2. Day 60 pass: signed agreement and first month + deposit received.
+
+## 5. W3b-01 Turo with the owner's own car
+
+### Re-verification
+1. Earnings plans. CONFIRMED (OBSERVED, help.turo.com "Earnings plans - In detail | US hosts", last updated 2026-11-05): 70% / $250, 80% / $1,500, 90% / $2,750 damage responsibility per claim; liability up to $750,000 (NY: state minimum; page also says "up to $300,000" for NY - internal inconsistency). Not reimbursed: exterior and interior wear and tear, mechanical failures, diminished value, loss of hosting income.
+   CONFLICT (THIRD-PARTY search excerpt): a March 2026 update shows 65/75/85% plans and "variable host share" in select US markets (Austin, Dallas, Las Vegas, Phoenix, Seattle) from 2026-03-31. The 2026-11-05 help page does not mention it. Host share may be lower than the team assumed in those markets - UNVERIFIABLE.
+2. Utilisation from the S-1/A. CONFIRMED (OBSERVED, sec.gov): 24,405k days and GBV $2,409.7M (2023); net revenue $879.7M; ~350,000 active listings ("at least one trip in the trailing 12-month period") and ~150,000 active hosts at 2024-09-30. My arithmetic: ~70 days per active listing per year (~5.8/month); (GBV - net revenue)/day = ~$62.7, an upper bound for host receipts per day because GBV includes taxes and reimbursements. The listing count includes fleet hosts ("professional hosts typically share 10 or more cars"). Turo's marketing claim of "15 days/month" and $874/month is not reproducible from its own filing (THIRD-PARTY).
+3. Insurer. CONFIRMED with nuance: Turo's car-sharing-regulations page (OBSERVED, updated 2026-05-04) lists only California, Oregon and Washington with "Your insurance company can't cancel or decline to renew your policy because you take part in car sharing"; New York Insurance Law 3460 has a similar ban (THIRD-PARTY, nysenate.gov excerpt). Elsewhere personal insurers can and do non-renew; Maine and Pennsylvania statutes expressly preserve the insurer's right to cancel/non-renew (THIRD-PARTY excerpts).
+4. Lender/lease: no protection; Turo's S-1 risk factor names hosts listing in violation of lease/financing (team OBSERVED; I did not reach that part of the 399k-character filing - UNVERIFIABLE by me).
+
+### Economics (ESTIMATED, pre-tax, one personal car, 80% plan)
+Base: 6 booked days x $55 = $330 - 420 mi x $0.36 (depreciation + maintenance) $151 - cleaning $20 - claims reserve $30 = ~$130. On the 70% plan the team recommends for the test: ~$90. Conservative: 3 days and one $1,500 claim per 18 months => ~$0-20. Optimistic: 12 days at $60 => ~$330. A daily driver can only be listed on idle days, so the S-1 average (which includes always-available fleet cars) overstates it. Owner time 0.5-1.5 h/week plus not having the car on booked days. Effective ~$25-60/h.
+
+### Verdict: REJECT. Score 36.
+Reason: base net ~$90-130/month pre-tax cannot reach $250 with one car, yet it carries $250-2,750 per-claim exposure, unreimbursed wear and diminished value, insurer non-renewal risk outside CA/OR/WA/NY, lender/lease breach risk, and loss of the owner's car on booked days.
+Carve-out (would move it to PROMISING): an already-owned, paid-off, otherwise idle second car in CA/OR/WA/NY with remote unlock. Even then, first price selling the car: removing its insurance, registration and depreciation may beat its Turo net.
+
+## 6. W3b-03 Monthly parking-spot rental
+
+### Re-verification
+1. SpotHero independent sellers. CONFIRMED with a NEW CATCH (OBSERVED, https://spothero.com/sell-parking/independent-sellers-faq): sellers fill a form; account management, pricing and contracts are handled by a third party, "Your Spot Rented"; "All pricing is managed by Your Spot Rented according to the current market" - the owner does not set the price; "Payment arrangements vary". Fees are not published; third-party figures are 15% + $0.99 per monthly transaction (Policygenius, undated) and 35% (2020 SpotHero seller FAQ) - UNVERIFIABLE. Pausing requires a blackout requested a month in advance (THIRD-PARTY excerpt).
+2. City prices. CONFIRMED for Chicago: "about $190", cheapest $135 at a downtown garage (OBSERVED, spothero.com/city/monthly/chicago-parking). These are commercial garages; residential prices and demand are UNKNOWN. robots.txt permits city pages (checked).
+3. Neighbor 4.9% + $0.30 (RT3 OBSERVED).
+
+### Economics (ESTIMATED, pre-tax)
+Dense core with a renter: $100-200 - 5-35% fees = ~$70-190. Suburb: ~$0. ~0.1 h/week. Liability: renter's vehicle on the owner's property; Neighbor guarantee is not insurance (RT3).
+
+### Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. Score 40.
+Reason: near-zero hours and cost, but it only exists in dense parking-scarce cores, residential demand at the owner's address is unobserved, and on SpotHero the owner cannot set price and the fee is unpublished. Even when it works it adds ~$70-190, never $250 alone.
+Check ($0, 15 min): own off-street spot not needed by the household; lease/HOA allow; 3+ comparable spots >= $100/month within 0.5 mile on Neighbor/Craigslist; written fee from Your Spot Rented before listing. Kill: no enquiry within 60 days.
+
+## 7. What stacks with plasma within 5 h/week (RT3: plasma 2x/week ~3-4.5 h; 1x/week ~1.5-2.5 h)
+
+| Combination | Hours/week | Pre-tax/month (base) | Fits? |
+|---|---|---|---|
+| Plasma 2x + lodger (steady state) | ~3.5-5 | ~$370 + ~$545 | Yes after the setup month (setup adds ~3-4 h/week for 3-4 weeks; drop plasma to 1x that month) |
+| Plasma 1x + sperm 2x | ~3.5-5 | ~$170 + ~$650 | Yes; no regulatory conflict found; sperm requires business-hours visits |
+| Plasma 2x + sperm 2x | ~5.5-7.5 | - | No, exceeds 5 h |
+| Plasma (any) + parking spot | +0.1 | +$70-190 if rented | Yes |
+| Plasma + university/MRI studies | +0.3-1 averaged | +$20-80 | Yes on average, but a 3-4 h study visit in a 2x-plasma week breaks 5 h |
+| Plasma 2x + Turo | ~4-6 | +$90-130 | Marginal, and REJECTED anyway |
+| Plasma + research whole blood/buffy coat | - | negative | NO: 8-week plasma deferral (21 CFR 630.15(b)(6)(i)) |
+
+## 8. Sources blocked or not used (none circumvented)
+- redcrossblood.org SDP page: 403. leginfo.legislature.ca.gov: 403. law.justia.com (CA 1946.5): 403. nysenate RPP/768: not found (law is RPAPL 768; read via NY AG/courts excerpts).
+- seattlespermbank.com/become-a-sperm-donor/, xytex.com/become-a-donor/, fairfaxcryobank.com/sperm-donor: 404 (other official pages used).
+- cryobank.com DonorPyramid.pdf: 404 (excerpt only).
+- med.stanford.edu participant page: redirects to a Stanford SharePoint login - not followed.
+- umhealthresearch.org: JavaScript-only; its API was not probed.
+- turo.com/search: disallowed in robots.txt - not fetched. turo.com marketing pages: excerpts only.
+- Search/fetch budget used: ~38 calls.
