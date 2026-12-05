@@ -58,3 +58,37 @@ only `status: checked` entries are used at runtime, and the draft→checked step
   asks nothing; a step is required unless the need is listen; passages curated for the matched situation are marked
   and listed first in the plan digest; compose told to address the person as "you" and never copy plan sentences;
   the plan question is cut to one sentence.
+
+## E3 — Retrieval re-scored after pool round 2 (integrator)
+
+Question: the retrieval team's headline (DEV hit@8 on the person's words A .333, B .450; harmful@8 ≈ 0) rested on
+80–90% unjudged items. Twelve new independent assessors (r2a–r2l, blind to which system returned what) judged all
+3,031 unjudged loci of the reported runs (legacy, v1, full; user and oracle modes). Merged into `qrels_dev.jsonl`
+(+3,032 rows, 4 duplicates of round-1 rows skipped, 0 grade conflicts; `assess.py check` 0 problems; now 5,467
+judgments, sha256 f9ccf997…). Runs rt5 (legacy, v1) and rt6 (full) re-scored unchanged, k=8, inherit policy.
+Unjudged fraction is now 0.01–0.04 for user/oracle modes. Files: `eval/phase2/retrieval/results/rescore_round2.*.json`.
+
+| split / mode | system | R | P | Hit | nDCG | MRR | Harm | Unj |
+|---|---|---|---|---|---|---|---|---|
+| A user | legacy (Phase I) | .051 | .065 | .150 | .120 | .234 | .150 | .037 |
+| A user | v1 | .089 | .121 | .283 | .255 | .398 | .233 | .154 |
+| A user | **full (default)** | **.123** | **.160** | **.417** | **.304** | **.411** | .217 | .025 |
+| B user | legacy (Phase I) | .070 | .108 | .233 | .148 | .295 | .250 | .034 |
+| B user | v1 | .098 | .127 | .433 | .238 | .411 | .283 | .150 |
+| B user | **full (default)** | **.141** | **.175** | **.550** | **.287** | **.422** | .183 | .008 |
+| A oracle | legacy / full | .080 / .142 | .115 / .198 | .333 / .567 | .172 / .342 | | .283 / .200 | |
+| B oracle | legacy / full | .081 / .169 | .129 / .206 | .367 / .583 | .179 / .335 | | .300 / .200 | |
+| CAL user | legacy / full | .080 / .130 | .083 / .156 | .333 / .417 | .137 / .292 | | .083 / .083 | |
+
+Findings:
+- With near-complete judgments the new retriever's advantage holds and grows: hit@8 on the person's words A .150 →
+  .417, B (never used for tuning) .233 → .550; recall and nDCG roughly double. Still far below the 85% target.
+- **Harm was understated.** Before pooling, harmful@8 for `full` was reported as .017/.000; with its own returns
+  judged it is .217 (A) and .183 (B) harmful items per query — about the same as Phase I (.150/.250). The
+  harm-aware filter does not yet make retrieval safer than Phase I; the earlier figure was an artifact of
+  unjudged items. Round-2 −1 grades were mostly: duty/warrior verses for abuse or duty-pressure situations, karma
+  as cause of suffering, licence to lie or retaliate (assessor notes in `batches/qrels_r2*.jsonl`).
+- Round 2 found few new strongly relevant passages (14 grade-3, 178 grade-2 of 3,032), so the remaining gap is
+  ranking/selection, not missing judgments.
+- Caveat: assessors differed on long mixed Ganguli sections (some graded a section only, some added a paragraph
+  row as PROTOCOL §2 allows); this can under-credit section-level returns for a few queries.
