@@ -251,7 +251,7 @@ def test_fusion_merges_one_verse_found_by_two_routes_and_demotes_harm(lib, monke
 def test_per_work_cap_and_section_cap(lib):
     from ananta.search.guide_retrieval import GuideRetriever, Item, RetrievalConfig
     gr = GuideRetriever.__new__(GuideRetriever)
-    gr.cfg = RetrievalConfig()
+    gr.cfg = RetrievalConfig(per_work={"bhagavad-gita": 3})
     pool = [Item(pids=[f"bhagavad-gita.en.besant:2.{i}"], work_id="bhagavad-gita", score=1 - i / 100,
                  atoms={("bhagavad-gita", f"2.{i}")}) for i in range(1, 6)]
     pool += [Item(pids=["mahabharata.en.ganguli:12.110.p1"], work_id="mahabharata", score=0.5,
