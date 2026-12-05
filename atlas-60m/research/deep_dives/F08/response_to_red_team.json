@@ -1,0 +1,148 @@
+{
+ "id": "F08",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT #1 Commoditisation: credentialing is free or $99–149, and billing is squeezed by DIY at $1.79/claim and offshore at 2.5–3%",
+   "position": "accept",
+   "evidence": "I already found the same facts (SimplePractice $149/app and $1.79/claim; MedSole 2.99% and others at 2.49–2.69%; Grow free in 5–7 days). One nuance: the $320 vs $1,100 comparison sets software fees against a service. With DIY the practice still does the claim, denial and statement work itself, and an in-house clerk costs about $69.7k/yr loaded (C). So DIY is the real competitor for solo practices collecting under ~$8–10k/month, not for 3+ clinician groups. Conclusion: drop solos as billing targets, set a $400 monthly minimum, and treat credentialing only as a lead magnet, not a profit line.",
+   "source_ids": [
+    "F08-S009",
+    "F08-S011",
+    "F08-S013",
+    "F08-S016"
+   ],
+   "proposed_value_if_any": "Billing ICP limited to practices collecting at least $15k/month; credentialing $149/app (break-even) or bundled free with a 12-month billing agreement"
+  },
+  {
+   "criticism_or_correction": "Correction: recurring revenue $1,100 → blended $950/month; onboarding $700 → $400",
+   "position": "accept",
+   "evidence": "There is no observed Illinois signed-fee data to defend 6% on ~$18k. Offshore floors and DIY pressure the blended fee. $400 of onboarding fits $149/app with frequent bundling.",
+   "source_ids": [
+    "F08-S011",
+    "F08-S009"
+   ],
+   "proposed_value_if_any": "recurring 950 (p 650, o 1,300); one_time 400"
+  },
+  {
+   "criticism_or_correction": "Correction/harmonisation: founder selling capped at 0.25 FTE (y1) and 0.30 FTE (later) while premed; founder delivery time charged at market wage; fractional delivery staff",
+   "position": "accept",
+   "evidence": "15 h/week, split between selling and delivery, is about 0.2–0.3 selling FTE. My 0.6 in y2+ assumed he leaves the premed track, which the base case should not assume. Charging his delivery hours at market wage is the honest owner-earnings view required by the brief (rule 6). Fractional staff removes the lumpiness artefact.",
+   "source_ids": [],
+   "proposed_value_if_any": "founder_eff_y1 0.25, founder_eff_y2p 0.30 (student case); 0.8 only in an explicit full-time scenario"
+  },
+  {
+   "criticism_or_correction": "RT #2 Close rate, churn and switching cost are unbenchmarked, and the base hires sellers in year 3 whatever the results",
+   "position": "accept",
+   "evidence": "I found no public benchmark, and said so (E/U). In my re-run of the corrected inputs with integer staff, the scripted seller hires drive the year-3 loss: corrected base y3 SDE ≈ −$40k with the analyst hire schedule, but +$21.5k y3 / +$15k y5 / +$58k y10 (plateau ~19 clients) when no sellers are hired while premed. Seller hires must be gated on evidence. Even then, as a student business this is a ~$15–25k/yr side income, not a capital engine.",
+   "source_ids": [],
+   "proposed_value_if_any": "reps_y* = 0 until measured ≥1 billing close per founder selling-FTE-month for 6 months, churn ≤2%/month, and the founder full-time"
+  },
+  {
+   "criticism_or_correction": "RT #3 Medicaid 42 CFR 447.10(f) omitted",
+   "position": "partially accept",
+   "evidence": "The omission is real and I accept it: 447.10(f) bars any percentage fee for a business agent that 'receives payments in the name of the provider'. But the business model already specified that all payer and patient money flows directly into the practice's own account and that we never receive payments. That is the structure under which 447.10(f), 424.73/424.80 and 22.2(d) are all satisfied. The fix is to name 447.10 explicitly in the contract and to forbid any lockbox or account controlled by us. Whether 447.10 also governs Illinois Medicaid MCO payments is unverified (U). I treat it as applying (conservative). The RT also notes the Social Work Act carve-out; I confirm it (225 ILCS 20/19(1)(l) excludes bona fide independent-contractor arrangements), which lowers the non-physician fee-splitting risk I flagged.",
+   "source_ids": [
+    "F08-S046",
+    "F08-S007",
+    "F08-S008",
+    "F08-S003",
+    "F08-S048"
+   ],
+   "proposed_value_if_any": "Contract clause: payments from Medicare, Medicaid (FFS and MCO) and all other payers deposit only to a practice-named account under practice sole control; billing company never has signatory, sweep or lockbox rights; fee computed from practice-provided deposit reports"
+  },
+  {
+   "criticism_or_correction": "RT #4 HIPAA penalties understated; healthcare insurance costs more than all-industry medians",
+   "position": "accept",
+   "evidence": "Confirmed in 45 CFR 102.3 (2024 adjustment): $145 minimum to $73,011 maximum per violation and a $2,190,294 calendar-year cap. I cited the unadjusted 160.404 figures. The insurance medians are all-industry (C) and I flagged them as likely low. I could not get healthcare-BA quotes without submitting forms, which I am not allowed to do. Proposed budgeting: ~$3,500–5,000/yr for cyber + E&O (E), plus MFA, full-disk encryption and a written risk analysis before the first BAA.",
+   "source_ids": [
+    "F08-S047",
+    "F08-S025",
+    "F08-S029",
+    "F08-S030"
+   ],
+   "proposed_value_if_any": "fixed_opex_month_y1 base 550 (from 420)"
+  },
+  {
+   "criticism_or_correction": "RT #5 Model mechanics: pessimistic −$742k is an artefact; optimistic 59% SDE margin is unrealistic",
+   "position": "accept",
+   "evidence": "CareCloud, a scaled offshore-staffed RCM, earned adjusted EBITDA of $27.5M on $120.5M revenue in FY2025 (22.9%, A). An optimistic SDE margin of ~59% is not credible. Cap optimistic at ~30–35% before founder wage. The pessimistic path is a kill path; I should have stopped it rather than let fixed opex compound.",
+   "source_ids": [
+    "F08-S050"
+   ],
+   "proposed_value_if_any": "optimistic customers_per_delivery_staff 10 and recurring 1,300; fixed_opex_growth p 0.10; pessimistic terminates at the day-90 kill gate"
+  },
+  {
+   "criticism_or_correction": "RT #6 Founder fit is mostly a story",
+   "position": "partially accept",
+   "evidence": "Agreed that premed knowledge adds little to enrollment and AR work, and that the premed track is a time constraint. The real (small) advantages are data scripting (the NPPES pipeline I built works) and comfort with clinicians. Neither is a moat.",
+   "source_ids": [
+    "F08-S001"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "RT validation-test critique: the credentialing gate tests the hook, not the business; n=2 signatures is weak; add a billing kill trigger",
+   "position": "accept",
+   "evidence": "Right. Revised gates — CONTINUE: ≥3 signed billing agreements at ≥5% or ≥$400/month minimum, of which ≥1 is live ≥30 days with claims submitted, measured founder hours ≤8 per client-month, and realised fee ≥$350 in month 1. KILL: <2 signed billing agreements after ≥8 completed reviews, or >40% of qualified billing prospects saying DIY/EHR billing or offshore ≤3% is good enough. Credentialing sales become a secondary metric.",
+   "source_ids": [],
+   "proposed_value_if_any": "See revised gates"
+  },
+  {
+   "criticism_or_correction": "RT suggestion: refocus on complex-billing specialties (PT/OT/SLP, chiropractic, multi-provider groups)",
+   "position": "partially accept",
+   "evidence": "Directionally right, but these are not new-NPI leads: Nov 2026 Illinois new org NPIs were only 16 in 4 weeks for PT/OT/SLP/chiro combined, against 79 behavioral. Champaign County has just 21 PT/OT/SLP and 22 chiropractic employer establishments, Illinois 2,509 and 1,749. So the refocus changes the channel to established-practice outreach (denial reviews, in-person visits along I-74/I-55). That is slower and runs against WebPT RCM and EHR-bundled services. Chiropractors fall directly under 22.2(d), and Medicare chiro/therapy rules add complexity that supports a higher fee. I keep multi-clinician behavioral groups (≥3 clinicians) in scope and drop solos. The complexity premium (no published IL data) is U.",
+   "source_ids": [
+    "F08-S001",
+    "F08-S002",
+    "F08-S032",
+    "F08-S003"
+   ],
+   "proposed_value_if_any": "ICP-B (PT/OT/SLP/chiro, 3–15 staff) becomes primary; recurring 1,200 for that segment (E), close rate 1.0/FTE-month (E)"
+  },
+  {
+   "criticism_or_correction": "RT suggestion: grow by buying billing books on earn-out",
+   "position": "accept",
+   "evidence": "The audited RevNu comp supports it: payments of 20% of acquired-client revenue for 42 months, fair value $565k vs ~$882k revenue in 9 months, ≈0.4–0.5x annual revenue. There are 1,703 Illinois establishments in NAICS 541219 (includes billing firms), a fragmented supply. Caveat: a 19-year-old student is not a credible acquirer to retiring billers until he runs ≥15 clients cleanly. Acquisitions are a phase-2 lever where uncle capital could accelerate, not a phase-1 plan.",
+   "source_ids": [
+    "F08-S019",
+    "F08-S002"
+   ],
+   "proposed_value_if_any": "First acquisition gated on ≥15 own clients, ≤2% monthly churn and a documented onboarding playbook"
+  },
+  {
+   "criticism_or_correction": "RT 'unable to verify': RevNu acquisition note in CareCloud 10-K not reached",
+   "position": "reject",
+   "evidence": "I reached it: CareCloud FY2025 10-K (filed 2026-03-12) note on the RevNu acquisition (2025-04-01) states quarterly payments of 20% of revenue from acquired clients for 42 months, contingent consideration ~$565,000, and ~$882,000 revenue from acquired clients in 2025.",
+   "source_ids": [
+    "F08-S019"
+   ],
+   "proposed_value_if_any": null
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "What share of the 117 new target orgs per month already use Grow/Headway/Alma/Rula or self-bill in an EHR?",
+   "answer": "Unknown (U); NPPES does not record platform use. Proxy argument (E): those platforms credential clinicians under the platform's group contract, which needs only the clinician's Type-1 NPI. Creating a Type-2 organisation NPI signals intent to bill under the practice's own name and TIN, so new org NPIs are probably enriched for 'own contracts' practices. But many will self-bill in SimplePractice/TherapyNotes. The $1k test must measure this directly; the kill trigger is >40%."
+  },
+  {
+   "question": "What fee have real small PT/OT/SLP practices in Illinois signed recently?",
+   "answer": "Not found. No public Illinois contract data; vendor pages give only ranges (4–10%; TheraThink 6.5–8% of allowed; WebPT quote-only). Treat as U until the validation test collects real quotes from prospects' current vendors."
+  },
+  {
+   "question": "Is the Medicaid 447.10(f) structure built into the contract?",
+   "answer": "It is now. The original model already routed all money to practice-controlled accounts but did not cite 447.10. Revised clause: deposits only to a practice-named account under sole practice control; no lockbox, sweep or signatory rights for us; fee computed on practice-provided deposit reports; applies to Medicaid FFS and MCO payments (conservative, as MCO applicability is U); counsel review before the first billing contract."
+  },
+  {
+   "question": "Realistic number of claims per biller once denials, appeals, statements and calls are included?",
+   "answer": "No public benchmark found. My 1,500–2,000 claims/month was E and probably high. I now use ~1,000–1,400 claims/month, i.e. ~6–8 small practices of ~180 claims each per biller (base 8). In my integer-staff re-run this lowers corrected y10 SDE from ~$278k to ~$110k under the scripted hire plan."
+  },
+  {
+   "question": "Was the Medical Practice Act's repeal/sunset date extended?",
+   "answer": "Unresolved. FindLaw's mirror of 5 ILCS 80/4.37 lists 'The Medical Practice Act of 1987' among Acts repealed on January 1, 2027. ilga.gov returned 503 throughout, so I could not check whether the 2025–26 General Assembly extended it. Illinois has historically extended this Act, but that is E. If it lapsed, both the 22.2 fee-splitting ban and its 22.2(d) billing safe harbour would lapse with it, and physician/chiropractor licensing would be in flux. Must be checked on ilga.gov before signing contracts."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "About −$7k (accepting the harmonised table: student founder, scripted hires). If seller hiring is gated on evidence (none while premed), about +$5k to +$20k a year in y3 with a plateau near ~20 clients (E, my integer-staff re-run: +$21.5k before charging founder delivery at market wage). Full-time-from-y2 case: ~$43k (harmonised table).",
+ "revised_verdict": "Weakened further vs my original report. As a part-time premed business it is a ~$10–20k/yr side income with real HIPAA/contract liability, not a capital engine. It becomes interesting only if (a) the founder commits full-time, (b) he refocuses on complex-billing PT/OT/SLP/chiropractic and ≥3-clinician groups at ≥$1,200/month, and (c) after ≥15 clean clients he buys retiring billers' books on earn-outs (~0.4–0.5x revenue). Recommend: PARK as a primary vehicle. Run the revised $1k test only if the founder is willing to commit full-time within 12–18 months.",
+ "what_would_change_your_mind": "Upward: within 90 days, ≥3 signed billing agreements at ≥$400/month with ≥1 live client at ≤8 founder hours per month; <25% of qualified prospects choosing DIY/offshore/free platforms; prospects' current vendor quotes at ≥6% for PT/chiro; and confirmation on ilga.gov that the Medical Practice Act was extended. Downward (kill): <2 signed billing agreements after 8 completed reviews, >40% DIY/offshore-satisfied, or counsel advising that percentage billing for Medicaid MCO payments is impermissible even with practice-controlled deposits."
+}

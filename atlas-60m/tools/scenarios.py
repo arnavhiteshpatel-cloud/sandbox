@@ -43,6 +43,16 @@ def corrected(spec, corr, fid):
                 s["params"][k]["b"] = cap
                 s["params"][k]["source"] = f"Coordinator harmonisation: base capped at {cap} FTE selling while premed (was {b})"
                 applied.append(k + "(cap)")
+    # harmonisation 4: fixed overhead growth capped at 15%/yr in every scenario. Uncapped compounding (30-70%/yr for 10
+    # years, i.e. 10-100x) charged overhead unrelated to business size (F04 analyst response; model-limitation note).
+    fg = s["params"].get("fixed_opex_growth_per_year")
+    if isinstance(fg, dict):
+        for sc in ("p", "b", "o"):
+            if isinstance(fg.get(sc), (int, float)) and fg[sc] > 0.15:
+                fg[sc] = 0.15
+                if "fixed_opex_growth_per_year(cap)" not in applied:
+                    applied.append("fixed_opex_growth_per_year(cap)")
+        fg["source"] = str(fg.get("source", "")) + " | coordinator harmonisation: capped at 0.15/yr"
     s["name"] = s.get("name", "") + " [red-team corrected + harmonised]"
     return s, applied
 

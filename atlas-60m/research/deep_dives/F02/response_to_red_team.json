@@ -1,0 +1,127 @@
+{
+ "id": "F02",
+ "overall": "accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT3 #1 Acquisition arithmetic: once the owner's labour is replaced, a micro route does not cover SBA debt service.",
+   "position": "accept",
+   "evidence": "I re-ran the arithmetic with verified inputs. Prime is 7.00% (FRED), and the SBA cap for $50k-250k loans is prime+6.0%, i.e. 13%, over 10 years. Take a $300k-revenue route with $75k SDE: after a $50k replacement wage it has about $25k of EBITDA. Bought at 2.0x SDE ($150k) it gives DSCR 0.93 with no equity and 1.03 with 10% equity. It only reaches about 1.25-1.4 at 1.5x SDE. For loans over $350k the cap is prime+3% (10%). A $1M-revenue firm with $200-250k SDE bought at 3x SDE gives DSCR about 1.75-1.9 by my numbers (RT3 got 1.29; the gap comes from the SDE assumption). The same firm at 1.4x revenue gives about 0.75-1.0. So the direction is right: micro routes are mostly the owner's job, and they only pencil at about 1.5x SDE or below, or with standby seller notes. Small-route multiples are still unverified.",
+   "source_ids": [
+    "F02-S044",
+    "F02-S045",
+    "F02-S031"
+   ],
+   "proposed_value_if_any": "Treat micro-route acquisitions (<$500k revenue) as financeable only at <=~1.6x SDE or with seller financing. The platform thesis needs $1M+ revenue targets, i.e. ~$600k-1M of capital plus a general manager."
+  },
+  {
+   "criticism_or_correction": "RT3 #2 Consolidator competition for sellers.",
+   "position": "accept",
+   "evidence": "The evidence is stronger than RT3 knew. In my original parse I missed that the OSFM report lists 'MES SERVICE COMPANY, LLC DBA FESSI-ILLINI FIRE' with a new licence issued 08/27/2025. Its address is the same as Illini Fire Equipment (2801 N Lincoln Ave, Urbana), the same technician appears under both firms, and it has 9 licensed employees and a Mattoon branch. The largest Champaign-Urbana extinguisher firm therefore appears to have been absorbed into a multi-location operator in 2025 (that is an inference from the licence pattern, not a published deal). Add Pye-Barker's 22 deals in H1 2026 and APi's 14 deals in 2025. Consolidators are already buying in this exact market.",
+   "source_ids": [
+    "F02-S043",
+    "F02-S046",
+    "F02-S028",
+    "F02-S030"
+   ],
+   "proposed_value_if_any": "Lower the probability that a local route is available to an individual buyer at <=2x SDE; it is unknown, but below my implicit assumption."
+  },
+  {
+   "criticism_or_correction": "RT3 #3 The base per-site revenue silently included a $25-40 trip charge that the main regional competitor does not levy; correct to $12/site/month.",
+   "position": "accept",
+   "evidence": "Fair. My own offer priced 3+ unit sites at $0 trip charge, yet the base revenue of $15/month assumed a trip fee. D I Fire advertises 'No hidden fees (trip charges)'. A bottom-up per-site figure with no trip charge: 5 units x $12 = $60; 6-year maintenance ~0.7 units x $35 = ~$25; hydro and replacement ~$20; recharges and other ~$20-40. That totals ~$125-145 a year, about $11-12 a month. Private Illinois prices are still unverified (U).",
+   "source_ids": [
+    "F02-S022",
+    "F02-S034"
+   ],
+   "proposed_value_if_any": "recurring_rev_per_cust_month base = 12 (p 9, o 20)"
+  },
+  {
+   "criticism_or_correction": "RT3 #4 Reaching $5-8M EBITDA needs sprinkler and alarm capability and head-on competition with APi, Pye-Barker and Cintas.",
+   "position": "accept",
+   "evidence": "Sprinkler inspectors must be 21+ and the contractor licence is $3,000; alarm contractors need prior experience and $1M GL. These are A-grade rule texts. An extinguisher-only platform would need roughly $35-50M of revenue for that EBITDA.",
+   "source_ids": [
+    "F02-S036",
+    "F02-S037"
+   ],
+   "proposed_value_if_any": "Wealth-potential ceiling for this path, before age ~25: <=$0.5M EBITDA."
+  },
+  {
+   "criticism_or_correction": "RT3 #5 Acquirable supply is mostly buying an owner's job.",
+   "position": "accept",
+   "evidence": "Recounted from the OSFM list: 41 firms have downstate ZIPs (61xxx-62xxx). Only 17 have 3 or more licensed employees, and several of those are large or already consolidated (Getz 16, Tri-State 18, Fire Safety Inc 15, MES/FESSI-Illini 9, Cintas Carbondale 5, F.E. Moran Champaign 6). There are perhaps 8-10 independent 3-5-technician downstate firms. I also understated local competition: Champaign/Urbana/Paxton-addressed firms hold about 28 employee licences, not about 13.",
+   "source_ids": [
+    "F02-S043"
+   ],
+   "proposed_value_if_any": "About 8-10 realistic downstate acquisition targets with 3-5 technicians; principals' ages unknown."
+  },
+  {
+   "criticism_or_correction": "RT3 #6 Premed conflict: daytime field service plus 0.3-0.5 FTE produces only a wage.",
+   "position": "accept",
+   "evidence": "My own model already showed this. NFPA work happens during business hours, which clash with lab and clinical schedules.",
+   "source_ids": [],
+   "proposed_value_if_any": "Organic case depends on an explicit full-time decision."
+  },
+  {
+   "criticism_or_correction": "Correction: base selling time capped at 0.25 FTE in year 1 and 0.30 FTE thereafter while premed.",
+   "position": "accept",
+   "evidence": "My 0.5 FTE from year 2 was generous for a premed student with 15 h/week, half of it on delivery.",
+   "source_ids": [],
+   "proposed_value_if_any": "founder_eff_y1 b 0.25; founder_eff_y2p b 0.30"
+  },
+  {
+   "criticism_or_correction": "Correction: fractional delivery staff.",
+   "position": "partially accept",
+   "evidence": "As a smoothing approximation it is reasonable, since part-time licensed technicians and summer help exist. In practice the first hire is lumpy: a van, insurance and workers' comp are not fractional. The fractional model somewhat understates the first-hire cash cliff.",
+   "source_ids": [],
+   "proposed_value_if_any": "Keep fractional for comparability; note that a whole-unit hiring cliff makes reality slightly worse."
+  },
+  {
+   "criticism_or_correction": "Correction: charge founder delivery time at market wage.",
+   "position": "accept",
+   "evidence": "This is the honest economic view. Champaign-Urbana maintenance and repair wages average $26.48-30.18/h (BLS). Unpaid founder field hours are a wage, not enterprise profit.",
+   "source_ids": [
+    "F02-S019"
+   ],
+   "proposed_value_if_any": "EBITDA after wage is negative through year 10 in the corrected base."
+  },
+  {
+   "criticism_or_correction": "Validation-test critique: conditional agreements are free to sign and will overstate conversion. Add a deposit or dated purchase order, plus owner conversations to test the acquisition thesis.",
+   "position": "accept",
+   "evidence": "Agreed. Pre-licence money is legally sensitive: 41 IAC 251.220(a) bars advertising or assuming to act as a distributor. I would use (a) a dated purchase order naming a service month, effective on licence issuance, with a cancellation fee only after the first visit, and (b) a refundable deposit only if OSFM confirms that is permitted (U). The single most valuable deliverable is still 30+ real invoices. Add 3 conversations with downstate 1-3-technician owners about price and terms, which is an outreach action for the founder later, not for this research.",
+   "source_ids": [
+    "F02-S002"
+   ],
+   "proposed_value_if_any": "Continue threshold becomes >=15 dated POs (not free intents) from <=150 doors plus a median invoice >=$11/unit."
+  },
+  {
+   "criticism_or_correction": "Self-correction found during the response: the original report undercounted local licensed competitors and called Illini Fire Equipment an independent incumbent and possible partner.",
+   "position": "accept",
+   "evidence": "See F02-S043. Illini's licence pattern indicates it was absorbed by MES Service Co. LLC dba FESSI-Illini Fire in Aug 2025, and F.E. Moran has a 6-technician Champaign licence.",
+   "source_ids": [
+    "F02-S043"
+   ],
+   "proposed_value_if_any": "Local competitive density about 2x what I reported."
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "What do real Champaign invoices show per unit and per site?",
+   "answer": "Unknown (U). No public page in Illinois discloses private per-unit prices, and collecting invoices requires the founder's in-person discovery, which this read-only phase forbids. Best bottom-up estimate without a trip charge is $10-14 per unit and $125-145 per small site per year (E). Federal awards imply $45-112 per unit per year, but those include monthly checks (A/E)."
+  },
+  {
+   "question": "What do downstate 1-3-technician firms earn after paying the owner a market technician wage?",
+   "answer": "No public financials exist (private firms; business-for-sale sites blocked). Estimate (E): one technician generates about $150-250k revenue. A 2-technician firm with an owner-technician runs roughly $300-450k revenue and $70-110k SDE. After a $50-55k replacement wage (BLS Champaign-Urbana $26.48-30.18/h), EBITDA is about $20-60k. That is consistent with RT3's $25k case."
+  },
+  {
+   "question": "What is a realistic insurance quote ($1M GL + workers' comp) for a 19-year-old sole operator?",
+   "answer": "Unknown (U). I found no public rate data (insurer cost pages blocked or missing), and getting quotes is outreach. Range kept at $3-8k a year (E). It remains a kill criterion above $8k. It is also unverified whether a no-employee sole proprietor can satisfy OSFM's workers' comp evidence requirement without buying a policy."
+  },
+  {
+   "question": "Is there any evidence of Pye-Barker or APi paying <=3x SDE for micro routes, i.e. room for an SBA buyer?",
+   "answer": "No. Deal prices are private. APi's 2025 average was about $16.6M per acquisition (14 deals, $233M), well above micro routes, which suggests APi is not competing for $300k firms. Pye-Barker does buy very small, young firms (St. John's, founded 2016; AAA Fire Extinguisher Co.) at undisclosed prices. The likely MES absorption of Illini Fire shows multi-location operators are buying in Champaign-Urbana itself. There is no evidence for or against an individual buyer getting <=2x SDE."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "About -$6k (corrected student base: -$5,966 in year 3, -$2.4k in year 5, about $0.5k in year 10, minimum cumulative cash about -$93k). If he goes full-time from year 2: about +$4.4k in year 3 and about $19k in year 5. EBITDA after market wage is negative through year 10 in both cases. Range for year 3: -$11k to +$5k.",
+ "revised_verdict": "FAILS as a primary Atlas candidate (further weakened from my original 'weakened'). Organically, while premed, it does not pay the founder's time. The acquisition leg works only for $1M+ revenue firms that need $0.6-1M of capital and a general manager, and consolidators already compete for them, including in Champaign-Urbana itself (Illini Fire to MES/FESSI-Illini, 2025). Keep it only as an optional low-cost learning path (the ICC/NAFED FE certificate, or summer work as a licensed technician with an incumbent). Do not spend the $1k validation budget here ahead of the other finalists.",
+ "what_would_change_your_mind": "Any one of: (1) 30+ real Champaign invoices showing a median of $18+ per unit or $250+ per site per year including trip charges. (2) At least 3 property managers signing dated POs for 100+ units each. (3) A downstate 3-5-technician owner near retirement willing to sell at <=2x SDE with 30%+ seller financing (on standby), giving DSCR >=1.3. (4) Insurance under $2k a year combined. (5) The founder committing to leave premed and work full-time, which together with (1) or (2) would restore a credible $40-60k year-3 SDE."
+}

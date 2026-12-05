@@ -1,0 +1,120 @@
+{
+ "id": "C01",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "Coordinator correction: cap base selling effort at 0.25 FTE in year 1 and 0.30 FTE in later years while premed (my spec had 0.30 / 0.45).",
+   "position": "accept",
+   "evidence": "My own spec contradicts 0.45. I estimated ~8–10 h per funded deal, including dead deals, and processing comes out of the same 15 h/week. At ~1.35 deals/month that is ~3 h/week of processing, leaving ~12 h/week ≈ 0.30 FTE for selling. The founder_delivery_capacity driver does not deduct these hours, so 0.45 double-counted his time. The corrected base year-3 SDE of ~$11.5k is the honest number.",
+   "source_ids": [
+    "C01-S036"
+   ],
+   "proposed_value_if_any": "founder_eff_y1 0.25, founder_eff_y2p 0.30; base y3 SDE ≈ $11.5k (student)"
+  },
+  {
+   "criticism_or_correction": "Coordinator correction: charge founder delivery time at market wage, and use fractional delivery staff.",
+   "position": "accept",
+   "evidence": "Both are correct accounting. Integer processor hiring overstated step costs, and charging delivery time at wage is needed to separate the business from a wage. They barely matter for C01 because base volume (~1 deal/month) never needs a processor. The resulting 'EBITDA after wage' of ~$1.7–4.7k confirms the business is essentially a part-time wage.",
+   "source_ids": [],
+   "proposed_value_if_any": "none"
+  },
+  {
+   "criticism_or_correction": "Corrected full-time-from-year-2 case: y3 SDE ~$39.9k.",
+   "position": "accept",
+   "evidence": "Independent cross-check: full-time at 3 deals per selling-FTE-month, minus ~25% of hours for processing (≈0.75 selling FTE), gives ~2.25 deals/month × $2,000 × 12 ≈ $54k revenue. Less ~8% variable, $200/deal CAC, fixed costs and G&A, that is ≈ $41–43k SDE, within ~5% of the coordinator's figure. My earlier '$80–150k full-time solo' ceiling assumed 6 deals/month, the processing ceiling, which is a capacity limit, not a base expectation.",
+   "source_ids": [
+    "C01-S019",
+    "C01-S032"
+   ],
+   "proposed_value_if_any": "Full-time solo base ≈ $40k SDE; $80–150k only at 4–6 deals/month (optimistic)"
+  },
+  {
+   "criticism_or_correction": "RT4 #1: the head-to-head comparator ('generic recurring B2B service', y3 $99k) was untested, so '5× income' and '10× exit value' were relative to a phantom.",
+   "position": "accept",
+   "evidence": "Correct. The generic case's drivers (0.4 new $2k/month clients per month, 90% retention, 45% contribution) were all E with no source. I also gave it more favourable selling assumptions than C01 got after correction. I withdraw the '5×' and '~10×' claims. Restated against the finalist base year-3 SDE figures quoted in the critique (RT4-S015; I am not permitted to read other deep dives): F01 $65.1k, F03 $41.6k, F05 $40.2k, F07 $35.2k, F08 $34.3k. Against C01's corrected student base of $11.5k, the gap is ~$23–54k/yr (3.0–5.7×). Against my original $20k it is ~$14–45k (1.7–3.3×). Those figures may themselves be pre-correction, so the precise multiple is uncertain, but C01 is last on year-3 income in every pairing. On exit, the decision table gives C01 ev_y10 ≈ $1.7k (student) or ≈ $20k (full-time). I cannot compute the finalists' EVs without their model outputs, so I make no multiple claim. The qualitative conclusion (non-recurring, recession-fragile, near-zero exit value) does not depend on the phantom.",
+   "source_ids": [
+    "C01-S019",
+    "C01-S020",
+    "C01-S031"
+   ],
+   "proposed_value_if_any": "Replace head_to_head numbers with: C01 corrected base y3 $11.5k vs F01 $65.1k / F05 $40.2k (gap $29–54k); exit comparison 'not computed'"
+  },
+  {
+   "criticism_or_correction": "RT4 #2: an unexplored niche, a financing desk for used lab/analytical equipment resellers (F06 synergy).",
+   "position": "partially accept",
+   "evidence": "It was a genuine gap and is now checked. (a) Broker-friendly funders do not market lab equipment. TimePayment lists 50+ industries but no lab or analytical equipment (C01-S047). C.H. Brown restricts the 'Pharmaceuticals' industry and computers/data processing (C01-S046). Navitas runs a credit-based programme for limited-collateral equipment and healthcare (C01-S048), which is the most plausible fit. (b) At least one used-lab reseller, Conquer Scientific (since 2003), already embeds a financing partner, 'powered by Trio Capital', with app-only approval up to $150k (C01-S049). So the 'resellers lack a finance option' premise fails for the one reseller checked. (c) Many lab buyers are universities and hospitals, which buy through their own procurement, or pre-revenue start-ups that app-only boxes decline (C.H. Brown requires $100k net worth for start-ups, C01-S007). The founder's science background is a real credibility edge with buyers. The niche is worth a zero-cost add-on test (ask 5 resellers whether they have a finance partner and what it declines) but not a primary.",
+   "source_ids": [
+    "C01-S046",
+    "C01-S047",
+    "C01-S048",
+    "C01-S049",
+    "C01-S007"
+   ],
+   "proposed_value_if_any": "Add as a zero-cost side test only; no change to economics"
+  },
+  {
+   "criticism_or_correction": "RT4 #3: recession and durability evidence supports the rejection.",
+   "position": "accept",
+   "evidence": "Agreed, with one balancing fact I under-weighted. Marlin's broker channel, cut to 2% of originations in 2009, was back to ~15% of active contracts by 2020 (C01-S020). Funders reopen the channel after recoveries, so it is cyclical rather than permanently closed. That does not help a founder whose income stops for 12–24 months in a downturn.",
+   "source_ids": [
+    "C01-S019",
+    "C01-S020",
+    "C01-S021"
+   ],
+   "proposed_value_if_any": "none"
+  },
+  {
+   "criticism_or_correction": "RT4 #4: $2,000 per deal is E; $2,500–3,000 only lifts base y3 to $27–34k (on the uncorrected spec).",
+   "position": "accept",
+   "evidence": "Correct, and still unverifiable from public sources. On the corrected 0.30 FTE base, the same sensitivity gives ≈ $15k at $2,500 and ≈ $19k at $3,000 (E, scaling revenue on ~1 deal/month). Commission level does not rescue the ranking.",
+   "source_ids": [
+    "C01-S003",
+    "C01-S004",
+    "C01-S005"
+   ],
+   "proposed_value_if_any": "Base stays $2,000; 'first 3 commission statements' is the resolver"
+  },
+  {
+   "criticism_or_correction": "Self-identified error, not raised by RT4: my ICP and pitch leaned on private-party and auction buyers, but C.H. Brown, the funder most open to first-time brokers, restricts 'Under $50,000 Private Party Deals', 'Non-Titled Private Party', leases and refinancing.",
+   "position": "accept",
+   "evidence": "Restricted/No Go list, broker guide p.8 (C01-S046). Most farm-auction purchases are private-party, so the auctioneer channel I ranked third is weaker than stated. It depends on funders whose private-party policy I have not verified (U).",
+   "source_ids": [
+    "C01-S046"
+   ],
+   "proposed_value_if_any": "Demote the auction channel to 'U, test only'"
+  },
+  {
+   "criticism_or_correction": "Self-identified spec flaw: the pessimistic case runs 10 years of losses (pess_min_cash ≈ −$92k).",
+   "position": "accept",
+   "evidence": "Unrealistic. The kill rule (0 funded deals after 120 days, or <3 funder approvals by day 45) stops the business with ≈ $1–2k spent. Treat the pessimistic minimum cash as ≈ −$1.5k, with SDE 0 after month 4. Its 10-year pessimistic path is not a real outcome.",
+   "source_ids": [],
+   "proposed_value_if_any": "pessimistic: terminate at month 4–6; min cash ≈ −$1,500"
+  },
+  {
+   "criticism_or_correction": "RT4 validation critique: 120 days of weekday-only dealer visits mostly measures the student's schedule, and cannot test recession behaviour.",
+   "position": "accept",
+   "evidence": "Both true. Mitigation: run the test in summer or a light term, or pre-book Tuesday/Thursday afternoons. Report 'deals per dealer visit' alongside totals so that low volume caused by too few visits is distinguishable from low demand. Recession exposure is structural and must be priced in, not tested.",
+   "source_ids": [
+    "C01-S019"
+   ],
+   "proposed_value_if_any": "Add metric: funded deals per 10 dealer visits (continue if ≥0.5)"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "Re-run the head-to-head against F01 and F05 model outputs rather than a generic service.",
+   "answer": "Using the base year-3 SDE figures in the critique: C01 corrected student base $11.5k vs F01 $65.1k (−$53.6k) and F05 $40.2k (−$28.7k). Full-time C01 ($39.9k) roughly matches F05's figure but still trails F01 by ~$25k. Durability: C01's A-grade evidence shows −52% to −65% financed volume in the last two recessions, with the broker channel cut first. I have no recession data for F01/F05 and do not claim one. Exit: C01 is ~$2–20k at year 10. I cannot compute F01/F05 EVs without their model files, which I am not allowed to read, so the earlier '10×' claim is withdrawn."
+  },
+  {
+   "question": "Would any broker-friendly funder take used lab/analytical equipment from a specialist reseller (F06 synergy)?",
+   "answer": "Possibly, but unproven. No first-time-broker funder I checked markets lab equipment (TimePayment, C.H. Brown, Ameris). C.H. Brown restricts the pharmaceuticals industry. Navitas' credit-based, limited-collateral and healthcare programme is the closest fit, but its acceptance of new brokers is unverified. The reseller I checked, Conquer Scientific, already embeds financing via Trio Capital (app-only to $150k), so the gap may be small. A zero-cost check is worth doing: ask 3–5 resellers what their finance partner declines."
+  },
+  {
+   "question": "What share of the 2008–09 independent-broker population survived to 2011?",
+   "answer": "Unknown (U). I found no public dataset. AACFB pages give no historical membership counts (C01-S050), and ELFA does not publish broker-channel counts. The closest A-grade proxies: Marlin cut indirect (broker) origination from ~26% to 2% of volume in 2009 (C01-S019), and by 2020 brokers were again ~15% of its active contracts (C01-S020). The channel shrank sharply and recovered within a decade, but I cannot say what fraction of individual brokers survived."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "≈ $11.5k (student, corrected); range ≈ $15–19k if commissions prove to be $2.5–3k per deal; ≈ $40k if full-time from year 2. Pessimistic: killed by month 4–6 with ≈ $1.5k lost.",
+ "revised_verdict": "Unchanged direction, sharper reasons. Equipment-finance brokerage is the best of the three financing-middleman benchmarks but should not be a primary. The reasons are its non-recurring revenue, A-grade evidence that the broker channel is cut first in recessions, and a corrected student-case year-3 SDE of ~$11.5k (≈ $40k full-time), below every real finalist quoted. My earlier '5× income / 10× exit vs a recurring B2B service' framing rested on an untested comparator and is withdrawn. Against real finalists the gap is ~$23–54k/yr. It remains a legitimate <$900 side test for credit skills and a long-dated lending path, and could be paired with a lab-equipment check if F06 proceeds.",
+ "what_would_change_your_mind": "(1) First commission statements averaging ≥$3,000 per deal AND ≥2 funded deals/month at ≤0.30 FTE within 120 days, which would put student y3 SDE ≈ $40k+. (2) Evidence that a first-time-broker funder will finance used lab/analytical equipment for small commercial labs, and that ≥3 resellers lack a finance partner, giving a recurring vendor channel where the founder has an edge. (3) Published chargeback terms or a funder vendor-programme agreement that turns dealer flow into contracted, recurring referral volume. None of these would change the recession finding."
+}

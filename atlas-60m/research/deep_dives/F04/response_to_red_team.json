@@ -1,0 +1,160 @@
+{
+ "id": "F04",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT1 #1 / decision table: hired account executives destroy value. Steady-state AE book is ~13 clients x ~$384/month contribution against ~$9.1k/month of AE cost",
+   "position": "accept",
+   "evidence": "I re-derived it on my own inputs. Contribution per SDR-delivered client = $2,800 x (1 - 0.12 - 0.10) - $4,500/2.5 = $384. An AE adds 0.7 x 1.5 = 1.05 clients/month, so the steady book is 1.05/0.08 = ~13 clients x $384 = ~$5.0k, against $6,500 salary plus commission. My own capital ladder already classed the $100k AE rung as 'subsidises', yet I still put AEs in the base from year 5, which contradicted it. Base should be 'no hired sellers'.",
+   "source_ids": [
+    "F04-S010",
+    "F04-S022"
+   ],
+   "proposed_value_if_any": "reps_y1..y10 = 0 in base and pessimistic; AE allowed only when a measured price is >= $3,500 and 6-month logo retention is >= 70%"
+  },
+  {
+   "criticism_or_correction": "Correction: monthly_churn raised from 8% to 10% (base)",
+   "position": "accept",
+   "evidence": "My 8% was an estimate (E). The evidence leans worse, not better. Contracts are month-to-month (CIENCE, Leadium, SalesRoads). 14% of marketing agencies report client lives under a year, and 42% cite budget cuts as the top churn reason (B). Instrument cycles run longer than any pilot window, and Bruker reports academic buyers delaying purchases (A). 10% (~10-month life) is the more defensible base. I would keep 12-14% for pessimistic.",
+   "source_ids": [
+    "F04-S010",
+    "F04-S012",
+    "F04-S013",
+    "F04-S040",
+    "F04-S033"
+   ],
+   "proposed_value_if_any": "b 0.10; p 0.14; o 0.06-0.07"
+  },
+  {
+   "criticism_or_correction": "Correction: founder selling FTE capped at 0.25 (year 1) and 0.30 (later years) while premed",
+   "position": "accept",
+   "evidence": "15 h/week is ~65 h/month. Delivering 2 clients at ~22-30 h each leaves ~10-20 h for selling, i.e. 0.06-0.12 of a full-time seller in term, more in breaks. My 0.3/0.5 was too high for a premed student. 0.25/0.30 is if anything still generous in term.",
+   "source_ids": [
+    "F04-S014"
+   ],
+   "proposed_value_if_any": "founder_eff_y1 0.25, founder_eff_y2p 0.30 (student case); 0.8 only in an explicit full-time case"
+  },
+  {
+   "criticism_or_correction": "Harmonisation: fractional delivery staff (part-time units)",
+   "position": "accept",
+   "evidence": "My own plan is part-time UIUC student SDRs paid hourly ($15 Illinois minimum, ~$17-20 expected). Whole full-time hires were a modelling artefact that understated SDE at 2-5 clients.",
+   "source_ids": [
+    "F04-S023",
+    "F04-S024"
+   ],
+   "proposed_value_if_any": "fractional_staffing = 1"
+  },
+  {
+   "criticism_or_correction": "Harmonisation: charge the founder's delivery time at market wage in EBITDA-after-wage",
+   "position": "accept",
+   "evidence": "I flagged in model_notes that SDE overstates economic profit because his delivery hours were free. Charging them is the honest test of 'more than a founder wage', and it confirms the business is mostly a wage: corrected base EBITDA after wage is ~$23k in years 3 and 5.",
+   "source_ids": [
+    "F04-S022"
+   ],
+   "proposed_value_if_any": "founder_delivery_fte_at_capacity ~0.3"
+  },
+  {
+   "criticism_or_correction": "Decision-table outputs: base y10 SDE -$39k, EV y10 $0, pessimistic min cash -$62k",
+   "position": "partially accept",
+   "evidence": "The direction is right (low value, no meaningful exit), but the negative tail is an artefact of my own input error. I set fixed_opex_growth_per_year at 0.5 (base) and 0.3 (pessimistic), compounding, which assumed overhead scales with a growing team. Under the no-hire policy the book stays at ~4.5 clients, so overhead should not grow ~38x by year 10. Rerunning the RT corrections with fixed-cost growth of 0.1 gives base SDE $28k / $64k / $72k / $91k (years 1/3/5/10), EBITDA after wage $27k / $35k / $54k (years 3/5/10), min cash -$755. Pessimistic min cash becomes -$3.3k, not -$62k, and the day-60 kill rule would stop it near -$1k. EV of ~$0 is still right in substance: a founder-delivered ~$60-90k SDE book is hard to sell.",
+   "source_ids": [
+    "F04-S026"
+   ],
+   "proposed_value_if_any": "fixed_opex_growth_per_year 0.1 (b), 0.1 (p) when reps = 0; pessimistic path truncated by the kill rule"
+  },
+  {
+   "criticism_or_correction": "RT1 #2: no named firm publishes per-meeting prices; $2,800 hybrid is an invention",
+   "position": "accept",
+   "evidence": "Correct, and I said so in the verified_numbers block. One more probe of a life-science marketing agency's site found no published SDR or per-meeting price. The $2,800 is a hypothesis anchored below seat prices ($4,249-11,950). It must be measured on signed pilots. At $2,400 the corrected base y3 SDE falls to ~$47k (fixed-growth 0.1).",
+   "source_ids": [
+    "F04-S010",
+    "F04-S013",
+    "F04-S025",
+    "F04-S028",
+    "F04-S029"
+   ],
+   "proposed_value_if_any": "recurring_rev_per_cust_month grade E (hypothesis); test range $2,000-3,500"
+  },
+  {
+   "criticism_or_correction": "RT1 #3: 30-90 day pilots cannot show closed instrument deals",
+   "position": "accept",
+   "evidence": "Agreed. It is the main reason I raise churn. Mitigation is to judge pilots on client-confirmed pipeline events, not held meetings, and to bias towards ICP-2 (LIMS, testing services, consumables) where cycles are shorter.",
+   "source_ids": [
+    "F04-S033"
+   ],
+   "proposed_value_if_any": "See answer to question 3"
+  },
+  {
+   "criticism_or_correction": "RT1 #4: the edge is a chemistry undergraduate's; distributors and independent reps are an unexamined substitute",
+   "position": "partially accept",
+   "evidence": "Accept the substitute point. My scan of all 43 prospect homepages found 14 (33%, lower bound) advertising distributors, dealers or sales reps. A third of the list may already outsource demand creation, so it is a real competing channel. I reject that the edge is irrelevant: the comparison is offshore generalist SDRs (CIENCE complaints of off-ICP leads, D), not PhDs. But the edge is a hypothesis with no evidence for it yet, and should be tested, not assumed.",
+   "source_ids": [
+    "F04-S044",
+    "F04-S031",
+    "F04-S002"
+   ],
+   "proposed_value_if_any": "Prioritise direct-selling vendors; log channel model on every discovery call"
+  },
+  {
+   "criticism_or_correction": "RT1 #5: AI/DIY compression",
+   "position": "accept",
+   "evidence": "The stack costs ~$100-400/month (C). I could not verify AI-SDR prices (U). This caps price growth and is why base price growth should be ~0-3%.",
+   "source_ids": [
+    "F04-S017",
+    "F04-S018",
+    "F04-S020"
+   ],
+   "proposed_value_if_any": "price_growth_per_year b 0.0-0.03"
+  },
+  {
+   "criticism_or_correction": "RT1 #6: deliverability/regulatory contagion across clients",
+   "position": "accept",
+   "evidence": "Gmail requires spam rate <0.10% and never 0.30%; CAN-SPAM has no B2B exception and $53,088 per email (A). Fix: separate domains and inboxes per client (isolation), <=30 sends/inbox/day, complaint rate in weekly metrics, kill at 0.3%.",
+   "source_ids": [
+    "F04-S004",
+    "F04-S006"
+   ],
+   "proposed_value_if_any": "Per-client domain isolation added to the operating rules"
+  },
+  {
+   "criticism_or_correction": "Validation critique: free proof meetings contaminate the signal; continue bar ~4x base; no SDR-delivered gate",
+   "position": "accept",
+   "evidence": "Agreed on all three. Proof meetings stay allowed but count for nothing; only cash and priced LOIs count. The base trajectory implies ~0.5 clients by day 90, so the day-90 gate should be achievable but discriminating. Add a 180-day gate that measures retention and an employee-delivered account.",
+   "source_ids": [
+    "F04-S024"
+   ],
+   "proposed_value_if_any": "Day 90 continue: >=2 paid pilots, >=1 retained at >=$1,500/month, >=$2,500 cash collected, >=3 client-confirmed opportunities. Day 180: >=3 retained clients, >=1 delivered by a paid student SDR at >=25% contribution after wages, 6-month logo retention >=2/3. Kill unchanged."
+  },
+  {
+   "criticism_or_correction": "Optimistic case ($606-625k y3 SDE) not credible",
+   "position": "accept",
+   "evidence": "It relied on closers I now accept destroy value at these prices, plus 30-40% margins above agency benchmarks (13% avg, ~30% narrowed specialists). Rerun with no AEs, founder full-time from year 2, $3,200 price and 7% churn gives ~$329k y3 SDE. That is still a stretch for a vertical setter. My credible optimistic y3 is ~$150-300k.",
+   "source_ids": [
+    "F04-S026",
+    "F04-S040"
+   ],
+   "proposed_value_if_any": "Optimistic y3 SDE ~$200k (range $150-300k)"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "Name one firm that sells pay-per-held-meeting to lab or instrument vendors, with a price.",
+   "answer": "I cannot. No firm found publishes per-meeting prices for any niche. The only figures are contradictory vendor-blog ranges ($15-100; $50-500, D), and SalesHive refuses per-meeting pricing (C). A probe of one life-science marketing agency site found no price. The per-meeting unit is untested and is the first thing the $1k test measures."
+  },
+  {
+   "question": "What share of the 43 prospects sell through distributors or independent reps, and why would they add an outsourced SDR?",
+   "answer": "At least 14 of 43 (33%) advertise distributors, dealers or reps on their homepage (F04-S044, lower bound; some may be international-only). For those, the case is weak unless their distributors under-serve a segment, such as US industrial QC labs or a new product line. I would target the ~29 apparently direct-selling vendors first and ask every prospect about channel model and rep coverage."
+  },
+  {
+   "question": "How will a client judge a meeting's value inside a 30-90 day pilot when cycles run months?",
+   "answer": "Not by closed deals. Before launch the contract defines verifiable pipeline events confirmed by the client within 14 days: next step booked (technical demo, application or sample test, quote request), or the meeting is entered as an opportunity in their CRM. The pilot is judged on >=30% of held meetings reaching one of these. Even so, the true value signal (closed revenue) is not observable inside 90 days. That is why churn is set at 10% and the 180-day retention gate is decisive."
+  },
+  {
+   "question": "Why model hired AEs at all, when the steady-state book cannot cover AE cost?",
+   "answer": "It was a mistake to put them in the base. They belong only in a conditional branch: price measured at >=$3,500, 6-month retention >=70% (churn <=6%), and founder close rate measured. Below that, the book cannot carry an AE. Base and pessimistic should have reps = 0."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "$55,000 (range $45-65k). The RT-corrected run gives $60k at an unverified $2,800 price; $2,400 gives ~$47k. EBITDA after charging founder selling and delivery time at market wage is only ~$10-27k, so most of it is his wage.",
+ "revised_verdict": "Weakened further vs the teams. As a student side business it can plausibly earn ~$45-65k/yr owner earnings by year 3 on ~4-5 clients, almost all of it a wage. It does not scale with hired sellers at any evidenced price, its exit value is ~nil, and its core pricing unit is unproven. Keep it only as a cheap demand-and-skills test (<= $600 cash, 90/180-day gates), not as a primary capital engine or a backing candidate.",
+ "what_would_change_your_mind": "Measured, not assumed: (1) >=5 signed vendor pilots at >=$300/held meeting or >=$3,000/month hybrid; (2) 6-month logo retention >=70% (churn <=6%/month) on the first cohort; (3) a student-SDR-delivered account at >=25% contribution after wages; (4) evidence that vendors buy for the founder's technical edge (win rate vs generalists). All four together would make SDR capacity (and only later an AE) an accelerant. Any one failing confirms the founder-wage ceiling."
+}

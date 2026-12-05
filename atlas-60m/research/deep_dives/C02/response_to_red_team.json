@@ -1,0 +1,103 @@
+{
+ "id": "C02",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT4 #1 / correction customers_per_delivery_staff=1, delivery_staff_cost_month b $750 (p $917, o $571): whole-FTE strategist hiring is a model artifact",
+   "position": "accept",
+   "evidence": "Re-ran tools/build_model.simulate on my own spec. Changing only to fractional, per-client delivery at my own per-client cost ($4,500/6) raises base y3 SDE from $30.4k to $76.5k and y10 from $17.1k to $60.3k. About $46k of my y3 shortfall came from paying a full strategist for ~1.2 clients, which no rational operator would do. My own variable-cost line already assumed contract editors, so contract strategists bought per client are consistent. The p value of $917 is reasonable.",
+   "source_ids": [
+    "RT4-S015",
+    "C02-S020"
+   ],
+   "proposed_value_if_any": "customers_per_delivery_staff 1; delivery_staff_cost_month p 917 / b 750 / o 571; fractional_staffing on"
+  },
+  {
+   "criticism_or_correction": "Correction founder_delivery_capacity b 2 (p 1.5, o 3)",
+   "position": "accept",
+   "evidence": "My own source note said strategy takes ~10-19 h per client-month and that 15 h/week minus selling supports ~3 clients, so a base of 4 was internally inconsistent. Effect: -$18k at y3 after the staffing fix.",
+   "source_ids": [],
+   "proposed_value_if_any": "p 1.5 / b 2 / o 3"
+  },
+  {
+   "criticism_or_correction": "RT4 #3 / correction monthly_churn b 0.08 (p 0.15, o 0.05)",
+   "position": "accept",
+   "evidence": "There is no public cohort data for $2-5k/month creative retainers, so 10% and 8% are both estimates. My 10% sat outside the only creative-specific datapoint: Adcrate's self-reported 12-month average tenure, about 8.3%/month (C02-S023, C). Adcrate's clients are probably stickier than mine ($100k-3M/month spenders, a 90-day minimum, $10k+ retainers). That argues for 8% being a midpoint, not a harsh value. I disagree with one supporting argument. AgencyAnalytics measures self-reported 'average client lifetime' per surviving agency, in a sample dominated by PPC (73%) and SEO (52%) with only 19% offering video (C02-S037). That makes it weak evidence for creative-production churn, so it should not pull the estimate below 8%. Effect: +$8.5k at y3. Sensitivity: 10% churn gives $52k y3 and 12% gives $46.5k; churn remains the decisive unknown.",
+   "source_ids": [
+    "C02-S023",
+    "C02-S037",
+    "RT4-S014"
+   ],
+   "proposed_value_if_any": "p 0.15 / b 0.08 / o 0.05 (grade E; resolve with month-6 renewal data)"
+  },
+  {
+   "criticism_or_correction": "RT4 #2 / correction founder_eff_y2p b 0.45, then coordinator cap at 0.25 (y1) / 0.30 (y2+) plus founder delivery charged at 0.15 FTE market wage",
+   "position": "partially accept",
+   "evidence": "I accept that the benchmarks were modelled with less founder effort than the finalists. My 0.35 was lower than the finalists' ~0.52 mean, and the stated reason (he also delivers) was then double-counted with a founder delivery capacity of 4. I accept the coordinator harmonisation (0.25/0.30 selling + 0.15 delivering, about 15 h/week in term plus summers) because it treats every premed case alike. I do not accept RT4's uncapped 0.45 for the base case: it would leave a premed student about 0.6 FTE in total once delivery is added. Under the cap, y3 SDE is $59.2k. RT4's 0.45 gives $79.5k, which I treat as the upper edge of a base range, not the base.",
+   "source_ids": [
+    "RT4-S015"
+   ],
+   "proposed_value_if_any": "founder_eff_y1 0.25, founder_eff_y2p 0.30 (base); 0.45-0.6 belongs in the optimistic or full-time cases"
+  },
+  {
+   "criticism_or_correction": "Most damaging finding: headline '~$30k, a job, ~$0 above market wage' is wrong by ~2-2.5x at y3",
+   "position": "accept",
+   "evidence": "With all corrections and harmonisation the base is y3 SDE $59.2k, y5 $62.3k and y10 $48.1k (no hired sellers), and y3 EBITDA after the founder's wage is $27.7k. Decomposed from $30.4k: staffing fix +$46.1k, capacity 2 -$18.0k, churn 8% +$8.5k, effort cap -$7.8k, giving $59.2k. The 'about $0 above wage' claim is withdrawn: corrected y5 EBITDA after wage is $18-31k. The correct reasons to reject it as the primary vehicle are churn-driven non-compounding (y10 is no higher than y3 without sellers) and zero defensibility, not low year-3 income.",
+   "source_ids": [
+    "RT4-S015"
+   ],
+   "proposed_value_if_any": "base y3 SDE ~$59k (range $35-80k)"
+  },
+  {
+   "criticism_or_correction": "RT4 #4: head-to-head 'generic B2B service' used untested inputs and inflated the comparator",
+   "position": "accept",
+   "evidence": "The generic service was given C02's sales rate (1.5 new clients/FTE-month), 35% variable cost and 12 clients per delivery hire. All are untested (E), and annual-contract B2B retainers are slower to sell than a $950 pilot. I re-ran it under the harmonised mechanics (fractional staffing, 0.25/0.30 effort cap, no sellers):\n- At half C02's sales rate (0.75/FTE-month), y3 SDE is $68-72k versus C02's $59k, roughly parity, not my claimed 4x.\n- y5 is $110-122k versus $62k, about 2x.\n- y10 is $187-235k versus $48k, about 4-5x.\n- At 1.0/FTE-month, y3 is $86-91k and y10 $251-315k.\nI withdraw the 'about 4x at year 3, 12x at year 5' wording. Only the structural point survives: at 85-95% retention a business compounds and at ~8%/month churn it plateaus. Magnitudes should come from the real finalists (RT4 cites F01 at y3 $65-80k and y10 $527k), which I have not read or verified.",
+   "source_ids": [
+    "RT4-S015"
+   ],
+   "proposed_value_if_any": "Head-to-head restated: y3 parity to 1.5x, y5 ~2x, y10 ~4-5x in the generic service's favour, grade E; use finalist outputs for decisions"
+  },
+  {
+   "criticism_or_correction": "RT4 #5: Icon $1,000 anchor ambiguous (monthly or one-time); the $2.8k blended retainer is unproven",
+   "position": "accept",
+   "evidence": "A second fetch confirms the contradiction: '$0 today • $1000 / mo after 3 days' versus 'At 72 hours, you're charged $1000' (C02-S036). Either way the anchor is about $167 per finished human ad. The $2,800 blend is untested. At $2,000/month the corrected base y3 SDE falls to $33k and y10 turns negative, so price is the second most decisive unknown after churn.",
+   "source_ids": [
+    "C02-S036",
+    "C02-S022"
+   ],
+   "proposed_value_if_any": "Keep $2,800 as base, flagged E; add 'retainer price realised' to the test thresholds"
+  },
+  {
+   "criticism_or_correction": "Steelman: it is a legitimate cash engine comparable to F04/F05, not a '$2-5k/month hobby'; claims-sensitive niche should be tested",
+   "position": "partially accept",
+   "evidence": "Corrected base y3 SDE of $59k is about $4.9k/month, the top of my '$2-5k/month while in school' range, so the phrase understated the corrected base. The corrected full-time-from-year-2 case gives $127k y3. I accept it as a credible cash-and-skills engine, and I accept adding a claims-sensitive arm (supplement, skincare, oral care) to the $1,000 test to see whether a science-review premium lowers churn. I cannot confirm the comparison to F04/F05 because I have not read those dives. Also, the corrected pessimistic case still loses money (y3 SDE $4.8k, minimum cumulative cash -$24k) and y10 ($48k) is below y3, so this is a cash engine, not a compounding asset.",
+   "source_ids": [
+    "C02-S012",
+    "C02-S016"
+   ],
+   "proposed_value_if_any": "Validation: split outreach 50/50 between low-claim and claims-sensitive brands; compare pilot close rate, price and month-3/6 renewal"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "Why does base SDE fall while revenue grows 5x - would a rational operator hire a full strategist for 1.2 clients?",
+   "answer": "No. It was an artifact of whole-FTE delivery hiring in the engine combined with my spec (founder capacity 4, 6 clients per strategist, $4,500/month). A real operator buys strategy per client from contractors. With per-client delivery my own inputs give $76.5k y3. With the other corrections, $59.2k y3, $62.3k y5 and $48.1k y10 (no sellers). The y10 sag that remains is caused by churn, not staffing."
+  },
+  {
+   "question": "Why is founder effort 0.35 when F-series analysts use 0.5-0.6 for the same student?",
+   "answer": "I lowered it because the same 15 h/week also had to cover delivery for up to 4 clients. But I then also gave him a founder delivery capacity of 4, which double-counted the constraint in the opposite direction. Under the coordinator's explicit time accounting (0.25/0.30 selling + 0.15 delivering, harmonised across all premed cases) the issue is resolved. I accept 0.30, not 0.45, for the base, so that C02 is treated the same as the finalists."
+  },
+  {
+   "question": "Is there any cohort retention data for $2-5k/month creative retainers beyond Adcrate's claim?",
+   "answer": "None found in public, read-only sources. Adcrate claims a 12-month average tenure at $10k+ (C). AgencyAnalytics gives per-agency self-reported 'average client lifetime' for PPC/SEO-dominated agencies, with only 19% offering video (B, weakly relevant). Insense uses quarterly auto-renewing plans and Adcrate a 90-day initial term, which shows 3-month minimums are common but not realised tenure. Icon's billing is self-contradictory. Churn stays U; the month-6 renewal gate in the test is the only way to measure it."
+  }
+ ],
+ "revised_base_y3_sde_estimate": {
+  "value": 59000,
+  "range": "35000-80000",
+  "grade": "E",
+  "drivers": "8%/month churn and $2,800/month retainer; $2,000 price gives ~$33k, 10% churn ~$52k, 0.45 FTE selling ~$80k. y5 ~$62k, y10 ~$48k (no sellers); EBITDA after the founder's wage y3 ~$28k, y5 ~$31k, y10 ~$17k; equity value ~$0-50k."
+ },
+ "revised_verdict": "Still weakened versus the teams' $90-120k base claims, but much less than I stated. The corrected base is ~$59k y3 SDE, above the blind scorers' $35-50k, so ranks 37-42/76 look slightly harsh on year-3 income and fair on durability and defensibility. As a primary $60M vehicle it still fails: y10 is no higher than y3, it has no moat, price anchors sit at ~$167/ad, and exit value is ~0. As a premed-compatible cash and skills engine it is legitimate. It earns ~$5k/month by year 3 in base and ~$10k/month if he goes full-time, and its skills transfer to owning a DTC brand. Higgsfield-specific conclusions are unchanged. T09-006 (TikTok Shop) is unchanged at ~50/76. The head-to-head is restated: a generic retention business roughly matches C02 at year 3 and pulls ahead from year 5, grade E. Decisions should use real finalist outputs.",
+ "what_would_change_your_mind": "Upward: month-6 data showing realised churn of 5%/month or less at a $2,500+ realised price, or a claims-sensitive segment paying a premium with lower churn. Either would make sellers accretive and push y10 above $150k. Downward: churn of 12%/month or more, or retainers clearing only at about $2,000. Both drop base y3 to about $33-46k and make y10 negative or near zero, which would restore my original assessment."
+}

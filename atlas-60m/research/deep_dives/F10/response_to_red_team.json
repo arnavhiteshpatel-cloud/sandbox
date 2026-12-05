@@ -1,0 +1,136 @@
+{
+ "id": "F10",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT#1 DSCR fragility: 1.37 at 3.0x SDE becomes 1.05 with SDE 15% lower, 0.94 with 10% post-close attrition, 1.19 with a $135k GM wage; Owner Buyout needs no QoE",
+   "position": "accept",
+   "evidence": "I re-ran the arithmetic: loan = 0.94 x price + $30k; 10%, 10 years (DS factor 0.1586); half the equity on seller standby. DSCR at 2.5/2.7/3.0/3.5x headline SDE: headline 1.63/1.51/1.37/1.18; SDE -15% 1.24/1.16/1.04/0.90; 10% revenue attrition at 50% contribution 1.12/1.04/0.94/0.81; GM $135k (BLS IL G&O mean) 1.42/1.31/1.19/1.02. Highest price that keeps 1.25x: 3.29x headline SDE (0.82x revenue); 2.49x if SDE is 15% overstated; 2.22x after 10% attrition. Two qualifications. First, SBA tests DSC on historical statements, so post-close attrition is a repayment risk, not an approval blocker; that makes it more dangerous because nobody stops the deal. Second, the insider has seen 24 months of operations, which helps test add-backs but does not replace tax-return/bank-deposit reconciliation.",
+   "source_ids": [
+    "F10-S001",
+    "F10-S002",
+    "F10-S016"
+   ],
+   "proposed_value_if_any": "Price rule: <=2.7x NORMALISED SDE (reconciled to 3 years of returns and bank deposits), seller standby or deferred note for anything above. Pay for a QoE-lite review (~$10-20k, E) even though the SOP does not require one. Required downside: DSCR >=1.0 with a 10% revenue loss before signing."
+  },
+  {
+   "criticism_or_correction": "RT#2 Price competition: Rentokil ~1.47x (2024) and ~1.80x (2025) revenue, partly contingent; SBA ceiling ~0.85x revenue",
+   "position": "accept",
+   "evidence": "The red team reproduced my own Rentokil derivation. The SOP prohibits seller earnouts in 7(a) changes of ownership, so the founder cannot match the strategics' contingent consideration (Rentokil 2025: $13m contingent, $12m deferred of $115m). My ceiling at a $110k GM wage is ~0.82x revenue, consistent with the red team's ~0.85x.",
+   "source_ids": [
+    "F10-S018",
+    "F10-S001"
+   ],
+   "proposed_value_if_any": "Gate: >=3 owners state a price expectation <=3x SDE or <=0.85x revenue, and the employer has had no active strategic approach."
+  },
+  {
+   "criticism_or_correction": "RT#3 Supply / single point of failure: 5 C-U employer establishments, several chain branches, family-succession firms; a switch restarts the 24-month clock",
+   "position": "accept",
+   "evidence": "These are my own Census figures (EC 2022: 5 establishments, $7.67M, 66 employees). Yellow Pages shows Orkin, Terminix, Fox and Presto-X addresses in C-U. Whether all of them are separate Census establishments is U, but chain presence is clear. Several independents describe themselves as multi-generation family firms (TLC since 1968, Stolley since 1934, American 75 years). A ROFO without a price formula is weak.",
+   "source_ids": [
+    "F10-S014",
+    "F10-S012",
+    "F10-S024",
+    "F10-S026",
+    "F10-S028",
+    "F10-S029"
+   ],
+   "proposed_value_if_any": "Before starting the clock, get a signed non-binding LOI framework with a price formula (e.g. <=2.7-3.0x trailing normalised SDE, valuation by an independent appraiser) and an agreement to share tax returns at month 12. Widen to the Peoria ($24.1M, 17 estab.), Springfield ($11.4M, 9) and Bloomington ($8.7M, 6) MSAs."
+  },
+  {
+   "criticism_or_correction": "RT#4 Premed / timeline: part-time term work unlikely to count; clock realistically starts at graduation; 54-month base lag has no slack; excludes medical school",
+   "position": "accept",
+   "evidence": "SOP wording: 'actively participating in the business operations for at least the last 24 consecutive months' and 'employed for at least 24 months preceding the application'. Part-time is not defined, and the lender must document management experience. I could not find a lender statement either way (U). Graduation is ~May 2029 (month ~29). Adding 24 months plus 3-6 months for LOI, valuation and SBA closing puts close at ~month 56-60, with no slack. With one employer switch it is ~month 70-84.",
+   "source_ids": [
+    "F10-S001"
+   ],
+   "proposed_value_if_any": "launch_lag_months base 66 (close ~age 24.5-25), pessimistic 96, optimistic 54. Accept the harmonised corrections, including the 0.25/0.30 FTE selling cap while premed."
+  },
+  {
+   "criticism_or_correction": "RT#5 Model mechanics: lump purchase turned into a flow; EV ignores ~$2M debt; cumulative cash -$273k unfunded; ~3 below-strategic tuck-ins/yr unrealistic; corrected y10 revenue ~$2.1M, SDE ~$0.33-0.40M",
+   "position": "partially accept",
+   "evidence": "Accept: (a) EV must be net of acquisition debt. My spec noted this, but the template output does not deduct it, so ev_y10 overstates equity. (b) My base tuck-in pace (0.52 blocks/month, ~$620k acquired revenue/yr) was too high for a ~$55M regional market where strategics outbid him on price; one tuck-in every ~18-24 months is a fairer base. Partially reject the cash criticism: most of the -$273k is a template artifact. The flow ramp charges a 12% debt-service proxy and an owner draw against revenue that, in a real buyout, arrives in full on day one with the loan funding the price. The real external cash need at close is equity $0-90k plus diligence $10-25k plus a working-capital buffer, about $60-130k, not $273k. The corrected table's -$152k is closer but still includes the artifact.",
+   "source_ids": [
+    "F10-S001",
+    "F10-S014",
+    "F10-S018"
+   ],
+   "proposed_value_if_any": "Base y10: revenue ~$2.0-2.4M, SDE ~$0.40-0.48M, EBITDA after market wage ~$0.30-0.37M. The coordinator's corrected row ($405k SDE / $317k EBITDA) is within range and I accept it. Net equity at y10 ~ $1.58M EV - ~$0.55-0.7M remaining debt = ~$0.9-1.0M (E)."
+  },
+  {
+   "criticism_or_correction": "RT#6 Personal risk: unlimited guarantee, personal real-estate equity, life insurance if under-secured",
+   "position": "accept",
+   "evidence": "Verified in the SOP. Lender 'Must take available equity in the personal real estate' of 20%+ owners and guarantors when not fully secured, but no lien is needed if equity is below 25% of FMV. Life insurance is required for the collateral shortfall when the business depends on one owner. At ~24 he probably owns no real estate, so the immediate collateral bite is small. The unlimited guarantee still follows him for the life of the loan (~$0.85M).",
+   "source_ids": [
+    "F10-S040",
+    "F10-S001"
+   ],
+   "proposed_value_if_any": "Pre-signing requirement: downside case with 20% revenue loss shows DSCR >=1.0 with owner pay cut to $70k."
+  },
+  {
+   "criticism_or_correction": "RT#7 Uncle capital cannot fix DSC; gift or later mezzanine only; do not count it in the base",
+   "position": "accept",
+   "evidence": "SOP equity-source rules (gift unlimited; <20% minority gets no non-tax distributions; standby creditor cannot hold equity). Matching a 1.5x-revenue bid ($1.8M vs ~$0.95M financeable) would need ~$0.85M of extra low-yield equity. That subsidises the price; it does not accelerate.",
+   "source_ids": [
+    "F10-S001",
+    "F10-S018"
+   ],
+   "proposed_value_if_any": "Base: no uncle capital. Optional $45-90k gift at close only if DSCR >=1.35 without it."
+  },
+  {
+   "criticism_or_correction": "RT#8 Bankability of a ~24-year-old unverified; brokers cite SBA funding as a leading obstacle (38%)",
+   "position": "accept",
+   "evidence": "The SOP has no age minimum but requires the credit memo to address management experience and 'other factors'. I found no lender data on young Owner Buyout borrowers (SBA FOIA data was unreachable: 404). The 38% broker figure is in F10-S019.",
+   "source_ids": [
+    "F10-S001",
+    "F10-S019"
+   ],
+   "proposed_value_if_any": "Add a 90-day gate: informational pre-screen with 1-2 SBA preferred lenders (no application) on (a) part-time tenure and (b) minimum management experience."
+  },
+  {
+   "criticism_or_correction": "Validation-test critique: '8 of 30 open' is cheap talk; ROFO near-worthless; no price test; canvassing while employed can damage the employer relationship",
+   "position": "accept",
+   "evidence": "Right on all points. Openness costs an owner nothing; a stated price and a willingness to share tax returns do.",
+   "source_ids": [],
+   "proposed_value_if_any": "Revised thresholds. Continue only if (1) >=3 of 30 owners state a price expectation <=3x SDE / <=0.85x revenue, (2) the chosen employer agrees in writing to a price-formula LOI framework and to share returns at month 12, and (3) at least one lender pre-screen answers the part-time question. Do the 30-owner canvass BEFORE accepting a job, and stop canvassing competitors once employed."
+  },
+  {
+   "criticism_or_correction": "Harmonised corrections: fractional delivery staff; founder delivery time charged at market wage; selling time capped at 0.25 FTE (y1) / 0.30 FTE while premed",
+   "position": "accept",
+   "evidence": "These cannot hurt F10 more than the lag already does: the founder sells nothing before the buyout, and technicians sit inside variable cost. Charging his post-close GM time at market wage is consistent with my $110k assumption, and the red team's $135k BLS figure is a fair pessimistic value.",
+   "source_ids": [
+    "F10-S016"
+   ],
+   "proposed_value_if_any": "founder_market_wage_year base $120k (between $110k and BLS IL G&O mean $135.5k)."
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "Which named independent employer would he join, and what is known about its owner's succession plans?",
+   "answer": "None is chosen yet, and nothing public is known about any owner's succession plans. I deliberately did not label anyone as retiring. In C-U the candidate independents are TLC Pest Control (family-owned since 1968), Weldon Termite & Pest Control (owner-operator with 40+ years' experience, since 2006), American Pest Control (75 years, multi-office), Gef and Patton (small). Plunkett's is a large family regional firm. Succession intent can only be learned in conversation, which is exactly what the revised 90-day test must establish before he commits."
+  },
+  {
+   "question": "Does part-time term employment count toward 'actively participating ... 24 consecutive months' for any named lender?",
+   "answer": "Unknown (U). The SOP does not define it and I found no lender guidance; the only pest-focused lender page found by the red team returned 404. I assume it does NOT count, so the clock starts at graduation (~May 2029). A lender pre-screen is now a 90-day gate."
+  },
+  {
+   "question": "What is the DSCR after 10% post-close attrition and a QoE-style normalisation, and what price keeps it >=1.25?",
+   "answer": "For $1.2M revenue / $300k headline SDE / $110k GM / 10% for 10 years: 10% attrition alone gives 0.94 at 3.0x and needs <=2.22x headline SDE (~0.55x revenue) for 1.25. SDE 15% overstated gives 1.04 and needs <=2.49x headline (2.9x of the normalised figure). Both together give 0.61 at 3.0x; a price of ~1.4x headline SDE would be needed. Practical rule: <=2.7x normalised SDE plus a downside DSCR >=1.0 at -10% revenue."
+  },
+  {
+   "question": "Where do the 10% equity ($45-90k) and the ~$273k cumulative cash shortfall come from in the no-uncle case?",
+   "answer": "Equity: (1) the lender may waive it in an Owner Buyout if the business has liquidity and positive net worth; (2) half may be a full-standby seller note; (3) cash from saved wages, since 2-3 years of full-time technician/manager pay (IL mean $47.5k) could save ~$30-50k (E). The $273k is mostly a template artifact (gradual revenue ramp charged with full debt-service proxy and owner draws). Real external cash at close is ~$60-130k incl. diligence and a working-capital buffer. Without the uncle the plan is feasible only if the lender waives or standby covers much of the equity; otherwise it waits 1-2 more years."
+  },
+  {
+   "question": "Why is acquisition debt not deducted from equity value?",
+   "answer": "The template computes EV x EBITDA x ownership with no debt line. I flagged this in model_notes but did not adjust. That is an error in what the decision table shows. Net equity at y10 under the corrected base is ~$0.9-1.0M (EV ~$1.58M less ~$0.55-0.7M remaining debt), not $1.58M."
+  },
+  {
+   "question": "How many central-IL independents above $0.8M revenue exist after excluding chain branches? Name them.",
+   "answer": "Not verifiable from public data; firm-level revenue is not published (U). Bounds: the C-U, Bloomington, Decatur, Springfield and Peoria MSAs total ~43 employer establishments and ~$55M receipts (EC 2022). Illinois has 53 establishments with 10-19 employees and 49 with 20-49 (CBP 2023), chains included. My estimate is 8-15 independents above $0.8M in central IL (E). Plausible names, revenue unverified: TLC, American Pest Control, Plunkett's (regional, likely too large and family-held), Sentinel (Decatur), Stolley (Decatur), Quik-Kill (Bloomington/Peoria), Frantz & Co (Peoria), Harris (Pekin), Smithereen (Danville, ownership U)."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "About -$2,400 business SDE in year 3 (Dec 2029, age ~22): no business is owned yet, and the only costs are his exam/study/mileage. His economic income in year 3 is a technician wage, ~$11-12k part-time before graduation plus ~$28k for the full-time months after May 2029 (BLS IL mean $22.84/h), i.e. ~$35-40k. That is wage, not owner earnings. First business SDE comes at close, ~month 60-66.",
+ "revised_verdict": "F10 fails as a primary near-term option for a 19-year-old premed. It produces no owner earnings for ~5 years, depends on one owner accepting about half the strategic price, and has a DSCR of ~1.37 that falls below 1.0 under plausible normalisation or attrition. Keep it as a post-graduation option, conditional on an explicit career decision against medicine. Its cheap components can run now at near-zero cost and also feed other finalists: a summer technician job, the IDPH certificate, a pre-employment canvass that records owners' price expectations, and a lender pre-screen. Corrected base: buyout at ~24.5-25 of a ~$1.2M-revenue firm at <=2.7x normalised SDE; y10 revenue ~$2.0-2.4M, SDE ~$0.40-0.48M, EBITDA after market wage ~$0.30-0.37M; net equity ~$0.9-1.0M after debt. The verdict versus the team stays 'weakened', more strongly than before.",
+ "what_would_change_your_mind": "Upgrade (toward co-primary after graduation) if, in the 90-day test: >=3 owners state price expectations <=3x SDE; one employer with >=$0.8M revenue signs a price-formula LOI framework and agrees to share tax returns; and a preferred lender confirms in writing that a ~24-year-old with 24 months' full-time tenure is bankable for ~$0.85M (ideally counting summer/part-time tenure). Downgrade to reject if owners anchor on strategic pricing (>=4x SDE or >=1.2x revenue), no independent offers a paid role within 90 days, or the founder decides to apply to medical school."
+}

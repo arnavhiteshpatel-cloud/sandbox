@@ -30,7 +30,8 @@
   "monthly_churn",
   "founder_eff_y2p",
   "founder_eff_y1(cap)",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "C02_analyst": {
   "checked": 96,
@@ -56,7 +57,8 @@
   "customers_per_delivery_staff",
   "delivery_staff_cost_month",
   "founder_eff_y1(cap)",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "C03_analyst": {
   "checked": 96,
@@ -83,7 +85,8 @@
   "founder_eff_y1",
   "founder_eff_y2p",
   "recurring_rev_per_cust_month",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F01_analyst": {
   "checked": 96,
@@ -133,7 +136,8 @@
  "F03_corrections_applied": [
   "new_cust_per_seller_month",
   "recurring_rev_per_cust_month",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F03_analyst": {
   "checked": 96,
@@ -158,7 +162,8 @@
  "F04_corrections_applied": [
   "monthly_churn",
   "founder_eff_y1(cap)",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F04_analyst": {
   "checked": 96,
@@ -185,7 +190,8 @@
   "monthly_churn",
   "founder_delivery_capacity",
   "founder_eff_y1",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F05_analyst": {
   "checked": 96,
@@ -211,7 +217,8 @@
   "max_new_cust_per_month",
   "one_time_rev_per_new_cust",
   "founder_eff_y1(cap)",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F06_analyst": {
   "checked": 96,
@@ -265,7 +272,8 @@
   "one_time_rev_per_new_cust",
   "founder_eff_y2p",
   "founder_eff_y1(cap)",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F08_analyst": {
   "checked": 96,
@@ -291,7 +299,8 @@
   "variable_cost_pct",
   "founder_delivery_capacity",
   "founder_eff_y1(cap)",
-  "founder_eff_y2p(cap)"
+  "founder_eff_y2p(cap)",
+  "fixed_opex_growth_per_year(cap)"
  ],
  "F09_analyst": {
   "checked": 96,

@@ -1,0 +1,145 @@
+{
+ "id": "F07",
+ "overall": "accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT2 #1: '7 NSF certifiers in IL, none in central IL' is a physical-location count; NSF's service-location search returns 57 certifiers serving Illinois; UIUC cabinets are already certified every year by incumbents, so the gap is distance, not unmet demand.",
+   "position": "accept",
+   "evidence": "I missed the service-location search (SrvcStateList) on the NSF form. Re-running it on 2026-12-05 returns exactly 57 certificate entries that list Illinois as a service location (F07-S051). The headline overstates nearby competition: only 4 name Illinois explicitly (Integra OH, Northern Air Flow WI, a TSS certifier in NY, ARTEC Indianapolis). About 49 list a generic 'United States', including firms in California, North Carolina, Texas, India and one marked 'New England only'. The core point still stands. At least ~12 firms within ~2–4 h of Champaign self-declare Illinois or US-wide service: Lewis Testing, CBRE and ARTEC in Indianapolis (~2 h, closer than Chicago); Winergy Fort Wayne; Air Certification Services (Buffalo IN); Pure Air Testing (Crown Point IN); Clean Air Flow; Quality Air (MI); Class 1 Air and Northern Air Flow (WI); BioCert; Integra. The union with the physically-in-IL list is ~63 entries. DRS confirms cabinets are already certified annually by outside 'qualified vendors', coordinated by departmental safety contacts, tracked in a DRS management system with reminder emails, and a vendor list exists (F07-S052). My phrase 'real local gap' was wrong: there is a travel-distance disadvantage for incumbents, not unserved demand. A new entrant must displace an incumbent.",
+   "source_ids": [
+    "F07-S051",
+    "F07-S052",
+    "F07-S007"
+   ],
+   "proposed_value_if_any": "Restate as: '7 certifiers physically in IL; 57 NSF entries list IL as a service area (4 explicitly); ≥12 Midwest firms within 2–4 h; UIUC cabinets already certified annually by vendors. Opportunity = displacement on locality/price, not unmet demand.'"
+  },
+  {
+   "criticism_or_correction": "Coordinator item 4b: 'UIUC already certifies its cabinets'.",
+   "position": "partially accept",
+   "evidence": "If this means the cabinets are already being certified, accept: DRS enforces annual certification through its cabinet-management system and reminder emails (F07-S052). If it means UIUC staff certify cabinets in-house, reject: the DRS page says certification is coordinated 'with a qualified vendor' and that 'Labs must use accredited certifiers with a Certificate of Liability on file', paid by PO. No DRS/OSH in-house BSC certification is described. This contrasts with fume hoods, which OSH measures in-house (F07-S003), and with UW-Madison/UW Seattle, which run in-house BSC programs (F07-S005/S006). Insourcing remains a risk, not a current fact.",
+   "source_ids": [
+    "F07-S052",
+    "F07-S003",
+    "F07-S005",
+    "F07-S006"
+   ],
+   "proposed_value_if_any": "UIUC BSC work = outsourced to incumbent vendors (current); insourcing = risk (U probability)."
+  },
+  {
+   "criticism_or_correction": "RT2 #2: NSF route unverified; every IL certifier earned accreditation inside an existing firm; the firm has no incentive to train a future competitor (expect a non-compete); UIUC cabinets mostly A2 so 5 B2 reports are hard to log; weekday field work conflicts with premed.",
+   "position": "accept",
+   "evidence": "nsf.org is still 403 to me, so the 20-report/5-B2 requirement remains team-reported (B, F07-S008). Every Illinois listing shows the certifier at a firm (Clean Air Flow, LabMetrics, Winergy, Moore-Mattli), and initial-accreditation dates are 2016–2026 (F07-S007). I cannot see employment histories, but the incentive argument is sound. DRS states 'Most BSCs on Campus are Class II Type A2' (F07-S052). The only B2 evidence near Champaign is a single Labconco B2 bought by USDA NCAUR Peoria in 2020 (F07-S050), so B2 reports would have to be logged on the employer's routes elsewhere. The time conflict was already my #1 risk. Net: the BSC phase is not reachable for a 15 h/week student on any predictable timeline unless an incumbent offers a written apprenticeship without a non-compete.",
+   "source_ids": [
+    "F07-S008",
+    "F07-S007",
+    "F07-S052",
+    "F07-S050"
+   ],
+   "proposed_value_if_any": "BSC phase moves from 'base case by year 2' to 'option conditional on a written apprenticeship/subcontract'; base model = pipette/balance only."
+  },
+  {
+   "criticism_or_correction": "RT2 #3: base $55/account/month blends BSC revenue from month 4; 5%/yr price growth double-counts the mix shift; capex 12% of revenue forever overstates capex (~$168k vs a $30–40k kit). Correction to ~$40, 3%, 5%.",
+   "position": "accept",
+   "evidence": "Correct on all three. My own documentation says the pipette-only account is ~$41/month (15 pipettes × ~$30 + 0.5 balance). Putting BSC in the month-4 base contradicts my own statement that BSC needs 1–2+ years. Using price growth for mix shift on top of a blended price double-counts. Capex at 12% of revenue was a proxy for a lump kit and overstates long-run capex. The corrected inputs (~$40, 3%, 5%) are what I would bet on for a pipette/balance-only base. If anything, the price may be lower ($25–28 achievable vs $30 assumed; F07-S014/S015).",
+   "source_ids": [
+    "F07-S014",
+    "F07-S015",
+    "F07-S018"
+   ],
+   "proposed_value_if_any": "recurring_rev_per_cust_month b=38–40; price_growth b=0.03; capex_pct b=0.05 plus a lump $35–40k only if/when BSC accreditation exists (and $15–35k microbalance if ≤10 µL pipettes are in scope)."
+  },
+  {
+   "criticism_or_correction": "RT2 #4: the year-5 dip is a model artifact (whole $62k tech hired at 121 accounts with ~4 adds/month); the −$90k minimum cash is mostly owner draws and the 12% capex.",
+   "position": "accept",
+   "evidence": "My model notes flagged the step hire, but I let the base case show a decision no operator would make. The coordinator's fractional delivery staff and charging founder delivery time at market wage are the right fixes. The decomposition (draws ~$91k plus capex) is plausible from my own parameters (owner_draw $1k from month 30, capex 12%). The substantive point stands: at pipette prices a full-time technician does not pay for himself until ~250 accounts.",
+   "source_ids": [],
+   "proposed_value_if_any": "Use fractional/part-time delivery staff; report owner draws separately from the funding need."
+  },
+  {
+   "criticism_or_correction": "RT2 #5: commodity pricing; unaccredited founder at $28 vs an accredited $24 incumbent; ISO 8655-6 needs a 0.001 mg balance for ≤10 µL pipettes, so the $4.3k semi-micro cannot properly calibrate P2/P10.",
+   "position": "partially accept",
+   "evidence": "Pricing: accept. An unaccredited $28 offer against Maxim's accredited $24 and Calibrations International's $17.50–25.50 is not a credible base price; realistic is ≤$24–25 for academic labs. Balance: I still cannot read the 2022 balance-resolution table. iso.org is 403 and the EVS preview is captcha-gated, which I did not submit (F07-S054). My recollection of the 2002 edition (Table 1: 0.001 mg for 1–10 µL; 0.01 mg for 10–100 µL; 0.1 mg above 100 µL) agrees with the red team, so I treat the claim as likely true (grade U for the 2022 text). Cost: 6-digit microbalances cost ~$15–35k in recent federal purchases (A&D $16,650; Scale People $16,474; Aczet 'pipette' micro $15,350; Mettler XPR26DR $27,313; Sartorius 6-digit $33,350; F07-S053). Options are to exclude ≤10 µL pipettes (P2/P10 are common in molecular-biology labs, so a meaningful share of each account; share U), subcontract them, or spend $15–35k. Either way the '$6k starter kit' understates the cost of a full-scope service.",
+   "source_ids": [
+    "F07-S014",
+    "F07-S015",
+    "F07-S053",
+    "F07-S054",
+    "F07-S033"
+   ],
+   "proposed_value_if_any": "Base price $24–25; startup capex $6k for >10 µL scope only, or $20–40k for full scope; full-scope service flagged as requiring a microbalance (U pending the standard's text)."
+  },
+  {
+   "criticism_or_correction": "RT2 #6: no statutory COI bar (30 ILCS 500/50-13 covers only highly paid state employees), but UIUC conflict-of-commitment policy and supplier onboarding are unverified; paid lab employees must disclose; do not request the DRS vendor list as a business without disclosure.",
+   "position": "accept",
+   "evidence": "I could not read UIUC OBFS/procurement pages (403/404) and did not verify 50-13 myself (ilga.gov unreachable to me), so I take the red team's FindLaw reading as A-grade but unverified by me. The operational advice is right. The founder should get any vendor-list information only through a disclosed, legitimate channel, and should read the student-employee COI policy before selling to his own department.",
+   "source_ids": [],
+   "proposed_value_if_any": "Add 'written COI clearance / disclosure' as a day-1 gate (already in first_10_actions #1)."
+  },
+  {
+   "criticism_or_correction": "RT2 #7: universities can insource BSC work (UW $432 in-house; UW-Madison program); UIUC insources fume hoods; federal research cuts shrink budgets.",
+   "position": "partially accept",
+   "evidence": "Accept as a risk; I had listed it as failure mode #3. Current evidence shows UIUC outsources BSC certification (F07-S052), so it is a risk rather than the status quo. A 56% federal share of UIUC R&D ($511.6M of $906.8M, F07-S038) makes funding cuts a real demand risk.",
+   "source_ids": [
+    "F07-S052",
+    "F07-S005",
+    "F07-S006",
+    "F07-S038"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "RT2 #8: founder fit is partly a story; BSC certification is airflow/HEPA/electrical technician work learned by apprenticeship.",
+   "position": "accept",
+   "evidence": "Fair. The chemistry/research background helps with selling to PIs and with ISO 8655/17025 metrology (uncertainty, gravimetry). It does not shorten the NSF apprenticeship, which is the binding constraint for the valuable layer.",
+   "source_ids": [],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "Validation-test critique: the $1k test checks the commodity layer; BSC LOIs to an unaccredited student are costless; the <$20 kill threshold is below the market floor; the real test is supply-side (a signed apprenticeship/subcontract) plus department safety contacts committing POs to a partner-performed calibration day.",
+   "position": "accept",
+   "evidence": "Agreed on all points. Revised test: (1) Supply gate: within 60 days, obtain from a named NSF-accredited incumbent (e.g., Lewis Testing, ARTEC, CBRE, Winergy, Clean Air Flow, LabMetrics, Air Certification Services) either a written route-day subcontract/referral agreement that lets the founder sell central-IL work, or a written apprenticeship without a central-IL non-compete. (2) Demand gate: ≥5 department safety contacts or PIs issue POs (not LOIs) for a partner-performed BSC route day with ≥25 cabinets at the partner's price, and state their current price and lead time. The gap is real only if a majority report waits over 6 weeks or prices over $300, per RT2. (3) Pipette layer: ≥150 pipettes committed at ≥$24 average; kill if the average is <$24 (the accredited competitor's price) or <60 committed after 120 conversations. Kill the BSC path if no written supply-side agreement exists by day 90.",
+   "source_ids": [
+    "F07-S014",
+    "F07-S051",
+    "F07-S052"
+   ],
+   "proposed_value_if_any": "kill_if pipette avg < $24 (was < $20); BSC LOIs replaced by POs for a partner-performed route day; supply-side written agreement is the gating test."
+  },
+  {
+   "criticism_or_correction": "Coordinator input corrections + harmonisation (recurring rev, price growth, capex%, founder selling capped at 0.25 FTE y1 / 0.30 FTE later, fractional delivery staff, founder delivery time charged at market wage) → corrected base SDE y3 ≈ $9.7k, y10 ≈ $33k; full-time-from-y2 variant y3 ≈ $34k.",
+   "position": "accept",
+   "evidence": "These are consistent with my evidence and with the corrections above. The 0.25/0.30 FTE caps are realistic for a premed carrying weekday labs. The resulting base (y3 ≈ $10k, y10 ≈ $33k SDE, EBITDA after wage ≈ $0–11k) shows this is a student job with a small asset, not a capital engine. I would not argue for a higher base. The optimistic case ($146k y3) needs the BSC supply-side agreement and a full-time founder, both currently unverified.",
+   "source_ids": [],
+   "proposed_value_if_any": "Revised base y3 SDE ≈ $10k (range −$5k to +$25k as student)."
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "What does the NSF service-location search show for Illinois, and who certifies UIUC's cabinets today, at what price?",
+   "answer": "57 certificate entries list Illinois as a service location (F07-S051): 4 name Illinois explicitly (Integra CE Services OH; Northern Air Flow WI; a TSS certifier based in NY; ARTEC Environmental, Indianapolis); ~49 say 'United States' generically; Clean Air Flow (IL) also appears. Plus the 6 other physically-in-IL certifiers (LabMetrics, Winergy Chicago, Moore-Mattli), giving ~63 in total. Who certifies UIUC cabinets today and at what price is unknown (U). DRS says departmental safety contacts use 'qualified vendors' and keeps a vendor list available on request (F07-S052), but publishes no names or prices. Plausible incumbents are the Indianapolis firms (~2 h) and Chicago firms (~2.5 h), but that is inference, not evidence. Peer prices are $185 (CU Boulder contract) to $432 (UW in-house)."
+  },
+  {
+   "question": "Which certifier would supervise the 20 reports (5 on B2), and on what non-compete terms?",
+   "answer": "None is identified. I did not contact anyone, and no public source shows any certifier offering apprenticeships to outsiders. Every IL-listed certifier is attached to a firm (F07-S007). Realistic candidates by geography are Lewis Testing, ARTEC or CBRE (Indianapolis), Air Certification Services (Buffalo IN), Winergy, Clean Air Flow and LabMetrics. Expect them to require employment and likely non-solicit/non-compete terms (E). This is now the gating test: no written agreement allowing central-IL work, no BSC path."
+  },
+  {
+   "question": "How many B2 cabinets exist within 90 minutes of Champaign?",
+   "answer": "Unknown (U). DRS says most UIUC cabinets are Class II Type A2 (F07-S052). The only documented B2 nearby is a 6-ft Labconco Purifier Logic+ Class II B2 bought by USDA ARS in Peoria in 2020 (F07-S050). Hospitals and pharmacy cleanrooms may have others. Assume B2 reports must be logged on an employer's routes outside central Illinois."
+  },
+  {
+   "question": "Why does base revenue include BSC from month 4?",
+   "answer": "It shouldn't. It was a modelling shortcut (a single blended price driver plus mix-shift price growth) that contradicted my own timeline (BSC needs 1–2+ years and an accreditation that may never come). Corrected: base is pipette/balance only at ~$38–40 per account per month, 3% price growth; BSC becomes a separate option triggered only by a written supply-side agreement."
+  },
+  {
+   "question": "Does ISO 8655-6:2022 require a microbalance for ≤10 µL pipettes, and how much does one cost?",
+   "answer": "Not verified from the 2022 text. iso.org returns 403, and the EVS preview needs a captcha form, which I did not submit (F07-S054). My recollection of the 2002 edition's Table 1 (0.001 mg resolution for 1–10 µL) matches the red team, so I treat it as likely (U). Recent federal purchases price 6-digit microbalances at ~$15–35k: A&D $16,650; Scale People $16,474; Aczet CM 11P 'pipette' micro $15,350; Mettler XPR26DR $27,313; Sartorius 6-digit $33,350 (F07-S053). The $6k kit is therefore valid only for >10 µL pipettes; full scope needs ~$20–40k of balances, or subcontracting small volumes."
+  },
+  {
+   "question": "Why does the model hire a $62k technician at 121 accounts with about 4 new accounts a month?",
+   "answer": "Because build_model.py hires whole delivery staff as soon as active accounts exceed founder capacity, and I set founder capacity at 120 without adding part-time staff. No operator would do this. The coordinator's fractional staff and charging founder delivery time at market wage fix it. Economically, a full-time tech does not pay for himself at pipette prices until ~250 accounts."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "≈ $10k (range −$5k to +$25k) for the student case, pipette/balance only, matching the corrected decision table ($9.7k). About $30–35k only if the founder is full-time from year 2. EBITDA after market wage ≈ 0 through year 5.",
+ "revised_verdict": "Weakened further: FAILS as a primary capital-generation vehicle; PARK. Demand is real but already served by routed incumbents (≥12 Midwest firms within 2–4 h; 57 NSF entries list IL). The entry layer is a commodity at $17.50–25 against accredited competitors. Full-scope pipette work needs a $15–35k microbalance. The valuable BSC layer is reachable only through a competitor's apprenticeship. Worth pursuing only if a cheap supply-side test passes first: a written subcontract/apprenticeship from an NSF incumbent permitting central-IL work, plus POs from ≥5 departments for a partner-performed route day showing local waits over 6 weeks or prices over $300.",
+ "what_would_change_your_mind": "(1) A named NSF-accredited incumbent offers a written route-day subcontract or apprenticeship without a central-IL non-compete. (2) Department safety contacts report current BSC prices over $300 or waits over 6 weeks and issue POs for a local route day. (3) Labs pay ≥$35/pipette for documented ISO 8655 data, or ≥8 labs pay ≥$28 unaccredited. (4) UIUC DRS or hospitals accept the CNBT BSC credential as equivalent to NSF. (5) The founder commits full-time. Conversely, evidence of a UIUC campus-wide BSC contract or in-house program would kill it outright."
+}

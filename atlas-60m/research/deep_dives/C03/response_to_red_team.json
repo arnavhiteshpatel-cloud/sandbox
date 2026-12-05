@@ -1,0 +1,93 @@
+{
+ "id": "C03",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "Correction: base founder selling time capped at 0.25 FTE in year 1 and 0.30 FTE after (mine was 0.30/0.40)",
+   "position": "accept",
+   "evidence": "My own student schedule (deep_dive launch_kit) gives only 6-7 of 15 h/week to selling, which is 0.15-0.18 of a 40-hour seller. 0.30/0.40 was inconsistent with it; 0.25/0.30 is, if anything, still generous. I reproduced the coordinator's corrected base exactly with this cap plus fractional delivery staff: year-3 SDE $14,967, year-5 $26,426, year-10 $40,111, 33.9 accounts at year 10.",
+   "source_ids": [],
+   "proposed_value_if_any": "founder_eff_y1 0.25, founder_eff_y2p 0.30 (student base); keep the separate full-time-from-year-2 row as an upside case, not base"
+  },
+  {
+   "criticism_or_correction": "Correction / RT4 criticism 1: whole-FTE delivery hire makes year-10 SDE collapse to $15k; use fractional (part-time, per-account) delivery staff",
+   "position": "accept",
+   "evidence": "Correct: a whole $3.6k/month hire to serve ~5 accounts above my capacity is an engine artifact. A part-time driver-installer paid by the hour scales with accounts. With fractional staff and my original inputs, year 10 is $55k (RT4's ~$52-55k is right); year 3 is unchanged at $21k. With the corrected founder cap, year 10 is $40k. My report said base 'peaks ~$37k in year 5'; that statement was an artifact and is withdrawn.",
+   "source_ids": [],
+   "proposed_value_if_any": "customers_per_delivery_staff applied fractionally"
+  },
+  {
+   "criticism_or_correction": "Correction: delivery_staff_cost_month (auditor's corrected value)",
+   "position": "accept",
+   "evidence": "New evidence supports a higher labour cost than my $3,600/month (~$18-19/h). BLS OEWS May 2025 puts the mean wage of general maintenance and repair workers at $26.48/h in Champaign-Urbana ($25.86 US). If in-unit change-outs are sold, PMs will expect maintenance-grade staff, not a delivery driver. For delivery-only, $18-20/h is defensible; for change-out, ~$26-27/h plus about 25% on-cost (~$5.5k/month FTE, E) is safer.",
+   "source_ids": [
+    "C03-S040",
+    "C03-S041"
+   ],
+   "proposed_value_if_any": "$3.6-4.0k/month for delivery-only driver; ~$5.5k/month FTE-equivalent if change-out labour is sold"
+  },
+  {
+   "criticism_or_correction": "Correction: founder delivery time charged at market wage",
+   "position": "accept",
+   "evidence": "This is right for EBITDA-after-wage and does not change SDE, which by definition is before any founder pay; the coordinator's year-3 SDE matches my reproduction without any delivery charge. It matters for honesty: corrected base EBITDA after wage is only $8.9k in year 5 and $21k in year 10, so the business is mostly the founder's own wage. If his delivery hours were also costed inside operating profit, year-3 profit would fall to about $5k (my recomputation with founder delivery capacity set to 0).",
+   "source_ids": [],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "RT4 criticism 2: the process rejects C03 while keeping F02/F09/F10, whose own base year-3 is lower",
+   "position": "partially accept",
+   "evidence": "I agree the selection criterion should be stated explicitly. Year 3 is the wrong primary bar for a $60M goal; year-10 enterprise value, whether capital accelerates the business, and a path to acquisition matter more. I cannot verify the finalists' numbers: the brief forbade me from reading other deep dives. On the C03 side, the case for rejection holds on the stated criterion. Corrected year-10 EV is $63k (student) or $165k (full-time from year 2). The capital ladder shows reps and vans subsidise rather than accelerate. The market caps it at ~46 PM establishments in Champaign County (CBP, A). So C03's year-3 advantage over some finalists is real but irrelevant to the goal.",
+   "source_ids": [
+    "C03-S028"
+   ],
+   "proposed_value_if_any": "Criterion: year-10 EV and capital-acceleration test first, year-3 SDE as a feasibility floor"
+  },
+  {
+   "criticism_or_correction": "RT4 criticism 3: commodity pricing caps delivered price at ~$6 and contribution at ~$105/account/month",
+   "position": "accept",
+   "evidence": "This was my own finding (Filterbuy $5.09/filter with free shipping; 'up to 40% below distributors'). No new evidence changes it. The only resolving evidence is signed pilot orders at $6.50 or more, or a paid labour fee.",
+   "source_ids": [
+    "C03-S029",
+    "C03-S030"
+   ],
+   "proposed_value_if_any": "$6.00-6.25 delivered price in base"
+  },
+  {
+   "criticism_or_correction": "Validation critique: the test cannot show the account ceiling or churn beyond 90 days; add a change-out labour price test",
+   "position": "accept",
+   "evidence": "Agreed. The 90-day test should include a priced change-out option ($5/filter multifamily, $12-15/filter scattered homes) offered to every audit. Pass if at least 3 of the first 6 accounts buy it. True churn cannot be measured in 90 days, so a 6-month checkpoint is needed: at least 80% of accounts on a second paid cycle and none lost on price.",
+   "source_ids": [
+    "C03-S040"
+   ],
+   "proposed_value_if_any": "Add change-out uptake >=50% of accounts as a continue criterion; 6-month churn checkpoint"
+  },
+  {
+   "criticism_or_correction": "Coordinator / red team: the head-to-head used a 'generic recurring B2B service' with untested inputs",
+   "position": "accept",
+   "evidence": "Correct. The service inputs ($2k/month retainer, 90% retention, 1.2 closes per FTE-month, 25% variable cost, 8 clients per delivery hire) had no sources and were all E. Its 1.2 closes per month of $2k retainers for a 19-year-old with no network is the least supported number in the whole dive. I withdraw the '5-10x' claim. Re-run with the corrected founder caps and fractional staff:\n- Original generic inputs: year-3 SDE $118k.\n- $1.5k retainer, 90% retention, 0.6 closes/FTE-month, 35% variable: $43k (year 10 $109k).\n- $1.5k retainer, 85% retention, 0.6 closes, 40% variable: $37k (year 10 $64k).\n- $1k retainer, 85% retention, 0.8 closes, 35% variable, 6 clients/hire: $24k (year 10 $25k), no better than the filter programme.\nHonest conclusion: a retainer service beats the filter route 1.5-3x at plausible inputs for this founder, not 5-10x. Its advantage depends entirely on actually closing $1k+/month retainers, which has to be tested, not assumed. The qualitative points still hold: higher retention and value per sale make capital more useful and EV higher. The magnitudes in deep_dive.json head_to_head should be read as an upper bound.",
+   "source_ids": [],
+   "proposed_value_if_any": "Replace head_to_head magnitudes with the sensitivity range above (service year-3 SDE $24-118k vs filter $15k; central ~$37-43k)"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "What happens to account value if change-out labour is sold at $5/filter?",
+   "answer": "A base account is ~120 doors x 2.5 changes = ~25 filters/month, so $5 change-out adds ~$125/month revenue (ARPU $250 to $375). Labour per multifamily change-out is 6-10 minutes. At a $19-27/h wage plus on-cost that is about $2.40-5.60 per filter, so contribution rises by roughly $0-65/month: from ~$105 to ~$105-170 per account. For scattered single-family homes (20-30 minutes including driving) $5 loses money; it needs $12-15. The PM's own alternative is a maintenance tech at a $26.48/h mean wage in Champaign-Urbana (BLS 2025), about $3.30-5.50 per multifamily change loaded, so $5 is only marginally cheaper for them. Modelled on the corrected student base with staffed change-outs, year-3 SDE rises from $15.0k to ~$24-30k and year 10 to ~$65-74k, depending on staff cost. ARPU stays below the ~$400 at which a sales rep pays back, and the founder cannot personally do change-outs for more than ~8 accounts in term. It improves stickiness and income but does not change the ceiling or the verdict. All figures E except the BLS wage.",
+   "source_ids": [
+    "C03-S040"
+   ]
+  },
+  {
+   "question": "Did you price B2B buffer/standard sales to F07 calibration customers?",
+   "answer": "No. The brief forbade reading other deep dives, so I did not know F07's model, and I have not read it now. Independent public-price estimate (E): a calibration visit uses roughly 20-60 mL of each of 2-3 buffers per pH meter and 1-2 conductivity standards. A technician servicing ~30-60 instruments/month uses ~3-10 L/month. At my unit cost (~$1-3/L chemicals plus ~$1.5-3 per 500 mL bottle and label) versus list prices of $14-23 per 250-500 mL (Bluelab) and $18.99+ (Hanna), that supply is worth ~$100-300/month revenue and ~$60-200/month contribution per technician-customer. It is a sensible cross-sell, not a standalone business. Limitation: the red team says GMP and ISO 17025 labs require certified reference materials from ISO 17034-accredited producers. I could not fetch ANAB/ISO pages (403), so this is unverified here. It is consistent with Hanna selling separate COA and 'FDA' grades at a premium (C03-S006). A student-made buffer would therefore serve only non-regulated users (hydroponics, aquarium, brewing, schools, routine field checks) unless bought in from an accredited producer and resold.",
+   "source_ids": [
+    "C03-S005",
+    "C03-S006",
+    "C03-S009"
+   ]
+  }
+ ],
+ "revised_base_y3_sde_estimate": "$15.0k (corrected student base: founder 0.25/0.30 FTE, fractional delivery staff). Year 5 $26k, year 10 $40k; EBITDA after founder wage $8.9k in year 5. With a validated $5/filter change-out add-on: ~$24-30k (E, untested). Full-time from year 2: $40k year 3.",
+ "revised_verdict": "Rejection of C03 as a primary candidate is justified, and I accept the critique's core finding: the problem is the market ceiling and the fact that capital does not accelerate it, not margins. Among the three e-commerce models the filter programme is still the best for this founder (T12-001 only as a B2B cross-sell of non-certified buffers; T11-002 remains worst). Its role is a sub-$1k proof of paid, repeat B2B selling and operations, not a vehicle. My original $21k year-3 figure is replaced by $15k. My year-10 figure was too low (artifact) and is replaced by $40k. The head-to-head's '5-10x' claim is withdrawn; at plausible inputs a retainer service wins by about 1.5-3x, and only if retainers can actually be closed.",
+ "what_would_change_your_mind": "(1) Signed C-U pilots at $6.50 or more delivered, plus 50%+ uptake of a $5+ change-out fee, plus a 6-month reorder rate of 90% or more. That would lift account contribution to $170+ and SDE toward $30k. (2) A pallet supplier quote under $2.50/filter. (3) Evidence that PMs outside Champaign (Bloomington, Peoria, Springfield) can be won and served profitably by a hired part-timer, which would break the market ceiling. (4) For the head-to-head: if the founder closes even 2 retainers at $1k+/month within 90 days, the service comparison becomes evidence-based and the filter route should be dropped. If he cannot close any, the filter route's cheap first sale is the better first test."
+}

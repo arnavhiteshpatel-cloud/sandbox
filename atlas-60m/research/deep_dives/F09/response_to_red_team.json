@@ -1,0 +1,102 @@
+{
+ "id": "F09",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT1 #1: base needs ~$81k outside cash (trough ~month 85) and is negative after a market wage in year 3, so it is backing-dependent.",
+   "position": "partially accept",
+   "evidence": "Accept that my submitted base spec was backing-dependent. That breaks the brief's rule, and I withdraw it. Reject the inference that the business itself needs backing. I re-ran tools/build_model.py with each change in turn. My original spec: trough -$81.5k. Remove hired sellers (reps_y4+, which I had added): trough -$9.2k. Then use fractional hourly lead time instead of whole salaried supervisors, plus the RT/coordinator caps (selling 0.25/0.30 FTE, delivery capacity 10): trough ~-$1.8k. With the corrected wage (variable cost 0.635), supervisor at the local median ($4,700/month) and AR 10 days, the trough is -$0.7k. Even at 4% monthly churn it is ~-$1.9k. So the trough came from my own hiring assumptions, not from janitorial economics. The red team's -$150-196k figure combined whole-unit supervisors with the wage change. With fractional staffing and the C-U median wage (variable cost 0.66), the trough is -$2.1k.",
+   "source_ids": [
+    "F09-S040",
+    "F09-S041"
+   ],
+   "proposed_value_if_any": "reps_y1-10 = 0 in the student base; fractional_staffing = 1; ar_days 10; base minimum cumulative cash about -$1-2k (self-funded)."
+  },
+  {
+   "criticism_or_correction": "RT1 #2: the $16.50/h cleaner wage is below the BLS median of $17.71; variable cost is understated by 3-6 points.",
+   "position": "partially accept",
+   "evidence": "New A-grade local data (IDES OEWS 2025, Champaign-Urbana MSA): janitors' entry wage $16.34, median $19.22, mean $20.32. Maids/housekeeping: entry $15.56, median $17.21. $16.50 was barely above the local janitor entry wage, so it was too low. Accept. But the national median is the wrong anchor: the local janitor median is higher, and it is inflated by university and hospital employers (E). For part-time evening contractor cleaners, I propose $17.75/h base: that is $20.77 loaded at ~17% burden, the same as RT's $20.7. Pessimistic uses the full local median of $19.22 (~$22.5 loaded). Variable cost becomes 0.635 base (p 0.68, o 0.58). Supervisor cost: the local median is $48.8k a year, so $4,700/month loaded, not $4,300. Accept that too.",
+   "source_ids": [
+    "F09-S040",
+    "F09-S033",
+    "F09-S005",
+    "F09-S007"
+   ],
+   "proposed_value_if_any": "variable_cost_pct p 0.68 / b 0.635 / o 0.58; delivery_staff_cost_month b 4,700"
+  },
+  {
+   "criticism_or_correction": "RT1 #3: 2.5%/month churn is unsourced; local evidence shows price competition (14 bids, 40 employer firms + 372 one-person firms, RamClean).",
+   "position": "accept",
+   "evidence": "I still have no churn statistic. I tried no new sources beyond ABM's 'high rate of client retention' with 30-90-day cancellation. The competition evidence is mine and is correct. Sensitivity (corrected base): churn 1.5%/month gives year-3 SDE $34.7k; 2.5% gives $31.3k; 4% gives $27.1k, and year-10 SDE falls to $31k. Keep 2.5% as an explicit E assumption. Make 6-month measured retention a hard gate before any outside capital.",
+   "source_ids": [
+    "F09-S021",
+    "F09-S016",
+    "F09-S001",
+    "F09-S003"
+   ],
+   "proposed_value_if_any": "monthly_churn stays 0.025 (E); pessimistic 0.04; backing gate = measured churn <=2.5%/month over 6 months on >=5 accounts"
+  },
+  {
+   "criticism_or_correction": "RT1 #4: founder covering evening call-outs while premed is unworkable; cap founder delivery capacity at ~10 sites and keep a second lead cleaner on call.",
+   "position": "accept",
+   "evidence": "Correct. 15 sites plus 0.3 FTE of selling does not fit a 15 h/week budget. Accept capacity 10, an on-call W-2 backup cleaner from account #2 (paid a small standby or shift premium; inside variable cost), and selling time capped at 0.25 FTE (year 1) / 0.30 FTE (later) while premed.",
+   "source_ids": [],
+   "proposed_value_if_any": "founder_delivery_capacity 10; founder_eff_y1 0.25; founder_eff_y2p 0.30"
+  },
+  {
+   "criticism_or_correction": "RT1 #5: founder-cleaned account #1 inflates realised margin unless his hours are costed.",
+   "position": "accept",
+   "evidence": "Correct. The margin threshold must cost every cleaning hour, including the founder's, at the loaded W-2 rate. With the corrected wage that is $20.77/h.",
+   "source_ids": [
+    "F09-S040"
+   ],
+   "proposed_value_if_any": "Continue rule: realised gross margin >=35% with ALL hours at $20.77/h"
+  },
+  {
+   "criticism_or_correction": "RT1 validation critique: 'continue' at 3 agreements is above the base trajectory; no working-capital criterion; churn not observable in 90 days.",
+   "position": "partially accept",
+   "evidence": "At 0.25 FTE x 2.5 accounts per FTE-month, base sells ~0.6 accounts a month, so ~1-1.5 by day 90. Accept the inconsistency. Revise: continue at >=2 signed agreements AND >=$1,000 monthly recurring revenue by day 90 (>=3 by day 150), plus AR <=10 days on private accounts (monthly autopay in advance) and the 6-month retention gate before any backing. I keep a higher bar only if he runs the sprint during winter break or summer at ~0.5 FTE; that should be stated in advance.",
+   "source_ids": [],
+   "proposed_value_if_any": "Day-90 continue: >=2 agreements, >=$1,000 MRR, AR <=10 days, margin >=35% at $20.77/h for all hours; day 180: >=4 accounts, 0-1 lost"
+  },
+  {
+   "criticism_or_correction": "RT1 #6: ceiling $50-180k as an owner-operated firm; roll-up path unproven; FAILS as primary.",
+   "position": "accept",
+   "evidence": "Agree it fails as a primary $60M vehicle. Corrected student base: ~28 accounts at steady state, ~$55k SDE in year 10. With the founder full-time from year 2 (coordinator row): $66k SDE in year 3, $179k in year 10. Exit value is ~$95-335k on asking-multiple evidence (D). Its role is an operating apprenticeship and modest cash engine; Pathway C (buying local cleaning books) is untested.",
+   "source_ids": [
+    "F09-S032"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "Coordinator harmonisation: fractional delivery staff; founder delivery time charged at market wage; selling capped at 0.25 / 0.30 FTE.",
+   "position": "accept",
+   "evidence": "Fractional staffing is the right representation: small cleaning firms use hourly lead cleaners and part-time inspectors, not one salaried supervisor per 25-50 sites. Charging founder delivery time at a market wage is the honest way to show that SDE is mostly his wage. My re-run (variable cost 0.635, supervisor $4,700, AR 10, founder delivery 0.2 FTE at capacity) gives: year-3 SDE $31.3k but EBITDA after wage only $8.8k; year-5 SDE $44.9k, EBITDA after wage $22.4k. This is close to the coordinator's corrected row (year-3 SDE $32.4k, year-5 $47.0k, trough -$1.9k).",
+   "source_ids": [
+    "F09-S040"
+   ],
+   "proposed_value_if_any": "Adopt the coordinator's corrected student row as base (year-3 SDE ~$31-32k)"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "Who funds the ~$81k working-capital trough in your base, and does that violate the brief's backing rule?",
+   "answer": "Nobody should. As submitted, yes, it violated the rule; I withdraw that base. The trough came from my assumptions of a salaried rep from year 4 and whole salaried supervisors at 15 accounts. Without hired sellers while he is a student, and with fractional hourly lead time, the trough is ~-$1-2k. That is covered by his $1,000 plus monthly autopay billed in advance. Hired sellers come only after measured retention and close rates, and are funded from retained earnings."
+  },
+  {
+   "question": "Why is the cleaner wage below the BLS median when the kill rule accepts $18/h?",
+   "answer": "It was an error of anchoring on the $15 minimum plus a premium. Local IDES 2025 data: janitor entry $16.34, median $19.22; maids median $17.21. I now use $17.75 base and $19.22 pessimistic. The kill rule stays at 'cannot hire at <=$18/h' as a demand-side test, and the margin threshold now uses $20.77 loaded for all hours."
+  },
+  {
+   "question": "What evidence supports 2.5%/month churn for small accounts?",
+   "answer": "None beyond ABM's qualitative 'high rate of client retention' on contracts cancellable at 30-90 days. It is an E assumption. At 4%/month the corrected base still makes ~$27k SDE in year 3 but plateaus near 19 accounts. The 6-month measured retention gate is the resolution."
+  },
+  {
+   "question": "Can clients be billed in advance by autopay, i.e. is AR of 30 days necessary?",
+   "answer": "For private small accounts, yes: monthly fee charged by ACH/card on the 1st for that month's service is a normal recurring-service practice (E, no source verified). AR of ~0-10 days is achievable, and the validation should require it. Federal accounts cannot: under 5 CFR 1315.4, payment is due on the contract date or 30 days after the payment period starts, in arrears. So the federal/prime-subcontract channel should stay a small share. The cash effect is small in the corrected model: trough -$1.9k at AR 30 vs -$0.7k at AR 10."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "~$31k SDE in year 3 (student base: selling 0.25/0.30 FTE, ~17 accounts, $132k revenue). EBITDA after charging the founder's selling and delivery time at market wage is only ~$9k; the SDE is mostly a ~$40/h wage for ~15 h/week. Range $25-35k across churn 1.5-4% and wage $17.75-19.22. Founder full-time from year 2: ~$63-66k.",
+ "revised_verdict": "Weakened vs team; red-team 'FAILS as primary' accepted. It does not fail as a self-funding business. Once my hiring assumptions are removed it needs no backing (trough ~-$1-2k). It is a credible, low-risk operating apprenticeship paying ~$25-35k/yr by year 3 for ~15 h/week. As a wealth vehicle it fails: ceiling ~$55k SDE as a student-run firm, ~$180k if full-time, EV in the low hundreds of thousands. Keep it only as a secondary or parallel cash-and-skills track, or as the entry point to buying local cleaning books once retention is proven.",
+ "what_would_change_your_mind": "Upgrade if, within 6 months: >=5 accounts at >=$38 per costed labour-hour, measured churn <=1.5%/month, walkthrough close >=30%, W-2 hires at <=$18/h, and a retiring local owner offering a book at <=2x SDE with seller financing. That would make the full-time and acquisition path credible. Kill if any of these hold: accepted prices imply <30% margin at $20.77/h loaded; hiring requires >=$19.50/h; churn >=4%/month over the first 6 months; or the founder cannot keep backup coverage without missing coursework."
+}

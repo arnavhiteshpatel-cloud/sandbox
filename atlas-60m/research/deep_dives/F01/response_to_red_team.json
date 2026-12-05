@@ -1,0 +1,131 @@
+{
+ "id": "F01",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT1 #1 / harmonisation: founder tax-prep hours missing; Jan-Apr overload; seasonal founder time; EA not before summer 2027",
+   "position": "accept",
+   "evidence": "Correct, and it is the biggest error in my base. My own ops table puts ~6 h on each return, yet the model never charged those hours or cut selling time for them. Spring 2027 instruction runs Jan 19-May 5 with finals May 7-13 (A, F01-S041). There is no EA testing in Mar-Apr (A, F01-S007). Spring break (Mar 13-21) does cover the 1120-S deadline week, but that does not rescue Feb-Apr. Fix: in season 1 the founder prepares no returns himself. Returns go to a contract EA/CPA who signs and is paid per return, or the firm sells bookkeeping + payroll only until he holds the EA. Selling FTE in Feb-Apr is near zero.",
+   "source_ids": [
+    "F01-S041",
+    "F01-S007",
+    "F01-S042"
+   ],
+   "proposed_value_if_any": "Season 1: tax returns outsourced (variable cost +~$300-500/return, E/U) or excluded; founder selling ~0 in Feb-Apr"
+  },
+  {
+   "criticism_or_correction": "Harmonisation: founder_eff capped at 0.25 FTE (y1) and 0.30 FTE (y2+ while premed)",
+   "position": "accept",
+   "evidence": "15 h/week minus delivery, review, tax season and exams cannot average 0.5 FTE of selling. My 0.5 was effectively the 'summers full-time / leaving premed' case. The full-time-from-year-2 row (y3 SDE ~$81k) is the right home for my old base.",
+   "source_ids": [
+    "F01-S041"
+   ],
+   "proposed_value_if_any": "founder_eff_y1 0.25; founder_eff_y2p 0.30 while premed"
+  },
+  {
+   "criticism_or_correction": "Harmonisation: fractional delivery staff; founder delivery time charged at market wage",
+   "position": "accept",
+   "evidence": "I had already worked around whole-FTE steps with a half-time unit, so fractional staffing is cleaner. Charging the founder's delivery hours at market wage is consistent with BRIEF rule 6 (owner earnings must charge the founder's labour).",
+   "source_ids": [
+    "F01-S029"
+   ],
+   "proposed_value_if_any": "As applied"
+  },
+  {
+   "criticism_or_correction": "RT1 #3: base churn 1.5%/mo better than Paychex",
+   "position": "accept",
+   "evidence": "Verified in Paychex's FY2026 10-K: payroll client retention 82-83% of the beginning base (A, F01-S039), about 1.5-1.6%/month. Paychex's base includes micro and self-service clients, so 5-30 employee firms may churn a bit less. A brand-new firm run by a 19-year-old, serving construction (5-yr establishment survival ~56%, A, F01-S028), has no claim to beat it.",
+   "source_ids": [
+    "F01-S039",
+    "F01-S028"
+   ],
+   "proposed_value_if_any": "monthly_churn p 0.025 / b 0.018 / o 0.012"
+  },
+  {
+   "criticism_or_correction": "RT1 #4 / correction to recurring_rev_per_cust_month: $500 blend needs high tax attach; QuickBooks Live is the sharper AI threat; Pilot $99 does not job-cost",
+   "position": "accept",
+   "evidence": "The $500 blend implicitly assumed most clients buy returns from us. I have no data on tax attach, and most 5-30 employee S-corps likely already have a CPA (E). Pilot Essentials is cash-basis with a standard chart of accounts and no payroll (C, F01-S013), so it is not a direct substitute for job-costed books. QuickBooks Live does sit inside the client's ledger, and its prices are not published (C, F01-S040).",
+   "source_ids": [
+    "F01-S013",
+    "F01-S040",
+    "F01-S014"
+   ],
+   "proposed_value_if_any": "recurring_rev b $450-475 (bookkeeping+payroll $450 floor, tax attach ~20-30%); p $375; o $600"
+  },
+  {
+   "criticism_or_correction": "RT1 #5: validation thresholds inconsistent with base (~1.5 clients by day 90 vs continue at 5); $350 floor below break-even; churn unobservable in 90 days",
+   "position": "accept",
+   "evidence": "The arithmetic is right. Once a bookkeeper delivers, $350 leaves ~$67/month of contribution, so a pass at $350 would be an economic fail. 'Continue' at 5 is an above-base bar; hitting it should be read as evidence the base is too pessimistic.",
+   "source_ids": [],
+   "proposed_value_if_any": "Continue (day 90): >= 3 retainers at >= $450 average (none < $400), >= 2 paid catch-ups, each client granted QBO + payroll access within 14 days of signing. Gate before any capital: all clients still paying at month 6, February deadlines met with zero penalties. Kill: <= 1 paying client after 150 conversations, or average < $400"
+  },
+  {
+   "criticism_or_correction": "RT1 #2: trust/access barrier untested; IRC 6694 exposure",
+   "position": "accept",
+   "evidence": "IRC 6694: greater of $1,000 or 50% of fee per unreasonable-position return (A, F01-S042). Anyone who prepares or assists in preparing returns for pay needs a PTIN (A, F01-S006). I have no data on owners' willingness to grant access. Making 'access granted within 14 days' and verbatim refusal reasons primary test metrics is the right fix.",
+   "source_ids": [
+    "F01-S042",
+    "F01-S006",
+    "F01-S022"
+   ],
+   "proposed_value_if_any": "Add metric: signed engagement + QBO/payroll access within 14 days; log refusal reasons verbatim"
+  },
+  {
+   "criticism_or_correction": "RT1 #6: overlap with F05; pick one",
+   "position": "partially accept",
+   "evidence": "I was not allowed to read F05, so I cannot check the 8-prospect overlap. The principle is right: 15 h/week cannot run two outbound businesses aimed at the same ~200 firms (A, F01-S001 count). Free audits as a door-opener are fine only if they take no delivery time.",
+   "source_ids": [
+    "F01-S001"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "RT1 #7: ceiling needs full-time founder; $60M route unevidenced",
+   "position": "accept",
+   "evidence": "Agreed, and consistent with my original framing: this is a capital-generation and deal-flow vehicle. Acquisition multiples rest on C/D evidence (F01-S026, S037). Judging it on SDE per founder-hour is sensible.",
+   "source_ids": [
+    "F01-S026",
+    "F01-S037"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "Corrected decision-table outputs (student base y3 SDE $38.7k, y5 $45k; full-time y3 $81k; optimistic y10 $3.7M)",
+   "position": "partially accept",
+   "evidence": "I accept the student base and the full-time row as the right two cases. I would shade the student base slightly lower, to ~$35k, for outsourced season-1 return costs. I reject the optimistic row as a planning case: $3.7M SDE by year 10 needs ~600+ clients and a management/review layer the generic model does not cost. It should be read as requiring acquisitions.",
+   "source_ids": [
+    "F01-S026"
+   ],
+   "proposed_value_if_any": "Student base y3 SDE ~$35k (range $30-40k); optimistic treated as an upper bound only"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "Where are the founder's return-preparation hours charged, and what happens to selling FTE in Feb-Apr?",
+   "answer": "Nowhere; that was an error. Fix: no founder-prepared returns in season 1 (a contract EA signs and is paid per return, or tax is excluded), and selling FTE ~0 in Feb-Apr. After the EA (earliest summer 2027), prep hours are charged at market wage."
+  },
+  {
+   "question": "What tax attach rate does the $500 blend assume?",
+   "answer": "Implicitly ~50-60%. That is unsupported (U); I have no data on how many ICP firms already have a CPA. The revised plan assumes 20-30% attach and $450 bookkeeping+payroll as the core price, and the $1k test records whether a CPA relationship already exists."
+  },
+  {
+   "question": "Why is base churn better than Paychex?",
+   "answer": "No good reason. Paychex FY2026 10-K shows 82-83% annual retention (A, F01-S039). Accept 1.8%/mo base."
+  },
+  {
+   "question": "Why does continue accept $350?",
+   "answer": "Mistake. At $350 contribution after delivery is ~$67/month. The floor is now a $450 average with none below $400."
+  },
+  {
+   "question": "What are QuickBooks Live Full Service prices?",
+   "answer": "Not published. On 2026-12-05 the page lists no price for Expert Assisted, Full Service or Cleanup and routes buyers to a consultation (F01-S040). Price is U; it remains the most relevant substitute inside clients' own ledgers."
+  },
+  {
+   "question": "Will the contract EA/CPA sign or only review; who carries 6694 exposure in season 1?",
+   "answer": "Season 1: the contract EA/CPA should be the signing preparer, engaged per return, carrying 6694 exposure (greater of $1,000 or 50% of fee, A). The founder assists under his PTIN, and this firm's E&O must cover it. Whether a substantial non-signing role also exposes him under the 6694 regulations I did not verify (U). If no EA will sign on those terms, exclude tax in season 1."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "~$35k SDE in year 3 for the student founder (range $30-40k; ~$5-10k after charging market wage); ~$80k if full-time from year 2",
+ "revised_verdict": "Weakened further versus the team. Legal, cheap to test and recurring, but as a premed side business it yields ~$35k/yr SDE by year 3, mostly the founder's own wage. It is worth running only as a capital-generation and deal-flow vehicle, or if he goes full-time. Run the revised $1k test ($450 floor, access-granted metric, no self-prepared returns in season 1, 6-month retention gate) before any backing.",
+ "what_would_change_your_mind": "Upward: >= 3 retainers at >= $450 within 90 days on <= 0.25 FTE of selling, all granting access within 14 days and all retained at month 6; or the founder choosing to go full-time. Downward: owners refusing payroll/bank access to a student (refusals > 70% of interested owners), realised average < $400, or any February/March deadline miss."
+}

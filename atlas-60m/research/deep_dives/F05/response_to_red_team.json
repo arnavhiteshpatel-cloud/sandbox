@@ -1,0 +1,121 @@
+{
+ "id": "F05",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT1 #1: hired sellers and account managers don't pay at SMB churn; growth from year 4 depends on hires that barely break even",
+   "position": "accept",
+   "evidence": "My own inputs confirm it. A rep produces 0.7 x 2 = 1.4 clients/month, so the steady-state book is 1.4/churn: ~25 clients at 5.5%, ~21.5 at 6.5%. At $600 with 10% variable cost and $250/client account-manager cost, contribution is ~$290/client, about $6.2k/month. Rep cost is $4.8k plus ~10% commission, about $6.1k/month, so roughly breakeven, and negative once G&A is included. My base growth after year 4 is therefore not bankable.",
+   "source_ids": [
+    "F05-S017",
+    "F05-S035"
+   ],
+   "proposed_value_if_any": "Hiring policy: no hired sellers until the founder has measured 6-month logo churn <=4.5%/month AND realised ARPU >=$750. Until then F05 is a capped founder-run income (corrected 'no hired sellers' rows)."
+  },
+  {
+   "criticism_or_correction": "RT1 #2 / correction recurring_rev_per_cust_month -> $600",
+   "position": "partially accept",
+   "evidence": "Re-read: WebFX Lite is $750 for $100-5,000 spend, but its LSA row appears ticked only on Pro ($975 or 15%) and Enterprise (C). So $750 is not an over-high benchmark for LSA management itself. The red team is still right on realised price: an unproven 19-year-old, a $400 LSA-only tier, and $400 pilots will blend below $750. Google's 'minimum budget of 10 leads per week' (A) at ~$60-130 per lead implies ~$2.6-5.6k/month spend, so $750 would be 13-29% of spend, at or above the 10-20% norm.",
+   "source_ids": [
+    "F05-S036",
+    "F05-S005",
+    "F05-S015",
+    "F05-S016"
+   ],
+   "proposed_value_if_any": "Base realised ARPU $600 (p $450, o $800). Measure blended realised price at renewal, not the pilot price."
+  },
+  {
+   "criticism_or_correction": "RT1 #3: deliverable shrinking under Google automation; argues for a setup fee, not a retainer",
+   "position": "partially accept",
+   "evidence": "Accepted facts (all A): auto-credits replaced disputes; badges merged; Maximize leads/Target CPL automate bidding; AI Max and AI Mode automate Search. Remaining recurring work is real but modest: lead rating/feedback (can earn credits), job-type/area/hours hygiene now that wrong-geo/job leads are not credited, seasonal budgets, review cadence, call-answer coaching, and the optional Search campaign. I have no evidence that managed LSA beats self-managed LSA (U).",
+   "source_ids": [
+    "F05-S003",
+    "F05-S005",
+    "F05-S006",
+    "F05-S022",
+    "F05-S023"
+   ],
+   "proposed_value_if_any": "Add a one-time 'LSA setup & verification' product ($300-500) as a separately measured offer. Keep the retainer only for clients who also run Search or want booked-job reporting. In pilots, record the client's self-managed baseline before changes."
+  },
+  {
+   "criticism_or_correction": "RT1 #4 / correction monthly_churn -> 6.5% base, 9% pessimistic; LocaliQ metric undefined; '85% referrals' misread",
+   "position": "accept",
+   "evidence": "Re-read the 10-K: the only passage is 'customer budget retention rates, averaging 95% in 2025', with no period or logo/revenue basis (A). Net customer count still fell 7%. AgencyAnalytics' 85% is the share of respondents citing referrals, not the share of new business (B, F05-S034). I mis-stated that in the acquisition-channel row. Agency lifetime data comes from survivors and does not transfer to cold-called contractors.",
+   "source_ids": [
+    "F05-S035",
+    "F05-S034",
+    "F05-S019"
+   ],
+   "proposed_value_if_any": "monthly_churn p 0.09 / b 0.065 / o 0.045"
+  },
+  {
+   "criticism_or_correction": "RT1 #5 / corrections founder_delivery_capacity -> 5, founder_eff_y1 -> 0.25, y2p capped 0.30 while premed",
+   "position": "accept",
+   "evidence": "Arithmetic check: 15 h/week x 4.3 = ~65 h/month. If ~40% (26 h) goes to delivery at 4-6 h/client/month plus 8-12 h setup per new client, capacity is ~4-5 clients, not 9. Selling time of 0.35 FTE plus 9 clients double-counted the same hours.",
+   "source_ids": [],
+   "proposed_value_if_any": "founder_delivery_capacity 5 in term (8 in summer is plausible but not modelled); founder_eff_y1 0.25; y2+ 0.30 while premed"
+  },
+  {
+   "criticism_or_correction": "RT1 #6: validation timing impossible (verification 3-4 weeks after documents; day-90 cannot have 45 live days)",
+   "position": "accept",
+   "evidence": "Google states 'On average, this process takes 3-4 weeks to complete after submitting your documents', and HVAC/plumbing/electrical are urgent categories with extra checks (A). A week-3/4 signing goes live ~day 50-60. Most small owners also do not know their prior cost per booked job.",
+   "source_ids": [
+    "F05-S009"
+   ],
+   "proposed_value_if_any": "Prioritise firms already running LSA or Google Ads (no verification delay, baseline exists; 4 of 48 show ad tags). Capture a baseline at signing (last 60 days of calls/jobs). Decision at day 120. Renewal test: >=$600/mo after >=45 live days. Track setup-fee-only demand separately. Lower 'continue' to >=2 paying clients by day 60 and >=2 renewals at >=$600 by day 120."
+  },
+  {
+   "criticism_or_correction": "RT1 #7: market size and competition force remote selling",
+   "position": "accept",
+   "evidence": "Consistent with my own data: 97 establishments in Champaign Co., 554 across 7 counties, ~300-350 residential-facing (E). Incumbents are visible on prospect sites. At 6.5% churn, 30 clients needs ~2 new/month (~7% of the pool per year) just to stay flat.",
+   "source_ids": [
+    "F05-S001",
+    "F05-S030"
+   ],
+   "proposed_value_if_any": "Local ceiling ~20-30 clients; expansion beyond requires remote selling with a weaker conversion edge (E)."
+  },
+  {
+   "criticism_or_correction": "RT1 #8: overlap with F01; pick one and use F05-style audits as door-opener",
+   "position": "partially accept",
+   "evidence": "Haven't read F01 (independence rule), so I can't judge its retention or ~1x-revenue claims. The 8 shared prospects show the lists overlap. Running two full businesses would split a 15 h/week founder; I agree with that. I'd keep F05 as a low-trust paid wedge (setup fee + optional retainer) rather than a free audit only: a paid $300-500 setup is real demand evidence and gives a first transaction with the owner.",
+   "source_ids": [],
+   "proposed_value_if_any": "One trades list, one sales motion: free Google audit -> paid LSA setup ($300-500) -> F01 as the primary recurring offer if F01's evidence holds; F05 retainer only on request."
+  },
+  {
+   "criticism_or_correction": "Coordinator harmonisation: fractional delivery staff; founder delivery time charged at market wage",
+   "position": "accept",
+   "evidence": "Both are methodologically right. Integer AM hires overstated step-costs, and treating founder delivery as free overstated profit. SDE should be read as mostly founder wage.",
+   "source_ids": [],
+   "proposed_value_if_any": "Use the corrected decision rows"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "What LSA cost per lead applies to Champaign HVAC/plumbing, and what ad spend does a pilot client need to commit?",
+   "answer": "Unknown (U). Google publishes no prices and says they vary by location, job type, lead type and bid mode (A). Proxies: LocaliQ's historical LSA average ~$60 (C, undated) and 2025 search CPL ~$128-129 for HVAC/plumbing (C). Google recommends a budget for >=10 leads/week (A), which implies ~$2.6-5.6k/month. I'd require a pilot commitment of >=$1,000-1,500/month of LSA spend (E). Below that, a $400-600 fee is a 30-60% overhead and the pilot can't produce enough leads to judge in 45 days."
+  },
+  {
+   "question": "How many of the 48 prospects already run LSA, and do they self-manage?",
+   "answer": "Unknown. I didn't scrape Google results (ToS and read-only constraints). From site code: 4 of 48 carry Google Ads conversion tags and 4 are served by RYNO/Blue Corona. LSA presence can only be observed by manual searches; that is now a day-1 task, and LSA-active firms are prioritised for the test."
+  },
+  {
+   "question": "Why is founder_delivery_capacity 9 when your hour budget supports ~5?",
+   "answer": "An error: I double-counted the same 15 h/week for selling and delivery. Corrected to 5 in term."
+  },
+  {
+   "question": "How does the day-90 renewal get 45 days of live data if verification takes 3-4 weeks after documents?",
+   "answer": "It doesn't. Accepted: move the decision to day 120, target already-verified LSA advertisers first, and record a baseline at signing."
+  },
+  {
+   "question": "What does SearchKings actually charge?",
+   "answer": "Unknown. Its FAQ says only 'predictable flat monthly fee', zero setup, month-to-month, $500 Google credit offer, and a buyout fee if leaving within 3 months (C). No price found on public pages. I won't guess."
+  },
+  {
+   "question": "Is LocaliQ's 95% budget retention monthly, and logo or revenue?",
+   "answer": "Undefined in the 10-K: there is a single mention with no period or basis (A, F05-S035). It is likely revenue-weighted (the word 'budget'), which understates logo churn among small accounts. Hence I accept 6.5% base / 9% pessimistic monthly logo churn until the founder's own cohort shows otherwise."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "~$30-35k SDE in year 3 as a premed student (corrected row: $34.6k; ~9 clients at ~$600), almost entirely the founder's own wage. ~$65k if full-time from year 2. No positive return from hired sellers under base churn.",
+ "revised_verdict": "Weakened further. Not a primary capital-generation vehicle. F05 is a fast, cheap, legitimate way to earn the first $1-5k/month and learn owner-direct selling, capped at ~$30-60k/yr unless measured churn is <=4.5%/month and realised price >=$750. Best used as a paid wedge (LSA setup fee + optional retainer) on a trades list whose primary recurring offer is stronger.",
+ "what_would_change_your_mind": "Upward: after day 120, a founder cohort with >=5 paying clients at realised ARPU >=$700, 6-month logo churn <=4% per month, managed clients beating their own pre-signing baseline cost per booked job by >=20%, and a close rate >=20% of audits. That would make one account manager and then one rep accretive. Downward (kill): <2 paid setups or pilots after 150 owner conversations, or no renewal at >=$600 after >=45 live days."
+}
