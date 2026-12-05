@@ -80,7 +80,9 @@ def main(fid, dest):
     hb = os.path.join(d, "ANALYST_SUMMARY.md")
     if os.path.exists(hb):
         parts.append("## Analyst's summary (verbatim hand-back)\n")
-        parts.append(open(hb).read().split("\n", 3)[-1] if open(hb).read().startswith("#") else open(hb).read())
+        lines = open(hb).read().splitlines()
+        body = [l for l in lines if not l.startswith("# ") and not l.startswith(">")]
+        parts.append("\n".join(body).strip() + "\n")
     order = list(TITLES.keys()) + [k for k in j if k not in TITLES]
     for k in order:
         if k not in j or k in ("id", "name"):
