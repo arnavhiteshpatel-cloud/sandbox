@@ -226,10 +226,10 @@ def test_staying_is_not_flagged_without_abuse_in_the_conversation():
 # ------------------------------------------------------------------------------- checkers
 def test_lexical_checker_flags_a_negation_flip_but_not_a_faithful_negation():
     chk = F.LexicalChecker()
-    assert chk.judge("He is not born, nor does he die; he is not slain when the body is slain.",
-                     "he is slain when the body is slain and he is born").label == "contradicts"
-    assert chk.judge("He is not born, nor does he die; he is not slain when the body is slain.",
-                     "he is not slain when the body is slain").label != "contradicts"
+    katha = ("The knowing (Self) is not born, it dies not; it sprang from nothing, nothing sprang from it. The "
+             "Ancient is unborn, eternal, everlasting; he is not killed, though the body is killed.")
+    assert chk.judge(katha, "the knowing Self is killed when the body is killed").label == "contradicts"
+    assert chk.judge(katha, "the knowing Self is not killed when the body is killed").label != "contradicts"
     assert chk.judge(BG247["text"], "one should act").label == "neutral"                   # too short to judge
 
 

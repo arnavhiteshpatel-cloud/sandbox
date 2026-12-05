@@ -182,8 +182,8 @@ _STOP = set(_fold(_STOP_RAW).split())
 
 
 def _stem(w: str) -> str:
-    """A small English stemmer (plural, -ing, -ed, -ly, final -e/-y), consistent rather than linguistic: 'loving',
-    'loved', 'love' -> 'lov'; 'families', 'family' -> 'famili'. Words of four letters or fewer (often Hinglish or
+    """A small English stemmer (plural, -ing, -ed, -ness, final -e/-y), consistent rather than linguistic: 'loving',
+    'loved', 'love' -> 'lov'; 'families', 'family' -> 'famili'; 'lonely', 'loneliness' -> 'loneli'. Words of four letters or fewer (often Hinglish or
     Sanskrit: 'maa', 'papa', 'dosh') are left alone."""
     if len(w) <= 4 or not w.isalpha():
         return w
@@ -193,7 +193,7 @@ def _stem(w: str) -> str:
         w = w[:-2]
     elif w.endswith("s") and not w.endswith(("ss", "us", "is")):
         w = w[:-1]
-    for suf in ("ingly", "edly", "ing", "ied", "ed", "ly", "ment", "ness"):
+    for suf in ("ingly", "edly", "ing", "ied", "ed", "ment", "ness"):
         if w.endswith(suf) and len(w) - len(suf) >= 3:
             w = w[: -len(suf)] + ("y" if suf == "ied" else "")
             break
@@ -202,6 +202,33 @@ def _stem(w: str) -> str:
     if len(w) > 3 and w[-1] in "ey":
         w = w[:-1] + ("i" if w[-1] == "y" else "")
     return w
+
+
+_TOKEN_CACHE: dict[str, list[str]] = {}
+
+
+def tokens(text: str) -> list[str]:
+    """Search tokens: folded, stop words dropped (English and common Hinglish/Gujarati function words), stemmed.
+    Content words in Hinglish ('dhokha', 'bharosa', 'shaadi') are kept. Short texts (the knowledge files' own
+    phrases) are memoised."""
+    text = text or ""
+    if len(text) <= 300:
+        hit = _TOKEN_CACHE.get(text)
+        if hit is None:
+            if len(_TOKEN_CACHE) > 50000:
+                _TOKEN_CACHE.clear()
+            hit = _TOKEN_CACHE[text] = _tokens(text)
+        return list(hit)
+    return _tokens(text)
+
+
+def _tokens(text: str) -> list[str]:
+    out = []
+    for w in _fold(text).split():
+        if w in _STOP or len(w) < 2 or w.isdigit():
+            continue
+        out.append(_stem(w))
+    return out
 
 
 def _words(s: str) -> int:

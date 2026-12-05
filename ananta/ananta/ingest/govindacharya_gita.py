@@ -90,11 +90,21 @@ def is_head(s: str) -> bool:
         re.search(r"\d\S{0,3}\s*$|^\s*\S{0,8}[\]\)\}]|\]", s))
 
 
-def is_pratika(s: str, vocab: ia_ocr.Vocab) -> bool:
+_WEAK_TAIL = re.compile(r"(?:^|\s)(?:[A-Za-z]{1,2}c[.,]?|[KkB][oce][.,]?)\s*$")
+
+
+def is_pratika(s: str, vocab: ia_ocr.Vocab, nxt: str = "") -> bool:
+    """A line holding the OCR of the Devanagari verse-opening followed by '&c.'. Weaker OCR forms of '&c.'
+    ('Bc.', 'ec.', 'Ko') count only when the next line starts with a printed verse number."""
     s = s.strip()
-    if not s or len(s) > 45 or not _PRATIKA_TAIL.search(s):
+    if not s or len(s) > 45:
         return False
-    body = _PRATIKA_TAIL.sub("", s).strip(" '‘’\"“”.,:;|°*-—")
+    tail = _PRATIKA_TAIL
+    if not tail.search(s):
+        if not (_WEAK_TAIL.search(s) and _NUM.match(nxt.strip())):
+            return False
+        tail = _WEAK_TAIL
+    body = tail.sub("", s).strip(" '‘’\"“”.,:;|°*-—")
     if not body:
         return True
     if ":" in body and re.search(r"\b(?:Up|Gi|Br|Bh|Sat|Ch)\b", body):
@@ -201,7 +211,8 @@ def clean_span(lines: list[str], a: int, b: int, vocab: ia_ocr.Vocab, stats: Cou
             kept.append((i, "\f"))
             i = j
             continue
-        if is_pratika(s, vocab):
+        nxt = next((lines[k] for k in range(i + 1, min(b, i + 6)) if lines[k].strip()), "")
+        if is_pratika(s, vocab, nxt):
             stats["pratika_lines_dropped"] += 1
             kept.append((i, "\x00PRATIKA"))
             i += 1

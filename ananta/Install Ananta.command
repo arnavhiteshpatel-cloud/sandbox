@@ -13,11 +13,16 @@
 #   3. installs/starts Ollama (free, local AI runtime from ollama.com) if it is not already running: a fixed
 #      version, checked against its SHA-256 checksum, Apple's notarization and Ollama's developer ID (Team ID)
 #   4. installs the scripture library, builds its search index, downloads the language model chosen for this
-#      Mac's memory, and the voice models (all stored in ~/Library/Application Support/Ananta)
+#      Mac (chip, memory and free disk are checked first, and a model that would not fit is never downloaded;
+#      see config/model_tiers.json and docs/INSTALL.md), and the voice models (all stored in
+#      ~/Library/Application Support/Ananta)
 #   5. makes Ananta start automatically when you log in, adds "Ananta" to your Applications, and opens it
 #   6. downloads the texts licensed for personal use only (GRETIL, DCS, Project Madurai) from their publishers
 #  Re-running it is safe: it only updates what changed. To update Ananta, run the installer of the new version
 #  (see docs/MAINTENANCE.md › Updating); your conversations and settings are kept.
+#  After installation Ananta works with no internet connection; only installing and updating need one.
+#  NOTE: this installer was written and checked (bash -n, shellcheck, unit tests of the hardware logic) on Linux.
+#  It has not yet been run on a Mac. Please report any problem, with ~/Library/Logs/Ananta-install.log.
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
 set -o pipefail
@@ -38,13 +43,18 @@ bold "Installing Ananta  ($(date))"
 [ "$(uname)" = "Darwin" ] || fail "This installer is for macOS."
 ARCH="$(uname -m)"
 RAM_GB=$(( $(sysctl -n hw.memsize) / 1073741824 ))
-echo "This Mac: $(sysctl -n machdep.cpu.brand_string), ${RAM_GB} GB memory, macOS $(sw_vers -productVersion)"
-if [ "$ARCH" != "arm64" ]; then
-  echo "Note: this is an Intel Mac. Ananta works, but local AI replies will be slow."
+MACOS_VERSION="$(sw_vers -productVersion)"
+echo "This Mac: $(sysctl -n machdep.cpu.brand_string), ${RAM_GB} GB memory, macOS ${MACOS_VERSION}"
+# Ollama (the local AI runtime) needs macOS 14 Sonoma or newer (docs.ollama.com/macos)
+[ "${MACOS_VERSION%%.*}" -ge 14 ] 2>/dev/null \
+  || fail "macOS ${MACOS_VERSION} is too old: Ananta's AI runtime needs macOS 14 Sonoma or newer. Update macOS in System Settings › General › Software Update, then run this installer again."
+[ "$RAM_GB" -ge 8 ] || fail "this Mac has ${RAM_GB} GB of memory; Ananta needs at least 8 GB."
+if [ "$ARCH" != "arm64" ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" != "1" ]; then
+  echo "Note: this is an Intel Mac. Ananta works, but the AI model runs on the processor only, so replies are slow."
 fi
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
-if [ "${FREE_GB:-99}" -lt 25 ]; then
-  echo "Warning: only ${FREE_GB} GB free disk space. The language model alone needs 3–40 GB depending on the Mac."
+if [ "${FREE_GB:-99}" -lt 12 ]; then
+  fail "only ${FREE_GB} GB of disk space is free. Ananta needs about 12 GB on an 8 GB Mac and about 27 GB on a 24 GB Mac (program, library, speech and language models). Free up space, then run this installer again."
 fi
 
 # Pinned downloads (D13). To update one: download the new file, check it, and replace the version and checksum here.
@@ -95,6 +105,9 @@ uv_sync --extra "$VOICE_EXTRA" --extra ingest || {
   uv_sync --extra ingest || fail "could not install Ananta's libraries"
 }
 "$PY" -m ananta.cli verify-install --record >/dev/null || echo "Note: could not record the installed program files."
+# Hardware check before any large download: chip, memory, GPU cores, macOS, free disk, and the model that fits.
+# It stops here (exit code 2) when this Mac cannot run Ananta, with the reason above.
+"$PY" -m ananta.cli hardware --preflight || fail "this Mac cannot run Ananta as it is (see the “Problem” lines above)"
 
 # 3. Ollama ────────────────────────────────────────────────────────────────────────────────────────────────────
 bold "3/5  Local AI runtime (Ollama)…"
@@ -135,6 +148,9 @@ if ! ollama_up; then
   ollama_up || fail "Ollama did not start. Open the Ollama app once by hand, then run this installer again."
 fi
 echo "Ollama is running."
+# Gemma 4 needs a recent Ollama (config/model_tiers.json › runtime_default.min_version). An Ollama that was already
+# installed may be older: stop with instructions rather than download a model it cannot run.
+"$PY" -m ananta.cli hardware --check-ollama || fail "the installed Ollama is too old for Ananta's language models (see above)"
 
 # 4. Library, search index, model, voice ───────────────────────────────────────────────────────────────────────
 bold "4/5  Scripture library, search index and language model…"
@@ -156,6 +172,8 @@ bold "Ananta is ready."
 echo "It runs privately on this Mac at http://127.0.0.1:8765 — opening it now."
 echo "The program now lives in $APP_DIR; you may delete or move the downloaded folder."
 echo "Tip: in Safari choose File › Add to Dock to use it like an app."
+echo "To measure how fast Ananta runs on this Mac (nothing is sent anywhere), run in Terminal:"
+echo "  bash \"$APP_DIR/scripts/validate_mac.sh\""
 open "http://127.0.0.1:8765"
 
 # 6. Texts licensed for personal use only ─────────────────────────────────────────────────────────────────────
