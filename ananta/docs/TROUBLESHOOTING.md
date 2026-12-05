@@ -38,6 +38,10 @@ fully on the GPU, voice, the iPhone certificate, file permissions, and checksums
 
 | What you see | What it means and what to do |
 |---|---|
+| "Open Ananta from its app" | The browser is not signed in (a bookmark in another browser, a Safari "Add to Dock" web app, or a session unused for 30 days). Open the Ananta app (Applications or Spotlight), or run `.venv/bin/python -m ananta.cli open` in the app folder. It signs this browser in with a one-time link. |
+| "This link has expired or was already used" | An opening link works once, within two minutes. Open the Ananta app again. |
+| "… is an Ollama cloud model … Ananta only uses models that run on this Mac" | The model chosen (in Settings, with `ananta model use`, or in `ANANTA_LLM_MODEL`) runs on ollama.com, so Ananta refuses it. Choose a local model: `ananta model recommend`, then `ananta model use TAG`. |
+| "Ollama is not reachable" / "could not check where model … runs" | Before the first reply Ananta asks Ollama whether the model runs on this Mac; if Ollama cannot answer, nothing is sent. Open the Ollama app, check `ananta doctor`. |
 | The browser cannot connect to 127.0.0.1:8765 | Run `ananta service status`. To restart Ananta: `launchctl kickstart -k gui/$(id -u)/org.ananta.server`, or `ananta service install`. The log is `~/Library/Application Support/Ananta/logs/server.log`. |
 | "The language model is not available" / "not reachable — is Ollama running?" | Open the Ollama app. Check: `curl http://127.0.0.1:11434/api/version`. If the model is missing: `ananta model pull`. |
 | Replies are very slow | 1) Run `ananta doctor`. If "model loaded on the GPU" says only part of the model is on the GPU, the rest runs on the CPU, which is many times slower. 2) Close large apps (browsers with many tabs, video editors, virtual machines). 3) Try the fast profile: `ananta profile fast`, then restart Ananta. 4) On 8–16 GB Macs, a smaller model is the honest answer. |
@@ -56,7 +60,11 @@ See [IPHONE.md](IPHONE.md). The usual causes:
 |---|---|
 | The iPhone cannot reach the Mac | Both must be on the same Wi-Fi, and the Mac must be awake. Allow "python" in the macOS firewall prompt (or System Settings › Network › Firewall › Options). Use the `.local` address. |
 | Safari warns the connection is not private | The certificate is not trusted yet: do IPHONE.md step 2, including Certificate Trust Settings. |
-| "This device is not paired" | Scan a new pairing code on the Mac. Links work once and expire after 15 minutes. |
+| "This device is not paired" | Scan a new pairing code on the Mac. Links work once and expire after 15 minutes. A device unused for 90 days is unpaired by itself. |
+| "Open Ananta on your Mac first" (certificate page) | The certificate is offered only while the Mac shows Settings › Use on iPhone, and for 15 minutes after. Open that page on the Mac, then reload on the iPhone. |
+| "Too many failed attempts from this device" | After 10 failed pairing attempts in 15 minutes a device is refused for a while. Wait 15 minutes and use a new pairing link. The Mac shows how many attempts failed. |
+| "Ananta only answers devices on this Mac's local network" | The iPhone is on another network (mobile data, guest Wi-Fi, a VPN). Join the same Wi-Fi as the Mac. |
+| The iPhone stopped reaching the Mac after the Mac changed network | Ananta listens only on the Mac's current Wi-Fi/Ethernet address and follows changes within about 30 seconds. Use the `.local` address; if the numeric one changed, see IPHONE.md › Offline behaviour. |
 | No microphone on the iPhone | Use the `https://` address, and make sure the certificate is trusted. |
 | It worked, then stopped after a router change | Use the `.local` address, or run `ananta cert --force` and install the new certificate on the iPhone. |
 

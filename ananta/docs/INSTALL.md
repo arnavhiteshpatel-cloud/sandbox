@@ -95,7 +95,7 @@ The steps print as they happen:
    fallback list is used. The speech models are downloaded too. Downloaded models are checked against their pinned
    checksums.
 6. Ananta is set to start when you log in, is added to `~/Applications`, and opens in your browser at
-   `http://127.0.0.1:8765`.
+   `http://127.0.0.1:8765`, signed in (see "Opening Ananta" below).
 7. Texts that may be read but not redistributed (GRETIL, the Digital Corpus of Sanskrit, Project Madurai) are
    downloaded from their publishers. You can already use Ananta while this runs. Two of them need Apple's
    command-line tools: if the installer says so, run `xcode-select --install` in Terminal, then run the installer
@@ -107,8 +107,17 @@ safe: it only does what is still missing.
 
 ## 5. Check that it works
 
-- Ananta opens in Safari. Spotlight ("Ananta") or `~/Applications/Ananta.app` open it again later. In Safari,
-  **File › Add to Dock** makes it feel like an app.
+- Ananta opens in Safari. Spotlight ("Ananta") or `~/Applications/Ananta.app` open it again later. To keep it at
+  hand, drag **Ananta** from `~/Applications` to the Dock.
+- **Opening Ananta.** Always open it with the Ananta app (or, in Terminal, `.venv/bin/python -m ananta.cli open`).
+  The app signs your browser in with a one-time link, using a secret kept in your data folder that only your macOS
+  account can read (`owner-secret`, permissions 0600). The browser then keeps a private session cookie for 30 days
+  after its last use. This is what stops **other accounts on the same Mac, and other programs**, from reading or
+  erasing your conversations through Ananta's address `127.0.0.1:8765`: without the sign-in they get nothing. A
+  bookmark of `http://127.0.0.1:8765` works in the same browser while it is signed in; otherwise the page says
+  "Open Ananta from its app". Safari's **File › Add to Dock** web apps keep their own cookies, so they are not
+  signed in: use the Ananta app instead. To sign every browser out, delete the `owner-secret` file in the data
+  folder (a new one is made at once).
 - In Terminal, the doctor command checks everything, including whether the model fits your Mac:
 
   ```
@@ -183,8 +192,18 @@ These need the internet, and they run only when you start them:
 | `ananta fetch-texts`, `ananta ingest` | downloading texts from their publishers |
 | The optional external model (Anthropic), if you turn it on in Settings | each reply. It is off by default, and needs your consent and API key. |
 
-The Ollama app may check ollama.com for updates to itself. That is Ollama's own behaviour, not Ananta's. It sends
-none of your conversations, and Ananta works whether or not that check succeeds.
+The Ollama app may check ollama.com for updates to itself, and may download and install a newer Ollama by itself
+(audit PS10; not yet confirmed on a Mac for the version the installer pins). That is Ollama's own behaviour, not
+Ananta's. It sends none of your conversations (only what an update check sends: the version, macOS and the chip),
+and Ananta works whether or not that check succeeds. An Ollama updated this way is still signed by Ollama, but it
+is no longer the exact version the installer checked. If you prefer no update checks, look in the Ollama menu-bar
+icon's settings for an automatic-update option and turn it off, or block Ollama's outgoing connections with a
+firewall; the language model keeps working without the internet.
+
+Ollama "cloud" models (names ending in `-cloud` or `:cloud`, such as `gpt-oss:120b-cloud`) run on ollama.com, not
+on your Mac. Ananta refuses them as the local model wherever the model is chosen (Settings, `ananta model use`,
+`ANANTA_LLM_MODEL`) and, before each first request, asks Ollama whether the model runs remotely, so an alias of a
+cloud model is refused too. If Ollama cannot answer, nothing is sent.
 
 ## What is downloaded
 
@@ -203,8 +222,9 @@ none of your conversations, and Ananta works whether or not that check succeeds.
   are kept (see `docs/MAINTENANCE.md › Updating`). When the recommended model for your Mac changes (for example,
   24 GB Macs move from the 12B to the 26B), the update downloads the new one. The old model stays in Ollama until
   you remove it with `ollama rm gemma4:12b-nvfp4`. A model you chose yourself is kept.
-- **Uninstall:** double-click **Uninstall Ananta.command**. It asks before deleting your data. Ollama and its
-  models are left in place, and the uninstaller prints how to remove them.
+- **Uninstall:** double-click **Uninstall Ananta.command**. It asks before deleting your data; when you delete
+  it, the installer's log (`~/Library/Logs/Ananta-install.log`) goes too. Ollama and its models are left in place,
+  and the uninstaller prints how to remove them.
 
 ## Using Ananta on your iPhone
 

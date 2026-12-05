@@ -39,7 +39,9 @@ installer chooses the language model that fits your Mac's memory. On a 24–36 G
 all, once (the model is 16 GB; the full list is in INSTALL.md › What is downloaded).
 
 When it finishes, Ananta opens in Safari at `http://127.0.0.1:8765`. Later, open it from Spotlight by typing
-"Ananta". To check that everything is in order, open Terminal and run:
+"Ananta" (or from Applications, or the Dock if you drag it there). Always open it this way: the Ananta app signs your
+browser in, so that other accounts on the same Mac cannot read your conversations. If a page says "Open Ananta from
+its app", that is all you need to do. To check that everything is in order, open Terminal and run:
 
 ```bash
 cd ~/Library/Application\ Support/Ananta/app && .venv/bin/python -m ananta.cli doctor
@@ -105,8 +107,10 @@ cd ~/Library/Application\ Support/Ananta/app && .venv/bin/python -m ananta.cli d
 - Nothing is sent to any company by default. An optional cloud model (your own Anthropic API key, billed to you)
   exists for people who want it. It is **off** by default, and it can only be turned on from the Mac itself, after
   a screen that shows exactly what would be sent and to whom. Ananta works fully without it.
-- Use on your iPhone is optional and works only on your home network, after you pair the phone (see
+- Use on your iPhone is optional. When it is on, Ananta answers devices on the Wi-Fi or Ethernet network your Mac
+  is connected to, and only after you pair them; turn it off before joining public or work Wi-Fi (see
   [IPHONE.md](IPHONE.md)).
+- On a Mac shared with others, each person's Ananta is their own: another macOS account cannot open yours.
 
 ## 7. If you are in crisis
 

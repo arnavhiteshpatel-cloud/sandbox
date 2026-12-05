@@ -26,6 +26,10 @@ async function context(opts = {}) {
     if (/Failed to load resource/.test(t)) return;          // HTTP errors are judged by the response check below
     if (m.type() === 'error' || /Content Security Policy/i.test(t)) problems.push('console: ' + t);
   });
+  // sign in as the Ananta app does: a one-time launch link sets the owner's session cookie (PS1)
+  const { path } = await (await fetch(base + '/__test/launch')).json();
+  const signin = await page.goto(base + path);
+  if (!signin || !signin.ok()) problems.push('sign-in failed: ' + (signin && signin.status()));
   page.on('response', (r) => {
     // the one expected 404: the deleted conversation, fetched on purpose to prove it is gone
     if (r.status() >= 400 && !(r.status() === 404 && /\/api\/conversations\/[^/]+$/.test(new URL(r.url()).pathname))) {

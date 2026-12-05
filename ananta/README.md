@@ -54,8 +54,9 @@ Mac or an iPhone.** In particular:
    Two of these need Apple's command-line tools: if the installer says so, run `xcode-select --install` in
    Terminal and open the installer again. Ananta works without them, with a smaller library.
 
-Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type "Ananta"), or in Safari choose
-**File › Add to Dock**.
+Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type "Ananta") or from Applications;
+drag it to the Dock to keep it at hand. The Ananta app signs your browser in, so other accounts and programs on the
+Mac cannot open your conversations.
 
 **Requirements:** macOS 14 (Sonoma) or later (Ollama needs it); Apple Silicon (M1 or newer) strongly recommended;
 8 GB memory minimum, 24–36 GB recommended; about 15–27 GB free disk space, depending on the model. The installer

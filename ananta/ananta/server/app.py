@@ -965,6 +965,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             # external-model disclosure and consent (final review F23). Also enforced where the model is used (PS3).
             raise HTTPException(400, "Cloud-hosted Ollama models are not allowed as the local model. Use the "
                                      "external model setting, which asks for consent, instead.")
+        _external_rules(request, clean, values)
         if "llm_num_ctx" in clean:
             try:
                 n = int(clean["llm_num_ctx"])
@@ -973,7 +974,6 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             if not MIN_CTX <= n <= MAX_CTX:
                 raise HTTPException(400, f"llm_num_ctx must be a whole number from {MIN_CTX} to {MAX_CTX}.")
             clean["llm_num_ctx"] = n
-        _external_rules(request, clean, values)
         if isinstance(lm, str) and lm.strip() and lm != st.settings.llm_model and st.settings.llm_provider == "ollama" \
                 and is_loopback_url(st.settings.llm_host):
             # an alias of a cloud model has no "cloud" in its name: ask Ollama (if it is not running, the check is

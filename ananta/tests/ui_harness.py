@@ -158,7 +158,15 @@ def build_app(home: Path, pace: float = 0.0, memory: bool = False):
     def record():
         return RECORD
 
-    # the catch-all page route was registered first: move the test route ahead of it
+    @app.get("/__test/launch")
+    def launch():
+        """A fresh one-time launch link (what `ananta open` makes), so each browser context can sign in the way the
+        Ananta app does (audit PS1). Test harness only."""
+        from ananta import owner
+        return {"path": owner.launch_url(8765).split("8765", 1)[1]}
+
+    # the catch-all page route was registered first: move the test routes ahead of it
+    app.router.routes.insert(0, app.router.routes.pop())
     app.router.routes.insert(0, app.router.routes.pop())
     return app
 
@@ -175,7 +183,7 @@ def main() -> None:
     app = build_app(home, a.pace, a.memory)
     import uvicorn
     print(f"READY http://127.0.0.1:{a.port}", flush=True)
-    uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning")
+    uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning", proxy_headers=False)
 
 
 if __name__ == "__main__":

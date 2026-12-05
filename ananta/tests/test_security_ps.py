@@ -144,7 +144,7 @@ def test_session_cookie_is_renewed_while_in_use(home):
     app = _app()
     c = _socket(app)
     old = owner.make_token("session", 3600, owner.load_secret())             # nearly expired
-    c.cookies.set(owner.COOKIE, old)
+    c.cookies.set(owner.COOKIE, old, domain="127.0.0.1")
     r = c.get("/api/settings")
     assert r.status_code == 200 and "ananta_owner=" in r.headers.get("set-cookie", "")
     fresh = _signed_in(app)

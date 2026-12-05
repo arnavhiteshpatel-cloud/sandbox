@@ -244,7 +244,8 @@ Outside this team's list, kept minimal:
   - the launchd Umask;
   - the iOS profile with the narrower name constraints.
 - The loopback server trusts every local account. Shared Macs need a per-user secret (for example a cookie issued
-  through a launch URL whose token is in a 0600 file).
+  through a launch URL whose token is in a 0600 file). **Done after the final audit (PS1):** see
+  `audit/FINAL_PRIVACY_SECURITY_AUDIT.md › Remediation`.
 - Force the pinned revisions at download time: pass `revision=` in `voice/stt.py`, and pre-fetch the fastembed
   models by revision. Those files belong to other teams.
 - A signed release (for example a minisign signature of a release manifest) and an opt-in update check.

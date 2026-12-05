@@ -1095,8 +1095,9 @@ def cmd_serve(a) -> None:
             out.append(Server(config(_ca_app(ca, window=app.state.ananta.ca_window, nets=app.state.lan_nets),
                                      ip, a.ca_port)))
         # the pairing link is not printed: this output goes to the server log. It is shown on the Mac only.
-        _say(f"iPhone access on {', '.join(f'{i['name']} {i['ip']}' for i in info['interfaces'])} only "
-             f"(fingerprint {ca_fingerprint(ca)}): open Ananta's Settings › Use on iPhone on this Mac.")
+        where = ", ".join(f"{i['name']} {i['ip']}" for i in info["interfaces"])
+        _say(f"iPhone access on {where} only (fingerprint {ca_fingerprint(ca)}): open Ananta's Settings › Use on "
+             "iPhone on this Mac.")
         return out
 
     async def run():
