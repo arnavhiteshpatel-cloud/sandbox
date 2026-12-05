@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free CSV to California eCPR XML (V2) Converter - Certified Payroll, Offline</title>
+<meta name="description" content="Free tool that converts a certified payroll spreadsheet (CSV) into the California DIR eCPR XML version 2.0 format. Runs entirely in your browser; your payroll data never leaves your computer.">
+<style>
+  :root { --fg:#1d2228; --muted:#5a6470; --line:#d5dae0; --bg:#f6f7f9; --accent:#1f4e79; --err:#a4161a; --errbg:#fdeceb; --warn:#7a5200; --warnbg:#fff6e0; --ok:#1e6b34; --okbg:#e8f5ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin:16px 0; }
+  .note { border-left:4px solid var(--accent); background:#eef3f8; padding:10px 14px; margin:10px 0; }
+  .disclaimer { border-left:4px solid var(--warn); background:var(--warnbg); padding:10px 14px; }
+  button, .btn { font:inherit; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:7px 14px; border-radius:4px; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  textarea { width:100%; min-height:180px; font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; border:1px solid var(--line); border-radius:4px; padding:8px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:4px 7px; text-align:left; vertical-align:top; }
+  th { background:#f0f2f5; }
+  .scroll { overflow:auto; max-height:380px; }
+  pre { background:#f8f9fb; border:1px solid var(--line); padding:10px; overflow:auto; max-height:380px; font-size:12px; }
+  .status { padding:10px 14px; border-radius:4px; margin:10px 0; font-weight:600; }
+  .status.err { background:var(--errbg); color:var(--err); }
+  .status.ok { background:var(--okbg); color:var(--ok); }
+  .status.warn { background:var(--warnbg); color:var(--warn); }
+  .placeholder { border:2px dashed var(--line); background:#fafbfc; }
+  .muted { color:var(--muted); font-size:13px; }
+  code { background:#f0f2f5; padding:0 3px; border-radius:3px; }
+  footer { color:var(--muted); font-size:13px; padding-bottom:40px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CSV to California eCPR XML Converter (Schema V2)</h1>
+  <p class="lead">For public-works contractors and subcontractors who run payroll in Gusto, QuickBooks, ADP or a spreadsheet:
+  turn a simple CSV of your weekly certified payroll into an XML file in the California DIR eCPR <strong>version 2.0</strong> format,
+  ready to upload in the DIR eCPR system. Free. No account. Works offline.</p>
+  <div class="note"><strong>Your data stays on your computer.</strong> All processing happens locally in this browser page.
+  Nothing is uploaded: the page makes no network requests at all (a built-in Content-Security-Policy blocks every
+  connection), and it keeps nothing after you close it. You can save this page and use it with no internet connection.</div>
+</header>
+
+<main>
+<section class="disclaimer" aria-label="Disclaimer">
+  <strong>Disclaimer.</strong> This is an independent tool. It is <strong>not affiliated with, endorsed by, or provided by</strong>
+  the California Department of Industrial Relations (DIR). It is not legal, tax or payroll advice. You are responsible for the
+  accuracy and completeness of your certified payroll records, prevailing wage rates, classifications and calculations.
+  The converter checks the file format and some arithmetic; it does not check that wages meet the prevailing wage determination.
+  Always review the result in DIR's eCPR system (for example, upload as a draft and review) before final submission.
+</section>
+
+<section>
+  <h2>1. Get the CSV template</h2>
+  <p>One row per employee, per classification, per week. An employee who worked two classifications in the same week gets two rows
+  (repeat the employee's details, or leave them blank on the second row). Rows for different weeks or projects produce separate XML files.</p>
+  <div class="row">
+    <button id="btnTemplate" type="button">Download blank CSV template</button>
+    <button id="btnExample" type="button" class="secondary">Load example data (DIR's official V2 sample)</button>
+  </div>
+  <details>
+    <summary>Column guide</summary>
+    <div class="scroll"><table id="colGuide"><thead><tr><th>Column</th><th>Required</th><th>Applies to</th><th>Description</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<section>
+  <h2>2. Paste or open your CSV</h2>
+  <div class="row">
+    <label>Open a CSV file: <input type="file" id="fileInput" accept=".csv,.txt,text/csv"></label>
+    <span class="muted">The file is read by this page only; it is not uploaded.</span>
+  </div>
+  <textarea id="csvInput" spellcheck="false" placeholder="Paste CSV here (you can also copy cells straight from Excel or Google Sheets, including the header row)"></textarea>
+  <div class="row">
+    <button id="btnConvert" type="button">Validate and convert</button>
+    <button id="btnClear" type="button" class="secondary">Clear</button>
+  </div>
+</section>
+
+<section id="results" class="hidden" aria-live="polite">
+  <h2>3. Results</h2>
+  <div id="status" class="status"></div>
+  <div id="errorsBox" class="hidden">
+    <h3>Errors (must be fixed)</h3>
+    <div class="scroll"><table id="errorsTable"><thead><tr><th>Row</th><th>Column</th><th>Problem</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div id="warningsBox" class="hidden">
+    <h3>Warnings (please review)</h3>
+    <div class="scroll"><table id="warningsTable"><thead><tr><th>Row</th><th>Column</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div id="files"></div>
+</section>
+
+<section class="placeholder" aria-label="Email updates placeholder">
+  <h2>Email updates (placeholder - not active)</h2>
+  <p class="muted">We may add saved employee lists, direct import from Gusto/QuickBooks exports, and multi-week batches.
+  This sign-up box is a <strong>placeholder only</strong>: it is disabled, it has no destination, and nothing you type here is
+  collected or sent anywhere.</p>
+  <div class="row">
+    <input type="email" placeholder="you@example.com (inactive placeholder)" disabled aria-disabled="true" style="padding:6px;min-width:260px">
+    <button type="button" disabled>Notify me (coming later)</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Format: California DIR eCPR XML schema version 2.0 (namespace <code>https://www.dir.ca.gov/Public-Works/CPR/eCPR-v2.xsd</code>),
+  per DIR's "eCPR XML Guidelines, XML Schema Version 2.0" and the official V2 sample and blank XML files published on
+  DIR's Certified Payroll Reporting page (dir.ca.gov/Public-Works/Certified-Payroll-Reporting.html).
+  The weekly summary CSV uses a layout similar to the federal WH-347 for your own review; it is not an official form.</p>
+  <p>Independent tool; not affiliated with the State of California or DIR. No cookies, no analytics, no network access.</p>
+</footer>
+
+<script>
+/*__ECPR_JS__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = window.ECPR;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, attrs) {
+    var n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+  function download(name, content, type) {
+    var blob = new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = el('a', null, { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // column guide
+  var levels = { P: 'every row (payroll)', E: 'employee', C: 'each row (classification)' };
+  var guideBody = $('colGuide').tBodies[0];
+  E.COLUMNS.forEach(function (c) {
+    var tr = el('tr');
+    tr.appendChild(el('td', c.key));
+    tr.appendChild(el('td', c.req === 'yes' ? 'Yes' : c.req === 'cond' ? 'See note' : 'No'));
+    tr.appendChild(el('td', levels[c.level]));
+    tr.appendChild(el('td', c.desc));
+    guideBody.appendChild(tr);
+  });
+
+  $('btnTemplate').addEventListener('click', function () { download('ecpr_v2_template.csv', E.templateCSV(), 'text/csv'); });
+  $('btnExample').addEventListener('click', function () { $('csvInput').value = E.sampleCSV(); });
+  $('btnClear').addEventListener('click', function () { $('csvInput').value = ''; $('fileInput').value = ''; $('results').classList.add('hidden'); });
+  $('fileInput').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () { $('csvInput').value = String(reader.result); };
+    reader.readAsText(f);
+  });
+
+  function fillTable(table, items) {
+    var body = table.tBodies[0];
+    while (body.firstChild) body.removeChild(body.firstChild);
+    items.forEach(function (it) {
+      var tr = el('tr');
+      tr.appendChild(el('td', String(it.row)));
+      tr.appendChild(el('td', it.column));
+      tr.appendChild(el('td', it.message));
+      body.appendChild(tr);
+    });
+  }
+
+  function previewTable(p) {
+    var t = el('table'), head = el('tr');
+    ['Employee', 'ID', 'Classification', 'Level', 'ST hrs', 'OT hrs', 'DT hrs', 'Rate ST', 'Gross (project)', 'Deductions', 'Net', 'Check #'].forEach(function (h) { head.appendChild(el('th', h)); });
+    var thead = el('thead'); thead.appendChild(head); t.appendChild(thead);
+    var tb = el('tbody');
+    p.employees.forEach(function (e) {
+      e.classifications.forEach(function (c, i) {
+        var tr = el('tr');
+        [i === 0 ? e.lastName + ', ' + e.firstName : '', i === 0 ? (e.ssn ? 'SSN ...' + e.ssn.slice(-4) : 'ITIN ...' + e.itin.slice(-4)) : '',
+          c.name, c.employeeLevel + (c.apprenticeLevel ? ' ' + c.apprenticeLevel : ''), c.totSt, c.totOt, c.totDt, c.rateSt,
+          i === 0 ? e.grossThisProject : '', i === 0 ? e.deductions.total : '', i === 0 ? e.netWagePaidWeek : '', i === 0 ? e.checkNum : '']
+          .forEach(function (v) { tr.appendChild(el('td', v)); });
+        tb.appendChild(tr);
+      });
+    });
+    t.appendChild(tb);
+    var wrap = el('div', null, { class: 'scroll' }); wrap.appendChild(t);
+    return wrap;
+  }
+
+  $('btnConvert').addEventListener('click', function () {
+    var res = E.convert($('csvInput').value);
+    $('results').classList.remove('hidden');
+    var st = $('status');
+    if (!res.ok) {
+      st.className = 'status err';
+      st.textContent = res.errors.length + ' error(s) found. Fix them in your spreadsheet and convert again. No XML was created.';
+    } else if (res.warnings.length) {
+      st.className = 'status warn';
+      st.textContent = 'Converted ' + res.files.length + ' payroll file(s) with ' + res.warnings.length + ' warning(s). Review the warnings before uploading.';
+    } else {
+      st.className = 'status ok';
+      st.textContent = 'Converted ' + res.files.length + ' payroll file(s). No problems found.';
+    }
+    fillTable($('errorsTable'), res.errors);
+    $('errorsBox').classList.toggle('hidden', !res.errors.length);
+    fillTable($('warningsTable'), res.warnings);
+    $('warningsBox').classList.toggle('hidden', !res.warnings.length);
+
+    var files = $('files');
+    while (files.firstChild) files.removeChild(files.firstChild);
+    res.files.forEach(function (f, i) {
+      var p = res.payrolls[i];
+      var box = el('div');
+      box.appendChild(el('h3', 'Project ' + f.projectID + ', week ending ' + f.weekEnding +
+        (f.statementOfNP ? ' (statement of non-performance)' : ' - ' + f.employeeCount + ' employee(s), ' + f.classificationCount + ' classification row(s)')));
+      var r = el('div', null, { class: 'row' });
+      var bx = el('button', 'Download XML (' + f.filename + ')', { type: 'button', 'data-kind': 'xml' });
+      bx.addEventListener('click', function () { download(f.filename, f.xml, 'application/xml'); });
+      var bs = el('button', 'Download weekly summary CSV', { type: 'button', class: 'secondary', 'data-kind': 'summary' });
+      bs.addEventListener('click', function () { download(f.summaryFilename, f.summaryCsv, 'text/csv'); });
+      r.appendChild(bx); r.appendChild(bs);
+      box.appendChild(r);
+      if (!f.statementOfNP) box.appendChild(previewTable(p));
+      var det = el('details'); det.appendChild(el('summary', 'Show XML'));
+      det.appendChild(el('pre', f.xml, { class: 'xml-preview' }));
+      box.appendChild(det);
+      files.appendChild(box);
+    });
+  });
+})();
+</script>
+</body>
+</html>

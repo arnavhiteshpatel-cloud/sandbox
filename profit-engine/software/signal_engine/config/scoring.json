@@ -9,38 +9,28 @@
       "corroboration_bonus": 10,
       "contactable_bonus": 3,
       "flag_penalties": {
-        "startup": 12
+        "startup": 12,
+        "same_address_carrier": 15
       },
       "rules": [
         {
           "id": "authority_pending_fleet",
-          "label": "New for-hire authority pending with 2+ trucks",
+          "label": "New for-hire authority pending with 2+ trucks (ignored for equipment finance, RT3)",
           "signal_type": "authority_pending",
           "min_amount": 2,
-          "base": 34,
-          "amount": {
-            "mode": "linear",
-            "per_unit": 3,
-            "cap": 15
-          },
-          "flag": "startup",
-          "group": "fmcsa_new_entrant"
+          "ignore": true
         },
         {
           "id": "authority_pending",
-          "label": "New for-hire authority pending",
+          "label": "New for-hire authority pending (ignored for equipment finance, RT3)",
           "signal_type": "authority_pending",
-          "base": 22,
-          "flag": "startup",
-          "group": "fmcsa_new_entrant"
+          "ignore": true
         },
         {
           "id": "authority_granted",
-          "label": "Authority granted (now operating)",
+          "label": "Authority granted (now operating) (ignored for equipment finance, RT3)",
           "signal_type": "authority_granted",
-          "base": 15,
-          "flag": "startup",
-          "group": "fmcsa_new_entrant"
+          "ignore": true
         },
         {
           "id": "fleet_growth",
@@ -83,11 +73,9 @@
         },
         {
           "id": "new_carrier",
-          "label": "New single-truck carrier",
+          "label": "New single-truck carrier (ignored for equipment finance, RT3)",
           "signal_type": "new_motor_carrier",
-          "base": 24,
-          "flag": "startup",
-          "group": "fmcsa_new_entrant"
+          "ignore": true
         },
         {
           "id": "fed_award_heavy",
@@ -113,7 +101,28 @@
             "per_decade": 18,
             "cap": 30
           },
-          "psc_regex": "^[A-Z]"
+          "psc_regex": "^[A-Z]",
+          "max_amount": 2000000
+        },
+        {
+          "id": "fed_award_heavy_large",
+          "label": "Large federal award (> $2M): usually an established contractor with bank lines",
+          "signal_type": "federal_contract_award",
+          "naics_prefixes": [
+            "23",
+            "21",
+            "11",
+            "31",
+            "32",
+            "33",
+            "48",
+            "49",
+            "562",
+            "5617",
+            "8113"
+          ],
+          "psc_regex": "^[A-Z]",
+          "base": 10
         },
         {
           "id": "fed_award_goods",
@@ -212,17 +221,16 @@
         },
         {
           "id": "license_food",
-          "label": "New food-service business license",
+          "label": "New food-service business license (ignored for equipment finance, RT3)",
           "signal_type": "business_license",
           "categories": [
             "food_service"
           ],
-          "base": 36,
-          "flag": "startup"
+          "ignore": true
         },
         {
           "id": "license_medical_auto",
-          "label": "New medical/auto/fitness license",
+          "label": "New medical/auto/fitness license (ignored for equipment finance, RT3)",
           "signal_type": "business_license",
           "categories": [
             "medical",
@@ -230,8 +238,7 @@
             "fitness",
             "industrial"
           ],
-          "base": 30,
-          "flag": "startup"
+          "ignore": true
         },
         {
           "id": "license_other",
@@ -239,7 +246,8 @@
           "signal_type": "business_license",
           "ignore": true
         }
-      ]
+      ],
+      "_changes": "2026-12-05 red team RT3: pending/granted authorities, single-truck carriers and new business licenses are ignored for equipment finance (start-up paper, saturated lead market, small tickets); federal awards > $2M score low (established contractors with bank lines); new fleets sharing an address with another active carrier are penalised (possible re-registration). See research/RT_redteam/RT3_category_b.md."
     },
     "commercial_insurance": {
       "description": "Business with a new or changed insurable exposure (new authority, new contract, new premises).",

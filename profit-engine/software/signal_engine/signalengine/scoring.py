@@ -43,6 +43,8 @@ def _matches(rule: dict, s) -> bool:
         return False
     if rule.get("min_amount") is not None and (s["amount"] is None or s["amount"] < rule["min_amount"]):
         return False
+    if rule.get("max_amount") is not None and (s["amount"] is None or s["amount"] > rule["max_amount"]):
+        return False
     return True
 
 
@@ -83,6 +85,9 @@ def score_entity(con, entity, need_name: str, need: dict, today: date | None = N
         val = pts * decay * repeat
         if rule.get("flag") and rule["flag"] not in flags:
             flags.append(rule["flag"])
+        for f in json.loads(s["details_json"] or "{}").get("flags", []):   # data-derived flags (e.g. same_address_carrier)
+            if f not in flags:
+                flags.append(f)
         parts.append({"signal_id": s["id"], "type": s["signal_type"], "source": s["source_id"], "group": rule.get("group"), "date": s["signal_date"], "rule": rule["id"],
                       "points": round(val, 1), "why": f"{rule.get('label', rule['id'])}: {why}; "
                       f"recency x{decay:.2f}" + (f"; repeat x{repeat:.2f}" if n else ""),

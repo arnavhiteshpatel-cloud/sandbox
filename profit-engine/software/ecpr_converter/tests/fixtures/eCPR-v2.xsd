@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:CPR="https://www.dir.ca.gov/Public-Works/CPR/eCPR-v2.xsd"
+           targetNamespace="https://www.dir.ca.gov/Public-Works/CPR/eCPR-v2.xsd"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:annotation>
+    <xs:documentation source="https://www.dir.ca.gov/public-works/cpr/V2-Blank-XML-Schema.xml">
+      eCPR Version 2.0 schema. This XSD is published at https://www.dir.ca.gov/Public-Works/CPR/eCPR-v2.xsd
+      A blank, commented sample XML document is published at https://www.dir.ca.gov/public-works/cpr/V2-Blank-XML-Schema.xml
+    </xs:documentation>
+  </xs:annotation>
+
+  <!--
+    XML Schema for electronic California Payroll Records — Version 2.0
+
+    Employee-level element order:
+      firstName, lastName, middleName, address, ssn, itin, notes,
+      classifications, payments, deductions, earnings
+
+    Canonical classification element order:
+      classificationOther, craft, craftOther, employeeLevel, apprenticeLevel,
+      hrsWorkedEachDay, fringePaid, fringe, totHrs, hrlyPayRate
+
+    Source of truth fields (stored directly, not recomputed):
+      totalFringeRate, totalHrlyPayRateStraightTime/Overtime/Doubletime (in hrlyPayRate)
+      totalDeductions (in deductions)
+  -->
+
+  <xs:element name="eCPR">
+    <xs:complexType>
+      <xs:sequence>
+
+        <xs:element name="version">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="2\.[0-9]+"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+
+        <!-- ═══ CONTRACTOR INFO ═══ -->
+        <xs:element name="contractorInfo">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="contractorName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="56"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="contractorPWCR">
+                <xs:annotation><xs:documentation>10-digit PWCR number.</xs:documentation></xs:annotation>
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[0-9]{10}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- ═══ PROJECT INFO ═══ -->
+        <xs:element name="projectInfo">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="awardingBody" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="56"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="projectID">
+                <xs:annotation><xs:documentation>DLSE project ID. 1 to 18 digits.</xs:documentation></xs:annotation>
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[0-9]{1,18}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- ═══ PAYROLL INFO ═══ -->
+        <xs:element name="payrollInfo">
+          <xs:complexType>
+            <xs:sequence>
+
+              <xs:element name="statementOfNP">
+                <xs:annotation><xs:documentation>Must be "true" or "false" (lowercase).</xs:documentation></xs:annotation>
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="true|false"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+
+              <xs:element name="forWeekEnding">
+                <xs:annotation><xs:documentation>Week ending date. YYYY-MM-DD. Must be a real calendar date. Week start must be on or after 2010-01-01.</xs:documentation></xs:annotation>
+                <xs:simpleType>
+                  <xs:restriction base="xs:date"/>
+                </xs:simpleType>
+              </xs:element>
+
+              <xs:element name="payrollNum" minOccurs="0">
+                <xs:annotation><xs:documentation>System-assigned. Leave empty or omit.</xs:documentation></xs:annotation>
+              </xs:element>
+
+              <xs:element name="amendmentNum" minOccurs="0">
+                <xs:annotation><xs:documentation>System-assigned. Leave empty or omit.</xs:documentation></xs:annotation>
+              </xs:element>
+
+              <!-- ─── EMPLOYEES (max 500) ─── -->
+              <xs:element name="employees" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>
+                    Required unless statementOfNP is "true". A Statement of Non-Performance has no
+                    employees to list, so the element may be omitted or left empty; any employees
+                    listed are ignored. XSD 1.0 cannot make an element conditional on another
+                    element's value, so this schema leaves it optional and the submission system
+                    rejects a payroll with statementOfNP "false" that omits it. Maximum 500 employees.
+                  </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="employee" nillable="true" minOccurs="0" maxOccurs="500">
+                      <xs:complexType>
+                        <xs:sequence>
+
+                          <xs:element name="firstName">
+                            <xs:annotation><xs:documentation>Required. Maximum 56 characters.</xs:documentation></xs:annotation>
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:minLength value="1"/>
+                                <xs:maxLength value="56"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+
+                          <xs:element name="lastName">
+                            <xs:annotation><xs:documentation>Required. Maximum 56 characters.</xs:documentation></xs:annotation>
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:minLength value="1"/>
+                                <xs:maxLength value="56"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+
+                          <xs:element name="middleName" minOccurs="0">
+                            <xs:annotation><xs:documentation>Optional. Maximum 56 characters. Existing value not cleared when empty.</xs:documentation></xs:annotation>
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="56"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+
+                          <xs:element name="address">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="street">
+                                  <xs:annotation><xs:documentation>Required. Maximum 100 characters.</xs:documentation></xs:annotation>
+                                  <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                      <xs:minLength value="1"/>
+                                      <xs:maxLength value="100"/>
+                                    </xs:restriction>
+                                  </xs:simpleType>
+                                </xs:element>
+                                <xs:element name="city">
+                                  <xs:annotation><xs:documentation>Required. Maximum 250 characters.</xs:documentation></xs:annotation>
+                                  <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                      <xs:minLength value="1"/>
+                                      <xs:maxLength value="250"/>
+                                    </xs:restriction>
+                                  </xs:simpleType>
+                                </xs:element>
+                                <xs:element name="state">
+                                  <xs:annotation><xs:documentation>Exactly 2 uppercase letters. e.g. CA</xs:documentation></xs:annotation>
+                                  <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                      <xs:pattern value="[A-Z]{2}"/>
+                                    </xs:restriction>
+                                  </xs:simpleType>
+                                </xs:element>
+                                <xs:element name="zip">
+                                  <xs:annotation><xs:documentation>5-digit ZIP code or ZIP+4 format. e.g. 94612 or 94612-1234</xs:documentation></xs:annotation>
+                                  <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                      <xs:pattern value="[0-9]{5}(-[0-9]{4})?"/>
+                                    </xs:restriction>
+                                  </xs:simpleType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+
+                          <xs:element name="ssn">
+                            <xs:annotation><xs:documentation>9 numeric digits, no dashes. Leave empty if using ITIN. At least one of ssn or itin must be populated. Must be unique within the submission.</xs:documentation></xs:annotation>
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:pattern value="[0-9]{9}|"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+
+                          <xs:element name="itin">
+                            <xs:annotation><xs:documentation>9 numeric digits. Leave empty if using SSN. At least one of ssn or itin must be populated.</xs:documentation></xs:annotation>
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:pattern value="[0-9]{9}|"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+
+                          <xs:element name="notes" minOccurs="0">
+                            <xs:annotation><xs:documentation>Optional. Maximum 256 characters. HTML tags are stripped before storage.</xs:documentation></xs:annotation>
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="256"/>
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+
+                          <!-- ─── CLASSIFICATIONS ─── -->
+                          <xs:element name="classifications">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="classification" minOccurs="1" maxOccurs="unbounded">
+                                  <xs:annotation>
+                                    <xs:documentation>
+                                      One element per classification worked. Combined ST+OT+DT across
+                                      all classifications for any single day must not exceed 24 hours.
+                                      Element order: classificationOther, craft, craftOther,
+                                      employeeLevel, apprenticeLevel, hrsWorkedEachDay,
+                                      fringePaid, fringe, totHrs, hrlyPayRate.
+                                    </xs:documentation>
+                                  </xs:annotation>
+                                  <xs:complexType>
+                                    <xs:sequence>
+
+                                      <xs:element name="craft">
+                                        <xs:annotation><xs:documentation>Required. Must not be empty. Maximum 100 characters.</xs:documentation></xs:annotation>
+                                        <xs:simpleType>
+                                          <xs:restriction base="xs:string">
+                                            <xs:minLength value="1"/>
+                                            <xs:maxLength value="100"/>
+                                          </xs:restriction>
+                                        </xs:simpleType>
+                                      </xs:element>
+
+                                      <xs:element name="employeeLevel">
+                                        <xs:annotation><xs:documentation>Required. Must be "journeyman" or "apprentice" (lowercase).</xs:documentation></xs:annotation>
+                                        <xs:simpleType>
+                                          <xs:restriction base="xs:string">
+                                            <xs:pattern value="journeyman|apprentice"/>
+                                          </xs:restriction>
+                                        </xs:simpleType>
+                                      </xs:element>
+
+                                      <xs:element name="apprenticeLevel" minOccurs="0">
+                                        <xs:annotation><xs:documentation>Required when employeeLevel is "apprentice". Integer 1–10. Leave empty for journeyman.</xs:documentation></xs:annotation>
+                                        <xs:simpleType>
+                                          <xs:restriction base="xs:string">
+                                            <xs:pattern value="[1-9]|10|"/>
+                                          </xs:restriction>
+                                        </xs:simpleType>
+                                      </xs:element>
+
+                                      <xs:element name="hrsWorkedEachDay">
+                                        <xs:annotation>
+                                          <xs:documentation>
+                                            Exactly 7 day elements required. id attributes must be integers
+                                            1–7 in sequential order. All dates must be consecutive real
+                                            calendar dates within [forWeekEnding - 6 days, forWeekEnding].
+                                            Hours per field: decimal >= 0 and less than 100.
+                                          </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="day" minOccurs="7" maxOccurs="7">
+                                              <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="date">
+                                                    <xs:simpleType>
+                                                      <xs:restriction base="xs:date"/>
+                                                    </xs:simpleType>
+                                                  </xs:element>
+                                                  <xs:element name="straightTime">
+                                                    <xs:simpleType>
+                                                      <xs:restriction base="xs:decimal">
+                                                        <xs:minInclusive value="0"/>
+                                                        <xs:maxExclusive value="100"/>
+                                                        <xs:fractionDigits value="2"/>
+                                                      </xs:restriction>
+                                                    </xs:simpleType>
+                                                  </xs:element>
+                                                  <xs:element name="overtime">
+                                                    <xs:simpleType>
+                                                      <xs:restriction base="xs:decimal">
+                                                        <xs:minInclusive value="0"/>
+                                                        <xs:maxExclusive value="100"/>
+                                                        <xs:fractionDigits value="2"/>
+                                                      </xs:restriction>
+                                                    </xs:simpleType>
+                                                  </xs:element>
+                                                  <xs:element name="doubletime">
+                                                    <xs:simpleType>
+                                                      <xs:restriction base="xs:decimal">
+                                                        <xs:minInclusive value="0"/>
+                                                        <xs:maxExclusive value="100"/>
+                                                        <xs:fractionDigits value="2"/>
+                                                      </xs:restriction>
+                                                    </xs:simpleType>
+                                                  </xs:element>
+                                                </xs:sequence>
+                                                <xs:attribute name="id" type="xs:integer" use="required"/>
+                                              </xs:complexType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+
+                                      <xs:element name="fringePaid">
+                                        <xs:annotation><xs:documentation>Both fields required. Must be "true" or "false". At least one must be "true".</xs:documentation></xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="paidToEmployee">
+                                              <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                  <xs:pattern value="true|false"/>
+                                                </xs:restriction>
+                                              </xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="paidToBenefitPlan">
+                                              <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                  <xs:pattern value="true|false"/>
+                                                </xs:restriction>
+                                              </xs:simpleType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+
+                                      <xs:element name="fringe">
+                                        <xs:annotation><xs:documentation>Fringe benefit amounts. All required. Decimal >= 0, less than 100,000,000. Set to 0.0 if none.</xs:documentation></xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="healthWelfare">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="vacationHoliday">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="pension">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="training">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="other">
+                                              <xs:annotation><xs:documentation>Any fringe category not listed above.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+
+                                      <xs:element name="totHrs">
+                                        <xs:annotation><xs:documentation>Must equal the sum of corresponding daily values. Combined total must be > 0 unless statementOfNP is "true".</xs:documentation></xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="totHrsStraightTime">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="totHrsOvertime">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="totHrsDoubletime">
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+
+                                      <xs:element name="hrlyPayRate">
+                                        <xs:annotation><xs:documentation>Base rates plus schema-provided totals (source of truth — not recomputed by the system).</xs:documentation></xs:annotation>
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="hrlyPayRateStraightTime">
+                                              <xs:annotation><xs:documentation>Base ST rate. Decimal >= 0, less than 10,000. Set to 0.0 if none.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="10000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="hrlyPayRateOvertime">
+                                              <xs:annotation><xs:documentation>Base OT rate. Decimal >= 0, less than 10,000. Set to 0.0 if none.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="10000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="hrlyPayRateDoubletime">
+                                              <xs:annotation><xs:documentation>Base DT rate. Decimal >= 0, less than 10,000. Set to 0.0 if none.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="10000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="totalHrlyPayRateStraightTime">
+                                              <xs:annotation><xs:documentation>hrlyPayRateStraightTime + totalFringeRate. Source of truth. Decimal >= 0, less than 10,000.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="10000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="totalHrlyPayRateOvertime">
+                                              <xs:annotation><xs:documentation>hrlyPayRateOvertime + totalFringeRate. Source of truth. Decimal >= 0, less than 10,000.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="10000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="totalHrlyPayRateDoubletime">
+                                              <xs:annotation><xs:documentation>hrlyPayRateDoubletime + totalFringeRate. Source of truth. Decimal >= 0, less than 10,000.</xs:documentation></xs:annotation>
+                                              <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="10000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+
+                                    </xs:sequence>
+                                    <xs:attribute name="name" type="xs:string" use="required"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+
+                          <!-- ─── PAYMENTS ─── -->
+                          <xs:element name="payments">
+                            <xs:annotation><xs:documentation>Employer-paid allowances. travelSubs is NOT a deduction — must not be included in totalDeductions.</xs:documentation></xs:annotation>
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="travelSubs">
+                                  <xs:annotation><xs:documentation>Travel subsistence allowance. Decimal >= 0, less than 100,000,000. Set to 0.0 if none.</xs:documentation></xs:annotation>
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+
+                          <!-- ─── DEDUCTIONS ─── -->
+                          <xs:element name="deductions">
+                            <xs:annotation><xs:documentation>Wage deductions. All fields required. travelSubs and fringe amounts are NOT deductions. totalDeductions is the source of truth — stored directly without recomputation.</xs:documentation></xs:annotation>
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="fedTax">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="FICA">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="stateTax">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="SDI">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="fundAdmin">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="savings">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="dues">
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="other">
+                                  <xs:annotation><xs:documentation>Any deduction not covered by the named categories above.</xs:documentation></xs:annotation>
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="totalDeductions">
+                                  <xs:annotation><xs:documentation>Sum of all deduction fields above. Source of truth — stored directly to total_deductions without recomputation. Must not include travelSubs or fringe amounts. Decimal >= 0, less than 100,000,000.</xs:documentation></xs:annotation>
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+
+                          <!-- ─── EARNINGS ─── -->
+                          <xs:element name="earnings">
+                            <xs:annotation><xs:documentation>Earnings summary. Placed after deductions since netWagePaidWeek is calculated from gross wages minus deductions.</xs:documentation></xs:annotation>
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="grossThisProject">
+                                  <xs:annotation><xs:documentation>Total gross wages on this project this week. Decimal >= 0, less than 100,000,000.</xs:documentation></xs:annotation>
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="grossAllWork">
+                                  <xs:annotation><xs:documentation>Total gross wages across all work this week. Decimal >= 0, less than 100,000,000.</xs:documentation></xs:annotation>
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="netWagePaidWeek">
+                                  <xs:annotation><xs:documentation>Net wages after all deductions. Decimal >= 0, less than 100,000,000.</xs:documentation></xs:annotation>
+                                  <xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxExclusive value="100000000"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+                                </xs:element>
+                                <xs:element name="checkNum">
+                                  <xs:annotation><xs:documentation>Check or transaction number. Use "CASH" for cash. Required. Maximum 20 characters.</xs:documentation></xs:annotation>
+                                  <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                      <xs:minLength value="1"/>
+                                      <xs:maxLength value="20"/>
+                                    </xs:restriction>
+                                  </xs:simpleType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

@@ -1,0 +1,1070 @@
+{
+ "meta": {
+  "team": "F_acquisitions",
+  "retrieved": "2026-12-05",
+  "multiples_unit": "x annual SDE/net profit unless basis says otherwise",
+  "labels_per_evidence_standard": true
+ },
+ "base_multiples": [
+  {
+   "segment": "EF sold 2023-2026 / Amazon FBA",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.17,
+   "median": 2.67,
+   "p75": 3.08,
+   "n": 196,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Display Advertising (content)",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.33,
+   "median": 2.92,
+   "p75": 3.33,
+   "n": 105,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / eCommerce",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.0,
+   "median": 2.5,
+   "p75": 3.0,
+   "n": 40,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Amazon KDP",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.25,
+   "median": 2.71,
+   "p75": 2.92,
+   "n": 34,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / YouTube",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 1.5,
+   "median": 2.0,
+   "p75": 2.5,
+   "n": 31,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Affiliate",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.0,
+   "median": 2.64,
+   "p75": 3.17,
+   "n": 26,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / DropShipping",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.2,
+   "median": 2.33,
+   "p75": 2.58,
+   "n": 24,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / SaaS",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.08,
+   "median": 2.92,
+   "p75": 3.5,
+   "n": 17,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Amazon Associates",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.0,
+   "median": 2.58,
+   "p75": 2.92,
+   "n": 13,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Agency",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 1.5,
+   "median": 2.08,
+   "p75": 2.5,
+   "n": 12,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Subscription",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.5,
+   "median": 3.17,
+   "p75": 3.42,
+   "n": 11,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Digital Product",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 1.83,
+   "median": 2.42,
+   "p75": 2.75,
+   "n": 9,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / Application",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.92,
+   "median": 3.0,
+   "p75": 3.08,
+   "n": 5,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / price <$50k",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 1.67,
+   "median": 2.08,
+   "p75": 2.33,
+   "n": 43,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / price $50k-$100k",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.0,
+   "median": 2.33,
+   "p75": 2.83,
+   "n": 160,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / price $100k-$250k",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.25,
+   "median": 2.67,
+   "p75": 3.08,
+   "n": 193,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / price $250k-$1M",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.5,
+   "median": 2.92,
+   "p75": 3.33,
+   "n": 135,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold 2023-2026 / price $1M+",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 3.0,
+   "median": 3.38,
+   "p75": 3.67,
+   "n": 30,
+   "note": "Computed by Team F from EF public API: annual_listing_multiple of listings with status Sold and first_listed_at>=2023-01-01 (n=561 of 2,691 sold records). This is EF's final LIST multiple, not a confirmed closing price; EF multiples are on SDE (owner labour not deducted)."
+  },
+  {
+   "segment": "EF sold / listed in 2019",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.33,
+   "median": 2.58,
+   "p75": 2.83,
+   "n": 260,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2020",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.5,
+   "median": 2.75,
+   "p75": 3.0,
+   "n": 307,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2021",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 3.08,
+   "median": 3.5,
+   "p75": 3.83,
+   "n": 377,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2022",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.92,
+   "median": 3.33,
+   "p75": 3.75,
+   "n": 296,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2023",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.42,
+   "median": 3.0,
+   "p75": 3.5,
+   "n": 159,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2024",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.17,
+   "median": 2.75,
+   "p75": 3.08,
+   "n": 163,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2025",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.0,
+   "median": 2.42,
+   "p75": 2.83,
+   "n": 163,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF sold / listed in 2026",
+   "basis": "annual SDE (list price at sale)",
+   "source": "Empire Flippers public listings API (computed)",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "p25": 2.08,
+   "median": 2.42,
+   "p75": 2.75,
+   "n": 76,
+   "note": "Market-cycle trend; 2021 peak, compressing since."
+  },
+  {
+   "segment": "EF currently for sale (all)",
+   "basis": "annual SDE asking",
+   "source": "Empire Flippers public listings API",
+   "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=For%20Sale",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 2.5,
+   "n": 165,
+   "note": "Min asking price $43,099; 31 of 165 under $100k; 76 of 165 show negative 12-month net-profit trend."
+  },
+  {
+   "segment": "Flippa 2025 / SaaS",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.7,
+   "top_quartile": 5.8,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / Content (premium)",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.6,
+   "top_quartile": 5.5,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / Marketplace",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.5,
+   "top_quartile": 4.5,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / Apps",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.4,
+   "top_quartile": 5.4,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / YouTube",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 1.8,
+   "top_quartile": 3.9,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / E-commerce",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 1.4,
+   "top_quartile": 2.7,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / Service",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 1.2,
+   "top_quartile": 2.1,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / price $10k-$100k",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 1.8,
+   "top_quartile": 3.9,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / price $100k-$250k",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.1,
+   "top_quartile": 4.2,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / price $250k-$1M",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.3,
+   "top_quartile": 3.5,
+   "note": ""
+  },
+  {
+   "segment": "Flippa 2025 / price $1M+",
+   "basis": "annual profit (avg of sold)",
+   "source": "Flippa 2025 Online Business M&A Insights",
+   "url": "https://flippa.com/blog/2025-online-business-ma-insights-from-flippa/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.9,
+   "top_quartile": 5.4,
+   "note": ""
+  },
+  {
+   "segment": "Flippa H1 2026 / Content",
+   "basis": "annual profit (avg)",
+   "source": "Flippa H1 2026 Insights Report",
+   "url": "https://flippa.com/lps/insights-report-h12026",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 2.32,
+   "top_quartile": 4.68,
+   "note": "Content sold deals -39% half-on-half; top quartile 1.6x-2.7x category average across all models."
+  },
+  {
+   "segment": "Flippa open listings / SaaS ask <$2k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 2.76,
+   "n": 24,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "Flippa open listings / SaaS ask $2k-$5k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 13.33,
+   "n": 13,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "Flippa open listings / SaaS ask $5k-$10k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 3.41,
+   "n": 20,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "Flippa open listings / SaaS ask $10k-$25k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 3.26,
+   "n": 24,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "Flippa open listings / SaaS ask $25k-$100k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 2.66,
+   "n": 44,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "Flippa open listings / Content ask $2k-$25k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 2.5,
+   "n": 45,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "Flippa open listings / Content ask $25k-$100k",
+   "basis": "asking price / (12 x claimed monthly profit), profitable listings with fixed asking price",
+   "source": "Flippa public search pages (first 50 results per query, default sort)",
+   "url": "https://flippa.com/search",
+   "label": "observed",
+   "retrieved": "2026-12-05",
+   "median": 2.59,
+   "n": 48,
+   "note": "Asking not sale prices; seller-reported profit (third_party); default-sort sample, not random."
+  },
+  {
+   "segment": "FE International / SaaS <$1M ARR",
+   "basis": "annual SDE",
+   "source": "FE International blog (Aug 2026)",
+   "url": "https://www.feinternational.com/blog/saas-valuation-multiples",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "low": 2.5,
+   "high": 4.0,
+   "note": "Same article's chart alt-text says 2x-3x ARR for this band (inconsistent)."
+  },
+  {
+   "segment": "FE International / individual buyers",
+   "basis": "annual SDE",
+   "source": "FE International blog",
+   "url": "https://www.feinternational.com/blog/pe-vs-strategic-buyer-vs-individual-buyer-saas",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "low": 2.0,
+   "high": 4.0,
+   "note": "Per search summary; page not fetched directly."
+  },
+  {
+   "segment": "Acquire.com H2 2022 / SaaS",
+   "basis": "annual profit",
+   "source": "Acquire.com Biannual Acquisition Multiples Report (Feb 2023)",
+   "url": "https://blog.acquire.com/acquire-com-biannual-acquisition-multiples-report-feb-2023/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "avg": 5.0,
+   "note": "Also 2-3x revenue; ecommerce ~3x profit / 1-2x revenue. Per search summary; page not fetched directly. Pre-2023 market peak."
+  },
+  {
+   "segment": "Acquire.com Jan 2024 / SaaS",
+   "basis": "TTM profit",
+   "source": "Livmo summary of Acquire.com report",
+   "url": "https://livmo.com/blog/acquire-com-biannual-acquisition-multiples-report-feb-2023-livmo-summary/",
+   "label": "third_party",
+   "retrieved": "2026-12-05",
+   "median": 4.3,
+   "note": "Secondhand; not verified against Acquire.com text."
+  }
+ ],
+ "risk_adjustments": [
+  {
+   "id": "age_lt_12m",
+   "factor": "Business age < 12 months of revenue",
+   "measure": "months since first revenue",
+   "rule": "<12",
+   "adj_turns": -1.0,
+   "label": "estimated",
+   "evidence": [
+    {
+     "claim": "EF requires >=12 months revenue history to list",
+     "label": "third_party",
+     "url": "https://empireflippers.com/sell/",
+     "retrieved": "2026-12-05"
+    },
+    {
+     "claim": "Microns requires >=5 months and paying customers",
+     "label": "third_party",
+     "url": "https://www.microns.io/pricing",
+     "retrieved": "2026-12-05"
+    }
+   ],
+   "note": "Many sub-$10k Flippa SaaS listings are <1 year (observed). Treat <6 months as unvaluable on multiple basis (asset/code value only)."
+  },
+  {
+   "id": "profit_decline",
+   "factor": "Declining TTM profit",
+   "measure": "last-3-month annualized vs TTM",
+   "rule": "<-20%",
+   "adj_turns": -0.5,
+   "label": "estimated",
+   "note": "Also value on min(TTM, last-3m annualized). 76 of 165 EF for-sale listings show negative 12-mo profit trend (observed)."
+  },
+  {
+   "id": "single_traffic_source_google",
+   "factor": ">70% traffic from Google organic (content/SEO-led)",
+   "rule": "true",
+   "adj_turns": -0.75,
+   "label": "estimated",
+   "evidence": [
+    {
+     "claim": "Content sold deals -39% H1 2026; AI Overviews cited",
+     "label": "third_party",
+     "url": "https://flippa.com/lps/insights-report-h12026",
+     "retrieved": "2026-12-05"
+    },
+    {
+     "claim": "EF content (display ads) sold median list multiple 2.92x 2023-26 vs 3.5x 2021-listed overall",
+     "label": "observed",
+     "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+     "retrieved": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "platform_dependency",
+   "factor": "Revenue mediated by a single platform (Chrome Web Store, WP.org, Shopify App Store, RapidAPI, Amazon, YouTube, Google Workspace Marketplace)",
+   "rule": "true",
+   "adj_turns": -0.5,
+   "label": "estimated",
+   "evidence": [
+    {
+     "claim": "Chrome affiliate-ads policy enforcement from 2025-06-10; violating extensions may be removed",
+     "label": "third_party",
+     "url": "https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025",
+     "retrieved": "2026-12-05"
+    },
+    {
+     "claim": "Amazon Associates cut furniture/home-improvement rate 8%->3% effective 2020-04-21",
+     "label": "third_party",
+     "url": "https://www.cnbc.com/2020/04/14/amazon-slashes-commission-rates-for-affiliate-program.html",
+     "retrieved": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "policy_grey_category",
+   "factor": "Category with legal/policy exposure (IPTV, link selling, casino/betting affiliate, homework-answer tools, AI humanizer/rewriters, crypto signals)",
+   "rule": "true",
+   "adj_turns": null,
+   "label": "estimated",
+   "note": "Exclude (fatal) for this owner rather than discount."
+  },
+  {
+   "id": "high_churn",
+   "factor": "Monthly logo churn (SaaS)",
+   "measure": "cohort monthly churn",
+   "rule": ">8%: -0.75; 4-8%: -0.25; <3%: +0.25",
+   "adj_turns": [
+    -0.75,
+    -0.25,
+    0.25
+   ],
+   "label": "estimated",
+   "note": "FE: buyers expect cohort-level churn; NRR>110% assumed for top quartile.",
+   "evidence": [
+    {
+     "claim": "Top-quartile assumes NRR >110%, Rule of 40, low concentration",
+     "label": "third_party",
+     "url": "https://www.feinternational.com/blog/saas-valuation-multiples",
+     "retrieved": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "owner_hours",
+   "factor": "Owner hours needed",
+   "measure": "hours/week (verified by task log)",
+   "rule": ">5 h/wk: deduct hours x $40/h x 52 from SDE before multiple; >15 h/wk: also -0.5 turn",
+   "adj_turns": -0.5,
+   "label": "estimated",
+   "note": "Owner constraint <=5 h/wk; SDE multiples assume owner labour is not a cost."
+  },
+  {
+   "id": "customer_concentration",
+   "factor": "Top customer share of revenue",
+   "rule": ">20%: -0.5; >40%: fatal for micro deals",
+   "adj_turns": -0.5,
+   "label": "estimated",
+   "evidence": [
+    {
+     "claim": "FE worked example contrasts 19% single customer vs none >6% as valuation driver",
+     "label": "third_party",
+     "url": "https://www.feinternational.com/blog/saas-valuation-multiples",
+     "retrieved": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "unverified_financials",
+   "factor": "Financials not verifiable via read-only processor + bank statements",
+   "rule": "true",
+   "adj_turns": null,
+   "label": "estimated",
+   "note": "Do not price; walk away. Flippa vetting applies only to listings >= $50k (third_party, support.flippa.com)."
+  },
+  {
+   "id": "recurring_revenue",
+   "factor": ">=80% revenue recurring (subscriptions) with Stripe/Paddle history >=12 months",
+   "rule": "true",
+   "adj_turns": 0.5,
+   "label": "estimated",
+   "evidence": [
+    {
+     "claim": "EF Subscription median 3.17x and SaaS 2.92x vs eCommerce 2.5x, YouTube 2.0x (sold 2023-26 list multiples)",
+     "label": "observed",
+     "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+     "retrieved": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "size_premium",
+   "factor": "Deal size",
+   "rule": "<$50k: base from EF <$50k band (2.08x median); $50-100k: 2.33x; $100-250k: 2.67x",
+   "adj_turns": 0,
+   "label": "observed",
+   "evidence": [
+    {
+     "claim": "size bands from EF sold listings",
+     "label": "observed",
+     "url": "https://api.empireflippers.com/api/v1/listings/list?listing_status=Sold",
+     "retrieved": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "id": "ai_api_cost_exposure",
+   "factor": "Gross margin depends on 3rd-party LLM/API pricing",
+   "rule": "API cost >15% of revenue",
+   "adj_turns": -0.5,
+   "label": "estimated"
+  }
+ ],
+ "valuation_method": {
+  "steps": [
+   "Normalize SDE: TTM net profit + owner add-backs only if documented; subtract paid acquisition that sustains revenue (e.g., Google Ads), subtract LLM/API/vendor costs at current pricing, subtract market cost of owner hours above 1 h/wk at $40/h (estimated rate).",
+   "Use conservative SDE = min(TTM SDE, last-3-months SDE x 4).",
+   "Base multiple = median from EF sold data for the monetization type, blended 50/50 with the EF price-band median; for SaaS <$50k use 2.1x (EF <$50k band) not SaaS-wide 2.9x.",
+   "Apply additive risk adjustments (turns) from risk_adjustments; floor at 0.8x, cap at the type p75.",
+   "Fatal flags (unverifiable financials, policy-grey category, <6 months revenue, >40% customer concentration) => no bid.",
+   "Max bid = adjusted multiple x conservative SDE; structure 70-85% at close via escrow, 15-30% holdback/earnout over 3-6 months tied to verified revenue.",
+   "Sanity: payback months = price / monthly conservative SDE; require <=30 months for <$25k deals, <=36 months for $25k-$100k (estimated hurdle)."
+  ],
+  "label": "estimated",
+  "note": "Formula: bid = clamp(base(type,size) + sum(adj_turns), 0.8, p75(type)) * min(SDE_TTM, 4*SDE_3m). Multiples are annual."
+ },
+ "dd_checklist": [
+  {
+   "id": "revenue_processor",
+   "category": "Revenue reality",
+   "verification_method": "Read-only access to Stripe/Paddle/LemonSqueezy/Gumroad (restricted API key or team member \"view only\"); export charges, refunds, disputes for 24 months; reconcile to claimed P&L month by month.",
+   "red_flag_rule": "Gap >5% between processor net and claimed revenue; revenue spikes from few customers; test-mode or self-purchases (same card fingerprints/emails).",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "bank_statements",
+   "category": "Revenue reality",
+   "verification_method": "Bank/PayPal statements for 12-24 months obtained live via screen-share (seller logs in while you watch) or bank-generated PDFs; match processor payouts to deposits.",
+   "red_flag_rule": "Payouts not landing in seller-owned account; PDF metadata edited; payouts to third parties.",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "screenshots_rejected",
+   "category": "Revenue reality",
+   "verification_method": "Never accept screenshots alone; request live screen-share navigation or read-only credentials.",
+   "red_flag_rule": "Seller refuses read-only/live access.",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "refunds_chargebacks",
+   "category": "Revenue quality",
+   "verification_method": "From processor export: refund rate, dispute rate, dispute win rate per month.",
+   "red_flag_rule": "Dispute rate >0.75% (card-network monitoring zones) or refunds >5% of revenue (estimated thresholds).",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "churn_cohorts",
+   "category": "Revenue quality",
+   "verification_method": "Build monthly signup cohorts from subscription objects; compute logo and revenue retention at M1/M3/M6/M12; check annual-plan renewal rate.",
+   "red_flag_rule": "Monthly logo churn >8%; MRR held up only by new signups; heavy discounting before sale.",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "customer_concentration",
+   "category": "Revenue quality",
+   "verification_method": "Top-10 customers share of TTM revenue from processor export.",
+   "red_flag_rule": "Top customer >20% (discount) or >40% (fatal).",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "expenses",
+   "category": "Cost reality",
+   "verification_method": "Itemized invoices for hosting, APIs, LLM tokens, contractors, ads, tools; compare to processor fees and bank debits.",
+   "red_flag_rule": "Margins >=95% while paid acquisition or LLM usage exists; personal cards paying business costs.",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "traffic_ga4",
+   "category": "Traffic",
+   "verification_method": "Viewer access to GA4 property (Admin > Property access management); check channel mix, geo, engagement time, hostname filter; compare with server logs or Cloudflare analytics.",
+   "red_flag_rule": "Unexplained spikes; high share of direct/referral from odd domains; low engagement; geo mismatch with customers (bot traffic).",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "search_console",
+   "category": "Traffic",
+   "verification_method": "Restricted user on Google Search Console: 16-month clicks/impressions, manual actions, security issues, links report; overlay Google update dates (2023-09 HCU, 2024-03 core, subsequent core updates).",
+   "red_flag_rule": "Manual action; drop coinciding with updates; dependency on few queries; link profile of paid/PBN links.",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "chrome_web_store",
+   "category": "Extension",
+   "verification_method": "Seller screen-shares Chrome Web Store Developer Dashboard: weekly users, installs/uninstalls by day, ratings, policy warnings/strikes, item status; confirm extension ID and that public listing user count matches.",
+   "red_flag_rule": "Policy violation notices; users declining; permissions broader than function; MV2 code; monetization relying on injected affiliate links (banned without user action since 2025-06-10).",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "chrome_transfer",
+   "category": "Extension",
+   "verification_method": "Confirm transfer path: Chrome Web Store item transfer form (per developer.chrome.com register page) or group publisher; extension ID, reviews retained per forum statements; escrow release only after item appears in buyer account.",
+   "red_flag_rule": "Seller cannot initiate transfer; item has open policy case.",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "wporg_stats",
+   "category": "WP plugin",
+   "verification_method": "WordPress.org public stats: active installs band, downloads history, support-forum resolution rate, rating, \"tested up to\"; for >10k users transfer is via plugins@wordpress.org from owner email; check no closure history.",
+   "red_flag_rule": "Closed/re-opened history; active-installs falling; pro-version revenue not in processor; guideline conflicts (trialware not allowed on WP.org).",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "code_audit",
+   "category": "Tech",
+   "verification_method": "Clone repo before close; build from scratch; dependency audit (npm audit/pip-audit); grep for obfuscated code, remote code loading, hard-coded keys; confirm licences of included code.",
+   "red_flag_rule": "Cannot build; remote-code loading; nulled/GPL-violating code; secrets reused across seller projects.",
+   "automatable_from_public_or_readonly_data": true
+  },
+  {
+   "id": "platform_policy",
+   "category": "Platform risk",
+   "verification_method": "Read current policies of each platform the revenue depends on (Chrome Web Store program policies, WP.org guidelines, Google Ads, Stripe restricted businesses, App Store); check category against restricted lists.",
+   "red_flag_rule": "Category is restricted/prohibited (IPTV, link selling, gambling, academic cheating, crypto signals).",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "asset_inventory",
+   "category": "Transfer",
+   "verification_method": "List of domains (registrar unlock + auth code), repos, hosting accounts, email lists (consent provenance), social accounts, trademarks, third-party API keys/accounts; confirm each is transferable under ToS.",
+   "red_flag_rule": "Non-transferable accounts (personal API agreements, marketplace seller accounts tied to identity).",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "legal_structure",
+   "category": "Deal",
+   "verification_method": "Asset purchase agreement, escrow (Escrow.com / FlippaPay / broker escrow), non-compete 2-3 years, 30-90 day transition support, reps & warranties on financials, holdback 10-30% for 3-6 months.",
+   "red_flag_rule": "Seller refuses escrow or holdback; pressure to close outside platform.",
+   "automatable_from_public_or_readonly_data": false
+  },
+  {
+   "id": "seller_identity",
+   "category": "Deal",
+   "verification_method": "Verified ID on platform, seller history (other listings with identical metrics/templates), WHOIS history, company registry.",
+   "red_flag_rule": "Multiple near-identical listings (\"template farm\"), new account, off-platform payment requests.",
+   "automatable_from_public_or_readonly_data": true
+  }
+ ],
+ "listing_screening_rules": [
+  {
+   "id": "implausible_multiple",
+   "rule": "claimed profit >= $300/mo and asking/annual profit < 1.0x",
+   "observed_rate": "17 of 165 unique Flippa listings with profit >= $300/mo in our sample (q1-q7)",
+   "label": "observed"
+  },
+  {
+   "id": "headline_vs_card_mismatch",
+   "rule": "profit stated in title differs >20% from structured field",
+   "examples": [
+    "12224154",
+    "14441234",
+    "13753868",
+    "14905791"
+   ],
+   "label": "observed"
+  },
+  {
+   "id": "template_phrases",
+   "rule": "title contains any of: newbie friendly, no tech experience required, sign NDA to watch, turnkey, passive income, urgent",
+   "label": "estimated"
+  },
+  {
+   "id": "clone_cluster",
+   "rule": ">=3 listings with profit and revenue within 5% of each other, same age bucket, listed within 7 days",
+   "examples": [
+    "14988380",
+    "14987043",
+    "14990215",
+    "14990678",
+    "14991224"
+   ],
+   "label": "observed"
+  },
+  {
+   "id": "age_lt_6m",
+   "rule": "age < 6 months -> code/asset valuation only",
+   "label": "estimated"
+  },
+  {
+   "id": "no_verification_badge",
+   "rule": "no Data Verified/Vetted badge and price < $50k -> require full manual DD before any time spent",
+   "label": "estimated"
+  },
+  {
+   "id": "restricted_category",
+   "rule": "keywords: IPTV, casino, betting, sponsored posts/guest posts for SEOs, homework answers, humanizer/rewriter, signals",
+   "label": "estimated"
+  }
+ ],
+ "marketplaces": [
+  {
+   "name": "Flippa",
+   "url": "https://flippa.com/pricing",
+   "seller_fees": "self-serve listing $29-$699 per term + 9-10% success fee (page blocks partly promotional)",
+   "buyer_fees": "free; Premium $49/mo optional",
+   "escrow": "Escrow.com (from 1.2%) or FlippaPay (from 1%)",
+   "verification": "\"Data Verified\" = read-only integrations (GA, AdSense, Stripe, Shopify...); \"Vetted\" human review of revenue/expenses/traffic; third-party summaries of the help centre say vetting applies to listings >= $50k (help page itself returned 403), but we observed Vetted badges on a $15,000 listing (14441234) and a $6k-bid auction (14721057)",
+   "min_size": "none",
+   "label": "observed (pricing page) / third_party (help-centre via search)",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "Empire Flippers",
+   "url": "https://empireflippers.com/sell/",
+   "seller_fees": "$10,000 flat to $70k; 15% $70k-$700k; tiered above",
+   "buyer_fees": "none stated on sell page",
+   "escrow": "EF-managed migration; holds domain during earnouts",
+   "verification": "EF vetting; requires >=$24k/yr net profit and 12 months revenue",
+   "min_size": "~$24k/yr profit; cheapest live listing $43,099",
+   "label": "observed",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "Acquire.com",
+   "url": "https://acquire.com/seller-pricing/",
+   "seller_fees": "8% closing fee + $25/mo (<$250k); 7% + $50/mo ($250k-$1M); 6% + $100/mo (>$1M)",
+   "buyer_fees": "free basic; paid buyer plans from $390",
+   "escrow": "free escrow via partners (paid by Acquire)",
+   "verification": "buyer identity & funds vetted; seller metrics sync claimed; listings require login (not observed)",
+   "min_size": "none stated",
+   "label": "observed",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "Microns.io",
+   "url": "https://www.microns.io/pricing",
+   "seller_fees": "10% (asking >= $1k), 8% (>= $10k), 6% (>= $100k); no listing fee",
+   "buyer_fees": "free (5-day delay) or $299/yr / $40/mo",
+   "escrow": "not described; Microns handles agreement, invoice and payment",
+   "verification": "buyers verified; states only profitable startups >=5 months accepted (contradicted by a $9-ARR listing observed)",
+   "label": "observed",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "IndieMaker",
+   "url": "https://indiemaker.co/",
+   "seller_fees": "not captured",
+   "escrow": "\"Non-custodial. One-time transfer between owner and new owner.\"",
+   "verification": "fields labelled Declared/Calculated/Recorded; Identity Verified shown per seller (No on 4 of 4 checked)",
+   "market_stats": "on-sale mix: 72% no revenue, 6% early revenue, 2% $500-$2k/mo, 1% $5k+, 19% undeclared; 32% priced <$1.5k, 27% $1.5-5k, 32% $5-25k, 7% $25-100k, 2% $100-500k",
+   "label": "observed",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "FE International",
+   "url": "https://feinternational.com/buy-a-website",
+   "seller_fees": "not published (third-party estimate ~15%)",
+   "verification": "claims to turn down 90% of inquiring businesses; 94.1% success rate (self-reported)",
+   "min_size": "large deals; listings page not fetched (404 on guessed URL)",
+   "label": "third_party",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "Quiet Light",
+   "url": "https://quietlight.com/listings/",
+   "seller_fees": "third-party reports: max 10% up to $1M, declining",
+   "min_size": "third-party: typically $200k+",
+   "note": "listings page returned HTTP 403 to our fetch; not observed",
+   "label": "third_party",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "BizBuySell",
+   "url": "https://www.bizbuysell.com/internet-businesses-for-sale/",
+   "note": "HTTP 403 to our fetch; not observed",
+   "label": "unknown",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "SideProjectors",
+   "url": "https://www.sideprojectors.com/",
+   "note": "homepage observed; for-sale list mostly pre-revenue showcase projects; /project/for-sale returned near-empty shell",
+   "label": "observed",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "Tiny Startups (tinystartups.com)",
+   "url": "https://www.tinystartups.com/",
+   "note": "now a launch directory with self-reported revenue leaderboard, not an acquisitions marketplace",
+   "label": "observed",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "name": "Tiny Acquisitions",
+   "url": "https://www.tinyacquisitions.com/",
+   "note": "host unreachable from our network (proxy connect_unreachable)",
+   "label": "unknown",
+   "retrieved": "2026-12-05"
+  }
+ ]
+}

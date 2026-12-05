@@ -1,0 +1,10 @@
+{
+  "name": "ecpr-converter",
+  "private": true,
+  "type": "commonjs",
+  "description": "Free, offline CSV to California DIR eCPR XML (V2) converter",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "python3 build.py && node --test tests/"
+  }
+}

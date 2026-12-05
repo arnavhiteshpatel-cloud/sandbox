@@ -166,3 +166,43 @@ def test_blank_names_skipped(con, sources):
     st = socrata.run(con, cfg, date(2026, 11, 1), date(2026, 12, 4), fetch=paged(rows))
     assert st["signals"] == 1
     assert [r[0] for r in con.execute("SELECT display_name FROM entities")] == ["Real Diner LLC"]
+
+
+def test_same_address_flag_penalises_fleet(con, sources, scoring):
+    """RT3: a 'new' fleet at the address of another active carrier is flagged and penalised (possible re-registration)."""
+    cfg = src(sources, "fmcsa_census")
+    rows = load("fmcsa_new_wi.json")
+    r = dict(rows[0], power_units="12", classdef="PRIVATE PROPERTY", phy_street="100 MAIN ST", phy_zip="53202",
+             add_date=date.today().strftime("%Y%m%d"))
+    sibling = {"dot_number": "999", "legal_name": "OLD SISTER LLC", "add_date": "20150101", "power_units": "11", "status_code": "A"}
+
+    def fetch(url, params=None, **k):
+        w = params["$where"]
+        if params.get("$offset", 0):
+            return []
+        if "upper(phy_street)" in w:
+            assert "'100 MAIN ST'" in w and "53202" in w
+            return [sibling]
+        return [r] if "add_date between" in w else []
+    st = fmcsa.run(con, dict(cfg, authority_feed=False), date.today(), date.today(), fetch=fetch)
+    assert st["same_address_checked"] == 1
+    sig = con.execute("SELECT * FROM signals WHERE signal_type='new_motor_carrier'").fetchone()
+    d = json.loads(sig["details_json"])
+    assert d["flags"] == ["same_address_carrier"] and d["same_address_carriers"][0]["usdot"] == "999"
+    assert "shares address" in sig["title"]
+    # idempotent: a second run does not look it up again
+    assert fmcsa.annotate_same_address(con, cfg, fetch=lambda *a, **k: 1 / 0) == 0
+    score_all(con, scoring, ["equipment_finance"])
+    exp = json.loads(con.execute("SELECT explanation_json FROM scores WHERE entity_id=?", (sig["entity_id"],)).fetchone()[0])
+    assert any(p["type"] == "penalty" and "same_address_carrier" in p["why"] for p in exp["parts"])
+
+
+def test_pending_authority_ignored_for_equipment_finance(con, scoring):
+    """RT3: start-up authorities are an insurance lead, not an equipment-finance lead."""
+    eid = resolve(con, "Brand New Trucking LLC", state="IL", ids={"usdot": "123"})
+    con.execute("INSERT INTO signals(entity_id, source_id, signal_type, signal_date, amount, category, title, details_json, created_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?)", (eid, "fmcsa", "authority_pending", date.today().isoformat(), 4, "trucking",
+                                                "t", "{}", "now"))
+    score_all(con, scoring)
+    needs = {r[0] for r in con.execute("SELECT need FROM scores WHERE entity_id=?", (eid,))}
+    assert "commercial_insurance" in needs and "equipment_finance" not in needs

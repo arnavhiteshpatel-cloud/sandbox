@@ -1,0 +1,5 @@
+{"name": "EXAMPLE — invoice-reminder SaaS (illustrative inputs, not a real listing)", "type": "saas",
+ "asking_price": 60000, "ttm_net_profit": 26000, "last3m_net_profit": 6000, "ttm_revenue": 41000,
+ "documented_addbacks": 0, "owner_hours_week": 4, "age_months": 38, "monthly_churn": 0.035,
+ "top_customer_share": 0.06, "google_organic_share": 0.55, "recurring_share": 0.95, "processor_history_months": 30,
+ "financials_verifiable": true, "api_cost_share": 0.03, "verification_badge": true}

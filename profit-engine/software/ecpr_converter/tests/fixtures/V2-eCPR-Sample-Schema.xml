@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<CPR:eCPR xmlns:CPR="https://www.dir.ca.gov/Public-Works/CPR/eCPR-v2.xsd">
+  <CPR:version>2.0</CPR:version>
+  <CPR:contractorInfo>
+    <CPR:contractorName>Happy Contractor</CPR:contractorName>
+    <CPR:contractorPWCR>2000024488</CPR:contractorPWCR>
+  </CPR:contractorInfo>
+  <CPR:projectInfo>
+    <CPR:awardingBody></CPR:awardingBody>
+    <CPR:projectID>100004</CPR:projectID>
+  </CPR:projectInfo>
+  <CPR:payrollInfo>
+    <CPR:statementOfNP>false</CPR:statementOfNP>
+    <CPR:forWeekEnding>2026-07-12</CPR:forWeekEnding>
+    <CPR:employees>
+      <CPR:employee>
+        <CPR:firstName>John</CPR:firstName>
+        <CPR:lastName>Smith</CPR:lastName>
+        <CPR:middleName>Ray</CPR:middleName>
+        <CPR:address>
+          <CPR:street>100 Common Street</CPR:street>
+          <CPR:city>Common Place</CPR:city>
+          <CPR:state>CA</CPR:state>
+          <CPR:zip>91234</CPR:zip>
+        </CPR:address>
+        <CPR:ssn>111223334</CPR:ssn>
+        <CPR:itin></CPR:itin>
+        <CPR:notes>Add employee notes here</CPR:notes>
+        <CPR:classifications>
+          <CPR:classification name="Carrier Driver">
+            <CPR:craft>Asbestos and Lead Abatement (Laborer)</CPR:craft>
+            <CPR:employeeLevel>apprentice</CPR:employeeLevel>
+            <CPR:apprenticeLevel>5</CPR:apprenticeLevel>
+            <CPR:hrsWorkedEachDay>
+              <CPR:day id="1">
+                <CPR:date>2026-07-06</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>1.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="2">
+                <CPR:date>2026-07-07</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="3">
+                <CPR:date>2026-07-08</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="4">
+                <CPR:date>2026-07-09</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="5">
+                <CPR:date>2026-07-10</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="6">
+                <CPR:date>2026-07-11</CPR:date>
+                <CPR:straightTime>0.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="7">
+                <CPR:date>2026-07-12</CPR:date>
+                <CPR:straightTime>0.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+            </CPR:hrsWorkedEachDay>
+            <CPR:fringePaid>
+              <CPR:paidToEmployee>true</CPR:paidToEmployee>
+              <CPR:paidToBenefitPlan>false</CPR:paidToBenefitPlan>
+            </CPR:fringePaid>
+            <CPR:fringe>
+              <CPR:healthWelfare>1.0</CPR:healthWelfare>
+              <CPR:vacationHoliday>2.0</CPR:vacationHoliday>
+              <CPR:pension>3.0</CPR:pension>
+              <CPR:training>0.0</CPR:training>
+              <CPR:other>0.0</CPR:other>
+            </CPR:fringe>
+            <CPR:totHrs>
+              <CPR:totHrsStraightTime>40.0</CPR:totHrsStraightTime>
+              <CPR:totHrsOvertime>1.0</CPR:totHrsOvertime>
+              <CPR:totHrsDoubletime>0.0</CPR:totHrsDoubletime>
+            </CPR:totHrs>
+            <CPR:hrlyPayRate>
+              <CPR:hrlyPayRateStraightTime>12.0</CPR:hrlyPayRateStraightTime>
+              <CPR:hrlyPayRateOvertime>45.0</CPR:hrlyPayRateOvertime>
+              <CPR:hrlyPayRateDoubletime>60.0</CPR:hrlyPayRateDoubletime>
+              <CPR:totalHrlyPayRateStraightTime>15.0</CPR:totalHrlyPayRateStraightTime>
+              <CPR:totalHrlyPayRateOvertime>45.0</CPR:totalHrlyPayRateOvertime>
+              <CPR:totalHrlyPayRateDoubletime>60.0</CPR:totalHrlyPayRateDoubletime>
+            </CPR:hrlyPayRate>
+          </CPR:classification>
+          <CPR:classification name="Box Operator -">
+            <CPR:craft>Operating Engineer</CPR:craft>
+            <CPR:employeeLevel>journeyman</CPR:employeeLevel>
+            <CPR:apprenticeLevel></CPR:apprenticeLevel>
+            <CPR:hrsWorkedEachDay>
+              <CPR:day id="1">
+                <CPR:date>2026-07-06</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="2">
+                <CPR:date>2026-07-07</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="3">
+                <CPR:date>2026-07-08</CPR:date>
+                <CPR:straightTime>4.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="4">
+                <CPR:date>2026-07-09</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="5">
+                <CPR:date>2026-07-10</CPR:date>
+                <CPR:straightTime>8.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="6">
+                <CPR:date>2026-07-11</CPR:date>
+                <CPR:straightTime>0.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+              <CPR:day id="7">
+                <CPR:date>2026-07-12</CPR:date>
+                <CPR:straightTime>0.0</CPR:straightTime>
+                <CPR:overtime>0.0</CPR:overtime>
+                <CPR:doubletime>0.0</CPR:doubletime>
+              </CPR:day>
+            </CPR:hrsWorkedEachDay>
+            <CPR:fringePaid>
+              <CPR:paidToEmployee>false</CPR:paidToEmployee>
+              <CPR:paidToBenefitPlan>true</CPR:paidToBenefitPlan>
+            </CPR:fringePaid>
+            <CPR:fringe>
+              <CPR:healthWelfare>15.79</CPR:healthWelfare>
+              <CPR:vacationHoliday>4.12</CPR:vacationHoliday>
+              <CPR:pension>15.88</CPR:pension>
+              <CPR:training>0.64</CPR:training>
+              <CPR:other>3.00</CPR:other>
+            </CPR:fringe>
+            <CPR:totHrs>
+              <CPR:totHrsStraightTime>36.0</CPR:totHrsStraightTime>
+              <CPR:totHrsOvertime>0.0</CPR:totHrsOvertime>
+              <CPR:totHrsDoubletime>0.0</CPR:totHrsDoubletime>
+            </CPR:totHrs>
+            <CPR:hrlyPayRate>
+              <CPR:hrlyPayRateStraightTime>32.10</CPR:hrlyPayRateStraightTime>
+              <CPR:hrlyPayRateOvertime>48.15</CPR:hrlyPayRateOvertime>
+              <CPR:hrlyPayRateDoubletime>64.20</CPR:hrlyPayRateDoubletime>
+              <CPR:totalHrlyPayRateStraightTime>30.0</CPR:totalHrlyPayRateStraightTime>
+              <CPR:totalHrlyPayRateOvertime>45.0</CPR:totalHrlyPayRateOvertime>
+              <CPR:totalHrlyPayRateDoubletime>60.0</CPR:totalHrlyPayRateDoubletime>
+            </CPR:hrlyPayRate>
+          </CPR:classification>
+        </CPR:classifications>
+        <CPR:payments>
+          <CPR:travelSubs>10.0</CPR:travelSubs>
+        </CPR:payments>
+        <CPR:deductions>
+          <CPR:fedTax>1.0</CPR:fedTax>
+          <CPR:FICA>2.0</CPR:FICA>
+          <CPR:stateTax>3.0</CPR:stateTax>
+          <CPR:SDI>4.0</CPR:SDI>
+          <CPR:fundAdmin>5.0</CPR:fundAdmin>
+          <CPR:savings>6.0</CPR:savings>
+          <CPR:dues>7.0</CPR:dues>
+          <CPR:other>8.0</CPR:other>
+          <CPR:totalDeductions>36.0</CPR:totalDeductions>
+        </CPR:deductions>
+        <CPR:earnings>
+          <CPR:grossThisProject>1245.0</CPR:grossThisProject>
+          <CPR:grossAllWork>2000.0</CPR:grossAllWork>
+          <CPR:netWagePaidWeek>1245.0</CPR:netWagePaidWeek>
+          <CPR:checkNum>1007</CPR:checkNum>
+        </CPR:earnings>
+      </CPR:employee>
+    </CPR:employees>
+  </CPR:payrollInfo>
+</CPR:eCPR>

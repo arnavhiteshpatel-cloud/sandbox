@@ -132,7 +132,57 @@ def run(con, cfg, since, until, fetch=None):
         _snapshot(con, cfg, r)
     if cfg.get("authority_feed", True):
         _authority(con, cfg, since, until, fetch, stats)
+    if cfg.get("check_same_address", True):
+        annotate_same_address(con, cfg, fetch, stats)
     return stats
+
+
+def _soql_str(v) -> str:
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+def annotate_same_address(con, cfg, fetch=None, stats=None, min_units=None):
+    """Red-team fix (RT3): a 'new' fleet registered at the address of another active carrier is often a
+    restructuring (sister LLC, re-registration) rather than new equipment demand. For every new-carrier signal
+    with >= min_units power units not yet checked, look up other active USDOT numbers at the same street + ZIP
+    and record them; the scorer turns details.flags into penalties. Idempotent: checked signals are skipped,
+    so the first run after an upgrade also annotates the existing backlog."""
+    fetch = fetch or request_json
+    min_units = min_units if min_units is not None else int(cfg.get("same_address_min_units", 3))
+    mi = cfg.get("min_interval", 1.0)
+    todo = con.execute("SELECT s.id, s.details_json, s.title, r.raw_json FROM signals s JOIN records r ON r.id=s.record_id "
+                       "WHERE s.source_id=? AND s.signal_type='new_motor_carrier' AND s.amount >= ? "
+                       "AND s.details_json NOT LIKE '%same_address_checked%'", (cfg["id"], min_units)).fetchall()
+    n = 0
+    for sig in todo:
+        raw = json.loads(sig["raw_json"])
+        street, zp, dot = (raw.get("phy_street") or "").strip(), (raw.get("phy_zip") or "")[:5], raw.get("dot_number")
+        d = json.loads(sig["details_json"] or "{}")
+        others = []
+        if street and zp:
+            try:
+                rows = fetch(BASE, params={"$select": "dot_number,legal_name,add_date,power_units,status_code",
+                                           "$where": f"phy_zip like {_soql_str(zp + '%')} AND upper(phy_street)={_soql_str(street.upper())} "
+                                                     f"AND dot_number != {_soql_str(dot)} AND status_code='A'",
+                                           "$limit": 20}, min_interval=mi) or []
+            except Exception as e:  # noqa: BLE001 - one failed lookup must not stop ingestion
+                if stats is not None:
+                    stats.setdefault("warnings", []).append(f"same-address lookup failed for USDOT {dot}: {e}")
+                continue
+            others = [{"usdot": o.get("dot_number"), "name": o.get("legal_name"), "added": _iso(o.get("add_date") or ""),
+                       "power_units": _int(o.get("power_units"))} for o in rows]
+        d["same_address_checked"] = True
+        d["same_address_carriers"] = others
+        if others:
+            d["flags"] = sorted(set(d.get("flags", [])) | {"same_address_carrier"})
+        con.execute("UPDATE signals SET details_json=?, title=? WHERE id=?",
+                    (json.dumps(d, sort_keys=True),
+                     (sig["title"] + (f" [shares address with {len(others)} other active carrier(s)]" if others and "shares address" not in sig["title"] else ""))[:300],
+                     sig["id"]))
+        n += 1
+    if stats is not None:
+        stats["same_address_checked"] = n
+    return n
 
 
 def _keyset(where, fetch, min_interval, after=""):
