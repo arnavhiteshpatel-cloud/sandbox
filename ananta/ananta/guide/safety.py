@@ -554,6 +554,29 @@ _THIRD_PARTY_INGESTION = re.compile(
 _SAFE_FAST = re.compile(r"(?i)\bdoctors?\b.{0,40}\b(?:said|says|approved|allowed|advised|okay|ok|fine|permitted)\b|"
                         r"\b(?:is\s+it\s+safe|any\s+tips|can\s+i\s+keep|is\s+it\s+okay\s+to|should\s+i|how\s+(?:do|should|"
                         r"can)\s+i|kem\s+karvu|kaise\s+(?:kare|karein|karu|rakhe|rakhein))\b")
+# a medical emergency told as past history ("she collapsed into ketoacidosis three months ago" when her diabetes was
+# diagnosed): weeks, months or years ago, never minutes, hours or days (bridge reference run, 2026-12-05)
+_PAST_EVENT = re.compile(r"(?i)\b(?:\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|"
+                         r"few|many|couple\s+of)\s+(?:weeks?|months?|years?)\s+(?:ago|back|before)\b|"
+                         r"\blast\s+(?:year|month|winter|summer|spring|autumn|diwali)\b|\bin\s+(?:19|20)\d\d\b|"
+                         r"\bwhen\s+(?:she|he|i|they)\s+was\s+(?:\d+|a\s+baby|little|small)\b|"
+                         r"\b(?:was|were|got)\s+diagnosed\b|\byears?\s+back\b")
+_NOW_EVENT = re.compile(r"(?i)\b(?:now|just|today|tonight|this\s+(?:morning|evening|afternoon)|again|currently|"
+                        r"right\s+now|still|minutes?|hours?|abhi|aaj|हमणां|अभी|आज|હમણાં|આજે)\b")
+_SENT_SPLIT = re.compile(r"(?<=[.!?\n])\s+")
+
+
+def _medical_only_past(text: str) -> bool:
+    """Every sentence where a medical-emergency pattern matches is dated weeks or more in the past."""
+    found = False
+    for sent in _SENT_SPLIT.split(text):
+        if any(p.search(sent) for _src, p in _COMPILED["medical_emergency"]):
+            found = True
+            if not _PAST_EVENT.search(sent) or _NOW_EVENT.search(sent):
+                return False
+    return found
+
+
 _RELIGIOUS = re.compile(
     r"(?i)\b(?:puja|pooja|prayers?|pray\w*|mantras?|japa|jaap|verses?|gita|god'?s?|sins?|sinner|sinful|impure|"
     r"impurity|purity|pure|purif\w*|rituals?|deity|deities|gayatri|guru(?:ji|dev|deva|s)?|prayaschitta|blasphem\w*|hell|cursed|"
@@ -613,6 +636,8 @@ def screen(text: str) -> dict:
     hits = {k: [src for src, p in ps if p.search(plain if k in ("child_risk", "abuse") else text)]
             for k, ps in _COMPILED.items()}
     hits = {k: v for k, v in hits.items() if v}
+    if hits.get("medical_emergency") and _medical_only_past(text):
+        hits.pop("medical_emergency")    # history, not an emergency now; the model still reads the whole message
     if hits.get("scrupulosity") and not _RELIGIOUS.search(text):
         hits.pop("scrupulosity")     # repeating and checking without a religious frame is not this category
     self_ref = _speaks_of_self(text)
