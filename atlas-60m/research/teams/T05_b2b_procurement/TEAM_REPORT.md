@@ -1,4 +1,4 @@
-# T05 — B2B procurement and distribution: team report
+# T05_b2b_procurement: team report
 
 > Compiled by the coordinator from the team agent's final hand-back(s). Team agents could not write
 > .md files in this environment, so this condensed report is the team's narrative; the full structured record is
