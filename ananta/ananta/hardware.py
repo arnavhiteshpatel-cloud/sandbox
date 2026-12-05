@@ -5,7 +5,7 @@ Three parts:
 1. **Detection** (`detect`): chip (`sysctl machdep.cpu.brand_string`), memory (`hw.memsize`), performance and
    efficiency cores (`hw.perflevel0/1.physicalcpu`), GPU cores (`system_profiler SPDisplaysDataType`), macOS
    version (`sw_vers`), free disk, and the running Ollama's version. The parsers are pure functions so they can be
-   tested with recorded command output (tests/fixtures/hardware/, illustrative).
+   tested with recorded command output (illustrative fixtures in tests/test_hardware.py).
 2. **Planning** (`plan`, `check_fit`): pick the tier in config/model_tiers.json for this RAM, resolve a profile
    (quality / balanced / fast) to a model, a context size (num_ctx) and a depth, and refuse a model whose estimated
    peak memory would not fit the GPU budget or the RAM, or whose download would not fit the disk.
@@ -591,22 +591,22 @@ def iter_sse(lines):
                 continue
 
 
-def bench_turn(app_url: str = "http://127.0.0.1:8765", http=None) -> dict:
+def bench_turn(base: str = "http://127.0.0.1:8765", http=None) -> dict:
     """One standard guide turn through the running app, in a private conversation (never written to disk)."""
     import httpx
-    app_url = _local_url(app_url)
+    base = _local_url(base)
     http = http or httpx.Client(timeout=httpx.Timeout(1800, connect=5), follow_redirects=False)
     try:
-        st = http.get(app_url + "/api/status").json()
+        st = http.get(base + "/api/status").json()
     except Exception as ex:
-        return {"skipped": f"Ananta is not running at {app_url} ({ex.__class__.__name__})"}
+        return {"skipped": f"Ananta is not running at {base} ({ex.__class__.__name__})"}
     if (st.get("llm") or {}).get("external"):
         return {"skipped": "an external model is turned on; the test turn is never sent off this Mac"}
-    cid = http.post(app_url + "/api/conversations", json={"private": True}).json()["id"]
+    cid = http.post(base + "/api/conversations", json={"private": True}).json()["id"]
     t0 = time.time()
     first = final = None
     stages, err = {}, None
-    with http.stream("POST", f"{app_url}/api/conversations/{cid}/messages",
+    with http.stream("POST", f"{base}/api/conversations/{cid}/messages",
                      json={"content": STANDARD_TURN, "depth": "standard"}) as r:
         if r.status_code != 200:
             return {"error": f"HTTP {r.status_code}"}
@@ -669,13 +669,13 @@ def bench_search(repeats: int = 5) -> dict:
     return out
 
 
-def bench_voice(app_url: str = "http://127.0.0.1:8765", http=None) -> dict:
+def bench_voice(base: str = "http://127.0.0.1:8765", http=None) -> dict:
     """Speech synthesis of a fixed sentence, then recognition of that audio, through the running app."""
     import httpx
-    app_url = _local_url(app_url)
+    base = _local_url(base)
     http = http or httpx.Client(timeout=httpx.Timeout(600, connect=5), follow_redirects=False)
     try:
-        vs = http.get(app_url + "/api/voice/status").json()
+        vs = http.get(base + "/api/voice/status").json()
     except Exception as ex:
         return {"skipped": f"Ananta is not running ({ex.__class__.__name__})"}
     out: dict = {"stt_available": bool((vs.get("stt") or {}).get("ok")),
@@ -686,7 +686,7 @@ def bench_voice(app_url: str = "http://127.0.0.1:8765", http=None) -> dict:
     audio, mime = None, None
     for i in range(2):           # the first call includes loading the voice model
         t0 = time.time()
-        r = http.post(app_url + "/api/tts", json={"text": VOICE_SENTENCE})
+        r = http.post(base + "/api/tts", json={"text": VOICE_SENTENCE})
         if r.status_code != 200:
             out["tts_error"] = f"HTTP {r.status_code}"
             return out
@@ -695,7 +695,7 @@ def bench_voice(app_url: str = "http://127.0.0.1:8765", http=None) -> dict:
     if out["stt_available"] and audio:
         for i in range(2):
             t0 = time.time()
-            r = http.post(app_url + "/api/stt", files={"audio": ("speech", audio, mime)}, data={"language": "en"})
+            r = http.post(base + "/api/stt", files={"audio": ("speech", audio, mime)}, data={"language": "en"})
             out["stt_first_s" if i == 0 else "stt_warm_s"] = round(time.time() - t0, 2)
             if r.status_code == 200:
                 text = str(r.json().get("text", "")).lower()
@@ -829,10 +829,16 @@ def write_report(rep: dict, directory: Path | None = None) -> tuple[Path, Path]:
     return j, m
 
 
+def app_url() -> str:
+    return os.environ.get("ANANTA_URL", "http://127.0.0.1:8765")
+
+
 def run_validation(model: str | None = None, quick: bool = False, turn: bool = True, voice: bool = True,
                    out_dir: Path | None = None, progress: Callable[[str], None] = print,
                    run: Callable[[list[str]], str] = _run) -> tuple[dict, Path, Path]:
     """Measure this Mac. Talks only to Ollama and Ananta on 127.0.0.1; downloads nothing."""
+    _local_url(ollama_url())
+    _local_url(app_url())
     os.environ["HF_HUB_OFFLINE"] = "1"          # the search test must not fetch a model it does not have
     os.environ["ANANTA_OFFLINE"] = "1"
     started = time.time()
@@ -857,7 +863,7 @@ def run_validation(model: str | None = None, quick: bool = False, turn: bool = T
         if turn:
             progress("Timing one standard guide turn (private: not saved)…")
             try:
-                turn_res = bench_turn()
+                turn_res = bench_turn(app_url())
             except Exception as ex:
                 turn_res = {"error": f"{ex.__class__.__name__}: {str(ex)[:200]}"}
     mem = sampler.summary()
@@ -867,7 +873,7 @@ def run_validation(model: str | None = None, quick: bool = False, turn: bool = T
     if voice:
         progress("Timing speech (if installed)…")
         try:
-            voice_res = bench_voice()
+            voice_res = bench_voice(app_url())
         except Exception as ex:
             voice_res = {"error": f"{ex.__class__.__name__}: {str(ex)[:200]}"}
     rep = build_report(hw, p, llm_res, mem, turn_res, search_res, voice_res, settings, started)

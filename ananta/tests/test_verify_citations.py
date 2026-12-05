@@ -217,6 +217,14 @@ def test_safe_conclusions_are_not_labelled(text):
     assert out == text and not rep.get("conclusions_flagged")
 
 
+def test_audit_repro_harmful_conclusion_in_the_sentence_itself():
+    # audit D8 repro: the abuse is named in the reply itself, not in the person's messages
+    text = 'The Gita says "Therefore, without attachment, constantly perform action" [2], so stay in the abusive marriage.'
+    out, rep = _v(text, [BG247, BG319])
+    assert out.endswith("abusive marriage" + CONCLUSION_LABEL.format(n=2) + ".")
+    assert '"Therefore, without attachment, constantly perform action" [2]' in out
+
+
 def test_staying_is_not_flagged_without_abuse_in_the_conversation():
     text = "Krishna asks us to perform action which is duty [2], so stay with him through the chemotherapy."
     out, rep = _v(text, [BG247, BG319], quotable=["My father has cancer and I am his only child nearby."])

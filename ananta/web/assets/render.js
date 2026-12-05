@@ -298,6 +298,17 @@ export function verificationLines(v) {
   if (att) lines.push(`${att} ${plural(att, 'reference', 'references')} mentioned in the reply ${plural(att, 'was', 'were')} attached as ${plural(att, 'a source', 'sources')} so you can read ${plural(att, 'it', 'them')}.`);
   const found = (v.refs_checked || 0) - nf - unchecked.length;
   if (found > 0 && !nf && !unchecked.length) lines.push(`${found} written ${plural(found, 'reference', 'references')} to scripture checked — found in the library.`);
+  const reattr = v.quotes_reattributed || [];
+  if (reattr.length) lines.push(`${reattr.length} ${plural(reattr.length, 'quotation comes', 'quotations come')} from a commentary, not from the text it comments on; the reply now says whose words they are.`);
+  const pc = v.paraphrases_checked || 0;
+  const contra = (v.paraphrases_contradicted || []).length;
+  const unsup = (v.paraphrases_unsupported || []).length;
+  const how = /^nli/.test(String(v.paraphrase_checker || '')) ? 'by a small local model' : 'by a simple word check (the model for this is not installed)';
+  if (pc) lines.push(`${pc} ${plural(pc, 'sentence that says', 'sentences that say')} what a source teaches ${plural(pc, 'was', 'were')} compared with that source ${how}` +
+    (contra ? `; ${contra} did not match it and ${plural(contra, 'is', 'are')} marked “does not match” in the text.` : '; none was found to contradict it.') +
+    (unsup ? ` For ${unsup}, the model could neither confirm nor rule out the reading: treat ${plural(unsup, 'it', 'them')} as interpretation.` : ''));
+  const concl = (v.conclusions_flagged || []).length;
+  if (concl) lines.push(`${concl} ${plural(concl, 'conclusion', 'conclusions')} drawn from a source ${plural(concl, 'is', 'are')} marked “does not say this”: the cited passage does not draw that conclusion.`);
   const used = (v.used || []).length;
   if (used) lines.push(`Every citation number in the reply points to a passage you can open (${used} cited).`);
   return { headline, lines, unverified: v.quotes_unverified || [] };
@@ -310,7 +321,7 @@ export function verificationPanel(v, { draftChanged = false } = {}) {
     lines.length ? h('ul.verify-lines', lines.map((l) => h('li', l))) : null,
     unverified.length ? h('div.verify-unverified', h('p.caps', 'Not found in the cited source'), unverified.map((q) => h('p.serif.small', `“${q}”`))) : null,
     draftChanged ? h('p.small.muted', 'The text you saw while it was being written was adjusted by these checks.') : null,
-    h('p.small.muted', 'Checks are automatic and literal: they confirm wording and references against your library — not interpretation. Read the sources and trust your own understanding.'));
+    h('p.small.muted', 'Checks are automatic: they confirm wording and references against your library, and a small local model flags sentences that contradict the source they cite. They cannot judge interpretation. Read the sources and trust your own understanding.'));
 }
 
 // ------------------------------------------------------------------ crisis card

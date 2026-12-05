@@ -50,14 +50,27 @@ CM_ED = "bhagavad-gita.cm.en.ramanuja-govindacharya"
 ORD = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH", "EIGHTH", "NINTH", "TENTH",
        "ELEVENTH", "TWELFTH", "THIRTEENTH", "FOURTEENTH", "FIFTEENTH", "SIXTEENTH", "SEVENTEENTH", "EIGHTEENTH"]
 
-LICENSE = ("Public domain: published Madras 1898 (title page '(A. C.) 1898'; preface dated 'Mysore, 10th December "
-           "1898') — public domain in the US (published before 1931). India: A. Govindacharya (Alkondavilli "
+LICENSE = ("Public domain: published Madras 1898 (title-page imprint '(A. C.) 1898', OCR'd '7898'; preface dated "
+           "'Mysore, 10th December 1898'; IA metadata date 1898) — public domain in the US (published before 1931). India: A. Govindacharya (Alkondavilli "
            "Govindacharya) — death date not verified in this work (reported as 1910s–1930s); if he died in 1965 or "
            "earlier the book is public domain in India too. Scan: Internet Archive india.history.resource.74429 "
            "(Asiatic Society of Mumbai copy).")
 ATTRIBUTION = ("A. Govindacharya (tr.), Sri Bhagavad-Gita with Sri Ramanujacharya's Visishtadvaita-Commentary, "
                "Vaijayanti Press, Madras, 1898; OCR text: Internet Archive, "
                f"https://archive.org/download/{IDENT}/{FNAME}")
+
+
+# Manual spot checks (30 seeded random passages per edition, read against the OCR source; 2026-12-05).
+# 'serious' = text a reader would be misled by: verse cut short, a neighbouring verse or commentary merged in,
+# page-foot notes interleaved by the two-column OCR, or debris inside a sentence.
+SPOT_CHECKS = {
+    "verse": ("retrieval=study: spot check of 30 random verse passages: 6 seriously defective (20%: 3 cut short at a "
+              "page break, 1 with page-foot notes merged, 2 with OCR debris in the sentence), 6 more with minor OCR "
+              "damage (letters, footnote marks); too damaged to quote to a person without checking the scan."),
+    "commentary": ("retrieval=study: spot check of 30 random commentary passages: 6 seriously defective (20%: "
+                   "two-column page-foot notes interleaved into the text, a verse rendering or its fragment carried "
+                   "into the commentary), 6 more with minor debris; readable for study, not quotable as is."),
+}
 
 
 # ------------------------------------------------------------------------------------------ line classes
@@ -319,8 +332,10 @@ def units_of(kept, vocab, stats) -> list[Unit]:
         # continuation of the previous paragraph across a page break / OCR blank line
         if units and units[-1].text and (
                 (not _TERMINAL.search(units[-1].text) and (re.match(r"[a-z(\[]", txt) or after_break)) or
-                (units[-1].kind == "verse" and not _VERSE_END.search(units[-1].text) and len(units[-1].text) < 600
-                 and not re.match(r"\W{0,2}\d", txt))):
+                (units[-1].kind == "verse" and not _VERSE_END.search(re.sub(r"[*®\d]+\s*$", "", units[-1].text))
+                 and not re.search(r"[.!?][*®\d]+\s*$", units[-1].text)
+                 and len(units[-1].text) < 600 and not re.match(r"\W{0,2}\d", txt)
+                 and (after_break or re.match(r"[a-z(\[]|I\s", txt)))):
             sep = "" if units[-1].text.endswith("-") and False else " "
             units[-1].text = units[-1].text + sep + txt
             stats["paragraph_rejoins"] += 1
@@ -591,6 +606,7 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir=None, ref_vocab: 
               "Rāmānuja's recension has no Arjuna question at 13.1: the book's chapter 13 is numbered 700-verse "
               "style and mapped to 701-verse refs (book 13.n = 13.(n+1)); 13.1 is absent by nature of the source.")
     made = {}
+    scope = {VERSE_ED: SPOT_CHECKS["verse"], CM_ED: SPOT_CHECKS["commentary"]}
     vnotes = (f"verses per chapter found {[cov[c] for c in range(1, 19)]} vs expected "
               f"{[expected[c] for c in range(1, 19)]}; covered {len(covered)}/701; missing ({len(missing)}): "
               f"{', '.join(missing[:80])}{' …' if len(missing) > 80 else ''}; dropped by the Besant cross-check: "
@@ -598,7 +614,7 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir=None, ref_vocab: 
     # ---------------- verse edition
     with EditionWriter(_edition(VERSE_ED, "translation",
                                 "Bhagavad Gītā — English rendering by A. Govindacharya (with Rāmānuja's commentary, 1898)",
-                                common, vnotes, False, False, url), out_dir) as w:
+                                common + " " + scope[VERSE_ED], vnotes, False, False, url), out_dir) as w:
         for (c, v) in sorted(P.verses):
             r = P.verses[(c, v)]
             if not r.get("text"):
@@ -626,7 +642,7 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir=None, ref_vocab: 
     with EditionWriter(_edition(CM_ED, "commentary-translation",
                                 "Rāmānuja's Gītā-bhāṣya — English translation by A. Govindacharya (1898)",
                                 common + " '<chapter>.0' = Rāmānuja's proem (ch. 1) or his introduction to a chapter, "
-                                "with any matter before the first verse.",
+                                "with any matter before the first verse. " + scope[CM_ED],
                                 f"commentary passages per chapter {[sum(1 for k in P.comments if k[0] == c and P.comments[k]['paras']) for c in range(1, 19)]}; "
                                 f"introductory remarks moved to the next verse: {P.stats['intro_paragraphs_moved']}",
                                 False, False, url), out_dir) as w:

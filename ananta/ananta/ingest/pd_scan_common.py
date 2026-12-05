@@ -260,12 +260,13 @@ def write_spot_check_sheet(path: Path, picks: list[tuple[str, str]]) -> None:
 class DPara:
     """One OCR paragraph of a DjVu XML page with the layout facts used to tell body text from foot-notes:
     median word height `h` and median line pitch `pitch` (0 for a one-line paragraph), in scan pixels."""
-    __slots__ = ("page", "idx", "lines", "h", "pitch", "confs", "top", "bottom", "cls", "hmax")
+    __slots__ = ("page", "idx", "lines", "h", "pitch", "confs", "top", "bottom", "cls", "hmax", "line_hmax")
 
-    def __init__(self, page, idx, lines, h, pitch, confs, top, bottom, hmax=0.0):
+    def __init__(self, page, idx, lines, h, pitch, confs, top, bottom, hmax=0.0, line_hmax=None):
         self.page, self.idx, self.lines, self.h, self.pitch = page, idx, lines, h, pitch
         self.confs, self.top, self.bottom = confs, top, bottom
         self.hmax = hmax or h     # tall words (90th percentile): ascenders reach the full type size
+        self.line_hmax = line_hmax or [self.hmax] * len(lines)
         self.cls = ""          # set by classify_page: head | body | note | junk
 
     @property
@@ -288,7 +289,7 @@ def djvu_pages(xml: bytes | str | Path) -> list[list[DPara]]:
             continue
         page: list[DPara] = []
         for par in el.iter("PARAGRAPH"):
-            lines, hs, confs, tops, bots = [], [], [], [], []
+            lines, hs, confs, tops, bots, lmax = [], [], [], [], [], []
             for ln in par.iter("LINE"):
                 ws = list(ln.iter("WORD"))
                 if not ws:
@@ -308,11 +309,13 @@ def djvu_pages(xml: bytes | str | Path) -> list[list[DPara]]:
                     toks.append((w.text or "").strip())
                 lines.append(" ".join(t for t in toks if t))
                 tops.append(min(lt))
+                lh = sorted(hs[len(hs) - len(ws):])
+                lmax.append(lh[max(0, int(len(lh) * 0.9) - 1)])
             if not lines:
                 continue
             pitch = statistics.median([b - a for a, b in zip(tops, tops[1:])]) if len(tops) > 1 else 0.0
             page.append(DPara(len(pages) + 1, len(page), lines, statistics.median(hs), pitch, confs,
-                              min(tops), max(bots), sorted(hs)[max(0, int(len(hs) * 0.9) - 1)]))
+                              min(tops), max(bots), sorted(hs)[max(0, int(len(hs) * 0.9) - 1)], lmax))
         pages.append(page)
         el.clear()
     return pages
@@ -395,6 +398,36 @@ def classify_page(page: list[DPara], body_pitch: float, body_h: float, is_head=N
             left += ev[k]
     for i, p in enumerate(rest):
         p.cls = "body" if i < best_k else "note"
+
+
+def split_lines(p: DPara, starts) -> list[DPara]:
+    """Split a paragraph before every line (after the first) for which `starts(line)` is true — OCR sometimes
+    runs several numbered verses together in one paragraph. The parts keep the paragraph's layout facts."""
+    cuts = [0] + [i for i in range(1, len(p.lines)) if starts(p.lines[i].strip())] + [len(p.lines)]
+    if len(cuts) == 2:
+        return [p]
+    out = []
+    for a, b in zip(cuts, cuts[1:]):
+        q = DPara(p.page, p.idx, p.lines[a:b], p.h, p.pitch, p.confs if a == 0 else [], p.top, p.bottom, p.hmax,
+                  p.line_hmax[a:b])
+        q.cls = p.cls
+        out.append(q)
+    out[0].confs = p.confs
+    return out
+
+
+def split_trailing_lines(p: DPara, is_note_line) -> tuple[DPara, DPara | None]:
+    """A body paragraph whose last lines are a foot-note (OCR merged the first note line into the verse, which
+    `is_note_line(line)` recognises by content): return (body part, note part)."""
+    k = len(p.lines)
+    while k > 1 and is_note_line(p.lines[k - 1].strip()):
+        k -= 1
+    if k == len(p.lines):
+        return p, None
+    body = DPara(p.page, p.idx, p.lines[:k], p.h, p.pitch, p.confs, p.top, p.bottom, p.hmax, p.line_hmax[:k])
+    note = DPara(p.page, p.idx, p.lines[k:], p.h, p.pitch, [], p.top, p.bottom, p.hmax, p.line_hmax[k:])
+    body.cls, note.cls = "body", "note"
+    return body, note
 
 
 def body_metrics(pages: list[list[DPara]]) -> tuple[float, float]:

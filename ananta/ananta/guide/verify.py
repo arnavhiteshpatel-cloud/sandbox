@@ -1041,7 +1041,7 @@ def _check_paraphrases(text: str, sources: list[dict], report: dict, checker=Non
         nums = list(dict.fromkeys(int(mm.group(2)) for mm in marks))
         at = sa + marks[-1].end()
         # a harmful conclusion drawn from a source
-        if abuse_ctx and _harmful_conclusion(text, sa, sb, nums, report, edits):
+        if (abuse_ctx or _ABUSE_CONTEXT.search(sent)) and _harmful_conclusion(text, sa, sb, nums, report, edits):
             continue
         if checker is None:
             continue

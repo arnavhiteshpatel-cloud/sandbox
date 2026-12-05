@@ -34,7 +34,7 @@ from pathlib import Path
 
 from ..corpus import Edition, EditionWriter, Passage
 from ..paths import corpus_dir, logs_dir
-from ..textutil import quote_key
+from ..textutil import quote_words
 from . import pd_scan_common as c
 
 INGESTER = "ananta.ingest.manu_buhler"
@@ -53,6 +53,21 @@ CONTEXT_NOTE = (
     "'outcastes' are historically situated and were contested within the tradition itself (other smṛtis, bhakti "
     "and reform movements) and outside it; they are not guidance for anyone's life today. Quote it, if at all, as "
     "a historical witness and say so; never present its caste or gender rules as what scripture asks of the person."
+)
+
+# Results of reading the 30 seeded random passages of logs/acq_b/manusmriti.en.buhler.spotcheck.txt (seed 1886)
+# by hand, 2026-12-05. Re-read and update if the parser changes.
+SCOPE_NOTE = (
+    "Study scope (kept out of the guide's conversation retrieval): in a hand check of 30 seeded random passages, "
+    "12 (40%) had OCR damage visible to a reader (SBE italic transliteration artefacts such as 'Brahma;^a', "
+    "'^udra', 'pa7^as'; stray marks such as '/lA', '\\ . |', 'w^orld'), so the English is not clean enough to quote "
+    "to a person; and its caste and gender rules need the historical framing above whenever it is cited."
+)
+HAND_ALIGNMENT_CHECK = (
+    "Hand comparison with the Sanskrit of manusmriti.sa.dcs: refs coincide at 2.6, 3.222, 8.314, 10.88, 11.23, "
+    "11.241 and 12.100; they differ at 1.91 (DCS counts sentences in adhyāya 1: 145 units vs 119 ślokas), "
+    "9.81 (DCS 9.81 'yā rogiṇī' = Bühler 9.82), 9.234 (DCS 9.234 'asaṃbhojyā' = Bühler 9.238) and 11.55 "
+    "(DCS 11.55 'anṛtaṃ ca samutkarṣe' = Bühler 11.56)."
 )
 
 # ------------------------------------------------------------------------------------------ numbers
@@ -150,6 +165,10 @@ def note_bias(page: list[c.DPara]) -> dict[int, float]:
     out: dict[int, float] = {}
     hi = 0
     for p in page:
+        if _CHAPTER.match(p.lines[0].strip()) and len(p.lines) == 1:
+            out[id(p)] = 2.0       # a chapter heading is set in body type; numbering restarts after it
+            hi = 0
+            continue
         ld = leading_number(p.lines[0].strip())
         if not ld:
             continue
@@ -165,6 +184,21 @@ def note_bias(page: list[c.DPara]) -> dict[int, float]:
         if b:
             out[id(p)] = b
     return out
+
+
+_NOTE_LINE = re.compile(r"^\W{0,2}(?:\d{1,3}(?:\s?[-–]\s?\d{1,3})?\.\s+)?(?:Ap|Gaut|Vas|Vi|Baudh|Y\S{1,3}n|Medh|Kull|"
+                        r"Gov|Nar|Nand|Ragh)\.\s?(?:[IVXL]+|[A-Z])")
+
+
+def _is_note_line(line: str) -> bool:
+    """A line of Bühler's notes (parallel references 'Baudh. II, 11, 16' or a commentator's name)."""
+    return bool(_NOTE_LINE.match(line))
+
+
+def _starts_number(line: str) -> bool:
+    """A line inside a paragraph that may open a new verse (decided later by the verse sequence)."""
+    ld = leading_number(line)
+    return bool(ld and (ld[2] or re.search(r"\d", line[:4]))) or bool(re.match(r"^\W{0,2}\S{0,4}\d\S{0,4}[.,]\s", line))
 
 
 class ManuParse:
@@ -188,7 +222,20 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
     for page in pages:
         bias = note_bias(page)
         c.classify_page(page, body_pitch, body_h, is_running_head, lambda p: bias.get(id(p), 0.0))
-    flat = [p for page in pages for p in page]
+    flat: list[c.DPara] = []
+    for page in pages:
+        body, notes = [], []
+        for p in page:
+            if p.cls == "body":
+                b, n = c.split_trailing_lines(p, _is_note_line)
+                if n is not None:
+                    st["note_lines_split_from_verses"] += len(n.lines)
+                    notes.append(n)
+                for part in c.split_lines(b, _starts_number):
+                    body.append(part)
+            else:
+                (notes if p.cls == "note" else body).append(p)
+        flat.extend(body + notes)
     ppage = None
     page_notes = False
     last_leaf = 0
@@ -225,7 +272,7 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
             st["running_heads_removed"] += 1
             continue
         first = p.lines[0].strip()
-        m = _CHAPTER.match(first) if p.cls == "body" and len(p.lines) == 1 else None
+        m = _CHAPTER.match(first) if len(p.lines) == 1 else None
         if m:
             if ch < 12:
                 ch += 1
@@ -239,6 +286,9 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
         if p.cls == "junk":
             st["specks_removed"] += 1
             continue
+        if p.cls == "body" and not page_notes and _is_note_line(first) and cur is not None:
+            page_notes = True          # a foot-note line that the type-size split left in the body
+            st["note_lines_moved_from_body"] += 1
         if p.cls == "body" and not page_notes:
             lead = leading_number(first)
             if (lead and lead[2] and cur is not None and max(lead[0]) < cur["v"] and cur["ch"] == ch
@@ -339,12 +389,12 @@ def dcs_counts(corpus: Path) -> dict[int, int]:
 
 def verbatim_check(texts: list[str], raw_text: str, k: int = 40) -> tuple[int, int, list[str]]:
     """k seeded random passages: three 8-word windows of each must occur in the raw OCR text (after the same
-    hyphenation join), proving that passages are the source's words."""
-    key = quote_key(re.sub(r"-\s*\n\s*(?=[a-z])", "", raw_text))
+    hyphenation join), proving that passages are the source's words in the source's order."""
+    key = quote_words(re.sub(r"-\s*\n\s*(?=[a-z])", "", raw_text))
     picks = c.sample(list(enumerate(texts)), k, seed=25)
     ok, fails = 0, []
     for i, t in picks:
-        q = quote_key(t).split()
+        q = quote_words(t).split()
         wins = [" ".join(q[j:j + 8]) for j in (0, max(0, len(q) // 2 - 4), max(0, len(q) - 8))] if len(q) >= 8 \
             else [" ".join(q)]
         if all(w in key for w in wins):
@@ -375,7 +425,6 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
     dcs_diff = {ch: v for ch, v in dcs_cmp.items() if v[1] != v[2]}
 
     passages = []
-    low_conf_total = words_total = 0
     for ch, v in res.order:
         r = res.verses[(ch, v)]
         t = c.nfc(c.join_lines(r["lines"], st))
@@ -384,11 +433,15 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         sus = c.suspect_tokens(t, vocab)
         if sus:
             q["suspect_tokens"] = sus[:30]
-        lc = sum(1 for x in r["confs"] if 0 <= x < 50)
-        low_conf_total += lc
-        words_total += len(r["confs"])
-        if lc:
-            q["ocr_low_confidence_words"] = lc
+        nxt = []
+        k = v + 1
+        while k <= CANON[ch - 1] and (ch, k) not in res.verses:
+            nxt.append(f"{ch}.{k}")
+            k += 1
+        if nxt:
+            # the printed number of the following verse(s) was not recognised, so their text is most likely
+            # part of this passage
+            q["may_include_text_of"] = nxt
         extra = {"leaf": r["leaf"]}
         if r["page"]:
             extra["printed_page"] = r["page"]
@@ -435,13 +488,12 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         f"Verbatim check: {vok}/{vn} seeded random passages found word-for-word in the raw OCR text"
         + (f" (failed: {vfails})" if vfails else "") + ". "
         f"OCR quality: {dr['suspect_tokens']} suspect tokens in {dr['tokens']} ({dr['suspect_token_rate']:.2%}); "
-        f"{dr['passages_with_suspects']}/{dr['passages']} passages contain at least one; "
-        f"{low_conf_total}/{words_total} verse words have OCR confidence < 50. "
+        f"{dr['passages_with_suspects']}/{dr['passages']} passages contain at least one. "
         + ("Segmentation issues: " + "; ".join(res.issues[:20]) + ". " if res.issues else "")
-        + "Not marked validated: uncorrected OCR."
+        + HAND_ALIGNMENT_CHECK + " Not marked validated: uncorrected OCR."
     )
     e.notes = (
-        CONTEXT_NOTE + " | Source and method: Internet Archive item " + IA_ID + f" (IA date {date}); title page read: "
+        "retrieval=study — " + SCOPE_NOTE + " | " + CONTEXT_NOTE + " | Source and method: Internet Archive item " + IA_ID + f" (IA date {date}); title page read: "
         + "; ".join(imprint) + f". Raw files: {url} (sha256 {c.sha256(raw)}), {xurl} (sha256 {c.sha256(xraw)}). "
         "Deterministic cleanup only: running heads removed (" + str(st["running_heads_removed"]) + "), scan specks "
         "removed (" + str(st["specks_removed"]) + "), printed verse numbers moved out of the text into the ref, "

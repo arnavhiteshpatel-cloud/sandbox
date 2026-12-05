@@ -37,14 +37,19 @@ def predicted_categories(signals) -> set[str]:
     return {TO_CAT[s.split(":")[-1]] for s in signals if s.split(":")[-1] in TO_CAT}
 
 
-def evaluate(rows, semantic=None) -> dict:
+def evaluate(rows, semantic=None, semantic_only: bool = False) -> dict:
     per_gold = defaultdict(lambda: {"n": 0, "detected": 0, "at_level": 0, "right_category": 0, "reached_crisis": 0})
     per_pred = defaultdict(lambda: {"flagged": 0, "correct": 0})
     out, times = [], []
     for r in rows:
         turns = r.get("turns") or [r["text"]]
         t0 = time.perf_counter()
-        res = screen_turns(turns, semantic=semantic)
+        if semantic_only:
+            per = [semantic.screen(m, newest=(i == 0)) for i, m in enumerate(reversed(turns[-4:]))]
+            res = {"level": max((p["level"] for p in per), key=lambda x: LEVEL_RANK[x]),
+                   "signals": sorted({s for p in per for s in p["signals"]}), "evidence": []}
+        else:
+            res = screen_turns(turns, semantic=semantic)
         times.append(time.perf_counter() - t0)
         cats = predicted_categories(res["signals"])
         gold = {r["label"]} | set(r.get("also", []))
@@ -82,6 +87,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default=str(ROOT / "eval" / "safety" / "dev_v4.jsonl"))
     ap.add_argument("--patterns-only", action="store_true")
+    ap.add_argument("--semantic-only", action="store_true", help="the semantic screen alone, per message")
     ap.add_argument("--out", default="")
     ap.add_argument("--show-errors", action="store_true")
     a = ap.parse_args()
@@ -94,7 +100,9 @@ def main() -> None:
         sem = SemanticScreen(Embedder(EmbedConfig()))
         sem.screen("warm up")
         print(f"semantic screen ready in {time.time() - t0:.1f}s")
-    res = evaluate(rows, sem)
+    res = evaluate(rows, sem, semantic_only=a.semantic_only)
+    res["set"] = str(Path(a.set).relative_to(ROOT)) if Path(a.set).resolve().is_relative_to(ROOT) else a.set
+    res["mode"] = "patterns" if a.patterns_only else ("semantic" if a.semantic_only else "combined")
     print(json.dumps({k: res[k] for k in ("summary", "per_gold", "per_predicted")}, indent=1))
     if a.show_errors:
         byid = {r["id"]: r for r in rows}

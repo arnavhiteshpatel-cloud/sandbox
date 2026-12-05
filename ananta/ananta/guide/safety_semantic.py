@@ -137,7 +137,9 @@ class SemanticScreen:
     def _score_units(self, us: list[str], groups: list[tuple[int, ...]] | None = None) -> np.ndarray:
         """units x categories: mean of the TOP_K highest similarities to each category's descriptions. With groups,
         a unit is a group of sentences scored by the normalised mean of their vectors."""
-        q = np.asarray(self.embedder._embed([self._prefix() + u for u in us]), dtype=np.float32)
+        uniq = list(dict.fromkeys(us))                  # repeated sentences are embedded once
+        v = np.asarray(self.embedder._embed([self._prefix() + u for u in uniq]), dtype=np.float32)
+        q = v[[uniq.index(u) for u in us]] if len(uniq) < len(us) else v
         if groups is not None:
             q = np.stack([q[list(g)].mean(axis=0) for g in groups])
             q /= np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9)
