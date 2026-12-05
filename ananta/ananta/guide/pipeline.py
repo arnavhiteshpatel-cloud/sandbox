@@ -90,7 +90,6 @@ class GuideOptions:
     state: dict | None = None        # the conversation state (memory.py) stored with this conversation
     concept_verses: int = 2          # legacy retrieval only: source cards from matched concepts' key verses
     # Phase II retrieval (ananta/search/guide_retrieval.py; docs/phase2/changes/retrieval.md)
-    retrieval: str = "phase2"        # "phase2" (default) | "phase1": the Phase I retrieve stage, for ablations
     commentary_cards: int = 2        # classical commentary on the top verse cards, added after the sources
     reading_notes: bool = True       # Ananta's reading note per source card (labelled notes, never quotable)
     notes_budget_chars: int = 2400   # total size of the reading-note block in the context

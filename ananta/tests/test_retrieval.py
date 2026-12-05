@@ -367,3 +367,26 @@ def test_verses_cited_in_earlier_turns_are_pinned(lib):
                              GuideOptions(max_sources=2, commentary_cards=0))
     assert [c["pids"][0] for c in cards[:2]] == ["bhagavad-gita.en.besant:6.5", "bhagavad-gita.en.besant:2.47"]
     assert all(c.get("cited_earlier") for c in cards[:2])
+
+
+@needs_library
+def test_phase1_switch_runs_the_phase1_retrieve_stage(lib):
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+    from ananta.search.core import Hit
+    hit = Hit(0, "bhagavad-gita.en.besant", "bhagavad-gita", 1.0, {}, "x", ["bhagavad-gita.en.besant:2.47"])
+    calls = []
+
+    class _R(_StubRetriever):
+        def search(self, q, k=6, **kw):
+            calls.append(kw.get("qvec", "absent"))
+            return [hit]
+    g = Guide(lib, _R([hit]), None, Knowledge())
+    analysis = {"summary": "s", "risk": "none", "risk_kind": "none", "search_queries": ["q"], "themes": []}
+    hist = [{"role": "user", "content": "q"}]
+    opts = GuideOptions()
+    opts.retrieval = "phase1"           # the field itself belongs to the orchestration team's GuideOptions
+    cards, _, _ = g.retrieve(analysis, hist, opts)
+    assert [c["pids"] for c in cards] == [["bhagavad-gita.en.besant:2.47"]]
+    assert calls == ["absent"]                       # the Phase I call shape (no qvec)
+    assert not hasattr(_R, "_guide_retriever")
