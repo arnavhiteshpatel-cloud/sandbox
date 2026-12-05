@@ -1,0 +1,784 @@
+{
+ "id": "R02",
+ "name": "Contingency (later contract) recruiting of lab, QC/QA and plant-technical staff for central-Illinois and Midwest manufacturers and labs (T07-001 merged with T07-003)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Primary checks confirm the legal and unit economics: employer-paid search needs no Illinois licence (IDOL FAQ quoting 225 ILCS 515 exclusion, A), perm gross margin is ~100% (GEE 10-K, A), fees are a percentage of first-year pay with a 90-day guarantee (Robert Half 10-K, A), and a ~$62k blended salary at ~20% gives ~$11.5k net per placement. But the volume side is much weaker than the team assumed. The core occupations are tiny locally (Champaign-Urbana MSA has 20 chemical technicians and 80 chemists; all Illinois has 1,320 chemical technicians and 3,040 chemists; IDES OEWS 2025, A). Veteran recruiters' modal output is 1-5 placements a year (Top Echelon 2026, C). Under the red-team premed caps (0.2/0.3 FTE), the base case is about 3.6 placements a year: SDE ~$5k in year 1, ~$33k in year 3 and ~$35k in year 10, against the team's $90k (0.37x) and the blind $50-55k (~0.64x). It is a real but small, lumpy, slow side-income (first fee around month 7, cash around month 8). It is not a fast cash engine and not a compounding one, because a junior hire at base productivity only covers their own cost. Merging in T07-003 helps a little: Illinois has 12,100 industrial machinery mechanics at a $78k median, so the same plant HR buyers have a larger, better-paid pool. The contract arm adds recurring spread but probably triggers Illinois DTLSA registration ($3,000/yr + $5,000 bond) for non-'professional' lab techs. Keep it as a cheap, skill-building side test, not as the cash engine.",
+ "business_model": "Sign standard contingency fee agreements (20% of first-year base salary; 18% floor; 90-day pro-rata refund or free replacement; fee due 30 days after start) with HR or plant/lab managers at small and mid-sized food, ag-processing, chemical, packaging and contract-testing employers within ~120 miles of Champaign (Decatur, Danville, Peoria, Bloomington, Paris, Gridley, west-central Indiana), plus Chicago-area and Midwest labs by phone. Take only open, posted, hard-to-fill roles at $50-95k: QC/lab technician II+, QC chemist, microbiologist, food-safety/QA specialist or supervisor, and maintenance/controls technician. Source candidates through LinkedIn, the job-board resume databases and referrals. Screen them on technique (HPLC/GC, titration, micro plating, GMP/SQF documentation; for maintenance: PLC, hydraulics). Submit 2-3 vetted candidates within 5 business days, manage interviews and the offer, and invoice on the start date. Never charge candidates, which keeps the business outside the Private Employment Agency Act. Add W-2 contract or contract-to-hire placements only after (a) a client asks in writing, (b) a payroll funder or employer-of-record has approved the client's credit, and (c) DTLSA registration is done if the workers are not 'professional'.",
+ "icps": [
+  {
+   "name": "Small/mid food & ag processors in central Illinois",
+   "firmographics": "NAICS 311/3112; 50-500 employees; 1-3 plant QA/lab staff and 5-30 maintenance techs; HR generalist, no recruiter. Examples observed hiring: Stratas Foods, Macon Foods, Tillamook (Decatur), Watershed Foods (Gridley), Ferrero (Bloomington), Cargill (Paris), Conagra (Henning), Kraft Heinz (Champaign).",
+   "pain": "Night-shift QA/lab techs and maintenance techs churn; vacancies stall batch release, SQF/BRC audits and uptime. Small labour pool: Decatur MSA has 420 inspectors/testers at a $59,010 median and 160 industrial machinery mechanics.",
+   "budget_evidence": "They already pay agencies: an agency (BlackRock Resources) is posting a Decatur QC lab tech at $21.42/h (R02-S017), and 12+ DTLSA-registered generalist agencies have central-IL branches (R02-S021). Perm fee levels for these employers are unverified (U).",
+   "source_ids": [
+    "R02-S013",
+    "R02-S015",
+    "R02-S016",
+    "R02-S017",
+    "R02-S021"
+   ]
+  },
+  {
+   "name": "Chemical, coatings, cleaning-products and packaging plants with QC labs",
+   "firmographics": "NAICS 325/326; IL has 665 chemical-mfg establishments (40,553 emp) and 620 plastics/rubber; Champaign County has 8 chemical plants (427 emp) and 8 plastics plants (1,158 emp). Examples: PurposeBuilt Brands (Champaign, Chemist I), Daubert Chemical, Dover Chemical, Plastipak (Champaign).",
+   "pain": "Need QC chemists and technicians who can run wet chemistry and chromatography; Champaign MSA has only 20 chemical technicians.",
+   "budget_evidence": "IL chemical technicians earn a $63,622 median (entry $45,304), so a 20% fee is about $9-13k (R02-S013). Fees are not published (U).",
+   "source_ids": [
+    "R02-S013",
+    "R02-S015",
+    "R02-S016"
+   ]
+  },
+  {
+   "name": "Contract-testing and environmental/food labs",
+   "firmographics": "NAICS 541380: 292 IL establishments (7,415 emp), 7 in Champaign County, 4 in Peoria, 4 in Macon. Examples: Tentamus (Decatur), Pace Analytical (Peoria), Accugen (Addison), SGS (Lincolnshire), Bureau Veritas (Lake Zurich).",
+   "pain": "High-volume analyst turnover and shift coverage; analysts are needed fast for contract-driven backlogs.",
+   "budget_evidence": "Large testing networks also use insourcing/contract models (Eurofins PSS posting GMP chemists, R02-S016). Fee willingness for small labs is unknown (U).",
+   "source_ids": [
+    "R02-S015",
+    "R02-S016"
+   ]
+  }
+ ],
+ "offer": "'Lab & plant technical search': contingency, no fee unless hired. 20% of first-year base (18% for a second hire in 12 months). 2-3 screened candidates within 5 business days or the client can walk away. 90-day guarantee (one free replacement, or pro-rata refund if the client prefers). Founder screens technique himself (chemistry background). Optional later: contract-to-hire at a quoted bill rate with conversion fee waived after 520 hours (E).",
+ "pricing": {
+  "our_price": "20% of first-year base salary, 18% floor for repeat clients; invoice at start, net 30; 90-day free replacement or pro-rata refund. Contract (later): bill 1.45-1.55x pay (E).",
+  "rationale": "Top Echelon network average fee 21.5% (2018, C) and its contingency range 10-35% (C); retained executive search ~33% (Heidrick 10-K, A) is not attainable for him. A newcomer must price at or slightly below market, and 20% on a $62k blended salary gives ~$12.4k gross, or ~$11.5k after a ~5-7% falloff allowance (GEE falloffs ~4.8% of direct-hire revenue, A).",
+  "competitor_prices": [
+   {
+    "competitor": "Top Echelon split network (independent recruiters)",
+    "price": "Average fee 21.5% of starting salary; avg fee $20,283 on $93,407 salary (2018 data)",
+    "source_id": "R02-S010",
+    "grade": "C"
+   },
+   {
+    "competitor": "Contingency recruiters generally (vendor guidance)",
+    "price": "10-35% of first-year wages",
+    "source_id": "R02-S011",
+    "grade": "C"
+   },
+   {
+    "competitor": "Retained executive search (Heidrick & Struggles)",
+    "price": "~one-third of first-year compensation",
+    "source_id": "R02-S009",
+    "grade": "A"
+   },
+   {
+    "competitor": "Robert Half permanent placement",
+    "price": "'Generally a percentage of the new employee's annual compensation'; 90-day guarantee; average fee +3.8% in 2025 (percentage not disclosed)",
+    "source_id": "R02-S005",
+    "grade": "A"
+   },
+   {
+    "competitor": "Contract staffing gross margin (Kforce flex / GEE professional contract)",
+    "price": "25.8% / 25.5% gross margin on billings",
+    "source_id": "R02-S006",
+    "grade": "A"
+   },
+   {
+    "competitor": "BlackRock Resources (agency, Decatur lab tech)",
+    "price": "Pays contractor $21.42/h; bill rate not public (U)",
+    "source_id": "R02-S017",
+    "grade": "C"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Illinois",
+    "metric": "Chemical technicians employed / median wage (2025)",
+    "value": "1,320 / $63,622",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Chemists employed / median",
+    "value": "3,040 / $87,616",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Biological techs / food science techs / other life-phys-sci techs / food scientists",
+    "value": "790 / 290 / 750 / 780",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Inspectors, testers, sorters, samplers (QC inspectors) / median",
+    "value": "31,700 / $49,013",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Industrial machinery mechanics (T07-003 arm) / median",
+    "value": "12,100 / $78,355",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign-Urbana MSA",
+    "metric": "Chemical techs / chemists / biological techs / food scientists / ag techs / QC inspectors",
+    "value": "20 / 80 / 80 / 30 / 70 / 490",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Decatur MSA",
+    "metric": "Inspectors/testers (median) / industrial machinery mechanics",
+    "value": "420 ($59,010) / 160",
+    "source_id": "R02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Estimated annual openings, core lab occupations (chem/bio/food/env/ag techs + chemists + food scientists etc.)",
+    "value": "~870/yr (IDES employment x O*NET national openings ratios 7-14%)",
+    "source_id": "R02-S022",
+    "grade": "E"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Estimated annual openings, industrial machinery mechanics",
+    "value": "~1,200/yr (12,100 x 9.9%)",
+    "source_id": "R02-S022",
+    "grade": "E"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Establishments: food mfg / chemical mfg / pharma / testing labs / scientific R&D (CBP 2023)",
+    "value": "1,433 / 665 / 69 / 292 / 521",
+    "source_id": "R02-S015",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County",
+    "metric": "Establishments: food mfg / chemical / plastics / testing labs / sci R&D",
+    "value": "15 (1,381 emp) / 8 (427) / 8 (1,158) / 7 (136) / 39 (359)",
+    "source_id": "R02-S015",
+    "grade": "A"
+   },
+   {
+    "geo": "Macon County (Decatur)",
+    "metric": "Food mfg / grain & oilseed milling / chemical mfg establishments",
+    "value": "21 (1,620 emp) / 11 (1,397) / 5 (1,120)",
+    "source_id": "R02-S015",
+    "grade": "A"
+   },
+   {
+    "geo": "8 Midwest states (IL, IN, WI, MO, IA, MI, OH, MN)",
+    "metric": "Food mfg / chemical mfg / testing-lab establishments",
+    "value": "~6,750 / ~3,310 / ~1,430",
+    "source_id": "R02-S015",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Competing establishments: placement agencies 561311 / exec search 561312 / temp help 561320",
+    "value": "356 / 329 / 1,511",
+    "source_id": "R02-S015",
+    "grade": "A"
+   },
+   {
+    "geo": "Central IL (25 mi of Champaign, Decatur, Peoria, Bloomington, Danville)",
+    "metric": "Distinct non-clinical lab/QC/quality postings observed in one snapshot",
+    "value": "~60 postings from ~30 employers, incl. 9 ADM lab/scientist roles",
+    "source_id": "R02-S016",
+    "grade": "C"
+   }
+  ],
+  "notes": "The local core market is thin. Champaign-Urbana has only about 350 non-university lab-technician and chemist jobs. Even with an agency share of 10-15% (U), central Illinois may produce only ~10-30 agency-filled lab placements a year across all agencies (E). A desk must therefore recruit Midwest-wide by phone, which removes much of the 'local' advantage, or add the larger plant-maintenance/controls pool (T07-003), where Illinois has ~1,200 openings a year at $78k. The biggest employers (ADM, AbbVie, Baxter, Lilly, Cardinal) route contract labour through MSP vendor lists (e.g. Rangam's 'RCI-ABBV' AbbVie requisition code), so they are poor first clients."
+ },
+ "competitors": [
+  {
+   "name": "BlackRock Resources LLC",
+   "pricing": "Unpublished (U); posts Decatur QC lab tech contract at $21.42/h",
+   "positioning": "Scientific/lab contract staffing, actively posting central-IL lab tech roles",
+   "weakness": "Contract-first and entry-level; no visible local presence; not in IDOL DTLSA list (U whether exempt or unregistered)",
+   "source_id": "R02-S017"
+  },
+  {
+   "name": "Kelly Science, Engineering & Technology (Kelly Services)",
+   "pricing": "Unpublished; Kelly total GM 20.1% FY2025",
+   "positioning": "National science/clinical staffing; Bloomington IL branch; posts analytical chemist roles (St Louis)",
+   "weakness": "Net loss $254M FY2025, $102M goodwill impairment; perm fees falling; large-account/MSP focus leaves small plants underserved (E)",
+   "source_id": "R02-S008"
+  },
+  {
+   "name": "Actalent (Allegis Group)",
+   "pricing": "Unpublished (U)",
+   "positioning": "National scientific staffing + scientific support services and quality consulting for life sciences",
+   "weakness": "Targets large pharma/med-device programs; small food plants are low priority (E)",
+   "source_id": "R02-S024"
+  },
+  {
+   "name": "Eurofins PSS Insourcing Solutions / Astrix / MSP vendors (Rangam, Mindlance, The Fountain Group, Sterling Engineering)",
+   "pricing": "Unpublished; MSP vendors pay VMS admin fees",
+   "positioning": "Embedded contract lab staff at large pharma/CPG (AbbVie, Lilly, MilliporeSigma); several are DTLSA-registered",
+   "weakness": "Locked into enterprise vendor programs; a newcomer cannot get onto these lists, and they ignore small plants",
+   "source_id": "R02-S016"
+  },
+  {
+   "name": "Central-IL generalist agencies (Express Champaign/Urbana/Rantoul, Adecco Champaign, Advance Services, Peoria Manpower, Staff Management Solutions, Spherion and Central Illinois Staffing Services in Decatur)",
+   "pricing": "Unpublished (U)",
+   "positioning": "Light-industrial temp and temp-to-hire, some direct hire; all on the IDOL DTLSA registered list",
+   "weakness": "Do not screen lab technique; volume-oriented; weak for degreed QC chemists and microbiologists (E)",
+   "source_id": "R02-S021"
+  },
+  {
+   "name": "Independent split-network recruiters (Top Echelon TE Network, 500+ agencies)",
+   "pricing": "~21.5% average fee",
+   "positioning": "Veteran solo recruiters sharing jobs and candidates",
+   "weakness": "Generalist; most produce 1-5 placements a year",
+   "source_id": "R02-S010"
+  },
+  {
+   "name": "In-house TA + LinkedIn Recruiter/Hiring Assistant + direct job posting",
+   "pricing": "Employer's own cost",
+   "positioning": "Default channel; most of the ~60 observed postings are employer-direct",
+   "weakness": "Hard-to-fill night-shift and specialised roles linger (E)",
+   "source_id": "R02-S016"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "Phone calls to plant QA/lab managers and HR at employers already posting a matching role (job-posting-triggered calls), plus a voicemail and an email",
+    "why": "A live posting proves budget and pain; small plants answer phones; it costs nothing",
+    "cost_per_month": 20,
+    "expected_conversion": "~1 fee agreement per 60-120 decision-maker dials (E); ~25-35% of contingency job orders eventually filled by someone, the agency's share lower (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "'MPC' marketing: present one strong, consenting candidate (e.g., an HPLC-experienced QC chemist) to 20-30 similar plants",
+    "why": "The standard agency BD tactic; converts better than a cold pitch (D/E)",
+    "cost_per_month": 0,
+    "expected_conversion": "~1 interview request per 15-25 presentations (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "LinkedIn InMail and connection requests to QA managers in food/chem plants",
+    "why": "Reaches managers at Chicago/Indy/St Louis without travel",
+    "cost_per_month": 170,
+    "expected_conversion": "Reply rate ~5-15% (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "In-person visits to Decatur/Danville/Peoria plants (drop-in and a scheduled coffee)",
+    "why": "Credibility for a 19-year-old is better face to face; Decatur is 47 mi away",
+    "cost_per_month": 120,
+    "expected_conversion": "Unknown (U)",
+    "grade": "U"
+   },
+   {
+    "channel": "Regional associations (IFT Chicago section, ACS Illinois sections, SQF practitioner events)",
+    "why": "Meet QA managers; low cost for a student member",
+    "cost_per_month": 30,
+    "expected_conversion": "Unknown (U)",
+    "grade": "U"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": "60 dials + 20 emails/InMails in term, inside ~8 business-hours hours a week",
+   "reply_or_connect_rate": "Decision-maker connect 10-15% of dials (E)",
+   "meeting_rate": "25-40% of conversations agree to send a job spec or a fee agreement (E)",
+   "close_rate": "Signed fee agreement on ~30-50% of received job specs (E); placement on ~20-30% of signed contingency job orders (E)",
+   "cycle_days": "First fee agreement 3-8 weeks; job order to accepted offer 30-90 days; offer to start 14-30 days; invoice to cash 30-45 days (E; RHI recognises on acceptance, A)",
+   "grade": "E",
+   "notes": "All funnel rates are estimates; no primary data exist for a part-time student recruiter. The binding constraint is the founder's business-hours time, not the size of the lead list."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Private employment agency licence: NOT required if compensated solely by the employer to identify, appraise or recommend candidates aged 18+; never take candidate fees",
+   "authority_or_statute": "225 ILCS 515/1 (via IDOL FAQ); licence list shows almost no employer-paid recruiters",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R02-S001"
+  },
+  {
+   "requirement": "If ever licensed (candidate-paid or theatrical/domestic): annual licence, $5,000 bond, fee schedule filed with IDOL",
+   "authority_or_statute": "225 ILCS 515; IDOL licence instructions",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 500,
+   "source_id": "R02-S020"
+  },
+  {
+   "requirement": "Day and Temporary Labor Services Act registration for W-2 contract workers whose work is not 'professional' (routine lab testing likely not professional); $3,000/yr + $750/branch; $5,000 surety bond; applicant 18+; equal pay and benefits after 90 days at a client; clients must verify registration",
+   "authority_or_statute": "820 ILCS 175; 56 Ill. Adm. Code 260.100, 260.310; IDOL DTLSA page",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 3500,
+   "source_id": "R02-S003"
+  },
+  {
+   "requirement": "Employer obligations for W-2 contractors: payroll tax, IDES unemployment insurance, workers' compensation, wage payment law; normally via a payroll funder or employer of record",
+   "authority_or_statute": "Illinois Wage Payment and Collection Act (cited in 56 IAC 260.310), state UI/WC laws",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 0,
+   "source_id": "R02-S004"
+  },
+  {
+   "requirement": "Anti-discrimination in screening and referral (Title VII; Illinois Human Rights Act); Illinois salary-history and criminal-history screening limits likely apply to agencies (not verified this session)",
+   "authority_or_statute": "Federal/IL employment law (U: statute text not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R02-S001"
+  },
+  {
+   "requirement": "Cold-email compliance (CAN-SPAM opt-out, true sender); no autodialed or texted marketing without consent (TCPA)",
+   "authority_or_statute": "15 USC 7701 et seq.; 47 USC 227 (not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R02-S001"
+  },
+  {
+   "requirement": "Contracts: a 19-year-old can sign binding contracts (age of majority 18); use an LLC plus an attorney-reviewed fee agreement with guarantee, ownership-of-referral (12 months) and payment terms",
+   "authority_or_statute": "General contract law (E)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 450,
+   "source_id": "R02-S011"
+  },
+  {
+   "requirement": "Insurance: general liability and E&O are often required by clients before contract work (E); not needed for a perm-only test",
+   "authority_or_statute": "Client contracts (E)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1200,
+   "source_id": "R02-S024"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Build target list from live postings (LinkedIn guest search, employer career pages) and CBP/plant directories",
+    "who": "Founder",
+    "hours_per_unit": "2 h/week",
+    "tools": "Spreadsheet/ATS"
+   },
+   {
+    "step": "BD calls/emails to QA/lab/plant managers; send fee agreement",
+    "who": "Founder",
+    "hours_per_unit": "~25-40 h per signed, workable job order (E)",
+    "tools": "VoIP, email, LinkedIn"
+   },
+   {
+    "step": "Intake call: must-haves, shift, pay, interview process",
+    "who": "Founder",
+    "hours_per_unit": "1 h per job order",
+    "tools": "Intake template"
+   },
+   {
+    "step": "Sourcing: LinkedIn search, resume databases, ACS/UIUC alumni referrals, boolean searches; contact 50-100 people per order",
+    "who": "Founder (later a sourcer)",
+    "hours_per_unit": "15-25 h per job order",
+    "tools": "LinkedIn Recruiter Lite (U ~$170/mo), TE Recruit ATS $95/mo"
+   },
+   {
+    "step": "Technical phone screen (instrumentation, GMP, SQF, shift tolerance, compensation, counter-offer risk) and reference pre-check",
+    "who": "Founder",
+    "hours_per_unit": "1 h per candidate; 6-10 per order",
+    "tools": "Screen scorecard"
+   },
+   {
+    "step": "Submit 2-3 candidates; schedule interviews; debrief; manage the offer and counter-offer",
+    "who": "Founder",
+    "hours_per_unit": "6-10 h per order",
+    "tools": "Email, calendar"
+   },
+   {
+    "step": "Invoice on start date; 30/60/90-day check-ins (guarantee)",
+    "who": "Founder",
+    "hours_per_unit": "1-2 h per placement",
+    "tools": "Invoicing (Wave/QuickBooks)"
+   },
+   {
+    "step": "Contract arm (later): staffing agreement, funder credit approval, onboarding (I-9, W-4, DTLSA notices), weekly timesheets",
+    "who": "Founder + payroll funder/EOR",
+    "hours_per_unit": "~3 h onboarding + 0.5 h/week per contractor",
+    "tools": "Payroll funder portal (fees unpublished, U)"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "TE Recruit ATS (Standard)",
+    "price": "$95/user/month monthly or $79 annual",
+    "purpose": "Candidate/job pipeline"
+   },
+   {
+    "tool": "LinkedIn Recruiter Lite or Premium",
+    "price": "U (~$170/month, not verified)",
+    "purpose": "Sourcing and InMail"
+   },
+   {
+    "tool": "VoIP number (Google Voice/OpenPhone class)",
+    "price": "$0-20/month (E)",
+    "purpose": "Business line for calls"
+   },
+   {
+    "tool": "Domain + email",
+    "price": "~$6-10/month (E)",
+    "purpose": "Credibility"
+   },
+   {
+    "tool": "Illinois LLC",
+    "price": "~$150 filing + annual report (E, not fetched)",
+    "purpose": "Contracting entity"
+   },
+   {
+    "tool": "Attorney review of fee agreement",
+    "price": "~$300-500 one-off (E)",
+    "purpose": "Enforceable guarantee and fee terms"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$12,400 gross perm fee (20% x $62k blended base); $11,500 net of falloffs/discounts",
+  "variable_cost_per_unit": "~$700 acquisition (travel/data) + ~6% of revenue (job boards, background checks, payment fees)",
+  "gross_margin_pct": "~90% per placement after direct costs; ~100% accounting gross margin (GEE: direct hire GM 100%, A)",
+  "cac": "~$700 cash + ~25-40 founder hours of BD per workable job order; ~120-170 founder hours per completed placement including failed searches (E)",
+  "ltv": "Repeat client ~1.5-3 placements over 3 years = $17-35k (E); a contractor yields ~$1,400/month net spread x ~10 months = ~$14k (E)",
+  "payback_months": "First fee arrives ~7-8 months after launch (base model first revenue month 7; cumulative cash positive again by ~month 14)",
+  "grade": "E",
+  "notes": "Monthly owner profit of $5k / $10k / $25k / $50k needs ~6 / ~12 / ~30 / ~60 placements a year (or contractor equivalents at ~$1.4k/month each: ~4 / ~8 / ~18 / ~36 live contractors). Above $5k/month this is a full-time recruiter's output, and above $10k/month it needs hired producers."
+ },
+ "answers_28": {
+  "q01": "Employer-paid contingency search (later W-2 contract placements) for QC/lab technicians, chemists, microbiologists, QA/food-safety specialists and plant maintenance/controls technicians.",
+  "q02": "The hiring employer (HR or the plant/lab manager). Candidates never pay; this keeps him outside 225 ILCS 515 licensing (R02-S001, A).",
+  "q03": "Hard-to-fill shift and technical roles stall batch release, audits and uptime. There is no fee unless the hire happens. Small plants lack recruiters. The Champaign MSA has only 20 chemical techs and 80 chemists to draw from (R02-S013, A).",
+  "q04": "Time-to-fill and candidate quality for technical roles that job postings alone do not fill. The founder's chemistry literacy lets him screen technique that generalist agencies cannot.",
+  "q05": "Per placement. Repeat clients typically hire 1-3 such roles a year (E). Contract placements bill weekly for ~10 months on average (Kforce average assignment length, team source).",
+  "q06": "BlackRock Resources, Kelly SET, Actalent, Astrix, Eurofins PSS, MSP vendors (Rangam, Mindlance, The Fountain Group, Sterling Engineering), central-IL generalists (Express, Adecco, Advance Services, Peoria Manpower, Spherion, Staff Management Solutions), split-network independents, and in-house TA with LinkedIn (R02-S016, S021).",
+  "q07": "Cold calls to hiring managers, MPC candidate marketing, LinkedIn outreach, reactivating past clients, and MSP/VMS vendor-list membership at large accounts (team record; LinkedIn snapshot shows MSP requisition codes, R02-S016). Top Echelon 2026: 60.7% of recruiters say new clients/assignments are the #1 priority (R02-S012, C).",
+  "q08": "Contingency 10-35% of first-year pay (C); Top Echelon network average 21.5% (C); retained ~33% (A, Heidrick); Robert Half: % of annual compensation with a 90-day guarantee (A). Contract: Kforce flex GM 25.8%, GEE contract GM 25.5% (A); Decatur agency lab-tech pay $21.42/h (C).",
+  "q09": "Perm: ~100% gross margin (GEE, A); ~90% after direct costs; SDE margin ~70% of revenue in the base model (y3 SDE $33k on $47k revenue). Contract: ~25% of billings gross, ~20% after funder fees (E). After charging his time at market wage, EBITDA is only ~$12k in year 3 (base).",
+  "q10": "Fee agreement 3-8 weeks after first contact; job order to accepted offer 30-90 days; start 2-4 weeks later; cash 30-45 days after start. First cash ~month 7-9 (E).",
+  "q11": "Perm, employer-paid: no Illinois licence (A). Contract: DTLSA registration ($3,000/yr, $5,000 bond, 18+) is likely for non-professional lab techs (A for rules, E for classification), plus WC/UI via a funder or EOR. A 19-year-old qualifies for all of it.",
+  "q12": "High at first. Clients sign contingency agreements easily (no cost), but give the same order to several agencies, so he must win on speed and quality. Age shows on calls and LinkedIn; mitigate with technical fluency and a fast shortlist. Retained search is not credible for him (E).",
+  "q13": "~$600-1,000 to test. ~$4-5k cumulative outlay before the first fee if he runs full tools for 6-7 months (base model cash trough -$4.4k against $1k starting cash).",
+  "q14": "Solo desk: <$10k. Contract book of 20 contractors: funder-financed, plus ~$10-25k reserves, DTLSA and insurance (E). Boutique of 5 recruiters: ~$150-250k to cover ramp losses (E).",
+  "q15": "Whether small/mid plants will (a) sign fee agreements with him, (b) interview his submittals, and (c) make an offer, i.e. a paid placement. Signed fee agreements alone are weak evidence because they are free to sign.",
+  "q16": "<2 signed fee agreements after ~300 decision-maker dials + 150 emails; 0 client interviews after 10 qualified submittals; no accepted offer within ~150 days; or clients refusing fees above ~15%.",
+  "q17": "~15 h/week in term. Only ~8-10 of those hours fall in business hours, which caps effective FTE at ~0.2-0.3. Roughly 120-170 h per completed placement including failed searches (E).",
+  "q18": "Sourcing and scheduling can be delegated to part-time students. BD and closing are founder-dependent. Full recruiters only pay off at >=~1 placement/month each; at base productivity (0.55/month) a junior hire roughly equals their base plus commission, so hiring is not accretive.",
+  "q19": "Partial. Perm fees are one-off and repeat clients give some recurrence. The contract arm produces weekly recurring spread while assignments last (~10 months).",
+  "q20": "Little stops replication; there are 356 placement agencies and 329 search firms in IL (CBP). The defensible pieces are client relationships, a candidate database in a narrow niche, and technical screening credibility.",
+  "q21": "Fall-offs within the 90-day guarantee (GEE ~4.8% of fees), candidate counter-offers, clients hiring his candidate 'directly' (fee disputes), client payment delays, and for contract work worker misclassification, DTLSA equal-pay compliance and workers'-comp claims.",
+  "q22": "Founder business-hours time: calls collide with classes and labs. After that, the job-order supply from small plants.",
+  "q23": "Little until his own desk proves >=1 placement/month. Then: funder-backed contract book (accelerates), or acquiring a small staffing firm at ~2x gross profit (GEE/Hornet comp) once he is full-time.",
+  "q24": "Poor. Robert Half placements -13.6% in 2025, Kforce direct hire -11.1%, Kelly perm fees down (A). Robert Half says perm demand is 'even more sensitive to economic and labor market conditions' than contract. Food/ag QC is more defensive than tech.",
+  "q25": "BD failure (no job orders), slow and cancelled searches (Top Echelon 2026), age-credibility objections, burnout against premed workload, fee disputes, and collecting no cash for 9+ months and quitting.",
+  "q26": "Owner-dependent desks sell for little. The comp is GEE Group buying Hornet Staffing for $1.1M cash + $0.4M notes against $720k/yr minimum gross profit (~2.1x GP, A). Public staffing trades at 8-9x EBITDA, but that does not apply to a solo desk.",
+  "q27": "Cold calling, B2B negotiation, candidate assessment, labour-market knowledge in food/chem manufacturing, and a Rolodex of plant QA/lab managers. These are useful for any later B2B lab-services, testing or staffing venture.",
+  "q28": "Modestly. Base retained cash is ~$228k cumulative over 10 years at a ~$35k/yr steady state, which proves sales competence but does not fund a large venture. Full-time it is ~$100k/yr SDE, essentially a recruiter's wage."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Employer-paid recruiters excluded from Illinois Private Employment Agency licensing",
+   "team_value": "Excluded (A, statute unverified)",
+   "verified_value": "Confirmed via IDOL FAQ wording; ~50 PEA licensees are modelling/domestic/home-care, no employer-paid recruiters. Statute text still unreachable (ilga.gov TLS/503; Justia/FindLaw 403)",
+   "changed": false,
+   "source_id": "R02-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "DTLSA applies to contract lab techs?",
+   "team_value": "Likely NOT required if 'professional' - unconfirmed",
+   "verified_value": "'Professional' = 29 CFR 541.3 (2003) duties test: 'predominantly intellectual and varied ... rather than routine'; routine QC testing likely fails, so registration ($3,000 + $5,000 bond) is likely required for tech-level contract work; lab staffers (Astrix, Rangam, Mindlance, Fountain Group) are registered",
+   "changed": true,
+   "source_id": "R02-S003",
+   "grade": "A/E"
+  },
+  {
+   "claim": "Perm guarantee period",
+   "team_value": "60-90 days",
+   "verified_value": "Robert Half: 90-day guarantee; GEE falloffs ~$571k = ~4.8% of $11.8M direct-hire revenue",
+   "changed": false,
+   "source_id": "R02-S005",
+   "grade": "A"
+  },
+  {
+   "claim": "Contingency fee level",
+   "team_value": "18-25% (D/E)",
+   "verified_value": "Top Echelon network average 21.5% (2018, C); 10-35% range (C); retained 1/3 (A). No primary public fee schedule for lab roles found",
+   "changed": false,
+   "source_id": "R02-S010",
+   "grade": "C"
+  },
+  {
+   "claim": "Chemical technician salary basis",
+   "team_value": "$60,390 national median",
+   "verified_value": "Illinois $63,622 median, entry $45,304; Champaign MSA $60,425 but only 20 jobs; agency entry lab tech Decatur $21.42/h (~$44.5k)",
+   "changed": true,
+   "source_id": "R02-S013",
+   "grade": "A"
+  },
+  {
+   "claim": "Size of core occupation in reach",
+   "team_value": "~7,600 US openings/yr (national)",
+   "verified_value": "Illinois chem techs 1,320 and chemists 3,040; core-lab IL openings ~870/yr (E); Champaign MSA chem techs 20; industrial machinery mechanics 12,100 IL (~1,200 openings/yr)",
+   "changed": true,
+   "source_id": "R02-S013",
+   "grade": "A/E"
+  },
+  {
+   "claim": "Perm cyclicality",
+   "team_value": "RHI placements -13.6%, Kforce DH -11.1%",
+   "verified_value": "Confirmed (RHI 10-K; Kforce DH $25.7M vs $28.9M). Kelly FY2025 net loss $254M, perm fees down",
+   "changed": false,
+   "source_id": "R02-S005",
+   "grade": "A"
+  },
+  {
+   "claim": "Contract gross margin",
+   "team_value": "20-28%",
+   "verified_value": "Kforce flex 25.8%; GEE professional contract 25.5%; Kelly total 20.1%",
+   "changed": false,
+   "source_id": "R02-S007",
+   "grade": "A"
+  },
+  {
+   "claim": "Year-3 base owner earnings",
+   "team_value": "$90,000",
+   "verified_value": "~$33,000 SDE (model, premed caps); ~$99,000 if full-time from year 2",
+   "changed": true,
+   "source_id": "R02-S012",
+   "grade": "E"
+  },
+  {
+   "claim": "Small-firm exit multiple",
+   "team_value": "U; E 2-4x SDE",
+   "verified_value": "GEE/Hornet ~2.1x minimum gross profit ($1.5M for $720k GP), earn-out protected",
+   "changed": true,
+   "source_id": "R02-S007",
+   "grade": "A"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "Domain + Google Workspace-class email (3 months)",
+    "usd": 40,
+    "why": "A credible sender address for fee agreements"
+   },
+   {
+    "item": "VoIP business number (3 months)",
+    "usd": 45,
+    "why": "Separate line; call logs"
+   },
+   {
+    "item": "Attorney one-hour review of a contingency fee agreement (guarantee, 12-month referral ownership, net-30)",
+    "usd": 350,
+    "why": "An enforceable fee is the whole business; avoids disputes"
+   },
+   {
+    "item": "LinkedIn Premium/Recruiter Lite, 1 month, ONLY after the first signed job order",
+    "usd": 170,
+    "why": "Sourcing for a live order; do not buy before"
+   },
+   {
+    "item": "Mileage for 3-4 plant visits (Decatur/Danville/Bloomington)",
+    "usd": 120,
+    "why": "In-person credibility test"
+   },
+   {
+    "item": "Reserve (LLC filing ~$150 only once a client wants to sign with an entity)",
+    "usd": 150,
+    "why": "Avoid spending before demand appears"
+   }
+  ],
+  "day1": [
+   "Pull 40 live lab/QC/maintenance-tech postings at small and mid employers from prospects.csv plus new searches; record hiring manager titles",
+   "Write a one-page fee agreement draft and a 30-second call opener",
+   "Block two fixed 2-hour business-hours calling windows a week around classes"
+  ],
+  "week1": [
+   "60 dials to plant QA/lab/HR managers tied to live postings; 20 emails",
+   "Book attorney review",
+   "Recruit 10 consenting experienced candidates (QC techs/chemists) from LinkedIn/alumni for MPC presentations",
+   "Confirm with IDOL hotline (312-793-2805) that an employer-paid model needs no licence (read-only question; optional)"
+  ],
+  "month1": [
+   "~250 dials, ~100 emails, 3 plant visits",
+   "Target: >=2 signed fee agreements and >=4 submittals",
+   "Track connect rate, conversations, job specs received"
+  ],
+  "day90": [
+   "Cumulative >=600 dials, >=4 signed fee agreements, >=10 qualified submittals, >=3 client interviews, >=1 offer in process",
+   "Test one contract-to-hire request: does any client ask for a temp? (record only; do not register DTLSA yet)",
+   "Compute founder hours per submittal and per interview"
+  ],
+  "continue_if": ">=3 signed fee agreements AND >=3 client interviews by day 90 AND >=1 accepted offer (invoice issued) by day 150",
+  "pivot_if": "Fee agreements are signed but 0 interviews after 10 submittals (shift to maintenance/controls techs or narrower roles); or clients only want temps (move to contract via a funder + DTLSA)",
+  "kill_if": "<2 signed fee agreements after 300 decision-maker dials and 150 emails, OR no accepted offer by day 180, OR median fee offered <15%",
+  "why_this_tests_real_demand": "Only an accepted offer with an issued invoice (and the 90-day guarantee survived) is paid demand. Fee agreements and interviews are leading indicators, logged separately because they cost the client nothing."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "Twelve consecutive months with >=8 paid placements (or >=6 placements + 5 live contractors) from >=4 different clients, guarantee fall-offs <10%, and a documented funnel (dials -> job orders -> submittals -> interviews -> offers). Only then is a first hire testable.",
+  "accelerate_vs_subsidise": "Capital mostly subsidises. A junior recruiter at base productivity roughly equals their cost, and there is no inventory or loan book to fund. The one accelerating use is working capital or reserves for a funded contract book once clients ask for contractors, and later an acquisition at ~2x gross profit, both conditional on him going full-time."
+ },
+ "recession_behaviour": "Perm placement is the most cyclical staffing line (RHI placements -13.6% in 2025; Kforce direct hire -11.1%; Kelly perm fees down; RHI: perm 'even more sensitive' than contract, A). Food and ag QC roles are steadier than tech, and contract-to-hire demand rises relative to perm in downturns.",
+ "failure_modes": [
+  "Not enough business-hours time; calls lose to organic chemistry and MCAT prep",
+  "Wins fee agreements but loses races to incumbents and in-house postings",
+  "Candidates accept counter-offers; fall-offs in the guarantee period",
+  "Fee disputes when a client 'already had' the candidate",
+  "Long dry spells (searches paused) lead to abandonment before the first fee",
+  "Contract arm launched without DTLSA registration or a funder: legal exposure and payroll cash crunch",
+  "Concentration in one large client (e.g., one ADM plant) that moves to an MSP program"
+ ],
+ "exit": {
+  "path": "Realistically none for a solo desk; the value is cash and skills. A multi-producer boutique with a contract book could sell to a regional staffing firm at ~2x gross profit with an earn-out.",
+  "comps": [
+   {
+    "deal_or_benchmark": "GEE Group acquisition of Hornet Staffing (Jan 2025): $1.1M cash + $0.4M notes vs $720k/yr minimum gross profit, earn-out reductions",
+    "multiple": "~2.1x gross profit",
+    "source_id": "R02-S007",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "Public staffing comps / precedent deals (team source T07-S033, Heidrick proxy)",
+    "multiple": "8-11x EBITDA (large firms only)",
+    "source_id": "R02-S009",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "GEE sold its Industrial segment assets for ~$1.04M total consideration",
+    "multiple": "n/a (distressed)",
+    "source_id": "R02-S007",
+    "grade": "A"
+   }
+  ]
+ },
+ "realistic_ceiling": "As a premed side desk: ~$30-40k/yr SDE (base). As a full-time solo desk: ~$100k/yr SDE (a wage). As a boutique of 5-9 recruiters plus a contract book: $0.5-1.8M SDE by year 8-10, but only in the optimistic, leave-premed path.",
+ "pathway_c": "Use the desk to build relationships with plant QA/lab managers across central Illinois. If clients keep asking for temps or overflow testing, the larger venture is either (a) a funded technical contract-staffing firm (DTLSA-registered, payroll funder) acquired up via ~2x-GP tuck-ins, or (b) a lab-services business (e.g., outsourced QC testing or sampling) sold to the same buyers. Neither is credible while he is premed.",
+ "wrong_if": [
+  "He achieves >=1 placement per 30-40 desk-hours (vs ~120-170 assumed): then even 0.3 FTE yields 8-10 placements a year and ~$80-100k SDE",
+  "Small central-IL plants pay 25% fees routinely and give exclusives",
+  "UIUC network gives privileged access to experienced (not entry-level) QC talent, cutting sourcing time",
+  "Lab technicians are held 'professional' under 56 IAC 260.100, so the contract arm avoids DTLSA and equal-pay overhead, and clients prefer contract-to-hire",
+  "He leaves premed: full-time base SDE rises to ~$100k by year 3 and hiring becomes testable",
+  "Downturn: perm volume falls 15-25% (RHI/Kelly pattern), making even the base optimistic"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi [Name], this is [Founder] with [Firm], a technical recruiting desk in Champaign focused on QC lab and plant-technical roles. I saw you're hiring a [2nd-shift QC lab technician]. I'll be quick: I recruit people who already run [HPLC/titrations/micro plating] in GMP or SQF plants. It's contingency, so no fee unless you hire. Is that role still open, and what's made it hard to fill? ... If I send two screened candidates by [Friday], would you look at them? I'll email a one-page agreement: 20% of base, 90-day guarantee.",
+  "cold_emails": [
+   "Subject: Your [QC Lab Technician] opening - 2 screened candidates by Friday? / Hi [Name], I recruit QC and lab staff for food and chemical plants in central Illinois. I screen technique myself (I'm a chemistry student at Illinois with lab research experience). If your [role] is still open, I can send two pre-screened candidates within 5 business days. Contingency, no fee unless hired, 90-day guarantee. Worth a 10-minute call? [Name] [phone]. Reply 'no' and I won't follow up.",
+   "Subject: Re: [QC Lab Technician] / Quick follow-up: I have a candidate with [3 yrs HPLC, cGMP documentation, open to 2nd shift] within 30 minutes of [city]. Want the anonymised profile?",
+   "Subject: Closing the loop / I'll stop here. If [role] or a maintenance/controls tech opening comes up, I'm at [phone]. Thanks, [Name]"
+  ],
+  "linkedin_message": "Hi [Name], I recruit QC/lab and plant-technical staff for Midwest food and chemical manufacturers (chemistry background, based in Champaign). I noticed [Company] is hiring a [role]. Open to a quick note on two candidates I'm speaking with?",
+  "voicemail": "Hi [Name], [Founder], technical recruiter in Champaign. Calling about your [QC lab tech] opening; I have screened candidates with [skill]. [Phone], again [phone]. I'll also send a short email.",
+  "discovery_questions": [
+   "What must the person be able to run on day one (instruments, methods, standards)?",
+   "Shift, pay range and the last offer that was declined, and why?",
+   "How long has it been open, and what has that cost (overtime, holds, audit findings)?",
+   "Who else is working on it (agencies, referral bonus)?",
+   "Interview steps and how fast you can move?",
+   "Would you consider contract-to-hire if the right person needs to start now?"
+  ],
+  "objections": [
+   {
+    "objection": "We don't use agencies / fees are too high",
+    "response": "Understood. It's contingency, so the cost is zero unless you hire, and the 90-day guarantee covers you. Can I send one profile so you can judge quality?"
+   },
+   {
+    "objection": "You're a student - how can you evaluate chemists?",
+    "response": "I screen on technique: I've run [methods] in research labs, and I'll send my screening notes with each candidate. Judge me on the first two profiles."
+   },
+   {
+    "objection": "We already have three agencies on it",
+    "response": "Then speed matters. I'll send two candidates in 5 business days who aren't on job boards, and if they don't fit you've lost nothing."
+   },
+   {
+    "objection": "Send me resumes, but I won't sign anything",
+    "response": "I need a signed agreement before sending names, to protect the candidates and both of us. It's one page, and you only pay on a hire."
+   }
+  ],
+  "proposal_outline": "One page: scope (role, location, shift, salary band); fee 20% of first-year base, invoiced on start date, net 30; 90-day free replacement or pro-rata refund; candidate ownership 12 months from submittal; no fee if the client already had the candidate in process (documented within 48h); termination anytime with no charge.",
+  "suppliers_or_partners": [
+   {
+    "name": "Top Echelon (TE Recruit ATS; TE Network split placements)",
+    "role": "ATS; split-fee network for overflow job orders and candidates (network requires an established full-time recruiter, per team source)",
+    "source_id": "R02-S018"
+   },
+   {
+    "name": "Payroll funder / employer of record (e.g., Advance Partners, eCapital - team sources T07-S017/S038)",
+    "role": "Contract arm: payroll, payroll tax, funding against client invoices; pricing unpublished (U)",
+    "source_id": "R02-S021"
+   },
+   {
+    "name": "Illinois Department of Labor",
+    "role": "DTLSA registration if the contract arm proceeds",
+    "source_id": "R02-S002"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "TE Recruit ATS",
+    "price": "$79-95/user/month",
+    "purpose": "Pipeline"
+   },
+   {
+    "tool": "LinkedIn Premium/Recruiter Lite",
+    "price": "U (~$170/month)",
+    "purpose": "Sourcing"
+   },
+   {
+    "tool": "VoIP",
+    "price": "$0-20/month",
+    "purpose": "Calls"
+   },
+   {
+    "tool": "Spreadsheet CRM (until first fee)",
+    "price": "$0",
+    "purpose": "BD tracking"
+   }
+  ],
+  "student_weekly_schedule": "Term week (~15 h): 2 x 2-hour business-hours calling blocks (Tue/Thu between classes) = 4 h BD; 3 h candidate calls (lunch hours and 5-7 pm, when candidates are free); 4 h sourcing and screening notes (evenings); 2 h admin, intake and interview scheduling; 2 h one Friday-afternoon plant visit every other week. Summer: 30-40 h/week, which is when most placements should be made.",
+  "weekly_metrics": [
+   {
+    "metric": "Decision-maker dials",
+    "target": "60"
+   },
+   {
+    "metric": "Conversations with hiring managers",
+    "target": "6-8"
+   },
+   {
+    "metric": "New signed fee agreements",
+    "target": "0.5"
+   },
+   {
+    "metric": "Qualified candidate screens",
+    "target": "6"
+   },
+   {
+    "metric": "Submittals",
+    "target": "2"
+   },
+   {
+    "metric": "Client interviews",
+    "target": "0.7"
+   },
+   {
+    "metric": "Offers",
+    "target": "0.1"
+   }
+  ],
+  "first_10_actions": [
+   "Pick the niche: QC/lab techs and chemists at food, ag and chemical plants, plus maintenance techs at the same plants",
+   "Load prospects.csv into a sheet; add hiring-manager titles from the postings",
+   "Draft the fee agreement and book an attorney review",
+   "Set up the domain, email and VoIP number",
+   "Write the 30-second opener and objection answers",
+   "Line up 10 experienced, consenting candidates for MPC calls",
+   "Block calling windows in the class schedule",
+   "Make 60 dials in week 1, logging every outcome",
+   "Visit two Decatur plants on a Friday afternoon",
+   "At day 30, compare against the continue/pivot/kill numbers and decide"
+  ]
+ }
+}

@@ -1,0 +1,849 @@
+{
+ "id": "R01",
+ "name": "T27-001 re-entry: Legionella water management programme service (ASHRAE 188 / CMS QSO-17-30) for central-Illinois nursing homes, critical access hospitals and large buildings; cooling-tower/potable-water chemical treatment as an adjacent, later option",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "The team ADVANCED a full commercial water-treatment business at ~$650/month per account with a $110k year-3 base. Primary evidence confirms the regulatory hook exists, but it is weak. CMS requires certified hospitals, CAHs and nursing homes to have a water management plan. It also says 'CMS does not require water cultures' and that LTC surveyors 'will not cite the facility based on the specific risk assessment or testing protocols in use' (R01-S001, R01-S003). The CDC toolkit is free (R01-S004/S005). 48 of the 64 certified nursing homes within 60 miles belong to chains (R01-S032). Incumbent treaters bundle service into chemical prices (R01-S028), and an Illinois specialist (Phigenics, Warrenville) holds the nearby Danville VA testing contract (R01-S012). The part a 19-year-old premed can credibly sell is the plan-writing and programme-management wedge. It is real and cheap to test, and ASSE 12080 certification has no prerequisite (R01-S022). But it is small-ticket and mostly one-off, and it is limited by his 0.2–0.3 FTE selling time. Base SDE is about -$2k in year 1, $12k in year 3 and $29k in year 10. EBITDA after a market wage stays negative until year 7. The serious money is in cooling-tower and boiler chemical accounts (A-grade federal benchmarks of ~$660–1,000/month per site), and incumbents hold those.",
+ "business_model": "Get ASSE 12080 Legionella Water Safety & Management Specialist certification ($897 promotional training + $200 exam, no prerequisite; R01-S021/S022). Use the free CDC toolkit and ASHRAE 188 structure, or a licensed cloud WMP platform such as HC Info LAMPS as an implementation partner (R01-S023), to deliver a fixed-fee 'water management plan' for CMS-certified independent nursing homes, critical access hospitals, assisted-living buildings and hotels/high-rises within ~60–100 miles of Champaign. The plan includes a site survey, water-system flow diagrams, a risk assessment of every aerosol source (showers, ice machines, cooling towers, fountains, whirlpools), control measures and limits, corrective-action steps and team roles, for $1,500–3,500. Then sell an annual programme-management agreement ($150–250/month). It covers quarterly on-site verification of the facility's temperature and disinfectant logs, an annual plan review, survey-readiness binder or dashboard updates, staff training and outbreak or positive-result escalation. Legionella validation sampling is optional: samples go to a CDC ELITE-proficient lab (lab cost ~$130/sample, R01-S020) and are resold at ~$250–336/sample (R01-S015). Never touch chemicals or plumbing. Refer chemical treatment to an independent treater and remediation to a licensed plumber, possibly for a referral fee. Carry general liability and professional/pollution cover that does not exclude bacteria. Every contract states that the facility owns and operates its programme.",
+ "icps": [
+  {
+   "name": "Independent, county-owned or non-profit CMS-certified nursing home (25–160 beds) within 60 miles",
+   "firmographics": "18 such facilities in prospects.csv, e.g. Piatt County Nursing Home (Monticello, 100 beds), McLean County Nursing Home (Normal, 148), Clark-Lindsey Village (Urbana, 25), Fair Havens Senior Living (Decatur, 154), Newman Rehab (60), Pleasant Meadows (Chrisman, 109), Prairieview Lutheran (Danforth, 90), Westminster Village (Bloomington, 48). Buyer: administrator plus maintenance director and infection preventionist.",
+   "pain": "F880 survey exposure: CMS expects a WMP 'available for review' (R01-S001, R01-S003). Small maintenance staff, plan often stale or a template. Illinois memory of the Quincy veterans' home outbreak (13 deaths, R01-S010).",
+   "budget_evidence": "No public nursing-home WMP prices (U). Federal WMP awards range from $2,980 to $25,000 (R01-S013, R01-S018). Nursing-home margins are thin (E), so expect $1,000–2,500.",
+   "source_ids": [
+    "R01-S001",
+    "R01-S003",
+    "R01-S010",
+    "R01-S013",
+    "R01-S018",
+    "R01-S032"
+   ]
+  },
+  {
+   "name": "Critical access hospital (CAH) not run by a large system",
+   "firmographics": "11 CAHs in the 20-county ring (R01-S033), e.g. Kirby Medical Center (Monticello), Gibson Community Hospital (Gibson City), Paris Community Hospital, Warner Hospital (Clinton, local government), Abraham Lincoln Memorial (Lincoln), Iroquois Memorial (Watseka), Taylorville Memorial, Pana Community. Carle Hoopeston and Carle Eureka probably follow Carle system vendors. Buyer: facilities director plus infection prevention.",
+   "pain": "CMS 485.635 infection-control CoP plus accreditor water-management standards (TJC standard cited secondhand, R01-S025). Patients are immunocompromised. Many have a cooling tower and a sterile-processing water need (AAMI ST108).",
+   "budget_evidence": "Hospital-scale WMP updates are $12–25k in federal awards (R01-S018). VA hospitals pay $110–175k/yr for testing (R01-S012, R01-S019), but a CAH budget is far smaller (U).",
+   "source_ids": [
+    "R01-S012",
+    "R01-S018",
+    "R01-S019",
+    "R01-S025",
+    "R01-S033"
+   ]
+  },
+  {
+   "name": "Non-mandated large buildings: assisted living, hotels with central hot water or cooling towers, high-rise student housing",
+   "firmographics": "Core 8 counties: 42 assisted-living establishments, 158 hotels/motels (CBP 2022, R01-S034). Campus high-rises in Champaign-Urbana (not enumerated: U).",
+   "pain": "Liability and insurer pressure; the CDC toolkit says these buildings 'should' have a WMP (R01-S005). No regulatory deadline.",
+   "budget_evidence": "None verified (U). Expect lower willingness to pay without a mandate (E).",
+   "source_ids": [
+    "R01-S005",
+    "R01-S034"
+   ]
+  }
+ ],
+ "offer": "'Survey-ready in 30 days' Legionella Water Management Plan. Fixed fee, intro price $1,500 for a nursing home under 120 beds and $2,500 above 120 beds or for a CAH. Includes an on-site survey, flow diagrams, risk assessment, control-limit tables, corrective-action protocols, a team roster and a 1-hour staff training. Annual add-on, 'Water Programme Care', $175/month: quarterly verification visit and log audit, annual review, positive-result and outbreak escalation protocol, and a mock-survey pack. Optional 'Validation' tier at +$125–300/month for 4–6 Legionella samples per quarter through an ELITE lab. Satisfaction guarantee on the plan: if the facility's surveyor cites the plan's existence or structure under F880 within 12 months, he fixes it free.",
+ "pricing": {
+  "our_price": "WMP $1,500–2,500 one-time; programme care $175/month; validation sampling tier +$125–300/month (model base blends to $275/month recurring + $2,000 one-time)",
+  "rationale": "Price below federal WMP awards ($2,980–$25,000) because nursing homes are smaller and price-sensitive, and because the free CDC toolkit and chain templates cap willingness to pay. Sampling is resold at ~2x lab cost ($130 WSLH list) and below the federal delivered rate (~$336/sample).",
+  "competitor_prices": [
+   {
+    "competitor": "J's Associates LLC (GSA, Chicago Metcalfe Federal Building WMP)",
+    "price": "$2,980 per WMP (2025)",
+    "source_id": "R01-S013",
+    "grade": "A"
+   },
+   {
+    "competitor": "Carnow, Conibear & Assoc. (GSA childcare centre: testing + WMP)",
+    "price": "$28,780 (2023-24)",
+    "source_id": "R01-S014",
+    "grade": "A"
+   },
+   {
+    "competitor": "Homeyer Consulting (DoD WMP development)",
+    "price": "$7,906 (2023)",
+    "source_id": "R01-S018",
+    "grade": "A"
+   },
+   {
+    "competitor": "Phigenics (VA revised WMP)",
+    "price": "$13,800 (2024)",
+    "source_id": "R01-S018",
+    "grade": "A"
+   },
+   {
+    "competitor": "LiquiTech (VA Bay Pines WMP)",
+    "price": "$25,000 (2026)",
+    "source_id": "R01-S018",
+    "grade": "A"
+   },
+   {
+    "competitor": "Phigenics (Danville VAMC Legionella testing)",
+    "price": "$520,433 over ~3 years (~$173k/yr)",
+    "source_id": "R01-S012",
+    "grade": "A"
+   },
+   {
+    "competitor": "Jones Lang LaSalle (GSA JCK building, 30 Legionella tests)",
+    "price": "$10,093 per quarter (~$336/sample delivered)",
+    "source_id": "R01-S015",
+    "grade": "A"
+   },
+   {
+    "competitor": "Wisconsin State Laboratory of Hygiene (lab only)",
+    "price": "$130 per Legionella sample",
+    "source_id": "R01-S020",
+    "grade": "A"
+   },
+   {
+    "competitor": "H-O-H Water Technology (FAA Chicago TRACON full water treatment)",
+    "price": "$48,960 over ~4.5 yrs (~$900/month)",
+    "source_id": "R01-S016",
+    "grade": "A"
+   },
+   {
+    "competitor": "H-O-H Water Technology (FAA ZAU ARTCC water treatment)",
+    "price": "$23,747 obligated 2024-10 to date (~$660–1,000/month, E)",
+    "source_id": "R01-S017",
+    "grade": "A"
+   },
+   {
+    "competitor": "CDC toolkit / corporate chain templates",
+    "price": "$0 (free substitute)",
+    "source_id": "R01-S004",
+    "grade": "A"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Illinois",
+    "metric": "CMS-certified nursing homes",
+    "value": 663,
+    "source_id": "R01-S032",
+    "grade": "A"
+   },
+   {
+    "geo": "<=30 / 60 / 100 miles of Champaign",
+    "metric": "CMS-certified nursing homes (beds)",
+    "value": "13 (991) / 64 (6,130) / 160 (16,788)",
+    "source_id": "R01-S032",
+    "grade": "A"
+   },
+   {
+    "geo": "<=60 miles",
+    "metric": "nursing homes in a chain / in chains of >=5 facilities",
+    "value": "48 / 46 of 64 (~75%)",
+    "source_id": "R01-S032",
+    "grade": "A"
+   },
+   {
+    "geo": "8 named counties (Champaign, Vermilion, Piatt, Douglas, Ford, Macon, McLean, Sangamon)",
+    "metric": "CMS-certified nursing homes",
+    "value": "40 (4,5,2,3,4,7,7,8)",
+    "source_id": "R01-S032",
+    "grade": "A"
+   },
+   {
+    "geo": "8 named counties",
+    "metric": "CBP NAICS 623110 nursing care establishments (2022)",
+    "value": 53,
+    "source_id": "R01-S034",
+    "grade": "A"
+   },
+   {
+    "geo": "17-county ring",
+    "metric": "CBP NAICS 623110 establishments",
+    "value": 83,
+    "source_id": "R01-S034",
+    "grade": "A"
+   },
+   {
+    "geo": "8 named counties",
+    "metric": "CBP 623312 assisted living / 721110 hotels-motels / 622 hospitals",
+    "value": "42 / 158 / 19 (21,632 employees)",
+    "source_id": "R01-S034",
+    "grade": "A"
+   },
+   {
+    "geo": "20-county central-IL ring",
+    "metric": "CMS-listed hospitals (incl. 11 CAHs, VA Danville, 2 psychiatric)",
+    "value": 25,
+    "source_id": "R01-S033",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "nursing homes with ownership change in last 12 months",
+    "value": "6 of 663",
+    "source_id": "R01-S032",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Reported Legionnaires' cases (2016)",
+    "value": 318,
+    "source_id": "R01-S010",
+    "grade": "A"
+   },
+   {
+    "geo": "central Illinois",
+    "metric": "cooling towers (no registry)",
+    "value": "unknown",
+    "source_id": "R01-S008",
+    "grade": "U"
+   }
+  ],
+  "notes": "The certified-healthcare pool inside 100 miles is about 185 facilities, about 75% chain-run near Champaign. At 10–15% per year realistically 'in play' (new administrator, survey scare, plan due for review), the base ceiling is about 3 new clients per month. National CDC data: 43% of outbreak buildings lacked a WMP (R01-S006), so gaps exist. Census API calls now require a key; the CBP 2022 flat file was used instead."
+ },
+ "competitors": [
+  {
+   "name": "Phigenics LLC (Warrenville, IL)",
+   "pricing": "Danville VAMC testing ~$173k/yr; VA WMP revision $13,800 (A)",
+   "positioning": "Independent 'defensible WMP' specialist with its own labs and the phiAnalytics platform, founded in Naperville IL; many VA contracts incl. Danville and Hines",
+   "weakness": "Priced and structured for hospitals/VA; small rural nursing homes are probably below its sweet spot (E)",
+   "source_id": "R01-S026"
+  },
+  {
+   "name": "Nalco Water (Ecolab)",
+   "pricing": "VA boiler/cooling-tower/chiller treatment ~$137–168k/yr (A); WMP pricing not public",
+   "positioning": "Largest treater; bundles Legionella risk management with chemical programmes",
+   "weakness": "Programme tied to chemical sales; site was not fetchable (403/404)",
+   "source_id": "R01-S043"
+  },
+  {
+   "name": "ChemTreat (Veralto)",
+   "pricing": "Not public",
+   "positioning": "Industrial/institutional treater; markets Legionella control practices; Veralto gross margin ~60%",
+   "weakness": "Field engineers cover large territories; WMP is an add-on to chemistry (E)",
+   "source_id": "R01-S030"
+  },
+  {
+   "name": "H-O-H Water Technology (Palatine, IL)",
+   "pricing": "FAA sites ~$660–900/month full treatment (A); 'bundled services' pricing option",
+   "positioning": "Independent treater offering Legionella risk assessments, WMPs, testing",
+   "weakness": "Listed Illinois service counties are all northern Illinois",
+   "source_id": "R01-S028"
+  },
+  {
+   "name": "Chem-Aqua (now Solenis)",
+   "pricing": "Not public",
+   "positioning": "National treater (URL redirects to Solenis)",
+   "weakness": "U",
+   "source_id": "R01-S030"
+  },
+  {
+   "name": "HC Info LAMPS + implementation partners",
+   "pricing": "Not public; ASSE 12080 course $897 promo",
+   "positioning": "Cloud WMP software that water treaters, engineers and IH firms resell; 'about two weeks' to onboard",
+   "weakness": "It is also a possible enabler for the founder; it lowers barriers for everyone",
+   "source_id": "R01-S023"
+  },
+  {
+   "name": "HGS Engineering / Hyperion Biotechnology / Venergy / Mabbett (federal Legionella sampling contractors)",
+   "pricing": "$111k–$230k/yr VA testing contracts (A)",
+   "positioning": "Federal set-aside sampling specialists",
+   "weakness": "Federal focus; not chasing rural nursing homes (E)",
+   "source_id": "R01-S019"
+  },
+  {
+   "name": "Chardon Laboratories (with Special Pathogens Lab)",
+   "pricing": "Not public",
+   "positioning": "Treater whose service managers collect samples; lab via an ELITE partner",
+   "weakness": "Ohio/Midwest footprint; IL coverage U",
+   "source_id": "R01-S031"
+  },
+  {
+   "name": "Free substitutes: CDC toolkit, corporate chain templates, in-house infection preventionist",
+   "pricing": "$0",
+   "positioning": "Satisfies a surveyor who only checks that a plan exists",
+   "weakness": "Plans go stale; CDC says 40% of outbreak buildings had a WMP that was not followed (R01-S006)",
+   "source_id": "R01-S004"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "In-person drop-ins plus phone to administrators and maintenance directors of independent and county nursing homes and CAHs (list in prospects.csv)",
+    "why": "Small rural facilities buy from people they meet; the founder is local; CMS list gives names, beds and ownership",
+    "cost_per_month": 150,
+    "expected_conversion": "~2 meetings/week from ~40 touches; ~10% of meetings buy a WMP (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referral partnership with an independent central-IL water treater or plumbing/mechanical contractor lacking Legionella capability",
+    "why": "Treaters already hold the cooling-tower relationship; some avoid Legionella work for liability reasons (R01-S026, D)",
+    "cost_per_month": 50,
+    "expected_conversion": "0–2 referrals/month if a partner exists (U)",
+    "grade": "E"
+   },
+   {
+    "channel": "Illinois Health Care Association / LeadingAge Illinois / Illinois Health and Hospital Association events",
+    "why": "Administrators and infection preventionists in one place",
+    "cost_per_month": 200,
+    "expected_conversion": "U (booth prices not verified)",
+    "grade": "U"
+   },
+   {
+    "channel": "Infection-preventionist networks (APIC Illinois chapters) and free 'F880 water-management' webinars",
+    "why": "Infection preventionists own F880 (R01-S003)",
+    "cost_per_month": 0,
+    "expected_conversion": "Lead generation only (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Federal small-business bids (VA Danville, GSA buildings) via SAM.gov",
+    "why": "Real budgets (R01-S012)",
+    "cost_per_month": 0,
+    "expected_conversion": "~0 until past performance exists; Danville drew 7 offers",
+    "grade": "A/E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 40,
+   "reply_or_connect_rate": 0.15,
+   "meeting_rate": 0.3,
+   "close_rate": 0.1,
+   "cycle_days": 60,
+   "grade": "E",
+   "notes": "~6 conversations/week → ~2 meetings → ~0.2 WMP sales/week in term. Recurring conversion after a WMP is assumed at 50–70% (E). The base model uses 0.3 new recurring clients/month at 0.3 FTE."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Facility must have a water management plan/programme (risk assessment, control measures, testing protocols, documentation) - obligation is on the facility, not the vendor",
+   "authority_or_statute": "CMS QSO-17-30 (rev. 2018-07-06); 42 CFR 482.42, 483.80, 485.635(a)(3)(vi); SOM App. PP F880 (Rev. 225)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R01-S001"
+  },
+  {
+   "requirement": "No licence or credential is required to write a WMP or collect water samples; the CDC toolkit lists 'contractors/consultants' as team members",
+   "authority_or_statute": "CDC toolkit v1.2 (2025); CMS F880",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R01-S005"
+  },
+  {
+   "requirement": "ASSE/IAPMO/ANSI 12080 Legionella Water Safety & Management Specialist (voluntary credibility credential): 24 h training + exam; no prerequisite",
+   "authority_or_statute": "ASSE International",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1097,
+   "source_id": "R01-S021"
+  },
+  {
+   "requirement": "Laboratory analysis by a lab passing CDC ELITE proficiency (the ELITE scheme covers labs, not samplers)",
+   "authority_or_statute": "CDC ELITE / Wisconsin State Lab of Hygiene",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 130,
+   "source_id": "R01-S007"
+  },
+  {
+   "requirement": "ASHRAE Standard 188 and Guideline 12 (consensus standards referenced by CMS/CDC; buy a copy)",
+   "authority_or_statute": "ASHRAE (pages returned 403; editions unverified)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": "R01-S041"
+  },
+  {
+   "requirement": "Accreditor water-management standard for hospitals (TJC EC.02.05.02 / PE.04.01.05, cited secondhand)",
+   "authority_or_statute": "The Joint Commission (403)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R01-S025"
+  },
+  {
+   "requirement": "Illinois: no Legionella-specific or cooling-tower registration rule found; IDPH only 'requests' WMP review",
+   "authority_or_statute": "IDPH 2018 letter; IDPH Legionella page; ILGA statute search failed (U)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R01-S009"
+  },
+  {
+   "requirement": "Pesticide applicator licence: Illinois has 17 categories, none for cooling towers; needed only to apply restricted-use or commercial pesticides - relevant only if he later applies biocides",
+   "authority_or_statute": "Illinois Pesticide Act / IDOA (commercial applicator $300/3 yrs)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 300,
+   "source_id": "R01-S011"
+  },
+  {
+   "requirement": "Plumbing remediation (mixing valves, dead-leg removal, piping) requires an Illinois licensed plumber (Illinois Plumbing License Law - statute text not retrieved)",
+   "authority_or_statute": "225 ILCS 320 (U - ilga.gov unreachable)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": null,
+   "source_id": "R01-S040"
+  },
+  {
+   "requirement": "General liability + professional (E&O) + pollution/bacteria-inclusive cover; standard policies may exclude bacteria (E)",
+   "authority_or_statute": "Contractual requirement of facilities (E)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1500,
+   "source_id": "R01-S035"
+  },
+  {
+   "requirement": "Federal bids: SAM.gov registration, past performance; VA testing contracts are small-business or SDVOSB set-asides",
+   "authority_or_statute": "FAR / VA",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R01-S012"
+  },
+  {
+   "requirement": "Business entity (Illinois LLC) - fee not verified",
+   "authority_or_statute": "Illinois Secretary of State (not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": null
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Pre-visit: pull CMS profile, ask for floor plans, existing WMP, temperature logs, cooling-tower vendor reports",
+    "who": "founder",
+    "hours_per_unit": 1.0,
+    "tools": "CMS data, email"
+   },
+   {
+    "step": "Site survey: walk the water system from the meter to the fixtures; photograph heaters, mixing valves, dead legs, ice machines, whirlpools, cooling tower; spot temperature and chlorine checks",
+    "who": "founder (ASSE 12080)",
+    "hours_per_unit": 3.0,
+    "tools": "Calibrated digital thermometer, chlorine colorimeter, camera"
+   },
+   {
+    "step": "Draft flow diagrams, hazard analysis, control limits and corrective actions (CDC toolkit / ASHRAE 188 structure or LAMPS)",
+    "who": "founder",
+    "hours_per_unit": 6.0,
+    "tools": "LAMPS (price U) or Word/Visio templates"
+   },
+   {
+    "step": "Review meeting and 1-h staff training; sign-off by the facility water management team",
+    "who": "founder",
+    "hours_per_unit": 2.0,
+    "tools": "Slides"
+   },
+   {
+    "step": "Driving (rural central IL, 30–120 mi round trip)",
+    "who": "founder",
+    "hours_per_unit": 2.0,
+    "tools": "Car (mileage)"
+   },
+   {
+    "step": "Quarterly programme-care visit: log audit, spot checks, optional samples packed on ice and shipped overnight to an ELITE lab, report",
+    "who": "founder, then a fractional technician",
+    "hours_per_unit": 5.0,
+    "tools": "Sample bottles with thiosulfate, cooler, courier"
+   },
+   {
+    "step": "Positive-result escalation: interpret results against the plan, recommend the facility call its treater/plumber/IDPH; never perform remediation",
+    "who": "founder",
+    "hours_per_unit": 2.0,
+    "tools": "Written escalation protocol"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "ASSE 12080 training + exam",
+    "price": "$897 promo (+$200 exam)",
+    "purpose": "Credential"
+   },
+   {
+    "tool": "Digital thermometer + chlorine colorimeter + sample supplies",
+    "price": "~$150–300 (E)",
+    "purpose": "Field checks"
+   },
+   {
+    "tool": "ELITE-proficient lab (e.g., WSLH)",
+    "price": "$130/sample",
+    "purpose": "Legionella culture"
+   },
+   {
+    "tool": "LAMPS WMP platform (HC Info partner)",
+    "price": "U (not public)",
+    "purpose": "Plan generation and documentation hub"
+   },
+   {
+    "tool": "Google Workspace",
+    "price": "~$7–14/user/month (E, not fetched)",
+    "purpose": "Email, docs"
+   },
+   {
+    "tool": "Insurance (GL + E&O/pollution)",
+    "price": "$94/month generic consulting (C); bacteria-inclusive cover U, E $150–400/month",
+    "purpose": "Contract requirement"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$2,000 one-time WMP + $275/month recurring (base blend)",
+  "variable_cost_per_unit": "30% of revenue (lab, shipping, mileage, software) ≈ $83/month + ~$600 on the WMP",
+  "gross_margin_pct": 70,
+  "cac": 300,
+  "ltv": "≈ $8,000 contribution per client at 1.5%/month churn with staffed delivery ($2,000×0.67 + ~$101/month ÷ 0.015); ≈ $13,600 if founder-delivered",
+  "payback_months": "<1 on cash CAC (the WMP fee covers it); founder time ~14 h per new client is the true cost",
+  "grade": "E (anchored by A-grade federal prices)",
+  "notes": "Contribution per staffed client-month ≈ $275 − 30% variable − 3% G&A − $83 technician (60 clients/FTE at $5k) ≈ $101. Steady-state owner profit of $5k/month needs ~50 active clients, $10k needs ~100. The certified pool within 100 miles is ~185 facilities, ~75% chain-run near Champaign."
+ },
+ "answers_28": {
+  "q01": "What is sold: a written, ASHRAE 188/CDC-toolkit-structured Legionella water management plan (survey, flow diagrams, hazard analysis, control limits, corrective actions) plus an annual programme-management subscription and optional validation sampling through an ELITE lab. Chemical treatment and plumbing remediation are referred out.",
+  "q02": "Who pays: administrators/owners of CMS-certified independent nursing homes and critical access hospitals; secondarily assisted living, hotels and high-rises. Chains (~75% of nearby nursing homes, R01-S032) buy centrally.",
+  "q03": "Why: CMS expects a water management plan available to surveyors (F880 / QSO-17-30, R01-S001/S003); liability fear (Quincy IVHQ outbreak, 13 deaths, R01-S010); accreditor standards for hospitals. The hook is weak: no cultures required and plan content is not cited.",
+  "q04": "Problem solved: survey readiness and a defensible, actually-implemented programme. CDC found 43% of outbreak buildings had no WMP and 40% had one that was not followed (R01-S006).",
+  "q05": "Frequency: one-off WMP plus an annual review; recurring quarterly visits and sampling only if the client sees value. Cooling-tower treatment, if ever added, is monthly.",
+  "q06": "Competitors: Phigenics (Warrenville IL), Nalco/Ecolab, ChemTreat, Chem-Aqua/Solenis, H-O-H, Garratt-Callahan, HC Info LAMPS partners, HGS Engineering, Hyperion, Venergy, Chardon, plus free CDC toolkit and chain templates.",
+  "q07": "How incumbents acquire: treaters bundle WMP/sampling into chemical contracts ('bundled services', R01-S028); specialists win VA/GSA bids (R01-S012) and hospital-system deals through engineering referrals and conferences; HC Info recruits treaters/IH firms as resellers (R01-S023).",
+  "q08": "Prices: WMP $2,980–$25,000 in federal awards (A); Legionella lab $130/sample (A), ~$336/sample delivered (A); full cooling/boiler treatment ~$660–900/month at FAA sites (A); VA hospital testing $111–173k/yr (A). Nursing-home prices are not public (U).",
+  "q09": "Margins: ~70% gross before labour (E). Contribution ~$101 per client-month with a fractional technician. Owner-delivered margin is mostly his own wage: EBITDA after a $55k market wage is negative until ~year 7 in base.",
+  "q10": "Sales cycle: 1–4 months for an independent nursing home (E); 3–12 months for hospitals; federal bids follow solicitation calendars.",
+  "q11": "Licences/insurance: none required to write plans or take samples; ASSE 12080 optional ($1,097, no prerequisite, R01-S021/S022); ELITE lab partner; licensed plumber/treater for remediation; GL + E&O with bacteria/pollution cover (E $1.5–5k/yr). All obtainable at 19.",
+  "q12": "Credibility difficulty: high. He would be advising on a disease that kills ~1 in 10 cases (CMS memo: ~9% fatal, R01-S001), as a 19-year-old premed, against 15–35-year treater veterans. ASSE 12080, a chemistry background, a sample plan and a fixed low price partly offset this.",
+  "q13": "Initial capital: ~$1,000 to test with document-only plans; ~$2,500–4,000 to operate properly (certification $1,097, meters $300, insurance year-1 deposit, mileage).",
+  "q14": "Capital to scale: modest for plan/programme work (technicians are fractional). Scaling beyond ~$10k/month owner profit requires buying chemical-treatment books ($500k+, comps unverified).",
+  "q15": "$1,000 validates: whether independent nursing homes and CAHs will pay ≥$1,500 for a WMP and ≥$150/month for programme care, measured as deposits and signed agreements from ~60 qualified conversations.",
+  "q16": "Invalidated by: <1 paid WMP from 60 qualified conversations; >60% of prospects say 'our treater/corporate already gives us this free'; accepted price <$750; insurer refuses bacteria-inclusive cover at <$5k/yr.",
+  "q17": "Founder hours: ~14 h per new WMP client (survey 3, drafting 6, review 2, driving 2, prep 1), ~1.5–2 h/month per programme client. 15 h/week supports ~1 new client/month plus ~10 recurring.",
+  "q18": "Employees can deliver quarterly visits and sampling after ASSE 12080 training. Plan writing and selling stay with the founder until a technically credible hire exists.",
+  "q19": "Recurring: partial. Plans are one-off with annual review; programme care and sampling recur only if valued. Base churn assumption is 1.5%/month (E).",
+  "q20": "What stops replication: very little. LAMPS sells the same capability to anyone in two weeks (R01-S023); treaters bundle it. Only local relationships and service quality defend.",
+  "q21": "Operational risks: a Legionnaires' case at a client (litigation naming every consultant); bad sample handling giving false negatives; scope creep into remediation advice; rural driving time.",
+  "q22": "Bottleneck: founder selling time (0.2–0.3 FTE as a premed) and credibility, not market size or delivery.",
+  "q23": "Extra capital unlocks little until demand is proven. A rep subsidises at base economics. Real leverage only comes from acquiring an independent water-treatment book, which needs CWT-level operators.",
+  "q24": "Recession: defensive. Regulatory and liability-driven healthcare spend persists. Optional sampling is cut first, and nursing-home finances are fragile.",
+  "q25": "Failure modes: cannot get past the 'we already have one' objection; sells one-off plans with no recurring attach; underprices and loses money on rural visits; one outbreak claim; founder enters medical school and abandons the clients.",
+  "q26": "Exit: a small book of programme clients could be sold or referred to a regional treater or Phigenics-type specialist. Value is probably ~1–3x SDE (E, no verified comps). Mostly the exit is skills and relationships.",
+  "q27": "Skills built: applied water microbiology and chemistry, healthcare compliance (CMS F880), B2B selling to administrators, field operations; relevant to public health and medicine.",
+  "q28": "Capital generation for a larger venture: unlikely in base (~$12–29k/yr SDE). A bridge to a larger venture exists only via a later water-treatment roll-up, which requires full-time commitment and acquisition capital."
+ },
+ "verified_numbers": [
+  {
+   "claim": "CMS requires hospitals/CAHs/nursing homes to run Legionella water management",
+   "team_value": "Required (T27-S011)",
+   "verified_value": "Plan required and surveyors expect it available; CMS does NOT require cultures; LTC surveyors will not cite specific risk assessment/testing protocols",
+   "changed": true,
+   "source_id": "R01-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "Veralto gross margin",
+   "team_value": "59.95% FY2025",
+   "verified_value": "59.95% FY2025; 59.84% TTM Oct-2026",
+   "changed": false,
+   "source_id": "R01-S037",
+   "grade": "B"
+  },
+  {
+   "claim": "AWT represents 500+ companies",
+   "team_value": "500+",
+   "verified_value": "'over 500 companies'",
+   "changed": false,
+   "source_id": "R01-S036",
+   "grade": "B"
+  },
+  {
+   "claim": "ChemTreat FSEs average 15 years' experience",
+   "team_value": "15 years",
+   "verified_value": "Not found on current ChemTreat homepage (unverified)",
+   "changed": true,
+   "source_id": "R01-S030",
+   "grade": "U"
+  },
+  {
+   "claim": "Commercial treatment price per account",
+   "team_value": "~$650/month (E)",
+   "verified_value": "~$660–900/month at FAA Illinois sites, full service (A)",
+   "changed": false,
+   "source_id": "R01-S016",
+   "grade": "A"
+  },
+  {
+   "claim": "Legionella culture price",
+   "team_value": "$50–150/sample (E)",
+   "verified_value": "$130 lab list (WSLH); ~$336 delivered incl. collection (GSA/JLL)",
+   "changed": true,
+   "source_id": "R01-S020",
+   "grade": "A"
+  },
+  {
+   "claim": "WMP drafting price",
+   "team_value": "$1,000–2,500 (E)",
+   "verified_value": "$2,980–$25,000 federal awards; nursing-home price unverified",
+   "changed": true,
+   "source_id": "R01-S018",
+   "grade": "A"
+  },
+  {
+   "claim": "Reachable certified nursing homes",
+   "team_value": "Not stated (RT4: 72 in 14-county ring)",
+   "verified_value": "64 within 60 mi (48 chain), 160 within 100 mi",
+   "changed": true,
+   "source_id": "R01-S032",
+   "grade": "A"
+  },
+  {
+   "claim": "Licence needed",
+   "team_value": "No general state licence (U for biocide rules)",
+   "verified_value": "No licence needed to write WMPs or sample; IDOA has no cooling-tower category; Illinois statutes unverifiable (ilga.gov down)",
+   "changed": false,
+   "source_id": "R01-S011",
+   "grade": "A/U"
+  },
+  {
+   "claim": "Startup capital",
+   "team_value": "$15,000",
+   "verified_value": "~$1k to test, ~$3–4k to operate the WMP wedge; chemical treatment needs far more",
+   "changed": true,
+   "source_id": "R01-S021",
+   "grade": "E"
+  },
+  {
+   "claim": "Year-3 owner earnings (base)",
+   "team_value": "$110,000",
+   "verified_value": "~$11,800 SDE (model base)",
+   "changed": true,
+   "source_id": "R01-S032",
+   "grade": "E"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "Mileage/fuel for ~25 in-person visits across Champaign, Piatt, Douglas, Ford, Vermilion, Macon, McLean",
+    "usd": 250,
+    "why": "Rural administrators buy face to face"
+   },
+   {
+    "item": "Printed one-page 'F880 water-management readiness check' leave-behinds and sample-plan excerpts (100 copies)",
+    "usd": 60,
+    "why": "Credibility artefact built from CMS/CDC text"
+   },
+   {
+    "item": "Domain + email (Google Workspace 3 months)",
+    "usd": 45,
+    "why": "Professional reply address"
+   },
+   {
+    "item": "Calibrated digital thermometer + chlorine test kit",
+    "usd": 120,
+    "why": "Needed for the first paid survey"
+   },
+   {
+    "item": "ASSE 12080 exam fee, paid only after the first deposit (training $897 funded from deposit)",
+    "usd": 200,
+    "why": "Credential once demand is shown"
+   },
+   {
+    "item": "Reserve: first-month GL/E&O premium if a client requires a COI before the site survey",
+    "usd": 150,
+    "why": "Contract requirement"
+   },
+   {
+    "item": "Unspent reserve",
+    "usd": 175,
+    "why": "Do not spend just because budget exists"
+   }
+  ],
+  "day1": [
+   "Filter prospects.csv to the 18 independent/county nursing homes + 8 non-system CAHs; record administrator names from facility websites (public business info only)",
+   "Write a 1-page readiness check that quotes QSO-17-30 and F880 verbatim",
+   "Draft a 12-page sample WMP for a fictional 80-bed home from the CDC toolkit to show prospects"
+  ],
+  "week1": [
+   "40 touches (calls + drop-ins) → target 6 conversations, 2 meetings",
+   "Ask every prospect: Do you have a WMP? Who wrote it? When last reviewed? Cooling tower and who treats it? Ever sampled? Survey questions asked?",
+   "Get 2 insurance quotes that explicitly cover bacteria/Legionella (do not bind)",
+   "Start ASSE 12080 coursework only if budget allows after the first deposit"
+  ],
+  "month1": [
+   "10 free 30-minute document-only gap checks",
+   "Offer: WMP $1,500 (50% deposit) + Programme Care $175/month",
+   "Target ≥2 deposits; ask one independent central-IL water treater whether it would subcontract WMP/sampling work"
+  ],
+  "day90": [
+   "Deliver first 2–3 plans; collect written testimonials",
+   "Tally the outcome against the thresholds below; record each 'no' reason (free from treater, corporate template, price, credibility)"
+  ],
+  "continue_if": "≥3 paid WMPs (≥$3,000 collected) AND ≥2 signed programme agreements at ≥$150/month from ≤60 qualified conversations within 90 days",
+  "pivot_if": "1–2 paid WMPs, or >60% of 'no' answers cite a treater/corporate free plan → pivot to subcontracting for an independent treater or HC Info partner, or to non-mandated buildings (hotels/high-rises)",
+  "kill_if": "0 paid WMPs after 60 qualified conversations, OR the accepted price is <$750 per plan, OR bacteria-inclusive insurance costs >$5,000/yr",
+  "why_this_tests_real_demand": "Success requires cash deposits and signed recurring agreements from the actual buyers (administrators) at a stated price, not interest, LOIs without price or a website."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12 months with ≥15 active programme clients, ≥$40k trailing revenue, <1%/month churn and a documented ≥1 new client/month close rate at ≤0.3 FTE. Even then, capital buys only a delivery technician. The capital-worthy step is a later acquisition of an independent water-treatment book, which needs proof he will operate it full-time.",
+  "accelerate_vs_subsidise": "At base economics capital subsidises: a $5k/month rep adds ~0.6 clients/month worth ~$100/month each. Capital accelerates only when it buys existing chemical-treatment accounts with known retention, or after the founder proves a repeatable close rate ≥2/month full-time."
+ },
+ "recession_behaviour": "Defensive but small. Healthcare compliance spend persists, discretionary sampling is cut, and nursing-home cash stress lengthens receivables (base AR 45 days). Hotels and offices cut non-mandated WMP spend.",
+ "failure_modes": [
+  "'We already have one' - chain template or free treater plan; weak CMS enforcement (content not cited)",
+  "Only one-off plans sell; recurring attach <30%",
+  "Underpricing rural visits (2 h driving per visit)",
+  "Outbreak or positive result at a client leads to litigation; insurance excludes bacteria",
+  "Founder's medical-school path ends the business before it has a manager",
+  "Treaters see him as a threat and badmouth him; no referral partner emerges",
+  "Federal bids lost on past performance (Danville drew 7 offers)"
+ ],
+ "exit": {
+  "path": "Sell or assign the programme-client book to a regional treater or WMP specialist (Phigenics-type), or fold it into a later water-treatment acquisition. Realistically, the exit value is skills and relationships.",
+  "comps": [
+   {
+    "deal_or_benchmark": "Danaher acquired ChemTreat (2007) - price not disclosed in team source",
+    "multiple": "U",
+    "source_id": "T27-S035",
+    "grade": "U"
+   },
+   {
+    "deal_or_benchmark": "Veralto (owner of ChemTreat) public-market margins: 59.84% gross, 21.5% operating TTM",
+    "multiple": "public multiple not retrieved",
+    "source_id": "R01-S037",
+    "grade": "B"
+   },
+   {
+    "deal_or_benchmark": "Owner-operated small compliance-service book",
+    "multiple": "1–3x SDE (E; BizBuySell blocked)",
+    "source_id": null,
+    "grade": "E"
+   }
+  ]
+ },
+ "realistic_ceiling": "As a part-time founder: ~$20–40k/yr SDE (mostly his own wage) from 10–20 programme clients. As a full-time owner with techs: ~$100–150k SDE from ~100 clients across ~150 miles (E). Beyond that requires chemical-treatment accounts or a roll-up: $1–3M EBITDA only as a regional treater (team's ceiling, unverified).",
+ "pathway_c": "Phase 1 (premed years): WMP/programme business builds ASSE 12080, healthcare facility relationships and a reputation. Phase 2 (only if he goes full-time or finds a CWT partner): acquire a retiring independent treater's cooling-tower/boiler book in central Illinois and cross-sell WMP/sampling, the treatment economics that Veralto and Ecolab monetise. Phase 3: buy-and-build regional treater for a strategic/PE exit. Each phase needs the founder to choose this over medicine. Nothing in the evidence says phase 1 alone funds phase 2.",
+ "wrong_if": [
+  "Discovery shows ≥30% of independent nursing homes/CAHs lack a current plan AND will pay ≥$2,000 + ≥$200/month (would roughly double base)",
+  "An independent central-IL treater or plumbing contractor hands him ≥2 WMP/sampling jobs per month as a subcontractor",
+  "Illinois passes a NJ-style Legionella law or CMS starts citing plan quality/validation testing",
+  "Federal small-business set-asides (Danville VA ~$173k/yr) prove winnable within 2–3 years via a teaming partner",
+  "The founder goes full-time (selling FTE 0.8+) - base would then reach ~$60–100k SDE by year 5 (E)",
+  "Bacteria-inclusive insurance turns out to be unobtainable at any price (would make it worse, not better)"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, is this the administrator? My name is ___. I'm a chemistry student at the U of I and an ASSE-certified Legionella water management specialist [only after certification]. I work with nursing homes in [county] on the CMS F880 water management plan surveyors ask for. Quick question: when was your water management plan last reviewed, and who wrote it? ... Many homes I talk to have a binder from 2017 that no longer matches the building. I do a free 30-minute document check. If anything is missing I'll show you exactly what, and you can fix it yourselves or have me update it for a fixed fee. Would Tuesday or Thursday work?",
+  "cold_emails": [
+   "Subject: Your F880 water management plan - 30-minute check\n\nHi [Name], CMS QSO-17-30 expects [Facility] to have a water management plan with a risk assessment, control limits and documentation available to surveyors. I help central-Illinois homes keep theirs current. I offer a free 30-minute document check, and a fixed-fee update ($1,500) only if you want it. Could I stop by [day]? - [Name], ASSE 12080 Legionella specialist, Champaign",
+   "Follow-up 1: Hi [Name], one detail I see often: plans list water-heater set points but no one logs the return-loop temperature, which CDC lists as a common gap (40% of outbreak buildings had a plan that wasn't followed). Happy to check yours in 30 minutes, free.",
+   "Follow-up 2: Last note. If a check isn't useful now, I'm glad to send our one-page F880 readiness checklist for your maintenance director. Just reply 'checklist'."
+  ],
+  "linkedin_message": "Hi [Name], I'm a U of I chemistry student and ASSE 12080 Legionella specialist helping central-Illinois nursing homes and CAHs keep CMS water management plans survey-ready. Would a free 30-minute plan check be useful for [Facility]?",
+  "voicemail": "Hi [Name], this is ___ in Champaign, about [Facility]'s water management plan for CMS surveys. I do a free 30-minute check for homes in [county]. My number is ___, again ___. Thanks.",
+  "discovery_questions": [
+   "Do you have a written water management plan? Who wrote it and when was it last reviewed?",
+   "Who is on your water management team?",
+   "Do you have a cooling tower, whirlpool tubs, ice machines, decorative fountains? Who treats the tower?",
+   "Do you log hot-water and return temperatures? Disinfectant residuals?",
+   "Have you ever sampled for Legionella? What triggered it?",
+   "What did your last surveyor ask about water management?",
+   "Is the plan set by corporate?",
+   "What would a plan update be worth to you, and who signs?"
+  ],
+  "objections": [
+   {
+    "objection": "Our water treatment company already did our plan",
+    "response": "Great. Does it cover the domestic hot/cold system, not just the tower? CDC's outbreak reviews found most failures in plans that weren't followed. I'll check it for free and tell you honestly if it's fine."
+   },
+   {
+    "objection": "Corporate handles that",
+    "response": "Understood. Could I send corporate a one-page gap check for this building? Plans need to match each building's actual water system."
+   },
+   {
+    "objection": "You're a student",
+    "response": "Yes, and I'm ASSE 12080-certified in Legionella water management, with a chemistry background. I keep prices fixed and low, and the plan follows the CDC toolkit line by line so your team can verify every page."
+   },
+   {
+    "objection": "CMS doesn't require testing",
+    "response": "Correct, testing is optional (QSO-17-30). The plan is not optional, and I can set it up with no testing at all."
+   },
+   {
+    "objection": "No budget",
+    "response": "The update is $1,500 once. You can also use the free CDC toolkit and I'll give you the checklist."
+   }
+  ],
+  "proposal_outline": "1) Facility and scope (buildings, systems, devices) 2) Regulatory basis (QSO-17-30, F880, ASHRAE 188, CDC toolkit) 3) Deliverables: survey, flow diagrams, hazard analysis, control-limit table, corrective actions, team roster, training 4) Timeline: 30 days 5) Price: fixed fee, 50% deposit 6) Optional Programme Care and Validation tiers 7) Responsibilities: the facility operates the programme; the consultant does not perform chemical treatment or plumbing 8) Limitation of liability and insurance certificate.",
+  "suppliers_or_partners": [
+   {
+    "name": "Wisconsin State Laboratory of Hygiene (or another ELITE-proficient lab)",
+    "role": "Legionella culture at $130/sample",
+    "source_id": "R01-S020"
+   },
+   {
+    "name": "HC Info (LAMPS; ASSE 12080 training)",
+    "role": "Credential training and optional WMP platform as an implementation partner",
+    "source_id": "R01-S023"
+   },
+   {
+    "name": "Independent central-IL water treater (to be identified; none verified)",
+    "role": "Chemical treatment referrals / subcontract source",
+    "source_id": "R01-S036"
+   },
+   {
+    "name": "Licensed Illinois plumber (to be identified)",
+    "role": "Remediation referrals",
+    "source_id": "R01-S040"
+   },
+   {
+    "name": "Insureon or an environmental-specialty broker",
+    "role": "GL/E&O quotes; confirm bacteria coverage",
+    "source_id": "R01-S035"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Google Workspace",
+    "price": "~$7–14/month (E)",
+    "purpose": "Email/docs"
+   },
+   {
+    "tool": "LAMPS (HC Info)",
+    "price": "U",
+    "purpose": "WMP generation"
+   },
+   {
+    "tool": "Spreadsheet CRM (Google Sheets)",
+    "price": "$0",
+    "purpose": "Pipeline"
+   },
+   {
+    "tool": "Invoicing (e.g., Wave/QuickBooks - price not verified)",
+    "price": "U",
+    "purpose": "Billing"
+   }
+  ],
+  "student_weekly_schedule": "Term (15 h): Tue/Thu afternoons 2×3 h drop-ins and visits within 45 min of Champaign; Mon/Wed/Fri 3×1 h calls and emails (40 touches/week); Saturday 4 h plan drafting/reporting; Sunday 1 h pipeline review. Breaks: full-time selling to Decatur/Bloomington/Springfield and the cert coursework.",
+  "weekly_metrics": [
+   {
+    "metric": "Touches (calls+drop-ins+emails)",
+    "target": "40"
+   },
+   {
+    "metric": "Decision-maker conversations",
+    "target": "6"
+   },
+   {
+    "metric": "Gap checks/meetings",
+    "target": "2"
+   },
+   {
+    "metric": "Proposals sent",
+    "target": "1"
+   },
+   {
+    "metric": "Deposits/signed agreements",
+    "target": "0.25 (1 per month)"
+   },
+   {
+    "metric": "Programme-care attach rate on WMPs",
+    "target": "≥50%"
+   }
+  ],
+  "first_10_actions": [
+   "Filter prospects.csv to priority-A facilities (18 independent NHs + non-system CAHs)",
+   "Read QSO-17-30, F880 water section and CDC toolkit v1.2 end to end",
+   "Build the sample WMP from the CDC toolkit for a fictional 80-bed home",
+   "Write the one-page F880 readiness check",
+   "Get 2 insurance quotes that confirm Legionella/bacteria coverage",
+   "Call 40 facilities in week 1; log every objection",
+   "Ask one central-IL independent treater about subcontracting WMP/sampling",
+   "After the first deposit, enrol in ASSE 12080 ($897) and book the exam ($200)",
+   "Deliver first plan in ≤30 days; ask for a testimonial and a referral",
+   "Day-90 review against the continue/pivot/kill thresholds"
+  ]
+ }
+}

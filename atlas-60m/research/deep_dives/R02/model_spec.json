@@ -1,0 +1,434 @@
+{
+ "id": "R02",
+ "name": "Contingency (and later contract) recruiting of lab, QC/QA and plant-technical staff for Midwest manufacturers and labs",
+ "summary": "Employer-paid contingency search for QC/lab technicians, chemists, microbiologists, QA and (as a second arm) maintenance/controls technicians at food, ag-processing, chemical and contract-lab employers, run as a part-time student desk from Champaign; W-2 contract placements added once DTLSA registration and a payroll funder are in place. One-off placement fees of ~$9-15k dominate; contract spread is a small recurring add-on.",
+ "model_notes": [
+  "A 'customer' is one placement (deal). Each placement's perm fee is modelled as one-time revenue (one_time_rev_per_new_cust = perm share x net fee after ~5-10% guarantee falloffs).",
+  "Contract staffing is represented with the recurring drivers as an expected value: recurring_rev_per_cust_month = contract share of deals (b 20%) x gross spread per contractor-month (~$1,640); monthly_churn = 1/assignment length (~10 months). Perm deals therefore carry recurring value only in expectation. Revenue is booked as gross margin (spread), not gross billings; variable_cost_pct covers funder/back-office fees and job-board/background-check costs.",
+  "Founder 'selling FTE' = his recruiting desk time (BD + sourcing); new_cust_per_seller_month is placements per full-time-equivalent month. No separate founder ramp exists in the model, so launch_lag is set long (6 months base).",
+  "Base keeps him a premed (eff 0.2 / 0.3) and hires one recruiter only from year 5; optimistic assumes he leaves premed and builds a boutique.",
+  "DTLSA registration ($3,000/yr + $5,000 bond) is likely needed for contract lab/QC technicians who are not 'professional' under 56 IAC 260.100; perm-only employer-paid search needs no Illinois licence (225 ILCS 515 exclusion)."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 9,
+   "b": 6,
+   "o": 4,
+   "unit": "months",
+   "grade": "E",
+   "source": "Months before first placement STARTS (revenue recognised at start). Fee agreement 1-2 mo for a cold novice; job order to accepted offer 45-90 days; notice period 2-4 wks. Team said 5; novice part-time founder slower. Top Echelon 2026: slow decisions/cancelled searches (R02-S012)."
+  },
+  "founder_eff_y1": {
+   "p": 0.15,
+   "b": 0.2,
+   "o": 0.25,
+   "unit": "FTE recruiter",
+   "grade": "E",
+   "source": "Red-team cap <=0.25 while premed; ~15 h/wk in term, but only part is business-hours calling (classes conflict). Summer can be higher; averaged."
+  },
+  "founder_eff_y2p": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.5,
+   "unit": "FTE recruiter",
+   "grade": "E",
+   "source": "Red-team cap <=0.30 base while premed. Optimistic 0.5 implies he defers/drops premed or works summers full-time from year 2."
+  },
+  "new_cust_per_seller_month": {
+   "p": 0.6,
+   "b": 1.0,
+   "o": 1.5,
+   "unit": "placements per FTE-month",
+   "grade": "E",
+   "source": "Mature full-time contingency desk = 7-18 placements/yr. Top Echelon 2026: largest bucket of (mostly veteran) recruiters made only 1-5 placements in 2025; 48% billed <$200K (R02-S012). 1.0/FTE-month = 12/yr full-time equivalent."
+  },
+  "max_new_cust_per_month": {
+   "p": 2,
+   "b": 5,
+   "o": 12,
+   "unit": "placements/month",
+   "grade": "E",
+   "source": "Desk-level demand ceiling. IL core lab occupations ~870 openings/yr + industrial machinery mechanics ~1,200/yr (IDES OEWS x O*NET openings ratios, R02-S013/S022); agency share unknown (U). Not binding for a solo desk; binds pessimistic case where only central-IL clients are reachable."
+  },
+  "rep_ramp_months": {
+   "p": 12,
+   "b": 9,
+   "o": 6,
+   "unit": "months",
+   "grade": "E",
+   "source": "Novice agency recruiters typically need 6-12 months to first steady billings (E; no primary source)."
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.55,
+   "o": 0.75,
+   "unit": "fraction of 1 FTE",
+   "grade": "E",
+   "source": "Hired junior recruiter managed by a part-time student founder; low."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 0,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 0,
+   "o": 5,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 0,
+   "o": 6,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 0,
+   "o": 7,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 0,
+   "o": 8,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires. At base productivity a junior hire (0.55 x 1.0 placements/month x ~$9.5k) roughly equals base pay + 25% commission, so hiring is not accretive and a premed founder cannot train recruiters. Optimistic implies leaving premed and building a boutique from year 3."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 0,
+   "b": 330,
+   "o": 700,
+   "unit": "$/deal/month (expected value)",
+   "grade": "E",
+   "source": "Contract-staffing spread blended into 'deal' units: share of deals that are W-2 contract placements (p 0, b 0.2, o 0.4) x gross spread ~$1,640/contractor-month (pay $25/h; burden 12%; bill 1.5x pay = $37.50; GP $9.50/h x 173 h). Margin check: Kforce flex GM 25.8%, GEE contract GM 25.5% (R02-S006/S007). Pay anchor: agency lab tech Decatur $21.42/h (R02-S017)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 8000,
+   "b": 9500,
+   "o": 13000,
+   "unit": "$/deal",
+   "grade": "C/E",
+   "source": "Perm share (p 1.0, b 0.8, o 0.6) x net fee. Net fee = salary x fee% x (1 - falloff). Base: $62k avg salary (IL chem tech median $63.6k, food sci tech $62.5k, ind. machinery mechanic $78.4k; entry lab tech ~$45k; R02-S013) x 20% (TE network avg 21.5%, C, R02-S010) x 0.93 = ~$11.5k; x0.8 + small conversion fees on contract share. Pessimistic $55k x 18% x 0.9 = ~$8.9k all perm, rounded down for discounts."
+  },
+  "monthly_churn": {
+   "p": 0.15,
+   "b": 0.1,
+   "o": 0.07,
+   "unit": "fraction/month",
+   "grade": "C/E",
+   "source": "Applies only to the contract-spread component. Kforce average assignment ~10 months (team source T07-S031) => ~0.10/month; perm deals carry no recurring value anyway."
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.02,
+   "o": 0.03,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Fees track salaries; RHI avg fee +3.8% in 2025 (R02-S005)."
+  },
+  "variable_cost_pct": {
+   "p": 0.08,
+   "b": 0.06,
+   "o": 0.04,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Job-board postings, background checks, card/ACH fees; payroll-funder/back-office fee (~3-4% of contract billings, unpublished, U) on the contract share."
+  },
+  "cac_per_new_cust": {
+   "p": 1200,
+   "b": 700,
+   "o": 400,
+   "unit": "$/placement",
+   "grade": "E",
+   "source": "Non-salary acquisition per placement: mileage to plants (Decatur 47 mi, Peoria 90 mi), data/list tools, candidate travel/lunches."
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 4500,
+   "o": 4000,
+   "unit": "$/month",
+   "grade": "E/A",
+   "source": "Junior agency recruiter base ~$45-55k + payroll tax; BLS/IDES IL HR specialists median $78,109 (R02-S013) is the all-in ceiling."
+  },
+  "rep_commission_pct": {
+   "p": 0.3,
+   "b": 0.25,
+   "o": 0.2,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Agency recruiter commission on fees above base, typical 20-35% (E)."
+  },
+  "founder_delivery_capacity": {
+   "p": 40,
+   "b": 40,
+   "o": 40,
+   "unit": "deal-units",
+   "grade": "E",
+   "source": "~8 live contractors (at 20% contract share) that he can administer before a coordinator is needed."
+  },
+  "customers_per_delivery_staff": {
+   "p": 150,
+   "b": 150,
+   "o": 150,
+   "unit": "deal-units/FTE",
+   "grade": "E",
+   "source": "One coordinator handles ~30 contractors = 150 blended deal-units at 20% contract share."
+  },
+  "fractional_staffing": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "0/1",
+   "grade": "E",
+   "source": "Red-team convention."
+  },
+  "founder_delivery_fte_at_capacity": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "Red-team convention: founder delivers (sourcing, screening, contractor admin)."
+  },
+  "delivery_staff_cost_month": {
+   "p": 4000,
+   "b": 4000,
+   "o": 4000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Recruiting coordinator / payroll admin."
+  },
+  "fixed_opex_month_y1": {
+   "p": 500,
+   "b": 450,
+   "o": 350,
+   "unit": "$/month",
+   "grade": "C/E",
+   "source": "LinkedIn Recruiter Lite ~$170 (U, not fetched), TE Recruit ATS $95/mo monthly (C, R02-S018), VoIP $30, domain/email $10, GL/E&O ~$100 (E), misc. If contract arm active: DTLSA $3,000/yr + $5,000 bond premium (A, R02-S002/S004) => p case higher."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.05,
+   "b": 0.1,
+   "o": 0.3,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Solo desk overhead grows slowly (data tools, insurance; DTLSA $3,000/yr once contract starts). Optimistic boutique adds office/managers (30%/yr)."
+  },
+  "admin_overhead_pct": {
+   "p": 0.04,
+   "b": 0.03,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Accounting, legal review of fee disputes, bank fees."
+  },
+  "founder_market_wage_year": {
+   "p": 78000,
+   "b": 70000,
+   "o": 60000,
+   "unit": "$/yr",
+   "grade": "A/E",
+   "source": "IL HR specialists (incl. recruiters) median $78,109 (IDES OEWS 2025, R02-S013); agency recruiters often lower base + commission."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; reinvests."
+  },
+  "owner_draw_start_month": {
+   "p": 13,
+   "b": 13,
+   "o": 13,
+   "unit": "month",
+   "grade": "E",
+   "source": "n/a"
+  },
+  "tax_rate": {
+   "p": 0.3,
+   "b": 0.25,
+   "o": 0.22,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Pass-through federal+IL 4.95% + SE tax on low incomes."
+  },
+  "ar_days": {
+   "p": 60,
+   "b": 45,
+   "o": 30,
+   "unit": "days of revenue",
+   "grade": "C/E",
+   "source": "Fee invoiced at start date, net 30; small clients pay late. Contract billings weekly, net 30-60, funded by factor."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "Service business."
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "Contract payroll paid weekly (funder advances)."
+  },
+  "startup_capex": {
+   "p": 1000,
+   "b": 600,
+   "o": 400,
+   "unit": "$",
+   "grade": "E",
+   "source": "IL LLC filing $150 (E), one-hour attorney review of fee agreement ~$300 (E), domain/site."
+  },
+  "capex_pct_revenue": {
+   "p": 0.0,
+   "b": 0.0,
+   "o": 0.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "None."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 1.0,
+   "b": 2.5,
+   "o": 4.0,
+   "unit": "x EBITDA after wage",
+   "grade": "A/E",
+   "source": "GEE Group paid ~$1.5M for Hornet Staffing against $720k/yr minimum gross profit (~2.1x GP; R02-S007); public staffing 8-9x EBITDA is irrelevant for an owner-dependent desk."
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "No outside capital needed."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Runway for the solo desk: 12 months of LinkedIn Recruiter Lite/ATS/data, GL+E&O insurance, mileage to Decatur/Peoria plants, one attorney-drafted fee agreement and terms, DTLSA registration only if a contract order exists.",
+   "mechanism": "Removes the ~$4-5k cash trough before the first fee (base model min cash -$4.4k) and lets him keep searching through 6-9 months of zero revenue.",
+   "incremental_annual_ebitda": 5000,
+   "classification": "accelerates",
+   "precondition": ">=3 signed fee agreements and >=1 client interview from his submittals within the $1k test."
+  },
+  {
+   "amount": 50000,
+   "buys": "Either (a) one junior recruiter for ~10 months, or (b) working capital for 5-10 W-2 contractors before a funder is in place (2 payrolls of float each) plus DTLSA registration, bond, workers' comp/GL.",
+   "mechanism": "(a) Hire: at base productivity (0.55 placements/month x ~$9.5k) a junior roughly covers base + commission - near zero incremental EBITDA. (b) Contract float: each contractor yields ~$1.4k/month net spread for ~10 months.",
+   "incremental_annual_ebitda": 15000,
+   "classification": "subsidises",
+   "precondition": "Founder desk billing >=$100k trailing 12 months and >=3 active contractor requests from clients who will sign a staffing agreement; otherwise not useful yet."
+  },
+  {
+   "amount": 100000,
+   "buys": "Two recruiters + a part-time coordinator, or a contract book of ~15-20 contractors funded through a payroll funder (capital as reserve, not float).",
+   "mechanism": "Only accretive if per-recruiter output reaches >=1 placement/month at >=$11k net fee - not observed for a part-time founder's team.",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Founder full-time; 12 months of >=1 placement/month personally; written playbook; repeat clients >=50% of job orders."
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of a small technical/scientific staffing firm with an existing contract book (e.g., at ~2x gross profit as in GEE/Hornet, ~$720k GP).",
+   "mechanism": "Buys recurring contractor gross profit and MSP/vendor-list access he cannot win organically.",
+   "incremental_annual_ebitda": 150000,
+   "classification": "not useful yet",
+   "precondition": "Founder has 2-3 years operating a profitable desk full-time, SBA-eligible, lender-acceptable; seller earn-out tied to GP (GEE structure)."
+  },
+  {
+   "amount": 1000000,
+   "buys": "Same as $500k at larger scale, or 6-8 recruiter boutique build-out.",
+   "mechanism": "Roll-up of owner-dependent desks; returns depend on retention of producers.",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Proven management of >=3 producing recruiters."
+  },
+  {
+   "amount": 5000000,
+   "buys": "Platform acquisition of a regional scientific/engineering staffing firm.",
+   "mechanism": "Contract book + payroll-funded growth; public comps 8-11x EBITDA vs small-firm ~2x GP arbitrage.",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Multi-year staffing operating record; not credible within the premed path."
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~1 placement every ~9 months net of costs; reachable in base by month 12-18.",
+  "5000": "~6 placements/yr at ~$10k net (or 4 placements + 8 live contractors). Requires ~0.5 FTE of effective business-hours desk time - above the premed cap; summer surges help.",
+  "10000": "~12 placements/yr = a full-time competent contingency desk; not compatible with premed.",
+  "25000": "Boutique of ~3 producing recruiters + founder, or founder + ~15 contractors; requires leaving premed.",
+  "50000": "5-6 producing recruiters + 30-40 contractors on a funded book; management-heavy.",
+  "100000": "10+ producers and a 60-100 contractor book; equivalent to a small regional scientific staffing firm.",
+  "83333": "$1M/yr owner earnings: ~8-9 recruiters at >=$175k billings each plus contract book (optimistic case year 7-8).",
+  "250000": "$3M EBITDA: regional technical staffing firm (~$15-25M revenue at 20-25% GM) - acquisition-led; outside any premed path."
+ }
+}

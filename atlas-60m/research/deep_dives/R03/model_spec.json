@@ -1,0 +1,436 @@
+{
+ "id": "R03",
+ "name": "Managed AI-assisted back-office service desk for independent P&C agencies (T17-001 merged with T04-018)",
+ "summary": "Flat-fee monthly managed service that does certificate issuance (per agency rules), endorsement/policy-change processing, carrier download and commission-statement reconciliation, AMS data hygiene, renewal-remarketing data prep and quoting data entry for 4-15 person independent agencies, delivered by part-time US student staff plus AI document tools, with founder QA. Priced as a fractional alternative to a full-time offshore insurance VA ($1,730-2,349/mo). Honest base: ~7 clients and ~$28k SDE in year 3 while he remains premed; recurring but price-capped by offshore labour and AMS-native AI agents.",
+ "model_notes": [
+  "A 'customer' is one agency on a monthly retainer; one_time_rev is a paid pilot/onboarding or data-hygiene sprint.",
+  "Delivery labour is modelled as fractional delivery staff (fractional_staffing=1): customers_per_delivery_staff = 160 h / hours per client per month (base ~27 h incl. QA). Tools/AI/payment fees are variable_cost_pct.",
+  "Founder delivers ~1 client himself at 0.15 FTE (red-team convention); everything beyond that is staff time, because same-day SLAs collide with class hours.",
+  "Founder selling FTE capped at 0.25 (y1 base 0.20) and 0.30 (y2+ base 0.25) because he stays premed in the base case.",
+  "Base hires one seller in year 4 (dip in year-4 SDE is the rep ramp); without any hire, base SDE plateaus at ~$50k/yr with ~10 clients (steady state = new clients/month / churn).",
+  "No F03 synergy (deal flow, book purchases) is in these numbers; F03 economics are modelled in the F03 deep dive. Using client data to source acquisitions is restricted (GLBA reuse limits via 50 Ill. Adm. Code 4002; client contracts).",
+  "Price is the dominant sensitivity: at $700/mo base SDE never exceeds ~$9k/yr; at $1,500/mo year-3 SDE ~ $59k."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 4,
+   "b": 3,
+   "o": 2,
+   "unit": "months",
+   "grade": "E",
+   "source": "Month 1-2: offer, data-handling agreement template, E&O quote, demo on public ACORD 25 samples; first paid pilot realistically month 3 in term time (team said 2). Pessimistic: 4 (term + finals)."
+  },
+  "founder_eff_y1": {
+   "p": 0.15,
+   "b": 0.2,
+   "o": 0.25,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Red-team convention: premed, <=0.25 base. ~15 h/week total, of which ~6-8 h selling (visits, calls) in year 1; rest is delivery/QA and setup. Base 0.2."
+  },
+  "founder_eff_y2p": {
+   "p": 0.2,
+   "b": 0.25,
+   "o": 0.3,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Red-team convention: <=0.30 while premed. Base assumes he stays premed (MCAT/applications in years 2-3); 0.25 selling FTE after delivery and staff supervision."
+  },
+  "new_cust_per_seller_month": {
+   "p": 0.8,
+   "b": 1.3,
+   "o": 1.8,
+   "unit": "new agency clients per full-time-seller-month",
+   "grade": "E",
+   "source": "Funnel (E): FT seller ~60 owner conversations/month -> ~8 discovery meetings -> ~2.5 paid pilots -> ~50% convert to retainer = ~1.3. Conservative agency principals, 19-year-old seller, offshore VA alternatives at $1.7-2.3k/FTE (R03-S011/S012). Team assumed ~3 pilots from 60 conversations; pilot->retainer conversion unverified."
+  },
+  "max_new_cust_per_month": {
+   "p": 2,
+   "b": 4,
+   "o": 5,
+   "unit": "new clients/month",
+   "grade": "E",
+   "source": "Demand ceiling. Reachable pool: Illinois NAICS 524210 has 1,510 establishments with 5+ employees (R03-S026), of which perhaps 35-50% are independent agencies (E: captives incl. State Farm/Country Financial are large downstate); core 12 counties only ~62 with 5+ employees (R03-S025). Remote delivery allows Midwest/national selling (37,000 independents, R03-S027) but trust-building is in-person."
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Insurance-agency B2B seller ramp; must learn agency ops vocabulary."
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.6,
+   "o": 0.7,
+   "unit": "fraction of a full-time seller",
+   "grade": "E",
+   "source": "Hired SDR/AE without founder's tech demo ability; agencies buy trust."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired seller while premed and before churn/CAC are measured on 15+ clients; one seller from year 4. Pessimistic never hires. Optimistic: 1 from year 2, 2 from year 4."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 700,
+   "b": 1000,
+   "o": 1400,
+   "unit": "$/client/month",
+   "grade": "E (anchored to C)",
+   "source": "Fractional managed back-office retainer (~25-40 delivered task-hours/month with AI leverage + same-day SLA). Must sit below a full-time offshore insurance VA: Agency VA $2,349/mo (R03-S011), InsuranceVAs $10-12/h ~ $1,730-2,080/mo (R03-S012), generic part-time VA $1,000-1,800/mo (R03-S016); and below a US policy-processing clerk ($49,900 median, ~ $5,400/mo loaded, R03-S031). Team assumed $2,000 - not supported for 3-10 person agencies when a full-time offshore VA costs about that."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 400,
+   "o": 1200,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Paid pilot/onboarding fee or AMS data-hygiene sprint (duplicates, blank effective dates, Big I guidance R03-S029). Base $400 paid pilot."
+  },
+  "monthly_churn": {
+   "p": 0.045,
+   "b": 0.03,
+   "o": 0.02,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "No primary churn data for small-agency BPO buyers. Drivers: VA firms sell month-to-month 'no contracts or minimums' (R03-S011); AMS vendors ship AI agents for reconciliation/policy checking (R03-S018); client agencies get acquired (~2.3%/yr per RT3); key-person gaps that triggered purchase get filled. ReSource Pro claims 96% decade retention (R03-S015, vendor claim, large clients). Base 3%/mo = ~31%/yr."
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.03,
+   "o": 0.04,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "AI deflation offsets wage inflation; pessimistic flat."
+  },
+  "variable_cost_pct": {
+   "p": 0.14,
+   "b": 0.1,
+   "o": 0.07,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "AI/LLM + extraction ($0.04-0.05/page, T17-S032), secure portal/e-sign/password-manager seats per client, payment fees (~3%), per-client tool licences (Instafill $99/mo tier, R03-S020). Labour is NOT here - it is delivery staff."
+  },
+  "cac_per_new_cust": {
+   "p": 500,
+   "b": 300,
+   "o": 150,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Mileage to agencies within 1-1.5 h, printed one-pagers, association event fees, IDOI downstate licensee list ($300 one-off, R03-S032) amortised. Founder time is in founder_eff."
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Champaign-area B2B SDR/AE base + payroll tax; no source retrieved (BLS API limit)."
+  },
+  "rep_commission_pct": {
+   "p": 0.1,
+   "b": 0.1,
+   "o": 0.08,
+   "unit": "fraction of attributable revenue",
+   "grade": "E",
+   "source": "Standard first-year SaaS/BPO style commission approximation."
+  },
+  "founder_delivery_capacity": {
+   "p": 1,
+   "b": 1,
+   "o": 2,
+   "unit": "active clients",
+   "grade": "E",
+   "source": "At 0.15 FTE delivery (~24 h/month) he can personally run ~1 client; same-day SLAs collide with classes so staff are needed from client #2."
+  },
+  "customers_per_delivery_staff": {
+   "p": 4,
+   "b": 6,
+   "o": 9,
+   "unit": "active clients per delivery FTE",
+   "grade": "E",
+   "source": "Hours per client per month (incl. QA, exceptions, client comms): pessimistic 40, base ~27, optimistic ~18 on a 160-h FTE. Unmeasured - the time study in the pilot is the first real datum."
+  },
+  "fractional_staffing": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "0/1",
+   "grade": "E",
+   "source": "Red-team convention: part-time UIUC students / part-time VA hours scale with client count."
+  },
+  "founder_delivery_fte_at_capacity": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "Red-team convention (~0.15)."
+  },
+  "delivery_staff_cost_month": {
+   "p": 3300,
+   "b": 2900,
+   "o": 2400,
+   "unit": "$/FTE-month",
+   "grade": "E (floor A)",
+   "source": "US part-time staff at $16.50-18/h (Illinois minimum $15, R03-S038) x 160 h + ~8% payroll tax = ~$2,900; optimistic blends in an offshore VA at $10-12/h (R03-S012) for non-NPI tasks; pessimistic adds supervision/QA lead premium."
+  },
+  "fixed_opex_month_y1": {
+   "p": 600,
+   "b": 400,
+   "o": 250,
+   "unit": "$/month",
+   "grade": "E (part C)",
+   "source": "E&O ~$88/mo avg small business (R03-S039; tech/insurance-services likely higher) + cyber (~$50-100/mo, E) + Microsoft 365 Business Premium/Google Workspace with MFA, password manager, encrypted file share, phone, bookkeeping. Year-1 written information-security programme in-house."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.1,
+   "b": 0.25,
+   "o": 0.15,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Adds SOC 2-lite/penetration test and a part-time ops lead as client count grows (SOC 2 $10-80k first year per T17-S041 is NOT in base until year 4+)."
+  },
+  "admin_overhead_pct": {
+   "p": 0.06,
+   "b": 0.05,
+   "o": 0.04,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Accounting, legal review of client DPAs, HR/payroll service."
+  },
+  "founder_market_wage_year": {
+   "p": 60000,
+   "b": 60000,
+   "o": 60000,
+   "unit": "$/yr",
+   "grade": "E",
+   "source": "Market wage for an agency-operations manager / account manager role (BLS: insurance sales agents in 524210 median $61,550; policy clerks $49,900, R03-S031)."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; no draws modelled."
+  },
+  "owner_draw_start_month": {
+   "p": 13,
+   "b": 13,
+   "o": 13,
+   "unit": "month",
+   "grade": "E",
+   "source": "n/a"
+  },
+  "tax_rate": {
+   "p": 0.28,
+   "b": 0.28,
+   "o": 0.28,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Brief convention."
+  },
+  "ar_days": {
+   "p": 45,
+   "b": 30,
+   "o": 20,
+   "unit": "days",
+   "grade": "E",
+   "source": "Monthly invoicing in advance is possible (optimistic), small agencies pay by ACH monthly."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "Service business."
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "Staff paid biweekly."
+  },
+  "startup_capex": {
+   "p": 400,
+   "b": 300,
+   "o": 200,
+   "unit": "$",
+   "grade": "E",
+   "source": "Laptop already owned; domain, templates, demo tools, LLC filing deferred until first LOI (Illinois LLC filing $150 - not verified this session, U)."
+  },
+  "capex_pct_revenue": {
+   "p": 0.01,
+   "b": 0.01,
+   "o": 0.005,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Laptops for staff."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 1.5,
+   "b": 3.0,
+   "o": 4.0,
+   "unit": "x EBITDA after market wage",
+   "grade": "B/E",
+   "source": "Small IT/agency-services firms with revenue <$1-2M trade ~3-4x EBITDA (T17-S008, Aventis, B); a founder-dependent, month-to-month book of small-agency clients would sit at the low end (E)."
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "No outside equity assumed."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "3-4 months of a part-time QA/delivery student hired ahead of revenue (covers exam weeks), cyber + E&O at $1M limits, written information-security programme with an outside review, encrypted portal",
+   "mechanism": "Removes the delivery bottleneck that makes him unable to promise same-day SLAs during term; lets him say yes to the 3rd-6th client",
+   "incremental_annual_ebitda": 5000,
+   "classification": "accelerates",
+   "precondition": ">=3 paying retainers at >=$900/mo and a measured time study showing <=30 staff-hours per client-month"
+  },
+  {
+   "amount": 50000,
+   "buys": "First hired seller (~9 months fully loaded) plus association/vendor-hall presence (IIAI, PIA Illinois, carrier agency councils)",
+   "mechanism": "Adds ~0.8 new clients/month at maturity; each retained client contributes ~$370/mo after staff labour (base)",
+   "incremental_annual_ebitda": 25000,
+   "classification": "accelerates",
+   "precondition": ">=15 active clients, measured churn <=3%/month over 6+ months, founder close rate documented, and a founder able to manage a seller (i.e., effectively full-time)"
+  },
+  {
+   "amount": 100000,
+   "buys": "SOC 2 Type I readiness/audit (T17-S041: $10-80k first year) and a full-time operations lead",
+   "mechanism": "Opens 20-50 employee agencies and agency networks that require vendor attestations, at $2.5-4k/mo per client",
+   "incremental_annual_ebitda": 30000,
+   "classification": "not useful yet",
+   "precondition": ">=25 clients and at least 3 larger prospects that state SOC 2 is the only blocker"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of a small agency-services/VA firm or a regional bookkeeping-style agency back-office at ~3x EBITDA",
+   "mechanism": "Buys clients and trained staff; returns depend on retention of month-to-month contracts",
+   "incremental_annual_ebitda": 120000,
+   "classification": "not useful yet",
+   "precondition": "Proven integration playbook and >$250k EBITDA in own firm; few such targets known (U)"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Not this business: better deployed as F03 small-book purchases (1.5-1.75x commissions) serviced by this desk",
+   "mechanism": "The desk lowers servicing cost of acquired books (the margin lever in book deals)",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Licensed founder with own agency entity and lender/seller-note structure (see RT3 SBA Initial Acquisition caveat)"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Nothing productive for this service business",
+   "mechanism": "Capital does not create agency demand; it would subsidise losses",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "n/a"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~4 retained agencies at $1,000/mo with staff paid (steady-state contribution ~$370/client/mo after labour, tools, G&A; ~0.11 new clients/month vs 3%/mo churn). Reachable in base year 2.",
+  "5000": "~15 retained agencies; ~0.44 new/month, i.e. ~0.34 selling FTE - just above what a premed founder can sustain (0.25); base reaches it ~year 5 only with a hired seller.",
+  "10000": "~28 retained agencies; ~0.85 new/month (~0.65 selling FTE) plus a part-time ops lead. Base reaches ~$8-10k/mo SDE around years 8-10.",
+  "25000": "~82 agencies (incl. one hired seller's cost); 2+ sellers, multi-state, SOC 2. Optimistic case only.",
+  "50000": "~186 agencies; exceeds base demand ceiling (4 new/month). Would compete head-on with Patra/ReSource Pro/Agency VA on price.",
+  "100000": "~393 agencies; not credible as an owner-operated service.",
+  "83333": "$1M/yr owner earnings needs ~324 agencies at base unit economics; exceeds base demand ceiling. Not a base-case outcome.",
+  "250000": "$3M EBITDA needs ~1,000 agencies - this service is not the vehicle; only F03 book consolidation or a software pivot could get there."
+ }
+}

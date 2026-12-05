@@ -1,0 +1,436 @@
+{
+ "id": "R01",
+ "name": "Legionella water management programme service (ASHRAE 188 / CMS QSO-17-30) for central-Illinois nursing homes, CAHs and large buildings",
+ "summary": "Founder (ASSE 12080-certified) surveys facilities, writes ASHRAE 188/CDC-toolkit water management plans, and sells an annual programme-management subscription (quarterly verification visits, documentation, annual review, optional Legionella validation sampling through an ELITE lab). Cooling-tower chemical treatment is NOT in the base model: it is left to incumbent treaters or a later partner. The model treats each facility as a recurring client with a one-time plan fee.",
+ "model_notes": [
+  "A 'customer' = one facility (nursing home, CAH, assisted-living building, hotel/high-rise) on an annual water-management programme subscription; one_time_rev = the initial survey + written WMP fee.",
+  "Cooling-tower/boiler chemical treatment is excluded from base: it needs chemical supply, controllers, CWT-level skill and displaces entrenched incumbents (Nalco, ChemTreat, Chem-Aqua/Solenis, HOH). It appears only as a capital-ladder option (acquiring an independent treater's book).",
+  "Hired sellers are 0 in base because, at base economics, one rep's book (~0.6 new/month, ~$100/client-month contribution after staffed delivery) never covers a $5k/month salary; the founder is the only seller.",
+  "Founder selling FTE follows the red-team premed convention (y1 0.20, y2+ 0.30 base). This, not market size, is the binding constraint in base.",
+  "Pessimistic is genuinely non-viable (losses every year); a rational founder would kill it at the 90-day gate, so cumulative losses beyond year 1 are illustrative only.",
+  "Optimistic needs a wider territory (~150 mi incl. Indianapolis/Peoria/St Louis metro east), a founder who sells at 0.45 FTE from year 2, and reps from year 3; 250+ active clients exceeds the 100-mile CMS-certified pool (185 NHs+hospitals), so it relies on assisted living, hotels, apartments, schools and offices too.",
+  "Blind-score year-3 estimate was ~$40-45k; this base gives ~$12k (ratio ~0.27, worse than the 0.58 red-team average). Team's own year-3 base was $110k."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Time to earn ASSE 12080 (24 h training + exam, R01-S021/S022), bind insurance, build template/LAMPS workflow, and close a first WMP with a 1-6 month healthcare buying cycle (E)."
+  },
+  "founder_eff_y1": {
+   "p": 0.15,
+   "b": 0.2,
+   "o": 0.25,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Premed at ~15 h/week in term; part of those hours go to delivery and certification. Red-team convention: base <=0.25."
+  },
+  "founder_eff_y2p": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.45,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Premed cap: base <=0.30 per red-team convention. Optimistic 0.45 assumes summers/gap-year selling or a decision to go full-time after graduation."
+  },
+  "new_cust_per_seller_month": {
+   "p": 0.5,
+   "b": 1.0,
+   "o": 2.0,
+   "unit": "new recurring clients per full-time seller-month",
+   "grade": "E",
+   "source": "Facility-by-facility B2B healthcare compliance sale; ~20 qualified conversations/month for a full-time seller at a 5-10% close rate. No public close-rate data; brackets wide on purpose."
+  },
+  "max_new_cust_per_month": {
+   "p": 1.5,
+   "b": 3,
+   "o": 4,
+   "unit": "per month",
+   "grade": "E",
+   "source": "Reachable pool ~250 buyers within ~100 mi: 160 CMS nursing homes (R01-S032; ~70% chain-run), 25 hospitals incl. 11 CAHs (R01-S033), assisted living (42 in 8 core counties) and hotels/high-rises with cooling towers (R01-S034). At ~10-15%/yr realistically in play, ~2-4 new/month is the ceiling."
+  },
+  "rep_ramp_months": {
+   "p": 9,
+   "b": 6,
+   "o": 4,
+   "unit": "months",
+   "grade": "E",
+   "source": "Technical compliance sale; rep must learn ASHRAE 188/CMS F880 and earn ASSE 12080."
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.6,
+   "o": 0.7,
+   "unit": "fraction of full-time seller",
+   "grade": "E",
+   "source": "Hired rep without founder's chemistry background."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 175,
+   "b": 275,
+   "o": 400,
+   "unit": "$/client/month",
+   "grade": "E",
+   "source": "Programme management (quarterly site verification, logs/dashboard, annual WMP review, survey readiness, staff training) ~$150-250/mo plus optional quarterly validation sampling resold at ~$250-336/sample (federal benchmark $336/sample incl. collection, R01-S015; lab cost $130, R01-S020). CMS does not require cultures (R01-S001), so many nursing homes will decline testing: base assumes ~half buy sampling."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 1200,
+   "b": 2000,
+   "o": 3500,
+   "unit": "$/new client",
+   "grade": "E/A-anchored",
+   "source": "Initial survey + flow diagrams + written WMP. Federal comps: $2,980 (large Chicago federal building, R01-S013), $7,906-$25,000 (R01-S018). A 60-150 bed nursing home is simpler and more price-sensitive."
+  },
+  "monthly_churn": {
+   "p": 0.03,
+   "b": 0.015,
+   "o": 0.008,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "Annual service agreements; compliance services are sticky but nursing homes are cost-cutters and the CMS hook is weak (plan must exist; content not cited, R01-S001). Ownership change only 6 of 663 IL homes in 12 months (R01-S032), so churn is mostly cancellation/insourcing/chain consolidation."
+  },
+  "price_growth_per_year": {
+   "p": 0.02,
+   "b": 0.03,
+   "o": 0.04,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "CPI-style escalator in annual agreements."
+  },
+  "variable_cost_pct": {
+   "p": 0.38,
+   "b": 0.3,
+   "o": 0.22,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Lab fees ($130/sample, R01-S020) and overnight shipping on the sampling share, mileage on rural routes ($0.70/mi E), per-site software (LAMPS licence price U, R01-S023), payment fees."
+  },
+  "cac_per_new_cust": {
+   "p": 600,
+   "b": 300,
+   "o": 150,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Travel for in-person visits, association expo booths (IHCA/LeadingAge Illinois, U), lists, free mini-audits that do not convert."
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Loaded cost of a junior B2B rep in central Illinois."
+  },
+  "rep_commission_pct": {
+   "p": 0.1,
+   "b": 0.1,
+   "o": 0.08,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Standard service commission."
+  },
+  "founder_delivery_capacity": {
+   "p": 8,
+   "b": 10,
+   "o": 12,
+   "unit": "active clients",
+   "grade": "E",
+   "source": "At ~0.15 FTE (~26 h/month) and ~2-3 h/client-month incl. rural driving."
+  },
+  "customers_per_delivery_staff": {
+   "p": 40,
+   "b": 60,
+   "o": 70,
+   "unit": "active clients per FTE",
+   "grade": "E",
+   "source": "Quarterly visits (~4-6 h each incl. driving and report) => ~1.5-2.5 h/client-month; ~150 productive h/month per tech."
+  },
+  "fractional_staffing": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "0/1",
+   "grade": "E",
+   "source": "Red-team convention: technicians hired fractionally/part-time as needed."
+  },
+  "founder_delivery_fte_at_capacity": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "Red-team convention: founder delivers himself at ~0.15 FTE."
+  },
+  "delivery_staff_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "E/A-anchored",
+   "source": "Field technician ~$25-30/h wage plus burden; GSA environmental-technician ceiling billing ~$47/h (R01-S038)."
+  },
+  "fixed_opex_month_y1": {
+   "p": 600,
+   "b": 400,
+   "o": 300,
+   "unit": "$/month",
+   "grade": "E/C",
+   "source": "GL ~$32/mo + E&O ~$62/mo for generic consulting (R01-S035) but Legionella work needs pollution/bacteria-inclusive cover (E: $150-400/mo); phone, web, cloud docs, calibrated meters' upkeep."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.05,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Insurance rises with revenue; later a small office/van."
+  },
+  "admin_overhead_pct": {
+   "p": 0.05,
+   "b": 0.03,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Bookkeeping, invoicing, collections."
+  },
+  "founder_market_wage_year": {
+   "p": 55000,
+   "b": 55000,
+   "o": 55000,
+   "unit": "$/yr",
+   "grade": "E/A-anchored",
+   "source": "ASSE-certified water-management field specialist; GSA env-tech ceiling ~$47/h billing implies ~$50-60k wage (R01-S038). BLS fetch blocked."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; reinvests."
+  },
+  "owner_draw_start_month": {
+   "p": 13,
+   "b": 13,
+   "o": 13,
+   "unit": "month",
+   "grade": "E",
+   "source": "n/a while draw is 0."
+  },
+  "tax_rate": {
+   "p": 0.28,
+   "b": 0.28,
+   "o": 0.28,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Brief default."
+  },
+  "ar_days": {
+   "p": 60,
+   "b": 45,
+   "o": 30,
+   "unit": "days of revenue",
+   "grade": "E",
+   "source": "Nursing homes are slow payers; annual prepay possible for optimistic."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "Service; sampling bottles negligible."
+  },
+  "ap_days": {
+   "p": 15,
+   "b": 15,
+   "o": 30,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Lab invoices net-15/30."
+  },
+  "startup_capex": {
+   "p": 1500,
+   "b": 1200,
+   "o": 900,
+   "unit": "$",
+   "grade": "C/E",
+   "source": "ASSE 12080 training $897 (promo; $1,794 list) + exam $200 (R01-S021), thermometers/chlorine colorimeter/sample bottles ~$100-300 (E)."
+  },
+  "capex_pct_revenue": {
+   "p": 0.02,
+   "b": 0.01,
+   "o": 0.01,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Meter replacement, laptop."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 4.0,
+   "unit": "x EBITDA after market wage",
+   "grade": "E",
+   "source": "Small owner-operated compliance-service books sell for low single-digit multiples; strategic buyers (Phigenics, water treaters) pay more only for sizeable recurring books. No verified comps retrieved (BizBuySell 403)."
+  },
+  "founder_ownership": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "No outside equity assumed."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 0,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 0,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 0,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 0,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: a paid rep does not pay back at base unit economics (see model_notes); optimistic adds reps once founder proves >=30 clients and <1%/mo churn."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "ASSE 12080 certification at list price, pollution/E&O insurance year 1, calibrated thermometers/chlorine colorimeter, LAMPS-style WMP software onboarding (price U), two association expo booths, mileage for ~150 in-person facility visits",
+   "mechanism": "Removes credibility objections (certificate, COI) and raises meeting count; only matters once demand is proven",
+   "incremental_annual_ebitda": 4000,
+   "classification": "not useful yet",
+   "precondition": ">=3 paid WMPs and >=2 signed annual programme agreements from the $1k test"
+  },
+  {
+   "amount": 50000,
+   "buys": "A part-time (0.5 FTE) ASSE-certified field technician for 18 months plus vehicle costs",
+   "mechanism": "Frees founder hours from delivery to selling; but selling, not delivery, is the bottleneck below ~10 clients",
+   "incremental_annual_ebitda": -5000,
+   "classification": "subsidises",
+   "precondition": ">=15 active clients and founder delivery hours >10/week"
+  },
+  {
+   "amount": 100000,
+   "buys": "One full-time sales rep for ~18 months (salary + travel)",
+   "mechanism": "Adds ~0.6 new clients/month after ramp; at ~$100/client-month staffed contribution plus ~$1,300 one-time margin, a rep's book does not cover $5k/month within 3 years",
+   "incremental_annual_ebitda": -30000,
+   "classification": "subsidises",
+   "precondition": "Founder-proven close rate >=1.5/month at full time and churn <1%/month"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of a small independent central-Illinois water-treatment book (cooling tower/boiler accounts) at an unverified ~3-5x SDE",
+   "mechanism": "Chemical-treatment accounts at ~$660-1,000/month (FAA benchmarks R01-S016/S017) with ~60% gross margin (Veralto proxy R01-S037) plus cross-sell of WMP/sampling",
+   "incremental_annual_ebitda": 100000,
+   "classification": "not useful yet",
+   "precondition": "Founder has CWT or a CWT operating partner, 2+ years running the WMP business, quality-of-earnings review, seller transition agreement"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Two independent treater books or one larger regional book",
+   "mechanism": "Route density and shared lab/sampling; roll-up of retiring AWT-member owners",
+   "incremental_annual_ebitda": 200000,
+   "classification": "not useful yet",
+   "precondition": "First acquisition integrated with <10% account loss for 12 months"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Regional water-treatment platform (several books, warehouse, toll-blended private-label chemistry)",
+   "mechanism": "Buy-and-build exit to strategic (Veralto/ChemTreat, Ecolab, Solenis, Kurita) or PE",
+   "incremental_annual_ebitda": 900000,
+   "classification": "not useful yet",
+   "precondition": "Proven integration playbook, management team, founder full-time; no evidence yet that he will leave medicine"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~8 active programme clients (founder-delivered at ~$184/client-month contribution) + ~$400/month overhead; base reaches this ~year 3.",
+  "5000": "~50 active clients with fractional technicians (~$100/client-month after staffed delivery); needs a near-full-time seller; not reached in base within 10 years.",
+  "10000": "~100 active clients - ~40-55% of the realistically convertible 100-mile pool; requires full-time founder plus a rep and low churn.",
+  "25000": "~250 clients: exceeds the 100-mile CMS-certified pool; requires wider territory, non-healthcare buildings, or adding chemical treatment accounts.",
+  "50000": "Not reachable with plan-writing/programme management alone; requires owning cooling-tower/boiler chemical-treatment accounts (likely by acquisition).",
+  "100000": "Only as a multi-book regional water-treatment roll-up.",
+  "83333": "$1M/yr owner earnings: regional water-treatment platform with ~1,000+ treatment accounts (E); not a Legionella-consulting outcome.",
+  "250000": "$3M EBITDA: multi-state treatment roll-up; no evidence this founder path leads there."
+ }
+}

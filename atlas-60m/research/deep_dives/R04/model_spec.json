@@ -1,0 +1,436 @@
+{
+ "id": "R04",
+ "name": "Organic-chemistry / MCAT small-group tutoring for UIUC premeds, scaled into a boutique tutoring agency (T27-009 re-entry)",
+ "summary": "Founder sells semester packages of small-group and 1:1 organic chemistry (CHEM 232/332/236) tutoring to UIUC premeds, then adds hired high-scoring student tutors and student ambassadors; MCAT tutoring only once he (or hired tutors) holds a verifiable 515+ score. Fast, cheap to validate and a good fit for his chemistry background, but highly seasonal, churns every semester, faces free campus tutoring and free Kaplan access for UIUC students, and its hours compete directly with his own premed GPA. Base case is a part-time job-plus, not a capital engine.",
+ "model_notes": [
+  "Customer = one paying student-client. Recurring revenue = average monthly spend while the student is active (semester package billed monthly or prepaid); monthly churn of 0.30 represents clients stopping after their exam/final or at the semester end (mean life ~3.3 months).",
+  "The model has no seasonality, so new-customer rates are 12-month averages (term-time rate x ~0.7); real cash flow is lumpy: Sept-Dec and Feb-Apr strong, mid-May to mid-Aug near zero except MCAT and summer CHEM 232 (~87 students).",
+  "'Hired sellers' are part-time student campus ambassadors (~10 h/wk at Illinois minimum wage), not salaried reps. 'Delivery staff' are hourly high-scoring student tutors employed W-2 (fractional_staffing=1).",
+  "Founder tutors ~6 h/wk himself (founder_delivery_fte_at_capacity=0.15) up to founder_delivery_capacity; founder_eff capped at 0.25 (Y1) / 0.30 (Y2+) per red-team convention while premed.",
+  "Years 4-10 assume the founder keeps ~0.3 FTE; if he enters medical school (~age 22-23) this is unrealistic - the business would have to be run by a hired lead tutor (not modelled) or wound down. Treat Y10 as an upper-bound 'if he stays involved' figure.",
+  "Online/national expansion is represented only in the optimistic demand ceiling; national paid acquisition (Education CPL ~$77, R04-S021) against Blueprint/Princeton Review/Kaplan makes CAC much higher, which the base case does not assume.",
+  "EBITDA after market wage charges 0.25-0.45 FTE of founder time at $50k/yr; the base case shows that most SDE is the founder's own wage."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 3,
+   "b": 1,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "Spring 2027 term starts mid-Jan; base assumes he already holds an A/A- in CHEM 232 (or 236) to show. Pessimistic: credential must first be earned/shown (or MCAT taken) so first sale slips ~3 months."
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.25,
+   "o": 0.25,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Red-team cap: <=0.25 while premed. ~10 h/wk of outreach (class GroupMe/Discord, RSO talks, flyers, follow-ups) within a 15 h/wk budget; pessimistic lower because exams crowd it out."
+  },
+  "founder_eff_y2p": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.3,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Red-team cap: <=0.30 while premed/med student. If he enters medical school (~age 22) even 0.30 is generous; see model_notes."
+  },
+  "new_cust_per_seller_month": {
+   "p": 8,
+   "b": 16,
+   "o": 28,
+   "unit": "new paying students per FTE-month (12-month average)",
+   "grade": "E",
+   "source": "Term-time rate x ~0.7 to average in summer/winter gaps (UIUC terms ~8.5 of 12 months). Base 16 => founder signs ~4/month (~48/yr) in Y1. Anchored on ~1,620 CHEM 232 students/yr with 28-45% C+/below/W (R04-S013) but heavy free-tutoring competition (R04-S011,S017,S018)."
+  },
+  "max_new_cust_per_month": {
+   "p": 6,
+   "b": 12,
+   "o": 30,
+   "unit": "new students per month",
+   "grade": "E",
+   "source": "UIUC paid-demand estimate: ~2,300 organic-chem enrolments/yr (232+332+236) plus ~3,000+ other premed-course students and a few hundred MCAT takers; assume ~470 paid-tutoring buyers/yr campus-wide (E) => ~39/month; a boutique capturing ~30% => 12/month. Optimistic 30 adds online national MCAT/orgo clients (requires his own verified 515+ MCAT)."
+  },
+  "rep_ramp_months": {
+   "p": 3,
+   "b": 2,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "Student campus ambassadors need one cycle of exams to produce. Pessimistic: none hired because demand, not selling time, binds."
+  },
+  "rep_productivity": {
+   "p": 0.15,
+   "b": 0.25,
+   "o": 0.35,
+   "unit": "fraction of full-time seller",
+   "grade": "E",
+   "source": "Part-time (~10 h/wk) student ambassadors; rep = ambassador, not a salaried salesperson"
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "none"
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 1,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "1 ambassador"
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 2,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "2 ambassadors"
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 130,
+   "b": 185,
+   "o": 260,
+   "unit": "$/active student/month",
+   "grade": "E",
+   "source": "Blend of small-group orgo (3-4 students, ~$25/student-hour, ~$110-160/mo), 1:1 orgo ($50-60/h x ~4 h = $200-240/mo) and occasional MCAT 1:1 ($75-100/h, far below Blueprint $185-250/h R04-S029 and Princeton Review $183-329/h R04-S002). Local orgo market rates UNVERIFIED (Wyzant blocked, R04-S034)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 25,
+   "o": 50,
+   "unit": "$/new student",
+   "grade": "E",
+   "source": "Optional pre-exam review session/intake fee"
+  },
+  "monthly_churn": {
+   "p": 0.4,
+   "b": 0.3,
+   "o": 0.22,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "A course client lasts one semester (~3-4 months) and most stop at the exam/final; summer gap kills nearly all. 0.30 => mean life 3.3 months. Optimistic: CHEM 232->332->MCAT continuity."
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.03,
+   "o": 0.05,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Inflation-ish; AI substitutes cap pricing power (Chegg revenue -70% 2021-TTM, R04-S030)"
+  },
+  "variable_cost_pct": {
+   "p": 0.07,
+   "b": 0.05,
+   "o": 0.04,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Card processing ~3%, materials/printing, Zoom/whiteboard per-seat, room bookings"
+  },
+  "cac_per_new_cust": {
+   "p": 80,
+   "b": 35,
+   "o": 40,
+   "unit": "$/new student",
+   "grade": "E",
+   "source": "Flyers, Instagram/TikTok boosts, $20-30 referral credits; online national clients would cost far more (LocaliQ Education CPL $77.48 R04-S021, lead-to-client ~25-35% E => $220-310/client) - pessimistic and optimistic (online national) blend in paid search."
+  },
+  "rep_cost_month": {
+   "p": 800,
+   "b": 650,
+   "o": 600,
+   "unit": "$/month",
+   "grade": "A/E",
+   "source": "Ambassador ~10 h/wk x ~4.3 wk x $15/h Illinois minimum wage (R04-S020) + ~10% payroll taxes"
+  },
+  "rep_commission_pct": {
+   "p": 0.0,
+   "b": 0.0,
+   "o": 0.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Ambassador referral bonuses are in CAC"
+  },
+  "founder_delivery_capacity": {
+   "p": 8,
+   "b": 12,
+   "o": 18,
+   "unit": "active students",
+   "grade": "E",
+   "source": "~6 h/wk of his own teaching (0.15 FTE); groups of 2-3 average"
+  },
+  "customers_per_delivery_staff": {
+   "p": 28,
+   "b": 40,
+   "o": 35,
+   "unit": "active students per tutor FTE",
+   "grade": "E",
+   "source": "Tutor FTE ~120 contact h/month; a student uses ~4.3 h/month 1:1 or shares a group session (avg 2-3 per session). Optimistic is lower (35) because its higher price reflects more 1:1 MCAT hours."
+  },
+  "fractional_staffing": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "0/1",
+   "grade": "E",
+   "source": "Red-team convention: tutors hired by the hour"
+  },
+  "founder_delivery_fte_at_capacity": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "Red-team convention: ~6 h/wk if he tutors himself"
+  },
+  "delivery_staff_cost_month": {
+   "p": 4700,
+   "b": 3575,
+   "o": 3300,
+   "unit": "$/tutor FTE-month",
+   "grade": "E",
+   "source": "High-scorer student tutors paid $22-30/h (E; local tutor wage data blocked) x 125-140 paid h incl. prep x 1.08-1.12 employer taxes; W-2 employment assumed to avoid misclassification (R04-S032)"
+  },
+  "fixed_opex_month_y1": {
+   "p": 250,
+   "b": 150,
+   "o": 100,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Scheduling/billing app, Google Workspace, Zoom, website/domain, general/professional liability insurance (quote not obtained, U)"
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Payroll service once tutors are employees (~$50-100/mo, U), more software; same across scenarios"
+  },
+  "admin_overhead_pct": {
+   "p": 0.06,
+   "b": 0.04,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Bookkeeping, payroll admin, refunds"
+  },
+  "founder_market_wage_year": {
+   "p": 60000,
+   "b": 50000,
+   "o": 45000,
+   "unit": "$/yr",
+   "grade": "E",
+   "source": "Cost of a full-time manager/lead tutor for a small tutoring company (BLS tutor wage data not retrievable this session, R04-S034)"
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 500,
+   "o": 1000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student spending money; profits otherwise retained"
+  },
+  "owner_draw_start_month": {
+   "p": 13,
+   "b": 7,
+   "o": 7,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.3,
+   "b": 0.28,
+   "o": 0.25,
+   "unit": "fraction",
+   "grade": "A/E",
+   "source": "SE tax 15.3% on 92.35% of net (R04-S031) + federal 10-12% + Illinois 4.95% flat (E)"
+  },
+  "ar_days": {
+   "p": 5,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "Packages prepaid before sessions"
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "service"
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "tutors paid biweekly ~ same month"
+  },
+  "startup_capex": {
+   "p": 300,
+   "b": 150,
+   "o": 100,
+   "unit": "$",
+   "grade": "E",
+   "source": "Flyers, domain, whiteboard/markers, practice books"
+  },
+  "capex_pct_revenue": {
+   "p": 0.0,
+   "b": 0.0,
+   "o": 0.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "none"
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief"
+  },
+  "ev_multiple": {
+   "p": 0.0,
+   "b": 1.0,
+   "o": 2.5,
+   "unit": "x EBITDA after market wage",
+   "grade": "E",
+   "source": "Founder- and campus-dependent tutoring outfits rarely sell; small online tutoring brands with transferable tutor pool might fetch 1.5-3x SDE (comps not verified this session)"
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "no outside capital needed"
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Tutor recruiting/training stipends, a semester of paid social/search tests, recorded orgo review library",
+   "mechanism": "More tutor capacity and more leads at UIUC",
+   "incremental_annual_ebitda": 3000,
+   "classification": "subsidises",
+   "precondition": "Only after 2 semesters with >=40 paying students/semester, tutor utilisation >70% and a waitlist; otherwise demand, not capacity, binds"
+  },
+  {
+   "amount": 50000,
+   "buys": "Expansion to 2-3 more Big Ten campuses with hired campus leads (UIC, Purdue, Michigan State etc.) or a national online MCAT funnel",
+   "mechanism": "Replicate the campus playbook; paid search for MCAT",
+   "incremental_annual_ebitda": 10000,
+   "classification": "not useful yet",
+   "precondition": "Proven CAC < $60 and LTV > $500 at UIUC for 3 semesters; a campus lead who can run it without him"
+  },
+  {
+   "amount": 100000,
+   "buys": "Online MCAT tutoring brand (paid acquisition, 515+ tutor bench, content)",
+   "mechanism": "Paid CAC vs Blueprint/Princeton Review/Kaplan",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Founder or tutors with verified 515+/520+ scores and documented score gains; unit economics positive on <$5k test spend"
+  },
+  {
+   "amount": 500000,
+   "buys": "Nothing productive",
+   "mechanism": "Capital does not convert into tutoring demand; would subsidise losses",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "n/a"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Nothing productive",
+   "mechanism": "see above",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "n/a"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Nothing productive (incumbents with this capital lose money: Nerdy operating margin -30% FY2025)",
+   "mechanism": "see above",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "n/a"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~6-8 active students (e.g., two small orgo groups) during term; achievable in the first semester if he has a visible A in CHEM 232.",
+  "5000": "~35-40 active students in term with 3-5 hourly tutors and 2 ambassadors; requires ~12 new students/month averaged across the year - at/near the UIUC demand ceiling (base).",
+  "10000": "~70+ active students: exceeds base UIUC ceiling; needs MCAT 1:1 at $80-100/h or a second campus/online channel.",
+  "25000": "Not reachable from UIUC alone; requires a multi-campus or national online MCAT brand with paid CAC and a full-time founder.",
+  "50000": "Not credible for this founder while premed/medical student.",
+  "100000": "Not credible.",
+  "83333": "$1M/yr owner earnings would require a national test-prep company; incumbents at that scale are loss-making (Nerdy) or shrinking (Chegg).",
+  "250000": "$3M EBITDA: not credible on this path."
+ }
+}
