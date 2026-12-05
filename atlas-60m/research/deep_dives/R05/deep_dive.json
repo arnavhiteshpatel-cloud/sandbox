@@ -1,0 +1,751 @@
+{
+ "id": "R05",
+ "name": "T05-004 Obsolete / hard-to-find industrial automation & MRO parts sourcing, PO-first (central Illinois plants)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "The team's PARK was generous. Re-checked primary evidence: (1) the spread is thin and visible. A stockless broker buys at other dealers' public prices; a Champaign surplus dealer (Artisan TG) lists used SLC 5/04 1747-L542 at $385-$605, sells to resellers and to anyone with Google, and national houses (IAC, Classic Automation, MRO Electric) offer 2-year warranties and same-day quotes. Realistic broker GM is 15-25%, not 25-50%. (2) Plants pay slowly: MRO distributor DSO is 41-69 days (SEC XBRL) and Flex-N-Gate's default is net 45, so a 19-year-old must fund parts. Under-21 card rules limit his float. (3) Per order he earns about $120-150 gross for about 3.5 hours of work including lost quotes, so roughly $35-45/hour. Base SDE is about -$0.2k in year 1, $10k in year 3 and $13k in year 10. That is below a market wage, and hiring sellers loses money at base economics. Useful as a cheap demand probe and a feeder into a stocking surplus business; not a $60M path, and worse than equipment-finance brokerage for this founder.",
+ "business_model": "Register a sole proprietorship/LLC with the Illinois Department of Revenue. Build a list of central-Illinois plants (EPA TRI and EDC lists in prospects.csv). Visit or call their maintenance supervisors and buyers with one offer: 'send me the obsolete or hard-to-find part numbers your usual distributor can't get; I'll quote within 24 hours with a tested unit and a 1-2 year warranty.' For each RFQ, search 3-6 surplus/refurb dealers (Artisan Technology Group in Champaign, Industrial Automation Co, Classic Automation, MRO Electric, Radwell/PLCCenter) and pick the best tested unit with a warranty. Quote 15-30% above landed cost. Win the PO, then pay the dealer by card or prepay and have it drop-shipped. Pass through the dealer's warranty, invoice through the plant's portal or by email (net 30-60), and collect. Never buy from unknown marketplace sellers (counterfeit risk). Never claim to be an authorized distributor. Keep no inventory.",
+ "icps": [
+  {
+   "name": "Independent or mid-size plant with legacy automation (20-250 employees)",
+   "firmographics": "NAICS 311/326/332/333/336 plants in Champaign, Vermilion, Macon, Douglas, Coles, McLean counties; e.g. Clifford-Jacobs Forging, Wirco, Advanced Filtration Systems, Danville Metal Stamping, Carstin Brands, C.H.I. Overhead Doors, Anamet Electrical, Justrite; 1 maintenance supervisor + 1 buyer, no integrated-supply contract",
+   "pain": "An obsolete SLC-500/PLC-5/older drive fails; line down; OEM has discontinued the part; the buyer has no time to search 6 surplus sites",
+   "budget_evidence": "Unplanned-downtime parts are bought on PO or p-card in the $150-$4,000 range (dealer price points R05-S011, R05-S015); local manufacturing is ~588 establishments / ~32.8k employees in 8 counties (R05-S001)",
+   "source_ids": [
+    "R05-S001",
+    "R05-S011",
+    "R05-S015",
+    "R05-S023"
+   ]
+  },
+  {
+   "name": "Food/ag processing plant of a large corporate (secondary)",
+   "firmographics": "ADM, Primient, Kraft Heinz Champaign, Mars Petcare Mattoon, Tillamook Decatur, Viscofan Danville; 100-4,000 employees; Coupa/Ariba procurement",
+   "pain": "Large legacy installed base; MRO normally through Grainger/Applied/Motion or integrated supply; one-offs for obsolete parts still occur",
+   "budget_evidence": "ADM Decatur 4,000 employees; Primient 600 (R05-S021); onboarding via Coupa requires an internal ADM requester, W-9 and ACH (R05-S019)",
+   "source_ids": [
+    "R05-S019",
+    "R05-S021",
+    "R05-S023"
+   ]
+  },
+  {
+   "name": "Machine builders / integrators / repair shops (reseller channel)",
+   "firmographics": "Small panel shops and integrators in Peoria/Decatur/Champaign that service plant equipment",
+   "pain": "Need a fast hunter for discontinued parts during retrofits",
+   "budget_evidence": "U - no public evidence retrieved",
+   "source_ids": []
+  }
+ ],
+ "offer": "'Obsolete-parts hunting desk': 24-hour quote on any discontinued automation/MRO part number; tested units only from named, warrantied dealers; 1-2 year warranty passed through; no minimums; net 30 for approved plants; he handles the search, the vendor vetting and the return if the part is dead on arrival.",
+ "pricing": {
+  "our_price": "Landed dealer cost + 15-30% (target ~20% realized gross margin after card fees, freight and returns); no fee on unfilled RFQs",
+  "rationale": "Must stay at or below what the buyer would find with 10 minutes of Google, since the same dealers sell directly. The broker's margin pays for search time, vetting and one point of contact, not for scarcity.",
+  "competitor_prices": [
+   {
+    "competitor": "Artisan Technology Group (Champaign)",
+    "price": "Allen-Bradley 1747-L542 used $385/$385/$395/$605; 1746-NI8 used $325-$345; 1756-ENBT/A used $550; 1756-L61S used $595; 1756-IB16I/D used $145",
+    "source_id": "R05-S011",
+    "grade": "C"
+   },
+   {
+    "competitor": "Industrial Automation Co",
+    "price": "Mitsubishi MR-J2S-200A $1,258; Siemens 6AV2124-0MC01-0AX0 $4,174; Spectrum 1746SC-NI8U $1,767",
+    "source_id": "R05-S015",
+    "grade": "C"
+   },
+   {
+    "competitor": "Radwell / PLCCenter",
+    "price": "U - pages returned 403; plccenter.com redirects to radwell.com",
+    "source_id": "R05-S017",
+    "grade": "U"
+   },
+   {
+    "competitor": "Grainger (benchmark GM)",
+    "price": "High-Touch GM 41.7%, Endless Assortment (Zoro) GM 29.9% FY2025",
+    "source_id": "R05-S032",
+    "grade": "A"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Champaign, Vermilion, Macon, McLean, Piatt, Douglas, Coles, Sangamon counties",
+    "metric": "Manufacturing (NAICS 31-33) establishments, 2023",
+    "value": 588,
+    "source_id": "R05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Same 8 counties",
+    "metric": "Manufacturing employment, 2023",
+    "value": "~32,800",
+    "source_id": "R05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Same 8 counties",
+    "metric": "Manufacturing establishments with 20+ employees (derived)",
+    "value": "~195",
+    "source_id": "R05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County",
+    "metric": "Mfg establishments / employment",
+    "value": "125 / 6,716",
+    "source_id": "R05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Macon County (Decatur)",
+    "metric": "Mfg establishments / employment",
+    "value": "87 / 6,680",
+    "source_id": "R05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Extended ring (Peoria, Tazewell, Kankakee, Woodford, Moultrie, etc.; 60-120 min)",
+    "metric": "Mfg establishments",
+    "value": 582,
+    "source_id": "R05-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Mfg establishments / employment",
+    "value": "12,465 / 544,438",
+    "source_id": "R05-S003",
+    "grade": "A"
+   },
+   {
+    "geo": "10 central-IL counties",
+    "metric": "Active EPA TRI reporting facilities (2022-2024), mostly plants",
+    "value": 81,
+    "source_id": "R05-S023",
+    "grade": "A"
+   }
+  ],
+  "notes": "Reachable market for a part-time broker is perhaps 150-300 plants with automation and no integrated-supply lock-in (E). Even if every one of 200 plants spent $5k/yr through him at 20% GM, that is $200k gross profit: the local ceiling is small. Scaling means national phone/SEO selling, where Radwell, IAC and others already own the part-number search results. api.census.gov now needs a key (302), so the CBP flat file was used."
+ },
+ "competitors": [
+  {
+   "name": "Radwell International (incl. PLCCenter)",
+   "pricing": "U (site blocks automated reads)",
+   "positioning": "Largest US surplus/repair house; plccenter.com 301-redirects to radwell.com, i.e. consolidated",
+   "weakness": "Pricing not transparent to us; large-company service; U",
+   "source_id": "R05-S017"
+  },
+  {
+   "name": "Industrial Automation Co (IAC)",
+   "pricing": "Published online prices; e.g. $1,258 servo amp, $4,174 HMI",
+   "positioning": "2-year warranty on most products, same-day quote, same-day shipping, 65,000+ customers",
+   "weakness": "Remote; can't walk the plant floor",
+   "source_id": "R05-S015"
+  },
+  {
+   "name": "Classic Automation",
+   "pricing": "'Transparent pricing available online'",
+   "positioning": "Surplus & repair; ~1M parts in stock; 2-year warranty; 2-4 week repair",
+   "weakness": "Remote",
+   "source_id": "R05-S014"
+  },
+  {
+   "name": "MRO Electric and Supply (with DO Supply / PDF Supply)",
+   "pricing": "Email quote in minutes, free shipping",
+   "positioning": "2-year warranty, same-day ship; Raleigh NC",
+   "weakness": "Remote",
+   "source_id": "R05-S016"
+  },
+  {
+   "name": "Artisan Technology Group (Champaign, IL)",
+   "pricing": "Used AB modules $145-$605 listed",
+   "positioning": "Local surplus dealer; sells to resellers AND end users; 1-year warranty, 30-day returns; PLC repair",
+   "weakness": "None relevant: it is 10 minutes from the founder and already local to his customers - it is both his best supplier and his most direct competitor",
+   "source_id": "R05-S010"
+  },
+  {
+   "name": "EU Automation",
+   "pricing": "U (403; eu-automation.com now redirects to an unrelated German site)",
+   "positioning": "Obsolete-parts specialist (team claim, not re-verified)",
+   "weakness": "U",
+   "source_id": "R05-S018"
+  },
+  {
+   "name": "Grainger / MSC / Fastenal / Applied / Motion",
+   "pricing": "GM 30-45% (A)",
+   "positioning": "Incumbent MRO suppliers with branches, VMI, integrated supply and credit terms; mostly current-catalog items",
+   "weakness": "Don't chase obsolete one-offs (team claim, E) - this is the gap the broker would fill",
+   "source_id": "R05-S004"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "In-person plant visits (maintenance office / purchasing) within 60 min",
+    "why": "Only edge a local 19-year-old has over national houses is a face and a 24-hour promise",
+    "cost_per_month": 120,
+    "expected_conversion": "~1 in 8 plants visited sends an RFQ within 60 days (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Cold calls to maintenance supervisors / buyers",
+    "why": "Cheap, scalable within 15 h/week",
+    "cost_per_month": 20,
+    "expected_conversion": "~10% connect, ~30% of connects send a test RFQ (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referrals from Artisan-type dealers (overflow / out-of-stock)",
+    "why": "Dealers sometimes can't fill; partnership possible",
+    "cost_per_month": 0,
+    "expected_conversion": "U",
+    "grade": "U"
+   },
+   {
+    "channel": "Part-number SEO / Google Ads",
+    "why": "How Radwell/IAC acquire",
+    "cost_per_month": 0,
+    "expected_conversion": "Not viable without inventory and a catalog; saturated",
+    "grade": "E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 40,
+   "reply_or_connect_rate": "10%",
+   "meeting_rate": "30% of connects send an RFQ",
+   "close_rate": "25-30% of RFQs won; ~40% of RFQ senders become repeat accounts",
+   "cycle_days": "RFQ->PO 2-14 days; first RFQ to vendor setup 30-90 days",
+   "grade": "E",
+   "notes": "No public conversion data exists for this niche; all values are estimates to be measured in the $1k test."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Illinois business registration (REG-1) for sales/use tax; collect tax or accept resale/manufacturing exemption certificates",
+   "authority_or_statute": "Illinois Department of Revenue",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R05-S031"
+  },
+  {
+   "requirement": "Entity (LLC) optional at start; sole proprietorship acceptable for validation",
+   "authority_or_statute": "Illinois Secretary of State (fee not re-verified)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 150,
+   "source_id": null
+  },
+  {
+   "requirement": "General/product liability insurance; certificate naming plant as additional insured on request",
+   "authority_or_statute": "Plant purchase terms (e.g. Flex-N-Gate T&Cs s.22)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 540,
+   "source_id": "R05-S026"
+  },
+  {
+   "requirement": "Vendor onboarding: W-9, ACH form, supplier portal (Coupa/Ariba), code of conduct, sanctions clause",
+   "authority_or_statute": "Plant procurement (ADM Coupa; Flex-N-Gate supplier resources)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R05-S019"
+  },
+  {
+   "requirement": "Honest condition and authorization claims (no 'authorized distributor', no OEM-warranty claims on surplus); trademark use only to identify genuine goods",
+   "authority_or_statute": "Lanham Act / FTC Act s.5 (general); dealers' own disclaimers",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R05-S015"
+  },
+  {
+   "requirement": "Counterfeit-avoidance: buy only from established dealers with warranties; never from anonymous marketplace sellers",
+   "authority_or_statute": "Commercial warranty liability under seller T&Cs (FNG s.10)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "R05-S029"
+  },
+  {
+   "requirement": "Business credit card to float supplier payments",
+   "authority_or_statute": "12 CFR 1026.51(b) (under-21 ability-to-pay rule for consumer cards)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 0,
+   "source_id": "R05-S030"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Receive RFQ (email/phone/visit), confirm exact part number, series/revision, firmware, condition acceptable",
+    "who": "Founder",
+    "hours_per_unit": 0.25,
+    "tools": "Email, phone"
+   },
+   {
+    "step": "Search 3-6 dealers; check condition, warranty, stock, lead time",
+    "who": "Founder",
+    "hours_per_unit": 0.6,
+    "tools": "Dealer sites, phone"
+   },
+   {
+    "step": "Quote the plant (price, condition, warranty, ship date)",
+    "who": "Founder",
+    "hours_per_unit": 0.2,
+    "tools": "Quote template"
+   },
+   {
+    "step": "Follow up; ~70-75% of quotes are lost (the cost of lost quotes is ~1.8 h per won order)",
+    "who": "Founder",
+    "hours_per_unit": 1.8,
+    "tools": "CRM sheet"
+   },
+   {
+    "step": "Receive PO; buy from dealer by card/prepay; drop-ship to plant",
+    "who": "Founder",
+    "hours_per_unit": 0.3,
+    "tools": "Card"
+   },
+   {
+    "step": "Track delivery, handle DOA/return via dealer warranty",
+    "who": "Founder",
+    "hours_per_unit": 0.15,
+    "tools": "Email"
+   },
+   {
+    "step": "Invoice in plant portal; collect net 30-60; reconcile",
+    "who": "Founder",
+    "hours_per_unit": 0.25,
+    "tools": "QuickBooks, Coupa/Ariba supplier portals"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "Spreadsheet CRM + Gmail",
+    "price": "$0",
+    "purpose": "Prospects, RFQ log, win/loss"
+   },
+   {
+    "tool": "Accounting software (QuickBooks-type)",
+    "price": "~$20-40/mo (E, not verified)",
+    "purpose": "Invoices, AR aging"
+   },
+   {
+    "tool": "Business phone number (VoIP)",
+    "price": "~$10-20/mo (E)",
+    "purpose": "Separate line"
+   },
+   {
+    "tool": "General liability incl. products",
+    "price": "~$45/mo median (C)",
+    "purpose": "COIs for plants"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "~$800 average won order (E; range $150-$4,000)",
+  "variable_cost_per_unit": "~$656 (part at dealer price + card fee + absorbed freight + returns reserve)",
+  "gross_margin_pct": "~18% base (12-25%)",
+  "cac": "~$150 cash + founder time per new active account (E)",
+  "ltv": "~$2,600 gross profit per account (base $117/month / 4.5% monthly churn)",
+  "payback_months": "~1.3 on cash CAC; founder time is the real cost (~3.5 h per won order => ~$35-45 per hour)",
+  "grade": "E",
+  "notes": "The base has no hired sellers because they lose money at $117 GP/account/month. Working capital: at $10k/month revenue and DSO 50 with 20-day card float, ~$5-6k is tied up. The model's base minimum cash is about -$4k, so the $1,000 budget is not enough beyond the first few POs."
+ },
+ "answers_28": {
+  "q01": "Sourcing of discontinued or hard-to-find automation and MRO parts (PLC modules, drives, HMIs, sensors, pneumatics) for plants. He sells search, vetting and a single point of contact. The parts are drop-shipped from surplus or refurb dealers, with their 1-2 year warranty passed through.",
+  "q02": "Plant maintenance departments, through purchasing (PO or p-card). Targets are mid-size independent plants in central Illinois. Large corporates (ADM, Caterpillar) are reachable only through internal requesters and procurement portals.",
+  "q03": "A line is down and the OEM no longer sells the part. Downtime costs far more than the part. The buyer lacks the time or knowledge to search several surplus sites.",
+  "q04": "It saves the buyer search time and lowers the risk of a dead-on-arrival or counterfeit part. It does nothing about scarcity, because the stock sits with dealers who also sell directly.",
+  "q05": "Per transaction. A good account might send RFQs weekly, but most plants have an obsolete-part emergency only a few times a month or less (E).",
+  "q06": "Radwell/PLCCenter (consolidated), Industrial Automation Co, Classic Automation, MRO Electric/DO Supply/PDF Supply, EU Automation, and Artisan Technology Group in Champaign. Also Grainger, MSC, Fastenal, Applied and Motion for current-catalog MRO, and eBay.",
+  "q07": "SEO on millions of part-number pages, same-day quotes, 2-year warranties, large inventory (IAC, Classic, MRO Electric pages), and repair services. Field reps and vending/VMI for the broadline distributors.",
+  "q08": "Used Allen-Bradley SLC/ControlLogix modules list at $145-$605 at Artisan. Servo amplifiers and HMIs list at $1,258-$4,174 at IAC (C). Radwell prices could not be retrieved (U). Broadline MRO gross margins are 30-45% (A).",
+  "q09": "Estimated broker gross margin is about 18% (12-25%) after card fees, freight and returns (E). Net margin after founder time is about zero: SDE is about $10k on about $98k revenue in year 3 base. For context, public distributors earn 8-20% operating margin with full stock and branches (A).",
+  "q10": "An RFQ turns into a PO in 2-14 days. The first RFQ from a new plant takes 1-3 months, including vendor setup.",
+  "q11": "Illinois Department of Revenue registration, an optional LLC, and general/product liability insurance (median about $540/yr). Plants may require certificates of insurance naming them as additional insured. No licence is needed and nothing is age-restricted. Card credit is limited for under-21s.",
+  "q12": "High. A 19-year-old premed student with no industrial background must convince maintenance supervisors that he can identify the right series and revision and vet parts. National houses offer 2-year warranties and in-house testing that he cannot match.",
+  "q13": "$1,000 to start. About $4-6k of working capital is needed once he has around 8-10 active accounts, because of net 45-60 AR (model minimum cash about -$4k).",
+  "q14": "As a stockless broker, more capital does not scale profit. Scaling means becoming a stocking surplus/repair house: $100k-$500k+ of inventory plus test benches and technicians.",
+  "q15": "Whether plants will send RFQs to him at all, his win rate against dealers' public prices, his realized gross margin, hours per won order and actual DSO. These are measured from real POs.",
+  "q16": "Fewer than 8 RFQs from 60 plant contacts, fewer than 2 won POs in 90 days, realized gross margin under 12%, more than 5 hours per won order, or plants buying direct from the dealers he quoted.",
+  "q17": "About 15 h/week in term: about 7 h selling, about 4-6 h quoting and fulfilment, and 1-2 h admin. Delivery is capped at about 0.15 FTE, roughly 10 accounts.",
+  "q18": "Partly. A purchasing/quote coordinator can do the search and quote work. At base economics ($117 gross profit per account per month) a coordinator costing about $4.5k/month needs about 40+ accounts just to break even.",
+  "q19": "Partial. Accounts repeat, but each order is won separately against alternatives. There are no contracts.",
+  "q20": "Nothing does. The supply is public and the buyer can Google the same dealers. The only defence is service speed and relationships.",
+  "q21": "Counterfeit, mislabeled or dead-on-arrival parts; a wrong series or firmware revision; dealer warranty disputes; plant payment delays and setoffs; card limits; returns he has to absorb.",
+  "q22": "Founder hours (about 3.5 h per won order at roughly $35-45/hour gross) and a reachable local market of a few hundred plants.",
+  "q23": "Inventory, which turns the business into a surplus dealer whose real margin comes from buying stock cheaply at liquidations. That is a different, capital- and skill-intensive business, and the $1k test does not prove it.",
+  "q24": "Mixed. Plants repair rather than replace in downturns, which raises obsolete-parts demand. But plant closures, tighter payment terms and price-shopping hurt a thin-margin broker (E). Grainger's 10-K notes slowdowns cause customers to idle facilities and pressure terms (A).",
+  "q25": "Plants go direct to the dealer after the first quote. Win rates stay low against established houses. A counterfeit or DOA part ruins his reputation. Working capital gets squeezed. He drifts back to premed coursework.",
+  "q26": "Essentially none as a stockless broker; it is a job. A stocking surplus/repair shop with inventory and a customer list might sell for 2-4x SDE (E, no comps retrieved).",
+  "q27": "Industrial B2B selling, plant procurement processes, AR management, automation-hardware literacy, and supplier vetting. These are moderately transferable.",
+  "q28": "No, not meaningfully. Base cumulative retained cash is about $63k over 10 years. It could identify demand for a stocking or repair business or for equipment-finance referrals."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Fastenal gross margin FY2025",
+   "team_value": "45.0%",
+   "verified_value": "45.0%; operating margin 20.2%",
+   "changed": false,
+   "source_id": "R05-S007",
+   "grade": "A"
+  },
+  {
+   "claim": "Grainger High-Touch / Endless Assortment GM",
+   "team_value": "41.7% / 29.9%",
+   "verified_value": "41.7% / 29.9% (10-K FY2025); total 39.1%, OpM 13.9%",
+   "changed": false,
+   "source_id": "R05-S032",
+   "grade": "A"
+  },
+  {
+   "claim": "MSC gross margin",
+   "team_value": "~40.8% (B, FY2025)",
+   "verified_value": "40.9% FY2026, 40.8% FY2025; OpM 8.0%",
+   "changed": true,
+   "source_id": "R05-S005",
+   "grade": "A"
+  },
+  {
+   "claim": "Broker gross margin",
+   "team_value": "25-50% (E)",
+   "verified_value": "~12-25%, base 18% (E anchored on public dealer prices, 2-year dealer warranties and Grainger EA 29.9% for a low-touch online model with its own supply)",
+   "changed": true,
+   "source_id": "R05-S011",
+   "grade": "E"
+  },
+  {
+   "claim": "Customer payment terms",
+   "team_value": "net-30 (credit risk)",
+   "verified_value": "MRO distributor DSO 41-69 days; Flex-N-Gate default net 45 after receipt",
+   "changed": true,
+   "source_id": "R05-S027",
+   "grade": "A"
+  },
+  {
+   "claim": "Card float 30-55 days funds parts",
+   "team_value": "assumed available",
+   "verified_value": "Under-21 consumer card issuance needs independent income or cosigner (Reg Z 1026.51); dealer terms only with approved credit",
+   "changed": true,
+   "source_id": "R05-S030",
+   "grade": "A"
+  },
+  {
+   "claim": "Owner income y3 base",
+   "team_value": "$50k",
+   "verified_value": "~$10k SDE (model base); EBITDA after market wage negative",
+   "changed": true,
+   "source_id": "R05-S033",
+   "grade": "E"
+  },
+  {
+   "claim": "Startup capital",
+   "team_value": "$1,000",
+   "verified_value": "$1,000 to start; ~$4-6k working capital by ~10 accounts",
+   "changed": true,
+   "source_id": "R05-S004",
+   "grade": "E"
+  },
+  {
+   "claim": "Competitors include PLCCenter as independent",
+   "team_value": "PLCCenter listed separately",
+   "verified_value": "plccenter.com redirects (301) to radwell.com",
+   "changed": true,
+   "source_id": "R05-S017",
+   "grade": "C"
+  },
+  {
+   "claim": "Local market size",
+   "team_value": "not quantified",
+   "verified_value": "588 mfg establishments / ~32.8k employees in 8 counties; ~195 with 20+ employees",
+   "changed": true,
+   "source_id": "R05-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "Local supply",
+   "team_value": "not identified",
+   "verified_value": "Artisan Technology Group (Champaign) explicitly supplies resellers and also sells direct",
+   "changed": true,
+   "source_id": "R05-S010",
+   "grade": "C"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "Illinois Department of Revenue registration (sole proprietorship)",
+    "usd": 0,
+    "why": "Must collect tax or take exemption certificates"
+   },
+   {
+    "item": "Mileage for ~25 plant visits within 60 min",
+    "usd": 200,
+    "why": "In-person is his only edge"
+   },
+   {
+    "item": "Simple printed line card / business cards",
+    "usd": 40,
+    "why": "Leave-behind at maintenance offices"
+   },
+   {
+    "item": "VoIP number (3 months)",
+    "usd": 45,
+    "why": "Separate business line"
+   },
+   {
+    "item": "General liability with products (only when a plant requires a certificate of insurance)",
+    "usd": 150,
+    "why": "Vendor setup requirement"
+   },
+   {
+    "item": "Working-capital reserve to prepay the first 1-2 dealer orders",
+    "usd": 565,
+    "why": "Plants pay net 45-60; dealers want card or prepay"
+   }
+  ],
+  "day1": [
+   "Pick 30 real obsolete part numbers (SLC-500, PLC-5, PanelView, older PowerFlex/Siemens S5/S7-300, Mitsubishi MR-J2S). Record asking price, condition and warranty at 4-6 dealers to measure price dispersion. This is a desk test of the achievable spread.",
+   "Register with IDOR; set up the RFQ log spreadsheet",
+   "Shortlist 60 plants from prospects.csv within 60 min"
+  ],
+  "week1": [
+   "Visit 8-10 plants (maintenance office or purchasing), cold-call 30, ask for their 'can't find' list",
+   "Read each plant's supplier onboarding requirements (W-9, ACH, COI)",
+   "Ask Artisan Technology Group's reseller desk about dealer terms through its published wantlist channel only if a live RFQ exists. Do not request quotes speculatively."
+  ],
+  "month1": [
+   "60 plant contacts; target 8+ RFQs from 5+ plants",
+   "Quote every RFQ within 24 h; log win/loss reason (price vs. speed vs. trust)",
+   "First 1-2 POs; measure hours per order, realized gross margin, days to payment"
+  ],
+  "day90": [
+   "Decision on: RFQs, won POs, realized gross margin, repeat RFQs, hours per won order, DSO, any DOA/counterfeit incidents"
+  ],
+  "continue_if": ">=15 RFQs from >=8 plants AND >=4 won POs AND realized GM >=20% AND >=3 plants sent a second RFQ AND <=3.5 h per won order AND $0 bad debt",
+  "pivot_if": "RFQs plentiful (>=15) but win rate <15% or GM <15%: pivot to (a) referral/finder arrangement with a dealer, (b) a stocking test on 3-5 repeat SKUs, or (c) equipment-finance referrals to the same plants",
+  "kill_if": "<8 RFQs from 60 contacts, or <2 won POs in 90 days, or realized GM <12%, or >5 h per won order, or any unresolved counterfeit/DOA incident",
+  "why_this_tests_real_demand": "Only signed plant POs, paid invoices and repeat RFQs count. A website or LLC proves nothing. The day-1 price-dispersion desk test measures the spread before any customer is contacted."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "Twelve months with >=15 active accounts, >=$15k/month revenue at >=20% realized GM, DSO <55, zero unresolved quality incidents, and RFQ logs showing repeat SKUs that could justify stocking.",
+  "accelerate_vs_subsidise": "Up to ~$10k of working capital accelerates (it lets him take bigger POs). Beyond that, capital in a stockless broker only subsidises salaries. Capital only accelerates if the business becomes a stocking surplus/repair dealer, which this test does not prove."
+ },
+ "recession_behaviour": "Mixed (E): repair-not-replace raises obsolete-part demand, but plants delay payments and price-shop. Grainger 10-K warns slowdowns lead customers to idle facilities and pressure terms (A, R05-S032).",
+ "failure_modes": [
+  "Plant buys direct from the dealer after seeing his quote",
+  "Low win rate vs Radwell/IAC/Artisan",
+  "Counterfeit or DOA part; wrong series/firmware",
+  "Working-capital squeeze from net 45-60 AR with no card credit",
+  "Founder time conflicts with premed/MCAT",
+  "Large plants refuse a one-person vendor or require integrated-supply channels"
+ ],
+ "exit": {
+  "path": "No real exit as a stockless broker (owner-dependent). A stocking surplus/repair dealer could sell to a regional distributor or a surplus house.",
+  "comps": [
+   {
+    "deal_or_benchmark": "Comparable transaction for a one-person obsolete-parts broker",
+    "multiple": "U - none found",
+    "source_id": null,
+    "grade": "U"
+   },
+   {
+    "deal_or_benchmark": "Team estimate for MRO distributor sale",
+    "multiple": "3-5x EBITDA (E)",
+    "source_id": "R05-S033",
+    "grade": "E"
+   },
+   {
+    "deal_or_benchmark": "Public MRO distributors' operating margins (context, not multiple)",
+    "multiple": "OpM 8-20% (MSC 8.0%, DXP 8.8%, Applied 11.1%, Grainger 13.9%, Fastenal 20.2%)",
+    "source_id": "R05-S004",
+    "grade": "A"
+   }
+  ]
+ },
+ "realistic_ceiling": "As a stockless part-time broker: ~$10-25k/yr SDE. Full-time with a coordinator and 1-2 reps at optimistic economics: ~$100-300k SDE by year 5+. A stocking surplus/repair dealer (a different business) might reach $0.5-2M EBITDA, as the team said, but that needs inventory capital, testing skill and national SEO.",
+ "pathway_c": "The RFQ log is the asset. If it shows repeat obsolete SKUs, he can buy surplus lots at liquidations, test them and sell at 40-60% GM like the dealers he currently buys from. He could later acquire a small repair/surplus shop. This is plausible but slow, and it competes with an established surplus dealer in his own town.",
+ "wrong_if": [
+  "Plants pay a meaningful premium (>30%) for a local 24-hour sourcing desk and do not go direct to dealers",
+  "Dealer reseller discounts of 15-25% exist (unverified; Artisan advertises reseller sales but no discount)",
+  "Typical won order is >$2,000 (drives/HMIs) rather than ~$800, doubling GP per hour",
+  "Win rate >40% and accounts send several RFQs a week",
+  "Founder becomes full-time sooner than premed path implies",
+  "Radwell/IAC prices (unverified) are much higher than the smaller dealers', creating a visible arbitrage"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, this is [name] with [business], a parts-sourcing desk based in Champaign. I won't take long. I help plants around here find discontinued automation parts, like SLC-500 cards, old PanelViews and older drives, when the usual distributor says it's obsolete. I quote within 24 hours, I only source tested units from established dealers, and they come with a 1-2 year warranty. Who handles those 'can't find it' parts for you? ... Is there a part number on your list right now I could try to find for you today?",
+  "cold_emails": [
+   "Subject: Obsolete parts list - 24-hour quotes\n\nHi [Name], I run a small sourcing desk in Champaign for discontinued automation and MRO parts (SLC-500/PLC-5, PanelView, older PowerFlex/Siemens/Mitsubishi drives). Send me any part numbers your regular supplier can't get. You'll have a quote within 24 hours: tested units from established dealers, 1-2 year warranty, no minimums. If it's useful, reply with one part number and I'll show you what I can do. [Name], [phone]",
+   "Subject: Re: Obsolete parts list\n\nFollowing up in case a part is holding up a line or a spares shelf. Even one part number is a fine test. I'll tell you honestly if I can't beat what you can find.",
+   "Subject: Last note - spares for legacy controls\n\nI'll stop here. If you ever have a discontinued part on a work order, I'm 60 minutes away and quote within a day. Happy to stop by with a line card."
+  ],
+  "linkedin_message": "Hi [Name], I run a small obsolete-automation-parts sourcing desk out of Champaign serving central-Illinois plants. If your team ever hits a discontinued PLC/drive/HMI part, I'd be glad to quote within 24 hours. Would you be open to sending one part number as a test?",
+  "voicemail": "Hi [Name], [name] from [business] in Champaign. We find discontinued automation and MRO parts for plants here in central Illinois, with 24-hour quotes and warrantied, tested units. If you've got a part number you can't source, call or text me at [number]. Thanks.",
+  "discovery_questions": [
+   "Which legacy control platforms are still running here (SLC-500, PLC-5, older drives/HMIs)?",
+   "When a part is obsolete, who finds it today and how long does it take?",
+   "Who do you buy surplus from now (Radwell, eBay, local)? What do you like or dislike?",
+   "What does your vendor setup require (W-9, COI limits, portal)?",
+   "Payment terms for new vendors? P-card allowed under a dollar limit?",
+   "What warranty do you expect on used/surplus parts?",
+   "Can I see your 'can't find' or critical-spares list?"
+  ],
+  "objections": [
+   {
+    "objection": "We just buy from Radwell / Google it ourselves",
+    "response": "Fair. Use me when it isn't in stock there or you don't have time. I search several dealers, check condition and warranty, and you get one quote within a day. If I can't beat it, I'll say so."
+   },
+   {
+    "objection": "You're a student, how do we know the part is real?",
+    "response": "I only buy tested units from established dealers that publish 1-2 year warranties, and I pass the warranty through. If it's DOA, I handle the return. Try me on one non-critical part first."
+   },
+   {
+    "objection": "We can't add new vendors",
+    "response": "Understood. Is there a p-card limit I could work under for urgent one-offs? Or I can quote, and if the price works you can buy through an existing channel."
+   },
+   {
+    "objection": "Your price is higher than the website",
+    "response": "Then buy it there. My fee covers searching, vetting and handling returns. For parts you can't find, that's where I earn it."
+   }
+  ],
+  "proposal_outline": "One page: scope (obsolete/hard-to-find parts, RFQ within 24 h), sourcing standards (named dealers only, tested, 1-2 yr warranty pass-through, no anonymous marketplace sellers), pricing (quoted per part, no fees on unfilled RFQs), terms (net 30 requested, p-card accepted), insurance certificate, W-9, contact.",
+  "suppliers_or_partners": [
+   {
+    "name": "Artisan Technology Group (Champaign)",
+    "role": "Local surplus supplier with explicit reseller desk; also a direct competitor",
+    "source_id": "R05-S010"
+   },
+   {
+    "name": "Industrial Automation Co",
+    "role": "National surplus/refurb supplier, 2-yr warranty",
+    "source_id": "R05-S015"
+   },
+   {
+    "name": "Classic Automation",
+    "role": "Surplus & repair supplier, 2-yr warranty, repair 2-4 weeks",
+    "source_id": "R05-S014"
+   },
+   {
+    "name": "MRO Electric and Supply",
+    "role": "Surplus supplier, 2-yr warranty, same-day ship",
+    "source_id": "R05-S016"
+   },
+   {
+    "name": "Radwell / PLCCenter",
+    "role": "Largest surplus/repair house (pages not retrievable)",
+    "source_id": "R05-S017"
+   },
+   {
+    "name": "ERAI",
+    "role": "Counterfeit/high-risk supplier database (membership)",
+    "source_id": "R05-S025"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Google Sheets CRM/RFQ log",
+    "price": "$0",
+    "purpose": "Pipeline and win/loss"
+   },
+   {
+    "tool": "Gmail/Google Workspace",
+    "price": "$0-$14/mo (E)",
+    "purpose": "Email"
+   },
+   {
+    "tool": "QuickBooks-type accounting",
+    "price": "~$20-40/mo (E)",
+    "purpose": "Invoicing, AR aging"
+   },
+   {
+    "tool": "VoIP number",
+    "price": "~$15/mo (E)",
+    "purpose": "Business line"
+   }
+  ],
+  "student_weekly_schedule": "Tue/Thu afternoons (6 h): plant visits within 60 min, 4-5 plants per trip. Mon/Wed/Fri 7:30-8:30am (3 h): cold calls to maintenance offices (they start early). Evenings (4-5 h): RFQ searches, quotes, PO handling, portal invoicing. Sunday (1 h): metrics review and next week's call list.",
+  "weekly_metrics": [
+   {
+    "metric": "Plant touches (visits+calls+emails)",
+    "target": "40"
+   },
+   {
+    "metric": "New RFQs received",
+    "target": "3"
+   },
+   {
+    "metric": "Quotes sent within 24 h",
+    "target": "100%"
+   },
+   {
+    "metric": "Won POs",
+    "target": "1"
+   },
+   {
+    "metric": "Realized gross margin",
+    "target": ">=20%"
+   },
+   {
+    "metric": "Hours per won order",
+    "target": "<=3.5"
+   },
+   {
+    "metric": "AR over 60 days",
+    "target": "$0"
+   }
+  ],
+  "first_10_actions": [
+   "Run the 30-part-number price-dispersion desk test across 4-6 dealers",
+   "Register with IDOR",
+   "Build the 60-plant shortlist from prospects.csv (Champaign, Danville, Decatur, Tuscola/Arcola, Mattoon)",
+   "Write the line card and quote template",
+   "Visit 5 plants in Champaign/Urbana/Rantoul",
+   "Call 30 maintenance offices in Decatur/Danville",
+   "Log every RFQ and its outcome",
+   "Quote within 24 h using named dealers only",
+   "Complete vendor setup at the first plant that issues a PO",
+   "At day 30, compare realized GM and hours/order to the kill thresholds"
+  ]
+ },
+ "middleman_vs_equipment_finance": {
+  "answer": "WORSE than equipment-financing brokerage for this founder (E)",
+  "why": [
+   "Gross profit per transaction: ~$120-150 per won parts order vs equipment-finance broker commissions typically in the low thousands per funded deal (E; not re-verified in this deep dive, as other Atlas deep dives were off-limits)",
+   "Gross profit per founder hour: ~$35-45 for parts (3.5 h per won order incl. lost quotes) vs likely several times that for finance referrals (E)",
+   "Working capital: parts broker must fund parts while plants pay net 45-60 (DSO 41-69 days, A) and a 19-year-old has limited card credit (Reg Z 1026.51, A); a finance broker is paid by the lender at funding and carries no receivables",
+   "Product risk: parts broker carries warranty, DOA and counterfeit exposure (GAO-12-375); a finance broker carries none (but carries disclosure/compliance obligations)",
+   "Defensibility: both are weak, but in parts the supply is public and the buyer can go direct to the same dealer; in finance the broker controls the lender match and paperwork",
+   "Overlap: the same plants buy equipment, so a parts desk could generate finance referrals - the parts business is better seen as a door-opener than as the main engine"
+  ],
+  "caveat": "Parts sourcing reaches first revenue faster (one PO within 30-60 days is plausible) and builds plant-floor credibility; if equipment-finance lenders will not onboard a 19-year-old broker (U), the comparison narrows."
+ },
+ "model_results": {
+  "base_SDE": {
+   "y1": -195,
+   "y2": 6454,
+   "y3": 10271,
+   "y5": 12174,
+   "y10": 12663
+  },
+  "pessimistic_SDE": {
+   "y1": -4425,
+   "y3": -4576,
+   "y10": -9058
+  },
+  "optimistic_SDE": {
+   "y1": 17910,
+   "y3": 64706,
+   "y5": 279630,
+   "y10": 853809
+  },
+  "base_EBITDA_after_market_wage": {
+   "y3": -11729,
+   "y10": -9337
+  },
+  "base_min_cumulative_cash": -4004,
+  "base_active_accounts": {
+   "m36": 12.6,
+   "m120": 16.6
+  },
+  "notes": "From tools/build_model.simulate on model_spec.json. Base+1 rep from y3 tested: y3 SDE about -$43k (reps destroy value at base economics)."
+ }
+}
