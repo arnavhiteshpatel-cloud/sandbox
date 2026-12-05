@@ -8,7 +8,8 @@
   "Founder selling FTE is low (0.25) in year 1 because he is a premed student with ~15 h/week; the base case assumes he goes (near) full-time after graduation (blended 0.6 over years 2-10). If he stays on the medical path, use the pessimistic column.",
   "'Sellers' are new-unvalidated producers (NUPPs) on salary; rep_productivity embeds the ~50% failure rate found by Reagan Consulting.",
   "Delivery staff are CSRs/account managers (~250 small accounts each).",
-  "If the founder instead stays an employee-producer, his income is his split (~29-39% of commissions) and the book is not his; that path is a wage, not an enterprise, and is treated as a 6-12 month apprenticeship step in deep_dive.json, not modelled here."
+  "If the founder instead stays an employee-producer, his income is his split (~29-39% of commissions) and the book is not his; that path is a wage, not an enterprise, and is treated as a 6-12 month apprenticeship step in deep_dive.json, not modelled here.",
+  "Simulated results (tools/build_model.simulate), year 3 / 5 / 10 owner SDE: pessimistic ~$0 / $2k / -$16k (stays premed, ~50 accounts); base $42k / $85k / $24k (base hires 1-2 salaried producers from year 6, which depress SDE through year 10 because ~50% fail and validation takes ~2 years - the payoff falls after the 10-year window); optimistic $181k / $281k / $1.4M. Organic-only base without producer hires: SDE ~$118k in year 7 and ~$106k in year 10 on ~$200k revenue (a CSR plus fixed-cost growth absorb the gains). The model confirms that organic production is a wage-like capital generator and that acquisitions (capital ladder) are the enterprise lever."
  ],
  "params": {
   "launch_lag_months": {

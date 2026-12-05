@@ -492,5 +492,232 @@
   "payback_months": "<1 month cash; ~1-2 months including founder time",
   "grade": "E",
   "notes": "Monthly owner profit targets at $750 ARPU: $5k ~ 8-9 clients founder-delivered; $10k ~ 20 clients with 1 AM; $25k ~ 50-55 clients with 3 AMs + 1 rep; $50k ~ 100+ clients. Churn is the decisive variable: at 8%/month the founder must replace roughly a third of the book every 5 months."
- }
+ },
+ "answers_28": {
+  "q01": "Month-to-month management of a contractor's Google lead channels: LSA verification and budget/bid management, a small Search campaign, GBP and review routine, call tracking, and a monthly booked-job report. Ad spend is paid by the client directly to Google.",
+  "q02": "The contractor owner, usually the owner-operator of a 3-40 person residential service firm, who decides alone.",
+  "q03": "Phone calls are revenue. LSA is pay-per-lead at the top of local results. Owners lack time to get verified, tune budgets/job types, answer fast and collect reviews. Many distrust long-contract agencies (Scorpion reviews, D) or pay directory vendors without booked-job proof.",
+  "q04": "Turns Google search demand into booked jobs at a known cost per booked job, without the owner learning Google Ads. Fixes unverified or paused LSA profiles, wasted spend on out-of-area or wrong-job leads (these are no longer credited since 2024, F05-S003), and weak review counts.",
+  "q05": "Monthly recurring retainer; pilot 60 days, then month-to-month.",
+  "q06": "Hook Agency ($2,000+/mo), SearchKings (flat fee, no setup), Scorpion, RYNO/Blue Corona (already on 4 central-IL sites), WebFX ($750+), LocaliQ, Thryv, hibu, local designers (Sourceline Media, Neon Moth, Surface 51), Google self-serve. Substitutes: Angi/HomeAdvisor, Yelp, Thumbtack, lead sellers.",
+  "q07": "Referrals and word of mouth (85%/72% of agencies, B). Content, podcasts and trade-show presence for specialists like Hook. Outbound phone and field sales for SMB vendors (LocaliQ, Thryv). Partner channels (SearchKings franchise/partner programmes, Google Premier Partner status).",
+  "q08": "Hook from $2,000/mo; WebFX $750, $975 or 15%, $4,500 or 12%; industry norm 10-20% of spend or $1-3k/mo (F05-S013); LocaliQ ARPU $2,794 incl. media. LSA lead prices are not published. Google says they vary by location, job type, lead type and bid mode. LocaliQ cites a historical LSA average of ~$60/lead versus a 2025 search CPL of $128-129 for HVAC/plumbing and $228 for roofing (C).",
+  "q09": "Gross margin ~90% founder-delivered, ~55-60% with salaried AMs. Net/SDE margin for small agencies ~13-30% once staffed (Promethean via team, B). Base-model SDE margin ~30% in year 3 (E).",
+  "q10": "1-3 weeks to a pilot (owner decides alone); plus 3-4 weeks for LSA verification before leads flow.",
+  "q11": "No licence for the founder. The client needs trade licences, general liability insurance and background checks for LSA. Founder: optional LLC/assumed name, optional E&O insurance (~$400-900/yr, E), and compliance with Google third-party policy, TCPA, TSR and CAN-SPAM.",
+  "q12": "Moderate-to-hard. A 19-year-old with no case studies sells to 40-60-year-old tradesmen who already get agency calls. Mitigants: in-person visits, free audit with screenshots of their actual Google presence, low-risk 60-day pilot, month-to-month, client owns accounts, Google Ads certifications.",
+  "q13": "$300-600 cash (domain/email, mileage, printing, first call-tracking seat once a client signs). No ad spend: clients pay Google.",
+  "q14": "~$50-100k to reach ~50 clients with 2-3 AMs hired slightly ahead of revenue. More only for acquisitions of agency books.",
+  "q15": "Whether owners in central Illinois will pay a 19-year-old $400/month for a pilot and $750/month after 60 days, measured as paid invoices, signed agreements and renewals. Also measures close rate per 100 owner conversations, hours per client, and LSA cost per booked job for pilot clients.",
+  "q16": "<2 paid pilots after ~150 owner conversations; <50% of pilots renewing at >=$600; pilot clients' cost per booked job no better than their prior channel; delivery >8 h/client/month.",
+  "q17": "In term ~15 h/week: ~8-9 h selling, ~5-6 h delivery, ~1 h admin. That supports ~6-9 clients. Summers and breaks 40+ h.",
+  "q18": "Yes. Account management is teachable (Google Skillshop + SOPs). Local outside sales can be hired once a playbook and close rate exist. Founder-led sales is the hardest role to replace (FE International notes founder-run sales depresses valuation).",
+  "q19": "Yes, monthly retainer. Real-world SMB churn is ~5%/month (LocaliQ 95% budget retention).",
+  "q20": "Little. No licence, IP or switching cost; clients own their accounts (best practice and required for trust). Defensibility comes only from local relationships, reviews/case studies, response speed and booked-job data.",
+  "q21": "Google policy or product changes (auto-bidding, auto-credits, AI Mode ads); client answers calls poorly, which kills LSA ranking and results; seasonality (HVAC shoulder months); account suspensions for client verification issues; founder exam weeks.",
+  "q22": "Founder selling hours while in premed, then local market size (~300-350 residential-facing employer firms in seven central-IL counties) and churn replacement.",
+  "q23": "AM hires ahead of revenue (frees founder to sell), a commissioned rep in a second metro cluster, and later purchase of small agency client books at 2.5-3.5x SDE. Capital does not create demand by itself. The binding constraint is proven sales capacity.",
+  "q24": "Mixed. Emergency HVAC/plumbing/drain demand is resilient, but owners cut marketing first in slowdowns; budget cuts are the #1 agency churn reason (42%, B). Roofing/remodelling budgets cut harder. LSA's pay-per-lead model lets clients scale down rather than cancel, which helps retention.",
+  "q25": "Wins pilots on price, then loses them at 3-6 months when lead volume dips. Founder becomes the delivery bottleneck and stops selling. Clients don't answer phones, so results fail. Google automates LSA further and owners self-serve. An incumbent (RYNO, SearchKings) undercuts. Exam schedule breaks weekly cadence.",
+  "q26": "Sale of the client book to a larger home-services agency, local agency or individual buyer at ~2-3.5x SDE (FE International bands, C), usually with an earn-out or seller note. Tiny books (<$100k SDE) often sell at 1-2x or not at all (E).",
+  "q27": "Owner-direct B2B selling and objection handling; Google Ads/LSA operation; call tracking and attribution; hiring/managing account managers; deep knowledge of how trades businesses make money. This is useful for later acquiring a services business.",
+  "q28": "Yes, modestly. Base ~$20-60k/yr SDE in years 1-5 while a student, and a proof-of-competence story (paid clients, retention, unit economics). It will not by itself fund a large venture. Its best use is as a credibility and cash bridge to Pathway C."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Hook Agency Google Ads + LSA starting price",
+   "team_value": "$2,000/mo; clients spend $5-8k/mo total",
+   "verified_value": "$2,000/mo starting, 'scales based on service scope & ad spend'; most clients $5,000-8,000/mo",
+   "changed": false,
+   "source_id": "F05-S012",
+   "grade": "C"
+  },
+  {
+   "claim": "WebFX PPC management pricing",
+   "team_value": "$750/mo flat <$5k spend; market 10-20% or $1-3k",
+   "verified_value": "$750/mo; $975 or 15%; $4,500 or 12%; LSA included on upper tiers; first-month fees up to $5,800",
+   "changed": false,
+   "source_id": "F05-S013",
+   "grade": "C"
+  },
+  {
+   "claim": "Home-improvement Google search CPL",
+   "team_value": "$90.92",
+   "verified_value": "$90.92 home services avg (2025 data); HVAC $127.74, heating $129.02, plumbing $129.02, electricians $93.69, roofing $228.15. This is search CPL, not LSA; LSA historical avg ~$60 (C)",
+   "changed": false,
+   "source_id": "F05-S016",
+   "grade": "C"
+  },
+  {
+   "claim": "LSA lead disputes as a manager's value-add",
+   "team_value": "'owners lack time to manage LSA disputes'",
+   "verified_value": "Manual disputes deprecated July-Aug 2024; Google auto-credits invalid leads (usually within 30 days); no credits for wrong job type or wrong geography",
+   "changed": true,
+   "source_id": "F05-S003",
+   "grade": "A"
+  },
+  {
+   "claim": "LSA verification badge",
+   "team_value": "Google Verified badge requires proprietary screening",
+   "verified_value": "Single Google Verified badge replaced Guaranteed/Screened/License-verified (Oct 2025 per Hook, C); Google Guarantee reimbursement ended for services booked from Dec 7, 2025 (A)",
+   "changed": true,
+   "source_id": "F05-S008",
+   "grade": "A"
+  },
+  {
+   "claim": "Size of local market",
+   "team_value": "not quantified; 'Champaign and downstate IL markets are under-served'",
+   "verified_value": "Champaign Co. 97 employer establishments in 238220/238160/238210; 7 central-IL counties 554; incumbents RYNO, Thryv, hibu and local agencies visible on 48 sampled sites",
+   "changed": true,
+   "source_id": "F05-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "Agency client churn",
+   "team_value": "Lifetimes: 14% <1 yr, 43% 2-5 yrs; budget cuts 42% top reason",
+   "verified_value": "Confirmed (B); plus LocaliQ SMB 'budget retention ~95%' and customer count -7% in 2025 (A), implying ~5%/month SMB attrition",
+   "changed": true,
+   "source_id": "F05-S017",
+   "grade": "A"
+  },
+  {
+   "claim": "Exit multiples for small agencies",
+   "team_value": "2.5-3.5x SDE",
+   "verified_value": "<$500k EBITDA: 2.5-4x (usually 2.5-3.5x SDE); SDE 2-4x; buyers need seller financing/earn-out",
+   "changed": false,
+   "source_id": "F05-S020",
+   "grade": "C"
+  },
+  {
+   "claim": "Year-3 owner income (base)",
+   "team_value": "$90,000",
+   "verified_value": "~$40k SDE in base driver model (includes founder's own labour); ~$15k above a $25k part-time-equivalent wage",
+   "changed": true,
+   "source_id": "E",
+   "grade": "E"
+  },
+  {
+   "claim": "Google Partners requirements",
+   "team_value": "'Google Ads certifications free'",
+   "verified_value": "Partner badge needs $10,000 spend per 90 days across managed accounts, 70% optimization score, 50% strategists certified",
+   "changed": true,
+   "source_id": "F05-S010",
+   "grade": "A"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "Domain + Google Workspace email for 3 months",
+    "usd": 60,
+    "why": "Professional contact; needed for agreements and Google manager account"
+   },
+   {
+    "item": "Mileage/fuel for in-person visits (Champaign-Urbana, then Danville, Bloomington, Decatur)",
+    "usd": 250,
+    "why": "In-person audits offset age/credibility gap"
+   },
+   {
+    "item": "Printed one-page audit leave-behinds (~150)",
+    "usd": 60,
+    "why": "Something concrete to leave with owners"
+   },
+   {
+    "item": "Call tracking seats for signed pilot clients only (WhatConverts $40/mo x up to 3 clients x 2 months)",
+    "usd": 240,
+    "why": "Booked-job measurement is the product; bought only after a paid signature"
+   },
+   {
+    "item": "Simple services agreement template review / e-sign (free tools first)",
+    "usd": 0,
+    "why": "Avoid spending until a client signs"
+   },
+   {
+    "item": "Reserve (unspent unless needed: assumed-name filing or E&O insurance after 2nd client)",
+    "usd": 390,
+    "why": "Do not spend just because budget exists"
+   }
+  ],
+  "day1": [
+   "Pass Google Ads Search certification on Skillshop (free) and read LSA help pages on bidding, leads, credits and verification",
+   "Load prospects.csv (48 firms) into a sheet; add 100 more from YP/GBP in Champaign, Vermilion, McLean, Macon counties",
+   "For 20 firms, run public searches ('furnace repair Champaign', 'plumber near me Urbana') and record whether each appears in LSA, its rating/review count and whether a Google Ads tag is on its site",
+   "Write the 60-second call script and a one-page audit template; set up a tracker (dials, owner conversations, audits, pilots, $)"
+  ],
+  "week1": [
+   "60 manual dials + 15 walk-ins (Tue/Thu afternoons, Fri) to owners only; offer a free 15-minute audit",
+   "Target: 15 owner conversations, 4 audits booked",
+   "Deliver audits within 48 h with screenshots and a written 60-day pilot offer at $400/mo",
+   "Log every objection verbatim"
+  ],
+  "month1": [
+   ">=200 touches, >=50 owner conversations, >=12 audits",
+   ">=3 signed pilots with the first month paid in advance (card/ACH)",
+   "LSA verification submitted for each pilot; Search campaigns live where already eligible",
+   "Measure hours spent per pilot"
+  ],
+  "day90": [
+   ">=45 days of live LSA data for each pilot: leads, booked jobs, cost per booked job vs the client's prior channel",
+   ">=2 pilots converted to >=$700/mo month-to-month",
+   ">=1 referral or introduction from a client",
+   "Decide continue/pivot/kill on the numbers below"
+  ],
+  "continue_if": ">=3 paying clients by day 60 AND >=2 renewing at >=$700/mo by day 90 AND close rate >=15% of audits AND delivery <=6 h/client/month AND >=1 referral",
+  "pivot_if": ">=10 audits but <2 closes at $400, or renewals only at <$500: pivot to one-time LSA setup/verification at $300-500 per firm, or to a different vertical (pest control, cleaning, landscaping), or to a pay-per-booked-job model for owners who refuse retainers",
+  "kill_if": "<2 paid pilots after 150 owner conversations, OR 0 of the pilots renew at >=$600/mo, OR a majority of pilots see cost per booked job worse than their prior channel",
+  "why_this_tests_real_demand": "Every success metric is money from a third party: prepaid pilot invoices, signed month-to-month agreements and renewals at full price. No ad spend is bought by the founder. Site, logo and LLC are deliberately excluded."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12 months of books showing >=15 paying clients at >=$700 average, monthly logo churn <=5% over the last 6 months, documented close rate per 100 owner conversations, and one hired part-time AM delivering >=8 clients to SOP without quality loss. That shows capital spent on AMs or reps converts into retained MRR.",
+  "accelerate_vs_subsidise": "Capital accelerates only after founder-sold demand and retention are proven. Before that it subsidises an unproven sales process. The first useful dollars ($10-50k) buy delivery capacity so the founder can sell. Acquisition money ($500k+) is useful only once there is an integration playbook. Platform dependence and low defensibility cap how much capital can be deployed productively."
+ },
+ "recession_behaviour": "Mixed. Emergency HVAC, plumbing and drain demand persists, but owners cut marketing first (budget cuts are the #1 churn reason at 42%, B). Remodel/roofing is more cyclical. Pay-per-lead lets clients shrink budgets rather than cancel. Expect churn to rise from ~5% to 8%+/month in a downturn (E).",
+ "failure_modes": [
+  "Pilots churn at 3-6 months when seasonal lead volume drops (HVAC shoulder seasons)",
+  "Founder becomes delivery bottleneck; selling stops; book shrinks with ~5%/mo churn",
+  "Clients miss calls -> LSA ranking and booked jobs fall -> agency blamed",
+  "Google further automates LSA (auto-credits, Maximize leads, AI Max) so owners self-serve or accept Google rep help",
+  "National specialist (SearchKings, RYNO, Hook) undercuts or out-credentials locally",
+  "Small local market saturates at ~30-35 clients; remote selling to other metros fails without in-person edge",
+  "Premed workload (MCAT, exams) breaks weekly cadence; clients notice",
+  "Policy breach (e.g. misrepresenting Google affiliation, autodialed texts) -> account bans or TCPA exposure"
+ ],
+ "exit": {
+  "path": "Sell client book/agency to a larger home-services agency, a regional agency, or an individual/search-fund buyer, usually with earn-out/seller note; or merge into a local web/marketing firm. Value depends on retainer share, churn and removing the founder from sales.",
+  "comps": [
+   {
+    "deal_or_benchmark": "FE International 2026 bands: <$500k EBITDA",
+    "multiple": "2.5-4x EBITDA (usually 2.5-3.5x SDE)",
+    "source_id": "F05-S020",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "FE International: agency SDE multiples",
+    "multiple": "2-4x SDE; 0.4-1.0x trailing net revenue",
+    "source_id": "F05-S020",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Blue Corona + RYNO merger (home-services agencies)",
+    "multiple": "undisclosed (U)",
+    "source_id": "F05-S004",
+    "grade": "U"
+   },
+   {
+    "deal_or_benchmark": "Team-cited BizQuest asking prices for small agencies (not re-verified)",
+    "multiple": "~3.0-3.5x SDE asking",
+    "source_id": "team T13-S007",
+    "grade": "D"
+   }
+  ]
+ },
+ "realistic_ceiling": "As an owner-operated agency: ~$150-400k SDE with 80-150 clients across several Midwest metros, a founder full-time, 4-7 AMs and 2-3 reps (E). Above ~$1M EBITDA only via acquisitions of other agency books, with platform risk capping multiples.",
+ "pathway_c": "Use the agency as (1) a cash and credibility engine and (2) privileged insight into which contractors are well-run and how demand converts. Path: build a 20-40 client book and booked-job data, then acquire or partner in a residential HVAC/plumbing service company (SBA-financed acquisitions of trades firms are a known model; licensed operators/partners are required), where a marketing edge lifts EBITDA and multiples are higher. Alternative: productise booked-job reporting/call scoring into software for contractors. Both are speculative (E).",
+ "wrong_if": [
+  "Measured close rates are much higher than estimated (e.g. >40% of audits) because local owners strongly prefer a local, in-person manager over remote agencies",
+  "Churn for booked-job-reported, month-to-month clients is <3%/month (lifetimes >3 years)",
+  "Google re-introduces manual levers or new LSA formats that require expert management and raise willingness to pay",
+  "The founder goes full-time early and can sell remotely across Midwest metros at 3+ clients/month",
+  "Conversely, wrong in the other direction if Google's AI Mode/LSA automation makes third-party LSA management largely redundant within 2-3 years"
+ ]
 }

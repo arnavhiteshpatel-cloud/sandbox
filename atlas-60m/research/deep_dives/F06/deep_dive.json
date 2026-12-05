@@ -1,0 +1,822 @@
+{
+ "id": "F06",
+ "name": "Used / refurbished laboratory equipment recommerce (consign-first, then buy-test-recertify-resell) from Champaign-Urbana",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "The resale price spread is real. Untested public-surplus lots carry current bids of $1-$150 (C, F06-S036), while Marshall Scientific asks $975-$7,715 for recertified centrifuges (C, F06-S021) and untested used lots on LabX ask ~$1,000-$1,250 per centrifuge (D, F06-S003). Every claim that decides the base case could not be verified, though. SOLD prices are unobservable here (eBay 403, F06-S002). How UIUC disposes of surplus is unverified (F06-S035). Public Surplus had only 9 centrifuge, 5 incubator, 4 microscope and 0 ULT-freezer/BSC/HPLC/balance lots active nationwide (C, F06-S036). Pro buyers already compete at these auctions (F06-S037). With ~15 h/week the business is capped at ~4-6 units/month. Base year-3 owner earnings are ~$26k (E): half the blind $40-50k and well under the teams' $70k. After a market wage, the base case barely breaks even. It is still the cheapest real-demand test available and builds useful skills, but it is a skilled part-time trade, not a scalable business, unless it moves up-market into analytical instruments or recurring service.",
+ "business_model": "Register with the Illinois Department of Revenue (REG-1, free, 1-2 days) to get a resale number. Each week, scan public surplus channels within ~250 miles: UW-Madison SWAP, IU Surplus, Ohio State, State of Illinois Surplus and community colleges on Public Surplus/GovDeals, plus Champaign-Urbana lab close-outs. Bid only on benchtop instruments with >=3 eBay SOLD comparables, and cap the bid at <=30% of the median sold price minus freight. Never buy anything with a radioactive source, visible biohazard residue without a decontamination statement, or refrigerant-circuit damage. Pick up yourself. Clean and disinfect, then function-test against a written checklist (speed with a tachometer, temperature with a logger, calibration with check weights, optics) and record a test video. Grade the condition honestly. List on eBay (13.6% fee) and LabX ($30 per 90-day listing) with a 30-day DOA warranty, priced at ~40-65% of the recertified-dealer price for the same model. Email the stock list monthly to local startups, community-college science departments and small labs, and deliver locally for free. In parallel, offer local labs consignment (they keep title; you list, test and ship for 30% of the sale price) so stock costs no capital. Re-invest profits in inventory and move up to higher-value instruments only after 20+ benchtop sales show the realised margin.",
+ "icps": [
+  {
+   "name": "Early-stage wet-lab startups (Research Park / EnterpriseWorks, Chicago incubators)",
+   "firmographics": "1-15 employees, seed or grant funded (SBIR/STTR), renting benches at EnterpriseWorks (120+ companies, 'Wet Labs & Offices') or Chicago incubators; ~11 BioTech-tagged and ~26 AgTech-tagged tenants at UIUC Research Park; 7 biotech R&D establishments in Champaign County, 219 in the Chicago MSA (QCEW 2024)",
+   "pain": "Must equip a bench on runway money; new benchtop centrifuges cost $1,500-$25,000 (LabX editorial) and refrigerated micro-centrifuges ~$7,800 new (Ohaus FC5515R on LabX); need gear fast and close by",
+   "budget_evidence": "Recertified dealers sell the same gear at $2,000-$6,000 (Marshall) and 79% of LabX users claim an approved budget (LabX marketing, D); actual startup equipment budgets U",
+   "source_ids": [
+    "F06-S032",
+    "F06-S029",
+    "F06-S003",
+    "F06-S021",
+    "F06-S027"
+   ]
+  },
+  {
+   "name": "Community-college and small-college teaching labs",
+   "firmographics": "48 Illinois community colleges (ICCB); 8 within ~90 miles of Champaign (Parkland, Danville, Heartland, Richland, Lake Land, Kankakee, Lincoln Land, Illinois Central); buy many identical units (balances, microscopes, mini-centrifuges) for teaching",
+   "pain": "Small capital budgets and multiple identical units needed; OEM pricing is high",
+   "budget_evidence": "U: departmental equipment budgets not found. Public buyers may require quotes and vendor registration",
+   "source_ids": [
+    "F06-S031"
+   ]
+  },
+  {
+   "name": "National long-tail buyers via eBay/LabX (academic PIs, contract and testing labs, hobby/education buyers)",
+   "firmographics": "US private establishments (QCEW 2024): 22,330 biotech R&D, 27,254 other R&D, 11,529 testing labs, 21,784 medical labs; Illinois has 638 / 675 / 433 / 466",
+   "pain": "Want a specific model at below-dealer price, with honest test evidence",
+   "budget_evidence": "LabX claims 240,000+ listings and 1.2M+ visitors/yr (D); eBay sold volumes U (blocked)",
+   "source_ids": [
+    "F06-S029",
+    "F06-S027",
+    "F06-S001"
+   ]
+  }
+ ],
+ "offer": "Tested-and-documented benchtop lab instruments. Each listing includes a test video and test sheet, a decontamination statement, a 30-day dead-on-arrival warranty (60-90 days on units over $1,500) and free delivery within 100 miles of Champaign. Prices run 40-65% of recertified-dealer prices. For labs with surplus, a no-cost consignment or cleanout service: they keep title until sale, we test, list, sell and ship, and they receive 70% of the sale price.",
+ "pricing": {
+  "our_price": "Benchtop units ~$300-$2,500, average ~$1,100 (E). Example targets: Eppendorf 5424 $1,000-$1,250 (Marshall recertified $1,980.99); Nikon TMS inverted microscope $1,000-$1,300 (Marshall $2,325; LabX used ~$1,000/unit); Ohaus Explorer EX124 ~$1,200 (Marshall $2,425); Eppendorf 5804R ~$2,000-$3,000 (Marshall $5,995; LabX untested lot ~$1,250/unit). Consignment: 30% commission with a $75 minimum per unit.",
+  "rationale": "Sit between 'as-is, unknown condition, pickup only' auctions (F06-S037) and recertified dealers with 6-month warranties and 35% restocking fees (F06-S023). Buyers pay for verified function and convenience, not a full recertification. All prices are asking-price anchors. SOLD comps must be pulled on day 1 because eBay sold data was blocked here.",
+  "competitor_prices": [
+   {
+    "competitor": "Marshall Scientific (recertified, 6-mo warranty)",
+    "price": "Eppendorf 5424 $1,980.99; 5415R $3,840; 5804R $5,995; 5810R $7,715; Nikon TMS $2,325; Ohaus EX124 $2,425",
+    "source_id": "F06-S021",
+    "grade": "C"
+   },
+   {
+    "competitor": "Marshall Scientific (microscopes/balances/freezers)",
+    "price": "Olympus CK2 $2,220; Nikon TS100 $2,797.75; Ohaus PX224E $1,715; Revco ULT430A (-30C) $1,995",
+    "source_id": "F06-S022",
+    "grade": "C"
+   },
+   {
+    "competitor": "LabX used sellers (asking)",
+    "price": "Lot of 2 Eppendorf 5804R $2,500; lot of 3 micro centrifuges $300; NuAire Class II A2 BSC $2,000; Baker SG403TX BSC $700; Nikon TMS x2 $2,000",
+    "source_id": "F06-S003",
+    "grade": "D"
+   },
+   {
+    "competitor": "LabX refurbishers (asking)",
+    "price": "Refurb Thermo -86C ULT $6,499; used Stirling SU780UE ULT $2,000; refurb Agilent 1200/1260 HPLC stack $12,999-$19,999",
+    "source_id": "F06-S005",
+    "grade": "D"
+   },
+   {
+    "competitor": "Conquer Scientific",
+    "price": "Agilent 6890A GC $3,500 tested/warrantied; Agilent 6410B LC-MS $39,999",
+    "source_id": "F06-S025",
+    "grade": "C"
+   },
+   {
+    "competitor": "Public agency auctions (current bids, not hammer)",
+    "price": "Thermo Legend XF centrifuge $20; Beckman GPR $25; incubators $5-$40; microscopes $30-$100",
+    "source_id": "F06-S036",
+    "grade": "C"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "US",
+    "metric": "Private establishments NAICS 541714 biotech R&D (2024 annual avg)",
+    "value": 22330,
+    "source_id": "F06-S029",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Private establishments NAICS 541715 R&D phys/eng/life sci (excl. biotech)",
+    "value": 27254,
+    "source_id": "F06-S029",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Private establishments NAICS 541380 testing labs",
+    "value": 11529,
+    "source_id": "F06-S029",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "NAICS 541714 / 541715 / 541380 / 621511 establishments",
+    "value": "638 / 675 / 433 / 466",
+    "source_id": "F06-S029",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "NAICS 541714 / 541715 / 541380 / 621511 establishments",
+    "value": "7 / 30 / 10 / 3",
+    "source_id": "F06-S029",
+    "grade": "A"
+   },
+   {
+    "geo": "Chicago MSA",
+    "metric": "NAICS 541714 / 541715 / 541380 / 621511 establishments",
+    "value": "219 / 260 / 268 / 268",
+    "source_id": "F06-S029",
+    "grade": "A"
+   },
+   {
+    "geo": "UIUC",
+    "metric": "NIH award dollars FY2024 / FY2025 / FY2026",
+    "value": "$77.1M / $90.1M / $86.0M",
+    "source_id": "F06-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "UIUC Research Park",
+    "metric": "Companies / startups nurtured / employees",
+    "value": "100+ / 350+ / 2,000+",
+    "source_id": "F06-S032",
+    "grade": "C"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Community colleges",
+    "value": 48,
+    "source_id": "F06-S031",
+    "grade": "A"
+   },
+   {
+    "geo": "US (Public Surplus, all agencies)",
+    "metric": "Active lots: centrifuge / incubator / microscope / ULT freezer / BSC / HPLC / balance",
+    "value": "9 / 5 / 4 / 0 / 0 / 0 / 0",
+    "source_id": "F06-S036",
+    "grade": "C"
+   },
+   {
+    "geo": "Global",
+    "metric": "Liquidity Services GMV FY2026 (all categories)",
+    "value": "$1.6B",
+    "source_id": "F06-S028",
+    "grade": "A"
+   },
+   {
+    "geo": "Global",
+    "metric": "LabX listings / unique visitors per year",
+    "value": "240,000+ / 1.2M+",
+    "source_id": "F06-S027",
+    "grade": "D"
+   }
+  ],
+  "notes": "The total size of the US used-lab-equipment market was not found (U). Demand is national through eBay/LabX, so local counts matter mainly for direct sales and free delivery. SUPPLY, not demand, is the binding constraint: public-agency lab lots are thin and spread across the country, GovDeals volume is unobservable here, and UIUC's own disposal channel is unverified. The Census CBP API needed a key (Missing Key), so BLS QCEW 2024 was used."
+ },
+ "competitors": [
+  {
+   "name": "Marshall Scientific",
+   "pricing": "Recertified centrifuges $902-$7,715; microscopes $1,095-$2,830; balances $1,069-$29,965",
+   "positioning": "'Professionally inspected, tested, and recertified by our in-house engineers'; 6-month parts & labor warranty; 12,100+ labs served; 7x Inc 5000",
+   "weakness": "Price premium of ~1.5-2.5x over used-tested; 35% restocking fee, buyer pays return freight; thin in some categories (only 7 balances and 3 freezers listed)",
+   "source_id": "F06-S023"
+  },
+  {
+   "name": "BioSurplus",
+   "pricing": "Request-a-quote; auctions at bid.biosurplus.com",
+   "positioning": "Buys, sells and auctions life-science surplus; relaunched Aug 2026 in San Diego",
+   "weakness": "'Actively rebuilding our inventory'; showroom 'coming soon'; West-coast; brand gap after a pause = opening for small sellers",
+   "source_id": "F06-S024"
+  },
+  {
+   "name": "Copia Scientific",
+   "pricing": "Quote-only",
+   "positioning": "Certified pre-owned lab automation + multi-vendor service, 6-month warranty, financing",
+   "weakness": "Focus on automation/high-end; does not serve the $300-$2,000 benchtop buyer",
+   "source_id": "F06-S010"
+  },
+  {
+   "name": "Conquer Scientific",
+   "pricing": "GC $3,500; LC-MS $39,999-$44,999",
+   "positioning": "Refurbished analytical instruments since 2003, San Diego, multi-vendor service",
+   "weakness": "Analytical niche, far from Midwest buyers; not a benchtop competitor",
+   "source_id": "F06-S025"
+  },
+  {
+   "name": "EquipNet / Federal Equipment Co. / Agilent Certified Pre-Owned / ALT / Cambridge Scientific (LabX resellers)",
+   "pricing": "Mostly quote-based ('Please Inquire' dominates LabX)",
+   "positioning": "Asset-management contracts with large pharma/biotech (EquipNet 'exclusive contracts'), process equipment (Federal, '60 years'), OEM refurb (Agilent)",
+   "weakness": "Opaque pricing; focus on large clients and big-ticket gear; slow for small one-off buyers",
+   "source_id": "F06-S026"
+  },
+  {
+   "name": "Professional auction buyers / eBay dealers",
+   "pricing": "Bid at public auctions; eBay resale",
+   "positioning": "Experienced repeat bidders (e.g., high bidder with 15-49 paid auctions on a lab lot)",
+   "weakness": "Many sell 'as-is/untested'; little test evidence or support - the founder's differentiator",
+   "source_id": "F06-S037"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "eBay (Business & Industrial > lab equipment), Buy It Now with Best Offer",
+    "why": "Largest buyer pool with sold-price transparency; 250 free listings/month; 13.6% fee up to $7,500 (A)",
+    "cost_per_month": "$0 fixed; 13.6% + $0.40 per sale; optional promoted listings 2-5% (E)",
+    "expected_conversion": "U: sell-through per listing not observable here; target >=50% of listings sold within 60 days",
+    "grade": "E"
+   },
+   {
+    "channel": "LabX listings",
+    "why": "Specialist lab buyers; flat $30 per 90-day listing or $85/mo for 10, no commission (C)",
+    "cost_per_month": "$45-$85",
+    "expected_conversion": "U; good for $1,000+ items and quote requests",
+    "grade": "E"
+   },
+   {
+    "channel": "Direct email/phone to local startups, community-college science chairs and small labs, with a monthly stock list",
+    "why": "No fees, free local delivery is a real edge, repeat buyers; also surfaces consignment supply",
+    "cost_per_month": "$0-$20 (email tool)",
+    "expected_conversion": "~20 touches/week -> 10% reply -> 30% quote request -> 30% close = ~0.2 sales/week (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Facebook Marketplace / local classifieds for heavy items (fume hoods, -80s, incubators)",
+    "why": "Avoids LTL freight on heavy units; local pickup",
+    "cost_per_month": "$0",
+    "expected_conversion": "U",
+    "grade": "E"
+   },
+   {
+    "channel": "LabX 'Wanted Ads' leads",
+    "why": "Pre-qualified demand for specific models; buy only when a matching unit is in supply",
+    "cost_per_month": "Pay per lead (e.g., $200 for a $10-19k request)",
+    "expected_conversion": "U",
+    "grade": "C"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 20,
+   "reply_or_connect_rate": 0.1,
+   "meeting_rate": 0.3,
+   "close_rate": 0.3,
+   "cycle_days": "1-14 days marketplace; 14-45 days for institutional POs (vendor registration)",
+   "grade": "E",
+   "notes": "The direct funnel is mostly for consignment supply and repeat buyers. Marketplace listings carry most volume. Measure listing-level sell-through and days-to-sell from week 2."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Illinois business registration (Form REG-1) for Retailers' Occupation Tax; file sales tax returns on direct Illinois sales",
+   "authority_or_statute": "Illinois Department of Revenue; 35 ILCS 120 (ROT Act)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F06-S020"
+  },
+  {
+   "requirement": "Resale certificate (active IL registration/resale number) to buy inventory tax-free; verify buyers' resale/exemption numbers (universities hold exemption numbers)",
+   "authority_or_statute": "Illinois Department of Revenue, sale-for-resale rules",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F06-S019"
+  },
+  {
+   "requirement": "Marketplace facilitator collects/remits IL tax on eBay sales; founder still reports direct sales",
+   "authority_or_statute": "Illinois Department of Revenue marketplace facilitator rules",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F06-S019"
+  },
+  {
+   "requirement": "Decontamination: equipment possibly contaminated with blood/OPIM must be examined and decontaminated before servicing or shipping, with a label stating contaminated portions. Require a signed decon statement from every seller and refuse unlabelled bio equipment",
+   "authority_or_statute": "29 CFR 1910.1030(d)(2)(xiv) (OSHA); UIUC DRS close-out rules",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 40,
+   "source_id": "F06-S015"
+  },
+  {
+   "requirement": "Refrigerant: no certification to resell an intact sealed freezer; Type I certification required to repair small appliances' refrigerant circuits; Type II for larger systems; scrapping requires refrigerant recovery or a signed statement",
+   "authority_or_statute": "40 CFR 82.161, 82.155 (EPA Section 608)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "Type I exam fee U (not verified, E ~$25-$50)",
+   "source_id": "F06-S016"
+  },
+  {
+   "requirement": "Radioactive-source devices (GC electron-capture detectors, liquid scintillation counters, XRF, static eliminators): transfer is restricted to licensees and must be reported - NEVER acquire",
+   "authority_or_statute": "10 CFR 31.5 (NRC general licence); IEMA (Illinois Agreement State) rules not fetched",
+   "founder_can_do_at_19": "no",
+   "cost_usd": "n/a - avoid",
+   "source_id": "F06-S018"
+  },
+  {
+   "requirement": "Prescription/clinical medical devices: Rx devices may be sold only to or on the order of practitioners. Restrict to research-use lab instruments",
+   "authority_or_statute": "21 CFR 801.109 (FDA)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": "n/a - avoid",
+   "source_id": "F06-S039"
+  },
+  {
+   "requirement": "Hazmat shipping: do not ship items containing mercury, residual chemicals, lithium batteries or pressurised gas without DOT hazmat training; drain and clean everything",
+   "authority_or_statute": "49 CFR Parts 171-180 (DOT PHMSA) - not fetched this session (E) - unverified in this session; source_id null",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": "avoid; carrier/packer if needed",
+   "source_id": null
+  },
+  {
+   "requirement": "Export controls: sell domestic-only at first; some biological-manufacturing equipment (e.g., large fermenters, Class III cabinets) is controlled; all LQDT buyers are screened against restricted-party lists",
+   "authority_or_statute": "15 CFR 730-774 (EAR) - ECCN details not fetched (E); restricted-party screening practice per LQDT 10-K",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F06-S028"
+  },
+  {
+   "requirement": "Honest condition grading and warranty terms in listings",
+   "authority_or_statute": "FTC Act s.5 / Illinois Consumer Fraud Act (815 ILCS 505) - not fetched (E); eBay policies",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F06-S001"
+  },
+  {
+   "requirement": "General liability + product liability insurance; optional Illinois LLC; county assumed-name filing if trading under a brand",
+   "authority_or_statute": "Market practice; IL Secretary of State / county clerk (fees not verified, U)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "E $500-$1,500/yr insurance; LLC filing fee U",
+   "source_id": "F06-S020"
+  },
+  {
+   "requirement": "Biological safety cabinets need field certification at installation and whenever moved (buyer's cost) - disclose this; do not claim 'certified'",
+   "authority_or_statute": "UIUC DRS policy (institutional), NSF/ANSI 49 practice",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F06-S033"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Daily/weekly scan of surplus channels (SWAP, IU, OSU, Public Surplus, GovDeals, local close-outs); check SOLD comps; set max bid = 30% of median sold minus freight",
+    "who": "Founder",
+    "hours_per_unit": 1.0,
+    "tools": "Spreadsheet, eBay sold search (manual), saved searches"
+   },
+   {
+    "step": "Inspect (where allowed), bid, pay, schedule pickup",
+    "who": "Founder",
+    "hours_per_unit": 0.5,
+    "tools": "Card; auction accounts (later)"
+   },
+   {
+    "step": "Pickup trip (batch 3-6 units per trip; rent van/trailer when needed)",
+    "who": "Founder",
+    "hours_per_unit": 1.5,
+    "tools": "Car/rented cargo van, straps, dolly"
+   },
+   {
+    "step": "Receive: check decon statement, quarantine, clean and disinfect (70% IPA / 10% bleach as appropriate), photograph as-received",
+    "who": "Founder",
+    "hours_per_unit": 0.75,
+    "tools": "PPE, disinfectants"
+   },
+   {
+    "step": "Function test to checklist: power/electrical safety, rpm (tachometer), temperature hold (logger), balance linearity with check weights, optics; record video",
+    "who": "Founder (later technician)",
+    "hours_per_unit": 1.5,
+    "tools": "Photo tachometer, thermocouple logger, multimeter, check weights"
+   },
+   {
+    "step": "Minor repair/parts (fuses, lids, rotors, seals); scrap units that fail",
+    "who": "Founder",
+    "hours_per_unit": 0.5,
+    "tools": "Hand tools, OEM manuals"
+   },
+   {
+    "step": "List on eBay + LabX with test evidence; send stock list to local buyers",
+    "who": "Founder",
+    "hours_per_unit": 0.75,
+    "tools": "eBay, LabX, email"
+   },
+   {
+    "step": "Buyer questions, quotes, university vendor forms (W-9, supplier registration)",
+    "who": "Founder",
+    "hours_per_unit": 0.5,
+    "tools": "Email, phone"
+   },
+   {
+    "step": "Pack/crate and ship (parcel <70 lb; LTL for heavy) or local delivery",
+    "who": "Founder",
+    "hours_per_unit": 1.0,
+    "tools": "Boxes, foam, scale, carrier accounts"
+   },
+   {
+    "step": "After-sale: warranty claims, returns, bookkeeping, sales-tax filing",
+    "who": "Founder",
+    "hours_per_unit": 0.25,
+    "tools": "Spreadsheet/accounting app"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "eBay seller account",
+    "price": "$0 + 13.6% FVF + $0.40/order",
+    "purpose": "Primary sales channel (F06-S001)"
+   },
+   {
+    "tool": "LabX single listing / Ad Plan 5 / Ad Plan 10",
+    "price": "$30 per 90 days / $45/mo / $85/mo",
+    "purpose": "Specialist channel (F06-S027)"
+   },
+   {
+    "tool": "Photo tachometer, thermocouple thermometer/logger, multimeter",
+    "price": "~$80-$120 total (E)",
+    "purpose": "Function testing"
+   },
+   {
+    "tool": "Check weights set",
+    "price": "~$40-$150 (E, class dependent)",
+    "purpose": "Balance verification"
+   },
+   {
+    "tool": "Storage (10x10 unit or garage)",
+    "price": "~$100-$200/mo (E)",
+    "purpose": "Inventory space"
+   },
+   {
+    "tool": "Google Sheets",
+    "price": "$0",
+    "purpose": "Comp database, inventory, P&L"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": 1100,
+  "variable_cost_per_unit": 616,
+  "gross_margin_pct": 44,
+  "cac": 25,
+  "ltv": "~$600 contribution per buyer (E: ~1.3 purchases x ~$460); mostly one-off buyers",
+  "payback_months": "~1-3 (inventory days 50-150)",
+  "grade": "E",
+  "notes": "Base per-unit costs (E): acquisition $275 (25% of ASP; hammer prices U), fees $99 (blended eBay 13.6% on ~60% of sales, LabX/direct on the rest), unrecovered outbound freight $66, inbound pickup $44, parts $44, packaging $22, returns/warranty reserve $55, dead stock $11. This gives ~$485 contribution before labour, or ~$460 after CAC. At ~7-8 founder-hours per unit that is ~$60-$65/hour in the base case, ~$25-$35/hour in the pessimistic case (ASP $700, acquisition 35%, 8% returns) and ~$100+/hour in the optimistic case. Volume needed for monthly owner profit (fixed ~$400-$1,000/mo): $5k = ~13 units; $10k = ~26 units or a higher-ASP mix; $25k = ~$100k/mo revenue (analytical gear plus staff); $50k = ~$200k+/mo revenue. Every number depends on SOLD prices, which were not observable here."
+ },
+ "answers_28": {
+  "q01": "What is sold: tested, cleaned, documented used benchtop lab instruments (centrifuges, microscopes, balances, incubators, shakers, small freezers, hotplates/stirrers, pipettes), each with a 30-90 day DOA warranty. Also consignment/cleanout services for labs with surplus.",
+  "q02": "Who pays: small wet-lab startups, academic PIs buying outside contract catalogs, community-college teaching labs, testing/QC labs, and long-tail national buyers on eBay/LabX. Consignors pay a 30% commission out of proceeds.",
+  "q03": "Why: new benchtop gear is expensive (LabX: new centrifuges $1,500-$25,000; Ohaus FC5515R refrigerated micro $7,812 new). Recertified dealers charge ~$2k-$7.7k for common centrifuges (Marshall), while as-is auctions are pickup-only, untested and no-warranty (F06-S037). A tested unit at ~40-65% of the dealer price fills the gap.",
+  "q04": "Problem solved: equipping a lab cheaply and fast with low risk. For sellers, it recovers value from surplus and handles removal.",
+  "q05": "Frequency: per transaction. Labs re-equip a few times a year (E). Consignors are episodic (lab moves/closures).",
+  "q06": "Competitors: Marshall Scientific, BioSurplus (relaunched 2026-08), Copia Scientific, Conquer Scientific, EquipNet, Federal Equipment, Agilent Certified Pre-Owned, ALT, Cambridge Scientific, GMI, many eBay dealers and professional auction buyers (F06-S021-S026, S037).",
+  "q07": "How incumbents acquire customers: marketplace listings (LabX, eBay, Machinio), SEO-driven own sites with large catalogs (Marshall: 96 centrifuges listed), financing offers, email lists, and asset-management contracts with large biotechs on the supply side (EquipNet 'exclusive contracts').",
+  "q08": "Market prices: recertified Eppendorf 5424 $1,980.99, 5415R $3,840, 5804R $5,995, Nikon TMS $2,325, Ohaus EX124 $2,425 (C). LabX used asking: 5804R ~$1,250/unit in a lot, Nikon TMS ~$1,000/unit, BSCs $700-$3,500, -80 freezers $2,000-$6,499, HPLC stacks $12,999-$19,999 (D). Auction current bids $1-$150 (C). SOLD prices U.",
+  "q09": "Margins (E): base gross ~44% after acquisition, fees, freight, parts, returns; ~$460 contribution per $1,100 unit after CAC. Net after the founder's labour at a $45k market wage is ~breakeven to slightly positive at 6 units/month. Pessimistic loses money.",
+  "q10": "Sales cycle: days on eBay Buy It Now; 2-6 weeks for quote/PO buyers. First-time university buyers need supplier registration (T05-S019/S020).",
+  "q11": "Licences/insurance: IL REG-1 and resale number (free). No licence to resell general lab equipment. EPA Type I only if repairing refrigeration circuits. NRC/IEMA licence needed for radioactive-source devices (avoid). GL/product insurance ~$500-$1,500/yr (E). All doable at 19 except radioactive/clinical/hazmat categories, which are avoided.",
+  "q12": "Credibility difficulty: moderate. Marketplace buyers judge listings, not age, but feedback starts at zero, so the first 10 sales should be low-ticket. Universities may need a W-9 and vendor setup. Consignors need trust: start with professors/labs he knows through coursework and research.",
+  "q13": "Initial capital: $1,000 validates. Base model shows cumulative cash dipping ~-$8k in year 1 as inventory builds (E), so either grow slower or reinvest every dollar.",
+  "q14": "Capital to scale: ~$10-50k for inventory float, storage and a van to reach ~15-25 units/month. Beyond that, $100k+ only makes sense with an analytical-instrument or service line and a qualified engineer.",
+  "q15": "What $1,000 validates: (a) whether he can source units at <=30% of sold comps within ~250 miles; (b) realised sell-through, days-to-sell and margin on 4-8 units; (c) whether local labs sign consignment agreements; (d) whether any local buyer pays directly. It cannot validate scale economics or analytical-instrument repair.",
+  "q16": "What invalidates it: <3 units sold in 90 days; realised contribution <25% of revenue or <$20/founder-hour; >20% DOA/returns; <8 qualified buy opportunities per month within 250 miles; or UIUC/local sources closed to resellers with nothing else nearby.",
+  "q17": "Founder hours: ~7-8 h per unit all-in, so 15 h/week supports ~4-8 units/month. Pickup trips are the lumpy part.",
+  "q18": "Can employees do it: testing/packing yes (technician at ~$20-24/h, E); sourcing judgement and valuation are hard to delegate early. At ~$1,100 ASP a hired associate barely covers their cost (model base keeps reps at 0).",
+  "q19": "Recurring: no (partial at best via repeat buyers). A recurring add-on would be BSC certification (annually required by UIUC policy, F06-S033) or calibration/service, which needs accreditation/skills (U).",
+  "q20": "What stops replication: little. Barriers are know-how (testing, valuation), comps data, local relationships with labs/surplus offices and seller feedback history. Defensibility is low.",
+  "q21": "Operational risks: buying dead units; shipping damage on heavy items; contamination exposure; injury moving heavy equipment; storage space; account suspension on eBay.",
+  "q22": "Bottleneck: SUPPLY of good units at low cost within driving range (Public Surplus thin; GovDeals/UIUC U), then founder hours.",
+  "q23": "Extra capital unlocks: inventory float and whole lab-cleanout lots ($10k-$50k) - predictable only after measured turns. More capital beyond that mostly subsidises labour unless ASP rises.",
+  "q24": "Recession: supply rises (closures; BioSurplus relaunch cites 'surplus'); buyers trade down to used; but grant/VC cuts shrink budgets. UIUC NIH awards were roughly flat at $77-90M across FY2024-26 (A). Net effect is mixed to mildly positive (E).",
+  "q25": "Failure modes: dead inventory of niche gear; underpriced freight; returns/warranty costs; buying contaminated or radioactive items; time crunch with premed coursework/MCAT; supply dries up after a few lucky lots.",
+  "q26": "Exit: sale of inventory plus customer list/eBay store to a dealer, or small-business sale at ~1.5-3x SDE (E; no lab-reseller transaction found). Founder-dependent, so realistic exit value is low (<$100k in base).",
+  "q27": "Skills built even if it fails: instrument function knowledge, valuation, negotiation, logistics, marketplace operations, B2B selling to labs, contacts with lab managers. Useful for med-tech/life-science ventures.",
+  "q28": "Capital for a larger venture: modest, ~$15-30k/yr in base case. Its larger value is network and market knowledge for a services business (lab decommissioning, BSC certification, multi-vendor service) or a lab-tools venture."
+ },
+ "verified_numbers": [
+  {
+   "claim": "eBay final value fee for lab equipment",
+   "team_value": "13.6% up to $7,500 + 2.35% above + $0.40/order (T11-S010)",
+   "verified_value": "Same: 13.6% / 2.35% / $0.40; first 250 listings free then $0.35",
+   "changed": false,
+   "source_id": "F06-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "Marketplace fees ~10% (T05 estimate)",
+   "team_value": "~10% (E)",
+   "verified_value": "eBay 13.6%; LabX is NOT a commission - $30 per 90-day listing or $45-$150/month plans. Blended ~9% if 40% of sales move off eBay",
+   "changed": true,
+   "source_id": "F06-S027",
+   "grade": "C"
+  },
+  {
+   "claim": "Used centrifuge resale prices (T11 worked example: $1,300 sale)",
+   "team_value": "LabX asking $975-$4,125 (D)",
+   "verified_value": "LabX used asking now ~$1,000-$1,250/unit (lots); Marshall recertified $902-$7,715. A tested, non-recertified 5415R/5424-class unit ~$1,000-$1,500 is plausible; SOLD prices unobservable",
+   "changed": true,
+   "source_id": "F06-S021",
+   "grade": "C"
+  },
+  {
+   "claim": "Acquisition cost at surplus = 10-30% of resale (T11 E) / sourcing below 40% (T05)",
+   "team_value": "E, unverified",
+   "verified_value": "Current bids on public lots $1-$150 vs $1,000+ resale support a wide spread, but hammer prices, competition (repeat pro bidders) and the share of dead units are U",
+   "changed": false,
+   "source_id": "F06-S036",
+   "grade": "C"
+  },
+  {
+   "claim": "Supply availability (team assumed steady university/biotech surplus)",
+   "team_value": "'UIUC Research Park generates surplus locally' (E)",
+   "verified_value": "Public Surplus: only 9 centrifuge, 5 incubator, 4 microscope and 0 ULT/BSC/HPLC/balance lots nationally; UIUC disposal channel unverified (not on Public Surplus; policy site blocked)",
+   "changed": true,
+   "source_id": "F06-S036",
+   "grade": "C"
+  },
+  {
+   "claim": "Competitor warranty standard",
+   "team_value": "6-month at one seller (T05-S025, D)",
+   "verified_value": "Marshall 6-month parts & labor + 35% restocking fee; Copia 6-month; one LabX refurbisher 60-day parts",
+   "changed": false,
+   "source_id": "F06-S023",
+   "grade": "C"
+  },
+  {
+   "claim": "Liquidity Services GMV/revenue FY2026",
+   "team_value": "GMV $1.6B, revenue $477.9M (T11-S022)",
+   "verified_value": "Same; consignment 82.8% of GMV; 6.5M registered buyers",
+   "changed": false,
+   "source_id": "F06-S028",
+   "grade": "A"
+  },
+  {
+   "claim": "UIUC Research Park scale",
+   "team_value": "100+ companies, 2,000+ employees, 350+ startups (T27-S021)",
+   "verified_value": "Same; ~11 BioTech- and ~26 AgTech-tagged tenants across the 10-page directory (E tally)",
+   "changed": false,
+   "source_id": "F06-S032",
+   "grade": "C"
+  },
+  {
+   "claim": "BioSurplus as an established competitor",
+   "team_value": "Active marketplace + auctions (T27-S015)",
+   "verified_value": "Relaunched 2026-08-03 ('BioSurplus Returns!'); 'actively rebuilding our inventory'",
+   "changed": true,
+   "source_id": "F06-S024",
+   "grade": "C"
+  },
+  {
+   "claim": "Year-3 owner income",
+   "team_value": "T11/T05/T27 base $70k; blind combined $40-50k",
+   "verified_value": "~$26k SDE base (model), ~$4k after a market wage for the founder's 0.5 FTE; optimistic ~$200k only if full-time with higher-ASP mix and hires",
+   "changed": true,
+   "source_id": "F06-S038",
+   "grade": "E"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "IL REG-1 registration / resale number",
+    "usd": 0,
+    "why": "Buy tax-free for resale; legal direct sales"
+   },
+   {
+    "item": "Test kit: photo tachometer, K-type thermocouple logger, multimeter",
+    "usd": 100,
+    "why": "Objective function tests and test videos = the product differentiator"
+   },
+   {
+    "item": "Check weights (100 g/200 g, F-class or similar)",
+    "usd": 60,
+    "why": "Verify balances"
+   },
+   {
+    "item": "PPE and disinfectants (nitrile gloves, 70% IPA, bleach, wipes)",
+    "usd": 40,
+    "why": "Safe decontamination"
+   },
+   {
+    "item": "Packaging (double-wall boxes, foam)",
+    "usd": 60,
+    "why": "Parcel shipping without damage claims"
+   },
+   {
+    "item": "Inventory: 4-6 benchtop units bought at <=30% of median sold comp",
+    "usd": 560,
+    "why": "Real buy-test-sell cycle; spend only when a qualifying lot appears"
+   },
+   {
+    "item": "LabX Ad Plan 5 x 2 months",
+    "usd": 90,
+    "why": "Specialist channel test vs eBay"
+   },
+   {
+    "item": "Reserve for one return/warranty or van rental",
+    "usd": 90,
+    "why": "Do not spend unless needed"
+   }
+  ],
+  "day1": [
+   "Register on MyTax Illinois (REG-1)",
+   "Build a sold-comps sheet: 100+ eBay SOLD results across 15 models (Eppendorf 5415/5424/5804, Sorvall Legend, Nikon TMS, Olympus CK2, Ohaus Explorer/Pioneer, VWR incubators, shakers, stir plates)",
+   "Write the do-not-buy list (radioactive sources per DRS PDF, clinical Rx devices, mercury, unlabelled bio equipment, damaged refrigerant lines)",
+   "Set saved searches on Public Surplus, GovDeals, UW SWAP, IU/OSU"
+  ],
+  "week1": [
+   "Visit UIUC surplus/F&S in person to learn whether and how the public/resellers can buy lab surplus (biggest open question)",
+   "Ask 5 professors/lab managers he knows whether they have idle equipment to consign (70/30 split) - a written agreement is the evidence",
+   "Visit Parkland College science department to learn what they buy and how",
+   "Bid only on qualifying lots; cap = 30% of median sold minus freight"
+  ],
+  "month1": [
+   "Acquire 2-4 units, test, video, list on eBay + LabX",
+   "Send a stock list to 20 local prospects (Research Park startups, CC chairs)",
+   "Track hours per unit, landed cost, listing views/watchers"
+  ],
+  "day90": [
+   "Target >=6 units sold, >=$3,000 revenue, >=1 signed consignment, >=1 direct (non-marketplace) local buyer",
+   "Compute realised contribution % and $/hour; median days-to-sell; return rate; qualified buy opportunities per month"
+  ],
+  "continue_if": ">=6 units sold in 90 days AND realised contribution >=40% of revenue AND >=$35 per founder-hour AND returns <=10% AND >=8 qualified buy opportunities/month within 250 miles at <=30% of sold comp",
+  "pivot_if": "Contribution 25-40% OR supply <8 qualified opportunities/month -> pivot to consignment-only/lab-cleanout service (no inventory risk) or to the highest-margin single category found; if labs ask for service rather than gear, test BSC/calibration service partnering",
+  "kill_if": "<3 units sold in 90 days OR contribution <25% OR <$20 per founder-hour OR >20% DOA/returns OR no accessible supply within 250 miles",
+  "why_this_tests_real_demand": "Arms-length buyers paying full price for a specific tested unit, plus signed consignment agreements and repeat/direct local purchases, are revealed demand. No website, logo or LLC is needed. The test also measures the real constraint (supply at a discount) with actual bids."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12 months of books showing >=60 units sold, realised contribution >=40% after all costs, inventory turns >=4x/yr, return rate <=10%, and a backlog of qualified supply (consignment agreements or lab cleanouts) that exceeds his capacity. That proves $10-50k of inventory/warehouse capital would turn predictably.",
+  "accelerate_vs_subsidise": "$10k-$50k for inventory float, storage and a van ACCELERATES once supply exceeds capacity and margins are measured. Hiring sourcers/technicians at ~$1,100 ASP SUBSIDISES labour (marginal contribution of ~$3.6k/month vs ~$4k cost). Capital becomes accelerative again only with higher-ASP instruments or recurring service revenue, which require skills not yet shown. $500k+ is not useful yet."
+ },
+ "recession_behaviour": "Counter-cyclical supply (lab closures, biotech downsizing; BioSurplus relaunched citing surplus) and some trade-down demand, offset by grant/VC budget cuts. UIUC NIH funding was roughly flat FY2024-26 ($77M/$90M/$86M, A). Expect lower prices but cheaper inventory; mixed overall (E).",
+ "failure_modes": [
+  "Supply too thin or captured by professional bidders and asset-management contracts",
+  "Dead/unsellable inventory and freight losses on heavy units",
+  "Warranty returns and damage claims eroding the thin per-unit margin",
+  "Contamination or radioactive-source incident (legal and safety)",
+  "Founder time collapse during premed coursework/MCAT, leaving inventory unsold",
+  "eBay account limits or feedback problems early on"
+ ],
+ "exit": {
+  "path": "Sell the inventory, eBay/LabX store and buyer list to a regional dealer, or fold into a service business. A standalone exit at 1.5-3x SDE is plausible only with a non-founder-dependent team (E).",
+  "comps": [
+   {
+    "deal_or_benchmark": "Empire Flippers marketplace stated averages (online businesses)",
+    "multiple": "2.2x typical, 2.4x premium, 3.2x >$1M profit (net profit)",
+    "source_id": "T11-S021",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Liquidity Services acquisition of Auction Software (Jan 2025)",
+    "multiple": "U (price disclosed but profit not found)",
+    "source_id": "F06-S028",
+    "grade": "U"
+   },
+   {
+    "deal_or_benchmark": "BizBuySell Insight Report",
+    "multiple": "U (403 - not accessible)",
+    "source_id": null,
+    "grade": "U"
+   }
+  ]
+ },
+ "realistic_ceiling": "Part-time student: ~$15-35k/yr SDE. Full-time owner-operator with a technician and an up-market mix: ~$150-400k SDE (optimistic model $200k by year 3). Beyond ~$0.5-1M EBITDA requires asset-recovery contracts, an analytical service team or acquisitions (Marshall/EquipNet scale). No evidence supports that path for this founder within 5-10 years.",
+ "pathway_c": "The lab-market network (lab managers, surplus offices, startups) and instrument knowledge feed: (1) lab decommissioning/cleanout services for closures and moves; (2) recurring BSC certification and calibration services (UIUC requires annual BSC certification, F06-S033; accreditation U); (3) multi-vendor instrument service like Copia/Conquer; (4) a distribution/rep business for new lab consumables. Each has more recurring revenue and defensibility than pure resale.",
+ "wrong_if": [
+  "eBay SOLD comps show tested benchtop units actually sell at <=2x landed cost, or sell-through <30% in 60 days",
+  "UIUC and nearby universities give a reseller regular, cheap access to lab surplus (would raise volume and margin above base)",
+  "Local labs sign consignment readily, removing inventory risk (would strengthen it)",
+  "Founder can learn analytical-instrument repair quickly, lifting ASP to $5-15k",
+  "Professional auction buyers bid lab lots up close to resale value, collapsing the spread"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, this is [Name]. I'm a UIUC chemistry student and I run a small business that tests and resells used lab equipment locally. I'm not selling anything today. I'm calling to ask two quick things: does your lab ever have idle equipment you'd like gone, like centrifuges, incubators or balances? And when you buy benchtop gear, do you ever consider tested used units? If it's useful I can send a one-page stock list and our consignment terms. You keep ownership until it sells, and I handle the testing, listing and shipping for 30% of the sale price.",
+  "cold_emails": [
+   "Subject: Tested used lab equipment, delivered free around Champaign\n\nHi [Name], I'm a UIUC chemistry student. I test, decontaminate and resell used benchtop lab instruments, with a test video and a 30-day warranty on every unit, at roughly half of recertified-dealer prices. Attached is this month's stock list (e.g., [model] tested at [rpm/temp] - $[price]). Delivery is free within 100 miles. If you have idle equipment, I also take items on consignment and you keep 70% of the sale. Would either be useful? [Name, phone]. Reply 'no thanks' and I won't email again.",
+   "Subject: Re: tested lab equipment\n\nHi [Name], just following up once. We just tested a [model] that may suit [their work]. Video: [link]. Happy to hold it for 48 hours if useful. [Name]",
+   "Subject: Last note - surplus equipment\n\nHi [Name], last note from me. If your lab is moving or clearing out equipment this year, I can remove, test and sell it on consignment so it doesn't go to scrap. A decontamination statement is required. Thanks, [Name]. (Reply 'stop' to opt out.)"
+  ],
+  "linkedin_message": "Hi [Name], I'm a UIUC chem student running a small used-lab-equipment business (tested units with a video and warranty, free local delivery, and consignment for idle gear). Could I send you our monthly stock list?",
+  "voicemail": "Hi [Name], this is [Name], a UIUC student who tests and resells used lab equipment locally. I take idle equipment on consignment and sell tested units at about half dealer prices. My number is [phone]. Again, [phone]. Thanks.",
+  "discovery_questions": [
+   "What equipment do you expect to buy in the next 6 months, and what is your budget per item?",
+   "Do you have to buy through iBuy/contract vendors, or can you buy from a small vendor with a W-9?",
+   "What would make you trust a used unit: test video, warranty length, an on-site demo?",
+   "Do you have idle or retired equipment? Who approves its disposal?",
+   "How do you handle decontamination when equipment leaves your lab?",
+   "Who else in your building buys equipment?"
+  ],
+  "objections": [
+   {
+    "objection": "We have to buy from contracted vendors",
+    "response": "Understood. Many labs can buy small items with a P-card or a one-time vendor setup. I can provide a W-9 and a written quote, and for consignment there's nothing to buy."
+   },
+   {
+    "objection": "Used equipment is risky",
+    "response": "Every unit comes with a test video and data, plus a 30-day warranty (longer on larger items). If it fails, I replace or refund."
+   },
+   {
+    "objection": "You're a student",
+    "response": "Yes, which is why I'm cheaper and local. You can see and test the unit before paying."
+   },
+   {
+    "objection": "We just throw old stuff in surplus",
+    "response": "Surplus typically sells as-is for very little. Consignment usually returns more, with no work for you."
+   }
+  ],
+  "proposal_outline": "1) Items and model numbers; 2) test results and video links; 3) price, warranty, delivery date; 4) decontamination statement; 5) payment terms (card, PO net 30); 6) consignment terms if relevant (70/30, 90-day listing, return or donate if unsold).",
+  "suppliers_or_partners": [
+   {
+    "name": "UW-Madison SWAP",
+    "role": "Public surplus auctions incl. Lab/Medical",
+    "source_id": "F06-S013"
+   },
+   {
+    "name": "IU Surplus",
+    "role": "Public surplus store + GovDeals",
+    "source_id": "F06-S011"
+   },
+   {
+    "name": "Ohio State Surplus",
+    "role": "Public sale/auction + GovDeals",
+    "source_id": "F06-S012"
+   },
+   {
+    "name": "Public Surplus (State of Illinois Surplus, community colleges)",
+    "role": "Agency auctions",
+    "source_id": "F06-S014"
+   },
+   {
+    "name": "BioSurplus logistics vendor directory (Pak Mail/Navis crating)",
+    "role": "Crating/LTL partners for heavy items",
+    "source_id": "F06-S024"
+   },
+   {
+    "name": "LabX",
+    "role": "Sales channel + wanted ads",
+    "source_id": "F06-S027"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "eBay",
+    "price": "13.6% FVF + $0.40/order",
+    "purpose": "Sales"
+   },
+   {
+    "tool": "LabX",
+    "price": "$30/listing or $45-$85/mo",
+    "purpose": "Specialist sales"
+   },
+   {
+    "tool": "Google Sheets",
+    "price": "$0",
+    "purpose": "Comps, inventory, P&L"
+   },
+   {
+    "tool": "Free email (opt-out compliant)",
+    "price": "$0",
+    "purpose": "Stock-list outreach (CAN-SPAM opt-out)"
+   }
+  ],
+  "student_weekly_schedule": "~15 h/week: Mon 1 h scan auctions/comps; Tue 2 h outreach + quotes; Wed 3 h test/clean bench session; Thu 2 h listings/photos; Fri 1 h ship/pack; Saturday 5 h pickup trip (every 2-3 weeks) or extra bench time; Sun 1 h bookkeeping/metrics. Pause buying during exam weeks; sell from stock only.",
+  "weekly_metrics": [
+   {
+    "metric": "Qualified buy opportunities found (<=30% of sold comp)",
+    "target": ">=2/week"
+   },
+   {
+    "metric": "Units acquired",
+    "target": "1-2/week"
+   },
+   {
+    "metric": "Units listed",
+    "target": "1-2/week"
+   },
+   {
+    "metric": "Units sold",
+    "target": ">=1/week by month 2"
+   },
+   {
+    "metric": "Realised contribution per unit",
+    "target": ">=$400 or >=40%"
+   },
+   {
+    "metric": "Founder hours per unit",
+    "target": "<=8"
+   },
+   {
+    "metric": "Outreach touches",
+    "target": "20/week"
+   },
+   {
+    "metric": "Consignment agreements",
+    "target": ">=1 by day 60"
+   }
+  ],
+  "first_10_actions": [
+   "Register REG-1 on MyTax Illinois",
+   "Build the 100-comp SOLD price sheet",
+   "Write the testing checklist and do-not-buy list",
+   "Buy test tools (~$160)",
+   "Walk into UIUC surplus/F&S and ask how public/reseller sales work",
+   "Ask 5 known labs about consignment",
+   "Set saved searches on SWAP, Public Surplus, GovDeals, IU, OSU",
+   "Buy first 2 qualifying units (<=$300 total)",
+   "Test, video, list on eBay + LabX",
+   "Send the stock list to 20 local prospects from prospects.csv"
+  ]
+ }
+}

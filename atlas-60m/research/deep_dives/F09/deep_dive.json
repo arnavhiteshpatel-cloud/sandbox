@@ -1,0 +1,266 @@
+{
+ "id": "F09",
+ "name": "Small-commercial janitorial in Champaign-Urbana (offices, dental/medical/vet, small retail, churches) with storefront window/pressure-wash add-ons (T06-001 + T06-003)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Demand and local price levels hold up better than the team showed. Federal awards for small Champaign-Urbana sites price at $650-$1,209 a month (grade A), and 1,910 county establishments have 5-49 employees. But four things weaken the team's case. (1) Illinois' ABC test (IDES, A) makes the planned 'subcontract to individual cleaners' phase legally fragile, so the business must be W-2 from day one (or use genuine multi-client firms). (2) Champaign's commercial-solicitor licence plausibly covers cold walk-ins ($225/yr + $1,000 bond, A), which the team missed. (3) Only Coverall of the four named franchisors claims Champaign coverage; the real incumbent is RamClean (W-2 crews, GPS inspections, backup crews), so 'unreliable incumbents' is not a given. (4) With the founder selling about 0.3 FTE in term, base-case owner earnings are about $5-20k a year in years 1-3, not $45-70k. It stays a cheap, fast, real-demand test and a management-skills engine. Its ceiling is low.",
+ "business_model": "Register an assumed name or LLC, buy $1M/$2M general liability and a janitorial bond (~$70/month), and register with IDES as an employer before the first hire. Sell month-to-month (30-day cancellable) evening cleaning agreements to owner-run offices of 1,000-6,000 sq ft in Champaign, Urbana and Savoy: dental, veterinary, optometry, chiropractic/PT, CPA/law/insurance offices, and churches. Price per site from a walkthrough. Estimate labour hours with production rates of about 1,500-2,500 sq ft per hour, then quote about $38-42 per labour-hour as a flat monthly fee (typically $450-$1,200). Bill an initial deep clean separately. Deliver with part-time W-2 cleaners (UIUC/Parkland students and local adults at $16-17.50/h), scheduled in 1.5-3 h evening shifts. The founder cleans the first account himself and inspects every site weekly with a written checklist and photo log. Use genuinely independent, insured, multi-client cleaning companies only for overflow or specialty work (floor strip/wax, carpet extraction, windows), and always under a written subcontract with COIs. Add storefront window cleaning and quarterly pressure washing as upsells to the same managers. Collect by ACH/card autopay. Hire a salaried ops lead at about 15 accounts.",
+ "icps": [
+  {
+   "name": "Owner-run dental / veterinary / eye-care practice",
+   "firmographics": "Champaign County 2023: 62 dental offices, 28 veterinary, 9 optometry, 97 other health practitioners (CBP); typically 5-19 employees, 1,500-5,000 sq ft, single site, owner-dentist/DVM/OD decides with office manager.",
+   "pain": "Needs nightly or 3-5x/week cleaning of clinical-adjacent areas; patient-facing appearance; unreliable solo cleaners; wants documented checklists and staff who can handle sharps/biohazard boundaries (OSHA BBP).",
+   "budget_evidence": "Thumbtack Champaign: office clean average $200/visit; <=1,000 sq ft $120/visit (C). Local federal small sites $650-$1,209/month (A). Ambulatory health care payroll in county $689M/yr (CBP), so cleaning is a trivial share of costs.",
+   "source_ids": [
+    "F09-S001",
+    "F09-S011",
+    "F09-S014",
+    "F09-S016",
+    "F09-S018"
+   ]
+  },
+  {
+   "name": "Small professional office (CPA, law, insurance agency, financial adviser)",
+   "firmographics": "Champaign County 2023: 41 accounting, 61 law, 91 insurance agencies, 54 securities, 86 bank/credit-union branches; mostly <10 employees; 1,000-4,000 sq ft; office manager or partner decides.",
+   "pain": "1-3x/week cleaning; tax-season peaks; often in multi-tenant buildings where the landlord may or may not provide janitorial (qualify first).",
+   "budget_evidence": "USDA Champaign County office paid $7,800/yr ($650/month) in 2015-16 (A); Army recruiting station Urbana $988/month in 2025-26 (A).",
+   "source_ids": [
+    "F09-S001",
+    "F09-S016",
+    "F09-S018"
+   ]
+  },
+  {
+   "name": "Churches and small property managers/landlords",
+   "firmographics": "150 religious organisations in Champaign County (CBP 2023); 37 residential and 9 nonresidential property managers, 77 lessors of real estate.",
+   "pain": "Churches: weekly post-service clean on weekends, volunteer fatigue. Property managers: lobbies/hallways, vacant-suite turns, office space; one relationship can cover several sites.",
+   "budget_evidence": "No local price observed (U); buy on price, so expect lower $/hour (E).",
+   "source_ids": [
+    "F09-S001",
+    "F09-S034"
+   ]
+  }
+ ],
+ "offer": "'Night-clean with proof.' A fixed monthly price for 1-5 visits per week, a written scope checklist per room, and a photo-verified visit log sent weekly. Also: a named supervisor who inspects weekly, a 24-hour make-good on any missed item, and a COI naming the client as additional insured. Month-to-month (30-day cancel), first month's deep clean at cost, and an optional storefront-glass and entrance pressure-wash add-on.",
+ "pricing": {
+  "our_price": "Quote $38-42 per estimated labour-hour, packaged as a monthly flat fee. Example: 2,500 sq ft dental office, 3x/week, ~1.5 h/visit = ~19.5 h/month -> $750/month. Small 1x/week office: $250-400/month. Initial deep clean $150-350. Storefront glass $25-60/visit as add-on (E).",
+  "rationale": "Loaded W-2 labour is ~$19.3/h ($16.50 + ~17% burden). At $38-42/h billed, gross margin is ~40% before supervision, inside the band the local federal awards imply, and below Thumbtack's one-off $35-90/h. Do not compete for 14-bidder federal RFQs on price; compete with owner-run clinics on reliability and proof.",
+  "competitor_prices": [
+   {
+    "competitor": "Reliance Contractors Inc (Miami FL) - Army recruiting station IL073 Urbana, 12-month custodial",
+    "price": "$11,850/yr (~$988/month), 14 offers received, 2025-26",
+    "source_id": "F09-S016",
+    "grade": "A"
+   },
+   {
+    "competitor": "Sanford Federal Inc - same site, 2021-2025",
+    "price": "$53,182 over ~44 months (~$1,209/month), 2 offers",
+    "source_id": "F09-S017",
+    "grade": "A"
+   },
+   {
+    "competitor": "Upkeep Maintenance Service Inc (Urbana) - USDA Champaign County office",
+    "price": "$7,800/yr (~$650/month), 2015-16",
+    "source_id": "F09-S018",
+    "grade": "A"
+   },
+   {
+    "competitor": "McGuire Janitorial (Champaign) - FAA CMI tower Savoy",
+    "price": "$33,000/yr (~$2,750/month), 2016-17",
+    "source_id": "F09-S019",
+    "grade": "A"
+   },
+   {
+    "competitor": "Ada S. McKinley Community Services - USGS Urbana",
+    "price": "~$3,300/month (2020-25, AbilityOne-type)",
+    "source_id": "F09-S020",
+    "grade": "A"
+   },
+   {
+    "competitor": "Thumbtack Champaign commercial cleaners (marketplace)",
+    "price": "$25-$90/hour; office clean avg $200/visit; <=1,000 sq ft $120",
+    "source_id": "F09-S014",
+    "grade": "C"
+   },
+   {
+    "competitor": "Thumbtack national commercial cleaning",
+    "price": "$161-$402 per clean; 2-3k sq ft $435, 4-5k sq ft $834 per one-off clean",
+    "source_id": "F09-S013",
+    "grade": "C"
+   },
+   {
+    "competitor": "RamClean, Precision Maintenance, Coverall, ServiceMaster CU",
+    "price": "not published (U)",
+    "source_id": "F09-S023",
+    "grade": "U"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Champaign County IL",
+    "metric": "All employer establishments 2023",
+    "value": 4237,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Establishments with 5-49 employees 2023 (823+628+459)",
+    "value": 1910,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Offices of dentists (621210) 2023",
+    "value": 62,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Offices of physicians exc. mental health (621111) 2023",
+    "value": 44,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Offices of other health practitioners (6213) 2023",
+    "value": 97,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Veterinary services (541940) 2023",
+    "value": 28,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Professional, scientific & technical services (54) 2023",
+    "value": 399,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Finance & insurance (52) 2023",
+    "value": 277,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Religious organisations (813110) 2023",
+    "value": 150,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Retail trade (44-45) establishments 2023",
+    "value": 562,
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Janitorial services employer establishments (561720) 2023 / employees",
+    "value": "40 / 779 (payroll $24.98M = $32.1k per employee)",
+    "source_id": "F09-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Janitorial nonemployer firms (56172) 2022 / receipts",
+    "value": "372 / $6.73M (avg ~$18k)",
+    "source_id": "F09-S003",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Federal janitorial/custodial awards placed in county since 2012",
+    "value": "~25 awards; small sites $650-$3,300/month",
+    "source_id": "F09-S038",
+    "grade": "A"
+   },
+   {
+    "geo": "USA",
+    "metric": "Janitors and building cleaners employed 2025 / openings per year",
+    "value": "2,432,600 / 321,800",
+    "source_id": "F09-S033",
+    "grade": "A"
+   }
+  ],
+  "notes": "Reachable market estimate (E): about 600-900 county establishments fit the office/clinic/church ICP. Assume ~40% outsource cleaning to a vendor (the rest are in-house, landlord-provided or DIY) and a ~$600/month average. That gives roughly 250-350 vendor-served accounts worth ~$2-2.5M/year, already served by 40 employer janitorial firms and 372 nonemployers. Total local janitorial-employer payroll is ~$25M, but that includes large institutional work. A 10% share of the small-account segment is ~30 accounts, about $250k/year of revenue. Growth beyond ~60-80 accounts requires larger buildings, a second metro (Bloomington-Normal, Decatur, Danville) or acquisitions. Note: UIUC and Carle/Christie/OSF operate their own large facilities and are not the target."
+ },
+ "competitors": [
+  {
+   "name": "RamClean (Champaign office, 2513 W Springfield Ave)",
+   "pricing": "not published (U)",
+   "positioning": "Regional commercial janitorial; 'trained, uniformed, and bonded W2 employees', GPS-based management with scheduled inspections, mobile backup crews, ISSA-certified; also floor care, carpet, construction clean; serves C-U, Decatur, Danville, Mattoon.",
+   "weakness": "Targets larger sites (malls, industrial). A 1x/week 1,500 sq ft clinic may be below their priority. Reviews not retrievable this session (U).",
+   "source_id": "F09-S024"
+  },
+  {
+   "name": "Coverall of Illinois (franchise)",
+   "pricing": "not published (U); FDD Item 19 not retrieved (state databases blocked)",
+   "positioning": "Claims service in Champaign via franchise business owners; Core 4 process; health-focused.",
+   "weakness": "Franchise model history: Awuah v. Coverall franchisee paid >$14k and typically grossed <$1,300/month; misclassification rulings. Quality depends on individual franchisee.",
+   "source_id": "F09-S026"
+  },
+  {
+   "name": "Precision Maintenance (since 1978)",
+   "pricing": "not published (U)",
+   "positioning": "2nd-generation family firm: residential windows + commercial janitorial across C-U.",
+   "weakness": "Small family capacity; window-led. Possible acquisition target rather than threat (E).",
+   "source_id": "F09-S025"
+  },
+  {
+   "name": "ServiceMaster Facility Services CU (franchise, 3611 N Staley Rd)",
+   "pricing": "not published (U)",
+   "positioning": "National brand, commercial janitorial.",
+   "weakness": "Website not readable (JS); no data.",
+   "source_id": "F09-S023"
+  },
+  {
+   "name": "Local owner-operators: Illini Janitorial, McGuire Janitorial, Upkeep Maintenance Service, ESS Clean, Simply Spotless, Magical Cleaning Services, Harris Janitorial & Pest",
+   "pricing": "Upkeep: $650/month USDA office (2015-16); McGuire: $2,750/month FAA tower (2016)",
+   "positioning": "Long-tenured local firms (YP shows 16-78 years in business for some); win federal small sites.",
+   "weakness": "Little web presence and no proof-of-service reporting visible (E). Owner-age/succession risk is a possible acquisition source (U).",
+   "source_id": "F09-S023"
+  },
+  {
+   "name": "372 nonemployer cleaners in Champaign County",
+   "pricing": "$25-$90/h on Thumbtack (C)",
+   "positioning": "Solo cleaners, cash-priced, mostly residential.",
+   "weakness": "No backup when sick; often no COI/bond. This is the team's 'unreliable incumbent' thesis (plausible, E).",
+   "source_id": "F09-S003"
+  },
+  {
+   "name": "Out-of-state federal primes (Reliance Contractors, Sanford Federal, Bailey's Premier)",
+   "pricing": "$988-$1,209/month for the Urbana recruiting station",
+   "positioning": "Bid federal small-site RFQs nationwide, then subcontract locally (inferred, E).",
+   "weakness": "Need a local sub. That is a channel for him, not just a competitor.",
+   "source_id": "F09-S016"
+  },
+  {
+   "name": "Window Genie of Champaign; Excel Eco Clean; Clean Cut Painting & More (for T06-003 add-ons)",
+   "pricing": "not published (U); Thumbtack Champaign window cleaning avg $165-180/job (C)",
+   "positioning": "Franchise window/pressure-wash; soft-wash exterior for commercial/government buildings.",
+   "weakness": "Residential-led; storefront maintenance routes are low-ticket for them (E).",
+   "source_id": "F09-S036"
+  },
+  {
+   "name": "Jan-Pro, Jani-King, Vanguard, Anago",
+   "pricing": "FDD fees not published on sites",
+   "positioning": "No Central Illinois region pages found: Jan-Pro and Jani-King list Chicago-area regions only, Vanguard's nearest are Chicago and Indianapolis (S027-S029). Anago's location list was not parsed (U).",
+   "weakness": "Not a present local force in C-U on available evidence. The team overstated them.",
+   "source_id": "F09-S029"
+  }
+ ]
+}
