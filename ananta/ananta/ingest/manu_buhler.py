@@ -117,10 +117,7 @@ _PRINTED_PAGE = re.compile(r"^\s*(\d{1,3})\s|\s(\d{1,3})\s*$")
 _HEAD_LOOSE = re.compile(r"^\W{0,3}(?:\d{1,3}\s+.*)?[IVXLTl1in]{1,5}\s*[,.]\s*[\dIlTSsOoZz]{1,4}\s*[.,-]?(?:\s+[A-Za-z].*)?$")
 
 
-def is_running_head(p: c.DPara) -> bool:
-    if p.idx != 0 or len(p.lines) != 1:
-        return False
-    ln = p.lines[0]
+def is_running_head(ln: str) -> bool:
     return bool(_HEAD.search(ln) or (_HEAD_LOOSE.match(ln) and len(ln) < 70))
 
 
@@ -152,11 +149,11 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
     for page in pages:
         if finished:
             break
-        c.classify_page(page, body_pitch, body_h)
+        c.classify_page(page, body_pitch, body_h, is_running_head)
         ppage = None
         page_notes = False
         for p in page:
-            if is_running_head(p):
+            if p.cls == "head":
                 ppage = printed_page(p.lines[0])
                 st["running_heads_removed"] += 1
                 continue

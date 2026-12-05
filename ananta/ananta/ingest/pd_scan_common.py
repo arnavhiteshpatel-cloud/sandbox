@@ -339,20 +339,31 @@ def type_vote(p: DPara, body_pitch: float, body_h: float) -> str:
     return "?"
 
 
-def classify_page(page: list[DPara], body_pitch: float, body_h: float) -> None:
-    """Mark each paragraph body / note / junk. SBE foot-notes are set about 80% of the body size and always
-    follow the body text of the page, so from the first paragraph whose type size says 'note' to the end of
-    the page everything is a note; ambiguous paragraphs before it are body. A paragraph with fewer than 3
-    letters is junk (scan specks, stray page-edge characters)."""
+def classify_page(page: list[DPara], body_pitch: float, body_h: float, is_head=None) -> None:
+    """Mark each paragraph head / body / note / junk. A paragraph with fewer than 3 letters is junk (scan
+    specks, stray page-edge characters); the first other paragraph is the running head if `is_head(text)`
+    says so. SBE foot-notes are set about 80% of the body size and always follow the body text of the page,
+    so from the first later paragraph whose type size says 'note' to the end of the page everything is a note;
+    ambiguous paragraphs before it are body."""
     in_notes = False
+    first = True
     for p in page:
         letters = sum(ch.isalpha() for ch in p.text)
         if letters < 3:
             p.cls = "junk"
             continue
-        if not in_notes and p.idx > 0 and type_vote(p, body_pitch, body_h) == "note":
+        if first:
+            first = False
+            if is_head is not None and len(p.lines) == 1 and is_head(p.lines[0]):
+                p.cls = "head"
+                continue
+            if type_vote(p, body_pitch, body_h) == "note":
+                p.cls = "note"     # a page that starts with notes (continued from the previous page)
+                in_notes = True
+                continue
+        elif not in_notes and type_vote(p, body_pitch, body_h) == "note":
             in_notes = True
-        p.cls = "note" if in_notes or (p.idx == 0 and type_vote(p, body_pitch, body_h) == "note") else "body"
+        p.cls = "note" if in_notes else "body"
 
 
 def body_metrics(pages: list[list[DPara]]) -> tuple[float, float]:

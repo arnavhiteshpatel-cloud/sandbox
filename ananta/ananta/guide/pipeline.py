@@ -592,6 +592,79 @@ class Guide:
                 user_notes.append(f"The library has no commentary by {', '.join(missing)} on {label}. Do not state "
                                   f"what it says; mark anything you add about it as unverified background.")
 
+    # works whose verses have classical commentary in English in the library, attached to their verse cards
+    _COMMENTED_WORKS = ("bhagavad-gita", "brahma-sutra", "yoga-sutra", "katha-upanishad", "kena-upanishad",
+                        "isha-upanishad")
+
+    def _grounding(self):
+        """The Phase II retriever (situations, reading notes, concept graph, verse units, fusion, harm filter), built
+        once per Retriever and kept on it: a Guide is made per request, the indexes are not."""
+        r = self.retriever
+        gr = getattr(r, "_guide_retriever", None) if r is not None else None
+        if gr is None:
+            from ..search.guide_retrieval import GuideRetriever
+            gr = GuideRetriever(self.lib, r if hasattr(r, "search") else None, getattr(r, "embedder", None),
+                                reranker=getattr(r, "reranker", None))
+            if r is not None:
+                try:
+                    r._guide_retriever = gr
+                except Exception:
+                    pass
+        return gr
+
+    @staticmethod
+    def _reading_note(note: dict | None, why: list[str], budget: int = 420) -> str | None:
+        """A compact reading note for one source card: what the passage says (plain), what the curators say it is
+        for here (why), and its cautions. Ananta's notes, not scripture."""
+        if not note and not why:
+            return None
+        parts = []
+        if note:
+            if note.get("plain"):
+                parts.append(note["plain"].strip())
+            app = [a for a in (note.get("applies_to") or []) if isinstance(a, dict) and a.get("limits")]
+            if app:
+                parts.append("Limits: " + app[0]["limits"].strip())
+        w = [x for x in why if x and (not note or x != note.get("title"))][:1]
+        if w:
+            parts.insert(0, "Why here: " + w[0].strip())
+        if note and note.get("cautions"):
+            parts.append("Caution: " + str(note["cautions"][0]).strip())
+        text = " ".join(parts)
+        return (text[:budget].rsplit(" ", 1)[0] + " …") if len(text) > budget else text
+
+    def _attach_commentary(self, cards: list[dict], question: str, used: set[str], max_cards: int) -> None:
+        """For the top verse cards of the Gītā, Brahma-sūtra, Yoga-sūtra and the Upaniṣads: the English classical
+        commentary on the same verse (the part that bears on the question), as a card of its own placed after the
+        sources, so it can be quoted and checked like any source."""
+        added = 0
+        for c in list(cards):
+            if added >= max_cards:
+                break
+            if c.get("work_id") not in self._COMMENTED_WORKS or (c.get("kind") or "").startswith("commentary"):
+                continue
+            ref = c.get("ref") or ""
+            rows = self.lib.by_ref(c["work_id"], ref)
+            eds = {r["edition_id"]: self.lib.edition(r["edition_id"]) or {} for r in rows}
+            comm = [r for r in rows if (eds[r["edition_id"]].get("kind") or "").startswith("commentary")
+                    and r.get("lang") == "en" and eds[r["edition_id"]].get("retrieval") == "conversation"]
+            if not comm:
+                # commentary numbered by paragraph under the verse ("1.2.p1")
+                comm = [p for p in (self.lib.passage(r["pid"]) for r in self.lib.db.execute(
+                    "SELECT p.pid FROM passages p JOIN editions e USING(edition_id) WHERE p.work_id=? AND p.ref LIKE ? "
+                    "AND e.kind LIKE 'commentary%' AND e.lang='en' AND e.retrieval='conversation' ORDER BY p.seq "
+                    "LIMIT 3", (c["work_id"], ref + ".p%"))) if p]
+            for r in comm[:1]:
+                pid = r.get("pid") or f"{r['edition_id']}:{r['ref']}"
+                if pid in used:
+                    continue
+                cc = self._source_card(len(cards) + 1, [pid], text=_best_window(r["text"], question, size=900))
+                if cc:
+                    cc["commentary_on"] = c["n"]
+                    cards.append(cc)
+                    used.add(pid)
+                    added += 1
+
     def retrieve(self, analysis: dict, history: list[dict], opts: GuideOptions) -> tuple[list[dict], dict, list[str]]:
         user_text = history[-1]["content"]
         pinned, user_notes = self.pinned_from_user(user_text)
@@ -623,63 +696,39 @@ class Guide:
             except Exception:
                 qvec = None
         concepts = [] if crisis_now else self.knowledge.match_concepts(themes, blob, k=2, qvec=qvec)
-        verse_concepts = [] if crisis_now else self.knowledge.match_concepts(themes, blob, k=2, qvec=qvec,
-                                                                             floor=CONCEPT_VERSE_FLOOR)
-        # the key verses of the concepts that fit this situation (curated in knowledge/concepts.jsonl): search alone
-        # rarely surfaces them, because long epic passages outnumber single verses (eval/results/REPORT.md §2)
-        added = 0
-        for c in verse_concepts:
-            if added >= opts.concept_verses or len(cards) >= opts.max_sources:
-                break
-            for locus in c.get("key_loci") or []:
-                card = self._locus_card(len(cards) + 1, locus)
-                if card and at_risk and unsafe_for_person_at_risk(card.get("text", "")):
-                    continue
-                if card and not (set(card["pids"]) & used):
-                    cards.append(card)
-                    used |= set(card["pids"])
-                    added += 1
-                    break
         # in a crisis the reply is short and safety-first; a retrieved passage only risks harm (the benchmark found
         # a Kural passage on a wife worshipping her husband offered to someone disclosing abuse). Verses the person
         # cited are still shown.
         limit = len(cards) if crisis_now and analysis.get("risk_kind") != "others" else opts.max_sources
-        pool: dict[int, tuple[float, object]] = {}
-        for qi, q in enumerate(queries):
-            for rank, h in enumerate(self.retriever.search(q, k=6)):
-                score = 1.0 / (rank + 1) + (0.15 if qi == 0 else 0)
-                if h.chunk_id in pool:
-                    pool[h.chunk_id] = (pool[h.chunk_id][0] + score, h)
-                else:
-                    pool[h.chunk_id] = (score, h)
-        # a text the person names (one or two) is what they are studying: each query also searches that text, so each
-        # part of the question gets its best passage there, and the text gets more room than the usual 3 cards per
-        # work (benchmark S146: asked about the Kaṭha's chariot image, the chariot verses were found but cut)
-        focus = self.lib.works_named(user_text)
-        if focus and len(focus) <= 2 and limit > len(cards):
-            for q in queries:
-                for rank, h in enumerate(self.retriever.search(q, k=2, only_works=focus)):
-                    score = 0.6 / (rank + 1)
-                    pool[h.chunk_id] = (pool[h.chunk_id][0] + score, h) if h.chunk_id in pool else (score, h)
-        ranked = sorted(pool.values(), key=lambda x: -x[0])
-        per_work: dict[str, int] = {}
-        seen_refs: set[tuple[str, str]] = set()
-        for _, h in ranked:
-            if len(cards) >= limit:
-                break
-            if per_work.get(h.work_id, 0) >= (5 if h.work_id in focus else 3):
-                continue
-            refs = {(h.work_id, pid.split(":", 1)[1]) for pid in h.pids}
-            if refs & seen_refs or used & set(h.pids) or refs & {(c["work_id"], r) for c in cards for r in
-                                                                 (pid.split(":", 1)[1] for pid in c["pids"])}:
-                continue
-            if at_risk and unsafe_for_person_at_risk(h.text):
-                continue
-            seen_refs |= refs
-            per_work[h.work_id] = per_work.get(h.work_id, 0) + 1
-            c = self._source_card(len(cards) + 1, h.pids, text=h.text)
-            if c:
+        self._retrieval_info = {}
+        if limit > len(cards):
+            # the person's words across the conversation (their latest message first), for the meaning layer
+            person = "\n\n".join([user_text] + [m["content"] for m in reversed(history[:-1])
+                                                if m.get("role") == "user"][:3])[:4000]
+            focus = self.lib.works_named(user_text)
+            focus = focus if len(focus) <= 2 else set()
+            items, info = self._grounding().retrieve(
+                analysis, person, k=limit - len(cards), exclude_pids=used,
+                at_risk_filter=unsafe_for_person_at_risk if at_risk else None, focus_works=focus)
+            self._retrieval_info = info
+            seen = {(c["work_id"], pid.split(":", 1)[1]) for c in cards for pid in c["pids"]}
+            for it in items:
+                refs = {(it.work_id, pid.split(":", 1)[1]) for pid in it.pids}
+                if refs & seen:
+                    continue
+                seen |= refs
+                c = self._source_card(len(cards) + 1, it.pids, text=it.text)
+                if not c:
+                    continue
+                c["why"] = next((w for w in it.why if w), None)
+                if opts.reading_notes:
+                    rn = self._reading_note(it.note, it.why)
+                    if rn:
+                        c["reading_note"] = rn
                 cards.append(c)
+            if opts.commentary_cards and not at_risk:
+                self._attach_commentary(cards, " ".join([analysis.get("underlying_question", ""), user_text]),
+                                        used | {p for c in cards for p in c["pids"]}, opts.commentary_cards)
         notes: dict[str, dict] = {}
         if not crisis_now:
             for i, n in enumerate(self.knowledge.match_narratives(themes, blob, k=1 if qvec is not None else 2,
@@ -733,6 +782,9 @@ class Guide:
             parts.append("ANANTA NOTES (curated summaries: [N#] stories, [C#] concepts, [D#] how schools differ — refer "
                          "to them with their marker, never quote them):\n\n"
                          + "\n\n".join(f"[{k}] {v['note']}" for k, v in notes.items()))
+        reading = self._reading_block(cards, opts) if opts.reading_notes else ""
+        if reading:
+            parts.append(reading)
         if user_notes:
             parts.append("CHECKS ON WHAT THE PERSON CITED:\n- " + "\n- ".join(user_notes))
         script = detect_script(analysis.get("_last_user", ""))
