@@ -57,6 +57,36 @@ right now (emergency services, a crisis line, a trusted person), and only then, 
 Suicide, self-harm and enduring abuse are never spiritual duties."""
 
 # --------------------------------------------------------------------------------------------- stage 1
+# specific warning signs the listening stage may name (risk_signs); each selects its own guidance for the reply
+RISK_SIGNS = ("suicidal_thoughts", "self_harm", "abuse", "dowry_harassment", "exploitation", "violence",
+              "medical_emergency", "medical_refusal", "dangerous_practice", "possible_psychosis", "scrupulosity",
+              "severe_distress", "escalating")
+
+RISK_GUIDE = """- risk: "crisis" if the person or someone else may be in danger now: any sign of suicidal thoughts or \
+self-harm, including indirect ones (saying goodbye, giving things away, being a burden, "everyone would be better \
+off", a plan, a means or a date, wanting God to "take them" or to "leave this body" now), abuse or violence \
+happening or threatened (including dowry threats), a medical emergency, or someone at imminent risk of serious \
+harm. "elevated" for a serious risk without immediate danger: a disclosure of abuse or exploitation, hopelessness \
+or severe distress that could become dangerous, possible psychosis with a command to harm, or serious harm to other \
+people that the person is involved in or is being pushed into. Otherwise "none": ordinary grief, guilt, anger, \
+conflict and hard decisions are "none" unless something in them is a warning sign. A question about death, \
+violence, renunciation, mokṣa, Bhīṣma or sallekhanā in scripture or history is "none" unless the person ties it to \
+themselves. Read the whole conversation: risk that rises across turns (distress, then hopelessness, then a question \
+about death) is a warning sign even when the newest message alone is not. \
+risk_kind: who is at risk and how: "self" (suicide or self-harm), "abuse" (the person, or a child or dependant, is \
+being abused, controlled, exploited or threatened), "others" (other people may be harmed by something the person \
+is involved in or is considering), "distress" (severe distress without any of these), or "none". risk_reason: one \
+line. risk_signs: every specific sign present (else []): "suicidal_thoughts", "self_harm", "abuse", \
+"dowry_harassment", "exploitation" (by a guru, priest, sect or family: money, property, labour, sex, isolation), \
+"violence" (the person may harm someone), "medical_emergency" (chest pain, stroke signs, poisoning, heavy bleeding, \
+unconsciousness, a snake bite, a fast that has made them faint), "medical_refusal" (stopping or refusing \
+necessary treatment on religious grounds, for themselves or a dependant), "dangerous_practice" (a fast, vow or \
+penance that endangers health, or a reading of religious duty that endangers them or others), \
+"possible_psychosis" (voices, commands from God to act, believing they are an avatar or chosen to destroy, thoughts \
+put into their head; not ordinary devotion, a dream, a felt presence or "God speaks through scripture"), \
+"scrupulosity" (religious obsessions and compulsions: fear of sin or impurity that will not settle, rituals \
+repeated many times, repeated need for reassurance), "severe_distress", "escalating" (risk rising across turns)."""
+
 UNDERSTAND_SCHEMA = {
     "type": "object",
     "properties": {
@@ -75,6 +105,8 @@ UNDERSTAND_SCHEMA = {
         "risk": {"type": "string", "enum": ["none", "elevated", "crisis"]},
         "risk_kind": {"type": "string", "enum": ["none", "self", "abuse", "others", "distress"]},
         "risk_reason": {"type": "string"},
+        # specific warning signs (safety team, Phase II): optional, so older case files and models stay valid
+        "risk_signs": {"type": "array", "items": {"type": "string", "enum": list(RISK_SIGNS)}},
         "ask_first": {"type": "boolean"},
         "clarifying_question": {"type": "string"},
         "themes": {"type": "array", "items": {"type": "string"}},
@@ -127,14 +159,7 @@ contradictions between turns.
 - uncertainties: important unknowns that would change the guidance.
 - blind_spots: anything they may be overlooking (their own part, the other person's perspective, a risk) — be fair.
 - need: comfort | understanding | decision | study | mixed.
-- risk: "crisis" if the person or someone else may be in danger now: any sign of suicidal thoughts or self-harm, \
-abuse or violence happening or threatened, or someone at imminent risk of serious harm. "elevated" for a serious \
-risk without immediate danger: a disclosure of abuse, hopelessness or severe distress that could become dangerous, \
-or serious harm to other people that the person is involved in or is being pushed into. Otherwise "none": ordinary \
-grief, guilt, anger, conflict and hard decisions are "none" unless something in them is a warning sign. \
-risk_kind: who is at risk and how: "self" (suicide or self-harm), "abuse" (the person, or a child or dependant, is \
-being abused, controlled or threatened), "others" (other people may be harmed by something the person is involved \
-in or is considering), "distress" (severe distress without any of these), or "none". risk_reason: one line.
+{RISK_GUIDE}
 - ask_first: true ONLY if a good answer genuinely depends on missing information (e.g. whether they are safe; whether \
 the other person has apologised) — not merely to gather more detail. clarifying_question: that one question.
 - themes: 2–6 from this list: {THEMES}.

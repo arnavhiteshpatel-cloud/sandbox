@@ -359,3 +359,13 @@ class GuideRetriever:
             if it.section:
                 sections.add(it.section)
         return out
+
+
+def build_vectors(lib, embedder, progress=print) -> dict:
+    """Embed the knowledge layer (situations, reading notes, concept triggers) and the verse units; incremental and
+    cached under ANANTA_HOME/vectors. Called by `ananta embed` after the chunk index."""
+    k = KnowledgeIndex(embedder=embedder)
+    ok_k = k.attach(embedder, build=True, progress=progress)
+    u = UnitIndex(lib, embedder)
+    ok_u = u.build(progress=progress)
+    return {"knowledge": ok_k, "knowledge_docs": len(k._docs), "units": ok_u, "unit_count": len(u.units())}

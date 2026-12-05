@@ -1,0 +1,390 @@
+"""G. Bühler, *The Laws of Manu* (Sacred Books of the East 25, Oxford: Clarendon Press, 1886) — English
+translation of the Manusmṛti with Bühler's notes (extracts from seven commentaries), from the Internet Archive
+scan `lawsofmanu00bh` (Princeton Theological Seminary Library). See docs/ingest/MANU_BUHLER.md.
+
+    manusmriti.en.buhler     one passage per śloka, ref "<adhyāya>.<śloka>" in Bühler's (Kullūka vulgate)
+                             numbering; Bühler's foot-notes on the verse in extra.notes
+
+Content warning recorded in the edition meta: the Manusmṛti is a dharmaśāstra, a normative legal-ritual text of
+its time. Its rules on varṇa (caste), on women, on punishments and on "outcastes" are historically situated
+prescriptions, contested inside the tradition and outside it; they are not guidance for a person's life today.
+
+Method (deterministic; no word is changed):
+  * the layout file `lawsofmanu00bh_djvu.xml` gives each OCR paragraph's type size; SBE foot-notes are set at
+    about 80% of the body size, so body (verse) and note paragraphs are told apart by line pitch / word height;
+  * running heads ("26 LAWS OF MANU. I, 99.") and scan specks are dropped; chapter headings start a chapter;
+  * a body paragraph opening with a number that reads (with the usual OCR confusions: I/l/T→1, O/o→0, 'no'→110)
+    as the next expected verse number starts that verse; other body paragraphs continue the current verse;
+  * note paragraphs opening with a verse number start the note on that verse; others continue the last note;
+  * end-of-line hyphenation is joined, lines are unwrapped; OCR errors (including the SBE italic transliteration
+    artefacts such as "Brahma/^a" for Brāhmaṇa) are left as they are and counted in extra.quality.
+
+The Sanskrit `manusmriti.sa.dcs` follows the DCS base edition, whose per-adhyāya counts differ from Bühler's in
+adhyāyas 1, 9 and 11, so this edition keeps its own ref_system (no automatic alignment is claimed).
+"""
+from __future__ import annotations
+
+import gzip
+import itertools
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from ..corpus import Edition, EditionWriter, Passage
+from ..paths import corpus_dir, logs_dir
+from ..textutil import quote_key
+from . import pd_scan_common as c
+
+INGESTER = "ananta.ingest.manu_buhler"
+IA_ID = "lawsofmanu00bh"
+EDITION_ID = "manusmriti.en.buhler"
+WORK = "manusmriti"
+SANSKRIT = "manusmriti.sa.dcs"
+REF_SYSTEM = "adhyāya.śloka (Bühler, SBE 25, 1886: Kullūka/vulgate numbering)"
+# Bühler's verse counts per adhyāya (the printed numbering of SBE 25; Kullūka's vulgate, 2,684 ślokas)
+CANON = [119, 249, 286, 260, 169, 97, 226, 420, 336, 131, 265, 126]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+CONTEXT_NOTE = (
+    "Context: the Manusmṛti is a dharmaśāstra, a normative legal and ritual treatise composed around the 2nd–3rd "
+    "century CE. Its prescriptions on varṇa (caste), on women's dependence, on punishments graded by caste and on "
+    "'outcastes' are historically situated and were contested within the tradition itself (other smṛtis, bhakti "
+    "and reform movements) and outside it; they are not guidance for anyone's life today. Quote it, if at all, as "
+    "a historical witness and say so; never present its caste or gender rules as what scripture asks of the person."
+)
+
+# ------------------------------------------------------------------------------------------ numbers
+
+_OCR_DIGIT = {"I": "1", "l": "1", "i": "1", "|": "1", "!": "1", "T": "1", "t": "1", "J": "1", "j": "1", "L": "1",
+              "]": "1", "[": "1", "O": "0", "o": "0", "Q": "0", "D": "0", "S": "58", "s": "58", "B": "8",
+              "g": "9", "q": "9", "Z": "2", "z": "2", "G": "6", "b": "6", "A": "4", "n": "11", "H": "11",
+              "y": "7", "?": "7", "&": "8", "$": "8", "e": "6"}
+
+_NUM_HEAD = re.compile(r"^([0-9IlLiTtJjSsOoQDBgqZzGbAnHy|!?&$\[\]e]{1,4}(?:\s[0-9IlTtio]{1,2}){0,2})"
+                       r"\s?[.,·:]\s*")
+_JUNK_PREFIX = re.compile(r"^[^\w\s]{1,3}\s+|^[a-z]{1,2}[^\w\s]{0,2}\s+(?=\d)")
+
+
+def num_candidates(tok: str, limit: int = 64) -> set[int]:
+    """All integers an OCR'd number token can stand for (I/l/T→1, O/o→0, S→5|8, 'no'→110 …)."""
+    tok = tok.replace(" ", "")
+    opts = []
+    for ch in tok:
+        if ch.isdigit():
+            opts.append([ch])
+        elif ch in _OCR_DIGIT:
+            v = _OCR_DIGIT[ch]
+            opts.append([v] if ch in "nH" else list(v))
+        else:
+            return set()
+    out = set()
+    for combo in itertools.islice(itertools.product(*opts), limit):
+        s = "".join(combo)
+        if s and len(s) <= 3:
+            out.add(int(s))
+    return out
+
+
+def leading_number(text: str) -> tuple[set[int], str, bool] | None:
+    """(candidate numbers, rest of the text, clean) if the paragraph opens with a verse/note number."""
+    m = _NUM_HEAD.match(text)
+    if not m:
+        j = _JUNK_PREFIX.match(text)
+        m = _NUM_HEAD.match(text[j.end():]) if j else None
+        if not m:
+            return None
+        text = text[j.end():]
+    tok = m.group(1)
+    if not re.search(r"\d", tok) and not re.fullmatch(r"[IlTt|!ino]+", tok.replace(" ", "")):
+        return None
+    cands = num_candidates(tok)
+    if not cands:
+        return None
+    clean = tok.isdigit() and m.group(0)[:len(tok)] == tok
+    return cands, text[m.end():], clean
+
+
+# ------------------------------------------------------------------------------------------ parsing
+
+_HEAD = re.compile(r"LAWS\s+OF\s+MANU|^\W{0,3}[IVXLT1l]{1,5}\s*[,.]\s*\S{1,6}\s+[A-Z][A-Z ,.'&-]{4,}|"
+                   r"^\W{0,3}\d{1,3}\s+[A-Z][A-Z ,.'&-]{4,}")
+_CHAPTER = re.compile(r"^\W{0,2}C\s?h?\s?[a-z]{2,4}t?\s?[ec]r\s+([IVXLl1T]{1,5})\W{0,3}$", re.I)
+_PRINTED_PAGE = re.compile(r"^\s*(\d{1,3})\s|\s(\d{1,3})\s*$")
+
+
+def is_running_head(p: c.DPara) -> bool:
+    return p.idx == 0 and len(p.lines) == 1 and bool(_HEAD.search(p.lines[0]))
+
+
+def printed_page(head: str) -> int | None:
+    m = _PRINTED_PAGE.search(head)
+    if not m:
+        return None
+    return int(m.group(1) or m.group(2))
+
+
+class ManuParse:
+    def __init__(self):
+        self.verses: dict[tuple[int, int], dict] = {}
+        self.order: list[tuple[int, int]] = []
+        self.stats = Counter()
+        self.issues: list[str] = []
+
+
+def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuParse:
+    """Pages (from c.djvu_pages) → verses with notes. Starts at the 'Chapter I.' heading, stops after XII.126."""
+    out = ManuParse()
+    st = out.stats
+    ch = 0
+    expect = 1
+    cur: dict | None = None
+    note_ch, last_note_v = 0, 0
+    cur_note: list | None = None
+    started = finished = False
+    for page in pages:
+        if finished:
+            break
+        c.classify_page(page, body_pitch, body_h)
+        ppage = None
+        for p in page:
+            if is_running_head(p):
+                ppage = printed_page(p.lines[0])
+                st["running_heads_removed"] += 1
+                continue
+            first = p.lines[0].strip()
+            m = _CHAPTER.match(first) if p.cls == "body" and len(p.lines) == 1 else None
+            if m:
+                if ch < 12:
+                    ch += 1
+                    expect = 1
+                    cur = None
+                    started = True
+                    st["chapter_headings"] += 1
+                continue
+            if not started:
+                continue
+            if p.cls == "junk":
+                st["specks_removed"] += 1
+                continue
+            if p.cls == "body":
+                lead = leading_number(first)
+                v = None
+                if lead:
+                    cands, rest, clean = lead
+                    if expect in cands:
+                        v = expect
+                    elif clean and min(cands) > expect and min(cands) - expect <= 3 and min(cands) <= CANON[ch - 1]:
+                        v = min(cands)
+                        out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
+                if v is not None:
+                    cur = {"ch": ch, "v": v, "lines": [rest] + p.lines[1:], "notes": [], "confs": list(p.confs),
+                           "leaf": p.page, "page": ppage}
+                    out.verses[(ch, v)] = cur
+                    out.order.append((ch, v))
+                    expect = v + 1
+                    st["verse_paragraphs"] += 1
+                elif cur is not None:
+                    cur["lines"].extend(p.lines)
+                    cur["confs"].extend(p.confs)
+                    st["verse_continuations"] += 1
+                    if lead:
+                        out.issues.append(f"{ch}.{cur['v']}: body paragraph opening with an unexpected number "
+                                          f"{first[:12]!r} kept as continuation")
+                continue
+            # note paragraph
+            text = first
+            mch = re.match(r"^\W{0,2}([IVXL]{1,5})\.\s+(?=\S)", text)
+            if mch and mch.group(1) in ROMAN and ROMAN.index(mch.group(1)) + 1 in (note_ch + 1, ch):
+                note_ch, last_note_v = ROMAN.index(mch.group(1)) + 1, 0
+                text = text[mch.end():]
+            if note_ch < ch and not out.verses.get((note_ch, last_note_v + 1)) and not mch:
+                # first note of a chapter printed without the chapter prefix
+                note_ch, last_note_v = ch, 0
+            lead = leading_number(text)
+            target = None
+            if lead:
+                cands, rest, _clean = lead
+                hi = expect - 1 if note_ch == ch else CANON[note_ch - 1]
+                ok = sorted(n for n in cands if last_note_v <= n <= hi and (note_ch, n) in out.verses)
+                if ok:
+                    target = ok[0]
+            if target is not None:
+                cur_note = [rest] + p.lines[1:]
+                out.verses[(note_ch, target)]["notes"].append(cur_note)
+                last_note_v = target
+                st["note_paragraphs"] += 1
+            elif cur_note is not None:
+                cur_note.append("\n")
+                cur_note.extend(p.lines)
+                st["note_continuations"] += 1
+            else:
+                st["notes_unattached"] += 1
+        if ch == 12 and expect > CANON[11]:
+            finished = True
+    return out
+
+
+def note_text(lines: list[str], stats: Counter) -> str:
+    paras, buf = [], []
+    for ln in lines:
+        if ln == "\n":
+            if buf:
+                paras.append(c.join_lines(buf, stats))
+            buf = []
+        else:
+            buf.append(ln)
+    if buf:
+        paras.append(c.join_lines(buf, stats))
+    return "\n".join(paras)
+
+
+# ------------------------------------------------------------------------------------------ checks
+
+def dcs_counts(corpus: Path) -> dict[int, int]:
+    p = corpus / f"{SANSKRIT}.jsonl.gz"
+    cnt: Counter = Counter()
+    if p.exists():
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                cnt[int(json.loads(line)["ref"].split(".")[0])] += 1
+    return dict(cnt)
+
+
+def verbatim_check(texts: list[str], raw_text: str, k: int = 40) -> tuple[int, int, list[str]]:
+    """k seeded random passages: three 8-word windows of each must occur in the raw OCR text (after the same
+    hyphenation join), proving that passages are the source's words."""
+    key = quote_key(re.sub(r"-\s*\n\s*(?=[a-z])", "", raw_text))
+    picks = c.sample(list(enumerate(texts)), k, seed=25)
+    ok, fails = 0, []
+    for i, t in picks:
+        q = quote_key(t).split()
+        wins = [" ".join(q[j:j + 8]) for j in (0, max(0, len(q) // 2 - 4), max(0, len(q) - 8))] if len(q) >= 8 \
+            else [" ".join(q)]
+        if all(w in key for w in wins):
+            ok += 1
+        else:
+            fails.append(str(i))
+    return ok, len(picks), fails
+
+
+# ------------------------------------------------------------------------------------------ build
+
+def build(offline: bool = False, out_dir: Path | None = None) -> dict:
+    meta = c.ia_metadata(IA_ID, offline)
+    date = c.check_ia_date(meta, 1930)
+    url, text, raw = c.ia_text(IA_ID, offline=offline)
+    imprint = c.check_title_page(text, [r"THE LAWS OF MANU", r"G\.\s*B[UÜ]HLER", r"CLARENDON PRESS\s+1886"])
+    xurl, _xt, xraw = c.ia_text(IA_ID, f"{IA_ID}_djvu.xml", offline=offline)
+    pages = c.djvu_pages(xraw)
+    bp, bh = c.body_metrics(pages)
+    res = parse(pages, bp, bh)
+    st = res.stats
+    vocab = c.Vocabulary.from_corpus(corpus_dir(), c.VOCAB_EDITIONS)
+
+    per_ch = Counter(chv[0] for chv in res.order)
+    missing = [f"{ch}.{v}" for ch in range(1, 13) for v in range(1, CANON[ch - 1] + 1) if (ch, v) not in res.verses]
+    dcs = dcs_counts(corpus_dir())
+    dcs_cmp = {ch: (per_ch.get(ch, 0), CANON[ch - 1], dcs.get(ch)) for ch in range(1, 13)}
+    dcs_diff = {ch: v for ch, v in dcs_cmp.items() if v[1] != v[2]}
+
+    passages = []
+    low_conf_total = words_total = 0
+    for ch, v in res.order:
+        r = res.verses[(ch, v)]
+        t = c.nfc(c.join_lines(r["lines"], st))
+        notes = [c.nfc(note_text(n, st)) for n in r["notes"]]
+        q = {}
+        sus = c.suspect_tokens(t, vocab)
+        if sus:
+            q["suspect_tokens"] = sus[:30]
+        lc = sum(1 for x in r["confs"] if 0 <= x < 50)
+        low_conf_total += lc
+        words_total += len(r["confs"])
+        if lc:
+            q["ocr_low_confidence_words"] = lc
+        extra = {"leaf": r["leaf"]}
+        if r["page"]:
+            extra["printed_page"] = r["page"]
+        if notes:
+            extra["notes"] = notes
+        if q:
+            extra["quality"] = q
+        passages.append((ch, v, t, extra))
+
+    texts = [p[2] for p in passages]
+    dr = c.defect_rate(texts, vocab)
+    vok, vn, vfails = verbatim_check(texts, text)
+    sheet = logs_dir() / "acq_b" / f"{EDITION_ID}.spotcheck.txt"
+    picks = c.sample([(f"{ch}.{v}", t) for ch, v, t, _ in passages], 30, seed=1886)
+    c.write_spot_check_sheet(sheet, picks)
+
+    n_notes = sum(len(p[3].get("notes", [])) for p in passages)
+    e = Edition(
+        edition_id=EDITION_ID, work_id=WORK,
+        title="The Laws of Manu — tr. G. Bühler, with extracts from seven commentaries (SBE 25, 1886)",
+        lang="en", kind="translation", source_id="internet-archive",
+        source_url=f"https://archive.org/details/{IA_ID}",
+        license=("Public domain: published Oxford (Clarendon Press) 1886 — public domain in the US (published before "
+                 "1931); Georg Bühler died 1898 — public domain in India (life + 60) and the UK/EU (life + 70). Scan: "
+                 f"Internet Archive {IA_ID} (Princeton Theological Seminary Library), marked NOT_IN_COPYRIGHT."),
+        rights_class="redistributable",
+        attribution=("G. Bühler (tr.), The Laws of Manu, Sacred Books of the East vol. 25, Clarendon Press, Oxford, "
+                     f"1886; OCR text: Internet Archive, {url}"),
+        ref_system=REF_SYSTEM, author="Georg Bühler (1837–1898)", year="1886",
+        completeness="complete" if not missing else "partial",
+        validated=False,
+        notes="",
+        ingester=INGESTER,
+    )
+    e.validation_notes = (
+        f"Verses found per adhyāya vs Bühler's printed numbering: "
+        + "; ".join(f"{ch}: {n}/{exp}" for ch, (n, exp, _d) in dcs_cmp.items())
+        + f" ({len(passages)}/{sum(CANON)} ślokas"
+        + (f"; missing {missing[:40]}" if missing else "") + "). "
+        f"Comparison with {SANSKRIT} per-adhyāya counts (Bühler, DCS): "
+        + ("; ".join(f"{ch}: {exp} vs {d}" for ch, (_n, exp, d) in dcs_diff.items()) or "all equal")
+        + ". Refs are therefore NOT claimed to align with the DCS edition (different ref_system); in adhyāyas whose "
+        "counts agree the numbers usually coincide, but this was not verified verse by verse. "
+        f"Verbatim check: {vok}/{vn} seeded random passages found word-for-word in the raw OCR text"
+        + (f" (failed: {vfails})" if vfails else "") + ". "
+        f"OCR quality: {dr['suspect_tokens']} suspect tokens in {dr['tokens']} ({dr['suspect_token_rate']:.2%}); "
+        f"{dr['passages_with_suspects']}/{dr['passages']} passages contain at least one; "
+        f"{low_conf_total}/{words_total} verse words have OCR confidence < 50. "
+        + ("Segmentation issues: " + "; ".join(res.issues[:20]) + ". " if res.issues else "")
+        + "Not marked validated: uncorrected OCR."
+    )
+    e.notes = (
+        CONTEXT_NOTE + " | Source and method: Internet Archive item " + IA_ID + f" (IA date {date}); title page read: "
+        + "; ".join(imprint) + f". Raw files: {url} (sha256 {c.sha256(raw)}), {xurl} (sha256 {c.sha256(xraw)}). "
+        "Deterministic cleanup only: running heads removed (" + str(st["running_heads_removed"]) + "), scan specks "
+        "removed (" + str(st["specks_removed"]) + "), printed verse numbers moved out of the text into the ref, "
+        "end-of-line hyphenation joined (" + str(st["hyphenation_joined"]) + "), lines unwrapped; Bühler's foot-notes "
+        f"separated from the verses by type size and attached to their verse in extra.notes ({n_notes} notes; "
+        f"{st['notes_unattached']} note paragraphs could not be attached and were dropped). The ~140-page "
+        "Introduction and the Index are not included. OCR errors, including the SBE italic transliteration "
+        "artefacts (e.g. 'Brahma/^a', 'var/za', '/S'udra' for Brāhmaṇa, varṇa, Śūdra), are left as printed by the "
+        "OCR and flagged per passage in extra.quality.suspect_tokens. "
+    )
+    report = {"edition_id": EDITION_ID, "passages": len(passages), "stats": dict(st), "missing": missing,
+              "issues": res.issues, "defect": dr, "verbatim": [vok, vn, vfails], "dcs": dcs_cmp,
+              "spot_check_sheet": str(sheet)}
+    with EditionWriter(e, out_dir) as w:
+        for ch, v, t, extra in passages:
+            w.add(Passage(ref=f"{ch}.{v}", text=t, path=[f"Adhyāya {ROMAN[ch - 1]}", f"Śloka {v}"],
+                          ref_label=f"Manusmṛti (Bühler) {ch}.{v}", kind="verse", extra=extra))
+    return report
+
+
+def run(offline: bool = False) -> list[str]:
+    rep = build(offline)
+    (logs_dir() / "acq_b").mkdir(parents=True, exist_ok=True)
+    (logs_dir() / "acq_b" / f"{EDITION_ID}.report.json").write_text(
+        json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({k: rep[k] for k in ("passages", "stats", "defect", "verbatim")}, ensure_ascii=False))
+    return [EDITION_ID]
+
+
+if __name__ == "__main__":
+    run(offline="--offline" in sys.argv)
