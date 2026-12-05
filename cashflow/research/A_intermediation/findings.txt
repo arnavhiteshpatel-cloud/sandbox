@@ -1,0 +1,70 @@
+TEAM A: TRANSACTION INTERMEDIATION: FINDINGS (2026-12-05)
+(findings.md could not be written in this environment; per TEAM_PROTOCOL the fallback is findings.txt)
+
+Scope: places where buyers and suppliers already trade, and where a solo operator could earn a referral, finder or placement fee, or a spread. Atlas excluded. Read-only. I used about 30 web searches and fetches plus 4 read-only Upwork connector searches. The shared web-search budget ran out partway through, so A-06, A-11, A-20, A-21 and A-22 were judged on reasoning, not fresh evidence, and are labelled that way. Full records: opportunities.jsonl (23 records).
+
+HEADLINE
+1. Plenty of companies will pay for referrals. What is scarce is access to buyers. Fee schedules are easy to find: machinery finders up to $2,500; Gusto $500-600 per client for accountants; Paraform recruiters ~70-75% of a 20-25% placement fee; freight agents 60-70% of margin; energy referrals a 50/50 residual; processing agents ~80/20. On Upwork I saw at least 10 "referral partner" postings in 11 days (e.g. $1,000 per Amazon FBA client, 15% lifetime commission). Every one expects the referrer to already have the buyers [OBSERVED]. A newcomer with no network can only fill that gap with cold calls or cold email, which the owner has ruled out.
+2. Only one mechanism passes the acquisition test, and only weakly. Some used-machinery dealers and auctioneers PUBLICLY ASK for tips about plant closures and surplus, and pay only on success. Public WARN closure notices are machine-readable, so software can turn them into tips. Sending a tip through the dealer's own intake form is not spam. It is still unproven whether these dealers pay for public-data tips that come without a personal introduction. -> A-01 VALIDATE WITH A LOW-COST EXPERIMENT ($0), low confidence.
+3. Everything else fails at least one of these: licensing, fee caps, phone-based selling, ongoing labour, buyers dealing with suppliers directly, or no evidenced channel.
+
+SURVEY / KILL LIST (23 mechanisms; 22 rejected)
+A-01 Closure-signal finder tips to machinery dealers/auctioneers: VALIDATE ($0). The paying side solicits tips [OBSERVED]; whether public-data tips get paid is UNKNOWN.
+A-02 Hotel group room-block commissions: REJECT. Commission is real (Marriott/Hilton policies [OBSERVED]), but there is no channel to groups, payment comes 45+ days after departure, and IATA/TIDS accreditation is needed.
+A-03 Payment-processing agent residuals: REJECT. Best recurring economics (~80/20 splits [THIRD-PARTY]), but merchants are won face-to-face or by phone. The Reddit channel could not be checked (blocked).
+A-04 Commercial energy referral: REJECT. EnergyBot pays a 50/50 residual [OBSERVED], worth ~$12/mo per small business [ESTIMATED], so ~20 businesses are needed.
+A-05 Business-broker referral: REJECT. Real-estate licence exposure (Texas sanctions both sides; NH Eskenazi v. Slover), rare deals, and it needs a relationship with the seller.
+A-06 SBA/lender referral: REJECT. Atlas-adjacent, state broker/finder rules; not freshly researched.
+A-07 Translation subcontract spread: REJECT. Upwork buyers hire native translators directly; jobs pay $10-95, some with 50+ proposals [OBSERVED].
+A-08 Buy-side machinery/lab finder: REJECT. Auction listings are public; big-pharma lab equipment goes through liquidators with master service agreements (HGP with Pfizer/Amgen) [OBSERVED].
+A-09 Domain brokerage: REJECT. Needs a network; prior C-08/#16.
+A-10 Freight agent / forwarder referral: REJECT. Phone-heavy shipper sales and daily operations; owning brokerage authority needs FMCSA registration plus a bond.
+A-11 MCA ISO commissions: REJECT. Expensive debt sold to distressed small businesses (breaks the mission's ethics rule) and phone sales.
+A-12 Payroll/PEO referral: REJECT. Gusto pays $500-600 per client to accounting firms [OBSERVED via excerpt]; an outsider is left with affiliate SEO.
+A-13 Commercial cleaning brokering: REJECT. Sales calls, ongoing quality control, liability.
+A-14 Recruiter marketplace (Paraform): REJECT. Closed marketplace that favours experienced recruiters [OBSERVED]; sourcing takes far more than 5 h/week.
+A-15 Overseas sourcing agent: REJECT. Buyers want China/Japan-based native speakers [OBSERVED on Upwork].
+A-16 Insurance referral (unlicensed): REJECT. Fees must be nominal and not tied to a sale (NH $25, WV $100; NY bars contingent fees).
+A-17 Real-estate referral: REJECT. Licence required (TREC).
+A-18 Government-contract finder fees: REJECT. FAR 52.203-5 contingent-fee covenant [OBSERVED], plus the D-series economics.
+A-19 Being a "referral partner" for posting companies: REJECT. Offers are plentiful [OBSERVED], but all assume the referrer already has buyers.
+A-20 Solar referral: REJECT. Same channel problem as energy; not freshly researched.
+A-21 Telecom/cloud distributor sub-agent: REJECT. Relationship selling; not freshly researched.
+A-22 Cost-seg / tax-appeal referral from public records: REJECT. Providers mine the same public records themselves.
+A-23 Upwork -> off-platform agency referral: REJECT. Upwork non-circumvention rule (clause not re-read: UNKNOWN).
+
+LICENSING CHECK
+- Insurance producer: unlicensed referral fees are allowed in most states only if nominal and not tied to a sale (NH $25, WV $100; NY bars contingent fees; WA allows any amount but tied to an application). Regulator pages seen via search excerpts [OBSERVED]. A licence is practical to get, but what you get is a sales job.
+- Real estate: a licence is needed to receive referral fees in most states; Texas sanctions both payer and recipient. Business sales that include real estate fall under the same rules (Eskenazi v. Slover) [OBSERVED via excerpts].
+- Freight: an agent working under a broker's authority needs no authority of their own [THIRD-PARTY]. Running your own brokerage needs FMCSA authority plus a bond (amount not re-checked).
+- Federal contracts: FAR 52.203-5 bans contingent fees except to bona fide agencies [OBSERVED].
+- Machinery finder fees (A-01): no licence found for introducing a sale of personal property. Avoid deals that include real estate.
+- Securities/lending: not researched (search budget). Lending is Atlas-adjacent anyway.
+
+DEEP DIVE: A-01 CLOSURE-SIGNAL FINDER TIPS
+Who pays and how much (from the programmes' own pages):
+- King Surplus: a success fee on the price King pays the seller. Flat below $25k, banded above; examples are $500 on $8,000 and $2,500 on $50,000. Paid only when King buys. The lead must reach a person with decision authority, and the finder must register in writing first; a W-9 is required. [OBSERVED via search excerpt; direct fetch returned 404, so the full agreement and exclusions are unread.]
+- MFO/Machinehub: up to $2,500 per seller lead that becomes an outright purchase, or 10% of profits on a brokered sale [OBSERVED].
+- Sterling Machinery Exchange: wants closures, liquidations and retirements; "a company name, city, contact, and a short explanation is enough to start". The fee is negotiated and not published [OBSERVED].
+- Rasmus: $500 if a referred auction grosses more than $10,000 [OBSERVED].
+Supply of signals: the Wisconsin DWD WARN page lists 62 notices for Jan-Nov 2026, 41 of them closings. By our NAICS-based count, about 17 are closings of manufacturing or industrial sites [OBSERVED; the classification is ours]. Examples include United Piston Ring, Samuel Pressure Vessel, Maynard Steel Casting and Associated Spring. Several others are large corporations (Cargill, Polaris, Henkel) likely already tied to big liquidators. The table has NO contact person, only a PDF notice link.
+Competition and risk: WARN data is already packaged for sale (Warnfirehose sells leads at $99 each to employment lawyers; WARNTracker sells subscriptions). Big liquidators (HGP, Liquidity Services, EquipNet) take the large closures. Whether small dealers already watch WARN is UNKNOWN. This is the make-or-break question, and only the experiment can answer it.
+Economics [ESTIMATED]: assume ~30-50 US manufacturing-site closings a month (Wisconsin scaled up ~30x), ~40% not already committed to a big liquidator, 10-20% of tips registered as new, 10-20% of registered tips converting, and a mean fee of ~$1,000. That gives net $0 / $150 / $600 per month (conservative / base / optimistic) at 12 months. Nothing comes in during the first 30 days, because dealers pay only after they buy or the auction closes (an estimated 60-120 days). Steady state is ~1.5 owner h/week; setup is ~6 h. Runs without Claude: yes.
+Gates: cost OK ($0); hours OK; no Claude needed OK; first revenue within 30 days FAIL; $250/mo FAIL in the base case (it could be one of 2-4 streams if the experiment passes).
+Smallest experiment: $0 and about 6 h over 5 weeks. Build a WARN filter for about 10 manufacturing-heavy states. The owner then submits 10-20 tips through 3-4 programme forms. That is contact with third parties, so it is the owner's decision and was not done here. PASS: at least 2 tips registered in writing as new leads within 6 weeks. FAIL: every tip comes back "already known" or gets no reply -> kill.
+
+WHAT WOULD CHANGE THE PICTURE
+- An owner-held audience of merchants or small businesses (for example, if Lapsewatch or the Shopify apps get users). Then A-03 and A-12 become live, because the channel problem disappears.
+- Evidence that a programme pays for tips without an introduction. That would raise A-01 to medium confidence.
+
+SOURCES (retrieved 2026-12-05)
+https://mfo.machinehub.com/?p=9432 ; https://www.sterlingmachinery.com/finders-fees-machinery-opportunities ; https://rasmus.com/auction/turn-your-connections-into-rewards/ ; https://kingsurplus.com/finders-program (404 on direct fetch; excerpt only)
+https://dwd.wisconsin.gov/dislocatedworker/warn/ ; https://warnfirehose.com/violations-feed ; https://www.warntracker.com/
+https://www.hgpauction.com/biotech-pharmaceutical-auctions/ ; https://www.equipnet.com/news/case-studies/facility-closure-and-liquidation-of-biopharmaceutical-equipment/
+https://www.grouppartners.marriott.com/grouppartners/commissionspolicy.mi ; https://hilton.com/en/portal/travel-agents/resources
+https://www.energybot.com/channel-partners.html ; https://www.digitaltransactions.net/magazine_articles/splitting-the-difference/
+https://knowledge.paraform.com/articles/5582140758 ; https://www.paraform.com/help/article/approvals
+https://www.insurance.wa.gov/producers-adjusters/licensing-compliance-financial-examinations/compensation-and-disclosure/referral-compensation-and-fees ; https://www.trec.texas.gov/node/470 ; https://www.nar.realtor/legal-case-summaries/no-commission-for-unlicensed-individual ; https://www.acquisition.gov/far/52.203-5
+https://gusto.com/legal/terms/nov-partner-promo (excerpt; 2026 promo page returned 403)
+Upwork connector (read-only): title searches "sourcing agent", "translation" (fixed), "referral partner", plus a hotel-block query (no relevant buyer requests).
+Blocked or failed: reddit.com (fetch refused), the King Surplus page (404), the IATA TIDS page (404), the Gusto 2026 promo page (403).
