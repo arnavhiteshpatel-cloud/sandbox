@@ -1,0 +1,9 @@
+item,listing_url,price_usd,cumulative_sold,label,retrieved,note
+"Manitowoc Arctic Pure K00338 cartridge",https://www.ebay.com/itm/407033457163,70.00,11,THIRD-PARTY,2026-12-05,"search-engine summary of eBay page; eBay item pages return 403 to our fetcher and eBay robots.txt disallows /sch/ so not verified directly"
+"Everpure i4000 cartridge",https://www.ebay.com/itm/404812800290,126.86,1,THIRD-PARTY,2026-12-05,"same caveat"
+"3M HF25-S ice machine cartridge",(not isolated),UNKNOWN,39,THIRD-PARTY,2026-12-05,"same caveat; URL of the 39-sold listing not isolated"
+"Graphtec CB09 45deg blades 5-pack",https://www.ebay.com/i/291317079966,11.90,134,THIRD-PARTY,2026-12-05,"same caveat"
+"Graphtec/Roland 45deg blades 5-pack",(one of ebay.com/itm/312071817249 or similar),10.90,88,THIRD-PARTY,2026-12-05,"+$7 shipping; same caveat"
+"Roland 45deg blades 5pcs + holder",https://www.ebay.com/itm/222104918278,8.12,59,THIRD-PARTY,2026-12-05,"same caveat; URL attribution between two near-identical listings uncertain"
+"Roland 45deg carbide 20pcs",https://www.ebay.com/itm/172191873069,22.37,54,THIRD-PARTY,2026-12-05,"same caveat"
+"150pcs CB09 45deg",https://www.ebay.com/itm/327171640961,UNKNOWN,1,THIRD-PARTY,2026-12-05,"same caveat"

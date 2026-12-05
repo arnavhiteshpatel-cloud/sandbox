@@ -1,0 +1,245 @@
+# Team G: Affiliate and referral economics (retrieved 2026-12-05)
+(findings.md write was refused by the environment, so this file is findings.txt, per the protocol.)
+
+BOTTOM LINE
+No affiliate or referral stream found here reaches $250/month net within 30-90 days for this owner.
+
+The "high-intent free tool" channel fails in every broad category checked. The vendors who pay referrals give the same tool away themselves and own the results page:
+- DMARC checker results: 20+ vendor tools (OBSERVED).
+- Sales-tax calculator results: Avalara, Stripe, QuickBooks, TaxJar, Zamp, TaxCloud (OBSERVED).
+- WH-347: the US Department of Labor now offers a free web WH-347 generator (THIRD-PARTY; the release page returned 403).
+
+The idea survives only on the owner's already-built California eCPR V2 converter. Three construction-payroll vendors publish referral payouts that fit it (all OBSERVED):
+- Miter: $1,000 per referred contractor that buys.
+- Foundation Software: $100 per qualified demo.
+- Payroll4Construction: $100 per qualified lead.
+
+That is worth testing as a zero-cost add-on to the existing E02 validation. It is not a stand-alone income stream.
+
+Budget used: about 34 web searches and fetches, plus 1 read-only Upwork search. Blocked pages:
+- gusto.com/affiliates (403)
+- DOL WH-347 news release (403)
+- Rippling referral terms (JavaScript error)
+- Lendio PartnerStack terms (loaded empty)
+
+Files:
+- Raw programme terms: programme_terms.csv
+- 18 records in opportunities.jsonl: 1 VALIDATE, 1 REQUIRES MORE EVIDENCE, 16 REJECT.
+
+1. PROGRAMME TERMS COLLECTED (details and URLs in programme_terms.csv)
+
+Miter (construction payroll/HCM) - OBSERVED, https://www.miter.com/referral/
+- Pays $1,000 when the referred contractor buys within 6 months.
+- Conditions: not an existing customer, not in an active evaluation, not previously referred; the referrer is not a decision-maker there; paid by email arrangement.
+
+Foundation Software ReferUs! - OBSERVED, https://www.foundationsoft.com/?p=24152
+- Pays $100 by check per qualified lead that completes a demo within 6 months.
+- Capped at 19 per referrer per year.
+- Qualification at the vendor's sole discretion; the page says "most mid-to-large contractors qualify".
+- Submitted by form.
+
+Payroll4Construction ReferUs! - OBSERVED, https://www.payroll4construction.com/referus-program
+- Pays $100 by check per "Qualified Lead".
+- Qualification at the vendor's sole discretion (size, trade, sales, budget).
+- Can be cancelled at any time; submitted by form.
+
+Rippling - OBSERVED, https://market.partnerstack.com/page/rippling
+- Pays $600 per qualified demo (sales-qualified opportunity) plus $1,000 when the deal closes.
+- Tracked link with a 90-day cookie; paid monthly via PayPal or Stripe.
+- The full terms page would not render, so the employee minimum is UNKNOWN.
+
+Gusto - OBSERVED, https://market.partnerstack.com/page/gusto
+- Pays $300 per new customer who runs payroll.
+- Cookie and payout timing not stated on the page.
+
+EasyDMARC - OBSERVED, https://easydmarc.com/solutions/dmarc-referral-program
+- Pays 15% of revenue for each customer's first 12 months.
+- 90-day cookie; paid monthly on the 13th; via PartnerStack.
+- Open to "anyone with an online presence".
+
+Google Workspace referral (US) - OBSERVED, https://workspace.google.com/landing/partners/referral/
+- Pays $8 / $15 / $23 per user (Starter / Standard / Plus).
+- Codes may NOT be posted publicly; one code per referral; up to 200 users per year.
+
+Third-party figures (not confirmed on the programme's own page):
+- Lendio: $125 per qualified loan application (PartnerStack listing seen in search; the page itself loaded empty).
+- NEXT Insurance: $25 per qualified quote, via Impact.
+- Tax1099: 15% of new-customer e-file transactions for up to 1 year.
+- BambooHR: $200 per demo + $200 per customer according to a search summary, but its own page only says "up to 30%".
+- Patriot Software: $150 per customer.
+- Quaderno: 30% per sale.
+- QuickBooks legacy CJ programme: $5 per trial, $50 per sale.
+
+What affiliates actually earn (all THIRD-PARTY)
+- Rewardful 2026 report, 2,847 SaaS programmes (https://rewardful.com/articles/state-of-saas-affiliate-programs-report):
+  - 7.6% of affiliates make at least one referral.
+  - Only 1.28% make any sale.
+  - Referral-to-sale conversion is 0.8% over 90 days.
+  - Average payout per commission is $14.10.
+- 2024 roundup (https://www.authorityhacker.com/b2b-affiliate-programs/):
+  - QuickBooks on CJ: 3-month EPC of $204 per 100 clicks, about $2.04 per click.
+  - Cloudways on Impact: 30-day EPC of $12.36.
+- No public affiliate leaderboard or credible tool-led affiliate income report was found.
+- Self-published "I earn $X" posts on DEV and Indie Hackers were unverifiable and promotional, so they got no weight.
+
+Time to rank (THIRD-PARTY, Ahrefs 2025 update, https://ahrefs.com/blog/how-long-does-it-take-to-rank/)
+- 1.74% of 1 million random new URLs reached Google's top 10 within a year.
+- 6.11% of non-empty English pages did.
+- In 2017 the figure was 5.7%.
+- This confirms the prior rejection of programmatic SEO and niche affiliate sites (#31); it does not revive them.
+
+2. WHAT ONE TOOL VISITOR IS WORTH (ESTIMATED)
+
+Formula: value per visitor = share who click or opt in x conversion x payout. We assume a disclosed call-to-action inside a tool gets 5% click-through.
+
+| Case | Per referred click | Per tool visitor | Visitors/month needed for $250 |
+|---|---|---|---|
+| Typical percentage SaaS programme (0.8% x $14.10, Rewardful) | $0.11 | $0.006 | ~44,000 |
+| $300 flat payout (Gusto-type) at 0.8% | $2.40 | $0.12 | ~2,100 |
+| QuickBooks CJ EPC (2024) | $2.04 | $0.10 | ~2,450 |
+| eCPR lead model, base (3% opt-in x 15% vendor-qualified x $100, plus 3% x 0.5% buying Miter x $1,000) | n/a | $0.60 | ~420 |
+| eCPR lead model, optimistic (25% qualify, 2% buy Miter) | n/a | $1.35 | ~185 |
+
+The pattern: per-lead and flat high-ticket B2B payouts are worth 10-100x more per visitor than percentage commissions. Even so, $250/month needs hundreds to thousands of exactly-matched visitors. The ranking data says a new tool page rarely gets that many within a year.
+
+3. BROAD SURVEY AND FAST KILLS (18 mechanisms)
+
+G-01 eCPR converter + disclosed construction-payroll referrals - VALIDATE
+- Highest matched payouts ($100 per demo or lead, $1,000 per sale; OBSERVED).
+- The asset is already built. Traffic is unproven.
+
+G-02 Lapsewatch /check + EasyDMARC (15% for 12 months) - REJECT
+- Lapsewatch has no traffic.
+- The DMARC-checker results page is saturated by vendor tools.
+
+G-03 Rippling $600 per qualified demo - REQUIRES MORE EVIDENCE
+- Best per-demo payout seen. No channel reaches its buyers.
+
+G-04 Sales-tax calculator -> tax software referral - REJECT
+- Vendors give the calculator away and own the results page (OBSERVED).
+
+G-05 Stand-alone DMARC checker site - REJECT
+- Saturated by vendor tools (OBSERVED).
+
+G-06 Invoice generator -> accounting software referral - REJECT
+- Commodity category with vendor-owned generators.
+- Low payout per sale ($50, THIRD-PARTY).
+
+G-07 1099 generator -> Tax1099 referral - REJECT
+- 15% of small per-form fees means single-digit dollars per customer.
+- Demand is concentrated in January.
+
+G-08 WH-347 generator -> payroll referral - REJECT
+- The DOL offers a free WH-347 generator.
+
+G-09 Equipment-finance calculator -> Lendio ($125 per application) - REJECT
+- It would cannibalise Atlas. Suitable for Atlas only.
+
+G-10 NEXT contractor-insurance quotes as a stand-alone stream - REJECT
+- Low payout ($25) and state insurance-referral rules.
+- Usable only as a disclosed add-on inside G-01.
+
+G-11 Google Workspace referral codes in the owner's tools - REJECT
+- The programme forbids posting codes publicly (OBSERVED).
+
+G-12 Gusto $300 via the eCPR converter - REJECT
+- Gusto doesn't produce certified payroll (THIRD-PARTY), so recommending it to these users would mislead them.
+
+G-13 Revive programmatic SEO / niche affiliate sites - REJECT
+- The new Ahrefs ranking data makes the case worse, not better.
+
+G-14 Deal-alert channels - REJECT
+- Nothing new; no audience.
+
+G-15 Generic recurring SaaS affiliate content - REJECT
+- About $0.11 per referred click.
+
+G-16 Hosting/registrar affiliate links in Lapsewatch - REJECT
+- Lapsewatch has no users; the space is crowded.
+
+G-17 Commercial-service referral fees (R&D tax credit, cost segregation) - REJECT
+- Requires client relationships the owner lacks.
+
+G-18 Pay-per-call lead generation - REJECT
+- Phone-centric, crowded, and prone to ad-quality problems.
+
+4. DEEP DIVE: G-01, THE eCPR CONVERTER AS A REFERRAL FUNNEL
+
+The asset
+- profit-engine/software/ecpr_converter is built and passes DIR's XSD.
+- The E02 validation package already contains its publishing plan.
+
+Who pays
+- Miter: $1,000 per referred contractor that buys within 6 months (OBSERVED).
+  - Miter markets certified-payroll and prevailing-wage features (vendor claims).
+  - Pricing is quote-based (THIRD-PARTY).
+- Foundation Software: $100 per qualified demo, at most 19 per referrer per year (OBSERVED).
+- Payroll4Construction: $100 per qualified lead (OBSERVED).
+- All three use referral forms, not cookies. The owner forwards details of contractors who explicitly opt in, about 10 minutes per lead.
+
+Timing hook
+- DIR accepts V1 XML uploads only until 2027-01-13 (OBSERVED, DIR FAQ).
+- The page needs to be live by mid-December 2026 to catch that switch.
+
+Competition on the search
+- An "eCPR XML converter" search returned DIR PDFs, vendor help pages (Trimble, Sage forums) and LCPcertified's QuickBooks-to-XML feature.
+- No free stand-alone converter appeared (OBSERVED; one search, not a rank check).
+- Search volume is UNKNOWN. The number of contractors filing eCPR is also UNKNOWN (no DIR registration count was found).
+
+Risks
+- (a) Small subcontractors who need a free CSV converter are often below the vendors' qualification bar. Foundation, for example, says "most mid-to-large contractors qualify".
+- (b) Each payout is at the vendor's discretion, and the vendors can cancel at any time.
+- (c) Volume may be only tens of visitors a month.
+- (d) The prior E02 verdict still applies: it is a validation experiment, not a business.
+
+Economics (ESTIMATED)
+- Net $/month (conservative / base / optimistic):
+  - Day 30: $0 / $0 / $0.
+  - Day 90: $0 / $20 / $80.
+  - Day 365: $0 / $120 / $400.
+- Owner time: about 3 h of setup, then about 0.5 h/week.
+- Cost: $0-12 per year.
+
+Gates
+- Fails: $250/month on its own, and first revenue within 30 days.
+- Passes: owner hours, start-up cost, and running without Claude.
+
+Legal requirements
+- Show a referral-fee disclosure next to the panel (FTC Endorsement Guides).
+- Get explicit consent before passing on a contractor's details, and add a privacy notice.
+- Never route payroll data. Never refer users to a product that can't do certified payroll.
+
+Smallest experiment
+- Before the E02 page is published, add one disclosed opt-in panel: "Want payroll that files eCPR for you? Get a demo - we may receive a referral fee."
+- Cost: $0 extra and 2-3 extra hours.
+- Pass: at least 5 opt-ins and at least 1 vendor-accepted qualified lead within 60 days of publishing.
+- Fail: remove the panel.
+- It runs inside the E02 test, so it needs no extra acquisition effort.
+
+5. CAN THE OWNER'S EXISTING ASSETS CARRY REFERRAL LINKS?
+
+eCPR converter: yes, and it is the best fit (G-01).
+- Keep the converter free and offline.
+- Keep the referral panel separate from the converter's output.
+
+Lapsewatch: yes in principle, but it earns $0 until Lapsewatch has users.
+- A disclosed EasyDMARC link could appear when a domain has no DMARC or p=none.
+- Referral links must never influence the check results.
+- Google Workspace codes cannot be published at all.
+
+Atlas Workbench: no.
+- Its users are brokers, and the owner's own brokerage would earn more per deal than a Lendio referral fee. Adding referral links would be a conflict of interest.
+
+6. RANKED RECOMMENDATIONS
+
+1. G-01 VALIDATE, only as an add-on to E02.
+   - $0 extra cost; publish before 2027-01-13.
+   - Realistic contribution about $0-120/month at 12 months: a minor portfolio stream.
+2. G-03 PARK.
+   - Rippling's $600 per demo is attractive, but there is no channel to its buyers today.
+3. Everything else: REJECT.
+
+General lesson for other teams: a free tool works as an affiliate channel only if both conditions hold:
+- (a) the paying vendors don't already give the same tool away, and
+- (b) the payout is per lead or a flat amount of at least $100.
+Percentage commissions average about $14 per sale.

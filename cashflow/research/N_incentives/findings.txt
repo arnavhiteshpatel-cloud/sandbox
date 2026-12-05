@@ -1,0 +1,246 @@
+TEAM N: PUBLIC INCENTIVES, PARTNER PROGRAMMES AND PAID PARTICIPATION
+Retrieved 2026-12-05. Read-only research: no sign-ups, enrolments or messages.
+Every material claim carries a label: VERIFIED / OBSERVED / THIRD-PARTY / ESTIMATED / UNKNOWN.
+Owner assumptions: US resident; Apple Silicon Mac of unknown model and RAM; no battery, solar panels
+or EV known; no paid Claude plan.
+
+1. BOTTOM LINE
+
+(a) No "earns while idle" mechanism reaches $250/month for an owner with only a Mac and less than $50.
+    The best new evidence comes from Darkbloom, a network that pays Mac owners to run AI inference.
+    Its public stats API shows that over 7 days the median Mac earned $0.00-0.04/day for every chip
+    below M5 Max. Only M5 Ultra machines reached about $1.55/day, roughly $47/month, and the whole
+    network was 2.8% utilised (OBSERVED, our own API pull).
+    Every other idle mechanism (demand response, home-battery programmes, SRECs, car wraps) needs an
+    asset the owner probably lacks (a battery, panels, an EV, a garage, a daily commute) or pays under
+    $10/month.
+
+(b) The only mechanisms that pass the gates are paid personal labour or bodily participation, not systems:
+    - N-01 Plasma donation: about $300-450/month at about 3 h/week.
+        Federal rules allow at most two collections in 7 days (OBSERVED, 21 CFR 640.65).
+        New-donor offers of up to $750 in the first 35 days are published (OBSERVED, Octapharma).
+        Returning-donor rates of about $40-70 per visit come only from third-party sites.
+    - N-02 Paid user research (Respondent, User Interviews, UserTesting): about $100-200/month at
+      about 1-1.5 h/week.
+        The most common moderated incentive is $100/hour (OBSERVED, User Interviews data from
+        25,000+ US/Canada sessions).
+        Supply is the limit: researchers choose participants, and screeners are unpaid.
+    - Together: about $400-650/month at about 4-4.5 h/week. That is within the 5 h maximum but above
+      the 3 h ideal. Neither needs Claude, software or acquisition: the payer is already there and pays
+      the same day or within 7-10 business days.
+
+(c) Conditional add-ons, worth doing only if the owner already has the asset:
+    - A home battery in a battery programme's territory: about $25-60/month (THIRD-PARTY), e.g. SMUD
+      $440/Powerwall/year.
+    - A car-wrap campaign if he already drives 30+ miles a day: about $100-200/month (THIRD-PARTY);
+      availability UNKNOWN.
+    - Spare garage or parking space on Neighbor: $100-400/month is the company's own figure.
+    - Smart-thermostat demand response pays about $2-10/month amortised. It is a free one-time
+      enrolment, not a stream.
+
+2. SURVEY: 24 MECHANISMS (type | effective $/h | monthly ceiling for this owner | verdict | reason)
+
+N-01 Plasma donation | body+time | ~$25-35 (ESTIMATED) | ~$450-560; month 1 to $750 (OBSERVED offer)
+     | VALIDATE | passes gates; health and location dependent
+N-02 Paid user research (Respondent, User Interviews) | labour | ~$40-80 incl. unpaid screeners
+     (ESTIMATED) | ~$300-500, invite-limited | VALIDATE | published rates; lumpy supply
+N-03 UserTesting / unmoderated tests | labour | ~$20-30 (THIRD-PARTY/ESTIMATED) | ~$40-80
+     | supplement | 1-2 tests/week typical
+N-04 Prolific | labour | $8 minimum, $12 recommended (OBSERVED) | ~$60-100 at 1-2 h/wk
+     | REJECT as stream | $250 needs about 5 h/week
+N-05 Darkbloom Mac inference provider | idle | n/a | $0-13/mo below M5 Ultra; ~$47 on M5 Ultra
+     (OBSERVED medians) | REJECT | 2.8% utilisation; falling token prices
+N-06 Darkbloom Sandbox CI/VM hosting | idle | n/a | UNKNOWN | WATCH | waitlist; no public earnings
+N-07 Vast.ai, Salad, Akash, io.net | idle | n/a | ~$0 on a Mac | REJECT | no evidence they pay Apple
+     Silicon hosts (NVIDIA/Linux)
+N-08 Storj node | idle | n/a | ~$1-6 | REJECT | $1.35/TB-month (OBSERVED); USDC payout threshold
+     ~$50-70 on Ethereum L1
+N-09 Smart-thermostat demand response | idle | n/a | ~$2-10 amortised | add-on only | Austin $100
+     one-off + $30/yr (OBSERVED)
+N-10 PG&E Power Saver Rewards | idle+behaviour | n/a | ~$3/mo (2022 average $35/season, THIRD-PARTY)
+     | add-on only | CA only
+N-11 Home battery virtual power plant | idle | n/a | $25-60/mo with a battery (THIRD-PARTY)
+     | REJECT unless he owns a battery | $10k+ battery
+N-12 EV home charging / CA LCFS | idle | n/a | ~$0 as cash | REJECT | credits go to utilities and
+     are returned as point-of-sale or programme funds
+N-13 SREC sales | idle | n/a | DC ~$150-180/mo for 5 kW (ESTIMATED) | REJECT unless he owns panels
+     | $15k+ array; state-limited
+N-14 Framer/Webflow template marketplaces | up-front labour, then passive | UNKNOWN | UNKNOWN, skewed
+     | NEEDS EVIDENCE | real payout pool but no sales counters; design skill; slow
+N-15 Make/Zapier partner and affiliate programmes | audience | n/a | ~$0 without an audience | REJECT
+     | pays on referrals, not for templates
+N-16 Notion/Airtable template sales | labour | UNKNOWN | UNKNOWN | REJECT | no sales evidence; same
+     pattern as Etsy
+N-17 Platform bug or developer bounties | skilled labour | UNKNOWN | UNKNOWN | REJECT | skill-gated,
+     uncertain
+N-18 Mystery shopping / merchandising | labour+travel | UNKNOWN (not researched in depth) | low
+     | REJECT | hidden-labour pattern
+N-19 Nielsen panel and similar | idle data | n/a | ~$4-5/mo cap (THIRD-PARTY) | REJECT | tiny; privacy
+     cost
+N-20 AI-training data licensing (Troveo, Wirestock) | asset sale | n/a | UNKNOWN, lumpy
+     | REJECT unless he owns a library | 4-5 months to payout (THIRD-PARTY)
+N-21 Car-wrap advertising | idle if he already commutes | n/a | $100-200 (THIRD-PARTY) | NEEDS EVIDENCE
+     (conditional) | 30+ mi/day; campaign availability in his metro UNKNOWN
+N-22 Neighbor storage/parking | idle asset | n/a | $100-400 (company claim) | NEEDS EVIDENCE
+     (conditional) | needs spare space; lease and HOA limits
+N-23 Phase 1 clinical trials | inpatient participation | ~$15-30 per confined hour (ESTIMATED)
+     | ~$330/mo averaged (~$4k/yr, THIRD-PARTY) | REJECT as recurring | multi-night stays
+N-24 Government small-business grants / SBIR | proposal labour | n/a | n/a | REJECT | competitive,
+     months to award
+
+Excluded by the mandate and not studied: bandwidth or proxy apps (including Helium WiFi offload),
+account or promo farming, matched betting, AI-completed work on platforms that forbid it,
+prediction-market rewards.
+
+3. DEEP DIVES
+
+N-05 DARKBLOOM: the one serious "Mac earns while idle" candidate, and why it fails
+
+- What it is: Eigen Labs' OpenAI-compatible inference network (also listed on OpenRouter) running on
+  Apple Silicon Macs.
+- Terms (OBSERVED, docs.darkbloom.dev/provider/overview.md and /provider/earnings.md):
+    Providers keep 100% of per-token revenue during the public alpha and 90% of sandbox/CI job charges.
+    Payouts go through Stripe to a US bank, from $1.
+    New installs need macOS 27.
+- Our own API pull (darkbloom_stats_2026-12-05.json, 7-day window 2026-11-28 to 2026-12-05).
+  Median earnings per machine-day by chip on the best-paying model (OBSERVED):
+    M5 Ultra                $1.55/day (~$47/mo)
+    M3 Ultra                $0.56/day, but only 12 machines served that model; typical $0.09/day
+    M5 Max                  $0.34-0.43/day (~$10-13/mo)
+    M5 Pro                  $0.18/day (~$5/mo)
+    M4 Max                  $0.05/day (~$1.50/mo)
+    M4 Pro, M1 Max, M2 Max  $0.00-0.02/day
+    Base M-series chips do not appear in the earnings table at all.
+- Network level (OBSERVED): 1,079 active providers; utilisation 2.76%; total 7-day earnings $7,549
+  across all models, about $32k per 30 days. Mean is about $30 per provider per month (ESTIMATED:
+  providers are not the same as accounts).
+- Leaderboard by account, 30 days (OBSERVED, darkbloom_leaderboard_30d_2026-12-05.json):
+  #1 $1,129; #10 $310; median of the top 50 $224; #50 $172.
+  Given the per-machine medians, these are almost certainly multi-Mac M5 Ultra fleets (ESTIMATED).
+- Trend (THIRD-PARTY, The Register, 2026-10-30): the operator says "Earnings have been low" and that
+  inference "won't be worth running" without Max/Ultra chips. Token prices fell sharply in 2026.
+- Economics for the owner (ESTIMATED):
+    Electricity at 24/7 and about 50 W draw is about 36 kWh/month, roughly $5-7 at $0.15-0.20/kWh.
+    Net is negative for any chip below M5 Max.
+    Buying an M5 Ultra Mac Studio to make about $47/month gross gives a payback of more than 5 years.
+- VERDICT: REJECT. Recheck once Sandbox/CI hosting (N-06) leaves the waitlist: it pays by the minute for
+  VM time, which a Pro-class Mac could serve, but there are no public earnings yet (UNKNOWN).
+- Prior overlap: none. This is new; earlier teams did not study Mac compute marketplaces.
+
+N-01 PLASMA DONATION
+
+- Who pays: plasma fractionators (CSL, Takeda/BioLife, Grifols, Octapharma) pay donors. This is a
+  regulated, long-standing, publicly documented compensation mechanism.
+- Hard limit (OBSERVED, 21 CFR 640.65(b)(8)): "collection shall not occur less than 2 days apart or more
+  frequently than twice in a 7-day period." The ceiling is therefore about 8-9 donations a month.
+- Pay:
+    Octapharma (OBSERVED, octapharmaplasma.com/donor-compensation): new donors "can earn up to $750" in
+      the first 35 days, "may vary by location"; "most regular donors earn hundreds a month"; paid to a
+      prepaid debit card, usually within 24 h.
+    Returning donors: $40-70 per donation is typical (THIRD-PARTY aggregators, conflicting). CSL's
+      first-month offer is quoted at up to $800 (THIRD-PARTY). Pay often rises with body weight.
+- Base case (ESTIMATED):
+    Volume: 7-8 visits/month x $50 = $350-400 gross.
+    Travel: minus about $3/visit, giving about $330-375 net.
+    Time: about 75-90 min per visit + about 20 min travel = 13-15 h/month (3-3.5 h/week); about $25/h.
+    Range: conservative 6 x $40 = $240; optimistic 8 x $70 = $560.
+    First month: up to $750 (OBSERVED offer).
+- Eligibility: at least 18, at least 110 lb, health screening and ID, and a centre within a short drive
+  (location UNKNOWN for the owner). Payments are taxable income.
+- Risks: fatigue, bruising and occasional adverse reactions. Missed weeks pay $0. Promotions change
+  without notice. Personal, so it cannot be scaled or automated.
+- Acquisition: none needed; the payer advertises for donors. First dollar on the first visit.
+- Smallest experiment: $0 and about 3 h. Check the nearest centre's posted offer, then do one visit.
+  Pass if the posted returning rate is at least $40/visit and the total visit time is at most 2 h.
+
+N-02 PAID USER RESEARCH (Respondent + User Interviews; UserTesting as a supplement)
+
+- Rates, User Interviews, 25,000+ sessions in the last year, US/Canada (OBSERVED,
+  userinterviews.com/blog/the-ultimate-guide-to-user-research-incentives):
+    Moderated professional, remote: most common $100/h (28% of sessions); also $60 (14%), $150 (11%),
+      $200 (8%).
+    Moderated consumer, remote: most common $60/h (33%).
+    Unmoderated: most common $40/h (29%).
+- Rates, Respondent help centre (OBSERVED):
+    Remote interviews (30-90 min) about $40-150; in-person and focus groups about $75-250+.
+    Fee 5% (minimum $1); paid about 7-10 business days after attendance via Tremendous.
+    "Respondent should not be treated as a dependable daily income stream." Screeners are unpaid.
+- User Interviews says participants have earned $60M in total (OBSERVED).
+- Supply:
+    Respondent's site reportedly says most participants get 1-3 invitations a month (THIRD-PARTY via
+      search snippet, not fetched).
+    Anecdotes: 2 studies completed from 15 applications in a month; $57 from 24 applications over 45 days
+      (THIRD-PARTY).
+    Open-study listings sit behind a login (User Interviews /studies) or are shown as mock-ups only
+      (Respondent).
+- Base case (ESTIMATED):
+    Volume: about 15 screeners/month (about 2 h) + 2 completed 60-minute B2B sessions at $100 = $190 net
+      of the 5% fee.
+    Time and rate: about 4 h/month, about $45/h effective.
+    Range: conservative $50; optimistic $400 (4 sessions with tech/business-owner targeting).
+    UserTesting at about 1 test/week x $10 adds about $40/month for 1.3 h/month (THIRD-PARTY rate).
+- Eligibility: US residents are the core market. Higher rates go to IT/software decision-makers, small-
+  business owners and finance roles. Screeners must be answered truthfully; misrepresentation is
+  excluded by the mandate and by platform terms.
+- Smallest experiment: $0 and 2 h to complete truthful profiles, then about 30 min/week applying for
+  30 days. Pass if at least $100 is paid or confirmed in 30 days.
+
+CONDITIONAL ADD-ONS (only if the owner already has the asset)
+
+- Battery virtual power plant (N-11):
+    MA ConnectedSolutions about $275 per kW per summer of average performance (THIRD-PARTY, Tesla).
+    SMUD $440 per Powerwall per year ongoing (THIRD-PARTY).
+    CA DSGS + ELRP stacked about $300-700 per battery per year (THIRD-PARTY, Aurora).
+- Thermostat demand response (N-09):
+    Austin Energy Power Partner: "$100 for each eligible thermostat you enroll before January 31, 2027
+      (limit 5)" plus $30/year; owners and renters eligible; events June-September with opt-out
+      (OBSERVED, austinenergy.com/powerpartner, dated 11/19/2026; the FAQ still says $75).
+    SMUD $50 + $25/year; National Grid MA $50 (THIRD-PARTY).
+- SRECs (N-13):
+    DC about $358-380/MWh and NJ capped about $208 in 2026 (THIRD-PARTY, S&P Global / DCPSC).
+    A 5 kW DC array makes about 6 MWh/year, roughly $180/month (ESTIMATED).
+- Car wrap (N-21): Carvertise about $100-200/month flat for 30+ mi/day, clean record, 2009+ car
+  (THIRD-PARTY). Metro-limited and intermittent.
+- Neighbor (N-22): advertises $100-400/month; fee about 4.9% + $0.30 (THIRD-PARTY). Needs spare space and
+  landlord/HOA permission.
+
+N-14 FRAMER MARKETPLACE (best of the template and partner programmes)
+
+- Terms (OBSERVED on framer.com/creators, company claim):
+    "Keep 100% of your Marketplace earnings."
+    50% referral commission for 12 months on upgrades through template remix links.
+    "$6.5M" in 2025 creator payouts; "$753,000 ... in November" (year not stated).
+    Creator testimonials of $5k-36k/month are THIRD-PARTY and survivorship-biased.
+- Listings (OBSERVED): page 1 had 64 templates (41 free, 23 paid at $1-149, median $59). No sales counters
+  are shown, so earnings per template cannot be estimated.
+- Webflow creators reportedly keep 95% (THIRD-PARTY).
+- VERDICT: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE, and only if the owner can design competitively.
+  A template takes about 20-60 h (ESTIMATED), which breaks the 30-day gate; discovery is unproven.
+
+4. RANKED RECOMMENDATIONS
+
+1. N-01 Plasma: VALIDATE. Base about $350/month net at about 3-3.5 h/week; month 1 up to $750
+   (OBSERVED offer).
+2. N-02 Paid user research: VALIDATE. Base about $150-190/month at about 1 h/week, lumpy.
+3. Free one-time add-ons: thermostat demand-response enrolment if eligible. If he owns a battery, solar
+   panels or a garage, the matching programme is the only real "idle" income.
+4. Do not pursue Mac compute (Darkbloom, Storj, GPU marketplaces) unless he has an M5 Ultra; even then it
+   is about $47/month gross.
+
+Portfolio 1+2: about $450-550/month base at about 4-4.5 h/week, $0 start-up, first dollars within 1-2
+weeks (ESTIMATED). It is honest personal labour and fails the spirit of "a system".
+
+5. PAGES THAT BLOCKED OR RETURNED NOTHING
+
+- digitalcitizen.life: HTTP 403.
+- biolifeplasma.com/promotions: 404; the CSL and Grifols compensation URLs we tried returned 404.
+- userinterviews.com/studies: login wall.
+- Respondent's project list shows mock-ups only.
+
+6. RAW EVIDENCE FILES IN THIS FOLDER
+
+- darkbloom_stats_2026-12-05.json
+- darkbloom_leaderboard_2026-12-05.json (all-time)
+- darkbloom_leaderboard_30d_2026-12-05.json
+- darkbloom_leaderboard_7d_2026-12-05.json
+- darkbloom_pricing_2026-12-05.json

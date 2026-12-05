@@ -1,0 +1,62 @@
+TEAM K: SMALL-BUSINESS OUTSOURCING. FINDINGS (retrieved 2026-12-05)
+(findings.md write was refused by the harness, so this file is used per protocol step 8)
+
+BOTTOM LINE
+No candidate gets BUILD AND LAUNCH. Software and white-label supply are cheap and easy to verify; that side is not the problem. The problem is demand a newcomer can reach.
+Where buyers post budgets publicly (Upwork), either (a) prices are pushed down to $5-20/hr with 20-50+ proposals per job, or (b) buyers demand a credential the owner lacks (CPA/EA for Form 5472).
+For the remaining channels (state-entity mailers, cold outreach to SMBs), states actively warn against them or we have no evidence they work.
+Three ideas merit a free or near-free validation step: K-02 (January 1099/W-9 desk), K-01 (software-fulfilled WordPress care plan) and K-03 (zero / marketplace-only sales-tax returns).
+Each is weak alone. Base case for each is below $150/mo net, so even all three together probably don't reach $250/mo inside 90 days.
+Budget used: about 33 searches/fetches including Upwork read-only searches. Blocked: Fiverr gig pages (HTTP 403), so there are no Fiverr review or order counts. Upwork find_jobs hit a shared rate limit several times.
+Raw Upwork rows: upwork_observations.csv.
+
+1. SURVEY AND QUICK KILLS (19 mechanisms) - see opportunities.jsonl for full records
+K-01 WP care plan, software-fulfilled - PROMISING/NEEDS EVIDENCE. Fulfilment $2.19-$39/site/mo (OBSERVED); Upwork buyers pay $20/mo or $6-15/hr (OBSERVED); no evidenced channel to $79+/mo buyers.
+K-02 January 1099-NEC/MISC + W-9 desk - VALIDATE. No PTIN needed for the 1099 series (OBSERVED, IRS); free IRIS portal (OBSERVED); seasonal; threshold rises to $2,000 for TY2026 (THIRD-PARTY, multiple); zero Upwork 1099-filing jobs visible on 2026-12-05.
+K-03 Zero/marketplace-only sales-tax returns - PROMISING/NEEDS EVIDENCE. Zero returns required in most states (THIRD-PARTY); incumbents charge $50-75/return (THIRD-PARTY); Upwork shows about 1-2 genuine jobs per fortnight (OBSERVED).
+K-04 Form 5472 + pro-forma 1120 for foreign-owned LLCs - REJECT for this owner. Strongest demand found: at least 10 Upwork posts in 11 days, $150-$2,000 (OBSERVED). But buyers demand CPA/EA, the 1120 needs a PTIN, there are 20-50 proposals each, Fiverr is saturated, and there is a $25k penalty exposure.
+K-05 State annual-report filing service - REJECT. At least 8 SOS/AG offices publicly warn about third-party mailers at $90-$295 (OBSERVED via search excerpts: MS, MI, NC, ND, RI, DE, NE, HI); no Upwork demand.
+K-06 Registered-agent resale - REJECT. Wholesale prices hidden (Northwest, RAI; OBSERVED) or $100/state/entity with a 50-unit commitment (FileForms; THIRD-PARTY); a commercial RA needs a staffed in-state office (RAI; OBSERVED); no Upwork demand.
+K-07 Mileage/expense log prep - REJECT. Reconstructed logs carry fabrication and liability risk; apps cover the honest version (ESTIMATED).
+K-08 Done-for-you uptime/SSL/domain monitoring - REJECT standalone. UptimeRobot free tier has 50 monitors (OBSERVED); WP Umbrella bundles it at $2.19/site (OBSERVED). Only works inside K-01.
+K-09 Google Business Profile upkeep - REJECT. Upwork 20-50+ proposals at $5-20/hr (OBSERVED); prior #38.
+K-10 Review-request automation - REJECT. Same as prior #38 and the AI-agency attempt; no new evidence.
+K-11 DMCA takedown service - REJECT. Upwork budgets $5-10, low-quality posts (OBSERVED).
+K-12 Restaurant delivery-menu updates - REJECT. 3 one-off Upwork posts in about 5 weeks (OBSERVED).
+K-13 COI tracking done-for-you - REJECT (prior E05 stands). New: full-service minimums are high (bcs $10k/yr minimum; THIRD-PARTY), but the only buyers on Upwork are insurance agencies hiring VAs at $6-20/hr (OBSERVED).
+K-14 W-9 collection standalone - REJECT. Bundled into 1099 software; folded into K-02.
+K-15 Notary-adjacent e-sign - REJECT. Needs a notary commission; prior E12.
+K-16 White-label WP supplier to agencies - REJECT. $7-15/hr (OBSERVED) against GoWP's $39/site.
+K-17 Back-office subcontract for bookkeepers - folded into K-02/K-03. One CPA-firm post at $50/hr, 20-50 proposals (OBSERVED).
+K-18 BOI/FinCEN filing - REJECT. Domestic companies exempted in 2025 (UNKNOWN; not re-checked).
+K-19 Delaware franchise tax/annual report - REJECT (low confidence). A 10-minute portal task; incumbents bundle it; not researched further.
+
+2. DEEP DIVES
+K-04 (rejected; strongest demand signal): Upwork '5472' title search returned 10 postings published 2026-11-23..2026-12-03 (hasMore=true), budgets $150/$200/$300/$500/$2,000.
+  Buyers ask for CPA/EA, and one says 'valid PTIN'. The IRS PTIN FAQ exempts only the 1099/1098/W-2 series and similar forms, not the 1120.
+  Fiverr search shows dozens of 5472 gigs. FileTax sells at $99 (THIRD-PARTY); 1040abroad charges $300 and SDOC CPA $1,500 (THIRD-PARTY).
+  Viable only if the owner became an Enrolled Agent.
+K-02: Legal: the 1099 series is PTIN-exempt (OBSERVED irs.gov PTIN FAQ). IRIS Taxpayer Portal is free for up to 100 returns per upload and needs an IRIS TCC; e-filing is mandatory at 10+ returns (OBSERVED irs.gov).
+  Fulfilment alternative: Avalara 1099 & W-9 at about $3.10/form for forms 1-15, including W-9 collection and TIN match (THIRD-PARTY, Nov 2026 comparison).
+  Prices paid: Fiverr bookkeeper $15/form; bookkeeper fee schedule $20/form; Decimal $250 setup + $4.99/form (THIRD-PARTY).
+  Headwind: the threshold rises to $2,000 for payments after 2025-12-31 (THIRD-PARTY, multiple).
+  Economics (ESTIMATED): $99/payer + $12/form, average 6 forms, so $171/client; cost $0-19; 1-1.5 h/client.
+  8 clients = about $1,250/yr, roughly $104/mo averaged, about 10 h in January.
+  Experiment: free, read-only. Count Upwork 1099-prep jobs with budget >= $75 posted 2027-01-02..01-16.
+  Pass: >= 12 jobs with < 20 proposals, then spend $10-20 of Connects on 5-8 proposals. Kill: < 6 jobs.
+K-01: Fulfilment (OBSERVED): WP Umbrella EUR1.99 ($2.19)/site/mo covers updates with rollback, 50-day backups, uptime/SSL/domain monitoring and white-label reports. GoWP Pro $39/site, Business $99/site, white-label $49/mo flat.
+  Upwork pay is $20-25/mo, $6-15/hr, or $40-65/hr with 50+ proposals (OBSERVED).
+  Economics at $79/mo (ESTIMATED): about $74 gross per site; 0.5 h/site/mo; 5 clients is about $370/mo net.
+  Liability: broken updates or hacked sites; needs a written scope and a liability cap.
+  Experiment: $0, 3 h, offer to 20 warm contacts with WP sites; pass = 2 paying within 30 days.
+K-03: TaxJar FAQ: zero returns are required in most states for facilitator-only sellers (THIRD-PARTY).
+  Incumbents: Numeral $75/return; TaxJar AutoFile $50-55 plus plan (raised 2026); TaxCloud $30 promo to 2026-12-31 (THIRD-PARTY).
+  Upwork: NJ ST-50 overdue return, $100 fixed, hired; CPA bookkeeping firm at $50/hr (OBSERVED).
+  Economics: $20/return, 10-15 min each; 15 quarterly sellers is about $100/mo.
+  UNKNOWN: state rules on third-party portal access.
+
+3. RANKING
+1) K-02 VALIDATE (seasonal portfolio stream, about $100/mo averaged, about 3 h/wk in January only, low confidence).
+2) K-01 PROMISING/NEEDS EVIDENCE (warm-network test only).
+3) K-03 PROMISING/NEEDS EVIDENCE.
+Avoid mailers to new entities (state warnings). Avoid 5472 without an EA credential.

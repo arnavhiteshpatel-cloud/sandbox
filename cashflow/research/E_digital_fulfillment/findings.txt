@@ -1,0 +1,105 @@
+TEAM E - AUTOMATED DIGITAL FULFILMENT - FINDINGS (2026-12-05)
+(findings.md write was refused by the harness; per protocol written as findings.txt)
+
+BOTTOM LINE
+None of the 24 mechanisms I examined is evidenced to reach $250/month net for a new seller inside the owner's gates. Software can do the work in almost every case. The problem is that buyers are reached only through Fiverr, Upwork or Etsy, where the money goes to established sellers. Two structural problems recur:
+ (1) Whatever can be automated has already been turned into a cheap self-serve tool: vectorizers from $6.99 a pack or $7.99/month, Auphonic free for 2 hours a month with ACX presets, free photo restoration in ChatGPT/Gemini, and GS1 selling a single GTIN for $30. Buyers who still pay a person are paying for human judgement, and several now say so explicitly. Upwork posts include "don't apply if you intend to use AI", "100% manually traced... no autotrace... show anchor-point screenshots" and "Human Work Only" (all OBSERVED).
+ (2) A new seller with no reviews bids against 10-50+ proposals on $5-$30 jobs (Upwork, OBSERVED), or launches into Fiverr categories with 1,000+ gigs where the leaders have 600-900+ reviews (THIRD-PARTY snippets).
+My best three are weak. The first is a $0 read-only check of Etsy before any listing. The second is a $0 Fiverr test that overlaps prior idea #36. The third is a self-serve vectorizer site, which has real revenue evidence but fails the 30-day gate and repeats the prior "build a SaaS, then look for traffic" pattern.
+
+1. METHOD AND ACCESS LIMITS
+- Fiverr was blocked. Gig and category pages returned HTTP 403 to WebFetch, and the sandbox refused curl. Every Fiverr figure here comes from search-engine snippets of gig pages, so it is labelled THIRD-PARTY with a date, not OBSERVED.
+- Etsy was blocked too. Shop and listing pages returned 403, and only snippets were available.
+- Upwork was readable through the read-only connector (search and one job get; no proposals, saves or messages). Those rows are OBSERVED, and 33 of them are in evidence_upwork_jobs.csv.
+- TrustMRR startup pages were fetched directly.
+- The shared WebSearch budget ran out after about 13 searches by this team. I had planned to check Etsy's fee schedule, Fiverr's ranking rules for new gigs, laser-engraving photo prep and remove.bg/Photoroom pricing; all of these are UNKNOWN.
+- Local tests were run in the scratchpad only (section 4).
+
+2. SURVEY: 24 MECHANISMS (ID | mechanism | verdict | reason [label])
+E-01 | Raster-to-vector service on Fiverr/Upwork (auto-trace plus QA) | REJECT | Upwork jobs pay $5-$50 with 15-50 proposals each; buyers demand manual tracing and proof of it; self-serve vectorizers sell at $6.99-$9.99 [OBSERVED]
+E-02 | Self-serve vectorizer / Cricut-laser SVG website (pay per file) | REJECT on gates (best storefront evidence) | Vectosolve: $24,020 all-time, $1,617 MRR, about 13 months old, channels SEO and blog; its Stripe key had expired, so THIRD-PARTY. Image2Vector made only $4,780 in roughly 3.4 years. SEO cannot deliver revenue in 30 days, and this is the SaaS-then-traffic pattern that failed before.
+E-03 | Automated embroidery digitising (DST/PES) | REJECT | $5-$10 per file from trade buyers; one buyer requires an unpaid test sewn out on their own machines and says they want more than "convert an image into a DST file" [OBSERVED]; auto-digitising has a poor reputation except on 1-2-colour logos [THIRD-PARTY]; the owner has no embroidery machine to check sew-outs.
+E-04 | Embroidery file-format conversion | REJECT | Pure format conversion is a library call (pyembroidery installs and converts locally) [OBSERVED]; no paid demand found.
+E-05 | Custom pattern from a photo (cross-stitch, C2C graphgan, tapestry), sold on Etsy | PROMISING BUT REQUIRES ADDITIONAL EVIDENCE | Fully automatable (0.28 s per chart locally); listings exist at EUR20 and $25 [THIRD-PARTY snippets]; per-listing sales UNKNOWN because Etsy was blocked; similar Fiverr gigs show fewer than 15 reviews.
+E-06 | Knitting/colourwork chart generation | REJECT (folded into E-05) | Same mechanism, smaller niche, no separate demand evidence.
+E-07 | Cricut/laser SVG preparation as a service | REJECT | Same buyers and price points as E-01; the DIY segment is served by E-02-type tools.
+E-08 | 3D-print (STL) repair | REJECT | The first 10 Upwork STL jobs were modelling/design work ($5-$100, 10-50 proposals); no repair jobs [OBSERVED].
+E-09 | CAD format conversion (DXF, STEP) | REJECT | DXF/STEP jobs need real modelling; a trivial DXF-to-PDF export job paid $20 and drew 20-50 proposals [OBSERVED].
+E-10 | Floor-plan redraws | REJECT | Upwork floor-plan jobs are design work; "PDF to coloured 2D plans" paid $50 with 50+ proposals [OBSERVED].
+E-11 | Photo restoration and colourisation with local models plus human QA (Fiverr) | REJECT as a stream; $0 test only | Real volume: gigs with 645 and 898 reviews, one showing 9 orders in queue [THIRD-PARTY snippets]. But the category has 1,000+ gigs, consumers can restore photos free in ChatGPT/Gemini, and buyers write "don't apply if you intend to use AI" [OBSERVED].
+E-12 | Font conversion | REJECT | No paid demand found; free converters (not checked) make it UNKNOWN at best.
+E-13 | Subtitle timing, translation and clean-up | REJECT | $5-$24 jobs with 10-50+ proposals [OBSERVED]; overlaps the prior transcription rejection.
+E-14 | Standardising product-photo backgrounds | REJECT | Self-serve background removers are a commodity (pricing not checked: UNKNOWN); no evidence of demand at a price above tool cost.
+E-15 | DMARC/SPF fixes | REJECT (overlaps prior #36; nothing new) | 8 DMARC-titled Upwork jobs over about 10 weeks: $21-$300 fixed or $10-$60/hr, 20-50+ proposals; needs DNS access and accountability [OBSERVED].
+E-16 | Shopify/WooCommerce product CSV clean-up | REJECT | All three product-CSV jobs had 50+ proposals [OBSERVED]; prior project already rejected generic data services.
+E-17 | QR and barcode label sheets | REJECT | No paid demand found; generation is trivial and free [UNKNOWN].
+E-18 | GTIN/UPC data or code resale | REJECT | GS1 US sells a single GTIN for $30 with no renewal fee [OBSERVED], which undercuts any resale margin.
+E-19 | Kindle/EPUB formatting | REJECT | Real budgets ($200-$1,250), but the jobs are InDesign and fixed-layout conversions needing judgement, with 15-50 proposals [OBSERVED].
+E-20 | Sewing-pattern grading | REJECT | Needs pattern-maker expertise; $15-$45/hr; 10-20 proposals [OBSERVED].
+E-21 | ACX audiobook mastering (automated loudness plus check) | REJECT | Auphonic is free for 2 h/month and meets ACX specs automatically [THIRD-PARTY]; paid demand is for editing, i.e. human listening; one buyer wrote "Human Work Only" [OBSERVED]; the local test failed the noise floor.
+E-22 | Fillable PDF forms | REJECT | 20-50+ proposals per job [OBSERVED]; overlaps prior PDF gigs.
+E-23 | Upwork bidding as the acquisition channel for micro-tasks | REJECT | A $5 job costs 7 connects to bid on [OBSERVED] against 10-50 rivals; cost per win exceeds the job value [ESTIMATED].
+E-24 | Photo prep for laser engraving, sold to small engraving shops | PROMISING BUT REQUIRES ADDITIONAL EVIDENCE (untested) | Deterministic (greyscale, contrast, dither) and buyers would repeat; not researched because the search budget ran out [UNKNOWN]; handed on as a lead.
+
+3. DEEP DIVES
+3.1 E-05 Custom pattern from a photo on Etsy (rank 1, low confidence)
+- Mechanism: the buyer pays about $12-25 on Etsy for a personalised PDF chart (cross-stitch, C2C crochet graph or tapestry graph) made from their photo. Software makes the chart; the owner checks it and sends it.
+- Demand evidence (weak):
+  * An Etsy custom C2C memorial graphgan listing at $25, and a EUR20 custom tiny cross-stitch service [THIRD-PARTY snippets, 2026-12-05].
+  * Shop-wide sales of cross-stitch pattern shops run from 38 to 198,039; one shop doing custom orders shows 28,801 sales since 2014. These are totals for the whole shop, not for custom photo patterns [THIRD-PARTY].
+  * Buyer reviews quoted in snippets praise back-and-forth revisions ("worked with me back and forth ... before it was finalized"). Those revisions are human time.
+  * Fiverr gigs for the same service usually show fewer than 15 reviews [THIRD-PARTY].
+  * Per-listing sales for photo-to-pattern listings: UNKNOWN, because Etsy returned 403.
+- Automation: tested locally (section 4), a 0.28 s chart PDF. A sellable product still needs DMC thread mapping, multi-page grids and a Pattern Keeper-compatible PDF [ESTIMATED 1-2 developer days]. Free self-serve tools exist (Pic2Pat and Stitch Fiddle, named in search results), so automation itself is no moat.
+- Acquisition: Etsy search only. A new shop has no reviews, and the prior Etsy attempt (craft calculators) produced no sales. What is new is that this is a personalised service, not a static download: a different category, but unproven.
+- Economics [ESTIMATED]: price $15, minus about 10-13% Etsy fees (listing $0.20, about 6.5% transaction, about 3% + $0.25 payment; fee schedule not re-checked this session), leaves about $13 per order. QA plus delivery takes about 5-10 minutes. $250/month needs about 19 orders. Base case for a new shop at 90 days: $0-60/month.
+- Smallest experiment:
+  * Step 1 ($0, 30 minutes, read-only, done by the owner in a normal browser): record the review counts and "in N baskets" figures for the top 30 Etsy results for "custom cross stitch pattern from photo" and "custom C2C graph from photo".
+  * Pass threshold: at least 5 listings under 2 years old with 100+ reviews. Otherwise stop.
+  * Step 2: 3 listings ($0.60). Pass if there are 3 or more orders within 30 days.
+
+3.2 E-11 Photo restoration with local models on Fiverr (rank 2, a $0 test inside prior #36)
+- Demand evidence:
+  * Gig snippets [THIRD-PARTY, 2026-12-05]: mariaphoto 898 reviews, 4.9, up to $50, 1-day delivery; multigraphics24 645 reviews; umair2020 97 reviews; nasir_hammad 9 orders in queue.
+  * Fiverr's AI photo-restoration category lists 1,000+ results [THIRD-PARTY].
+- Against it:
+  * A US buyer who has spent $103k on Upwork writes "Please don't apply if you intend to use AI as it distorts faces" (job 2126856240266932816) [OBSERVED].
+  * Mainstream tech press runs "restore old photos with ChatGPT/Gemini prompts" guides (eWeek/TechRepublic 2025-26) [THIRD-PARTY], so the low end is free.
+- Automation: a local Apple Silicon pipeline is plausible: Real-ESRGAN upscaling, CodeFormer/GFPGAN faces, DDColor colouring, LaMa inpainting for scratches. NOT tested here (no GPU, models or sample photos in the sandbox). Face-identity drift is the known failure, so a human check is mandatory: about 5-10 minutes plus messaging per order [ESTIMATED].
+- Fees: Fiverr takes 20% and holds payment 14 days (7 for Top Rated sellers) [THIRD-PARTY: wise.com, vaultleap]. At $20 an order the owner nets about $16; $250/month needs about 16 orders, which is about 6 h/month.
+- Discovery: new-seller reports on the Fiverr forum range from a first order in 1-3 weeks to months with nothing; examples include 35 impressions and 2 clicks, and about 10 impressions [THIRD-PARTY anecdotes].
+- Base case [ESTIMATED]: 0-5 orders in the first 30 days, i.e. $0-80/month.
+- Experiment: one gig, $0, about 3 h setup. Pass if there are 5 or more paid orders in 45 days. This is the same mechanism as prior shortlisted #36 with a different deliverable; the coordinator should merge them rather than count it as new.
+
+3.3 E-02 Self-serve vectorizer storefront (rank 3, fails gates; best owner-storefront evidence)
+- Evidence:
+  * Vectosolve: $24,020 all-time, $2,669 last 30 days, $1,617 MRR, 226-262 subscriptions, founded October 2025, channels SEO and blog, domain rating 27.
+  * Its Stripe key had expired and the data was last updated 2026-11-24, so it is THIRD-PARTY, not current-verified (https://trustmrr.com/startup/vectosolve, fetched 2026-12-05).
+  * Counter-example: Image2Vector made $4,780 in total from July 2023, verified via LemonSqueezy (https://trustmrr.com/startup/image2vector).
+- Reading: an owner-run storefront can get traffic in this niche, but through SEO over about a year. Results vary widely (roughly $1.6k MRR versus about $115/month). It needs a built product before any buyer is reached (prior failure pattern #1), and it fails the 30-day first-revenue gate.
+- Verdict: REJECT under this mission's gates. Noted as the only storefront with disclosed revenue that I found.
+
+3.4 Killed with the strongest evidence
+- E-03 embroidery digitising: the best-documented trade demand, with repeat buyers (US apparel shops posting $5-$7.50-per-file contracts) [OBSERVED]. Even so, a deterministic or auto-digitised file is explicitly not what they buy, and quality is judged by sewing the design out.
+- E-21 ACX mastering:
+  * Loudness and peak compliance can be automated and is effectively free (Auphonic, plus my ffmpeg test).
+  * The paid part is editing: cutting mistakes and retakes, which means listening at near real time.
+  * A $1,500 author-narrated job says "Human Work Only" [OBSERVED].
+
+4. LOCAL TESTS (scratchpad only, nothing deployed)
+- Photo to cross-stitch chart (PIL median-cut quantise plus reportlab PDF, ImageMagick wizard: test image): 80x107-stitch, 20-colour chart plus key PDF in 0.28 s. Production is solved; value lies only in demand and discovery.
+- ACX loudness with ffmpeg on a 20 s synthetic voice-like tone plus pink noise:
+  * Single-pass loudnorm overshot RMS at -15.7 dB (fails, max is -18).
+  * Two-pass measured gain plus limiter gave RMS -20.4 dB and peak -12.2 dB (pass), but a noise floor of -30 dB (fails the -60 dB requirement), because the gain lifted the noise.
+  * Meaning: loudness and peak are deterministic; noise-floor and room-tone fixes on real recordings need denoising plus listening, which is human judgement.
+
+5. RANKED RECOMMENDATIONS
+1. E-05 Etsy custom pattern from a photo: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. Do only the $0 read-only Etsy review-count census first, and do not build. Confidence: low.
+2. E-11 Photo restoration with local models on Fiverr: merge into prior #36 as one $0 gig test. Stop if there are fewer than 5 orders in 45 days. Confidence: low.
+3. E-02 Vectorizer storefront: REJECT under the gates, but log the Vectosolve data point (SEO-driven, about $1.6k MRR after about 13 months) for any later long-horizon portfolio discussion.
+Gate summary: every idea fails "evidenced route to the first paying customers". E-02 also fails first revenue within 30 days. E-03, E-11 and E-21 fail "quality can be automated" for the part buyers actually pay for.
+
+6. PAGES THAT BLOCKED US
+- fiverr.com category and gig pages: 403. help.fiverr.com fee article: 403.
+- etsy.com shop pages: 403.
+- WebSearch budget exhausted mid-session, so Etsy fees, Fiverr new-gig ranking rules, remove.bg/Photoroom pricing and laser-engraving photo prep are UNKNOWN.

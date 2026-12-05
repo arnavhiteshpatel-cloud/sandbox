@@ -13,3 +13,29 @@ query_title,job_id,title,created_date,job_type,budget,proposals_tier,client_coun
 "DXF",2122626206805285534,"Balloon lettering vector + CNC DXF",2026-11-17,fixed,45,"10 to 15",Belgium,n/a,"15 files $45"
 "DXF",2122225089802519593,"Glove pattern designer CAD/DXF",2026-11-16,hourly,n/a,"5 to 10",Sweden,n/a,design
 "shapefile",,"(no title matches)",,,,,,,"zero jobs with 'shapefile' in title"
+"EDI",2128202404735997559,"Senior Healthcare EDI Engineer X12 837/835",2026-12-02,hourly,n/a,"20 to 50",US,n/a,"engineering role; only 6 EDI-title posts Sep 30-Dec 4"
+"EDI",2123114501997067362,"Healthcare EDI / Data Specialist",2026-11-18,hourly,"16-24/hr","Fewer than 5",US,$2164,"full-time role"
+"EDI",2120471497150276794,"Colorado Medicaid EDI trading partner consultant",2026-11-11,hourly,"100/hr","10 to 15",US,$6675,"US-based consultant; domain expertise"
+"EDI",2118018924707942624,"Acumatica dev automotive EDI 830/862/856/810",2026-11-04,hourly,n/a,"50+",US,$44954,"3-6 month build"
+"QuickBooks",2129003348240686033,"Bookkeeper for QuickBooks Online",2026-12-05,hourly,"10-20/hr","20 to 50",US,n/a,"10 QuickBooks-title posts within ~16h on Dec 4; all bookkeeping/cleanup, not conversion"
+"QuickBooks",2128978340836770450,"Quickbooks cleanup expert needed",2026-12-04,hourly,"20-35/hr","50+",US,$19160,
+"QuickBooks",2128932967766258263,"QuickBooks Accounting Expert Needed",2026-12-04,fixed,12,"5 to 10",UK,n/a,
+"QuickBooks",2128944048467313298,"QBO Bookkeeper catch-up",2026-12-04,fixed,5,"5 to 10",Nigeria,$412,
+"QuickBooks",2128880708888279794,"Shopify and QuickBooks Online Integration",2026-12-04,hourly,n/a,"50+",US,$1424709,"33 invites"
+"bank statements",2127474259091312021,"Catch-up bookkeeping + bank statement reconciliation",2026-11-30,hourly,"9-63/hr","50+",US,$887,"only 3 title matches Oct 30-Dec 5"
+"convert",2128854537113025456,"Convert 2 Loom Videos to MP4",2026-12-04,fixed,6,"20 to 50",US,$34956,"trivially automatable conversion: $6 and 20-50 bids"
+"convert",2128666580280542400,"Professional Logo File Conversion",2026-12-04,fixed,50,"20 to 50",Canada,n/a,
+"convert",2128799094683882477,"Embroidery digitizer convert artwork",2026-12-04,fixed,10,"5 to 10",NZ,n/a,
+"convert",2128801804955386514,"Convert web course to SCORM 1.2",2026-12-04,fixed,3500,"20 to 50",UK,n/a,"rebuild, not conversion"
+"convert",2128711978706523767,"Payroll automation n8n",2026-12-04,fixed,400,"50+",South Africa,$15299,
+"GIS",2128025826849438450,"GIS Data Matching with PDHS",2026-12-02,fixed,100,"20 to 50",Pakistan,$822,"~10 GIS-title posts Nov 23-Dec 4; analysis/annotation, none pure format conversion"
+"GIS",2125090907832932907,"Google Earth KML maps",2026-11-24,fixed,40,"10 to 15",India,n/a,
+"transcription",2128793426529336050,"Portuguese_OCR_Transcription_Project",2026-12-04,fixed,15,"50+",US,$614230,"transcription titles dominated by AI-training annotation projects (human-only)"
+"transcription",2128921899915336657,"Danish Audio Transcriptionist (Deepgram)",2026-12-04,fixed,5,n/a,US,$3629740,"ASR training data"
+"data migration (query, budget>=150, proposals<5)",2129067940462538255,"Planon IWMS Consultant",2026-12-05,fixed,15000,"Fewer than 5",India,n/a,"low-competition healthy-budget jobs = niche platform expertise"
+"data migration (query, budget>=150, proposals<5)",2122006292787913400,"Commvault & ExaGrid Migration Specialist",2026-11-15,fixed,1000,"5 to 10",UAE,$630,
+"Merchant Center",2128521535720129728,"Google Merchant Center Reinstatement",2026-12-03,fixed,200,"20 to 50",US,$633,"~10 posts Nov 18-Dec 3; appeals/judgement"
+"Merchant Center",2125586443180455963,"Google Merchant Center (Shopping not serving)",2026-11-25,fixed,80,"20 to 50",Czechia,$20,"14 invites"
+"Merchant Center",2126487552938406480,"GMC Setup & Verification",2026-11-28,fixed,100,"5 to 10",Philippines,n/a,
+"orthomosaic",2124282504171151815,"Create Orthomosaic From Drone Imagery",2026-11-21,fixed,75,"10 to 15",US,n/a,"only title match; 2712 images; hired"
+"meeting minutes",2111541943578431073,"Municipal Meeting Minutes QA Reviewer (All About Town)",2026-10-17,hourly,"5-8/hr","10 to 15",US,$138,"competitor already sells AI-drafted municipal minutes with offshore QA"
