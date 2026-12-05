@@ -1,0 +1,17 @@
+# T20 working notes (partial, incremental)
+- FMCSA 49 CFR 387.307: $75k BMC-84/85; new rule eff 2026-01-16: suspension if <75k and not replenished in 7 business days (FMCSA overview, eCFR) A
+- FMCSA est <0.5% brokers face immediate suspension (2023 FR) A
+- CarrierOK via FreightWaves: ~50% decline in newly published authorities after 2025 identity verification (C)
+- TIA Q2 2026 (LM article): broker GM% 17.8%, -120bp YoY; shipments 1.55M +8.8% q/q (B, inconsistently reported)
+- CHRW 2025: AGP margin 16.8% (15.6% 2024); AGP $2.73B -1.3%; NAST Q4 AGP margin 14.6% (A 10-K/press)
+- Landstar 2025 10-K: ~960 independent agents, 70k+ capacity providers, revenue $4.7B; 53% from brokerage carriers; BCO turnover 29.5% TTM Q1 2026 (A)
+- RXO Q4 2025: brokerage GM 11.9% -130bp; TL vol -12%, LTL +31%; FY rev $5.7B, adj EBITDA $109M; Q1 26 guide GM 11-13% (A)
+- FRED Cass Freight Index shipments (FRGSHPUSM649NCIS): peak 1.278 Aug-2022; 0.886 Jan-2026 trough; 1.056 Oct-2026 (+5.9% YoY vs 0.997). Expenditures: peak 4.665 Jun-2022; 2.990 Jan-2026; 4.010 Oct-2026 (+26.5% YoY). (A/B: FRED, Cass)
+- FRED PPI long-distance TL general freight PCU484121484121: 211.1 Mar-2022 peak; 160.3 Nov-2024 trough; 230.99 Oct-2026 (+24.9% YoY) -> carrier cost squeeze on brokers in 2026 (A, BLS)
+- Truckinginfo 2013-12-06: 2013 bond increase $10k->$75k, ~21,000 brokers, ~2,000-3,800 revoked first days (C)
+- FreightWaves/Yahoo 2025-11-20: brokers net revenue a few % after overhead; public brokers GM low-mid teens; BMC-85 trust tightening (C)
+- FreightWaves/Yahoo 2025-05-29: CarrierOK published authorities fell ~50%; filed->published conversion 60-65% -> ~30% Apr-2025; 21-day protest (C)
+- 19 CFR 111.11: customs broker licence age 21, US citizen, exam >=75% within 3 yrs (A)
+- 46 CFR 515.21: OFF $50k, NVOCC $75k, foreign-registered NVOCC $150k; 515.11 QI needs 3 yrs OTI experience (A)
+- 49 CFR 173.199 Cat B UN3373 triple packaging; persons must know requirements (A)
+- Landstar 10-K FY2025 (SEC, filed 2026-02-24, acc 0001193125-26-064756): ~960 agents; 457 Million-Dollar Agents (485 in 2024, 524 in 2023) = 95% of revenue; avg $9.83M; 77 agents >=$10M = ~68% revenue. Commissions $387.4M = 8.2% of $4.74B revenue. Purchased transp 77.8% of revenue. BCO pay 62-70% (tractor) / 73-77% (w/ trailer). BCO trucks 8,514 (-329); BCO turnover 31%. Rev/load $2,231. Insurance/claims $161.4M (3.4%). Op income $151.6M (2024 $248.9M). Cargo claim retention $250k; strategic theft increased significantly. Excess premiums +400% since 2020. (A)
