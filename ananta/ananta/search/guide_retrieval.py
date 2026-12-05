@@ -21,6 +21,7 @@ Everything is configurable (`RetrievalConfig`) so each piece can be measured on 
 """
 from __future__ import annotations
 
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -30,6 +31,14 @@ import numpy as np
 from .hazards import active_hazards, candidate_hazards
 from .knowledge_index import Candidate, KnowledgeIndex
 from .units import GITA_VERSE_EDITION, GANGULI, PARA_GITA, UnitIndex, is_apparatus
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name, "") or default)
+    except ValueError:
+        return default
+
 
 _SECTION_WORKS = {"mahabharata", "ramayana-valmiki", "harivamsha", "vishnu-purana", "markandeya-purana"}
 
@@ -79,6 +88,10 @@ class RetrievalConfig:
     k_situations_picked: int = 3        # nearest situations kept after the model's picks (split A: 3 = 5 on hit@8,
                                         # fewer harmful; without picks k_situations=5 stays, 3 lowered hit@8)
     picked_weight: float = 1.0
+    # when the case names no situations and the caller passes a model (retrieve(llm=...)): ask it to pick among the
+    # `llm_pick` nearest situations (situation_pick.pick_situations; 0 = never). One short model call per turn
+    # (~930 prompt tokens with 20); off by default, see docs/phase2/changes/retrieval-2.md for the measured cost.
+    llm_pick: int = field(default_factory=lambda: _env_int("ANANTA_SITUATION_PICK", 0))
 
 
 @dataclass
@@ -157,9 +170,10 @@ class GuideRetriever:
 
     # ---------------------------------------------------------------- main
     def retrieve(self, analysis: dict, person_text: str, k: int = 8, exclude_pids: set[str] | None = None,
-                 at_risk_filter=None, focus_works: set[str] | None = None) -> tuple[list[Item], dict]:
+                 at_risk_filter=None, focus_works: set[str] | None = None, llm=None) -> tuple[list[Item], dict]:
         """Ranked passages for the case. `at_risk_filter(text) -> bool` drops passages unsafe for a person at risk
-        (pipeline's unsafe_for_person_at_risk); `exclude_pids`: passages already shown (the person's own verses)."""
+        (pipeline's unsafe_for_person_at_risk); `exclude_pids`: passages already shown (the person's own verses);
+        `llm`: a chat client for situation picks when cfg.llm_pick > 0 and the case names none."""
         cfg = self.cfg
         t0 = time.time()
         info: dict = {"timing": {}}
@@ -197,8 +211,17 @@ class GuideRetriever:
                 info["timing"]["rerank_situations"] = round(time.time() - t_r, 3)
         elif texts:
             matched = self.kindex.match_lexical(texts)
-        picked = self.kindex.situations_by_id(analysis.get("situation_ids") or [])[:cfg.k_picked] \
-            if cfg.picked_situations != "off" else []
+        sit_ids = analysis.get("situation_ids") or []
+        if not sit_ids and llm is not None and cfg.llm_pick > 0 and cfg.picked_situations != "off" \
+                and self.kindex.ready and qv:
+            from .situation_pick import pick_situations
+            t_p = time.time()
+            short = self.kindex.match(list(qv.values()), k_situations=cfg.llm_pick, margin=1.0,
+                                      situation_top=cfg.situation_top)["situations"]
+            sit_ids = pick_situations(llm, person_text, [s for s, _, _ in short], k=cfg.k_picked)
+            info["timing"]["llm_pick"] = round(time.time() - t_p, 3)
+            info["llm_pick"] = list(sit_ids)
+        picked = self.kindex.situations_by_id(sit_ids)[:cfg.k_picked] if cfg.picked_situations != "off" else []
         if picked:
             ids = {s["situation_id"] for s in picked}
             rest = [] if cfg.picked_situations == "only" else \

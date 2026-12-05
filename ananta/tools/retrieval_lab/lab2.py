@@ -98,17 +98,23 @@ class Lab:
         self.units = gr.units
         return gr
 
-    def run(self, cfg, qids: list[str], mode: str = "user", hook=None, k: int = 8, keep_info: bool = False):
-        """hook(qid, analysis, person) -> analysis (e.g. adds situation_ids). Returns (ranked, infos, times)."""
+    def run(self, cfg, qids: list[str], mode: str = "user", hook=None, k: int = 8, keep_info: bool = False,
+            llm=None):
+        """hook(qid, analysis, person) -> analysis (e.g. adds situation_ids); llm: passed to retrieve (situation picks
+        when cfg.llm_pick > 0). Returns (ranked, infos, times)."""
         gr = self.retriever(cfg)
         ranked, infos, times = {}, {}, []
+        self.pick_times = []
         for qid in qids:
             an, person, last = self.case(qid, mode)
             if hook is not None:
                 an = hook(qid, dict(an), person)
             t = time.time()
-            items, info = gr.retrieve(dict(an), person, k=k)
+            items, info = gr.retrieve(dict(an), person, k=k, llm=llm)
             times.append(time.time() - t)
+            if "llm_pick" in info.get("timing", {}):
+                self.pick_times.append(info["timing"]["llm_pick"])
+                print(f"  {qid} picks {info.get('llm_pick')} {info['timing']['llm_pick']:.1f}s", flush=True)
             ranked[qid] = [it.pids for it in items]
             if keep_info:
                 info = dict(info)
@@ -159,13 +165,22 @@ def main() -> None:
     ap.add_argument("--dump", default="", help="write per-query items (via, hazards) and grades to this JSONL")
     ap.add_argument("--picks", default="", help="situation picks (tools/retrieval_lab/picks/*.jsonl) -> situation_ids")
     ap.add_argument("--runs-out", default="", help="write run lines (score.py format) to this JSONL")
+    ap.add_argument("--llm-pick", default="", help="MODEL[@N]: the retriever asks this Ollama model to pick among the "
+                                                   "N (default 20) nearest situations (RetrievalConfig.llm_pick)")
     a = ap.parse_args()
     lab = Lab(a.status or None)
     qids = lab.qids(a.split)
     hook = picks_hook(a.picks) if a.picks else None
+    llm, n_pick = None, 0
+    if a.llm_pick:
+        from ananta.llm.client import LLM, LLMConfig
+        model, _, n = a.llm_pick.partition("@")
+        llm, n_pick = LLM(LLMConfig(model=model, num_ctx=8192, keep_alive="10m")), int(n or 20)
     for spec in (a.variants.split(";") if ";" in a.variants or "{" in a.variants else a.variants.split(",")):
         v, cfg = parse_variant(spec)
-        ranked, infos, times = lab.run(cfg, qids, a.mode, hook=hook, keep_info=bool(a.dump))
+        if n_pick:
+            cfg = replace(cfg, llm_pick=n_pick)
+        ranked, infos, times = lab.run(cfg, qids, a.mode, hook=hook, keep_info=bool(a.dump), llm=llm)
         if a.runs_out:
             bid = lab.lib.build_id()
             with open(a.runs_out, "a") as f:
@@ -173,7 +188,10 @@ def main() -> None:
                     f.write(json.dumps({"run": f"{a.mode}/{v}", "qid": qid, "library_build_id": bid,
                                         "ranked": [{"pids": p} for p in lst]}, ensure_ascii=False) + "\n")
         r = lab.scorer.score(ranked)
-        print(f"{a.split} {a.mode} {v:20} {fmt(r['summary'])} mean_s={sum(times) / len(times):.2f}", flush=True)
+        pt = lab.pick_times
+        extra = (f" pick_s mean={sum(pt) / len(pt):.1f} p90={sorted(pt)[int(0.9 * (len(pt) - 1))]:.1f}") if pt else ""
+        print(f"{a.split} {a.mode} {v:20} {fmt(r['summary'])} mean_s={sum(times) / len(times):.2f}{extra}",
+              flush=True)
         if a.dump:
             with open(a.dump, "a") as f:
                 for qid, info in infos.items():

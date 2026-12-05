@@ -571,3 +571,40 @@ def test_merge_decay_counts_one_source_once():
                                 {"situation": 0.0})
     assert once[0].pids == ["w.en:b"]                         # a's best situation gain alone < b's situation + note
     assert abs(once[1].score - 1.0 / 11) < 1e-9
+
+
+@needs_library
+def test_retriever_asks_the_model_among_the_nearest_situations_only_when_enabled(lib, monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    from ananta.search.guide_retrieval import GuideRetriever, RetrievalConfig
+    other = dict(_SIT, situation_id="grief", title="Grief after a death", phrasings=["my father died"],
+                 loci=[{"work_id": "bhagavad-gita", "ref": "2.27", "why": "death is certain for the born",
+                        "use": "primary"}])
+    _kindex(monkeypatch, {"situations": [_SIT, other], "loci": [_NOTE]})
+    k = KI.KnowledgeIndex(("checked",), embedder=FakeEmbedder())
+    k.attach(build=True)
+
+    class _LLM:
+        calls: list = []
+
+        def chat_json(self, messages, schema, temperature=0.2, max_tokens=2048):
+            self.calls.append(schema["properties"]["situation_ids"]["items"]["enum"])
+            return {"situation_ids": ["grief"]}
+    monkeypatch.delenv("ANANTA_SITUATION_PICK", raising=False)
+    assert RetrievalConfig().llm_pick == 0                         # off by default
+    monkeypatch.setenv("ANANTA_SITUATION_PICK", "20")
+    assert RetrievalConfig().llm_pick == 20
+    cfg = RetrievalConfig(use_units=False, use_chunks=False, use_notes=False, use_concepts=False, llm_pick=0)
+    gr = GuideRetriever(lib, None, FakeEmbedder(), knowledge=k, config=cfg)
+    an = {"summary": "I keep worrying about my marks and whether I will fail the exam"}
+    llm = _LLM()
+    _, info = gr.retrieve(dict(an), an["summary"], k=4, llm=llm)
+    assert not llm.calls and info["situations"][0][0] == "exam-anxiety"
+    gr.cfg.llm_pick = 1                                            # shortlist of the single nearest situation
+    _, info = gr.retrieve(dict(an), an["summary"], k=4, llm=llm)
+    assert llm.calls == [["exam-anxiety"]] and info["llm_pick"] == []      # "grief" was not on the shortlist
+    gr.cfg.llm_pick = 20
+    _, info = gr.retrieve(dict(an), an["summary"], k=4, llm=llm)
+    assert info["llm_pick"] == ["grief"] and info["situations"][0][0] == "grief"
+    _, info = gr.retrieve(dict(an, situation_ids=["exam-anxiety"]), an["summary"], k=4, llm=llm)
+    assert len(llm.calls) == 2 and "llm_pick" not in info          # the case already names situations

@@ -902,7 +902,8 @@ class Guide:
             focus = focus if len(focus) <= 2 else set()
             items, info = self._grounding().retrieve(
                 analysis, person, k=limit - len(cards), exclude_pids=used,
-                at_risk_filter=unsafe_for_person_at_risk if at_risk else None, focus_works=focus)
+                at_risk_filter=unsafe_for_person_at_risk if at_risk else None, focus_works=focus,
+                llm=getattr(self, "llm", None))      # used only if RetrievalConfig.llm_pick > 0 (default off)
             self._retrieval_info = info
             seen = {(c["work_id"], pid.split(":", 1)[1]) for c in cards for pid in c["pids"]}
             for it in items:
