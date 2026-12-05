@@ -80,3 +80,8 @@ access to each other's outputs, not different human analysts.
   4. Alternative: C02
   5. Employment: P&C licence + agency job; technical sales after graduation
 - Fork by June 2028.
+
+## 2026-12-05 — Combined PDF
+- Compiled every output into `deliverables/Atlas60M_Complete_Report.pdf` (715 pages, bookmarked, with contents and page numbers).
+- Contents: deliverables 00–15 (databases 02 and 14 as condensed tables; 08 decision, sensitivity and verification tables), 18 deep dives, the tables from the 18 corrected model workbooks, 27 team reports, briefs, the draft thesis and this ledger.
+- Built with `tools/pdf_build/` (markdown-it → Chromium → pypdf).
