@@ -74,7 +74,7 @@ CK price × (1 − downgrade_share × (1 − downgrade_factor)) × (1 − payout
 | `downgrade_factor` / `downgrade_factor_foil` | 0.80 / 0.75 | CK's published EX payout for non-foils and foils |
 | `min_net` / `min_margin` | $1.00 / 15% | raise these if early trades disappoint |
 | `max_ck_buy` | $100 | keep it low at first; condition disputes cost more on expensive cards |
-| `stage_a.min_net` / `stage_a.min_new_per_week` | $1.60 / 40 | the red team's free pass test (below) |
+| `stage_a` | $1.60 a card, 40 a week to pass, under 25 to kill, 50% still open after 48 h | the red team's free test (below) |
 
 With these costs the 2026-12-05 snapshot had 30 qualifying printings, 15 of them at $1.60 or more a card. A $148 basket had an expected net of $75, before your time.
 
@@ -85,8 +85,10 @@ After your first real trades, `stats` shows realised net per card. Set the costs
 Red team RT1 set these pass and kill rules. Expect Stage A to fail: one snapshot shows about 15 printings at that level in total, not 40 new ones a week. It costs nothing to find out.
 
 1. **Stage A: 14 days, $0.** Let it scan daily. The report and `stats` show "Stage A: N new printings ≥ $1.60 in 7 days".
-   - Pass only if it reaches 40 or more new printings a week, after at least 8 scan days.
-   - Otherwise stop here. Nothing was spent.
+   - **PASS:** 40 or more new printings a week, and at least half of them still qualifying 48 hours later.
+   - **KILL:** fewer than 25 a week. Stop here; nothing was spent.
+   - **BORDERLINE:** in between. Run another week.
+   - It needs at least 8 scan days before it gives a verdict.
 2. **Stage B: one checkout of about $350 (your approval needed).**
    - 30–40 cards from at most 15 sellers.
    - Build the cart by hand on manapool.com. Check each card's live price, language, finish and the seller's shipping.

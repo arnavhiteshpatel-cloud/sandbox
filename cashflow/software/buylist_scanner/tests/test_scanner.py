@@ -230,14 +230,20 @@ def test_stage_a(tmp_path):
     con = store.connect(tmp_path / "h.sqlite")
     mk = lambda k, net: core.Opportunity(k, "n", "e", "", "normal", 5, 1, 3, 1, net, 0.3, "https://x", "https://y")
     stats = {"ck_rows": 1, "mp_rows": 1, "matched": 1, "ambiguous": 0, "qualifying": 1}
-    for i in range(8):
-        day = f"2026-12-{i + 1:02d}"
-        # every day 6 fresh keys clear $1.60, plus one that stays open and one below the bar
-        opps = [mk(f"d{i}k{j}", 2.0) for j in range(6)] + [mk("stay", 2.0), mk(f"low{i}", 1.2)]
-        store.record_scan(con, day, {}, stats, opps, "{}", "{}")
-        a = store.stage_a(con, 1.60, 40)
-        if i < 7:
-            assert a["status"].startswith("collecting")
-    assert a["new_last_7_days"] == 42 and a["status"] == "PASS"
-    assert store.stage_a(con, 1.60, 43)["status"] == "FAIL"
-    assert store.stage_a(con, 1.60, 40, end="2026-12-03")["scan_days"] == 3
+
+    def run(n_new, lifetime, days=8):
+        c = store.connect(tmp_path / f"h{n_new}_{lifetime}.sqlite")
+        for i in range(days):
+            # each day n_new fresh keys appear and each lasts `lifetime` days; one key below the bar is ignored
+            opps = [mk(f"d{j}k{x}", 2.0) for j in range(max(0, i - lifetime + 1), i + 1) for x in range(n_new)]
+            store.record_scan(c, f"2026-12-{i + 1:02d}", {}, stats, opps + [mk(f"low{i}", 1.2)], "{}", "{}")
+        return store.stage_a(c, 1.60, 40)
+
+    assert run(6, 3, days=5)["status"].startswith("collecting")
+    a = run(6, 3)
+    assert a["new_last_7_days"] == 42 and a["retained_48h"] == 1.0 and a["status"] == "PASS"
+    a = run(6, 1)                                     # gaps that close the next day
+    assert a["retained_48h"] == 0.0 and a["status"] == "BORDERLINE"
+    assert run(3, 3)["status"] == "KILL"              # 21 a week
+    store.record_scan(con, "2026-12-01", {}, stats, [mk("a", 2.0)], "{}", "{}")
+    assert store.stage_a(con, end="2026-11-30")["status"] == "no data"

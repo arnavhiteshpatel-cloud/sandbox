@@ -23,6 +23,8 @@
   "keep_reports_days": 60,
   "stage_a": {
     "min_net": 1.6,
-    "min_new_per_week": 40
+    "min_new_per_week": 40,
+    "kill_below": 25,
+    "min_retained_48h": 0.5
   }
 }

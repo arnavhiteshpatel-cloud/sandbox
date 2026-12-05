@@ -20,7 +20,7 @@ from . import core, fetch, report, store
 HOME = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = {"costs": asdict(core.Costs()), "rules": asdict(core.Rules()), "basket_budget": 150.0,
                   "copies_per_printing": 2, "data_dir": "data", "keep_reports_days": 60,
-                  "stage_a": {"min_net": 1.60, "min_new_per_week": 40}}
+                  "stage_a": {"min_net": 1.60, "min_new_per_week": 40, "kill_below": 25, "min_retained_48h": 0.5}}
 
 
 def load_config(path: Path):
@@ -78,7 +78,7 @@ def cmd_scan(a, cfg):
     print(f"{scan_date}: {stats['qualifying']} qualifying of {stats['matched']} matched "
           f"({stats['ambiguous']} skipped as ambiguous); basket {totals['cards']} cards, ${totals['spend_at_ask']:.2f} "
           f"at ask, expected net ${totals['expected_net']:.2f}. Stage A: {persist['stage_a']['new_last_7_days']} new "
-          f"printings >= ${cfg['stage_a']['min_net']:.2f} in 7 days ({persist['stage_a']['status']}). Report: {out / 'latest.html'}")
+          f"printings >= ${cfg['stage_a']['min_net']:.2f} in 7 days, {persist['stage_a']['retained_48h']} still open after 48 h ({persist['stage_a']['status']}). Report: {out / 'latest.html'}")
     return 0
 
 

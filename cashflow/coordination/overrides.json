@@ -1,5 +1,15 @@
 {
  "verdicts": {
+  "C-03": {
+   "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+   "source": "redteam/RT1_mtg_buylist",
+   "reason": "Spread, binding CK buyer and 4-day gap persistence are verified, but Mana Pool charges $1.35 per seller package (<$60) and profitable copies sit 1-4 per seller, so a realistic 30-40 card basket needs 13-19 sellers and nets ~$1.8/card falling to ~$0.8/card at 400 cards before labour; base case ~$95/month after tax at ~2.3 h/week. Only a live basket can measure CK grading of marketplace NM cards and true minutes per card; thresholds are set so a pass implies a $250/month path."
+  },
+  "C-05": {
+   "verdict": "REJECT",
+   "source": "redteam/RT1_mtg_buylist",
+   "reason": "No permitted machine-readable buylist + ask feed pair exists outside MTG: TCGplayer buylist closed 2024-07-17, Card Kingdom has no Pokemon buylist (collections by email approval only), Mana Pool is MTG-only; remaining store buylists are capped JS apps requiring scraping or manual checks, with the same shipping/grading frictions as C-03."
+  },
   "H-01": {
    "verdict": "REJECT",
    "source": "redteam/RT2_procurement_data",
@@ -107,6 +117,14 @@
   }
  },
  "scores": {
+  "C-03": {
+   "score": 55,
+   "why": "red team RT1_mtg_buylist"
+  },
+  "C-05": {
+   "score": 12,
+   "why": "red team RT1_mtg_buylist"
+  },
   "H-01": {
    "score": 35,
    "why": "red team RT2_procurement_data"

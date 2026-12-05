@@ -62,31 +62,50 @@ def persistence(con):
             "open_runs": len(open_runs)}
 
 
-def stage_a(con, min_net: float = 1.60, min_new_per_week: int = 40, end: str | None = None):
-    """Red-team Stage A test: printings that newly clear `min_net` per card in the 7 days ending on `end` (default:
-    the latest scan). A printing counts as new on a scan day if it did not clear min_net on the previous scan day.
-    Needs at least 8 scan days (a baseline day plus 7) before it can pass."""
+def stage_a(con, min_net: float = 1.60, min_new_per_week: int = 40, kill_below: int = 25,
+            min_retained_48h: float = 0.5, end: str | None = None):
+    """Red-team (RT1) Stage A test over the 7 days ending on `end` (default: the latest scan).
+
+    - new: printings that clear `min_net` per card on a scan day but did not on the previous scan day;
+    - retained_48h: of the new ones whose scan two days later exists, the share still clearing min_net then;
+    - PASS: new >= min_new_per_week and retained_48h >= min_retained_48h;
+    - KILL: new < kill_below;
+    - otherwise BORDERLINE (run another week).
+    Needs 8 scan days (a baseline day plus 7) before it gives a verdict."""
+    import datetime as _dt
     days = [r[0] for r in con.execute("SELECT scan_date FROM scans ORDER BY scan_date")]
     if end:
         days = [d for d in days if d <= end]
     if not days:
-        return {"scan_days": 0, "new_last_7_days": 0, "status": "no data"}
+        return {"scan_days": 0, "new_last_7_days": 0, "retained_48h": None, "status": "no data"}
     good = {d: {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=? AND net>=?", (d, min_net))}
             for d in days}
+    allgood = {d: good[d] for d in days}
+    for r in con.execute("SELECT DISTINCT scan_date FROM scans WHERE scan_date > ?", (days[-1],)):
+        allgood[r[0]] = {x[0] for x in con.execute("SELECT key FROM sightings WHERE scan_date=? AND net>=?", (r[0], min_net))}
     last = days[-1]
-    import datetime as _dt
     lo = (_dt.date.fromisoformat(last) - _dt.timedelta(days=6)).isoformat()
-    new = 0
+    new, kept, checked = 0, 0, 0
     for i, d in enumerate(days):
-        if i and d >= lo:
-            new += len(good[d] - good[days[i - 1]])
-    window_days = sum(1 for d in days[1:] if d >= lo)
+        if not i or d < lo:
+            continue
+        fresh = good[d] - good[days[i - 1]]
+        new += len(fresh)
+        later = (_dt.date.fromisoformat(d) + _dt.timedelta(days=2)).isoformat()
+        if later in allgood and later <= last:
+            checked += len(fresh)
+            kept += len(fresh & allgood[later])
+    retained = round(kept / checked, 3) if checked else None
     if len(days) < 8:
         status = f"collecting ({len(days)} of 8 scan days)"
+    elif new < kill_below:
+        status = "KILL"
+    elif new >= min_new_per_week and retained is not None and retained >= min_retained_48h:
+        status = "PASS"
     else:
-        status = "PASS" if new >= min_new_per_week else "FAIL"
-    return {"scan_days": len(days), "window_scan_days": window_days, "new_last_7_days": new,
-            "min_net": min_net, "needed": min_new_per_week, "status": status}
+        status = "BORDERLINE"
+    return {"scan_days": len(days), "new_last_7_days": new, "retained_48h": retained, "min_net": min_net,
+            "needed": min_new_per_week, "kill_below": kill_below, "status": status}
 
 
 def trade_summary(con):
@@ -98,3 +117,4 @@ def trade_summary(con):
     return {"lines": len(rows), "open_lines": len(rows) - len(sold), "cards_sold": cards,
             "realised_net": round(pay - cost, 2), "net_per_card": round((pay - cost) / cards, 2) if cards else None,
             "downgraded_cards": sum(r["qty"] for r in sold if r["downgraded"])}
+
