@@ -43,3 +43,12 @@ access to each other's outputs, not different human analysts.
 - Stage 4: 10 finalists (F01–F10, clusters of near-duplicates merged) + 3 benchmarks (C01 equipment/commercial finance
   brokerage, C02 UGC/AI video, C03 e-commerce) because the brief asks about them directly. stage4_finalists.json.
   13 deep-dive agents launched; outputs research/deep_dives/<ID>/ (deep_dive.json structured, since .md is blocked).
+
+## Status 2026-12-05 (stage 4 complete; red team launched)
+- 13/13 deep dives returned (deep_dives/<ID>/: deep_dive.json, model_spec.json, sources.jsonl, prospects.csv,
+  ANALYST_SUMMARY.md compiled from hand-back). Every deep dive WEAKENED or left unchanged (F03) the team view.
+- 13 workbooks built and recalculated in LibreOffice: 96 cells checked each, 0 mismatches, 0 formula errors
+  (deliverables/08_FINANCIAL_MODELS/model_verification.json).
+- Coordinator draft thesis written for attack (research/COORDINATOR_DRAFT_THESIS.md).
+- Red team: RT1 (F01,F05,F04,F09), RT2 (F07,F06,F08), RT3 (F03,F10,F02 + acquisition arithmetic),
+  RT4 (steelman C01–C03 + funnel re-entry audit), RT5 (strategy, T25/T26, uncle, methodology). Only RT5 sees the thesis.
