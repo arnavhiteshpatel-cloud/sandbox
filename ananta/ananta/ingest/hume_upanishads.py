@@ -412,7 +412,8 @@ def ref_of(work_levels: tuple, u: Unit) -> str:
 def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = None, ref_vocab: set | None = None,
           sanskrit_dir: Path | None = None, only: set | None = None) -> dict:
     L = _lines(text)
-    spans = find_spans(L, start=next(i for i, s in enumerate(L) if re.search(r"(?i)^brihad.{0,3}aranyaka\s+upanishad$", s)) - 1)
+    # the translation starts at the first "FIRST ADHYAYA" (the table of contents lists the titles before it)
+    spans = find_spans(L, start=next(i for i, s in enumerate(L) if s == "FIRST ADHYAYA") - 8)
     body_lines = [s for a, b in spans for s in L[a:b]]
     vocab = ia_ocr.Vocab(body_lines, ref_vocab)
     report = {}

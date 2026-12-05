@@ -233,6 +233,52 @@ def _tokens(text: str) -> list[str]:
     return out
 
 
+# Words that name the same thing in the ways people actually speak (English, Hinglish, Gujarati). A token in a class
+# also counts as the class, on both sides of the match, so "my father passed away" meets a situation titled "death of
+# a parent". General vocabulary of family, loss, work, money and feeling — not tuned to any evaluation item.
+_CLASSES = {
+    "parent": "parent parents father mother papa pappa mummy mumma mom mum dad daddy maa amma appa pitaji mataji "
+              "baap bapu pita mata pappa",
+    "spouse": "husband wife spouse pati patni gharwala gharwali hubby",
+    "child": "son daughter child children kid kids beta beti bachcha bachche dikro dikri",
+    "sibling": "brother sister sibling siblings bhai behen bahen didi bhaiya",
+    "inlaw": "saas sasur nanad jethani devrani bahu damad inlaws in-laws",
+    "death": "died die dies dying dead death deceased expired funeral cremation demise passing guzar swargvas "
+             "shraddh",
+    "work": "job boss manager office naukri company career colleague colleagues workplace employer",
+    "exam": "exam exams test marks result results percentile entrance neet jee upsc rank board",
+    "money": "money paisa loan loans debt debts emi rupees lakh lakhs crore salary karz udhaar savings",
+    "marriage": "marriage married marry wedding shaadi vivah lagna",
+    "anger": "angry anger gussa rage furious krodh resentment",
+    "fear": "anxiety anxious worry worried worrying tension overthinking nervous panic scared afraid fear dar",
+    "sad": "sad sadness depressed depression hopeless udaas empty numb",
+    "betray": "cheat cheated cheating betray betrayed betrayal dhokha backstab deceived dago",
+    "prayer": "prayer pray praying puja pooja japa mantra prarthana aarti",
+    "guilt": "guilt guilty regret regrets remorse blame fault",
+    "alone": "alone lonely loneliness akela isolated",
+    "pet": "dog cat pet puppy kitten",
+    "illness": "illness ill sick cancer disease diagnosis chronic hospital bimar bimari",
+    "drink": "drink drinks drinking alcohol drunk sharab daru drugs gambling betting addicted addiction",
+    "god": "god bhagwan bhagavan ishwar ishvar prabhu",
+}
+_CLASS_OF: dict[str, str] = {}
+
+
+def _class_of() -> dict[str, str]:
+    if not _CLASS_OF:
+        for cls, ws in _CLASSES.items():
+            for w in ws.split():
+                for t in _tokens(w):
+                    _CLASS_OF.setdefault(t, "~" + cls)
+    return _CLASS_OF
+
+
+def expand(toks: list[str]) -> list[str]:
+    """Tokens plus the class tag of each token that belongs to a class."""
+    co = _class_of()
+    return toks + [co[t] for t in toks if t in co]
+
+
 def _words(s: str) -> int:
     return len(str(s or "").split())
 
@@ -421,7 +467,7 @@ class KB:
                 for pi, t in enumerate(items):
                     if drop == (si, pi) and fname == "phrasings":
                         continue
-                    toks = tokens(t)
+                    toks = expand(tokens(t))
                     for tok in toks:
                         tf[tok] += w
                     if toks:
@@ -440,12 +486,12 @@ class KB:
         self._avglen = (sum(self._sit_len) / n) if self._sit_len else 1.0
 
     def _query_tokens(self, user_text: str, case_file: dict | None) -> Counter:
-        q: Counter = Counter(tokens(user_text or ""))
+        q: Counter = Counter(expand(tokens(user_text or "")))
         if case_file:
             # the case file's own reading of the situation, a little stronger than any single word of a long message
             extra = [case_file.get("summary"), case_file.get("underlying_question")] + \
                 _as_list(case_file.get("values_in_tension")) + _as_list(case_file.get("themes"))
-            for t in tokens(" ".join(str(x) for x in extra if x)):
+            for t in expand(tokens(" ".join(str(x) for x in extra if x))):
                 q[t] += 1
         return q
 

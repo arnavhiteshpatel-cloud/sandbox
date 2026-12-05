@@ -11,6 +11,16 @@ Runs on every generated reply before it is shown as final:
   4. Scripture references written in prose ("Gita 2.47", "Katha Upanishad 1.2.20") are resolved against the
      corpus. Non-existent references are flagged in the text; existing ones not among the sources are attached as
      extra source cards so the reader can check them.
+  5. Phase 2 (audit D8, docs/phase2/changes/citations.md):
+     - straight single quotes, *italics* and _italics_ of three or more words are checked like double quotes when
+       a source marker follows them or the sentence introduces them as scripture's words ("Krishna says, '…'");
+     - two-word quotations are checked in a sentence that cites a source (a real phrase under the wrong number);
+     - words found only in a commentary but credited to the root text ("the Gītā speaks of "…"") get a note
+       naming the commentary;
+     - a sentence with a marker that says what the source says ("Krishna tells Arjuna that …") is compared with
+       that source by a local NLI model (guide/faithfulness.py); a contradiction is labelled "(this does not match
+       source [n])", never deleted; a conclusion that uses a source to keep someone where they are harmed
+       ("…[2], so stay in the abusive marriage") is labelled "(source [n] does not say this)".
 The report is stored with the message, so failures are auditable.
 """
 from __future__ import annotations
