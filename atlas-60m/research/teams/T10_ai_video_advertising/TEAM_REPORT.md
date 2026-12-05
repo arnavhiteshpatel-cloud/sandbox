@@ -1,8 +1,6 @@
 # T10_ai_video_advertising: team report
 
-> Compiled by the coordinator from the team agent's final hand-back(s). Team agents could not write
-> .md files in this environment, so this condensed report is the team's narrative; the full structured record is
-> in opportunities.jsonl and sources.jsonl in this folder. Source ids refer to this folder's sources.jsonl.
+> Compiled by the coordinator from the team agent's final hand-backs (team agents could not write .md files). The ADDENDUM at the end supersedes figures that relied on Upwork marketplace observations, which were withdrawn because they came from the user's personal connector. Structured record: opportunities.jsonl and sources.jsonl.
 
 # Team 10 — AI video and AI advertising: condensed report
 
@@ -200,3 +198,36 @@ Clients needed for a given monthly owner profit: about 3 for $5k, 5–6 for $10k
 - The Illinois LLC filing fee.
 
 **Biggest surprise:** the market is moving away from AI, not towards it. Icon dropped its AI positioning for "100% real" human ads, OpenAI killed the Sora API, and New York now fines undisclosed AI performers in ads, while Higgsfield's revenue keeps soaring.
+
+---
+
+ADDENDUM (supersedes the affected parts of my earlier report): Upwork data withdrawn per your note.
+
+Before your note arrived I had run 8 read-only Upwork job searches through the connected account. I sent nothing and applied to nothing. I have now removed everything that came from them:
+- Deleted sources T10-S036, S037, S055 and S056 from sources.jsonl, which now holds 52 sources.
+- Removed those IDs from every source_ids list in opportunities.jsonl (18 records).
+- Relabelled every claim that relied on them as "E: unverified, marketplace observation withdrawn".
+- Both files still parse as valid JSONL.
+
+These figures in my earlier report should now be treated as unverified (E):
+- Offshore AI ad editors at $450–1,500/month for 30–50 ads.
+- In-house AI ad line at about $1.5–2.5k/month, or $30–50 per concept.
+- Editor capacity of 40–50 concepts/month.
+- One-off AI UGC at $5–50 and real-estate listing videos at $50.
+- Localization at about $0.90 per localized minute.
+- AI product-photo freelancers at $5–16/hr.
+
+Unchanged, because it rests on public primary pages:
+- Generation prices: Google's per-second price fell from $0.75 to about $0.07 (S032/S033). Luma, Runway and Higgsfield prices are from their own pages.
+- Higgsfield terms, controversies and funding.
+- OpenAI's Sora API shutdown on 2026-09-24 (S031).
+- The compliance findings: the FTC fake-reviews rule and Endorsement Guides, the NY synthetic-performer law, the ELVIS Act, California AB 2602/1836, HIPAA marketing authorisation, Meta's Dec-2026 AI-label reach penalty, and the Copyright Office report.
+- Service price anchors: Adcrate $10k+, Superside $6k+, Icon $1,000 for 6 human ads, Billo $99/video.
+
+The verdict and the ranking (T10-001, then T10-014, then T10-002) hold. Producing AI ads as such is temporary arbitrage. The strategy-led testing agency is a legitimate business with low defensibility. The claim that labour is a commodity now rests on inference rather than marketplace data. The figures to confirm first from public sources are editor capacity per month and the brand's in-house cost ceiling.
+
+Files are in /home/user/sandbox/atlas-60m/research/teams/T10_ai_video_advertising/:
+- opportunities.jsonl
+- sources.jsonl
+
+No further use of personal-account connectors.
