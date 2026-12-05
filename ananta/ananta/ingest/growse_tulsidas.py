@@ -51,7 +51,7 @@ SCOPE_NOTE = ""   # set from the hand spot check (see build)
 # ------------------------------------------------------------------------------------------ labels
 
 _LABEL = re.compile(
-    r"^\W{0,2}(?P<kind>[CGOQ]\s?h\s?[a-z(^é]{1,3}\s?[uvwnií(^]?\s?[pP][a-z(^é]{0,3}[il]?|D\s?o\s?h\s?[a-zéá^]?|"
+    r"^\W{0,2}(?P<kind>[CGOQ]\s?h\s?[a-z(^é]{1,3}\s?[uvwnií(^]?\s?[pP][a-z(^é]{0,3}[il]?|D\s?o\s?[hW]\s?[a-zéá^]?|"
     r"S\s?o\s?r\s?[a-z^]{1,5}|S\s?o\s?r\s?e|C\s?h\s?h?\s?a\s?n\s?d\s?[a-z]{0,2}|S\s?[l1]\s?o\s?k\s?[a-z]{0,2})"
     r"(?P<rest>.{0,30})$")
 _BOOK = re.compile(r"^\W{0,2}B\s?O\s?O\s?K\s+([IVXl1]{1,4})\b")
@@ -61,7 +61,7 @@ _COLOPHON = re.compile(r"^\W{0,3}(?:T|t)h[iu]+s\s+endeth", re.I)
 
 def label_kind(word: str) -> str:
     w = re.sub(r"\s", "", word).lower()
-    if w.startswith("doh"):
+    if w.startswith(("doh", "dow")):
         return "doha"
     if w.startswith("sor"):
         return "soratha"
@@ -98,7 +98,8 @@ def parse_label(line: str) -> dict | None:
 
 
 # extra confusions seen in this scan's label numbers ('2QQ' = 266, 'U5' = 145, '2i4' = 244, '2^d' = 249)
-_LABEL_DIGIT = {"Q": "069", "U": ["14"], "u": ["14"], "i": "14", "d": "9", "^": "0123456789"}
+_LABEL_DIGIT = {"Q": "069", "U": ["14"], "u": ["14"], "i": "14", "d": "9", "^": "0123456789", "S": "358",
+                "s": "358"}
 
 
 def label_candidates(tok: str) -> set[int]:
@@ -298,6 +299,8 @@ def parse(pages, body_pitch, body_h) -> Parse:
     def close():
         nonlocal group
         if group and any(u.paras for u in group["units"]):
+            if group["kind"] == "verse" and group["n"] != 0 and not group.get("closing"):
+                group["n"] = f"{expect - 1}+"     # verses after the book's last dohā
             out.groups.append(group)
         group = None
 
@@ -348,6 +351,8 @@ def parse(pages, body_pitch, body_h) -> Parse:
                 # close the running group's text, then this dohā becomes the group's closing unit
                 s, e, how = numbers[i]
                 st[f"doha_numbers_{how}"] += 1
+                if group is not None and group.get("closing"):
+                    close()                       # consecutive dohās: one passage each
                 if group is None:
                     group = new_group(s)
                 group["n"] = s
@@ -378,7 +383,7 @@ def parse(pages, body_pitch, body_h) -> Parse:
         if _COLOPHON.match(first) or (group and group.get("kind") == "colophon"):
             if group is None or group.get("kind") != "colophon":
                 close()
-                group = new_group(f"{expect - 1}+", kind="colophon")
+                group = new_group("colophon", kind="colophon")
                 unit = Unit("colophon", "")
                 group["units"].append(unit)
                 st["colophons"] += 1
@@ -525,13 +530,16 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         for ref, t, g, extra, kind in rows:
             b = g["book"]
             n = g["n"]
-            label = (f"Rāmcaritmānas (Growse) {ROMAN[b - 1]}, invocation" if n == 0 else
-                     f"Rāmcaritmānas (Growse) {ROMAN[b - 1]}, colophon" if kind == "colophon" else
-                     f"Rāmcaritmānas (Growse) {ROMAN[b - 1]}, dohā {n}"
-                     + (f"–{g['covers'][-1]}" if g["covers"] else ""))
-            w.add(Passage(ref=ref, text=t, path=[f"Book {ROMAN[b - 1]}: {BOOKS[b - 1]}",
-                                                   "Invocation" if n == 0 else "Colophon" if kind == "colophon"
-                                                   else f"Dohā {n}"],
+            if n == 0:
+                sect = "Invocation"
+            elif kind == "colophon":
+                sect = "Colophon"
+            elif isinstance(n, str):
+                sect = f"After dohā {n.rstrip('+')}"
+            else:
+                sect = f"Dohā {n}" + (f"–{g['covers'][-1]}" if g["covers"] else "")
+            label = f"Rāmcaritmānas (Growse) {ROMAN[b - 1]}, {sect[0].lower() + sect[1:]}"
+            w.add(Passage(ref=ref, text=t, path=[f"Book {ROMAN[b - 1]}: {BOOKS[b - 1]}", sect],
                           ref_label=label, kind=kind, extra=extra))
     return report
 

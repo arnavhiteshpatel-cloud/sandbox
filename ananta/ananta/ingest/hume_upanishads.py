@@ -66,7 +66,7 @@ ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "
             "eighteenth", "nineteenth", "twentieth", "twenty-first", "twenty-second", "twenty-third",
             "twenty-fourth", "twenty-fifth", "twenty-sixth"]
 _DIGIT = str.maketrans({"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "5", "s": "5", "B": "8"})
-_NUM = re.compile(r"^([0-9IlioOaSsB]{1,3})[.,]\s+(?=\S)")
+_NUM = re.compile(r"^([0-9IlioOaSsB]{1,3})(?:\s?\(([0-9IlioOaSsB]{1,2})\))?[.,]\s+(?=\S)")  # Kena: "9 (1)."
 _PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Z]\s?\d?)?$")
 _UPAN = re.compile(r"(?i)u\W?pan[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
 _REF_HEAD = re.compile(r"^\W{0,2}[\dIilo]{1,2}\W?\s?[.,]\s?[\dIilo«a;]{1,2}[^A-Za-z]{0,12}\]|\[\s?-\s?[\dIilo]")
@@ -197,18 +197,22 @@ def _num_value(tok: str) -> int | None:
     return int(t) if t.isdigit() else None
 
 
-def _is_topic(block: list[tuple[int, str]], nxt: list[tuple[int, str]] | None) -> bool:
+def _ends_sentence(line: str, block_text: str = "") -> bool:
+    last = re.sub(r"[\s'’\"”*^]+$", "", line)
+    return bool(re.search(r"[.,;:!—\-)\]]$", last)) or (last.endswith("?") and bool(re.search(r"['’\"“”]", block_text)))
+
+
+def _is_topic(block: list[tuple[int, str]], nxt: list[tuple[int, str]] | None, l1=None, l2=None) -> bool:
+    """Hume's italic topic heading: <=3 short lines, unpunctuated end, followed by a numbered paragraph,
+    a speaker cue or a division heading."""
     if len(block) > 3 or any(len(s) > 62 for _, s in block) or _NUM.match(block[0][1]):
         return False
-    last = block[-1][1]
-    if _TERMINAL.search(last) and not last.endswith(("'", "’")):
-        return False
-    if block[0][1].startswith("["):
+    if block[0][1].startswith(("[", "(")) or _ends_sentence(block[-1][1], " ".join(s for _, s in block)):
         return False
     if nxt is None:
         return False
     f = nxt[0][1]
-    return bool(_NUM.match(f) or f.startswith("[") or not _TERMINAL.search(nxt[-1][1]) and len(nxt) <= 3)
+    return bool(_NUM.match(f) or f.startswith("[") or heading(f, l1, l2))
 
 
 def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str] | None = None) -> dict:
@@ -260,7 +264,7 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
                 pending_topic.append(" ".join(s for _, s in block))
                 stats["topic_headings"] += 1
                 continue
-            if _is_topic(block, nxt) and not (prev_open and bi == 0):
+            if _is_topic(block, nxt, l1, l2) and not (prev_open and bi == 0):
                 pending_topic.append(" ".join(s for _, s in block))
                 stats["topic_headings"] += 1
                 continue
@@ -272,7 +276,7 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
                 continue
             m = _NUM.match(block[0][1])
             expected = (cur.n + 1) if cur is not None else 1
-            val = _num_value(m.group(1)) if m else None
+            val = _num_value(m.group(2) or m.group(1)) if m else None
             started = False
             if m and val is not None:
                 if cur is not None and val == 1 and cur.n >= 1 and not cur.implicit:
