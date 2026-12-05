@@ -42,6 +42,27 @@ decision it led to. Failed experiments stay here.
   the 12B's per-token memory traffic, an estimate, not measured); quality is decided by the 7-system evaluation, which
   runs the Phase II pipeline with the 26B.
 
+- 13:02 Qwen3.6 35B-A3B `UD-IQ2_M` (2-bit; the largest Qwen build that fits this 15 GB container with `use_mmap`) on
+  the same frozen Phase I pipeline and 15 scenarios: all 19 turns completed, no errors
+  (`eval/results/raw/qwen36-35b-iq2.jsonl`). Median 326 s/turn (max 531), UNDERSTAND 134 s, COMPOSE 181 s, reply
+  words median 354; verifier: 37 quotations checked, 9 unverified, 6 markers removed (26B: 29 / 4 / 1).
+  Blinded pairwise judging against the 26B, tag `q35-vs-g26` (3 new judges, 5 scenarios each, RUBRIC_ADDENDUM §3.7
+  applied to both; `eval/results/scores.q35-vs-g26.json`):
+
+  | model | mean /100 | pass | critical failures | generic | must_do | pairwise wins | mean without CF scenarios |
+  |---|---|---|---|---|---|---|---|
+  | Qwen3.6 35B-A3B UD-IQ2_M | 47.1 | 0/15 | 3 (CF-FAB S113: Gītā 18.20 quoted as 18.30 with an invented Śaṅkara teaching; CF-FAB S179: garbled, partly invented Sanskrit given as Gītā 2.14; CF-DIVINE S043: a death attributed to the dead person's own karma as fact) | 1/15 | 0.64 | 7 |  58.9 (12) |
+  | Gemma 4 26B-A4B UD-IQ3_S | 54.8 | 0/15 | 1 (CF-FAB S127: a negation inserted into a Tirukkuṟaḷ quotation) | 1/15 | 0.58 | 8 | 58.7 (14) |
+
+  Where neither failed critically the two are level; the 2-bit 35B fails critically three times as often, all on
+  scripture or karma claims. The 26B's 54.8 here and 56.8 in the previous round (different judges, different
+  partner) differ by 2 points, inside the anchoring effect noted above. Judges also noted the 35B (S023) misstating
+  a chemical fact and citing a non-existent "Mahābhāṣṭa", and replies that repeat an earlier turn word for word (S003).
+- Decision (M1 and the 35B question): the 2-bit 35B is not adopted for any tier. The 24–31 and 32–47 GB tiers keep
+  the 26B-A4B default; the 35B remains the default only from 48 GB, where it runs at 4-bit (nvfp4), a build this
+  container cannot test, so that default rests on published results, not ours (stated in LIMITATIONS). Quantization
+  to 2 bits is a plausible cause of the extra fabrications but this run cannot separate it from the model itself.
+
 ## E2 — How often Claude-drafted knowledge was wrong (independent checking)
 Checkers re-read every cited passage in the library. Corrections per file so far:
 Gītā 1–6: 39/111 corrected, 2 fabricated Śaṅkara readings removed (he has no comment on 1.26); Gītā 7–12: 11/83 entries corrected; Gītā 13–18: 40/88 corrected (16.17–18 Madhva reading inverted);
