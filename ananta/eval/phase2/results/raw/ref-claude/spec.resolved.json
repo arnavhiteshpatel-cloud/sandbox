@@ -1,0 +1,57 @@
+{
+ "spec": {
+  "name": "ref-claude",
+  "description": "(7) Claude reference: the full improved pipeline with every LLM call answered through the file bridge by Claude (see eval/bench/BRIDGE_BRIEF.md).",
+  "code_root": "/home/user/ananta-p2code/ananta",
+  "bridge": "/home/user/ananta-data/bridge-p2",
+  "timeout": 7200,
+  "ananta_home": "/home/user/ananta-p2",
+  "code_commit": "fed1fa66296460894939ebce12c7d544e659602d"
+ },
+ "ananta_file": "/home/user/ananta-p2code/ananta/ananta/__init__.py",
+ "info": {
+  "guide_option_fields": [
+   "depth",
+   "max_sources",
+   "region",
+   "tradition",
+   "memory",
+   "past_conversations",
+   "state",
+   "concept_verses",
+   "commentary_cards",
+   "reading_notes",
+   "notes_budget_chars",
+   "retrieval",
+   "orchestration",
+   "stance",
+   "plan",
+   "kb_budget_words",
+   "situation_cards"
+  ],
+  "options": {
+   "depth": "standard",
+   "region": "IN"
+  },
+  "memory_state_supported": true,
+  "llm_config": {
+   "provider": "bridge",
+   "model": "reference",
+   "host": "http://127.0.0.1:11434",
+   "num_ctx": 16384,
+   "keep_alive": "30m",
+   "think": false,
+   "timeout": 900.0,
+   "external_consented": false,
+   "runner_options": {}
+  },
+  "dense": true
+ },
+ "scenarios": "/home/user/sandbox/ananta/eval/phase2/dev/scenarios.jsonl",
+ "scenario_sha256": {
+  "sha256": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "declared": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "ok": true
+ },
+ "last_run_id": "20261205T122009Z-30106"
+}

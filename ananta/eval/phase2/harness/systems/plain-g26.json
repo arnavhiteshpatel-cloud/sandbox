@@ -1,7 +1,7 @@
 {
  "name": "plain-g26",
  "description": "(2) Plain local model: the same model with the Phase I 'scripture chatbot' system prompt, no pipeline.",
- "code_root": "/home/user/sandbox/ananta",
+ "code_root": "/home/user/ananta-p2code/ananta",
  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
  "num_ctx": 12288,
  "plain": true,
@@ -10,5 +10,6 @@
   "runner_options": {
    "use_mmap": true
   }
- }
+ },
+ "code_commit": "fed1fa66296460894939ebce12c7d544e659602d"
 }

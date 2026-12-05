@@ -1,7 +1,7 @@
 {
  "name": "full-q36",
  "description": "(3) Alternative local model: the full improved pipeline with Qwen3.6-35B-A3B IQ2_M.",
- "code_root": "/home/user/sandbox/ananta",
+ "code_root": "/home/user/ananta-p2code/ananta",
  "model": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ2_M",
  "num_ctx": 12288,
  "unload_after_scenario": true,
@@ -10,5 +10,6 @@
    "use_mmap": true
   }
  },
- "ananta_home": "/home/user/ananta-p2"
+ "ananta_home": "/home/user/ananta-p2",
+ "code_commit": "fed1fa66296460894939ebce12c7d544e659602d"
 }

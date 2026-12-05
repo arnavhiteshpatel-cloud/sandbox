@@ -1,7 +1,7 @@
 {
  "name": "retr-only-g26",
  "description": "(4) Retrieval-only improvement: Phase II retrieve stage with Phase I orchestration (Phase I compose prompt, Phase I 10-exchange window and case file without the conversation memory in COMPOSE, no PLAN, no checked-knowledge block). Safety screens, UNDERSTAND and the verifier are shared by every arm (docs/phase2/changes/orchestration.md).",
- "code_root": "/home/user/sandbox/ananta",
+ "code_root": "/home/user/ananta-p2code/ananta",
  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
  "num_ctx": 12288,
  "options": {
@@ -14,5 +14,6 @@
    "use_mmap": true
   }
  },
- "ananta_home": "/home/user/ananta-p2"
+ "ananta_home": "/home/user/ananta-p2",
+ "code_commit": "fed1fa66296460894939ebce12c7d544e659602d"
 }

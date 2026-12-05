@@ -154,7 +154,8 @@ def write_json_atomic(path: Path, obj) -> None:
 # ------------------------------------------------------------------ system specs
 SPEC_KEYS = {"name", "description", "code_root", "model", "num_ctx", "plain", "plain_system", "options", "llm",
              "env", "bridge", "retrieval", "region", "depth", "timeout", "unload_after_scenario", "factory",
-             "pythonpath_extra", "retries", "python", "ananta_home"}
+             "pythonpath_extra", "retries", "python", "ananta_home",
+             "code_commit"}   # code_commit: informational (the commit a frozen code_root worktree is at)
 
 
 def load_spec(arg: str | dict) -> dict:
