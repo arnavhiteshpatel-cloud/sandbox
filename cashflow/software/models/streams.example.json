@@ -1,0 +1,10 @@
+{
+ "_note": "Illustrative inputs only, to show the format. Every number here is a subjective estimate. Replace with finalist figures.",
+ "risk_groups": {"same_marketplace": 0.10},
+ "streams": [
+  {"id": "example_tool_affiliate", "hours_week": 1.0, "p_work": 0.45, "risk_group": null, "cash_before_revenue": 20,
+   "monthly_net": {"d30": [0, 0, 20], "d60": [0, 10, 60], "d90": [0, 30, 120], "d180": [0, 80, 300], "d365": [0, 150, 600]}},
+  {"id": "example_marketplace_service", "hours_week": 2.5, "p_work": 0.55, "risk_group": "same_marketplace", "cash_before_revenue": 0,
+   "monthly_net": {"d30": [0, 50, 150], "d60": [0, 120, 300], "d90": [0, 180, 450], "d180": [0, 250, 600], "d365": [0, 300, 800]}}
+ ]
+}

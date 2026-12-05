@@ -1,0 +1,111 @@
+"""Monte Carlo model of single income streams and 2-4 stream portfolios (Operation Cashflow, section 10).
+
+Every input is a SUBJECTIVE estimate written in a JSON file (see streams.example.json); the simulation only
+propagates those estimates consistently. Results are labelled ESTIMATED, never "statistically derived".
+
+Model per stream s and horizon h (30, 60, 90, 180, 365 days):
+  - the stream "works" with probability p_work (otherwise it earns 0 at every horizon after its stop date and
+    its loss is capped at max_loss);
+  - shared shocks: streams in the same `risk_group` (e.g. the same platform) fail together with probability
+    p_group_shock at each run, modelling correlated platform/policy risk;
+  - if it works, monthly net profit at horizon h is drawn from a triangular(cons, base, opt) distribution.
+Owner hours are added up per portfolio; portfolios over the hour cap are reported but flagged.
+
+Usage:  python3 portfolio_sim.py streams.json [--runs 20000] [--seed 7] [--max-hours 5] [--out results.json]
+Stdlib only, deterministic for a given seed.
+"""
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import random
+import sys
+from pathlib import Path
+
+HORIZONS = ["d30", "d60", "d90", "d180", "d365"]
+THRESHOLDS = [250, 500, 1000]
+
+
+def tri(rng, lo, mode, hi):
+    lo, mode, hi = float(lo), float(mode), float(hi)
+    if not lo <= mode <= hi:
+        lo, mode, hi = sorted((lo, mode, hi))[0], sorted((lo, mode, hi))[1], sorted((lo, mode, hi))[2]
+    return lo if hi == lo else rng.triangular(lo, hi, mode)
+
+
+def simulate(streams, groups, runs, seed):
+    rng = random.Random(seed)
+    names = [s["id"] for s in streams]
+    draws = {n: {h: [] for h in HORIZONS} for n in names}
+    for _ in range(runs):
+        shocked = {g: rng.random() < p for g, p in groups.items()}
+        for s in streams:
+            works = rng.random() < s["p_work"] and not shocked.get(s.get("risk_group"), False)
+            for h in HORIZONS:
+                lo, mode, hi = s["monthly_net"][h]
+                draws[s["id"]][h].append(tri(rng, lo, mode, hi) if works else min(0.0, float(lo)))
+    return draws
+
+
+def summarise(series):
+    xs = sorted(series)
+    n = len(xs)
+    q = lambda p: xs[min(n - 1, int(p * n))]
+    out = {"p10": round(q(0.10)), "median": round(q(0.50)), "p90": round(q(0.90)), "mean": round(sum(xs) / n)}
+    for t in THRESHOLDS:
+        out[f"P>={t}"] = round(sum(1 for x in xs if x >= t) / n, 3)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("streams")
+    ap.add_argument("--runs", type=int, default=20000)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--max-hours", type=float, default=5.0)
+    ap.add_argument("--max-size", type=int, default=4)
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    cfg = json.loads(Path(a.streams).read_text())
+    streams, groups = cfg["streams"], cfg.get("risk_groups", {})
+    for s in streams:
+        for h in HORIZONS:
+            if h not in s["monthly_net"]:
+                raise SystemExit(f"{s['id']}: monthly_net missing {h}")
+    draws = simulate(streams, groups, a.runs, a.seed)
+    res = {"label": "ESTIMATED (Monte Carlo over subjective inputs)", "runs": a.runs, "seed": a.seed,
+           "single": {}, "portfolios": []}
+    for s in streams:
+        res["single"][s["id"]] = {h: summarise(draws[s["id"]][h]) for h in HORIZONS}
+        res["single"][s["id"]]["hours_week"] = s["hours_week"]
+        res["single"][s["id"]]["p_work"] = s["p_work"]
+    ids = [s["id"] for s in streams]
+    hours = {s["id"]: s["hours_week"] for s in streams}
+    cash = {s["id"]: s.get("cash_before_revenue", 0) for s in streams}
+    for k in range(2, min(a.max_size, len(ids)) + 1):
+        for combo in itertools.combinations(ids, k):
+            tot = {h: [sum(draws[i][h][r] for i in combo) for r in range(a.runs)] for h in HORIZONS}
+            hw = sum(hours[i] for i in combo)
+            res["portfolios"].append({"streams": list(combo), "hours_week": hw, "within_hour_cap": hw <= a.max_hours,
+                                      "cash_before_revenue": sum(cash[i] for i in combo),
+                                      **{h: summarise(tot[h]) for h in HORIZONS}})
+    res["portfolios"].sort(key=lambda p: (not p["within_hour_cap"], -p["d365"]["P>=250"], p["hours_week"]))
+    txt = json.dumps(res, indent=1)
+    if a.out:
+        Path(a.out).write_text(txt)
+    print(f"{'stream / portfolio':55} {'h/wk':>5} {'P250@90d':>9} {'P250@365':>9} {'P500@365':>9} {'P1k@365':>8} {'median365':>10}")
+    for i in ids:
+        s = res["single"][i]
+        print(f"{i:55} {hours[i]:5.1f} {s['d90']['P>=250']:9.2f} {s['d365']['P>=250']:9.2f} {s['d365']['P>=500']:9.2f} "
+              f"{s['d365']['P>=1000']:8.2f} {s['d365']['median']:10}")
+    for p in res["portfolios"][:12]:
+        name = " + ".join(p["streams"])[:55]
+        flag = "" if p["within_hour_cap"] else "  (over hour cap)"
+        print(f"{name:55} {p['hours_week']:5.1f} {p['d90']['P>=250']:9.2f} {p['d365']['P>=250']:9.2f} "
+              f"{p['d365']['P>=500']:9.2f} {p['d365']['P>=1000']:8.2f} {p['d365']['median']:10}{flag}")
+    return res
+
+
+if __name__ == "__main__":
+    sys.exit(0 if main() else 1)
