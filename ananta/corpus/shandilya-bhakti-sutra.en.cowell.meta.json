@@ -17,12 +17,27 @@
  "completeness": "partial",
  "validated": false,
  "validation_notes": "98/100 aphorisms found; missing [26, 76]. Each aphorism is the sentence Cowell ends with its number '(N).'; where it starts is taken from the preceding sentence end, so an aphorism can include a short introductory clause of the commentary. Verbatim check: 30/30 passages found word-for-word in the raw OCR. OCR: 108 suspect tokens in 1648 (6.55%). Hand spot check: 25/30 random passages with visible OCR damage (the aphorisms are printed in italics and the OCR damaged most of them: 'Ifow' for 'Now', 'Ood (liwara)' for 'God (Íswara)', 'became' for 'because', 'Sim' for 'Him'). Issues: aphorism 15: printed number read as (16); aphorism 35: printed number read as (36); aphorism 45: printed number read as (46); aphorism 55: printed number read as (56). Not marked validated: uncorrected OCR.",
- "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 25 (83%) showed OCR damage a reader would notice (the aphorisms are printed in italics and the OCR damaged most of them: 'Ifow' for 'Now', 'Ood (liwara)' for 'God (Íswara)', 'became' for 'because', 'Sim' for 'Him'), so the English is not clean enough to quote. | Source: Internet Archive item aphorismsilyawi00svapgoog (IA date 1878); title page read: APHORISMS; COWELL; ASIATIC SOCIETY OF BENGAL; 1878. Raw files: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt (sha256 b080f3d1e213c7ca50d4a40ca7c0e8eb667482c9f1d690ccac0c56e14c78a366), https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.xml (sha256 8d548ad586f0a08227cf507a65447118583a8ff2faef3deb197758ec29750dcb). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Cowell's square brackets (words he supplies) are part of his translation and kept.",
+ "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 25 (83%) showed OCR damage a reader would notice (the aphorisms are printed in italics and the OCR damaged most of them: 'Ifow' for 'Now', 'Ood (liwara)' for 'God (Íswara)', 'became' for 'because', 'Sim' for 'Him'), so the English is not clean enough to quote. | Source: Internet Archive item aphorismsilyawi00svapgoog (IA date 1878); title page read: APHORISMS; COWELL; ASIATIC SOCIETY OF BENGAL; 1878. Raw files: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt (sha256 b080f3d1e213c7ca50d4a40ca7c0e8eb667482c9f1d690ccac0c56e14c78a366), https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.xml (sha256 8d548ad586f0a08227cf507a65447118583a8ff2faef3deb197758ec29750dcb). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Cowell's square brackets (words he supplies) are part of his translation and kept. [quality gate qg3: 21/98 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.909 (gate qg2, n=33) below target 0.97)]",
  "ingester": "ananta.ingest.bhakti_sutras",
  "ingested_at": "2026-12-05T01:53:29+00:00",
  "stats": {
   "passages": 98,
   "chars": 9225,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 98,
+   "pass": 21,
+   "admitted_to_conversation": false,
+   "unit": "shandilya-cowell",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.909,
+    "n_admitted_checked": 33,
+    "n_admitted_fit": 30,
+    "note": "all remaining admitted passages after hold-out; qg3 the same"
+   }
+  }
  }
 }

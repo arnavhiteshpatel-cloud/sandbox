@@ -188,8 +188,11 @@ class KnowledgeIndex:
         return self._mat is not None
 
     # ---------------------------------------------------------------- matching
-    def _best_per_owner(self, qvecs: list[np.ndarray], kind: str, n: int) -> np.ndarray:
-        """For each owner of this doc kind: the best cosine over its docs and over the query vectors."""
+    def _best_per_owner(self, qvecs: list[np.ndarray], kind: str, n: int, top: int = 1) -> np.ndarray:
+        """For each owner of this doc kind: its best cosine over the query vectors (max over queries per doc), then
+        over its docs — the maximum (top=1) or the mean of its `top` best docs. The mean of the best three keeps a
+        situation with many loosely worded phrasings from matching everything (hubness: measured on DEV split A,
+        tools/retrieval_lab, docs/phase2/changes/retrieval.md)."""
         best = np.full(n, -1.0, dtype=np.float32)
         if not n or self._mat is None:
             return best
@@ -197,29 +200,48 @@ class KnowledgeIndex:
         if not sel.any():
             return best
         mat, own = self._mat[sel], self._owner[sel]
-        for q in qvecs:
-            sims = mat @ np.asarray(q, dtype=np.float32)
+        sims = np.max(mat @ np.stack([np.asarray(q, dtype=np.float32) for q in qvecs]).T, axis=1)
+        if top <= 1:
             np.maximum.at(best, own, sims)
+            return best
+        order = np.lexsort((-sims, own))            # by owner, best first
+        so, ss = own[order], sims[order]
+        starts = np.flatnonzero(np.r_[True, so[1:] != so[:-1]])
+        ends = np.r_[starts[1:], len(so)]
+        for a, b in zip(starts, ends):
+            best[so[a]] = float(ss[a:min(b, a + top)].mean())
         return best
 
     def match(self, qvecs: list[np.ndarray], k_situations: int = 3, k_notes: int = 12, k_concepts: int = 4,
-              margin: float = 0.035) -> dict:
+              margin: float = 0.035, situation_top: int = 3) -> dict:
         """Situations, locus notes and concepts nearest to the case. A match is kept only within `margin` cosine of
-        the best of its kind (e5 cosines are compressed into ~0.75–0.92, so relative closeness is what tells)."""
+        the best of its kind (e5 cosines are compressed into ~0.75–0.92, so relative closeness is what tells).
+        Situations score by the mean of their `situation_top` best-matching phrasings."""
         out = {"situations": [], "notes": [], "concepts": []}
         if self._mat is None or not qvecs:
             return out
-        for kind, items, k, key in (("S", self.situations, k_situations, "situations"),
-                                    ("L", self.notes, k_notes, "notes"),
-                                    ("C", self._concept_ids, k_concepts, "concepts")):
-            best = self._best_per_owner(qvecs, kind, len(items))
+        for kind, items, k, key, top_n in (("S", self.situations, k_situations, "situations", situation_top),
+                                           ("L", self.notes, k_notes, "notes", 1),
+                                           ("C", self._concept_ids, k_concepts, "concepts", 1)):
             if not len(items):
                 continue
+            best = self._best_per_owner(qvecs, kind, len(items), top=top_n)
             order = np.argsort(-best)[:k]
             top = float(best[order[0]]) if len(order) else 0.0
             out[key] = [(items[i], float(best[i]), float(best[i]) - top) for i in order
                         if float(best[i]) >= top - margin]
         return out
+
+    @staticmethod
+    def situation_doc(s: dict) -> str:
+        """What the cross-encoder reads for a situation: title, underlying questions, a few phrasings."""
+        return (f"{s.get('title', '')}. " + " ".join((s.get("underlying_questions") or [])[:3]) + " " +
+                "; ".join((s.get("phrasings") or [])[:5]))[:1200]
+
+    @staticmethod
+    def note_doc(n: dict) -> str:
+        app = "; ".join(a.get("situation", "") for a in (n.get("applies_to") or []) if isinstance(a, dict))
+        return f"{n.get('title', '')}. {n.get('plain', '')} Applies to: {app}"[:1200]
 
     _W = re.compile(r"[a-z]{4,}")
     _STOP = set("that this with from have they them their what when which would could should there these those into "

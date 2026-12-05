@@ -17,12 +17,30 @@
  "completeness": "complete",
  "validated": false,
  "validation_notes": "619 units; numbered sections compared with chandogya-upanishad.sa.gretil (comparable); count mismatches (17): 2.18: Hume 1 / Sanskrit 2; 2.24: Hume 14 / Sanskrit 16; 3.1: Hume 2 / Sanskrit 4; 3.13: Hume 8 / Sanskrit 7; 3.15: Hume 7 / Sanskrit 6; 4.5: Hume 1 / Sanskrit 3; 4.7: Hume 4 / Sanskrit 2; 4.15: Hume 6 / Sanskrit 5; 5.2: Hume 9 / Sanskrit 8; 5.24: Hume 4 / Sanskrit 5; 6.2: Hume 4 / Sanskrit 3; 7.3: Hume 1 / Sanskrit 2; 7.7: Hume 1 / Sanskrit 2; 7.24: Hume 1 / Sanskrit 2; 8.3: Hume 5 / Sanskrit 4; 8.9: Hume 2 / Sanskrit 3; 8.10: Hume 3 / Sanskrit 4; numbering issues 19: chandogya-upanishad 1.8: printed '3.' read as 2 (one digit misread; sequence) at line 10736; chandogya-upanishad 2.18: printed 'i.' at line 11492 out of sequence (kept as text of the preceding paragraph); chandogya-upanishad 2.22: printed 'So,' at line 11620 out of sequence (kept as text of the preceding paragraph); chandogya-upanishad 3.13: printed '3.' read as 2 (one digit misread; sequence) at line 12055; chandogya-upanishad 3.16: printed '%, If ' read as 2 by sequence (line 12239); chandogya-upanishad 5.1: printed '\\\\ ^ I.' read as 1 by sequence (line 13083); chandogya-upanishad 5.12: printed \"T. ' A\" read as 1 by sequence (line 13592); chandogya-upanishad 6.1: printed 'T. Om ' read as 1 by sequence (line 13884); chandogya-upanishad 6.7: printed '(4) Th' read as 4 by sequence (line 14106); chandogya-upanishad 7.7: printed '7,,' at line 14698 out of sequence (kept as text of the preceding paragraph); chandogya-upanishad 7.25: printed '^ I,' at line 15038 out of sequence (kept as text of the preceding paragraph); chandogya-upanishad 8.3: printed 'So,' at line 15252 out of sequence (kept as text of the preceding paragraph); chandogya-upanishad 8.5: printed 'J. Now' read as 1 by sequence (line 15318); chandogya-upanishad 8.6: printed '3.' read as 2 (one digit misread; sequence) at line 15377; chandogya-upanishad 2.24: number(s) 12 not found; chandogya-upanishad 3.1: number(s) 2, 3 not found; chandogya-upanishad 4.5: number(s) 1, 2 not found; chandogya-upanishad 8.9: number(s) 2 not found; chandogya-upanishad 8.10: number(s) 2 not found",
- "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 61 and running heads 96 removed; 70 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (81) moved to extra.topic; hyphenation joined 87, compound hyphens kept 15; verse line breaks kept 251; inline [n] paragraph markers split 31. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
+ "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 61 and running heads 96 removed; 70 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (81) moved to extra.topic; hyphenation joined 87, compound hyphens kept 15; verse line breaks kept 251; inline [n] paragraph markers split 31. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean. [quality gate qg3: 123/619 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.85 (gate qg2, n=60) below target 0.97)]",
  "ingester": "ananta.ingest.hume_upanishads",
  "ingested_at": "2026-12-05T02:01:17+00:00",
  "stats": {
   "passages": 619,
   "chars": 157134,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 619,
+   "pass": 123,
+   "admitted_to_conversation": false,
+   "unit": "hume",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.85,
+    "n_admitted_checked": 60,
+    "n_admitted_fit": 51,
+    "n_rejected_checked": 20,
+    "n_rejected_fit": 0,
+    "recall": 1.0,
+    "note": "qg3 on the same sample at best 50/56 (0.89): '!' read as 'I' is caught, but full stops for commas at verse-line ends and garbled terms ('Hihkara') are not detectable"
+   }
+  }
  }
 }

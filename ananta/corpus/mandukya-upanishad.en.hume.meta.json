@@ -17,12 +17,30 @@
  "completeness": "complete",
  "validated": true,
  "validation_notes": "12 units; numbered sections compared with mandukya-upanishad.sa.gretil (comparable); all section counts agree; numbering issues 0: ",
- "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 2 and running heads 3 removed; 10 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (2) moved to extra.topic; hyphenation joined 2, compound hyphens kept 1; verse line breaks kept 4; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
+ "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 2 and running heads 3 removed; 10 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (2) moved to extra.topic; hyphenation joined 2, compound hyphens kept 1; verse line breaks kept 4; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean. [quality gate qg3: 0/12 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.85 (gate qg2, n=60) below target 0.97)]",
  "ingester": "ananta.ingest.hume_upanishads",
  "ingested_at": "2026-12-05T02:01:17+00:00",
  "stats": {
   "passages": 12,
   "chars": 4315,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 12,
+   "pass": 0,
+   "admitted_to_conversation": false,
+   "unit": "hume",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.85,
+    "n_admitted_checked": 60,
+    "n_admitted_fit": 51,
+    "n_rejected_checked": 20,
+    "n_rejected_fit": 0,
+    "recall": 1.0,
+    "note": "qg3 on the same sample at best 50/56 (0.89): '!' read as 'I' is caught, but full stops for commas at verse-line ends and garbled terms ('Hihkara') are not detectable"
+   }
+  }
  }
 }

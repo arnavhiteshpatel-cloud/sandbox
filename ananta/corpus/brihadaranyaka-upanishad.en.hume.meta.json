@@ -17,12 +17,30 @@
  "completeness": "complete",
  "validated": false,
  "validation_notes": "429 units; numbered sections compared with brihadaranyaka-upanishad.sa.gretil (comparable); count mismatches (7): 1.3: Hume 27 / Sanskrit 28; 3.4: Hume 1 / Sanskrit 2; 3.9: Hume 26 / Sanskrit 27; 3.9.28: Hume 0 / Sanskrit 8; 4.4: Hume 24 / Sanskrit 25; 4.6: Hume 1 / Sanskrit 3; 6.4: Hume 27 / Sanskrit 28; numbering issues 20: brihadaranyaka-upanishad: section heading inferred before line 6944; brihadaranyaka-upanishad 1.3: printed '32.' read as 22 (one digit misread; sequence) at line 4648; brihadaranyaka-upanishad 1.3: printed '1%, Ve' read as 12 by sequence (line 4585); brihadaranyaka-upanishad 2.4: printed '1%. It' read as 12 by sequence (line 5879); brihadaranyaka-upanishad 3.2: printed '3.' read as 2 (one digit misread; sequence) at line 6389; brihadaranyaka-upanishad 3.2: printed '1%, * ' read as 12 by sequence (line 6436); brihadaranyaka-upanishad 3.9: printed '34.' read as 24 (one digit misread; sequence) at line 7268; brihadaranyaka-upanishad 3.9: printed '25.' read as 26 (one digit misread; sequence) at line 7293; brihadaranyaka-upanishad 3.9: printed 'I T . ' read as 11 by sequence (line 7078); brihadaranyaka-upanishad 3.9: printed '38.' at line 7346 out of sequence (kept as text of the preceding paragraph); brihadaranyaka-upanishad 4.3: printed '30.' read as 20 (one digit misread; sequence) at line 7936; brihadaranyaka-upanishad 4.3: printed '31.' read as 21 (one digit misread; sequence) at line 7946; brihadaranyaka-upanishad 4.3: printed '23.' read as 22 (one digit misread; sequence) at line 7954; brihadaranyaka-upanishad 4.3: printed '33.' read as 32 (one digit misread; sequence) at line 8041; brihadaranyaka-upanishad 6.1: printed 'ID. Th' read as 10 by sequence (line 9267); brihadaranyaka-upanishad 6.3: printed '17,.' read as 12 (one digit misread; sequence) at line 9751; brihadaranyaka-upanishad 1.3: number(s) 27 not found; brihadaranyaka-upanishad 3.9: number(s) 20 not found; brihadaranyaka-upanishad 4.4: number(s) 23 not found; brihadaranyaka-upanishad 6.4: number(s) 16 not found",
- "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 78 and running heads 103 removed; 105 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (78) moved to extra.topic; hyphenation joined 96, compound hyphens kept 7; verse line breaks kept 238; inline [n] paragraph markers split 6. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
+ "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 78 and running heads 103 removed; 105 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (78) moved to extra.topic; hyphenation joined 96, compound hyphens kept 7; verse line breaks kept 238; inline [n] paragraph markers split 6. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean. [quality gate qg3: 73/429 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.85 (gate qg2, n=60) below target 0.97)]",
  "ingester": "ananta.ingest.hume_upanishads",
  "ingested_at": "2026-12-05T02:01:16+00:00",
  "stats": {
   "passages": 429,
   "chars": 175368,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 429,
+   "pass": 73,
+   "admitted_to_conversation": false,
+   "unit": "hume",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.85,
+    "n_admitted_checked": 60,
+    "n_admitted_fit": 51,
+    "n_rejected_checked": 20,
+    "n_rejected_fit": 0,
+    "recall": 1.0,
+    "note": "qg3 on the same sample at best 50/56 (0.89): '!' read as 'I' is caught, but full stops for commas at verse-line ends and garbled terms ('Hihkara') are not detectable"
+   }
+  }
  }
 }

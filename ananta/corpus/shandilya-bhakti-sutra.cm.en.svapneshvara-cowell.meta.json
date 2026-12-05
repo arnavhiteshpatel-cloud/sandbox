@@ -17,12 +17,27 @@
  "completeness": "partial",
  "validated": false,
  "validation_notes": "525 paragraphs; 224 foot-note paragraphs (Cowell's) kept in extra.footnotes. Verbatim check: 30/30 found word-for-word in the raw OCR. OCR: 1061 suspect tokens in 30538 (3.47%). Hand spot check: 22/30 random passages with visible OCR damage (e.g. 'becatise', 'iminterrupted', 'Yishnu', 'haying', 'accompKshed', '^' and '»' marks). Not marked validated: uncorrected OCR.",
- "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 22 (73%) showed OCR damage a reader would notice (e.g. 'becatise', 'iminterrupted', 'Yishnu', 'haying', 'accompKshed', '^' and '»' marks), so the English is not clean enough to quote. | Source: Internet Archive item aphorismsilyawi00svapgoog (IA date 1878); title page read: APHORISMS; COWELL; ASIATIC SOCIETY OF BENGAL; 1878. Raw files: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt (sha256 b080f3d1e213c7ca50d4a40ca7c0e8eb667482c9f1d690ccac0c56e14c78a366), https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.xml (sha256 8d548ad586f0a08227cf507a65447118583a8ff2faef3deb197758ec29750dcb). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Method: body text and foot-notes told apart by type size (pd_scan_common.classify_page); running heads (114) and 'Digitized by Google' stamps (134) removed; hyphenation joined. Devanagari in the foot-notes is OCR garbage and stays as it is inside the notes (not in the commentary text). Cowell's Preface is not included.",
+ "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 22 (73%) showed OCR damage a reader would notice (e.g. 'becatise', 'iminterrupted', 'Yishnu', 'haying', 'accompKshed', '^' and '»' marks), so the English is not clean enough to quote. | Source: Internet Archive item aphorismsilyawi00svapgoog (IA date 1878); title page read: APHORISMS; COWELL; ASIATIC SOCIETY OF BENGAL; 1878. Raw files: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt (sha256 b080f3d1e213c7ca50d4a40ca7c0e8eb667482c9f1d690ccac0c56e14c78a366), https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.xml (sha256 8d548ad586f0a08227cf507a65447118583a8ff2faef3deb197758ec29750dcb). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Method: body text and foot-notes told apart by type size (pd_scan_common.classify_page); running heads (114) and 'Digitized by Google' stamps (134) removed; hyphenation joined. Devanagari in the foot-notes is OCR garbage and stays as it is inside the notes (not in the commentary text). Cowell's Preface is not included. [quality gate qg3: 55/525 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.909 (gate qg2, n=33) below target 0.97)]",
  "ingester": "ananta.ingest.bhakti_sutras",
  "ingested_at": "2026-12-05T01:53:29+00:00",
  "stats": {
   "passages": 525,
   "chars": 172006,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 525,
+   "pass": 55,
+   "admitted_to_conversation": false,
+   "unit": "shandilya-cowell",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.909,
+    "n_admitted_checked": 33,
+    "n_admitted_fit": 30,
+    "note": "all remaining admitted passages after hold-out; qg3 the same"
+   }
+  }
  }
 }

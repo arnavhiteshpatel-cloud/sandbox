@@ -17,12 +17,27 @@
  "completeness": "partial",
  "validated": false,
  "validation_notes": "verses per chapter found [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 26, 20, 24, 28, 78] vs expected [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78]; covered 699/701; missing (2): 13.1, 14.22; dropped by the Besant cross-check: ['14.22 (closer to a neighbour in Besant: own 0.00, neighbour 1.00)']; numbering issues: 169",
- "notes": "Uncorrected OCR of the 1898 Madras edition (india.history.resource.74429; raw text sha256 4be292fc9b31d267e3aa1a5db864237d112f05a5c6cb959676fb113ef1793885); title-page imprint read as '(A. C.) 7898'. Mechanical cleanup only: running heads 502 and page numbers 96 removed; 299 page-foot footnote blocks (1899 lines; the two printed columns are interleaved by the OCR) moved to extra.footnotes; 719 Devanagari verse-opening (pratīka) lines and 384 other OCR-debris lines dropped (garbled Devanagari, not recoverable); hyphenation joined 1096, compound hyphens kept 130; paragraphs re-joined across page breaks 962. Inline footnote marks (superscripts OCR'd as ', ?, *, digits) are left as printed by the OCR. Rāmānuja's recension has no Arjuna question at 13.1: the book's chapter 13 is numbered 700-verse style and mapped to 701-verse refs (book 13.n = 13.(n+1)); 13.1 is absent by nature of the source. retrieval=study: spot check of 30 random verse passages: 6 seriously defective (20%: 3 cut short at a page break, 1 with page-foot notes merged, 2 with OCR debris in the sentence), 6 more with minor OCR damage (letters, footnote marks); too damaged to quote to a person without checking the scan.",
+ "notes": "Uncorrected OCR of the 1898 Madras edition (india.history.resource.74429; raw text sha256 4be292fc9b31d267e3aa1a5db864237d112f05a5c6cb959676fb113ef1793885); title-page imprint read as '(A. C.) 7898'. Mechanical cleanup only: running heads 502 and page numbers 96 removed; 299 page-foot footnote blocks (1899 lines; the two printed columns are interleaved by the OCR) moved to extra.footnotes; 719 Devanagari verse-opening (pratīka) lines and 384 other OCR-debris lines dropped (garbled Devanagari, not recoverable); hyphenation joined 1096, compound hyphens kept 130; paragraphs re-joined across page breaks 962. Inline footnote marks (superscripts OCR'd as ', ?, *, digits) are left as printed by the OCR. Rāmānuja's recension has no Arjuna question at 13.1: the book's chapter 13 is numbered 700-verse style and mapped to 701-verse refs (book 13.n = 13.(n+1)); 13.1 is absent by nature of the source. retrieval=study: spot check of 30 random verse passages: 6 seriously defective (20%: 3 cut short at a page break, 1 with page-foot notes merged, 2 with OCR debris in the sentence), 6 more with minor OCR damage (letters, footnote marks); too damaged to quote to a person without checking the scan. [quality gate qg3: 205/697 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.629 (gate qg1, n=35) below target 0.97)]",
  "ingester": "ananta.ingest.govindacharya_gita",
  "ingested_at": "2026-12-05T01:43:29+00:00",
  "stats": {
   "passages": 697,
   "chars": 101245,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 697,
+   "pass": 205,
+   "admitted_to_conversation": false,
+   "unit": "govindacharya-gita",
+   "validation": {
+    "gate": "qg1",
+    "seed": 20261206,
+    "precision": 0.629,
+    "n_admitted_checked": 35,
+    "n_admitted_fit": 22,
+    "note": "calibration only; qg3 still leaves real-word and truncation errors (~0.87 on that sample); not validated"
+   }
+  }
  }
 }

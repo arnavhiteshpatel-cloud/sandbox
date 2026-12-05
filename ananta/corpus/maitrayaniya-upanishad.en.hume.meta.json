@@ -17,12 +17,30 @@
  "completeness": "complete",
  "validated": false,
  "validation_notes": "72 units; numbered sections compared with no Sanskrit edition (not in the library); numbering issues 4: maitrayaniya-upanishad 6: printed '16.' read as 26 (one digit misread; sequence) at line 25503; maitrayaniya-upanishad 6: printed '38.' read as 28 (one digit misread; sequence) at line 25563; maitrayaniya-upanishad 6: printed 'So,' at line 24985 out of sequence (kept as text of the preceding paragraph); maitrayaniya-upanishad 6: number(s) 5 not found",
- "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 30 and running heads 47 removed; 72 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (53) moved to extra.topic; hyphenation joined 47, compound hyphens kept 4; verse line breaks kept 186; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
+ "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 30 and running heads 47 removed; 72 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (53) moved to extra.topic; hyphenation joined 47, compound hyphens kept 4; verse line breaks kept 186; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean. [quality gate qg3: 0/72 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.85 (gate qg2, n=60) below target 0.97)]",
  "ingester": "ananta.ingest.hume_upanishads",
  "ingested_at": "2026-12-05T02:01:17+00:00",
  "stats": {
   "passages": 72,
   "chars": 79084,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 72,
+   "pass": 0,
+   "admitted_to_conversation": false,
+   "unit": "hume",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.85,
+    "n_admitted_checked": 60,
+    "n_admitted_fit": 51,
+    "n_rejected_checked": 20,
+    "n_rejected_fit": 0,
+    "recall": 1.0,
+    "note": "qg3 on the same sample at best 50/56 (0.89): '!' read as 'I' is caught, but full stops for commas at verse-line ends and garbled terms ('Hihkara') are not detectable"
+   }
+  }
  }
 }

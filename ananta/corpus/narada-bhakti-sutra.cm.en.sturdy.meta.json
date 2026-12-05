@@ -17,12 +17,27 @@
  "completeness": "complete",
  "validated": false,
  "validation_notes": "118 paragraphs. Verbatim check: 30/30 found word-for-word in the raw OCR. OCR: 211 suspect tokens in 8517 (2.48%). Hand spot check: 19/30 random passages with visible OCR damage (e.g. 'imiverse', 'diflferent', 'aflTairs', 'Stltras', stray quote marks '**', residual transliteration garbage in quotations). Not marked validated: uncorrected OCR.",
- "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 19 (63%) showed OCR damage a reader would notice (e.g. 'imiverse', 'diflferent', 'aflTairs', 'Stltras', stray quote marks '**', residual transliteration garbage in quotations), so the English is not clean enough to quote. | Source: Internet Archive item nradastraaninqu00sturgoog (IA date 1896); title page read: NARADA; STUEDY; LONGMANS; 1896. Raw files: https://archive.org/download/nradastraaninqu00sturgoog/nradastraaninqu00sturgoog_djvu.txt (sha256 a2081f630e70830e89e67cb6a327ea6d2e1023431296bf7a4c4f7f50fa721053), https://archive.org/download/nradastraaninqu00sturgoog/nradastraaninqu00sturgoog_djvu.xml (sha256 d43d1c7ee470c3e2bcf9a688d2062889b26357464157870a03536224a0e5a1c7). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Sturdy's commentary is his own modern exposition (Advaita Vedānta in the manner of Vivekananda, to whom the book is dedicated), not a traditional commentary. Quoted verses (Gītā, Upaniṣads, Purāṇas) are kept as paragraphs of the commentary; his italic transliterations of the Sanskrit of those quotations came out of the OCR as garbage and are dropped (0 paragraphs where most words are not words). The dedication and the Appendix (newspaper reports on Vivekananda) are not included.",
+ "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 19 (63%) showed OCR damage a reader would notice (e.g. 'imiverse', 'diflferent', 'aflTairs', 'Stltras', stray quote marks '**', residual transliteration garbage in quotations), so the English is not clean enough to quote. | Source: Internet Archive item nradastraaninqu00sturgoog (IA date 1896); title page read: NARADA; STUEDY; LONGMANS; 1896. Raw files: https://archive.org/download/nradastraaninqu00sturgoog/nradastraaninqu00sturgoog_djvu.txt (sha256 a2081f630e70830e89e67cb6a327ea6d2e1023431296bf7a4c4f7f50fa721053), https://archive.org/download/nradastraaninqu00sturgoog/nradastraaninqu00sturgoog_djvu.xml (sha256 d43d1c7ee470c3e2bcf9a688d2062889b26357464157870a03536224a0e5a1c7). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Sturdy's commentary is his own modern exposition (Advaita Vedānta in the manner of Vivekananda, to whom the book is dedicated), not a traditional commentary. Quoted verses (Gītā, Upaniṣads, Purāṇas) are kept as paragraphs of the commentary; his italic transliterations of the Sanskrit of those quotations came out of the OCR as garbage and are dropped (0 paragraphs where most words are not words). The dedication and the Appendix (newspaper reports on Vivekananda) are not included. [quality gate qg3: 30/118 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.875 (gate qg2, n=24) below target 0.97)]",
  "ingester": "ananta.ingest.bhakti_sutras",
  "ingested_at": "2026-12-05T01:53:29+00:00",
  "stats": {
   "passages": 118,
   "chars": 48244,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 118,
+   "pass": 30,
+   "admitted_to_conversation": false,
+   "unit": "narada-sturdy",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.875,
+    "n_admitted_checked": 24,
+    "n_admitted_fit": 21,
+    "note": "all remaining admitted passages after hold-out; qg3 the same"
+   }
+  }
  }
 }

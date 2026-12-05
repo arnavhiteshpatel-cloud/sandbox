@@ -1,0 +1,394 @@
+"""J. H. Woods, *The Yoga-System of Patañjali* (Harvard Oriental Series 17, Cambridge, Mass. 1914) — the Yoga-sūtras,
+Vyāsa's Yoga-bhāṣya and Vācaspati-miśra's Tattva-vaiśāradī in English — from the Internet Archive OCR of the
+Toronto copy (item `yogasystemofpata00wooduoft`, NOT_IN_COPYRIGHT). See docs/ingest/WOODS_YOGA.md.
+
+Woods prints the three layers in three sizes of type: sūtras (numbered, medium), the Comment (Vyāsa; large type,
+line pitch ~78 px in the scan) and the Explanation (Vācaspati; small type, pitch ~66 px), with two-column foot-notes
+(pitch ~56 px) at the page foot. The plain _djvu.txt loses the type sizes, so this ingester reads the `_djvu.xml`
+line boxes and assigns each line to a layer by its line pitch and word height. Three editions:
+
+* `yoga-sutra.en.woods` — sūtras, ref `<pāda>.<sūtra>` (195 = Johnston's numbering).
+* `yoga-sutra.cm.en.vyasa-woods` — the Comment, ref `<pāda>.<sūtra>.p<n>` (`<pāda>.0.p<n>` before the first sūtra).
+  Woods prints Vyāsa's lead-in to a sūtra ("Now what means are there…?") before the sūtra; it is filed under that
+  sūtra.
+* `yoga-sutra.cm.en.vacaspati-woods` — the Explanation, same refs.
+
+Cleanup is deterministic and counted in the meta: running heads, foot-notes (dropped: the OCR interleaves the two
+columns line by line, so they cannot be read), footnote reference digits glued to a word ('topic2'), hyphenation
+across lines (compound hyphens kept when the book itself prints the compound), paragraph splits at page breaks.
+OCR errors are not corrected; every passage carries the quality gate's verdict (extra.quality.gate).
+"""
+from __future__ import annotations
+
+import re
+import statistics
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from ..corpus import Edition, EditionWriter, Passage
+from . import ia_ocr
+from . import pd_scan_common as P
+
+INGESTER = "ananta.ingest.woods_yoga"
+IDENT = "yogasystemofpata00wooduoft"
+TXT = f"{IDENT}_djvu.txt"
+XML = f"{IDENT}_djvu.xml"
+SUTRA_ED = "yoga-sutra.en.woods"
+VYASA_ED = "yoga-sutra.cm.en.vyasa-woods"
+VACASPATI_ED = "yoga-sutra.cm.en.vacaspati-woods"
+COUNTS = {1: 51, 2: 55, 3: 55, 4: 34}          # Woods' sūtra numbering (= yoga-sutra.en.johnston)
+PADA = {1: "Concentration (samādhi)", 2: "Means of attainment (sādhana)", 3: "Supernormal powers (vibhūti)",
+        4: "Isolation (kaivalya)"}
+BOOK = {"first": 1, "fiest": 1, "second": 2, "third": 3, "fourth": 4}
+LICENSE = ("Public domain. James Haughton Woods (1864–1935), The Yoga-System of Patañjali, Harvard Oriental Series 17, "
+           "Harvard University Press, Cambridge, Mass. 1914 (title page: '1914'). US: published 1914 → public domain. "
+           "India: translator died 1935 → public domain (60 years p.m.a.). IA marks the item NOT_IN_COPYRIGHT.")
+ATTRIBUTION = ("James Haughton Woods (tr.), The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914); OCR text from "
+               "the Internet Archive scan yogasystemofpata00wooduoft (University of Toronto, Robarts Library).")
+
+V_PITCH, C_PITCH, NOTE_PITCH = 78.0, 66.0, 56.0
+_HEAD = re.compile(r"(?i)(?:\bBoo[khlJ]\w*\s+[IVTl]+\b|^\s*\d{1,3}\s*\]|\[\s*\d{1,3}\s*$|\[\s*[—-]+\s*[ivxl]+\.|"
+                   r"[ivxl]+\.\s*[\dlI]+\s*[—-]+\s*\])")
+_BOOK = re.compile(r"^BOOK\s+(FIRST|FIEST|SECOND|THIRD|FOURTH)\s*$")
+_NOTE_START = re.compile(r"^(?:\d{1,2}|[*†‡§])\s+\S")
+_TERMINAL = re.compile(r"[.?!:;][\]\)'\"’”»]*$")
+_GLUED_MARK = re.compile(r"(?:(?<=[a-z\]\)])|(?<=[a-z\]\)][.,;:]))([1-9])(?=[\s,.;:]|$)")
+_END = re.compile(r"^APPENDIX")
+
+
+@dataclass
+class Line:
+    page: int
+    left: int
+    right: int
+    top: int
+    h: float
+    text: str
+    cls: str = ""          # head | note | V (sūtra/Comment) | C (Explanation) | book
+    short: bool = False    # ends well short of the measure (last line of a paragraph)
+
+
+def read_lines(xml: Path | bytes) -> list[list[Line]]:
+    src = str(xml) if isinstance(xml, Path) else __import__("io").BytesIO(xml)
+    pages: list[list[Line]] = []
+    for _ev, el in ET.iterparse(src, events=("end",)):
+        if el.tag != "OBJECT":
+            continue
+        out = []
+        for ln in el.iter("LINE"):
+            ws = [w for w in ln.iter("WORD") if (w.text or "").strip()]
+            if not ws:
+                continue
+            cs = [[int(x) for x in (w.get("coords") or "0,0,0,0").split(",")[:4]] for w in ws]
+            text = " ".join(w.text.strip() for w in ws)
+            out.append(Line(len(pages), min(c[0] for c in cs), max(c[2] for c in cs), min(c[3] for c in cs),
+                            statistics.median(c[1] - c[3] for c in cs), text))
+        pages.append(out)
+        el.clear()
+    return pages
+
+
+def classify_page(lines: list[Line], st: Counter) -> None:
+    """Mark running head, foot-notes and the layer (V = sūtra/Comment, C = Explanation) of each line."""
+    if not lines:
+        return
+    if _HEAD.search(lines[0].text) and lines[0].top < 420:
+        lines[0].cls = "head"
+        st["running_heads"] += 1
+    body = [ln for ln in lines if not ln.cls]
+    # foot-notes: a tail block at the page foot set at note pitch, after a larger gap, usually opening with a mark
+    note_from = None
+    for k in range(len(body) - 1, 0, -1):
+        gap = body[k].top - body[k - 1].top
+        tail = body[k:]
+        tail_gaps = [b.top - a.top for a, b in zip(tail, tail[1:])]
+        if body[k].top < 1800:
+            break
+        if (gap > 62 and all(g < 61 for g in tail_gaps) and (tail_gaps or body[k].h < 41)
+                and (_NOTE_START.match(body[k].text) or gap > 75)):
+            note_from = k
+    if note_from is not None:
+        for ln in body[note_from:]:
+            ln.cls = "note"
+            st["footnote_lines_dropped"] += 1
+        body = body[:note_from]
+    for i, ln in enumerate(body):
+        if _BOOK.match(ln.text.strip()) or (ln.text.isupper() and len(ln.text) > 6 and ln.h > 44):
+            ln.cls = "book"
+            continue
+        gaps = []
+        if i > 0 and 0 < ln.top - body[i - 1].top < 100:
+            gaps.append(ln.top - body[i - 1].top)
+        if i + 1 < len(body) and 0 < body[i + 1].top - ln.top < 100:
+            gaps.append(body[i + 1].top - ln.top)
+        pitch = min(gaps, key=lambda g: abs(g - 72)) if gaps else None
+        # score > 0: Comment/sūtra type; < 0: Explanation type
+        score = (ln.h - 43.5) / 4.0
+        if pitch is not None:
+            score += (max(gaps) - 72.0) / 3.0 if len(gaps) == 2 and min(gaps) > 72 else (pitch - 72.0) / 3.0
+        ln.cls = "V" if score > 0 else "C"
+    for cls in ("V", "C"):
+        rights = sorted(x.right for x in body if x.cls == cls)
+        if rights:
+            measure = rights[int(0.8 * (len(rights) - 1))]
+            for x in body:
+                if x.cls == cls:
+                    x.short = x.right < measure - 110
+
+
+@dataclass
+class Seg:
+    layer: str                 # sutra | vyasa | vacaspati
+    pada: int
+    sutra: int
+    paras: list = field(default_factory=list)      # list[list[Line]]
+
+
+def _sutra_start(text: str, expect: int) -> bool:
+    m = re.match(r"^(\S{1,3}?)[.,]\s+\S", text)
+    return bool(m) and expect in P.num_candidates(m.group(1))
+
+
+def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
+    """Walk the body in reading order and cut it into sūtra / Comment / Explanation segments."""
+    segs: list[Seg] = []
+    pada, sutra, started, ended = 0, 0, False, False
+    found: dict[int, list[int]] = defaultdict(list)
+    cur: Seg | None = None
+    pending: Seg | None = None          # Comment text after an Explanation block: lead-in to the next sūtra
+    in_sutra = 0
+
+    def new(layer: str, s: int) -> Seg:
+        nonlocal cur
+        cur = Seg(layer, pada, s)
+        segs.append(cur)
+        return cur
+
+    for page in pages:
+        if ended:
+            break
+        prev_right = None
+        for ln in page:
+            if ln.cls in ("V", "C"):
+                ln.text = strip_marks(ln.text, st)
+            t = ln.text.strip()
+            if not started:
+                if t.startswith("May he, who, having abandoned"):
+                    started, pada = True, 1
+                    new("vyasa", 0)
+                else:
+                    continue
+            if _END.match(t):
+                ended = True
+                break
+            if ln.cls in ("head", "note"):
+                continue
+            if ln.cls == "book":
+                m = _BOOK.match(t)
+                if m and BOOK[m.group(1).lower()] == pada + 1:
+                    pada, sutra = pada + 1, 0
+                    cur, pending, in_sutra = None, None, 0
+                    st["book_headings"] += 1
+                continue
+            if pada == 0:
+                continue
+            expect = sutra + 1
+            hit = None
+            if ln.h >= 41:
+                # the next number, or the one after it when a sūtra is not printed on its own (3.20 appears only
+                # inside Vācaspati's explanation; Woods' note says Vijñāna Bhikṣu omits it)
+                hit = next((n for n in (expect, expect + 1) if n <= COUNTS[pada] and _sutra_start(t, n)), None)
+            if hit is not None:
+                if hit != expect:
+                    st["sutra_not_printed_separately"] += 1
+                sutra = expect = hit
+                found[pada].append(sutra)
+                lead = pending
+                pending = None
+                seg = new("sutra", sutra)
+                seg.paras.append([ln])
+                in_sutra = 1
+                if lead is not None:          # the Comment's lead-in belongs to this sūtra
+                    lead.sutra = sutra
+                num = re.match(r"^\S{1,3}?[.,]\s+", t).end()
+                if _sutra_end(t) or _after_sutra_end(t, num):
+                    in_sutra = 0
+                    rest = _after_sutra_end(t, num)
+                    if rest:
+                        seg.paras[-1] = [_with_text(ln, t[:len(t) - len(rest)].rstrip())]
+                        new("vyasa", sutra).paras.append([_with_text(ln, rest)])
+                continue
+            if in_sutra:
+                rest = _after_sutra_end(t)
+                if rest:
+                    cur.paras[-1].append(_with_text(ln, t[:len(t) - len(rest)].rstrip()))
+                    new("vyasa", sutra).paras.append([_with_text(ln, rest)])
+                    in_sutra = 0
+                    continue
+                cur.paras[-1].append(ln)
+                in_sutra += 1
+                if _sutra_end(t) or in_sutra > 4:
+                    if in_sutra > 4:
+                        st["sutra_end_not_found"] += 1
+                    in_sutra = 0
+                continue
+            layer = "vyasa" if ln.cls == "V" else "vacaspati"
+            if layer == "vyasa" and cur is not None and cur.layer == "vacaspati" and sutra < COUNTS[pada]:
+                pending = new("vyasa", sutra)          # provisional; re-filed when the next sūtra starts
+                pending.paras.append([ln])
+                continue
+            if cur is None or cur.layer != layer:
+                if layer == "vacaspati":
+                    pending = None         # the Comment block was not a lead-in: it stays with this sūtra
+                new(layer, sutra).paras.append([ln])
+                continue
+            # paragraph break: the previous line ended a sentence well short of the measure
+            last = cur.paras[-1][-1] if cur.paras and cur.paras[-1] else None
+            if last is None:
+                cur.paras.append([ln])
+            elif _TERMINAL.search(last.text) and last.short:
+                cur.paras.append([ln])
+            else:
+                cur.paras[-1].append(ln)
+    return segs, found
+
+
+def _sutra_end(t: str) -> bool:
+    return bool(re.search(r"[.?!][\]\)'\"’”]*\s*$", t))
+
+
+def _after_sutra_end(t: str, start: int = 0) -> str:
+    """Text after the sūtra's closing stop when the Comment runs on in the same line ('verbal-communication, i.')."""
+    t = t[start:]
+    m = re.search(r"(?:[.?!][\]\)]?|,)\s+(?=(?:i|ii|iii|iv)\.\s+[A-Z])|[.?!][\]\)]?\s+(?=[A-Z][a-z])", t)
+    if not m or m.end() >= len(t):
+        return ""
+    return t[m.end():]
+
+
+def _with_text(ln: Line, text: str) -> Line:
+    return Line(ln.page, ln.left, ln.right, ln.top, ln.h, text, ln.cls)
+
+
+def strip_marks(text: str, st: Counter) -> str:
+    """Footnote reference digits glued to a word ('topic2 commences', 'separately.2') — the notes are dropped."""
+    out, n = _GLUED_MARK.subn("", text)
+    st["footnote_marks_removed"] += n
+    return out
+
+
+def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imprint: str,
+          out_dir: Path | None = None, ref_vocab: set | None = None) -> dict:
+    st: Counter = Counter()
+    for page in pages:
+        classify_page(page, st)
+    segs, found = segment(pages, st)
+    book_lines = [ln.text for pg in pages for ln in pg if ln.cls in ("V", "C")]
+    vocab = ia_ocr.Vocab(book_lines, ref_vocab or set())
+
+    def para_text(lines: list[Line]) -> str:
+        return strip_marks(ia_ocr.join_lines([x.text for x in lines], vocab, st), st)
+
+    sutras: dict[str, str] = {}
+    printed: dict[str, str] = {}
+    comm: dict[str, dict[str, list[str]]] = {"vyasa": defaultdict(list), "vacaspati": defaultdict(list)}
+    order: list[str] = []
+    for s in segs:
+        ref = f"{s.pada}.{s.sutra}"
+        if ref not in order:
+            order.append(ref)
+        if s.layer == "sutra":
+            t = para_text([x for p in s.paras for x in p])
+            m = re.match(r"^(\S{1,3}?)[.,]\s+", t)
+            printed[ref] = m.group(1) if m else ""
+            sutras[ref] = t[m.end():] if m else t
+        else:
+            for p in s.paras:
+                t = para_text(p)
+                if re.search(r"[A-Za-z]{3}", t):
+                    comm[s.layer][ref].append(t)
+    # page-break splits: a paragraph that ends without a stop continues in the next one of the same layer
+    for layer in comm:
+        for ref, ps in comm[layer].items():
+            merged: list[str] = []
+            for t in ps:
+                if merged and not _TERMINAL.search(merged[-1]) and re.match(r"[a-z(\[]", t):
+                    merged[-1] = (merged[-1][:-1] + t) if merged[-1].endswith("-") else merged[-1] + " " + t
+                    st["paragraph_rejoins"] += 1
+                else:
+                    merged.append(t)
+            comm[layer][ref] = merged
+    missing = {p: sorted(set(range(1, COUNTS[p] + 1)) - set(found.get(p, []))) for p in COUNTS}
+    n_found = sum(len(set(v)) for v in found.values())
+    # cross-check: Vācaspati repeats each sūtra ('… in the following sūtra: 12. The restriction of …')
+    echo = 0
+    for ref, t in sutras.items():
+        words = re.sub(r"^\S+\s+", "", t).split()[:3]
+        if words and any(" ".join(words) in x for x in comm["vacaspati"].get(ref, [])):
+            echo += 1
+
+    def ref_sort(r: str):
+        a, b = r.split(".")
+        return int(a), int(b)
+
+    vnote = (f"sūtras found {n_found}/195 (pāda counts {dict((p, len(set(v))) for p, v in found.items())}); missing "
+             f"{ {p: m for p, m in missing.items() if m} or 'none'}; sūtra text echoed in Vācaspati's explanation "
+             f"{echo}/{len(sutras)}. Numbering is Woods' (= yoga-sutra.en.johnston, 195 sūtras); yoga-sutra.sa.dcs "
+             f"holds 186.")
+    common = dict(lang="en", source_id="internet-archive", source_url=url_xml, license=LICENSE,
+                  rights_class="redistributable", attribution=ATTRIBUTION, author="J. H. Woods", year="1914",
+                  script="Latn", validated=False, ingester=INGESTER, validation_notes=vnote)
+    cleanup = (f"Uncorrected OCR (IA {IDENT}; layers assigned from the _djvu.xml line boxes, sha256 {sha_xml}; plain "
+               f"text {url_txt}); title page read as {imprint!r}. Deterministic cleanup only, counts: "
+               f"{dict(sorted(st.items()))}. Foot-notes are dropped (two-column OCR interleaved line by line). OCR "
+               f"errors are left as printed by the OCR; each passage carries extra.quality.gate "
+               f"(ananta/ingest/quality_gate.py). retrieval=study until the gate is validated for these editions.")
+    out = {}
+    eds = [
+        (Edition(edition_id=SUTRA_ED, work_id="yoga-sutra", title="Yoga-sūtra — tr. J. H. Woods (1914)", kind="translation",
+                 ref_system="pāda.sūtra (195 sūtras, Woods = Johnston numbering)",
+                 completeness="complete" if n_found == 195 else "partial", notes=cleanup, **common),
+         [(r, sutras[r]) for r in sorted(sutras, key=ref_sort)], "verse"),
+    ]
+    for eid, layer, who in ((VYASA_ED, "vyasa", "Vyāsa's Yoga-bhāṣya"),
+                            (VACASPATI_ED, "vacaspati", "Vācaspati-miśra's Tattva-vaiśāradī")):
+        items = [(f"{r}.p{k}", t) for r in sorted(comm[layer], key=ref_sort) for k, t in enumerate(comm[layer][r], 1)]
+        eds.append((Edition(edition_id=eid, work_id="yoga-sutra", title=f"Yoga-sūtra — {who}, tr. J. H. Woods (1914)",
+                            kind="commentary-translation", commentary_on="yoga-sutra",
+                            ref_system="pāda.sūtra.p<n>: paragraphs on each sūtra; <pāda>.0.p<n> = before the first "
+                                       "sūtra of a pāda (Vyāsa's lead-in to a sūtra is filed under that sūtra)",
+                            completeness="complete" if n_found == 195 else "partial", notes=cleanup, **common),
+                    items, "commentary"))
+    for ed, items, kind in eds:
+        with EditionWriter(ed, out_dir) as w:
+            for ref, text in items:
+                pada, s = int(ref.split(".")[0]), ref.split(".")[1]
+                label = {"verse": "Yoga-sūtra", "commentary": "Yoga-sūtra"}[kind]
+                path = [f"Pāda {pada} — {PADA[pada]}", f"Sūtra {s}" if s != "0" else "Introduction"]
+                who = "" if kind == "verse" else (" (Vyāsa, tr. Woods)" if ed.edition_id == VYASA_ED
+                                                  else " (Vācaspati, tr. Woods)")
+                w.add(Passage(ref=ref, text=text, path=path, kind=kind,
+                              ref_label=f"{label} {pada}.{s}{who if kind != 'verse' else ' (Woods)'}",
+                              extra={"quality": {"ocr": "uncorrected OCR (IA scan of the 1914 edition)"}}))
+        out[ed.edition_id] = len(items)
+    return {"passages": out, "found": n_found, "missing": missing, "echo": echo, "stats": dict(st)}
+
+
+def run(offline: bool = False, out_dir: Path | None = None) -> dict:
+    meta = P.ia_metadata(IDENT, offline)
+    if "NOT_IN_COPYRIGHT" not in str(meta.get("metadata", {}).get("possible-copyright-status", "")):
+        raise ValueError(f"{IDENT}: IA does not mark the item NOT_IN_COPYRIGHT")
+    P.check_ia_date(meta, 1929)
+    url_txt, text, _raw = P.ia_text(IDENT, TXT, offline)
+    imprint = ia_ocr.check_imprint(text, r"YOGA-SYSTEM\s+OF\s+PATANJALI[\s\S]{0,900}?1914", window=8000)
+    url_xml, _x, raw_xml = P.ia_text(IDENT, XML, offline)
+    pages = read_lines(raw_xml)
+    return build(pages, url_txt, url_xml, P.sha256(raw_xml), imprint, out_dir, ia_ocr.reference_vocab())
+
+
+if __name__ == "__main__":
+    import sys
+    r = run(offline="--offline" in sys.argv)
+    print({k: v for k, v in r.items()})

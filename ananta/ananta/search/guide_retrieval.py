@@ -46,8 +46,12 @@ class RetrievalConfig:
     concept_queries: bool = False
     harm_filter: bool = True
     harm_drop: bool = False
-    rerank: bool = False
+    rerank: bool = False               # cross-encoder over the fused candidates (passage + its reading note)
     rerank_pool: int = 24
+    rerank_situations: bool = False    # cross-encoder over the nearest situations before choosing k_situations
+    situation_pool: int = 20
+    situation_top: int = 3             # a situation scores by the mean of its 3 best-matching phrasings
+    rerank_query_chars: int = 1500
     diversity: bool = True
     rrf_k: float = 10.0
     weights: dict = field(default_factory=lambda: {"situation": 1.0, "note": 0.8, "concept": 0.45,
@@ -162,18 +166,30 @@ class GuideRetriever:
         # ---- knowledge layer
         matched = {"situations": [], "notes": [], "concepts": []}
         if self.kindex.ready and qv:
-            matched = self.kindex.match(list(qv.values()), k_situations=cfg.k_situations, k_notes=cfg.k_notes,
-                                        margin=cfg.situation_margin)
+            rs = cfg.rerank_situations and self.reranker is not None
+            matched = self.kindex.match(list(qv.values()),
+                                        k_situations=cfg.situation_pool if rs else cfg.k_situations,
+                                        k_notes=cfg.k_notes, margin=1.0 if rs else cfg.situation_margin,
+                                        situation_top=cfg.situation_top)
+            if rs and matched["situations"]:
+                t_r = time.time()
+                try:
+                    sc = self.reranker.scores(self._rerank_query(analysis, person_text),
+                                              [self.kindex.situation_doc(s) for s, _, _ in matched["situations"]])
+                    order = sorted(range(len(sc)), key=lambda i: -sc[i])[:cfg.k_situations]
+                    matched["situations"] = [matched["situations"][i] for i in order]
+                except Exception:
+                    matched["situations"] = matched["situations"][:cfg.k_situations]
+                info["timing"]["rerank_situations"] = round(time.time() - t_r, 3)
         elif texts:
             matched = self.kindex.match_lexical(texts)
         info["situations"] = [(s["situation_id"], round(sim, 3)) for s, sim, _ in matched["situations"]]
         info["situation_entries"] = [s for s, _, _ in matched["situations"]]
         resolve = lambda c: self._resolve(c, case_vec, query_text)        # noqa: E731
         if cfg.use_situations:
-            for lst in self.kindex.situation_candidates(matched["situations"]):
+            for rank, lst in enumerate(self.kindex.situation_candidates(matched["situations"])):
                 items = [it for it in (resolve(c) for c in lst) if it]
-                rel = lst[0].extra.get("rel", 0.0) if lst else 0.0
-                lists.append(("situation", cfg.weights["situation"] * (1.0 + 4 * rel), items))
+                lists.append(("situation", cfg.weights["situation"] * (1.0 / (1.0 + 0.3 * rank)), items))
         if cfg.use_notes and matched["notes"]:
             items = [it for it in (resolve(c) for c in self.kindex.note_candidates(matched["notes"])) if it]
             lists.append(("note", cfg.weights["note"], items))
@@ -238,7 +254,7 @@ class GuideRetriever:
         # ---- rerank
         if cfg.rerank and self.reranker is not None and pool:
             t2 = time.time()
-            pool = self._rerank(pool, query_text, cfg.rerank_pool)
+            pool = self._rerank(pool, self._rerank_query(analysis, person_text), cfg.rerank_pool)
             info["timing"]["rerank"] = round(time.time() - t2, 3)
         # ---- diversity
         out = self._select(pool, k, focus_works or set())
@@ -339,10 +355,21 @@ class GuideRetriever:
         pool.sort(key=lambda it: -it.score)
         return pool
 
+    def _rerank_query(self, analysis: dict, person_text: str) -> str:
+        case = " ".join(x for x in [analysis.get("underlying_question", ""), analysis.get("summary", "")] if x)
+        q = case if len(case) > 200 else (case + " " + person_text).strip()
+        return q[:self.cfg.rerank_query_chars]
+
+    def _rerank_doc(self, it: Item) -> str:
+        """The passage as the cross-encoder reads it: the curators' reason and the reading note's plain meaning
+        (when there is one), then the passage itself."""
+        head = " ".join([w for w in it.why[:1] if w] + ([it.note.get("plain", "")] if it.note else []))
+        return ((head + "\n") if head else "") + self._text(it)[:1200]
+
     def _rerank(self, pool: list[Item], query: str, n: int) -> list[Item]:
         head, tail = pool[:n], pool[n:]
         try:
-            sc = self.reranker.scores(query, [self._text(it)[:1500] for it in head])
+            sc = self.reranker.scores(query, [self._rerank_doc(it) for it in head])
         except Exception:
             return pool
         for it, s in zip(head, sc):

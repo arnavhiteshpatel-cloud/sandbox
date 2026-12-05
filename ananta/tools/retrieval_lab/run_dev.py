@@ -40,7 +40,16 @@ from ananta.search.core import Library, Retriever  # noqa: E402
 from ananta.search.embed import EmbedConfig, Embedder, VectorIndex  # noqa: E402
 from ananta.search.guide_retrieval import GuideRetriever, RetrievalConfig  # noqa: E402
 
+_D2 = dict(per_work={"bhagavad-gita": 4}, per_work_default=3, repeat_penalty=0.9)
+_W2 = {"situation": 1.0, "note": 0.8, "concept": 0.3, "unit": 0.5, "chunk": 0.25}
 VARIANTS = {
+    "v2": RetrievalConfig(**_D2, weights=dict(_W2)),
+    "v2-sitmax": RetrievalConfig(**_D2, weights=dict(_W2), situation_top=1),
+    "v2-k5": RetrievalConfig(**_D2, weights=dict(_W2), k_situations=5, situation_margin=0.05),
+    "v2-rsit": RetrievalConfig(**_D2, weights=dict(_W2), rerank_situations=True),
+    "v2-rsit-rr": RetrievalConfig(**_D2, weights=dict(_W2), rerank_situations=True, rerank=True),
+    "v2-rr": RetrievalConfig(**_D2, weights=dict(_W2), rerank=True),
+    "v2-rsit-k5": RetrievalConfig(**_D2, weights=dict(_W2), rerank_situations=True, k_situations=5),
     "full": RetrievalConfig(),
     "full-rerank": RetrievalConfig(rerank=True),
     "no-knowledge": RetrievalConfig(use_situations=False, use_notes=False, use_concepts=False),
@@ -148,7 +157,7 @@ def main() -> None:
                 c["pids"] for c in g.retrieve(dict(an), [{"role": "user", "content": last}], LP.GuideOptions())[0]]
         else:
             cfg = replace(VARIANTS[variant.split("+")[0]])
-            if cfg.rerank and reranker is None:
+            if (cfg.rerank or cfg.rerank_situations) and reranker is None:
                 from ananta.search.rerank import Reranker
                 reranker = Reranker()
             from ananta.search.knowledge_index import KnowledgeIndex

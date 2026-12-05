@@ -17,12 +17,24 @@
  "completeness": "partial",
  "validated": false,
  "validation_notes": "Part II (SBE 38 OCR): sūtras per pāda {'2.3': 53, '2.4': 22, '3.1': 27, '3.2': 41, '3.3': 66, '3.4': 51, '4.1': 17, '4.2': 21, '4.3': 16, '4.4': 22} vs Śaṅkara's division {'2.3': 53, '2.4': 22, '3.1': 27, '3.2': 41, '3.3': 66, '3.4': 52, '4.1': 19, '4.2': 21, '4.3': 16, '4.4': 22} -> DIFFERENCES; numbering issues 20: 2.3: printed '40.' read as 30 (one digit misread; sequence) at line 2469; 2.3: printed '41.' read as 31 (one digit misread; sequence) at line 2562; 2.4: printed '0.' at line 4395 out of sequence; kept as commentary text; 2.4: printed 'II.' at line 4738 out of sequence; kept as commentary text; 3.1: printed '. In obt' read as 1 by sequence (line 5091); 3.1: printed 'ro. If i' read as 10 by sequence (line 6015); 3.2: printed '2 ,' at line 7106 out of sequence; kept as commentary text; 3.3: printed 's. In th' read as 5 by sequence (line 9434); 3.3: printed 'ro. Thos' read as 10 by sequence (line 9847); 3.3: printed '1 .' at line 11712 out of sequence; kept as commentary text; 3.4: sūtra(s) 50 not found; 4.1: sūtra(s) 5 not found; 4.1: sūtra(s) 13 not found; 4.2: printed 'r1. And ' read as 11 by sequence (line 18140); translator's notes 113 (page-anchored)",
- "notes": "Continues brahma-sutra.cm.en.thibaut-shankara (Part I, SBE 34, Project Gutenberg) with the same refs. Where a sūtra number was not found, its sūtra and commentary stay inside the preceding sūtra's commentary. IA mlbd.sacredbooksofeas0038unse (SBE 38, Oxford 1896, OCR of the Motilal Banarsidass facsimile; raw text sha256 2ac050e3d2c3747932eda97bf3a1ab209cac1b0dc89de57ced4a76001a5acab6; imprint read as 'VEDANTA-SÜTRAS PART II Witb tbe Commentary by SANKARACARYA Translated by GEORGE THIBAUT'): uncorrected OCR — diacritics as OCR'd (á/â, not the Gutenberg e-text's slash convention), italic transliterations partly garbled. Mechanical cleanup: running heads 395, signature marks 28, debris lines 162 and 'Reverence to the highest Self' lines 9 dropped; 113 page-foot note blocks separated (anchored to the paragraph in which the page ends); hyphenation joined 1107, compound hyphens kept 63; paragraphs re-joined across pages 305; sūtras printed over several OCR blocks joined 44. retrieval=study: uncorrected OCR; spot check of 30 random Part II commentary passages: 4/30 (13%) seriously defective (page-top OCR debris, a page-foot note run into the text, paragraph fragments at page breaks), most others with minor damage in italic transliterations.",
+ "notes": "Continues brahma-sutra.cm.en.thibaut-shankara (Part I, SBE 34, Project Gutenberg) with the same refs. Where a sūtra number was not found, its sūtra and commentary stay inside the preceding sūtra's commentary. IA mlbd.sacredbooksofeas0038unse (SBE 38, Oxford 1896, OCR of the Motilal Banarsidass facsimile; raw text sha256 2ac050e3d2c3747932eda97bf3a1ab209cac1b0dc89de57ced4a76001a5acab6; imprint read as 'VEDANTA-SÜTRAS PART II Witb tbe Commentary by SANKARACARYA Translated by GEORGE THIBAUT'): uncorrected OCR — diacritics as OCR'd (á/â, not the Gutenberg e-text's slash convention), italic transliterations partly garbled. Mechanical cleanup: running heads 395, signature marks 28, debris lines 162 and 'Reverence to the highest Self' lines 9 dropped; 113 page-foot note blocks separated (anchored to the paragraph in which the page ends); hyphenation joined 1107, compound hyphens kept 63; paragraphs re-joined across pages 305; sūtras printed over several OCR blocks joined 44. retrieval=study: uncorrected OCR; spot check of 30 random Part II commentary passages: 4/30 (13%) seriously defective (page-top OCR debris, a page-foot note run into the text, paragraph fragments at page breaks), most others with minor damage in italic transliterations. [quality gate qg3: 91/991 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages None (gate qg1, n=None) below target 0.97)]",
  "ingester": "ananta.ingest.sbe38_thibaut",
  "ingested_at": "2026-12-05T01:45:40+00:00",
  "stats": {
   "passages": 991,
   "chars": 818976,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 991,
+   "pass": 91,
+   "admitted_to_conversation": false,
+   "unit": "sbe38-commentary",
+   "validation": {
+    "gate": "qg1",
+    "precision": null,
+    "note": "60 of 879 pass; >=4/16 defective in calibration"
+   }
+  }
  }
 }

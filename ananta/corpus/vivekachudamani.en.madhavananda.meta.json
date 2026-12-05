@@ -17,12 +17,30 @@
  "completeness": "complete",
  "validated": false,
  "validation_notes": "verse passages 567 covering numbers 1–580 (printed as combined passages: 93–94, 98–99, 186–187, 198–199, 200–201, 213–214, 220–222, 241–242, 248–249, 315–316, 349–350, 462–463; extra.covers lists them); missing numbers none. Sanskrit edition vivekachudamani.sa.gretil: 578 numbered verses (1–580, without [241, 411]); Madhavananda numbers 1–580. Verse numbers are Madhavananda's and are not re-aligned to GRETIL (the two recensions differ by 2 in count). Numbering issues 23: printed '\\'\\' *i(il\"' read as 11 by sequence (number garbled); printed '32-.' read as 32 by sequence (number garbled); printed '3$.' read as 35 by sequence (number garbled); printed '72. ,' read as 72 by sequence (number garbled); printed '11 .' read as 77 by sequence (number garbled); printed '8j4-.' read as 84 by sequence (number garbled); printed '1J.1.' read as 111 by sequence (number garbled); printed '114-,' read as 114 by sequence (number garbled); printed 'Zlil .' read as 337 by sequence (number garbled); printed '3A1.' read as 341 by sequence (number garbled); printed 'Z^o.' read as 353 by sequence (number garbled); printed 'J67.' read as 367 by sequence (number garbled); printed '.Too...' read as 368 by sequence (number garbled); printed 'Zn .' read as 377 by sequence (number garbled); printed '.380.' read as 380 by sequence (number garbled); printed '3S2.' read as 382 (one digit misread; sequence); printed 'v^97.' read as 397 by sequence (number garbled); printed 'fi^S.' read as 398 by sequence (number garbled); printed 'A-4-7 .' read as 447 by sequence (number garbled); printed 'Ml ,' read as 477 by sequence (number garbled); printed '49S.' read as 498 (one digit misread; sequence); printed 'S$9.' read as 559 by sequence (number garbled); printed '.530.' read as 580 (one digit misread; sequence)",
- "notes": "Uncorrected OCR of the 1921 Mayavati edition (IA vivekachudamanio00sankrich; raw text sha256 ab90725a581f36586dbeb526a4adde3aed9bb4045f90d69b2c7ea1ee251ea0a7); title page read as 'MADHAVANANDA. • ■.;.^. A THE ADVAITA A5HRAMA, MAYAVATI, Dt. Almora, Himalayas. 1921'. Mechanical cleanup only: running heads 248 and page numbers 0 removed; Devanagari verse text garbled by the OCR dropped (271 lines; the Sanskrit is vivekachudamani.sa.gretil); hyphenation joined 499, compound hyphens kept 31; verses re-joined across page breaks 80; translator's bracketed notes (333) are passages '<verse>.n<k>'. All cleanup counts: {'devanagari_debris_lines_dropped': 271, 'false_note_openers_rejoined': 1, 'hyphen_joined': 499, 'hyphen_kept': 31, 'margin_marks_dropped': 63, 'notes_split_from_verse_block': 12, 'notes_with_lost_opening_bracket': 31, 'paragraph_rejoins': 80, 'running_heads': 248, 'verse_numbers_by_sequence': 20}. OCR errors are left as printed by the OCR. Spot check (2026-12-05, 30 random passages, ia_ocr.sample seed 20261206): 3/30 (10%) serious defects (a verse with several garbled words: 401 'hi the One Entity perfectly hill ... Jiikc'; 566 'As riiilk pomed into milk'; one verse cut short by a false note opener, since fixed), 12/30 minor OCR errors (a stray letter or '^' in a word), 15/30 clean. Not clean enough to quote to a person without the page in hand: retrieval=study.",
+ "notes": "Uncorrected OCR of the 1921 Mayavati edition (IA vivekachudamanio00sankrich; raw text sha256 ab90725a581f36586dbeb526a4adde3aed9bb4045f90d69b2c7ea1ee251ea0a7); title page read as 'MADHAVANANDA. • ■.;.^. A THE ADVAITA A5HRAMA, MAYAVATI, Dt. Almora, Himalayas. 1921'. Mechanical cleanup only: running heads 248 and page numbers 0 removed; Devanagari verse text garbled by the OCR dropped (271 lines; the Sanskrit is vivekachudamani.sa.gretil); hyphenation joined 499, compound hyphens kept 31; verses re-joined across page breaks 80; translator's bracketed notes (333) are passages '<verse>.n<k>'. All cleanup counts: {'devanagari_debris_lines_dropped': 271, 'false_note_openers_rejoined': 1, 'hyphen_joined': 499, 'hyphen_kept': 31, 'margin_marks_dropped': 63, 'notes_split_from_verse_block': 12, 'notes_with_lost_opening_bracket': 31, 'paragraph_rejoins': 80, 'running_heads': 248, 'verse_numbers_by_sequence': 20}. OCR errors are left as printed by the OCR. Spot check (2026-12-05, 30 random passages, ia_ocr.sample seed 20261206): 3/30 (10%) serious defects (a verse with several garbled words: 401 'hi the One Entity perfectly hill ... Jiikc'; 566 'As riiilk pomed into milk'; one verse cut short by a false note opener, since fixed), 12/30 minor OCR errors (a stray letter or '^' in a word), 15/30 clean. Not clean enough to quote to a person without the page in hand: retrieval=study. [quality gate qg3: 247/900 passages pass the OCR-defect detector; edition stays study-only (hand-checked precision of admitted passages 0.933 (gate qg2, n=60) below target 0.97)]",
  "ingester": "ananta.ingest.madhavananda_viveka",
  "ingested_at": "2026-12-05T02:01:31+00:00",
  "stats": {
   "passages": 900,
   "chars": 188274,
-  "duplicate_refs": 0
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 900,
+   "pass": 247,
+   "admitted_to_conversation": false,
+   "unit": "vivekachudamani",
+   "validation": {
+    "gate": "qg2",
+    "seed": 20261207,
+    "precision": 0.933,
+    "n_admitted_checked": 60,
+    "n_admitted_fit": 56,
+    "n_rejected_checked": 20,
+    "n_rejected_fit": 2,
+    "recall": 0.83,
+    "note": "qg3 on the same sample at best 53/56 (0.946); residual: dropped words ('reflected a mirror'), 'to exists', stray punctuation"
+   }
+  }
  }
 }
