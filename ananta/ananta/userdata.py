@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS conversation_summaries(conversation_id TEXT PRIMARY K
     created REAL, updated REAL, enabled INTEGER DEFAULT 1, edited INTEGER DEFAULT 0, forgotten INTEGER DEFAULT 0);
 """
 # Columns added after a table was first created (added on open when missing).
-_ADDED_COLUMNS = {"conversations": [("memory_state", "TEXT")]}
+_ADDED_COLUMNS = {"conversations": [("memory_state", "TEXT")], "devices": [("last_used", "REAL")]}
 
 # Settings that are secrets: never exported, never returned by the API. On macOS they live in the Keychain and
 # user.db only holds KEYCHAIN_MARK in their place (see keychain.py).
@@ -292,15 +292,20 @@ class UserData:
         self._q("UPDATE conversations SET updated=? WHERE id=?", (now, cid))
         return cur.lastrowid
 
+    # Updates that replace personal text are scrubbed like deletions (audit PS6): the earlier wording (a corrected
+    # fact, an edited journal entry, an old title) must not stay readable in user.db-wal until the next deletion.
     def set_case_file(self, cid: str, case: dict) -> None:
         self._q("UPDATE conversations SET case_file=? WHERE id=?", (json.dumps(case, ensure_ascii=False), cid))
+        self._scrub()
 
     def set_memory_state(self, cid: str, state: dict) -> None:
         """The conversation's memory (facts ledger, summaries, citations, disclosures: guide/memory.py)."""
         self._q("UPDATE conversations SET memory_state=? WHERE id=?", (json.dumps(state, ensure_ascii=False), cid))
+        self._scrub()
 
     def rename_conversation(self, cid: str, title: str) -> None:
         self._q("UPDATE conversations SET title=? WHERE id=?", (title, cid))
+        self._scrub()
 
     def delete_conversation(self, cid: str) -> None:
         with self.lock:
@@ -412,6 +417,7 @@ class UserData:
         now = time.time()
         if nid:
             self._q("UPDATE notes SET text=?, updated=? WHERE id=?", (text, now, nid))
+            self._scrub()
             return {"id": nid}
         nid = _id()
         self._q("INSERT INTO notes VALUES(?,?,?,?,?)", (nid, pid, text, now, now))
@@ -428,6 +434,7 @@ class UserData:
         now = time.time()
         if jid:
             self._q("UPDATE journal SET title=?, text=?, updated=? WHERE id=?", (title, text, now, jid))
+            self._scrub()
             return {"id": jid}
         jid = _id()
         self._q("INSERT INTO journal(id,title,text,created,updated) VALUES(?,?,?,?,?)", (jid, title, text, now, now))
@@ -475,18 +482,30 @@ class UserData:
 
     def add_device(self, token: str, label: str = "") -> dict:
         did, now = _id(), time.time()
-        self._q("INSERT INTO devices(id,token_hash,label,created) VALUES(?,?,?,?)",
-                (did, self._token_hash(token), label, now))
-        return {"id": did, "label": label, "created": now}
+        self._q("INSERT INTO devices(id,token_hash,label,created,last_used) VALUES(?,?,?,?,?)",
+                (did, self._token_hash(token), label, now, now))
+        return {"id": did, "label": label, "created": now, "last_used": now}
 
-    def device_for_token(self, token: str | None) -> dict | None:
+    def device_for_token(self, token: str | None, max_idle: float | None = None) -> dict | None:
+        """The paired device with this cookie token. A device unused for longer than `max_idle` seconds is unpaired
+        (audit PS5: a phone lost unnoticed does not stay authorised indefinitely)."""
         if not token:
             return None
-        rows = self._all("SELECT id, label, created FROM devices WHERE token_hash=?", (self._token_hash(token),))
-        return rows[0] if rows else None
+        rows = self._all("SELECT id, label, created, last_used FROM devices WHERE token_hash=?",
+                         (self._token_hash(token),))
+        if not rows:
+            return None
+        d = rows[0]
+        if max_idle is not None and time.time() - float(d.get("last_used") or d.get("created") or 0) > max_idle:
+            self.delete_devices(d["id"])
+            return None
+        return d
+
+    def touch_device(self, did: str) -> None:
+        self._q("UPDATE devices SET last_used=? WHERE id=?", (time.time(), did))
 
     def devices(self) -> list[dict]:
-        return self._all("SELECT id, label, created FROM devices ORDER BY created DESC")
+        return self._all("SELECT id, label, created, last_used FROM devices ORDER BY created DESC")
 
     def delete_devices(self, did: str | None = None) -> int:
         """Unpair one device, or every device."""

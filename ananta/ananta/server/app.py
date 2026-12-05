@@ -1,8 +1,14 @@
 """Ananta local server (FastAPI).
 
-Binds to 127.0.0.1 by default. When started with --lan, other devices (the user's iPhone) may connect, but every
+Binds to 127.0.0.1 by default. On this computer, every /api request must come from the owner (audit PS1): a browser
+signed in through a one-time launch link (`ananta open`, the Ananta app) that sets an HttpOnly, SameSite=Strict
+session cookie, or a command-line tool that sends the secret in `<data folder>/owner-secret` (see owner.py). Another
+login account or process on the same Mac, which cannot read that 0600 file, gets 401.
+
+When started with --lan, other devices (the user's iPhone) may connect, from the Mac's local network only, and every
 non-loopback request must carry a paired device's cookie. A device is paired by opening a one-time link shown on
-the Mac (/pair?token=…), which expires after 15 minutes; every paired device can be unpaired from Settings.
+the Mac (/pair?token=…), which expires after 15 minutes; every paired device can be unpaired from Settings, and a
+device unused for 90 days is unpaired. Repeated failed pairing attempts from one address are refused for a while.
 
 Every request must name this server in its Host header (127.0.0.1 / localhost / [::1] on the port it arrived on,
 plus the LAN names in the HTTPS certificate in LAN mode), which defeats DNS rebinding; state-changing requests that
@@ -14,6 +20,7 @@ starts from Settings.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
 import secrets
@@ -28,20 +35,23 @@ from fastapi.responses import (FileResponse, HTMLResponse, JSONResponse, Redirec
                                StreamingResponse)
 from fastapi.staticfiles import StaticFiles
 
+from .. import owner as OWN
 from ..catalog import Catalog
 from ..config import (EXTERNAL_SETTINGS, LLM_PROVIDERS, VERSION, Settings, chip, external_destination,
-                      external_disclosure, is_loopback_url, normalize_host_url, ram_gb, recommended_llm, url_host)
+                      external_disclosure, http_allowed, is_loopback_url, normalize_host_url, ram_gb,
+                      recommended_llm, url_host)
 from ..guide import memory as M
 from ..guide.knowledge import Knowledge
 from ..guide.pipeline import Guide, GuideOptions
 from ..guide.safety import resources_for, screen, screen_turns
 from . import understanding as U
 from ..library import connect
-from ..llm.client import LLM, LLMConfig
+from ..llm.client import (LLM, ExternalNotAllowed, LLMConfig, LLMError, is_cloud_model_name,
+                          ollama_remote_info)
 from ..paths import REPO_ROOT, ananta_home, library_db_path
 from ..search.core import Library, Retriever
 from ..search.embed import EmbedConfig, Embedder, VectorIndex
-from ..userdata import UserData, merge_dicts, neutral_title
+from ..userdata import MACHINE_SETTINGS, UserData, merge_dicts, neutral_title
 
 WEB = REPO_ROOT / "web"
 STUDY_PATHS = REPO_ROOT / "knowledge" / "study_paths.json"
@@ -56,11 +66,27 @@ PAST_CONVERSATION_MIN_SCORE = 0.12   # word-overlap similarity (TF-IDF cosine) f
 PAIR_TTL = 15 * 60                   # a pairing link works once, within 15 minutes
 TURN_STALE = 30 * 60                 # a turn lock older than this is abandoned (only if a release was missed)
 DEVICE_COOKIE = "ananta_token"
-DEVICE_COOKIE_AGE = 3600 * 24 * 365
+DEVICE_COOKIE_AGE = 3600 * 24 * 90   # a paired device stays paired while it is used at least every 90 days (PS5)
+DEVICE_RENEW = 3600 * 24             # its cookie (and "last used") is renewed at most once a day
+FAIL_WINDOW = 15 * 60                # failed pairing / device-cookie attempts from one address within this …
+FAIL_LIMIT = 10                      # … beyond this many are refused (429) until the window passes
+CONFIRM_TTL = 10 * 60                # a consent confirmation from the disclosure screen works once, for 10 minutes
+CA_WINDOW = 15 * 60                  # the certificate listener answers for 15 minutes after the Mac shows its code
+MAX_JSON_BODY = 2 * 1024 * 1024      # request bodies (PS7); a message is at most 100,000 characters
+MAX_AUDIO_BODY = 61 * 1024 * 1024    # /api/stt: 60 MB of audio plus the form around it
+MAX_PRIVATE = 50                     # private (memory-only) conversations kept at once …
+PRIVATE_IDLE = 12 * 3600             # … each forgotten after 12 hours without a message
+MIN_CTX, MAX_CTX = 2048, 131072
 SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
 LOOPBACK_NAMES = ("127.0.0.1", "localhost", "::1")
-# Settings that may only be changed on this computer: where conversations are sent, and network exposure.
-LOOPBACK_ONLY_SETTINGS = tuple(EXTERNAL_SETTINGS) + ("lan_enabled",)
+# Settings that may only be changed on this computer: where conversations are sent, network exposure, and the
+# settings that describe this machine (local model, context size, embedding and speech backends: PS3/PS4).
+LOOPBACK_ONLY_SETTINGS = tuple(dict.fromkeys(tuple(EXTERNAL_SETTINGS) + tuple(MACHINE_SETTINGS) + ("lan_enabled",)))
+# /api paths that answer without the owner's sign-in (liveness only: no data)
+PUBLIC_API = ("/api/health",)
+OWNER_LOGIN = ("Open Ananta from its icon in Applications (or run `ananta open` in Terminal): on this Mac, Ananta "
+               "only answers a browser signed in by its own app, so other accounts and programs cannot read your "
+               "conversations.")
 
 
 def _inline_script_hashes(html_path: Path) -> str:
@@ -86,6 +112,12 @@ CSP = ("default-src 'self'; script-src 'self' " + _inline_script_hashes(WEB / "i
        "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; "
        "font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; "
        "worker-src 'self'; manifest-src 'self'")
+_LAUNCH_FAILED = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Ananta — open it from its app</title>
+<body style="font:17px -apple-system,sans-serif;max-width:34em;margin:2em auto;padding:0 1em;line-height:1.5">
+<h2 style="font-weight:500">This link has expired or was already used</h2>
+<p>Open Ananta from its icon in <b>Applications</b> (or Spotlight: “Ananta”). In Terminal you can also run
+<code>ananta open</code>. Each opening link works once, within two minutes.</p></body>"""
 NO_CONSENT = ("External model not enabled: nothing is sent off this computer until you accept the disclosure "
               "in Settings › External model, on the Mac itself.")
 
@@ -105,11 +137,99 @@ class State:
         self.lib_mtime = 0.0
         self._pair: dict | None = None
         self._turns: dict[str, float] = {}      # conversation id → when its current turn started
+        self._secret = OWN.load_secret(create=True)
+        self._secret_stamp = self._stamp()
+        self._launch_used: dict[str, float] = {}           # nonce → expiry (each launch link works once)
+        self._confirm: dict[str, dict] = {}                 # consent confirmations from the disclosure screen
+        self._fails: dict[str, list[float]] = {}            # address → times of failed pairing/cookie attempts
+        self.failed_attempts = 0                            # since start, shown on the Mac (PS5)
+        self.last_failed: float | None = None
+        self.ca_window = {"until": 0.0}                     # the certificate listener answers until then
         try:      # the old reusable pairing token: no longer accepted, so do not leave it lying around
             (ananta_home() / "pairing-token").unlink(missing_ok=True)
         except OSError:
             pass
         self.load_library()
+
+    # -------------------------------------------------------------- the owner's sign-in (PS1)
+    @staticmethod
+    def _stamp():
+        try:
+            st_ = OWN.secret_path().stat()
+            return (st_.st_mtime_ns, st_.st_ino)
+        except OSError:
+            return None
+
+    def owner_secret(self) -> str:
+        """The current owner secret (re-read when the file changes: deleting it signs every browser out)."""
+        stamp = self._stamp()
+        if stamp != self._secret_stamp:
+            self._secret = OWN.load_secret(create=True)
+            self._secret_stamp = self._stamp()
+        return self._secret
+
+    def use_launch_token(self, token: str) -> bool:
+        ok = OWN.check_token(token, "launch", self.owner_secret())
+        if not ok:
+            return False
+        exp, nonce = ok
+        with self.lock:
+            now = time.time()
+            self._launch_used = {n: e for n, e in self._launch_used.items() if e > now}
+            if nonce in self._launch_used:
+                return False
+            self._launch_used[nonce] = exp
+        return True
+
+    def new_confirmation(self, disc: dict) -> str:
+        tok = secrets.token_urlsafe(18)
+        with self.lock:
+            now = time.time()
+            self._confirm = {k: v for k, v in self._confirm.items() if v["expires"] > now}
+            self._confirm[tok] = {"provider": disc["provider"], "host": disc["host"], "digest": disc["digest"],
+                                  "expires": now + CONFIRM_TTL}
+        return tok
+
+    def use_confirmation(self, tok, disc: dict) -> bool:
+        with self.lock:
+            c = self._confirm.pop(str(tok or ""), None)
+        return bool(c and c["expires"] > time.time() and c["provider"] == disc["provider"]
+                    and c["host"] == disc["host"] and c["digest"] == disc["digest"])
+
+    # -------------------------------------------------------------- failed pairing attempts (PS5)
+    def blocked(self, ip: str) -> bool:
+        with self.lock:
+            now = time.time()
+            recent = [t for t in self._fails.get(ip, []) if now - t < FAIL_WINDOW]
+            if recent:
+                self._fails[ip] = recent
+            else:
+                self._fails.pop(ip, None)
+            return len(recent) >= FAIL_LIMIT
+
+    def record_failure(self, ip: str) -> None:
+        with self.lock:
+            now = time.time()
+            self._fails.setdefault(ip, []).append(now)
+            if len(self._fails) > 1000:          # bounded: drop the oldest addresses
+                for k in sorted(self._fails, key=lambda k: self._fails[k][-1])[:500]:
+                    self._fails.pop(k, None)
+            self.failed_attempts += 1
+            self.last_failed = now
+
+    # -------------------------------------------------------------- private sessions (memory only, PS7: bounded)
+    def new_private(self) -> dict:
+        with self.lock:
+            now = time.time()
+            for k in [k for k, v in self.private.items() if now - v.get("touched", v["created"]) > PRIVATE_IDLE]:
+                self.private.pop(k, None)
+            while len(self.private) >= MAX_PRIVATE:
+                oldest = min(self.private, key=lambda k: self.private[k].get("touched", self.private[k]["created"]))
+                self.private.pop(oldest, None)
+            cid = "p_" + secrets.token_hex(8)
+            self.private[cid] = {"id": cid, "title": "Private conversation", "private": True, "messages": [],
+                                 "case_file": None, "created": now, "touched": now}
+            return self.private[cid]
 
     # -------------------------------------------------------------- one turn at a time per conversation (D16)
     def begin_turn(self, cid: str) -> bool:
@@ -195,13 +315,21 @@ class State:
         if s.destination() is not None and not s.consent_valid():
             raise HTTPException(400, NO_CONSENT)
         consented = s.destination() is not None and s.consent_valid()
-        if s.llm_provider == "anthropic":
-            if not s.external_api_key:
-                raise HTTPException(400, "External model not enabled (an API key is required).")
-            return LLM(LLMConfig(provider="anthropic", model=self.external_model(), api_key=s.external_api_key,
-                                 external_consented=consented))
-        return LLM(LLMConfig(provider=s.llm_provider, model=s.effective_model(), host=s.llm_host,
-                             num_ctx=s.llm_num_ctx, external_consented=consented))
+        if consented and s.llm_provider != "anthropic" and not http_allowed(s.llm_host):
+            raise HTTPException(400, "The external model server uses plain http over the internet; nothing is sent "
+                                     "unencrypted. Use an https address (Settings › External model).")
+        try:
+            if s.llm_provider == "anthropic":
+                if not s.external_api_key:
+                    raise HTTPException(400, "External model not enabled (an API key is required).")
+                return LLM(LLMConfig(provider="anthropic", model=self.external_model(), api_key=s.external_api_key,
+                                     external_consented=consented))
+            # an Ollama cloud model (by name here; by asking Ollama before the first request) is refused unless the
+            # person consented to this destination (PS3)
+            return LLM(LLMConfig(provider=s.llm_provider, model=s.effective_model(), host=s.llm_host,
+                                 num_ctx=s.llm_num_ctx, external_consented=consented))
+        except ExternalNotAllowed as ex:
+            raise HTTPException(400, str(ex)) from None
 
     def guide(self) -> Guide:
         self.load_library()
@@ -223,8 +351,66 @@ class State:
 
 
 def _loopback(request: Request) -> bool:
-    """A request made on this computer itself ("testclient" is Starlette's TestClient, as in the guard)."""
+    """A request made on this computer itself ("testclient" is Starlette's TestClient, as in the guard). Being on
+    this computer is not enough to be the owner: see `_owner_auth` in create_app."""
     return bool(request.client) and request.client.host in ("127.0.0.1", "::1", "testclient")
+
+
+def _owner(request: Request) -> str | None:
+    """How the owner was recognised for this request: "cookie" (a signed-in browser), "bearer" (a command-line tool
+    with the secret file), "in-process" (Starlette's TestClient: code already running inside this process; a socket
+    never has the client address "testclient", and the server runs with proxy headers off so that it cannot be
+    forged with X-Forwarded-For), or None."""
+    return getattr(request.state, "owner", None)
+
+
+class BodyLimit:
+    """Refuse request bodies over a size limit before anything parses them (audit PS7): 2 MB for JSON, 61 MB for
+    audio uploads. Pure ASGI, so a body sent without Content-Length is counted too."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] in SAFE_METHODS:
+            return await self.app(scope, receive, send)
+        limit = MAX_AUDIO_BODY if scope.get("path") == "/api/stt" else MAX_JSON_BODY
+        declared = dict(scope.get("headers") or []).get(b"content-length")
+        try:
+            if declared is not None and int(declared) > limit:
+                return await self._too_large(send, limit)
+        except ValueError:
+            return await self._too_large(send, limit)
+        chunks, total = [], 0
+        while True:
+            msg = await receive()
+            if msg["type"] == "http.disconnect":
+                return
+            body = msg.get("body", b"")
+            total += len(body)
+            if total > limit:
+                return await self._too_large(send, limit)
+            chunks.append(body)
+            if not msg.get("more_body"):
+                break
+        data = b"".join(chunks)
+        sent = False
+
+        async def replay():
+            nonlocal sent
+            if not sent:
+                sent = True
+                return {"type": "http.request", "body": data, "more_body": False}
+            return await receive()
+        return await self.app(scope, replay, send)
+
+    @staticmethod
+    async def _too_large(send, limit):
+        body = json.dumps({"detail": f"Request too large (the limit is {limit // (1024 * 1024)} MB)."}).encode()
+        await send({"type": "http.response.start", "status": 413,
+                    "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode()),
+                                (b"cache-control", b"no-store"), (b"connection", b"close")]})
+        await send({"type": "http.response.body", "body": body})
 
 
 def _in_process_test(request: Request) -> bool:
@@ -418,11 +604,41 @@ def _expand_original(L: Library, card: dict) -> dict:
 
 
 def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
-    app = FastAPI(title="Ananta", version=VERSION, docs_url=None, redoc_url=None)
+    app = FastAPI(title="Ananta", version=VERSION, docs_url=None, redoc_url=None, openapi_url=None)
     st = State()
     app.state.ananta = st
     allowed_hosts = set(LOOPBACK_NAMES) | (_lan_hosts(lan_info) if lan else set())
     app.state.allowed_hosts = allowed_hosts
+    # The networks iPhone access is open to (PS2): the subnets of the Mac's Wi-Fi/Ethernet interfaces, plus
+    # Tailscale's range when that option is on (cli.lan_plan). A list, so that the server can update it in place
+    # when the Mac changes network. None (tests, an older caller) means no peer check beyond the bound addresses.
+    nets = (lan_info or {}).get("nets")
+    app.state.lan_nets = [ipaddress.ip_network(n, strict=False) for n in nets] if nets is not None else None
+    app.add_middleware(BodyLimit)
+
+    def _peer_ok(ip: str) -> bool:
+        if app.state.lan_nets is None:
+            return True
+        try:
+            a = ipaddress.ip_address(ip)
+        except ValueError:
+            return False
+        return any(a.version == n.version and a in n for n in app.state.lan_nets)
+
+    def _owner_auth(request: Request) -> tuple[str | None, int | None]:
+        if request.client and request.client.host == "testclient":
+            return "in-process", None
+        secret = st.owner_secret()
+        if OWN.check_bearer(request.headers.get("authorization"), secret):
+            return "bearer", None
+        ok = OWN.check_token(request.cookies.get(OWN.COOKIE), "session", secret)
+        if ok:
+            return "cookie", ok[0]
+        return None, None
+
+    def _set_session(resp: Response) -> None:
+        resp.set_cookie(OWN.COOKIE, OWN.make_token("session", OWN.SESSION_TTL, st.owner_secret()),
+                        max_age=OWN.SESSION_TTL, httponly=True, samesite="strict", path="/")
 
     def _host_ok(request: Request) -> tuple[str, int] | None:
         """(host, port) named by the Host header if it names this server on the port the request arrived on."""
@@ -464,15 +680,45 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                                           "Mac (or its paired https address)."}, status_code=421)
         if request.method not in SAFE_METHODS and not _origin_ok(request, hp):
             return JSONResponse({"error": "Cross-site request refused."}, status_code=403)
-        if not _loopback(request):
+        path = request.url.path
+        renew_session = renew_device = None
+        request.state.owner = None
+        if _loopback(request):
+            # PS1: on this computer, the owner's browser (session cookie) or a tool with the secret file; the app
+            # shell (HTML, scripts, icons) holds no personal data and loads, so it can say how to sign in
+            who, exp = _owner_auth(request)
+            request.state.owner = who
+            if who is None and path.startswith("/api/") and path not in PUBLIC_API:
+                return JSONResponse({"error": OWNER_LOGIN, "code": "owner_login"}, status_code=401)
+            if who == "cookie" and exp - time.time() < OWN.SESSION_RENEW:
+                renew_session = True
+        else:
             if not lan:
                 return JSONResponse({"error": "forbidden"}, status_code=403)
-            if request.url.path == "/pair":
-                pass
-            elif not st.user.device_for_token(request.cookies.get(DEVICE_COOKIE)):
-                return JSONResponse({"error": "This device is not paired. Open the pairing link shown on your Mac."},
-                                    status_code=401)
+            ip = request.client.host if request.client else ""
+            if not _peer_ok(ip):
+                return JSONResponse({"error": "Ananta only answers devices on this Mac's local network."},
+                                    status_code=403)
+            if st.blocked(ip):
+                return JSONResponse({"error": "Too many failed attempts from this device. Wait 15 minutes, then "
+                                              "open a new pairing link from your Mac."}, status_code=429)
+            if path != "/pair":
+                tok = request.cookies.get(DEVICE_COOKIE)
+                dev = st.user.device_for_token(tok, max_idle=DEVICE_COOKIE_AGE)
+                if not dev:
+                    if tok:                      # a cookie that matches no device: a guess, or an unpaired phone
+                        st.record_failure(ip)
+                    return JSONResponse({"error": "This device is not paired. Open the pairing link shown on your "
+                                                  "Mac."}, status_code=401)
+                if time.time() - float(dev.get("last_used") or dev.get("created") or 0) > DEVICE_RENEW:
+                    st.user.touch_device(dev["id"])
+                    renew_device = tok
         resp = await call_next(request)
+        if renew_session:
+            _set_session(resp)
+        if renew_device:
+            resp.set_cookie(DEVICE_COOKIE, renew_device, httponly=True, samesite="strict", max_age=DEVICE_COOKIE_AGE,
+                            secure=request.url.scheme == "https")
         resp.headers["Cache-Control"] = "no-store" if request.url.path.startswith("/api") else resp.headers.get(
             "Cache-Control", "no-cache")
         resp.headers["X-Content-Type-Options"] = "nosniff"
@@ -490,12 +736,32 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         if not _loopback(request):
             raise HTTPException(403, "Only from this computer")
 
+    @app.get("/api/health")
+    def health():
+        """Liveness only (the installer and scripts wait for it); no data, so no sign-in needed."""
+        return {"ok": True, "version": VERSION}
+
+    @app.get("/open")
+    def open_launch(request: Request, t: str = ""):
+        """The one-time launch link from `ananta open` / the Ananta app: swap it for the owner's session cookie."""
+        if not _loopback(request):
+            raise HTTPException(404)
+        r = RedirectResponse("/", status_code=303)
+        if st.use_launch_token(t):
+            _set_session(r)
+            return r
+        if _owner(request) in ("cookie", "in-process"):
+            return r                               # already signed in (a reload of a used link)
+        return HTMLResponse(_LAUNCH_FAILED, status_code=401)
+
     @app.get("/pair")
     def pair(request: Request, token: str = ""):
         """Pair a device with a one-time link (15 minutes). The device gets its own cookie, which can be revoked."""
         if _loopback(request):
             return RedirectResponse("/", status_code=303)     # this computer needs no pairing; keep the link valid
         if not st.consume_pair_token(token):
+            if request.client:
+                st.record_failure(request.client.host)
             return HTMLResponse(_PAIR_FAILED, status_code=401)
         device_token = secrets.token_urlsafe(32)
         st.user.add_device(device_token, _device_label(request.headers.get("user-agent", "")))
@@ -566,6 +832,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                 "pair_url_path": pi["pair_url_path"] if pi else None,
                 "pair_expires": pi["expires"] if pi else None,
                 "paired_devices": len(st.user.devices()) if _loopback(request) else None,
+                "failed_pairing_attempts": st.failed_attempts if (lan and _loopback(request)) else None,
+                "on_this_mac": _loopback(request),
                 "lan_urls": lan_urls,
                 "catalog": st.catalog.summary()}
 
@@ -596,6 +864,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         """QR code of the certificate download page (step 1 on the iPhone). Only shown on this computer itself."""
         if not (lan and lan_info and lan_info.get("ca_url")) or not _loopback(request):
             raise HTTPException(404)
+        # the certificate listener answers only while this code is being shown on the Mac, and 15 minutes after
+        st.ca_window["until"] = time.time() + CA_WINDOW
         return _qr_svg(lan_info["ca_url"])
 
     @app.get("/api/settings")
@@ -603,12 +873,17 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         return st.public_settings()
 
     @app.get("/api/external/disclosure")
-    def get_disclosure(provider: str = "anthropic", host: str = ""):
+    def get_disclosure(request: Request, provider: str = "anthropic", host: str = ""):
         """What the person must read and accept before conversations may leave this computer. Its `digest` is sent
-        back with `external_consent: true` and stored with the consent."""
+        back with `external_consent: true` and stored with the consent. Shown in the signed-in browser on the Mac,
+        it also carries a one-time `confirmation` (10 minutes) that must come back with the consent (PS1): the
+        digest alone, which anyone can compute, is not enough."""
         if provider not in LLM_PROVIDERS:
             raise HTTPException(400, "unknown provider")
-        return external_disclosure(provider, host or st.settings.llm_host)
+        d = external_disclosure(provider, host or st.settings.llm_host)
+        if _owner(request) in ("cookie", "in-process"):
+            d["confirmation"] = st.new_confirmation(d)
+        return d
 
     def _external_rules(request: Request, clean: dict, values: dict) -> None:
         """Where conversations go: only changed from this computer, and never to anything but the local Ollama
@@ -629,6 +904,9 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                 ok = False
             if not ok:
                 raise HTTPException(400, "llm_host must be an http(s) address")
+            if not http_allowed(h):
+                raise HTTPException(400, "A model server on the internet must use https: with plain http the "
+                                         "conversation would cross the network unencrypted.")
             clean["llm_host"] = h
         if "external_consent" in clean:
             clean["external_consent"] = bool(clean["external_consent"])
@@ -640,6 +918,12 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             if values.get("external_disclosure") != disc["digest"]:
                 raise HTTPException(400, "Consent must be given on the disclosure screen (Settings › External model, "
                                          "on the Mac). Reload Settings and try again.")
+            # a fresh confirmation from the signed-in Settings page on the Mac (PS1), not just the digest
+            if _owner(request) not in ("cookie", "in-process"):
+                raise HTTPException(403, "Consent can only be given in Ananta's Settings, in the browser on the Mac.")
+            if not st.use_confirmation(values.get("external_confirmation"), disc):
+                raise HTTPException(400, "This consent was not confirmed on the disclosure screen just now (Settings "
+                                         "› External model, on the Mac). Reload Settings and try again.")
             clean["external_consent_record"] = {
                 "provider": disc["provider"], "host": disc["host"], "digest": disc["digest"],
                 "version": disc["version"], "accepted_at": time.time(), "disclosure": disc["items"]}
@@ -671,12 +955,31 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         if "external_model" in clean:
             clean["external_model"] = str(clean["external_model"] or "").strip()
         lm = clean.get("llm_model")
-        if isinstance(lm, str) and re.search(r"(?i)(?:^|[-:])cloud(?:$|[-:])", lm.strip()):
+        if isinstance(lm, str) and is_cloud_model_name(lm):
             # Ollama "*-cloud" tags run on ollama.com, so the conversation would leave this Mac without the
-            # external-model disclosure and consent (final review F23)
+            # external-model disclosure and consent (final review F23). Also enforced where the model is used (PS3).
             raise HTTPException(400, "Cloud-hosted Ollama models are not allowed as the local model. Use the "
                                      "external model setting, which asks for consent, instead.")
+        if "llm_num_ctx" in clean:
+            try:
+                n = int(clean["llm_num_ctx"])
+            except (TypeError, ValueError):
+                n = 0
+            if not MIN_CTX <= n <= MAX_CTX:
+                raise HTTPException(400, f"llm_num_ctx must be a whole number from {MIN_CTX} to {MAX_CTX}.")
+            clean["llm_num_ctx"] = n
         _external_rules(request, clean, values)
+        if isinstance(lm, str) and lm.strip() and lm != st.settings.llm_model and st.settings.llm_provider == "ollama" \
+                and is_loopback_url(st.settings.llm_host):
+            # an alias of a cloud model has no "cloud" in its name: ask Ollama (if it is not running, the check is
+            # made again before the first request, which then fails closed)
+            try:
+                info = ollama_remote_info(st.settings.llm_host, lm.strip(), timeout=3)
+            except LLMError:
+                info = {"remote": False}
+            if info["remote"]:
+                raise HTTPException(400, f"{lm.strip()} runs on {info.get('remote_host') or 'ollama.com'}, not on this "
+                                         "Mac. Choose a local model.")
         extra = values.get("extra")
         if extra is not None:
             if not isinstance(extra, dict):
@@ -708,9 +1011,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     @app.post("/api/conversations")
     def new_conversation(body: dict = Body(default={})):
         if body.get("private"):
-            cid = "p_" + secrets.token_hex(8)
-            st.private[cid] = {"id": cid, "title": "Private conversation", "private": True, "messages": [],
-                               "case_file": None, "created": time.time()}
+            cid = st.new_private()["id"]
             return {"id": cid, "private": True, "title": "Private conversation"}
         return st.user.create_conversation()
 
@@ -788,6 +1089,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                                      f"is {MAX_MESSAGE_CHARS:,}). Please send it in parts.")
         conv = _conv(cid)
         private = conv.get("private", False)
+        if private:
+            conv["touched"] = time.time()
         first = not conv["messages"]
         # alternating turns: a message whose reply never arrived (the connection dropped) is joined with this one
         history = M.assemble_history(conv["messages"], content)
@@ -1035,16 +1338,22 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         return st.user.add_memory(text, kind, body.get("source_conversation"))
 
     @app.get("/api/memory/export")
-    def export_memory():
-        """Everything Ananta remembers across conversations, as a JSON file for the person to keep."""
+    def export_memory(request: Request):
+        """Everything Ananta remembers across conversations, as a JSON file for the person to keep. Only on the Mac
+        (PS4): a paired phone reads memory item by item, but cannot take all of it away at once."""
+        if not _loopback(request):
+            raise HTTPException(403, "Exporting memory is available on the Mac itself (Settings › Memory).")
         data = {"exported_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "memory_enabled": st.settings.memory_enabled,
                 "items": st.user.memory(), "conversation_summaries": st.user.conversation_summaries()}
         return JSONResponse(data, headers={"Content-Disposition": 'attachment; filename="ananta-memory.json"',
                                            "Cache-Control": "no-store"})
 
     @app.delete("/api/memory")
-    def forget_all_memory(summaries: bool = True):
-        """Forget every remembered item (and, unless summaries=false, every conversation summary)."""
+    def forget_all_memory(request: Request, summaries: bool = True):
+        """Forget every remembered item (and, unless summaries=false, every conversation summary). Only on the Mac
+        (PS4); a paired phone can delete items one at a time."""
+        if not _loopback(request):
+            raise HTTPException(403, "Forgetting everything at once is only possible on the Mac itself.")
         n = st.user.delete_memory(None)
         m = st.user.forget_conversation_summary(None) if summaries else 0
         return {"ok": True, "removed": n, "summaries_removed": m}
@@ -1135,8 +1444,9 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         ed = L.edition(edition_id)
         if not ed:
             raise HTTPException(404)
+        # clamped both ways: SQLite reads LIMIT -1 as "no limit" (PS7)
         rows = L.db.execute("SELECT * FROM passages WHERE edition_id=? AND seq>=? ORDER BY seq LIMIT ?",
-                            (edition_id, start, min(limit, 300))).fetchall()
+                            (edition_id, max(0, start), max(1, min(limit, 300)))).fetchall()
         return {"edition": {k: v for k, v in ed.items() if k != "json"}, "passages": [L._row(r) for r in rows]}
 
     @app.get("/api/library/passage/{pid:path}")
@@ -1164,7 +1474,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     def search(q: str, work: str | None = None, lang: str | None = None, mode: str = "text", k: int = 30):
         L = lib()
         if mode == "meaning" and st.retriever:
-            hits = st.retriever.search(q, k=min(k, 30), per_work=6, per_edition=4)
+            hits = st.retriever.search(q, k=max(1, min(k, 30)), per_work=6, per_edition=4)
             out = []
             for h in hits:
                 if work and h.work_id != work:
@@ -1177,7 +1487,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                     p["edition_kind"] = ed.get("kind")
                     out.append(p)
             return {"mode": "meaning", "dense": st.retriever.dense_ready, "results": out}
-        res = L.search_passages(q, k=min(k, 100), work_id=work, lang=lang)
+        res = L.search_passages(q[:500], k=max(1, min(k, 100)), work_id=work, lang=lang)
         for p in res:
             p["edition_title"] = (L.edition(p["edition_id"]) or {}).get("title")
         refs = [{"text": r["text"], "work_id": r["work_id"], "ref": r["ref"], "exists": r["exists"],
@@ -1191,7 +1501,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
 
     @app.get("/api/catalog/works")
     def catalog_works(q: str = "", category: str = "", status: str = "", limit: int = 200, offset: int = 0):
-        return st.catalog.query(q=q, category=category, status=status, limit=limit, offset=offset)
+        return st.catalog.query(q=q, category=category, status=status, limit=max(1, min(limit, 1000)),
+                                offset=max(0, offset))
 
     # ------------------------------------------------------------------ study
     @app.get("/api/bookmarks")
@@ -1248,8 +1559,10 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         return out
 
     @app.delete("/api/history")
-    def clear_history():
-        """Forget the whole reading history."""
+    def clear_history(request: Request):
+        """Forget the whole reading history. Only on the Mac (PS4); a phone can forget passages one at a time."""
+        if not _loopback(request):
+            raise HTTPException(403, "Clearing the whole reading history is only possible on the Mac itself.")
         return {"ok": True, "removed": st.user.delete_history()}
 
     @app.delete("/api/history/{pid:path}")

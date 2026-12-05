@@ -87,6 +87,46 @@ def is_loopback_url(url: str) -> bool:
     return parts.scheme in ("http", "https") and is_loopback_host(parts.hostname or "")
 
 
+_PRIVATE_NAME_SUFFIXES = (".local", ".lan", ".home.arpa", ".internal", ".ts.net")
+PRIVATE_NETS = tuple(ipaddress.ip_network(n) for n in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "169.254.0.0/16", "fc00::/7", "fe80::/10"))
+
+
+def is_private_host(host: str) -> bool:
+    """A host on a private network: an RFC 1918 / Tailscale (100.64.0.0/10) / link-local / unique-local address,
+    a .local/.lan/.home.arpa/.internal/.ts.net name, or a single-label name ("nas"). Loopback counts too."""
+    h = str(host or "").strip().strip("[]").rstrip(".").lower()
+    if not h:
+        return False
+    if is_loopback_host(h):
+        return True
+    try:
+        a = ipaddress.ip_address(h)
+    except ValueError:
+        return "." not in h or h.endswith(_PRIVATE_NAME_SUFFIXES)
+    return any(a.version == n.version and a in n for n in PRIVATE_NETS)
+
+
+def unencrypted_remote(url: str) -> bool:
+    """Plain http to another computer: what is sent crosses the network readable by anyone on the way."""
+    try:
+        parts = urlsplit(str(url or "").strip())
+    except ValueError:
+        return False
+    return parts.scheme == "http" and not is_loopback_host(parts.hostname or "")
+
+
+def http_allowed(url: str) -> bool:
+    """An external model server must use https unless it is on this computer or on a private network (PS9)."""
+    try:
+        parts = urlsplit(str(url or "").strip())
+    except ValueError:
+        return False
+    if parts.scheme == "https":
+        return True
+    return parts.scheme == "http" and is_private_host(parts.hostname or "")
+
+
 def normalize_host_url(url: str) -> str:
     """scheme://host[:port] of an LLM server URL (lower case, no path or trailing slash)."""
     p = urlsplit(str(url or "").strip())
@@ -126,6 +166,9 @@ def external_disclosure(provider: str = "anthropic", host: str = "") -> dict:
                  "tradition if set, and your remembered items if memory is on."},
         {"title": "To whom.", "text": to_whom},
     ]
+    if dest["provider"] != "anthropic" and unencrypted_remote(dest["host"]):
+        items.append({"title": "Not encrypted.", "text": "This address uses plain http: what is sent crosses the "
+                                                          "network unencrypted, readable by anyone on the way."})
     if dest["provider"] == "anthropic":
         items.append({"title": "Cost.", "text": "Anthropic bills your account for every reply; “Deeper reflection” "
                                                 "uses several requests per reply."})
