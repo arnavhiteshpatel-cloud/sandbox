@@ -1,5 +1,10 @@
+import gzip
+import http.client
+import io
 import json
+import socket
 import sqlite3
+import ssl
 import sys
 from pathlib import Path
 
@@ -25,6 +30,11 @@ def mp(name="Card", sid="s1", price=300, finish="NF", lang="EN", cond="NM", qty=
 C = core.Costs()
 
 
+def fo(*a, **k):
+    """find_opportunities without the watch list (most tests only need opportunities and stats)."""
+    return core.find_opportunities(*a, **k)[:2]
+
+
 def expect_net(buy, ask, foil=False):
     ex = 0.75 if foil else 0.80
     return buy * (0.8 + 0.2 * ex) - (ask * (1 + 0.07 + 0.042) + 0.68 + 0.20)
@@ -37,54 +47,54 @@ def test_net_formula():
 
 
 def test_basic_qualifies_and_rejects():
-    opps, st = core.find_opportunities([ck(buy="6.00")], [mp(price=300)])
+    opps, st = fo([ck(buy="6.00")], [mp(price=300)])
     assert len(opps) == 1 and opps[0].net == pytest.approx(expect_net(6, 3), abs=0.01)
-    opps, _ = core.find_opportunities([ck(buy="3.70")], [mp(price=300)])        # margin too thin
+    opps, _ = fo([ck(buy="3.70")], [mp(price=300)])        # margin too thin
     assert opps == []
-    opps, _ = core.find_opportunities([ck(qty=0)], [mp(price=300)])  # CK not buying
+    opps, _ = fo([ck(qty=0)], [mp(price=300)])  # CK not buying
     assert opps == []
-    opps, _ = core.find_opportunities([ck(buy="150")], [mp(price=300)])         # above max_ck_buy
+    opps, _ = fo([ck(buy="150")], [mp(price=300)])         # above max_ck_buy
     assert opps == []
-    opps, st = core.find_opportunities([ck()], [mp(cond="LP", price=100)])      # only a non-NM copy listed
+    opps, st = fo([ck()], [mp(cond="LP", price=100)])      # only a non-NM copy listed
     assert opps == [] and st["matched"] == 1 and st["no_nm_ask"] == 1
 
 
 def test_language_must_match():
     # a cheap Italian NM copy must not be compared with CK's English printing
-    opps, st = core.find_opportunities([ck()], [mp(lang="IT", price=100)])
+    opps, st = fo([ck()], [mp(lang="IT", price=100)])
     assert opps == [] and st["no_nm_ask"] == 1
-    opps, _ = core.find_opportunities([ck()], [mp(lang="IT", price=100), mp(lang="EN", price=300)])
+    opps, _ = fo([ck()], [mp(lang="IT", price=100), mp(lang="EN", price=300)])
     assert len(opps) == 1 and opps[0].ask_nm == 3.0 and opps[0].language == "EN"
     # CK JPN printing uses the Japanese ask only
     jp = ck(edition="Strixhaven Mystical Archive", variation="JPN")
-    opps, _ = core.find_opportunities([jp], [mp(lang="EN", price=100)])
+    opps, _ = fo([jp], [mp(lang="EN", price=100)])
     assert opps == []
-    opps, _ = core.find_opportunities([jp], [mp(lang="JA", price=300)])
+    opps, _ = fo([jp], [mp(lang="JA", price=300)])
     assert len(opps) == 1 and opps[0].language == "JA" and opps[0].key.endswith("|JA")
     # Chinese can't be told apart (simplified vs traditional): skipped as ambiguous
-    opps, st = core.find_opportunities([ck(variation="Chinese")], [mp(lang="CS", price=100)])
+    opps, st = fo([ck(variation="Chinese")], [mp(lang="CS", price=100)])
     assert opps == [] and st["ambiguous"] == 1
     assert core.ck_language({"edition": "Kaldheim Variants", "variation": "Phyrexian"}) == "PH"
 
 
 def test_finish_matching_and_ambiguity():
     # foil uses the NM foil ask; no foil listing -> skipped
-    opps, st = core.find_opportunities([ck(foil="true")], [mp(finish="NF", price=100)])
+    opps, st = fo([ck(foil="true")], [mp(finish="NF", price=100)])
     assert opps == [] and st["no_nm_ask"] == 1
-    opps, _ = core.find_opportunities([ck(foil="true")], [mp(finish="NF", price=100), mp(finish="FO", price=300)])
+    opps, _ = fo([ck(foil="true")], [mp(finish="NF", price=100), mp(finish="FO", price=300)])
     assert len(opps) == 1 and opps[0].ask_nm == 3.0 and opps[0].finish == "foil"
     assert opps[0].net == pytest.approx(expect_net(6, 3, foil=True), abs=0.01)
     # raised foil shares a Scryfall id with plain foil: never compare
-    opps, st = core.find_opportunities([ck(foil="true")], [mp(finish="FO", price=100, promos=["raisedfoil"])])
+    opps, st = fo([ck(foil="true")], [mp(finish="FO", price=100, promos=["raisedfoil"])])
     assert opps == [] and st["ambiguous"] == 1
-    opps, st = core.find_opportunities([ck(foil="true", variation="0096 - Raised Foil")], [mp(finish="FO", price=100)])
+    opps, st = fo([ck(foil="true", variation="0096 - Raised Foil")], [mp(finish="FO", price=100)])
     assert opps == [] and st["ambiguous"] == 1
     # etched uses the etched ask
-    opps, _ = core.find_opportunities([ck(foil="true", variation="Foil Etched")],
+    opps, _ = fo([ck(foil="true", variation="Foil Etched")],
                                       [mp(finish="FO", price=100), mp(finish="EF", price=300)])
     assert len(opps) == 1 and opps[0].finish == "etched" and opps[0].ask_nm == 3.0
     # name mismatch on a shared id is treated as a mapping error
-    opps, st = core.find_opportunities([ck(name="Other")], [mp(name="Card")])
+    opps, st = fo([ck(name="Other")], [mp(name="Card")])
     assert opps == [] and st["ambiguous"] == 1
 
 
@@ -92,25 +102,68 @@ def test_scryfall_id_claimed_by_two_cards_is_skipped():
     a, b = mp(name="Card", url="https://a"), mp(name="Card", url="https://b")
     vx = core.VariantIndex.build([a, b])
     assert vx.idx[("s1", "NF", "EN")] is None
-    opps, st = core.find_opportunities([ck()], vx)
+    opps, st = fo([ck()], vx)
     assert opps == [] and st["ambiguous"] == 1
 
 
 def test_basket_respects_budget_and_caps():
-    opps, _ = core.find_opportunities(
+    opps, _ = fo(
         [ck(sid="a", buy="6", qty=1), ck(sid="b", buy="12", qty=5, name="B"), ck(sid="c", buy="5.5", qty=9, name="C")],
         [mp(sid="a", price=300), mp(sid="b", price=700, name="B", qty=1), mp(sid="c", price=250, name="C")])
-    lines, tot = core.plan_basket(opps, budget=12.0, copies=2)
-    assert tot["spend_at_ask"] <= 12.0
+    lines, tot = core.plan_basket(opps, budget=12.0, copies=2, costs=C)
+    cash_each = lambda ask: ask * (1 + 0.07 + 0.042) + 0.68
+    # the budget is checked against what checkout really costs, not the bare ask
+    assert tot["cash_out"] <= 12.0 and tot["cash_out"] == pytest.approx(sum(l["qty"] * cash_each(l["ask_nm"]) for l in lines), abs=0.02)
+    assert tot["cash_out"] > tot["spend_at_ask"]
     by = {l["key"].split("|")[0]: l["qty"] for l in lines}
     assert by.get("a", 0) <= 1 and by.get("b", 0) <= 1     # capped by CK qty and by listings available
     assert tot["expected_net"] == pytest.approx(sum(l["qty"] * l["net_each"] for l in lines))
+    one, _ = core.plan_basket(opps, budget=1000.0, costs=C)  # default: one copy of each printing
+    assert all(l["qty"] == 1 for l in one)
+
+
+def test_two_ck_skus_on_one_scryfall_id_are_skipped_and_never_crash(tmp_path):
+    # Card Kingdom gives two different physical cards one Scryfall id (e.g. two World Championship Wastelands)
+    rows = [ck(name="Wasteland", buy="11", edition="Promotional", variation="Randy Buehler"),
+            ck(name="Wasteland", buy="10", edition="Promotional", variation="Ben Rubin")]
+    opps, st = fo(rows, [mp(name="Wasteland", price=600, qty=3)])
+    assert opps == [] and st["ambiguous"] == 2
+    # a SKU that Card Kingdom isn't buying still makes the key ambiguous
+    opps, _ = fo([rows[0], dict(rows[1], qty_buying=0)], [mp(name="Wasteland", price=600)])
+    assert opps == []
+    # The List / Mystery Booster and World Championship editions match only the same set family on Mana Pool
+    lst = ck(edition="Mystery Booster/The List")
+    assert fo([lst], [mp(price=300)])[0] == []
+    assert len(fo([lst], [dict(mp(price=300), set_code="PLST")])[0]) == 1
+    wc = ck(edition="World Championships Seattle 1998")
+    assert fo([wc], [mp(price=300)])[0] == [] and len(fo([wc], [dict(mp(price=300), set_code="wc98")])[0]) == 1
+    # duplicate keys in a scan are stored once instead of crashing the day
+    con = store.connect(tmp_path / "h.sqlite")
+    o = core.Opportunity("k", "n", "e", "", "normal", 5, 1, 3, 1, 1.2, 0.3, "https://x", "https://y")
+    stats = {"ck_rows": 1, "mp_rows": 1, "matched": 1, "ambiguous": 0, "qualifying": 1}
+    store.record_scan(con, "2026-12-05", {}, stats, [o, o], "{}", "{}")
+    assert con.execute("SELECT COUNT(*) FROM sightings").fetchone()[0] == 1
+
+
+def test_language_and_treatment_patterns():
+    assert core.ck_language({"edition": "Khans of Tarkir", "variation": "Yefim Kligerman"}) == "EN"
+    assert core.ck_language({"edition": "Prerelease Cards", "variation": "Prerelease Foil - Non-English"}) is None
+    assert core.ck_language({"edition": "Tales of Middle-earth Commander", "variation": "Elven"}) is None
+    # set names that contain a treatment word are not ambiguous; the treatment in the variation is
+    assert len(fo([ck(edition="Kamigawa: Neon Dynasty")], [mp(price=300)])[0]) == 1
+    assert fo([ck(variation="Neon Ink Yellow")], [mp(price=300)])[0] == []
+
+
+def test_watch_rows_ignore_rule_changes():
+    rules = core.Rules(min_net=2.50)
+    opps, st, watch = core.find_opportunities([ck(buy="6.00")], [mp(price=300)], C, rules, watch_floor=1.50)
+    assert opps == [] and len(watch) == 1 and watch[0].qualifies is False and watch[0].net >= 1.50
 
 
 def test_real_fixture_snapshot():
-    ckd, _ = fetch.load_ck((FIX / "ck_pricelist.json").read_text(), min_rows=1)
-    vx, as_of = fetch.load_mp((FIX / "mp_variants.json").read_text(), min_rows=1)
-    opps, st = core.find_opportunities(ckd, vx)
+    ckd, _ = fetch.load_ck_path(FIX / "ck_pricelist.json", min_rows=1)
+    vx, as_of = fetch.load_mp_path(FIX / "mp_variants.json", min_rows=1)
+    opps, st = fo(ckd, vx)
     assert as_of and st["matched"] > 0 and len(opps) >= 3
     names = {o.name for o in opps}
     assert "Nissa, Who Shakes the World" not in names          # the known raised-foil artefact is excluded
@@ -174,28 +227,77 @@ def test_fetch_shape_check():
     assert vx.rows == 1200 and len(vx.idx) == 1200
 
 
-class _Resp:
-    def __init__(self, body):
-        self.body, self.headers = body, {}
+class _Resp(io.BytesIO):
+    def __init__(self, body, fail=None):
+        super().__init__(body)
+        self.headers, self.fail = {}, fail
 
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
-
-    def read(self):
-        return self.body
+    def read(self, *a):
+        if self.fail:
+            raise self.fail
+        return super().read(*a)
 
 
-def test_fetch_all_with_stub_opener():
+def test_fetch_all_with_stub_opener(tmp_path):
     ck_doc = {"meta": {"created_at": "c"}, "data": [ck(sid=str(i), name=f"N{i}") for i in range(1100)]}
     mp_doc = {"meta": {"as_of": "m"}, "data": [mp(sid=str(i), name=f"N{i}") for i in range(1100)]}
     bodies = {fetch.CK_URL: json.dumps(ck_doc).encode(), fetch.MP_URL: json.dumps(mp_doc).encode()}
-    ck_rows, vx, meta = fetch.fetch_all(opener=lambda req, timeout: _Resp(bodies[req.full_url]))
-    assert len(ck_rows) == 1100 and vx.rows == 1100 and meta == {"ck_created": "c", "mp_as_of": "m"}
-    opps, st = core.find_opportunities(ck_rows, vx)
+    ckl, vx, meta = fetch.fetch_all(tmp_path, opener=lambda req, timeout: _Resp(bodies[req.full_url]))
+    assert len(ckl.rows) == 1100 and vx.rows == 1100 and meta == {"ck_created": "c", "mp_as_of": "m"}
+    opps, st = fo(ckl, vx)
     assert st["qualifying"] == 1100
+    assert [p.name for p in tmp_path.iterdir()] == []          # downloads are cleaned up
+    # gzip bodies are decompressed while streaming
+    gz = {k: gzip.compress(v) for k, v in bodies.items()}
+
+    def gz_open(req, timeout):
+        r = _Resp(gz[req.full_url])
+        r.headers = {"Content-Encoding": "gzip"}
+        return r
+    assert fetch.fetch_all(tmp_path, opener=gz_open)[1].rows == 1100
+
+
+@pytest.mark.parametrize("err", [socket.timeout("t"), http.client.IncompleteRead(b"x"), EOFError("e"),
+                                 ssl.SSLError("s"), ConnectionResetError("r")])
+def test_download_errors_are_retried_then_reported(tmp_path, err):
+    calls, sleeps = [], []
+
+    def opener(req, timeout):
+        calls.append(1)
+        return _Resp(b"{}", fail=err)
+    with pytest.raises(RuntimeError, match="could not fetch"):
+        fetch.download("https://x", tmp_path / "f", opener=opener, sleep=sleeps.append)
+    assert len(calls) == 3 and sleeps == [10, 20]           # no pointless sleep after the last attempt
+
+
+def test_cli_maps_download_failure_to_exit_4(tmp_path, monkeypatch):
+    cfg = tmp_path / "c.json"
+    cfg.write_text(json.dumps({"data_dir": str(tmp_path / "d")}))
+    monkeypatch.setattr(fetch, "fetch_all", lambda **k: (_ for _ in ()).throw(RuntimeError("could not fetch x")))
+    assert cli.main(["--config", str(cfg), "scan"]) == 4
+    monkeypatch.setattr(fetch, "fetch_all", lambda **k: (_ for _ in ()).throw(KeyError("boom")))
+    assert cli.main(["--config", str(cfg), "scan"]) == 5
+
+
+def test_unchanged_sources_are_not_recorded(tmp_path, monkeypatch):
+    cfg = tmp_path / "c.json"
+    cfg.write_text(json.dumps({"data_dir": str(tmp_path / "d")}))
+    ckl, _ = fetch.load_ck_path(FIX / "ck_pricelist.json", min_rows=1)
+    vx, _ = fetch.load_mp_path(FIX / "mp_variants.json", min_rows=1)
+    monkeypatch.setattr(fetch, "fetch_all", lambda **k: (ckl, vx, {"ck_created": "c1", "mp_as_of": "m1"}))
+    assert cli.main(["--config", str(cfg), "scan", "--date", "2026-12-04"]) == 0
+    assert cli.main(["--config", str(cfg), "scan", "--date", "2026-12-05"]) == 0
+    con = sqlite3.connect(tmp_path / "d" / "history.sqlite")
+    assert [r[0] for r in con.execute("SELECT scan_date FROM scans")] == ["2026-12-04"]
+
+
+def test_bad_date_is_rejected_before_anything_is_written(tmp_path):
+    cfg = tmp_path / "c.json"
+    cfg.write_text(json.dumps({"data_dir": str(tmp_path / "d")}))
+    with pytest.raises(SystemExit):
+        cli.main(["--config", str(cfg), "scan", "--offline", str(FIX / "ck_pricelist.json"),
+                  str(FIX / "mp_variants.json"), "--date", "2026-12-7"])
+    assert not (tmp_path / "d").exists()
 
 
 def test_report_escaping_and_guard(tmp_path):
@@ -205,7 +307,7 @@ def test_report_escaping_and_guard(tmp_path):
     txt = (tmp_path / "r.csv").read_text()
     assert "'=HYPERLINK" in txt
     report.write_html(tmp_path / "r.html", "2026-12-05", {}, {"qualifying": 1}, [o], {}, [], {"cards": 0, "spend_at_ask": 0,
-                      "expected_net": 0}, {"per_day": []}, core.Costs().__dict__)
+                      "cash_out": 0, "expected_net": 0}, {"per_day": []}, core.Costs().__dict__)
     h = (tmp_path / "r.html").read_text()
     assert "<script>alert(1)" not in h and 'href="javascript' not in h
 
@@ -226,24 +328,41 @@ def test_cli_offline_end_to_end(tmp_path):
         cli.main(["--config", str(bad), "stats"])
 
 
-def test_stage_a(tmp_path):
-    con = store.connect(tmp_path / "h.sqlite")
-    mk = lambda k, net: core.Opportunity(k, "n", "e", "", "normal", 5, 1, 3, 1, net, 0.3, "https://x", "https://y")
+def _scans(tmp_path, name, days, todays_keys):
+    """Record scans on the given dates; todays_keys(i) returns [(key, net), ...] for scan i."""
+    c = store.connect(tmp_path / f"{name}.sqlite")
     stats = {"ck_rows": 1, "mp_rows": 1, "matched": 1, "ambiguous": 0, "qualifying": 1}
+    for i, d in enumerate(days):
+        opps = [core.Opportunity(k, "n", "e", "", "normal", 5, 1, 3, 1, net, 0.3, "https://x", "https://y")
+                for k, net in todays_keys(i)]
+        store.record_scan(c, d, {}, stats, opps, "{}", "{}")
+    return c
 
-    def run(n_new, lifetime, days=8):
-        c = store.connect(tmp_path / f"h{n_new}_{lifetime}.sqlite")
-        for i in range(days):
-            # each day n_new fresh keys appear and each lasts `lifetime` days; one key below the bar is ignored
-            opps = [mk(f"d{j}k{x}", 2.0) for j in range(max(0, i - lifetime + 1), i + 1) for x in range(n_new)]
-            store.record_scan(c, f"2026-12-{i + 1:02d}", {}, stats, opps + [mk(f"low{i}", 1.2)], "{}", "{}")
-        return store.stage_a(c, 1.60, 40)
 
-    assert run(6, 3, days=5)["status"].startswith("collecting")
-    a = run(6, 3)
+DAYS = [f"2026-12-{i:02d}" for i in range(1, 10)]          # 9 consecutive daily scans
+
+
+def test_stage_a_pass_borderline_kill(tmp_path):
+    life = lambda n, life: (lambda i: [(f"d{j}k{x}", 2.0) for j in range(max(0, i - life + 1), i + 1) for x in range(n)])
+    a = store.stage_a(_scans(tmp_path, "pass", DAYS, life(6, 3)), 1.60, 40)
     assert a["new_last_7_days"] == 42 and a["retained_48h"] == 1.0 and a["status"] == "PASS"
-    a = run(6, 1)                                     # gaps that close the next day
+    a = store.stage_a(_scans(tmp_path, "short", DAYS, life(6, 1)), 1.60, 40)   # gaps close the next day
     assert a["retained_48h"] == 0.0 and a["status"] == "BORDERLINE"
-    assert run(3, 3)["status"] == "KILL"              # 21 a week
-    store.record_scan(con, "2026-12-01", {}, stats, [mk("a", 2.0)], "{}", "{}")
-    assert store.stage_a(con, end="2026-11-30")["status"] == "no data"
+    assert store.stage_a(_scans(tmp_path, "kill", DAYS, life(3, 3)), 1.60, 40)["status"] == "KILL"
+    assert store.stage_a(_scans(tmp_path, "few", DAYS[:5], life(6, 3)), 1.60, 40)["status"].startswith("insufficient")
+
+
+def test_stage_a_wobbling_prices_are_not_new(tmp_path):
+    # 24 fixed printings whose net alternates 1.61 / 1.59: nothing is ever new (audit A-05)
+    c = _scans(tmp_path, "wobble", DAYS, lambda i: [(f"k{x}", 1.61 if i % 2 == 0 else 1.59) for x in range(24)])
+    a = store.stage_a(c, 1.60, 40)
+    assert a["new_last_7_days"] == 0 and a["status"] == "KILL"
+
+
+def test_stage_a_needs_recent_scans(tmp_path):
+    # 8 scans early in November, then one in December: no verdict from a single in-window scan (audit A-08)
+    days = [f"2026-11-{i:02d}" for i in range(1, 9)] + ["2026-12-01"]
+    c = _scans(tmp_path, "gap", days, lambda i: [(f"d{i}k{x}", 2.0) for x in range(50)])
+    a = store.stage_a(c, 1.60, 40)
+    assert a["status"].startswith("insufficient") and a["window_scans"] == 1
+    assert store.stage_a(c, end="2026-10-30")["status"] == "no data"

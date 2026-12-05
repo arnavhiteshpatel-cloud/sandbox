@@ -19,8 +19,9 @@ from . import core, fetch, report, store
 
 HOME = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = {"costs": asdict(core.Costs()), "rules": asdict(core.Rules()), "basket_budget": 150.0,
-                  "copies_per_printing": 2, "data_dir": "data", "keep_reports_days": 60,
-                  "stage_a": {"min_net": 1.60, "min_new_per_week": 40, "kill_below": 25, "min_retained_48h": 0.5}}
+                  "copies_per_printing": 1, "data_dir": "data", "keep_reports_days": 60,
+                  "stage_a": {"min_net": 1.60, "min_new_per_week": 40, "kill_below": 25, "min_retained_48h": 0.5,
+                              "lookback_days": 14, "hysteresis": 0.10}}
 
 
 def load_config(path: Path):
@@ -48,37 +49,46 @@ def _data_dir(cfg):
 
 
 def cmd_scan(a, cfg):
-    if a.offline:
-        ck_rows, ck_created = fetch.load_ck(Path(a.offline[0]).read_text(encoding="utf-8"), min_rows=1)
-        mp_rows, mp_as_of = fetch.load_mp(Path(a.offline[1]).read_text(encoding="utf-8"), min_rows=1)
-        meta = {"ck_created": ck_created, "mp_as_of": mp_as_of}
-    else:
-        ck_rows, mp_rows, meta = fetch.fetch_all()
-    costs, rules = core.Costs(**cfg["costs"]), core.Rules(**cfg["rules"])
-    opps, stats = core.find_opportunities(ck_rows, mp_rows, costs, rules)
     scan_date = a.date or dt.date.today().isoformat()
     dd = _data_dir(cfg)
     con = store.connect(dd / "history.sqlite")
+    if a.offline:
+        ck, ck_created = fetch.load_ck_path(a.offline[0], min_rows=1)
+        mp, mp_as_of = fetch.load_mp_path(a.offline[1], min_rows=1)
+        meta = {"ck_created": ck_created, "mp_as_of": mp_as_of}
+    else:
+        ck, mp, meta = fetch.fetch_all(work_dir=dd)
+        prev = store.last_scan(con, before=scan_date)
+        if prev and meta.get("ck_created") and (prev["ck_created"], prev["mp_as_of"]) == (meta["ck_created"], meta["mp_as_of"]):
+            print(f"{scan_date}: both price files are unchanged since the {prev['scan_date']} scan "
+                  f"(CK {meta['ck_created']}, Mana Pool {meta['mp_as_of']}); not recorded, so Stage A isn't inflated.")
+            return 0
+    costs, rules = core.Costs(**cfg["costs"]), core.Rules(**cfg["rules"])
+    floor = min(cfg["stage_a"]["min_net"] - cfg["stage_a"]["hysteresis"], rules.min_net)
+    opps, stats, watch = core.find_opportunities(ck, mp, costs, rules, watch_floor=floor)
     prev_day = con.execute("SELECT MAX(scan_date) FROM scans WHERE scan_date < ?", (scan_date,)).fetchone()[0]
-    prev = {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=?", (prev_day,))} if prev_day else set()
+    prev = {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=? AND qualifies=1", (prev_day,))} if prev_day else set()
     status = {o.key: ("still open" if o.key in prev else "new") for o in opps}
-    store.record_scan(con, scan_date, meta, stats, opps, json.dumps(cfg["costs"]), json.dumps(cfg["rules"]))
-    basket, totals = core.plan_basket(opps, cfg["basket_budget"], cfg["copies_per_printing"])
+    store.record_scan(con, scan_date, meta, stats, watch, json.dumps(cfg["costs"]), json.dumps(cfg["rules"]))
+    basket, totals = core.plan_basket(opps, cfg["basket_budget"], cfg["copies_per_printing"], costs)
     persist = store.persistence(con)
     persist["stage_a"] = store.stage_a(con, **cfg["stage_a"], end=scan_date)
     out = dd / "reports"
     out.mkdir(parents=True, exist_ok=True)
     report.write_csv(out / f"spreads_{scan_date}.csv", opps, status)
-    report.write_html(out / f"spreads_{scan_date}.html", scan_date, meta, stats, opps, status, basket, totals, persist, cfg["costs"])
-    report.write_html(out / "latest.html", scan_date, meta, stats, opps, status, basket, totals, persist, cfg["costs"])
+    args = (scan_date, meta, stats, opps, status, basket, totals, persist, cfg["costs"], cfg["copies_per_printing"])
+    report.write_html(out / f"spreads_{scan_date}.html", *args)
+    report.write_html(out / "latest.html", *args)
     cutoff = (dt.date.fromisoformat(scan_date) - dt.timedelta(days=int(cfg["keep_reports_days"]))).isoformat()
     for p in out.glob("spreads_*.*"):
         if p.stem.split("_", 1)[1] < cutoff:
             p.unlink()
+    sa = persist["stage_a"]
     print(f"{scan_date}: {stats['qualifying']} qualifying of {stats['matched']} matched "
-          f"({stats['ambiguous']} skipped as ambiguous); basket {totals['cards']} cards, ${totals['spend_at_ask']:.2f} "
-          f"at ask, expected net ${totals['expected_net']:.2f}. Stage A: {persist['stage_a']['new_last_7_days']} new "
-          f"printings >= ${cfg['stage_a']['min_net']:.2f} in 7 days, {persist['stage_a']['retained_48h']} still open after 48 h ({persist['stage_a']['status']}). Report: {out / 'latest.html'}")
+          f"({stats['ambiguous']} skipped as ambiguous); basket {totals['cards']} cards, ${totals['cash_out']:.2f} "
+          f"at checkout, expected net ${totals['expected_net']:.2f}. Stage A: {sa['new_last_7_days']} new printings "
+          f">= ${cfg['stage_a']['min_net']:.2f} in 7 days, retained after 48 h: {sa['retained_48h']} ({sa['status']}). "
+          f"Report: {out / 'latest.html'}")
     return 0
 
 
@@ -138,6 +148,13 @@ def main(argv=None):
     u.add_argument("--downgraded", action="store_true")
     u.add_argument("--date")
     a = ap.parse_args(argv)
+    for d in (getattr(a, "date", None),):
+        if d:
+            try:
+                if dt.date.fromisoformat(d).isoformat() != d:
+                    raise ValueError
+            except ValueError:
+                ap.error(f"--date must look like 2026-12-05, got {d!r}")
     cfg = load_config(Path(a.config))
     try:
         return {"scan": cmd_scan, "stats": cmd_stats, "trade-add": cmd_trade_add, "trade-sold": cmd_trade_sold}[a.cmd](a, cfg)
@@ -147,3 +164,6 @@ def main(argv=None):
     except RuntimeError as e:
         print(f"[error] {e}", file=sys.stderr)
         return 4
+    except Exception as e:  # anything unexpected: one line in the log and a documented exit code, not a traceback
+        print(f"[error] unexpected {type(e).__name__}: {e}", file=sys.stderr)
+        return 5

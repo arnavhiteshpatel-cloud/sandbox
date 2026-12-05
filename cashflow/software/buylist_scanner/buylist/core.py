@@ -12,8 +12,16 @@ from dataclasses import asdict, dataclass
 AMBIGUOUS_FOIL_PROMOS = {"raisedfoil", "galaxyfoil", "surgefoil", "textured", "serialized", "confettifoil",
                          "halofoil", "stepandcompleat", "fracturefoil", "neonink", "oilslick", "doublerainbow",
                          "embossed", "manafoil", "rainbowfoil", "ripplefoil", "silverfoil", "firstplacefoil"}
-AMBIGUOUS_NAME_RX = re.compile(r"raised|galaxy|surge|textured|serial|confetti|halo|step-and|fracture|neon|oil slick|"
-                               r"double rainbow|ripple|rainbow foil|mana foil|silver foil|oversized", re.I)
+# Treatments named in Card Kingdom's *variation* text that Mana Pool may file under the plain printing's ID.
+# (Matched against the variation only: set names such as "Kamigawa: Neon Dynasty" must not trigger it.)
+AMBIGUOUS_VARIATION_RX = re.compile(r"raised|galaxy|surge|textured|serial|confetti|halo foil|step-and|fracture foil|"
+                                    r"neon ink|oil slick|double rainbow|ripple|rainbow foil|mana foil|silver foil|"
+                                    r"oversize", re.I)
+# Card Kingdom editions whose SKUs carry another printing's Scryfall ID (reprints and gold-bordered copies).
+# Compared only when Mana Pool's row is from the matching set family.
+EDITION_FAMILIES = [(re.compile(r"mystery booster|\bthe list\b", re.I), ("plst", "mb1", "mb2", "pmb")),
+                    (re.compile(r"world championship|not tournament legal", re.I), ("wc", "ptc")),
+                    (re.compile(r"oversize", re.I), ())]
 
 
 @dataclass(frozen=True)
@@ -66,6 +74,7 @@ class Opportunity:
     ck_url: str
     mp_url: str
     language: str = "EN"
+    qualifies: bool = True
 
     def as_dict(self):
         return asdict(self)
@@ -86,12 +95,16 @@ def finish_of(ck_row: dict) -> str:
 
 FINISH_CODE = {"normal": "NF", "foil": "FO", "etched": "EF"}
 # Card Kingdom marks non-English printings in the edition or variation text. Anything unmarked is English.
-CK_LANG = [(re.compile(r"\bJPN\b|japanese", re.I), "JA"), (re.compile(r"phyrexian", re.I), "PH"),
-           (re.compile(r"italian", re.I), "IT"), (re.compile(r"german", re.I), "DE"), (re.compile(r"french", re.I), "FR"),
-           (re.compile(r"portuguese", re.I), "PT"), (re.compile(r"spanish", re.I), "ES"), (re.compile(r"korean", re.I), "KO"),
-           (re.compile(r"russian", re.I), "RU"), (re.compile(r"chinese", re.I), None)]   # Chinese: simplified or traditional? skip
-VARIANT_FIELDS = ("product_id", "name", "scryfall_id", "scryfall_ids", "language_id", "finish_id", "low_price",
-                  "available_quantity", "url", "promo_types", "is_oversized")
+# None means "can't be told reliably": the row is skipped as ambiguous.
+CK_LANG = [(re.compile(r"\bnon-english\b|\bquenya\b|\belven\b|\bdwarven\b|\bklingon\b|\bchinese\b|\barabic\b|"
+                       r"\bhebrew\b|\blatin\b|\bsanskrit\b|\bancient greek\b", re.I), None),
+           (re.compile(r"\bJPN\b|\bjapanese\b", re.I), "JA"), (re.compile(r"\bphyrexian\b", re.I), "PH"),
+           (re.compile(r"\bitalian\b", re.I), "IT"), (re.compile(r"\bgerman\b", re.I), "DE"),
+           (re.compile(r"\bfrench\b", re.I), "FR"), (re.compile(r"\bportuguese\b", re.I), "PT"),
+           (re.compile(r"\bspanish\b", re.I), "ES"), (re.compile(r"\bkorean\b", re.I), "KO"),
+           (re.compile(r"\brussian\b", re.I), "RU")]
+VARIANT_FIELDS = ("product_id", "name", "set_code", "scryfall_id", "scryfall_ids", "language_id", "finish_id",
+                  "low_price", "available_quantity", "url", "promo_types", "is_oversized")
 
 
 def ck_language(ck_row: dict):
@@ -111,9 +124,12 @@ def nm_ask(variant: dict):
 
 def ambiguous(ck_row: dict, mp_row: dict, finish: str) -> bool:
     """True if the two rows may describe different physical cards."""
-    text = f"{ck_row.get('variation', '')} {ck_row.get('edition', '')}"
-    if AMBIGUOUS_NAME_RX.search(text):
+    if AMBIGUOUS_VARIATION_RX.search(ck_row.get("variation") or ""):
         return True
+    edition, set_code = ck_row.get("edition") or "", (mp_row.get("set_code") or "").lower()
+    for rx, families in EDITION_FAMILIES:
+        if rx.search(edition) and not (families and set_code.startswith(families)):
+            return True
     promos = {p.lower() for p in (mp_row.get("promo_types") or [])}
     if finish != "normal" and promos & AMBIGUOUS_FOIL_PROMOS:
         return True
@@ -122,6 +138,46 @@ def ambiguous(ck_row: dict, mp_row: dict, finish: str) -> bool:
     if (ck_row.get("name") or "").split(" // ")[0].strip().lower() != (mp_row.get("name") or "").split(" // ")[0].strip().lower():
         return True
     return False
+
+
+def ck_key(ck_row: dict):
+    """(scryfall_id, Mana Pool finish code, language code or None) for a Card Kingdom row."""
+    return (ck_row.get("scryfall_id"), FINISH_CODE[finish_of(ck_row)], ck_language(ck_row))
+
+
+class CardKingdomList:
+    """Card Kingdom rows Card Kingdom is buying, plus a count of *all* rows per (Scryfall id, finish, language).
+
+    Card Kingdom sometimes gives two different physical cards one Scryfall id (e.g. SDCC 2013 vs 2014 promos, The
+    List reprints). A key held by more than one CK row is ambiguous and never compared. Built row by row so the
+    full price list never has to be kept in memory."""
+
+    KEEP = ("scryfall_id", "name", "edition", "variation", "is_foil", "price_buy", "qty_buying", "url")
+
+    def __init__(self):
+        self.rows, self.key_counts, self.total, self.sample = [], {}, 0, []
+
+    def add(self, r: dict):
+        self.total += 1
+        if len(self.sample) < 200:
+            self.sample.append(r)
+        if not r.get("scryfall_id"):
+            return
+        k = ck_key(r)
+        self.key_counts[k] = self.key_counts.get(k, 0) + 1
+        try:
+            buying = int(r.get("qty_buying") or 0) > 0
+        except (TypeError, ValueError):
+            buying = False
+        if buying:
+            self.rows.append({f: r.get(f) for f in self.KEEP})
+
+    @classmethod
+    def build(cls, rows):
+        c = cls()
+        for r in rows:
+            c.add(r)
+        return c
 
 
 class VariantIndex:
@@ -160,13 +216,21 @@ class VariantIndex:
         return v
 
 
-def find_opportunities(ck_rows, mp, costs: Costs = Costs(), rules: Rules = Rules()):
-    """mp: a VariantIndex, or an iterable of Mana Pool /prices/variants rows. Returns (opportunities, stats)."""
+def find_opportunities(ck, mp, costs: Costs = Costs(), rules: Rules = Rules(), watch_floor=None):
+    """Join Card Kingdom (a CardKingdomList or a list of rows) with Mana Pool (a VariantIndex or an iterable of
+    /prices/variants rows).
+
+    Returns (opportunities, stats, watch):
+      - opportunities: priced matches passing every rule, best net first;
+      - watch: every unambiguous priced match with net >= watch_floor, whether or not it passes min_net/min_margin
+        (each flagged with .qualifies). The Stage A test uses these so changing the rules doesn't change the test.
+        With watch_floor=None, watch is the opportunities list."""
+    ckl = ck if isinstance(ck, CardKingdomList) else CardKingdomList.build(ck)
     vx = mp if isinstance(mp, VariantIndex) else VariantIndex.build(mp)
-    stats = {"ck_rows": len(ck_rows), "mp_rows": vx.rows, "ck_buying": 0, "matched": 0, "ambiguous": 0,
+    stats = {"ck_rows": ckl.total, "mp_rows": vx.rows, "ck_buying": 0, "matched": 0, "ambiguous": 0,
              "no_nm_ask": 0, "qualifying": 0}
-    out = []
-    for c in ck_rows:
+    out, watch, seen = [], [], set()
+    for c in ckl.rows:
         qty = int(c.get("qty_buying") or 0)
         buy = _f(c.get("price_buy"))
         if qty < rules.min_ck_qty or not (rules.min_ck_buy <= buy < rules.max_ck_buy):
@@ -178,7 +242,10 @@ def find_opportunities(ck_rows, mp, costs: Costs = Costs(), rules: Rules = Rules
         stats["matched"] += 1
         fin, lang = finish_of(c), ck_language(c)
         key = (sid, FINISH_CODE[fin], lang)
-        m = vx.idx.get(key, False) if lang else None
+        if lang is None or ckl.key_counts.get(key, 0) > 1:
+            stats["ambiguous"] += 1
+            continue
+        m = vx.idx.get(key, False)
         if m is None:
             stats["ambiguous"] += 1
             continue
@@ -193,34 +260,48 @@ def find_opportunities(ck_rows, mp, costs: Costs = Costs(), rules: Rules = Rules
         if ask is None or ask_qty < rules.min_ask_qty:
             stats["no_nm_ask"] += 1
             continue
+        k = f"{sid}|{fin}|{lang}"
+        if k in seen:
+            continue
+        seen.add(k)
         net = costs.net(buy, ask, foil=fin != "normal")
         landed = costs.landed_cost(ask)
         margin = net / landed if landed > 0 else 0.0
-        if net < rules.min_net or margin < rules.min_margin:
+        ok = net >= rules.min_net and margin >= rules.min_margin
+        if not ok and (watch_floor is None or net < watch_floor):
             continue
-        out.append(Opportunity(key=f"{sid}|{fin}|{lang}", name=c.get("name", ""), edition=c.get("edition", ""),
-                               variation=c.get("variation", ""), finish=fin, ck_buy=round(buy, 2), ck_qty=qty,
-                               ask_nm=round(ask, 2), ask_qty=ask_qty, net=round(net, 2), margin=round(margin, 3),
-                               ck_url="https://www.cardkingdom.com/" + str(c.get("url", "")).lstrip("/"),
-                               mp_url=str(m.get("url") or ""), language=lang))
+        o = Opportunity(key=k, name=c.get("name", ""), edition=c.get("edition", ""),
+                        variation=c.get("variation", ""), finish=fin, ck_buy=round(buy, 2), ck_qty=qty,
+                        ask_nm=round(ask, 2), ask_qty=ask_qty, net=round(net, 2), margin=round(margin, 3),
+                        ck_url="https://www.cardkingdom.com/" + str(c.get("url", "")).lstrip("/"),
+                        mp_url=str(m.get("url") or ""), language=lang, qualifies=ok)
+        if ok:
+            out.append(o)
+        if watch_floor is not None and net >= watch_floor:
+            watch.append(o)
     out.sort(key=lambda o: (-o.net, o.key))
+    watch.sort(key=lambda o: (-o.net, o.key))
     stats["qualifying"] = len(out)
-    return out, stats
+    return out, stats, (watch if watch_floor is not None else out)
 
 
-def plan_basket(opps, budget: float, copies: int = 2):
-    """Greedy basket under a cash budget: best net per dollar first, at most `copies` of a printing and never more
-    than Card Kingdom is buying. Returns (lines, totals). Inbound shipping is already inside each line's net."""
-    lines, spent = [], 0.0
-    for o in sorted(opps, key=lambda o: (-(o.net / max(o.ask_nm, 0.01)), o.key)):
+def plan_basket(opps, budget: float, copies: int = 1, costs: Costs = Costs()):
+    """Greedy basket under a cash budget, best net per dollar first. Each card is charged at what checkout really
+    costs: ask x (1 + sales tax + buyer fee) + inbound shipping share. At most `copies` of a printing (the feed
+    quotes only the lowest ask, so further copies may cost more), never more than Card Kingdom is buying."""
+    unit_cash = lambda o: o.ask_nm * (1 + costs.sales_tax_rate + costs.buy_fee_rate) + costs.buy_ship_per_card
+    lines, cash, at_ask = [], 0.0, 0.0
+    for o in sorted(opps, key=lambda o: (-(o.net / max(unit_cash(o), 0.01)), o.key)):
         n = min(copies, o.ck_qty, o.ask_qty)
-        while n > 0 and spent + n * o.ask_nm > budget:
+        while n > 0 and cash + n * unit_cash(o) > budget + 1e-9:
             n -= 1
         if n <= 0:
             continue
         lines.append({"key": o.key, "name": o.name, "edition": o.edition, "finish": o.finish, "qty": n,
-                      "ask_nm": o.ask_nm, "ck_buy": o.ck_buy, "net_each": o.net, "mp_url": o.mp_url, "ck_url": o.ck_url})
-        spent += n * o.ask_nm
-    totals = {"cards": sum(l["qty"] for l in lines), "spend_at_ask": round(spent, 2),
+                      "ask_nm": o.ask_nm, "cash_each": round(unit_cash(o), 2), "ck_buy": o.ck_buy,
+                      "net_each": o.net, "mp_url": o.mp_url, "ck_url": o.ck_url})
+        cash += n * unit_cash(o)
+        at_ask += n * o.ask_nm
+    totals = {"cards": sum(l["qty"] for l in lines), "spend_at_ask": round(at_ask, 2), "cash_out": round(cash, 2),
               "expected_net": round(sum(l["qty"] * l["net_each"] for l in lines), 2), "printings": len(lines)}
     return lines, totals

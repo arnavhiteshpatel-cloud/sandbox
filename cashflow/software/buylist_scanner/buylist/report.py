@@ -30,7 +30,9 @@ def _link(url, text):
     return f'<a href="{html.escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">{html.escape(text)}</a>'
 
 
-def write_html(path, scan_date, meta, stats, opps, status, basket, totals, persist, costs):
+def write_html(path, scan_date, meta, stats, opps, status, basket, totals, persist, costs, copies=1):
+    payload = json.dumps({"stats": stats, "totals": totals}).replace("<", "\\u003c")
+    sa = persist.get("stage_a") or {}
     rows = []
     for o in opps[:400]:
         rows.append("<tr>" + "".join([
@@ -57,17 +59,17 @@ th{{font-weight:600;background:#fafafa}}.n{{text-align:right;font-variant-numeri
 Every figure is an estimate from public prices; check the live price, condition and seller shipping before buying anything.</p>
 <div class=k><b>{stats['qualifying']}</b>qualifying printings</div>
 <div class=k><b>${totals['expected_net']:.0f}</b>expected net, suggested basket</div>
-<div class=k><b>{totals['cards']}</b>cards · ${totals['spend_at_ask']:.0f} at ask</div>
+<div class=k><b>{totals['cards']}</b>cards · ${totals.get('cash_out', totals['spend_at_ask']):.0f} at checkout (${totals['spend_at_ask']:.0f} at ask)</div>
 <div class=k><b>{persist.get('median_run_scans') or '–'}</b>median scans a gap lasts</div>
-<div class=k><b>{(persist.get('stage_a') or {}).get('new_last_7_days', '–')}</b>new ≥ ${(persist.get('stage_a') or {}).get('min_net', 1.6):.2f} in 7 days · {html.escape(str((persist.get('stage_a') or {}).get('status', '')))}</div>
+<div class=k><b>{sa.get('new_last_7_days', '–')}</b>new ≥ ${sa.get('min_net', 1.6):.2f} in 7 days · Stage A: {html.escape(str(sa.get('status', '')))}</div>
 <p class=warn>Cost model: tax {costs['sales_tax_rate']:.0%}, inbound shipping ${costs['buy_ship_per_card']:.2f}/card, outbound ${costs['sell_ship_per_card']:.2f}/card,
 buyer fee {costs['buy_fee_rate']:.1%}, {costs['downgrade_share']:.0%} of cards paid at {costs['downgrade_factor']:.0%} ({costs['downgrade_factor_foil']:.0%} foils). Edit <code>config.json</code> if your real costs differ.</p>
-<h2>Suggested basket (best net per dollar, ≤ 2 copies each)</h2>
+<h2>Suggested basket (best net per dollar spent, at most {copies} cop{'y' if copies == 1 else 'ies'} each)</h2>
 <table><tr><th>Card</th><th class=n>NM ask</th><th class=n>CK pays</th><th class=n>Net each</th><th></th></tr>{brows}</table>
 <h2>Last 14 scans</h2><table><tr><th>Date</th><th class=n>Qualifying</th><th class=n>New</th><th class=n>Still open</th></tr>{prow}</table>
 <h2>All qualifying printings (top 400)</h2>
 <table><tr><th>Card</th><th>Finish</th><th class=n>CK buys</th><th class=n>Lowest NM</th><th class=n>Net/card</th><th>Status</th><th>Links</th></tr>{''.join(rows)}</table>
-<script type="application/json" id=data>{json.dumps({'stats': stats, 'totals': totals}).replace('<', '\\u003c')}</script>
+<script type="application/json" id=data>{payload}</script>
 </html>"""
     with open(path, "w", encoding="utf-8") as f:
         f.write(doc)

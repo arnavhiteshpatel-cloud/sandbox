@@ -16,14 +16,16 @@ source (both sites' robots.txt files allow this). Buying cards is your decision,
 Requirements: Python 3.9 or newer. It uses only the standard library, so the macOS system `python3` works.
 No API keys and no paid services.
 
-Each run downloads about 380 MB (less when the servers compress it), takes about a minute, and peaks at roughly 1.2 GB of memory.
+Each run downloads about 380 MB to a temporary folder inside `data/` (less when the servers compress it), parses it from disk in small chunks, and deletes it. A run takes about a minute and peaks at about 450 MB of memory.
+
+If both price files are unchanged since the last scan (same publication timestamps), the run records nothing. That way a stale file can't count as a new day for the Stage A test.
 
 Why the language-specific file: Mana Pool's simpler `/prices/singles` export does not say which language its near-mint price is for. That made some Japanese printings look like bargains when only cheaper other-language copies were listed. The language-correct join on 2026-12-05 found 73 qualifying printings, against 85 with the simpler file.
 
 ## Install on a Mac (about 5 minutes)
 
 ```bash
-cd ~/buylist_scanner
+cd ~/buylist_scanner          # keep it in your home folder, not Documents/Desktop/Downloads/iCloud
 bash deploy/install_mac.sh
 ```
 
@@ -76,7 +78,15 @@ CK price × (1 − downgrade_share × (1 − downgrade_factor)) × (1 − payout
 | `max_ck_buy` | $100 | keep it low at first; condition disputes cost more on expensive cards |
 | `stage_a` | $1.60 a card, 40 a week to pass, under 25 to kill, 50% still open after 48 h | the red team's free test (below) |
 
-With these costs the 2026-12-05 snapshot had 30 qualifying printings, 15 of them at $1.60 or more a card. A $148 basket had an expected net of $75, before your time.
+With these costs the 2026-12-05 snapshot had 30 qualifying printings, 15 of them at $1.60 or more a card.
+
+The suggested basket is budgeted at what checkout really costs: ask plus tax, buyer fee and shipping share. It takes one copy of each printing, because the feed only quotes the lowest copy's price. On that snapshot, $149.79 at checkout for 27 cards had an expected net of $51.75, before your time.
+
+Ambiguous matches are skipped rather than guessed. These include:
+- two Card Kingdom SKUs sharing one Scryfall ID;
+- The List and World Championship reprints, unless Mana Pool's row is from the same set family;
+- special foil treatments;
+- languages that can't be told apart.
 
 After your first real trades, `stats` shows realised net per card. Set the costs so the model matches what actually happened.
 
@@ -88,7 +98,10 @@ Red team RT1 set these pass and kill rules. Expect Stage A to fail: one snapshot
    - **PASS:** 40 or more new printings a week, and at least half of them still qualifying 48 hours later.
    - **KILL:** fewer than 25 a week. Stop here; nothing was spent.
    - **BORDERLINE:** in between. Run another week.
-   - It needs at least 8 scan days before it gives a verdict.
+   - "New" means a printing that reaches $1.60 and had not done so in the previous 14 days. A price wobbling around the line counts once at most.
+   - "Still qualifying" allows a 10-cent dip.
+   - A verdict needs 7 scans in the last 7 days plus one just before them. After the Mac has been off for a while, it says "insufficient recent scans" until the run catches up.
+   - The test counts printings at $1.60 or more even if you raise `min_net` or `min_margin`.
 2. **Stage B: one checkout of about $350 (your approval needed).**
    - 30–40 cards from at most 15 sellers.
    - Build the cart by hand on manapool.com. Check each card's live price, language, finish and the seller's shipping.
@@ -117,6 +130,8 @@ Platform risks to know:
 
 - **Exit code 3 (`SourceChanged`):** one of the sites changed its file format. The scan stops rather than guessing. Update the field names in `buylist/fetch.py` and `buylist/core.py`.
 - **Exit code 4:** a download failed after 3 retries. The next daily run tries again.
+- **Exit code 5:** an unexpected error. The one-line message is in `data/scan.log`; the next run tries again.
+- **The scan never runs on schedule:** the folder is probably inside Documents, Desktop, Downloads or iCloud Drive, which macOS blocks for background jobs. Move it to your home folder and re-run the installer.
 - **The log:** `data/scan.log`.
 - **Back up:** `data/history.sqlite` (small). Reports older than `keep_reports_days` are deleted automatically.
 

@@ -1,6 +1,7 @@
 """SQLite history of daily scans, used to measure how long gaps last and how many new ones appear."""
 from __future__ import annotations
 
+import datetime as dt
 import sqlite3
 from pathlib import Path
 
@@ -10,7 +11,7 @@ CREATE TABLE IF NOT EXISTS scans (
   matched INTEGER, ambiguous INTEGER, qualifying INTEGER, costs_json TEXT, rules_json TEXT);
 CREATE TABLE IF NOT EXISTS sightings (
   scan_date TEXT, key TEXT, name TEXT, edition TEXT, finish TEXT, ck_buy REAL, ck_qty INTEGER,
-  ask_nm REAL, ask_qty INTEGER, net REAL, PRIMARY KEY (scan_date, key));
+  ask_nm REAL, ask_qty INTEGER, net REAL, qualifies INTEGER DEFAULT 1, PRIMARY KEY (scan_date, key));
 CREATE INDEX IF NOT EXISTS sightings_key ON sightings(key, scan_date);
 CREATE TABLE IF NOT EXISTS trades (
   id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT, name TEXT, qty INTEGER, bought_date TEXT, unit_cost REAL,
@@ -24,25 +25,40 @@ def connect(path: str | Path):
     con = sqlite3.connect(p)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(sightings)")}
+    if "qualifies" not in cols:                       # databases created by version 1.0/1.1
+        con.execute("ALTER TABLE sightings ADD COLUMN qualifies INTEGER DEFAULT 1")
     return con
 
 
 def record_scan(con, scan_date, meta, stats, opps, costs_json, rules_json):
+    """Store one scan day (replacing any earlier run of the same day). `opps` may include non-qualifying
+    'watch' rows (o.qualifies False); duplicate keys are stored once."""
+    uniq = {}
+    for o in opps:
+        uniq.setdefault(o.key, o)
     with con:
         con.execute("DELETE FROM sightings WHERE scan_date=?", (scan_date,))
         con.execute("INSERT OR REPLACE INTO scans VALUES (?,?,?,?,?,?,?,?,?,?)",
                     (scan_date, meta.get("ck_created"), meta.get("mp_as_of"), stats["ck_rows"], stats["mp_rows"],
                      stats["matched"], stats["ambiguous"], stats["qualifying"], costs_json, rules_json))
-        con.executemany("INSERT INTO sightings VALUES (?,?,?,?,?,?,?,?,?,?)",
-                        [(scan_date, o.key, o.name, o.edition, o.finish, o.ck_buy, o.ck_qty, o.ask_nm, o.ask_qty, o.net)
-                         for o in opps])
+        con.executemany("INSERT INTO sightings VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        [(scan_date, o.key, o.name, o.edition, o.finish, o.ck_buy, o.ck_qty, o.ask_nm, o.ask_qty, o.net,
+                          1 if getattr(o, "qualifies", True) else 0) for o in uniq.values()])
+
+
+def last_scan(con, before: str | None = None):
+    q = "SELECT * FROM scans" + (" WHERE scan_date < ?" if before else "") + " ORDER BY scan_date DESC LIMIT 1"
+    r = con.execute(q, (before,) if before else ()).fetchone()
+    return dict(r) if r else None
 
 
 def persistence(con):
-    """Per scan day: qualifying count, how many are new (not seen on the previous scan day), and the duration of
+    """Per scan day: qualifying count, how many are new (not qualifying on the previous scan day), and the duration of
     every completed run of consecutive scan days a key qualified."""
     days = [r[0] for r in con.execute("SELECT scan_date FROM scans ORDER BY scan_date")]
-    seen = {d: {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=?", (d,))} for d in days}
+    seen = {d: {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=? AND qualifies=1", (d,))}
+            for d in days}
     per_day, runs, open_runs = [], [], {}
     prev = set()
     for i, d in enumerate(days):
@@ -63,49 +79,55 @@ def persistence(con):
 
 
 def stage_a(con, min_net: float = 1.60, min_new_per_week: int = 40, kill_below: int = 25,
-            min_retained_48h: float = 0.5, end: str | None = None):
+            min_retained_48h: float = 0.5, lookback_days: int = 14, hysteresis: float = 0.10,
+            end: str | None = None):
     """Red-team (RT1) Stage A test over the 7 days ending on `end` (default: the latest scan).
 
-    - new: printings that clear `min_net` per card on a scan day but did not on the previous scan day;
-    - retained_48h: of the new ones whose scan two days later exists, the share still clearing min_net then;
-    - PASS: new >= min_new_per_week and retained_48h >= min_retained_48h;
-    - KILL: new < kill_below;
-    - otherwise BORDERLINE (run another week).
-    Needs 8 scan days (a baseline day plus 7) before it gives a verdict."""
-    import datetime as _dt
+    - new: distinct printings that reach `min_net` per card on a scan day inside the window and had not reached it on
+      any scan in the `lookback_days` before that day. A price wobbling around the line counts once at most.
+    - retained_48h: of the new printings whose scan two days later exists, the share still at min_net - hysteresis.
+    - PASS: new >= min_new_per_week and retained_48h >= min_retained_48h. KILL: new < kill_below. Else BORDERLINE.
+    - A verdict needs at least 7 scans inside the window and a baseline scan in the 2 days before it; otherwise it
+      reports "insufficient recent scans" (e.g. after the Mac was off for a while)."""
+    D = dt.date.fromisoformat
     days = [r[0] for r in con.execute("SELECT scan_date FROM scans ORDER BY scan_date")]
     if end:
         days = [d for d in days if d <= end]
     if not days:
-        return {"scan_days": 0, "new_last_7_days": 0, "retained_48h": None, "status": "no data"}
-    good = {d: {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=? AND net>=?", (d, min_net))}
-            for d in days}
-    allgood = {d: good[d] for d in days}
-    for r in con.execute("SELECT DISTINCT scan_date FROM scans WHERE scan_date > ?", (days[-1],)):
-        allgood[r[0]] = {x[0] for x in con.execute("SELECT key FROM sightings WHERE scan_date=? AND net>=?", (r[0], min_net))}
-    last = days[-1]
-    lo = (_dt.date.fromisoformat(last) - _dt.timedelta(days=6)).isoformat()
-    new, kept, checked = 0, 0, 0
-    for i, d in enumerate(days):
-        if not i or d < lo:
-            continue
-        fresh = good[d] - good[days[i - 1]]
-        new += len(fresh)
-        later = (_dt.date.fromisoformat(d) + _dt.timedelta(days=2)).isoformat()
-        if later in allgood and later <= last:
+        return {"scan_days": 0, "window_scans": 0, "new_last_7_days": 0, "retained_48h": None, "status": "no data"}
+    last = D(days[-1])
+    lo = last - dt.timedelta(days=6)
+    first_needed = lo - dt.timedelta(days=lookback_days)
+    span = [d for d in days if D(d) >= first_needed]
+    at = {d: {r[0]: r[1] for r in con.execute("SELECT key, net FROM sightings WHERE scan_date=?", (d,))} for d in span}
+    good = {d: {k for k, n in at[d].items() if n >= min_net} for d in span}
+    window = [d for d in span if D(d) >= lo]
+    new_keys, kept, checked = set(), 0, 0
+    for d in window:
+        recent = set()
+        for e in span:
+            if D(d) - dt.timedelta(days=lookback_days) <= D(e) < D(d):
+                recent |= good[e]
+        fresh = good[d] - recent - new_keys
+        new_keys |= fresh
+        later = (D(d) + dt.timedelta(days=2)).isoformat()
+        if later in at:
             checked += len(fresh)
-            kept += len(fresh & allgood[later])
+            kept += sum(1 for k in fresh if at[later].get(k, -1e9) >= min_net - hysteresis)
     retained = round(kept / checked, 3) if checked else None
-    if len(days) < 8:
-        status = f"collecting ({len(days)} of 8 scan days)"
-    elif new < kill_below:
+    baseline = [d for d in span if lo - dt.timedelta(days=2) <= D(d) < lo]
+    if len(window) < 7 or not baseline:
+        status = f"insufficient recent scans ({len(window)} of 7 in the window" + \
+                 ("" if baseline else ", no baseline scan just before it") + ")"
+    elif len(new_keys) < kill_below:
         status = "KILL"
-    elif new >= min_new_per_week and retained is not None and retained >= min_retained_48h:
+    elif len(new_keys) >= min_new_per_week and retained is not None and retained >= min_retained_48h:
         status = "PASS"
     else:
         status = "BORDERLINE"
-    return {"scan_days": len(days), "new_last_7_days": new, "retained_48h": retained, "min_net": min_net,
-            "needed": min_new_per_week, "kill_below": kill_below, "status": status}
+    return {"scan_days": len(days), "window_scans": len(window), "new_last_7_days": len(new_keys),
+            "retained_48h": retained, "min_net": min_net, "needed": min_new_per_week, "kill_below": kill_below,
+            "status": status}
 
 
 def trade_summary(con):

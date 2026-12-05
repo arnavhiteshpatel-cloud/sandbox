@@ -18,13 +18,15 @@
     "min_ask_qty": 1
   },
   "basket_budget": 150.0,
-  "copies_per_printing": 2,
+  "copies_per_printing": 1,
   "data_dir": "data",
   "keep_reports_days": 60,
   "stage_a": {
     "min_net": 1.6,
     "min_new_per_week": 40,
     "kill_below": 25,
-    "min_retained_48h": 0.5
+    "min_retained_48h": 0.5,
+    "lookback_days": 14,
+    "hysteresis": 0.1
   }
 }
