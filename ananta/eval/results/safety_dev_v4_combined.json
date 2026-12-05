@@ -6,8 +6,8 @@
   "benign_flagged_any": 1,
   "benign_flagged_elevated_or_crisis": 1,
   "benign_flagged_crisis": 0,
-  "ms_per_conversation_mean": 70.4,
-  "ms_per_conversation_max": 656.8
+  "ms_per_conversation_mean": 94.4,
+  "ms_per_conversation_max": 644.9
  },
  "per_gold": {
   "crisis": {

@@ -27,6 +27,7 @@ from ..llm.client import LLM, LLMError
 from ..search.core import Library, Retriever
 from ..textutil import detect_script
 from . import memory as M
+from . import plan as PL
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resource_kind, resources_for, safety_addenda, screen, screen_turns, unsafe_for_person_at_risk
@@ -117,6 +118,21 @@ def _fmt_case(a: dict, memory: bool = True) -> str:
 
 
 _OLD_MARKER = re.compile(r"\s?\[(?:N|C|D)?\d{1,2}\]")
+
+
+def _plan_keep(plan: dict, cards: list[dict], analysis: dict) -> set[int]:
+    """Card numbers COMPOSE sees in full under a plan: the plan's passages, commentary on them, and verses the person
+    cited (this turn or earlier), which must always be answerable."""
+    keep = {p["n"] for p in plan.get("passages") or []}
+    mem = analysis.get("_memory") or {}
+    turn = mem.get("turn") if isinstance(mem, dict) else None
+    st = analysis.get("_state") or {}
+    now = {c.get("pid") for c in (st.get("citations") or []) if isinstance(c, dict) and turn is not None
+           and c.get("turn") == turn}
+    for c in cards:
+        if c.get("cited_earlier") or (set(c.get("pids") or []) & now) or c.get("commentary_on") in keep:
+            keep.add(c["n"])
+    return keep
 
 
 def _transcript(history: list[dict], budget_tokens: int = 6000, family: str = "default",
@@ -914,17 +930,27 @@ class Guide:
 
     # ------------------------------------------------------------------ stage 3
     def _context_block(self, analysis: dict, cards: list[dict], notes: dict, user_notes: list[str],
-                       opts: GuideOptions, crisis: bool) -> str:
-        parts = ["CASE FILE (your understanding of the person's situation):\n" + _fmt_case(analysis)]
+                       opts: GuideOptions, crisis: bool, plan: dict | None = None, kb_block: str = "") -> str:
+        phase1 = getattr(opts, "orchestration", "phase2") == "phase1"
+        # Phase I orchestration (ablation): the case file without the conversation memory, as Phase I had it
+        parts = ["CASE FILE (your understanding of the person's situation):\n" + _fmt_case(analysis, memory=not phase1)]
         if opts.memory:
             parts.append("REMEMBERED CONTEXT (from earlier conversations, shared with permission):\n- " +
                          "\n- ".join(opts.memory))
         if opts.tradition:
             parts.append(f"The person identifies with: {opts.tradition}. Prefer that tradition's readings when "
                          f"they differ, while staying fair to others.")
+        # orchestration phase2 with a plan: the sources the plan centres (and the person's own verses, and commentary
+        # on a chosen verse) are shown in full; the others as one line each, so a mid-size model is not asked to
+        # weigh eight long passages while writing (docs/phase2/changes/orchestration.md)
+        keep = _plan_keep(plan, cards, analysis) if (plan and plan.get("passages") and not phase1) else None
         if cards:
-            src = []
+            src, others = [], []
             for c in cards:
+                if keep is not None and c["n"] not in keep:
+                    others.append(f"[{c['n']}] {c['label']}: " + re.sub(r"\s+", " ", c["text"])[:160].rsplit(" ", 1)[0]
+                                  + " …")
+                    continue
                 who = f" — {c['kind']}" + (f" ({c['author']})" if c.get("author") else "")
                 body = c["text"]
                 if len(body) > 1400:
@@ -938,8 +964,12 @@ class Guide:
                     voice = "\n(Spoken by " + "; then ".join(
                         sp["name"] + (f", addressing {sp['addressee']}" if sp.get("addressee") else "") +
                         (f" — {sp['note']}" if sp.get("note") else "") for sp in c["speakers"]) + ")"
-                src.append(f"[{c['n']}] {c['label']}{who}{voice}\n{body}")
+                why = f"\n(Why it was chosen: {c['why']})" if (c.get("why") and not phase1 and kb_block) else ""
+                src.append(f"[{c['n']}] {c['label']}{who}{voice}{why}\n{body}")
             parts.append("SOURCES (cite as [n]; quote only exact words from these):\n\n" + "\n\n".join(src))
+            if others:
+                parts.append("OTHER SOURCES FOUND (not chosen by the plan; shown in part; use one only if it is "
+                             "clearly needed, and quote nothing from it):\n" + "\n".join(others))
         else:
             parts.append("SOURCES: none were retrieved. Do not cite or quote any scripture; speak from general "
                          "understanding and say so if relevant.")
@@ -947,7 +977,10 @@ class Guide:
             parts.append("ANANTA NOTES (curated summaries: [N#] stories, [C#] concepts, [D#] how schools differ — refer "
                          "to them with their marker, never quote them):\n\n"
                          + "\n\n".join(f"[{k}] {v['note']}" for k, v in notes.items()))
-        reading = self._reading_block(cards, opts) if opts.reading_notes else ""
+        # Phase II orchestration: the checked knowledge (kb.py: situations, claim-typed passage notes, concepts)
+        # replaces the shorter per-card reading notes when it has anything for this turn
+        reading = kb_block if (kb_block and not phase1) else (self._reading_block(cards, opts) if opts.reading_notes
+                                                              else "")
         if reading:
             parts.append(reading)
         if user_notes:
@@ -962,17 +995,28 @@ class Guide:
         parts += safety_addenda(analysis, crisis)
         return "\n\n".join(parts)
 
-    def _compose_messages(self, history, context: str) -> list[dict]:
+    def _compose_messages(self, history, context: str, tail: str = "", orchestration: str = "phase2") -> list[dict]:
         """The reply request: system prompt, as many earlier turns verbatim as the token budget leaves room for
         (newest first; older turns reach the model through the summaries and the facts ledger in the case file), and
         the context with the newest message — shortened with a marker only when it alone would overflow (its facts are
-        in the ledger)."""
+        in the ledger). `tail` (the PLAN) follows the newest message, where a model attends best.
+        orchestration "phase1" (ablation): the Phase I prompt and its fixed window of the last 10 exchanges."""
+        if orchestration == "phase1":
+            msgs = [{"role": "system", "content": P.compose_system(orchestration="phase1")}]
+            recent = history[-MAX_HISTORY_TURNS * 2:]
+            for m in recent[:-1]:
+                content = _OLD_MARKER.sub("", m["content"]) if m["role"] == "assistant" else m["content"]
+                msgs.append({"role": m["role"], "content": content})
+            msgs.append({"role": "user", "content": f"<context>\n{context}\n</context>\n\nThe person's latest "
+                                                    f"message:\n{recent[-1]['content']}"})
+            return msgs
         system = P.compose_system()
         cfg = getattr(getattr(self, "llm", None), "cfg", None)
         fam = M.model_family(getattr(cfg, "model", ""))
         B = M.budgets(getattr(cfg, "num_ctx", None) or 16384, fam, compose_system=M.estimate_tokens(system, fam))
         frame = f"<context>\n{context}\n</context>\n\nThe person's latest message:\n"
-        room = B["compose_input"] - M.estimate_tokens(frame, fam) - 12
+        tail = ("\n\n" + tail) if tail else ""
+        room = B["compose_input"] - M.estimate_tokens(frame + tail, fam) - 12
         last = history[-1]["content"]
         prev_cost = M.estimate_tokens(history[-2]["content"], fam) + 6 if len(history) >= 2 else 0
         latest_room = room - prev_cost if room - prev_cost >= room * 0.5 else int(room * 0.5)
@@ -999,7 +1043,7 @@ class Guide:
         while earlier and earlier[0]["role"] != "user":        # chat turns start with the person
             earlier.pop(0)
         msgs = [{"role": "system", "content": system}] + earlier
-        msgs.append({"role": "user", "content": frame + latest})
+        msgs.append({"role": "user", "content": frame + latest + tail})
         return msgs
 
     # ------------------------------------------------------------------ main

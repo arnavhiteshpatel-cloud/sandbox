@@ -89,13 +89,13 @@ def speaker_line(card: dict) -> str:
     return ""
 
 
-def _card_head(c: dict) -> str:
+def _card_head(c: dict, used_before: bool = False) -> str:
     who = f" — {c.get('kind') or 'source'}" + (f" ({c['author']})" if c.get("author") else "")
     sp = speaker_line(c)
     extra = []
     if c.get("cited_earlier"):
         extra.append("the person cited it earlier")
-    if c.get("_used_before"):
+    if used_before:
         extra.append("already used in an earlier reply")
     if c.get("commentary_on"):
         extra.append(f"commentary on [{c['commentary_on']}]")
@@ -103,11 +103,11 @@ def _card_head(c: dict) -> str:
             (f" ({'; '.join(extra)})" if extra else ""))
 
 
-def card_digest(c: dict, chars: int = 560) -> str:
+def card_digest(c: dict, chars: int = 560, note: str | None = None, used_before: bool = False) -> str:
     """A source as the planner reads it: header, the start of its text, and its reading note's plain sense."""
     body = _cap(c.get("text") or "", chars)
-    note = c.get("reading_note") or c.get("_kb_plain") or ""
-    lines = [_card_head(c), body]
+    note = c.get("reading_note") or note or ""
+    lines = [_card_head(c, used_before), body]
     if note:
         lines.append("Reading note (Ananta's, not scripture): " + _cap(note, 320))
     return "\n".join(lines)
@@ -132,7 +132,8 @@ def situation_digest(kb_info: dict | None, budget_words: int = 110) -> str:
 
 def plan_messages(analysis: dict, history: list[dict], cards: list[dict], user_notes: list[str],
                   kb_info: dict | None = None, mode: str | None = None, family: str = "default",
-                  message_tokens: int = 900, earlier_refs: list[str] | None = None) -> list[dict]:
+                  message_tokens: int = 900, earlier_refs: list[str] | None = None,
+                  kb_plain: dict | None = None, used_before: set | None = None) -> list[dict]:
     last = history[-1]["content"] if history else ""
     parts = ["CASE (from the listening stage):\n" + M.fence("case", _case_text(analysis))]
     risk = analysis.get("risk") or "none"
@@ -149,7 +150,9 @@ def plan_messages(analysis: dict, history: list[dict], cards: list[dict], user_n
     parts.append("The person's newest message:\n" + M.fence(
         "person_message", M.fit_text(last, message_tokens, family, keep="both", what="this message")))
     if cards:
-        parts.append("CANDIDATE SOURCES:\n" + M.fence("sources", "\n\n".join(card_digest(c) for c in cards)))
+        parts.append("CANDIDATE SOURCES:\n" + M.fence("sources", "\n\n".join(
+            card_digest(c, note=(kb_plain or {}).get(c["n"]), used_before=c["n"] in (used_before or set()))
+            for c in cards)))
     else:
         parts.append("CANDIDATE SOURCES: none. Choose no passages.")
     sit = situation_digest(kb_info)
@@ -258,10 +261,11 @@ def earlier_refs(history: list[dict], last_replies: int = 4) -> list[str]:
     return out[:10]
 
 
-def mark_used_before(cards: list[dict], refs: list[str]) -> None:
-    """Flag cards whose verse was already named in an earlier reply ("Gītā 2.47" vs card label "Bhagavad Gītā 2.47")."""
+def used_before(cards: list[dict], refs: list[str]) -> set[int]:
+    """Numbers of the cards whose verse was already named in an earlier reply ("Gītā 2.47" vs "Bhagavad Gītā 2.47")."""
+    out: set[int] = set()
     if not refs:
-        return
+        return out
     nums = [re.search(r"(\d+(?:\.\d+)+)\s*$", r) for r in refs]
     named = {(m.group(1), r.split()[0].lower()[:4]) for r, m in zip(refs, nums) if m}
     for c in cards:
@@ -271,4 +275,5 @@ def mark_used_before(cards: list[dict], refs: list[str]) -> None:
         title = (c.get("label") or "").lower()
         for num, w in named:
             if num == m.group(1) and (w in title or w[:3] in title):
-                c["_used_before"] = True
+                out.add(c["n"])
+    return out
