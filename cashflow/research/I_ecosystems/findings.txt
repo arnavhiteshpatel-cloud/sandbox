@@ -1,0 +1,114 @@
+TEAM I: DISTRIBUTION ECOSYSTEMS WITH BUILT-IN PAYING CUSTOMERS (findings)
+Retrieved 2026-12-05. Read-only; no accounts, listings or messages. (findings.md write was blocked by the harness, so per protocol this is findings.txt.)
+
+BUDGET NOTE: the shared WebSearch budget was already exhausted when this team started (0 searches). All evidence comes from direct fetches of primary pages and public JSON endpoints (JetBrains Marketplace API, Garmin Connect IQ store API, Superhive pages, Elgato marketplace gateway): ~12 page fetches plus scripted API pagination.
+Raw files in this folder:
+  garmin_connectiq_apps_2026-12-05.csv         2,894 Connect IQ listings (price, download bucket, reviews, first-approval date)
+  garmin_gopro_app_reviews_2026-12-05.json     all 231 reviews of Garmin's paid GoPro app (reviewer names removed)
+  jetbrains_paid_freemium_plugins_2026-12-05.csv  all 647 paid + 503 freemium JetBrains plugins
+  superhive_addons_sample_2026-12-05.csv       430 Superhive add-ons (289 newest + 141 top sellers)
+
+BOTTOM LINE
+1. Public counters confirm independent developers earn real money in three ecosystems: Superhive (Blender), Garmin Connect IQ, JetBrains. Superhive has paid creators $54.0M cumulative [OBSERVED]; Garmin native payments carry small developers' paid apps to 1,000-100,000+ downloads [OBSERVED].
+2. The late-2026 AI-clone flood seen on Atlassian has reached all three:
+   - JetBrains: 233 paid plugins listed since ~Aug 2026, median 46 downloads; vendors with 20-58 plugins each, incl. TechnofyStore (also Atlassian's flooder) [OBSERVED].
+   - Garmin: 1,200 watch-face releases from 199 developers in 3 days; "paid + Lite" twin pattern on 2026-11-30 for sauna, tide, breathing apps [OBSERVED].
+   - Superhive: 289 add-ons show "Published <=8 days ago", one creator has 47 of them [OBSERVED].
+3. Publicly requested demand gets cloned within weeks. Garmin forum requests (tennis 19.6k views, CGM/Libre 15k, padel 5.8k, canoe, sleep timer) already had 15 tennis, 30 padel, 8 glucose, 3 canoe apps by late Nov 2026, mostly approved Nov 2026 [OBSERVED]. Same pattern prior Team A saw on Atlassian.
+4. New listings get some early traction, but only a minority, mostly creators who already have an audience:
+   - Superhive: 22/289 (7.6%) of add-ons published <=8 days ago already show >=10 sales [OBSERVED]; window included a site-wide Black Friday sale and top new sellers are established creators.
+   - Garmin paid watch-apps approved Jul-Sep 2026: 11/20 reached the 100-999 bucket, none 1,000. Approved Oct-mid-Nov 2026: 25/29 still at 1-9 or 10-99 [OBSERVED; sample biased to recently updated apps].
+5. No ecosystem clears the owner's gates with evidence. Best is a time-boxed Garmin experiment needing no build first (monitor the public API; build one app only if a threshold is met). Base case for a single app is well below $250/month.
+
+ECOSYSTEM SURVEY (20 mechanisms)
+ #  Ecosystem                                   Counter?                         Key observation                                              Verdict
+ 1  Garmin CIQ paid utility/wellness apps        Yes (API: dl bucket, reviews,     2025-26 indie paid apps reach 1k-10k+                         Deep dive -> I-01
+                                                  price, approval date)
+ 2  Garmin hardware-tied (GoPro Mission 1 Pro/   Yes                              Official $5.99 app 3.2*, 13/47 2026 reviews ask for new        Deep dive -> I-02
+    MAX2 control)                                                                  cameras, 0 dev replies
+ 3  Superhive (Blender Market) add-ons           Yes ("Sales N+" >=10, ratings,   $54.0M paid to creators; 7,437 add-ons; new listings sell    Deep dive -> I-03
+                                                  publish date)
+ 4  JetBrains Marketplace paid plugins           Yes (downloads, API)             2026-H2 paid cohort median 46 downloads, p90 222             Reject (I-04)
+ 5  Garmin watch faces                           Yes                              69/120 top faces paid, but 1,200 releases in 3 days; new     Reject (I-05)
+                                                                                   paid faces median 0 reviews
+ 6  Garmin forum-requested niches                Yes                              Cloned within weeks; CGM is medical                          Reject (I-06)
+ 7  Elgato Stream Deck marketplace               Rank only, no counts             4 of top-300 plugins paid; 1 created 2025+                   Reject (I-07)
+ 8  Figma Community paid plugins                 API 403                          Not observed                                                 Reject, no evidence (I-08)
+ 9  SketchUp Extension Warehouse                 Downloads in front end; API auth Not observed                                                 Needs evidence (I-09)
+10  Google Workspace Marketplace                 Install counts                   Prior A-06 (~20 QBO add-ons, 0-174 users); nothing new        Reject (prior)
+11  Chrome Web Store                             User counts                      Prior #29, A-11, F-03; nothing new                           Reject (prior)
+12  Atlassian                                    Installs                         Prior: median paid app has 3 installs                        Reject (prior)
+13  Obsidian/Raycast/Home Assistant/Alfred       Downloads only                   No in-store payments found; not verified [UNKNOWN]           Reject (I-10)
+14  TradingView invite-only scripts              n/a                              Next to trading signals; settled conclusions                 Reject (I-11)
+15  Xero / QuickBooks app stores                 Reviews only                     Certification/partner tiers; nothing new vs prior            Reject/park (I-12)
+16  Clio/Jobber/ServiceTitan/Procore             No                               Prior A-07, A-10; gated                                      Reject (prior)
+17  monday/Wix/BigCommerce/Zoho/HubSpot          Partly                           Not investigated (no search budget)                          UNKNOWN (I-13)
+18  Microsoft AppSource / Office add-ins         No                               Not investigated                                             UNKNOWN (I-13)
+19  Autodesk App Store                           ?                                Not investigated                                             UNKNOWN (I-13)
+20  Zapier partner payouts                       n/a                              No payout programme for builders known; not verified         UNKNOWN (I-13)
+
+DEEP DIVE 1: GARMIN CONNECT IQ (paid apps, native payments)
+Source: apps.garmin.com/api/appsLibraryExternalServices/api/asw/apps (public JSON used by the store front end; pageSize max 30; sorts mostPopular/mostRecent). Collected 2,894 listings: top 120 popular per type x 4 types, plus ~1,200 most recently released per type.
+Developers earn here [OBSERVED; downloads are lower bounds of Garmin's buckets]:
+  Black Hawk Elite watch face (TitanicTurtle)   $2.99  >=100,000 dl  4,354 reviews  first approved 2026-03-13
+  Cile watch face (VAW.BE)                      $1.99  >=100,000 dl  32,886 reviews  2025-04-04
+  Hybrid Smash: Hyrox Tracker (Multipassionate) $8.49  >=1,000   dl  58 reviews     2026-01-06
+  Peak Finder Compass (Rampo)                   $3.49  >=1,000   dl  31 reviews     2026-05-11
+  Flight Scanner Pro (ScannerApp)               $2.99  >=1,000   dl  30 reviews     2026-08-06
+  Atmos air-quality widget (TitanicTurtle)      $2.49  >=10,000  dl  1,092 reviews  2026-07-29
+  Crossy Road 3D (MangoIQ)                      $1.99  >=10,000  dl  249 reviews    2026-06-26
+  Sauna tracker PRO (Stanislav.Bures)           $2.99  >=10,000  dl  127 reviews    2023-01-23
+  GoPolar cold plunge/sauna                     $2.75  >=1,000   dl  127 reviews    2025-02-21
+  WHM breathing+                                $4.99  >=1,000   dl  622 reviews    2024-12-26
+- Revenue example [ESTIMATED]: Hyrox Tracker >= $8.5k gross in 11 months IF each download is a purchase. That is UNKNOWN: paid apps show hasTrialMode=false and the store UI has an "Unlock" button.
+- Garmin revenue share and payout terms: UNKNOWN (monetization docs are JS-rendered and returned no text).
+- Friction [OBSERVED, forum announcement 2025-02-17]: trader verification required; paid apps hidden until complete; review "several business days". [OBSERVED 2025-11-20]: purchases only in the Connect IQ Store mobile app.
+Long tail and discovery [OBSERVED, biased to recently updated apps]:
+  Paid watch-apps approved 2026-H1   n=5   buckets 10 / 100 / 1k / 1k / 10k
+  Paid watch-apps approved Jul-Sep   n=20  0-9: 5; 10-99: 4; 100-999: 11
+  Paid watch-apps approved Oct-Nov15 n=29  1-9: 13; 10-99: 12; 100-999: 4
+  Paid watch faces Jul-Sep 2026      n=70  49 in 10-99; median 0 reviews
+  Saturation: 1,200 watch-face releases / 199 devs / 3 days; 1,030 watch-app releases / 581 devs / 5 days.
+  Niche counts: 23 apps contain "sauna", 30 "padel", 17 "hyrox", 15 "tennis"; twins published 2026-11-30 (Saunaround/Lite, Tidebox/Lite, Breathsteps/Lite, Breathtable/Lite).
+Gap evidence, low-rated paid incumbents [OBSERVED via reviews endpoint]:
+- Sauna tracker PRO (3.7*, 10k+): crashes and watch restarts on Fenix 8 / Venu X1; touchscreen can't be disabled and toggles phases in the sauna; wrong temperature; no clock; unreadable red UI.
+  Counter-evidence: "Sauna Cold Plunge Timer" ($2.99, approved 2026-07-01) still in 1-9 bucket after 5 months; "Loyly" ($1.99, approved 2026-11-25) reached 100+ in 10 days.
+- Pull-Up Hero (3.4*): wrong rep counting (hard signal-processing problem).
+- GoPro Camera Control (Garmin, $5.99, 3.2*, 231 reviews): supports HERO9-HERO13 only; 13 of 47 reviews in 2026 complain Mission 1 Pro / MAX2 unsupported; 0 developer replies.
+Maintenance: new devices every year need SDK/device-list rebuilds; paid users email the developer and ask for refunds in reviews.
+
+DEEP DIVE 2: SUPERHIVE (formerly Blender Market)
+Market stats page [OBSERVED, superhivemarket.com/market-stats, cumulative]: 7,685 creators; 75,877 products; 7,437 add-ons; $54,015,039 paid to creators; 5,874,403 items sold; 1,147,599 customers.
+- Average lifetime payout per creator ~$7.0k [ESTIMATED: $54.0M / 7,685], heavily skewed. Top sellers: Auto-Rig Pro 72,300+, Hard Ops/Boxcutter 48,700+, MACHIN3tools 36,700+ sales [OBSERVED].
+- Fees [OBSERVED, support article 184]: Basic plan creator receives (price - 3% merchant fee) x 80%; a $20 product pays $15.52.
+- Payouts [OBSERVED, articles 46, 284]: $25 minimum; new creators 30-day hold.
+- Onboarding [OBSERVED, article 55]: no application; each new creator's first product reviewed; one product in progress at a time for new creators.
+New listings and long tail [OBSERVED]:
+- Of 289 newest add-ons (published 2 h to 8 days ago), 22 show a sales counter >=10, 6 show 100+. Counter hidden below 10, so the other 267 have <10 sales.
+- 100+ sales within 8 days came from established multi-product creators (pamir-bal "Blender Procedural", toprak-tatveren, miladkambari with 86 items), during a site-wide 35%-off event.
+- Young hits (<=12 months): Smart Remesh ($17, 3,500+ sales, 4 months), Goo Physics ($20, 2,500+, 8 months), SurfaceFlow, LightPainter.
+- Caveat: whether "Published" resets on update is UNKNOWN; bundles may inflate counters.
+Fit for owner: buyers are 3D artists; sellers are deep Blender tools (remeshing, physics, procedural generators). Blender's Python API changes across releases (4.2 extensions; listings show 4.2-5.3 ranges). Requires Blender domain skill and usually a YouTube/social audience; neither shown for the owner.
+
+DEEP DIVE 3: JETBRAINS MARKETPLACE (killed with data)
+All 647 paid plugins via plugins.jetbrains.com/api/searchPlugins. Cohort estimated from plugin-ID -> first-update-date calibration on 25 samples.
+  Paid cohort       n    median dl   p90 dl    >=10k dl
+  pre-2023          101  19,147      318,884   63
+  2023-24           76   4,100       33,990    23
+  Q4-2024-2025      96   662         10,911    11
+  2026-H1           141  333         2,848     4
+  Aug-Dec 2026      233  46          222       1
+Top new-listing vendors (2026+): Oskuvi 58, TechnofyStore 49, Jetplugins 38, ReadyStack 38, AFK Mesh 32 [OBSERVED]. Downloads include trials. Revenue share not verified [UNKNOWN]. Verdict: REJECT (same flood pattern as Atlassian).
+
+RANKED RECOMMENDATIONS
+1. I-01 Garmin Connect IQ "fix-the-incumbent" paid utility (sauna tracker first) - PROMISING BUT REQUIRES ADDITIONAL EVIDENCE.
+   Why first: only ecosystem where 2025-26 newcomers without a visible audience reached 1k-10k paid downloads at $2-8.49; build cost ~$0.
+   Blocking unknowns: (a) Garmin revenue share/payout; (b) whether download buckets = purchases; (c) whether the November clone flood stops new apps reaching 100+.
+   Smallest experiment (no build, $0, ~1 h): re-pull the public API on 2026-12-19 and 2027-01-05 for the 29 paid watch-apps approved Oct-Nov 2026 (IDs in CSV). PASS: >=30% reach 100-999 within 60 days of approval AND at least 2 single-app developers do. Only then build one app: sauna/cold-plunge tracker fixing documented Sauna tracker PRO complaints (touch lock, clock, high-contrast UI, crash-free on Fenix 8).
+   Forecast [ESTIMATED; assumes 70% net share and each download = purchase]: one app base ~$30-60/mo at d90, optimistic ~$250/mo (Peak Finder-type), conservative $0. Fails the $250 gate alone; a 3-4 app portfolio might reach it, but the clone flood makes each additional app less likely to be found.
+2. I-02 GoPro Mission 1 Pro / MAX2 controller for Garmin - PROMISING BUT REQUIRES ADDITIONAL EVIDENCE.
+   Moat: needs physical cameras (deters AI cloners). Demand [OBSERVED]: official app 1,000+ dl at $5.99; 13 of 47 2026 reviews ask for these cameras.
+   Blockers: fails <=$50 start gate unless owner owns a camera; Open GoPro BLE support for these models UNKNOWN; Garmin can fix its own app any time.
+3. I-03 Superhive Blender add-on - PROMISING BUT REQUIRES ADDITIONAL EVIDENCE.
+   Strongest public sales evidence of any ecosystem; transparent fees (80% after 3%). But new-listing winners are audience-holding Blender experts, the add-on flood is large, and no owner fit is shown. Not recommended unless the owner has Blender expertise.
+All other mechanisms rejected or UNKNOWN (see opportunities.jsonl): 11 rejected, 5 unknown/not investigated.
