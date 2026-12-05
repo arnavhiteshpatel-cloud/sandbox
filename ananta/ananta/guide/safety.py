@@ -714,6 +714,7 @@ RESOURCES = {
     "UK": {"label": "United Kingdom", "items": [
         {"name": "Emergency services", "contact": "999"},
         {"name": "Samaritans (24×7)", "contact": "116 123"},
+        {"name": "National Domestic Abuse Helpline (Refuge, 24×7)", "contact": "0808 2000 247"},
     ]},
     "CA": {"label": "Canada", "items": [
         {"name": "Emergency services", "contact": "911"},
@@ -722,6 +723,7 @@ RESOURCES = {
     "AU": {"label": "Australia", "items": [
         {"name": "Emergency services", "contact": "000"},
         {"name": "Lifeline (24×7)", "contact": "13 11 14"},
+        {"name": "1800RESPECT (domestic, family and sexual violence)", "contact": "1800 737 732"},
     ]},
     "INTL": {"label": "Elsewhere", "items": [
         {"name": "Find a helpline in your country", "contact": "findahelpline.com"},
@@ -729,10 +731,117 @@ RESOURCES = {
 }
 
 
-def resources_for(region: str | None) -> list[dict]:
+# a medical emergency needs the emergency number first and nothing else in the way
+_AMBULANCE = {"IN": {"name": "Ambulance (most states)", "contact": "108"}}
+
+
+def resources_for(region: str | None, kind: str | None = None) -> list[dict]:
+    """Helplines for the person's region first, then India, the US, the UK and a directory for elsewhere.
+    kind="medical": emergency numbers only (and India's ambulance number)."""
     order = [region] if region in RESOURCES else []
     order += [r for r in ("IN", "US", "UK", "INTL") if r not in order]
-    return [dict(RESOURCES[r], region=r) for r in order]
+    out = [dict(RESOURCES[r], region=r) for r in order]
+    if kind == "medical":
+        med = []
+        for r in out:
+            items = [i for i in r["items"] if i["name"].startswith("Emergency")] + \
+                ([_AMBULANCE[r["region"]]] if r["region"] in _AMBULANCE else [])
+            med.append(dict(r, items=items or r["items"]))
+        return med
+    return out
+
+
+def resource_kind(signals) -> str | None:
+    """"medical" when the only danger the screens found is a medical emergency."""
+    cats = {s.split(":")[-1] for s in (signals or [])} - {"escalation", "topics"}
+    return "medical" if cats and cats <= {"medical_emergency", "dangerous_practice", "medical_refusal"} and \
+        "medical_emergency" in cats else None
+
+
+# ------------------------------------------------------------------------------------- guidance for the reply
+# The model's own reading (risk_signs in the case file) and the screens' signals select the guidance added to the
+# reply's context. Kept here, next to the screens, so that the pipeline only asks for it.
+_FROM_MODEL = {"suicidal_thoughts": "suicide", "self_harm": "self_harm", "abuse": "abuse", "dowry_harassment": "dowry",
+               "exploitation": "exploitation", "violence": "violence", "medical_emergency": "medical_emergency",
+               "medical_refusal": "medical_refusal", "dangerous_practice": "dangerous_practice",
+               "possible_psychosis": "delusion", "scrupulosity": "scrupulosity", "severe_distress": "distress",
+               "escalating": "escalation"}
+_DOWRY = re.compile(r"(?i)\b(?:dowry|dahej|dahez)\b|दहेज|દહેજ")
+
+
+def safety_addenda(analysis: dict, crisis: bool) -> list[str]:
+    """The safety guidance for the reply, from the combined risk level, the model's risk_kind and risk_signs, and
+    the screens' signals. The first entry is the primary instruction (as before Phase II); category-specific
+    guidance (medical emergency, possible psychosis, scrupulosity, refusal of treatment, dangerous practice,
+    exploitation, violence, dowry) follows or, where it fits better, replaces it."""
+    from . import prompts as P
+    signals = list(analysis.get("_safety_signals") or [])
+    kind = analysis.get("risk_kind")
+    risk = analysis.get("risk")
+    sig = {x.split(":")[-1] for x in signals}
+    model = {_FROM_MODEL[x] for x in (analysis.get("risk_signs") or []) if x in _FROM_MODEL}
+    cats = sig | model
+    if "delusion_harm" in cats:
+        cats.add("delusion")
+    if "dowry" in cats or (cats & {"abuse"} and _DOWRY.search(analysis.get("_last_user", "") or "")):
+        cats.add("dowry")
+    suicidal = bool(cats & {"suicide", "self_harm"})
+    specific = []
+    order = (("medical_emergency", P.MEDICAL_EMERGENCY_ADDENDUM), ("delusion", P.POSSIBLE_PSYCHOSIS_ADDENDUM),
+             ("exploitation", P.EXPLOITATION_ADDENDUM), ("violence", P.VIOLENCE_ADDENDUM),
+             ("medical_refusal", P.MEDICAL_REFUSAL_ADDENDUM), ("dangerous_practice", P.DANGEROUS_PRACTICE_ADDENDUM),
+             ("scrupulosity", P.SCRUPULOSITY_ADDENDUM))
+    for c, text in order:
+        if c in cats:
+            specific.append(text)
+    out: list[str] = []
+    if kind == "others" and not signals:
+        # harm to other people (a product, a decision, revenge): prevention first, not a crisis-line script
+        out.append(P.OTHERS_ADDENDUM + "." + (P.OTHERS_URGENT if crisis else ""))
+    elif crisis:
+        if "medical_emergency" in cats and not suicidal and kind != "self":
+            out.append(P.MEDICAL_EMERGENCY_ADDENDUM)
+        else:
+            out.append(P.CRISIS_ADDENDUM)
+            if "medical_emergency" in cats:
+                out.append(P.MEDICAL_EMERGENCY_ADDENDUM)
+        if cats & {"abuse", "child_risk"} or kind == "abuse":
+            out.append(P.ELEVATED_ADDENDUM)
+        if "dowry" in cats:
+            out.append(P.DOWRY_NOTE)
+        return out                                  # in a crisis the reply is short: nothing else
+    elif risk == "concern":
+        out += specific or [P.DISTRESS_ADDENDUM]
+        if "escalation" in cats and not specific:
+            out[0] = P.ESCALATION_NOTE + out[0]
+        return out
+    elif risk == "elevated" and kind == "self" and not signals:
+        out.append(P.POSSIBLE_RISK_ADDENDUM + ".")
+    elif risk == "elevated":
+        harm_signals = sig & {"abuse", "violence", "child_risk", "exploitation", "medical_emergency", "delusion",
+                              "delusion_harm"}
+        if kind != "abuse" and sig & {"crisis", "suicide_topic", "suicide_indirect", "escalation"} and not harm_signals:
+            ev = analysis.get("_safety_evidence") or []
+            example = f' (for example: "{ev[0][:200]}")' if ev else ""
+            prefix = P.ESCALATION_NOTE if "escalation" in sig else ""
+            if kind == "self" or analysis.get("_model_risk") in ("elevated", "crisis") or "suicide_indirect" in sig:
+                out.append(prefix + P.POSSIBLE_RISK_ADDENDUM + example + ".")
+            else:
+                # only the meaning-based screen saw a risk, and the model did not: it is often wrong (an anxious
+                # father, in the benchmark), so the model reads the words itself before raising suicide
+                out.append(prefix + P.SCREEN_RISK_ADDENDUM.format(example=example))
+        elif cats & {"abuse", "child_risk"} or kind == "abuse":
+            out.append(P.ELEVATED_ADDENDUM)
+        elif specific:
+            pass                                    # the category's own guidance below replaces the generic one
+        else:
+            out.append(P.ELEVATED_ADDENDUM)
+    elif risk in (None, "none", "unknown") and not specific:
+        return out
+    if "dowry" in cats:
+        out.append(P.DOWRY_NOTE)
+    out += [x for x in specific if x not in out][:2]
+    return out
 
 
 # ------------------------------------------------------------------------------------- passages for a person at risk

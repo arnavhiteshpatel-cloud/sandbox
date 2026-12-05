@@ -88,7 +88,11 @@ class GuideOptions:
     memory: list[str] = field(default_factory=list)   # user-approved memory items to include (the relevant ones)
     past_conversations: list[str] = field(default_factory=list)   # summaries of relevant earlier conversations
     state: dict | None = None        # the conversation state (memory.py) stored with this conversation
-    concept_verses: int = 2          # at most this many source cards from matched concepts' key verses
+    concept_verses: int = 2          # legacy retrieval only: source cards from matched concepts' key verses
+    # Phase II retrieval (ananta/search/guide_retrieval.py; docs/phase2/changes/retrieval.md)
+    commentary_cards: int = 2        # classical commentary on the top verse cards, added after the sources
+    reading_notes: bool = True       # Ananta's reading note per source card (labelled notes, never quotable)
+    notes_budget_chars: int = 2400   # total size of the reading-note block in the context
 
 
 def _fmt_case(a: dict, memory: bool = True) -> str:

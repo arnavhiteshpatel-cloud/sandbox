@@ -57,19 +57,19 @@ CONTEXT_NOTE = (
 
 # ------------------------------------------------------------------------------------------ numbers
 
-_OCR_DIGIT = {"I": "1", "l": "1", "i": "1", "|": "1", "!": "1", "T": "1", "t": "1", "J": "1", "j": "1", "L": "1",
-              "]": "1", "[": "1", "O": "0", "o": "0", "Q": "0", "D": "0", "S": "58", "s": "58", "B": "8",
+_OCR_DIGIT = {"I": "1", "l": "1", "i": "1", "|": "1", "!": "1", "T": "1", "t": "1", "J": "17", "j": "17", "L": "1",
+              "]": "17", "[": "1", "O": "0", "o": "0", "Q": "0", "D": "0", "S": "58", "s": "58", "B": "8",
               "g": "9", "q": "9", "Z": "2", "z": "2", "G": "6", "b": "6", "A": "4", "n": "11", "H": "11",
               "y": "7", "?": "7", "&": "8", "$": "8", "e": "6"}
 
-_NUM_HEAD = re.compile(r"^([0-9IlLiTtJjSsOoQDBgqZzGbAnHy|!?&$\[\]e]{1,4}(?:\s[0-9IlTtio]{1,2}){0,2})"
+_NUM_HEAD = re.compile(r"^((?:'?[0-9IlLiTtJjSsOoQDBgqZzGbAnHy|!?&$\[\]e]'?){1,4}(?:\s[0-9IlTtio]{1,2}){0,2})"
                        r"\s?[.,·:]\s*")
 _JUNK_PREFIX = re.compile(r"^[^\w\s]{1,3}\s+|^[a-z]{1,2}[^\w\s]{0,2}\s+(?=\d)")
 
 
-def num_candidates(tok: str, limit: int = 64) -> set[int]:
-    """All integers an OCR'd number token can stand for (I/l/T→1, O/o→0, S→5|8, 'no'→110 …)."""
-    tok = tok.replace(" ", "")
+def num_candidates(tok: str, limit: int = 256) -> set[int]:
+    """All integers an OCR'd number token can stand for (I/l/T→1, O/o→0, S→5|8, j→1|7, 'no'→110 …)."""
+    tok = tok.replace(" ", "").replace("'", "")
     opts = []
     for ch in tok:
         if ch.isdigit():
@@ -114,8 +114,14 @@ _CHAPTER = re.compile(r"^\W{0,2}C\s?h?\s?[a-z]{2,4}t?\s?[ec]r\s+([IVXLl1T]{1,5})
 _PRINTED_PAGE = re.compile(r"^\s*(\d{1,3})\s|\s(\d{1,3})\s*$")
 
 
+_HEAD_LOOSE = re.compile(r"^\W{0,3}(?:\d{1,3}\s+.*)?[IVXLTl1in]{1,5}\s*[,.]\s*[\dIlTSsOoZz]{1,4}\s*[.,-]?(?:\s+[A-Za-z].*)?$")
+
+
 def is_running_head(p: c.DPara) -> bool:
-    return p.idx == 0 and len(p.lines) == 1 and bool(_HEAD.search(p.lines[0]))
+    if p.idx != 0 or len(p.lines) != 1:
+        return False
+    ln = p.lines[0]
+    return bool(_HEAD.search(ln) or (_HEAD_LOOSE.match(ln) and len(ln) < 70))
 
 
 def printed_page(head: str) -> int | None:

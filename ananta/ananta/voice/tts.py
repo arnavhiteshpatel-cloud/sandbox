@@ -274,6 +274,21 @@ LEXICON: dict[str, str] = {
     "kaṭha": "Katha", "īśa": "Isha", "chāndogya": "Chandogya", "bṛhadāraṇyaka": "Brihadaranyaka",
     "māṇḍūkya": "Mandukya", "muṇḍaka": "Mundaka", "taittirīya": "Taittiriya",
     "kṛṣṇadvaipāyana": "Krishna Dvaipayana", "rādhā": "Radha", "yaśodā": "Yashoda",
+    # added in Phase II: terms and names that recur in Ananta's replies
+    "bhagavān": "Bhagavan", "bhagavan": "Bhagavan", "īśvara's": "Ishvara's", "vidura": "Vidura",
+    "droṇa": "Drona", "droṇācārya": "Dronacharya", "abhimanyu": "Abhimanyu", "śakuni": "Shakuni",
+    "gāndhārī": "Gandhari", "nārada": "Narada", "prahlāda": "Prahlada", "dhruva": "Dhruva",
+    "sāvitrī": "Savitri", "satyavān": "Satyavan", "damayantī": "Damayanti", "ekalavya": "Ekalavya",
+    "śabarī": "Shabari", "vibhīṣaṇa": "Vibhishana", "mīrābāī": "Meerabai", "mīrā": "Meera",
+    "tulasīdāsa": "Tulsidas", "tulsīdās": "Tulsidas", "kabīr": "Kabir", "vivekānanda": "Vivekananda",
+    "sthitaprajña": "sthitapragya", "vairāgya": "vairagya", "abhyāsa": "abhyasa", "śraddhā": "shraddha",
+    "prasāda": "prasada", "sevā": "seva", "ahaṃkāra": "ahankara", "ahaṅkāra": "ahankara", "prāṇa": "prana",
+    "samādhi": "samadhi", "dhyāna": "dhyana", "pūjā": "pooja", "kīrtana": "kirtana", "sādhanā": "sadhana",
+    "karmayoga": "karma yoga", "karma-yoga": "karma yoga", "bhaktiyoga": "bhakti yoga",
+    "jñānayoga": "gyana yoga", "svadharme": "svadharme", "kṣetra": "kshetra", "kṣetrajña": "kshetragya",
+    "tyāga": "tyaga", "saṃnyāsa": "sannyasa", "sannyāsa": "sannyasa", "lokasaṃgraha": "loka sangraha",
+    "sattva": "sattva", "rajas": "rajas", "māyā": "maya", "līlā": "leela", "nirvāṇa": "nirvana",
+    "vāsanā": "vasana", "saṃskāra": "samskara", "saṃskāras": "samskaras", "anāsakti": "anasakti",
 }
 
 # Tier 2 (Kokoro only): phonemes (espeak-style IPA) for words espeak-ng mispronounces.
@@ -315,7 +330,27 @@ KOKORO_IPA: dict[str, str] = {
     "mantra": "mˈʌntɹə", "mantras": "mˈʌntɹəz", "kshatriya": "kʃˈʌtɹɪjə", "shree": "ʃɹˈiː",
     "sri": "ʃɹˈiː", "yagya": "jˈʌɡjə", "nishkama": "nˈɪʃkɑːmə", "svadharma": "svədˈʌɹmə",
     "rama": "ɹˈɑːmə", "ravana": "ɹˈɑːvənə", "draupadi's": "dɹˈaʊpədiːz",
+    # added in Phase II (espeak-ng en-us read these with English spelling rules)
+    "bhagavan": "bˈʌɡəvɑːn", "bhagwan": "bˈʌɡvɑːn", "vidura": "vˈɪdʊɾə", "drona": "dɹˈoʊnə",
+    "dronacharya": "dɹˌoʊnɑːtʃˈɑːɹjə", "abhimanyu": "ˌʌbɪmˈʌnjuː", "shakuni": "ʃˈʌkʊniː",
+    "prahlada": "pɹəhlˈɑːdə", "savitri": "sˈɑːvɪtɹiː", "damayanti": "dˌʌməjˈʌntiː",
+    "vibhishana": "vɪbˈiːʃənə", "vivekananda": "vˌɪveɪkˈɑːnəndə", "tulsidas": "tˈʊlsiːdɑːs",
+    "sthitapragya": "stˌɪtəpɹˈʌɡjə", "vairagya": "vaɪɹˈɑːɡjə", "abhyasa": "əbjˈɑːsə",
+    "shraddha": "ʃɹˈʌddɑː", "prasada": "pɹəsˈɑːdə", "prasad": "pɹəsˈɑːd", "seva": "sˈeɪvɑː",
+    "ahankara": "əhˈʌŋkɑːɹə", "prana": "pɹˈɑːnə", "samadhi": "səmˈɑːdiː", "dhyana": "djˈɑːnə",
+    "kirtana": "kˈiːɹtənə", "kirtan": "kˈiːɹtən", "sannyasa": "sənjˈɑːsə", "sannyasi": "sənjˈɑːsiː",
+    "tyaga": "tjˈɑːɡə", "kshetra": "kʃˈeɪtɹə", "kshetragya": "kʃˌeɪtɹəɡjˈʌ", "leela": "lˈiːlɑː",
+    "lila": "lˈiːlɑː", "maya": "mˈɑːjɑː", "vasana": "vˈɑːsənɑː", "vasanas": "vˈɑːsənɑːz",
+    "samskara": "səmskˈɑːɹə", "samskaras": "səmskˈɑːɹəz", "anasakti": "ˌʌnɑːsˈʌktiː",
+    "sangraha": "sˈʌŋɡɹəhə", "dharmic": "dˈʌɹmɪk", "karmic": "kˈʌɹmɪk", "sadhu": "sˈɑːduː",
+    "swami": "swˈɑːmiː", "shastra": "ʃˈɑːstɹə", "shastras": "ʃˈɑːstɹəz", "rishikesh": "ɹˈɪʃiːkeɪʃ",
+    "arjuna's": "ˈɑːɹdʒʊnəz", "krishna's": "kɹˈɪʃnəz", "satsang": "sˈʌtsʌŋ", "japa": "dʒˈʌpə",
+    "upasana": "ʊpˈɑːsənə", "buddhi": "bˈʊddiː", "manas": "mˈʌnəs", "chitta": "tʃˈɪttə",
 }
+
+# Sanskrit compounds written as one word ("rajadharma", "karmayoga") are split before their last member so the
+# member is found in the lexicons ("raja dharma").  Only these endings are split; no English word ends in them.
+_COMPOUND_RE = re.compile(r"\b([A-Za-z]{3,}?)(dharma|karma|yoga|jnana|gyana|bhakti)\b")
 
 _IAST_CHARS = "āīūṛṝḷḹṅñṭḍṇśṣṃṁḥĀĪŪṚṜḶṄÑṬḌṆŚṢṂṀḤ"
 _IAST_GENERIC = [
@@ -357,8 +392,18 @@ def apply_lexicon(text: str) -> str:
         w = m.group(0)
         w = re.sub(r"c(?!h)", "ch", w)          # IAST c = "ch" (only in words with diacritics)
         w = re.sub(r"C(?!h)", "Ch", w)
-        return _ascii_fold(w)
-    return _IAST_WORD_RE.sub(generic, t)
+        w = _ascii_fold(w)
+        # English spelling rules read Sanskrit aspirates wrongly ("ph" as f, "th" as in "thin", "dh"/"bh" split
+        # across syllables); an English voice has no aspiration, so the plain consonant is the closest sound.
+        # Only words that carried IAST diacritics (certainly Sanskrit) are respelled this way.
+        return re.sub(r"([PpTtDdBbKkGg])h", r"\1", w)
+    t = _IAST_WORD_RE.sub(generic, t)
+
+    def compound(m: re.Match) -> str:
+        if m.group(0).lower() in KOKORO_IPA or m.group(0).lower() in LEXICON:
+            return m.group(0)
+        return m.group(1) + " " + m.group(2)
+    return _COMPOUND_RE.sub(compound, t)
 
 
 # ---- Indic scripts --------------------------------------------------------------------------

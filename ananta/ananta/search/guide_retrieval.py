@@ -167,6 +167,7 @@ class GuideRetriever:
         elif texts:
             matched = self.kindex.match_lexical(texts)
         info["situations"] = [(s["situation_id"], round(sim, 3)) for s, sim, _ in matched["situations"]]
+        info["situation_entries"] = [s for s, _, _ in matched["situations"]]
         resolve = lambda c: self._resolve(c, case_vec, query_text)        # noqa: E731
         if cfg.use_situations:
             for lst in self.kindex.situation_candidates(matched["situations"]):
