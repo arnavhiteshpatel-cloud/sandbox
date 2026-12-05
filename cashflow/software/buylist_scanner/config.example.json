@@ -1,0 +1,23 @@
+{
+  "costs": {
+    "sales_tax_rate": 0.07,
+    "buy_ship_per_card": 0.3,
+    "buy_fee_rate": 0.0,
+    "sell_ship_per_card": 0.2,
+    "downgrade_share": 0.2,
+    "downgrade_factor": 0.85,
+    "payout_fee_rate": 0.0
+  },
+  "rules": {
+    "max_ck_buy": 100.0,
+    "min_ck_buy": 1.0,
+    "min_net": 1.0,
+    "min_margin": 0.15,
+    "min_ck_qty": 1,
+    "min_ask_qty": 1
+  },
+  "basket_budget": 150.0,
+  "copies_per_printing": 2,
+  "data_dir": "data",
+  "keep_reports_days": 60
+}
