@@ -506,8 +506,8 @@ def choose_model(model: str | None = None, profile: str | None = None, pull: boo
 
     Order: the profile's model, then the tier default, then its fallback chain; the first one that is installed or
     downloads successfully is used. An explicit `model` or `profile` always updates the settings. Otherwise (a
-    plain `ananta setup`) a model the person chose themselves (a tag that is not in the catalog) is kept, and depth
-    is set only the first time (when no profile has been saved yet)."""
+    plain `ananta setup`) a model the person chose themselves (an installed tag that is not in the catalog) is kept
+    and nothing is downloaded, and depth is set only when none is stored yet."""
     from . import hardware as H
     from .userdata import UserData
     ud = UserData()
@@ -535,6 +535,11 @@ def choose_model(model: str | None = None, profile: str | None = None, pull: boo
         _say(f"Ollama {hw['ollama_version']} is older than {need}, which Ananta's models need. Update Ollama (its "
              "menu-bar icon › Check for Updates, or run Install Ananta.command again), then run setup again.")
         return None
+    cur_model = str(cur.get("llm_model") or "")
+    if not (model or profile) and cur_model and cur_model not in (cfg.get("models") or {}) and cur_model in have:
+        _say(f"Keeping the model you chose, {cur_model} (the recommendation for this Mac is {p['model']}; "
+             f"switch with `ananta profile {p['profile']}`).")
+        return dict(p, model=cur_model)
     chosen = None
     for c in p["chain"]:
         if c["tag"] in have:
@@ -549,14 +554,8 @@ def choose_model(model: str | None = None, profile: str | None = None, pull: boo
         _say("No language model could be downloaded. Check the internet connection and run setup again.")
         return None
     final = dict(p, model=chosen["tag"], num_ctx=chosen["num_ctx"])
-    cur_model = str(cur.get("llm_model") or "")
-    own_choice = bool(cur_model) and cur_model not in (cfg.get("models") or {}) and cur_model in have
     if model or profile:
         ud.set_settings(H.profile_settings(final))
-    elif own_choice:
-        _say(f"Keeping the model you chose, {cur_model} (the recommendation for this Mac is {chosen['tag']}; "
-             f"switch with `ananta profile {p['profile']}`).")
-        return final
     else:
         upd = H.profile_settings(final)
         if cur.get("hw_profile") or "depth" in cur:

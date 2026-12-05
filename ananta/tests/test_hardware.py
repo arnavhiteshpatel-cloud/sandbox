@@ -356,8 +356,9 @@ def test_setup_falls_back_when_the_download_fails_and_keeps_a_personal_choice(ho
     assert r["model"] == "gemma4:12b-nvfp4" and UserData().get_settings()["llm_model"] == "gemma4:12b-nvfp4"
     fake.installed.append("my-own-model:7b")
     UserData().set_settings({"llm_model": "my-own-model:7b"})
+    fake.pulled.clear()
     cli.choose_model()
-    assert UserData().get_settings()["llm_model"] == "my-own-model:7b"
+    assert UserData().get_settings()["llm_model"] == "my-own-model:7b" and fake.pulled == []
     assert "Keeping the model you chose" in capsys.readouterr().out
 
 
