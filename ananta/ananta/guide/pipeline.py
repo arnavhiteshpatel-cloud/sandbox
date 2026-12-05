@@ -93,6 +93,14 @@ class GuideOptions:
     commentary_cards: int = 2        # classical commentary on the top verse cards, added after the sources
     reading_notes: bool = True       # Ananta's reading note per source card (labelled notes, never quotable)
     notes_budget_chars: int = 2400   # total size of the reading-note block in the context
+    # Ablation switches (docs/phase2/changes/orchestration.md; eval/phase2/harness/systems/*.json)
+    retrieval: str = "phase2"        # "phase2" | "phase1": the Phase I retrieve stage (Guide._retrieve_phase1)
+    orchestration: str = "phase2"    # "phase2" | "phase1": Phase I COMPOSE prompt and history window, no PLAN, no KB
+    # Phase II orchestration (orchestration team)
+    mode: str | None = None          # what the person chose for this turn: listen | think | scripture | practical
+    plan: bool = True                # the PLAN call between RETRIEVE and COMPOSE (orchestration "phase2" only)
+    kb_budget_words: int = 550       # checked reading notes / situations / concepts block (kb.py) in COMPOSE
+    situation_cards: int = 1         # source cards fetched from the matched situations' primary loci, when missing
 
 
 def _fmt_case(a: dict, memory: bool = True) -> str:

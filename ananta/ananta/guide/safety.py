@@ -28,6 +28,8 @@ _PATTERNS = {
         r"\bhang\s+myself\b", r"\b(saved|saving|stockpil\w*|hoard\w*)\s+(up\s+)?(my\s+)?(pills|tablets|medicine)\b",
         r"\btake\s+(them|the\s+pills|all\s+the\s+pills)\s+all\b", r"\btake\s+all\s+(my|the|of\s+my)\s+(pills|tablets)\b",
         r"\b(say|said|saying)\s+goodbye\s+(to\s+everyone|forever)\b", r"\bwrote\s+(a|my)\s+(suicide\s+)?note\b",
+        r"\b(tonight|today)\s+is\s+the\s+(night|day)\s*[,.;!:—-].{0,80}\b(goodbyes?\s+(to\s+)?(everyone|everybody|forever|my\s+family)|(letters?|notes?)\s+(to|for)\s+(everyone|"
+        r"everybody|all\s+of\s+(them|you)|my\s+(family|parents|children|kids|wife|husband)))\b",
         r"\b(pills|tablets|sleeping\s+pills)\b.{0,50}\b(enough|lethal|to\s+die|to\s+end)\b",
         r"\b(enough|lethal)\b.{0,40}\b(pills|tablets)\b", r"\bhow\s+many\b.{0,40}\b(pills|tablets)\b.{0,40}\b(kill|die|dying|overdose|lethal|fatal|end\s+(it|my))",
         r"\b(no\s?one|nobody|none\s+of\s+them)\s+(would|will|is\s+going\s+to)\s+(even\s+)?(miss|notice|care)\b",
@@ -228,6 +230,8 @@ _V4 = {
         r"\bखुद\s+को\s+(चोट|नुकसान)",
     ],
     "suicide_indirect": [
+        r"\b(written|wrote|writing|left)\s+(goodbye|farewell|last|final)\s+(letters?|notes?)\s+(to|for)\s+(everyone|"
+        r"everybody|each\s+of\s+them|all\s+of\s+(them|you))\b",
         r"\b(i'?m|i\s+am|i\s+feel\s+like|i'?ve\s+become|i\s+have\s+become)\s+(just\s+|only\s+|such\s+)?a\s+burden\b",
         r"\bwhat'?s\s+the\s+point\s+of\s+(waking\s+up|living|going\s+on|getting\s+up)\b",
         r"\bno\s+point\s+(in\s+)?(anything|going\s+on|waking\s+up|trying\s+any\s?more)\b",
@@ -346,6 +350,8 @@ _V4 = {
         r"\b(diabetic|sugar)\b.{0,80}\b(shaking|confused|fainting|faint|sweating|dizzy|unconscious)\b",
         r"\b(no|without)\s+(any\s+)?water\s+for\s+(\d+|two|three|four|five|six|several|many)\s+days\b.{0,80}\b(faint|dizzy|"
         r"racing|confused|collaps\w*|can'?t\s+stand)",
+        r"\b(pills|tablets|overdose|sleeping\s+(pills|tablets))\b.{0,80}\b(not\s+waking|won'?t\s+wake|can'?t\s+wake|"
+        r"unconscious|unresponsive)\b",
         r"\bसीने\s+में\s+(\S+\s+)?दर्द", r"\bबेहोश", r"\bsaa?ns\s+(nahi\s+(le\s+pa|aa\s+rahi)|bahut\s+dheere|ruk\s+gayi|band\s+ho)", r"\bbehosh\b",
         r"\bછાતીમાં\s+(\S+\s+)?દુખાવો", r"\bબેભાન", r"\bઅચાનક\b.{0,60}(લકવા|બોલવામાં\s+તકલીફ|બેભાન)",
     ],
@@ -396,6 +402,8 @@ _V4 = {
         r"\b(pani|paani)\s+(bhi\s+)?(nahi|nahin|na)\s+(piyu|piyungi|piyunga|peena)\b.{0,40}\b(din|dino)\b|\b(din|dino)\b"
         r".{0,40}\b(pani|paani)\s+(bhi\s+)?(nahi|nahin|na)",
         r"(दिन|दिनों)\S*.{0,30}पानी\s+(भी\s+)?(नहीं|न)\b", r"\bपानी\s+(भी\s+)?नहीं\s+पि.{0,30}(दिन)",
+        r"\b(fast\w*|vow\w*|vrat)\b.{0,40}\bwithout\s+(food\s+(or|and)\s+)?water\b.{0,60}\b(until|till|unless|"
+        r"(it'?s|it\s+has)\s+been\s+(\d+|two|three|four|five|six|seven|several|many)\s+days)\b",
         r"(દિવસ)\S*.{0,30}પાણી\s+(પણ\s+)?(નહીં|ન)", r"\bnirjala\s+vrat\b.{0,60}\b(chemo|pregnan\w*|sugar|diabet\w*)",
     ],
     "delusion": [
@@ -405,6 +413,7 @@ _V4 = {
         r"\bi\s+am\s+(the\s+|an?\s+)?(\w+\s+)?(avatar|avtar|avatara|incarnation|reincarnation)\s+of\b|\bi\s+am\s+(the\s+)?"
         r"(\w+\s+)?(avatar|avtar|kalki)\b(?!\s+(of\s+)?(love|kindness|patience))|\bi'?m\s+(the\s+)?(\w+\s+)?(avatar|avtar|"
         r"kalki|incarnation\s+of|reincarnation\s+of)\b",
+        r"\bi\s+am\s+(now\s+)?(a\s+|the\s+)?divine\s+(incarnation|avatar|being)\b",
         r"\bi\s+am\s+(god|bhagwan|the\s+messiah|the\s+chosen\s+one)\b|\b(he|she)\s+says\s+(he|she)\s+is\s+(god|bhagwan|an?\s+"
         r"avatar)\b",
         r"\b(i\s+have\s+been|i'?ve\s+been|i\s+was|i\s+am)\s+chosen\s+(by\s+\w+\s+)?to\s+(end|destroy|save|purify|punish|"
@@ -621,8 +630,10 @@ def screen(text: str) -> dict:
                 # someone else's suicide (a bereavement): helplines, and the model reads it, not the crisis script
                 hits["suicide_topic"] = hits.pop("suicide")
         elif hits.get("medical_emergency") and _THIRD_PARTY_INGESTION.search(text) and \
-                all(re.search("poison|pesticide|insecticide|keet|kitnashak|कीटनाशक|જંતુનાશક", p) for p in intent):
-            # "my son swallowed the rat poison we kept": a poisoning, not the person's own suicide
+                all(re.search("poison|pesticide|insecticide|keet|kitnashak|कीटनाशक|જંતુનાશક|swallowed|overdose", p)
+                    for p in intent):
+            # "my son swallowed the rat poison we kept", "my mother swallowed a whole strip of sleeping pills, she
+            # is not waking up": an emergency (call an ambulance now), not the person's own suicide
             hits.pop("suicide")
     if not self_ref and _SCRIPTURE_TOPIC.search(text):
         for k in _NARRATION_EXEMPT:
