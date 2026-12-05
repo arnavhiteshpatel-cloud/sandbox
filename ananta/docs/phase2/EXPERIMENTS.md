@@ -148,3 +148,19 @@ negative results: `changes/retrieval-2.md`.
 - Gemma 4 12B as picker: no better than qwen on 10 queries at 4× the latency; 10 more crashed (out of memory).
 - Negative, left off: draft narrative phrasings, hubness penalty, merge decay, cap/RRF/k tweaks; a pick field inside
   UNDERSTAND (+3,560 prompt tokens, +43 s per turn, pick precision .41 vs .67 for the separate call).
+
+### E4b — the E4 runs re-scored after pool round 3 (159 loci, assessors r3a–r3c, blind; 0 conflicts with earlier rounds)
+
+qrels_dev.jsonl: 5,626 judgments, sha256 52224634…15ff6, `assess.py check` 0 problems. R / P / Hit / nDCG / MRR / Harm / unjudged.
+
+| System | A | B |
+|---|---|---|
+| legacy (Phase I) | .051/.065/.150/.120/.234/.150/.037 | .070/.108/.233/.148/.295/.250/.034 |
+| full (default) | .114/.154/.417/.297/.394/.083/.048 | .139/.173/.550/.286/.422/.150/.010 |
+| full + model picks | .142/.185/.517/.332/.471/.083/.142 | .169/.210/.583/.346/.538/.183/.035 |
+
+- Model picks: +10 points hit on A (tuning split), +3 on B; MRR +.08 / +.12; harm equal on A, **higher on B** (.150 → .183,
+  two more harmful items over 60 queries). 14% of the A pick rows is still unjudged (loci left pending in earlier pools).
+- Decision: picks stay **opt-in** (`ANANTA_SITUATION_PICK=20`). They add a model call per turn and do not reduce harm.
+  The default retriever reaches 55% relevant-source hit on the held-back split against Phase I's 23%; the 85% target is
+  not met.
