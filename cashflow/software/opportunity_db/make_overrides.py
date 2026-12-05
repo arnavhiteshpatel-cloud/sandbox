@@ -11,7 +11,8 @@ for f in sorted((ROOT / "redteam").glob("*/verdicts.json")):
     team = f.parent.name
     for v in json.loads(f.read_text()):
         out["verdicts"][v["id"]] = {"verdict": v["verdict"], "source": f"redteam/{team}", "reason": v.get("reason", "")}
-        out["scores"][v["id"]] = {"score": v["score"], "why": f"red team {team}"}
+        if v.get("score") is not None:
+            out["scores"][v["id"]] = {"score": v["score"], "why": f"red team {team}"}
 manual = ROOT / "coordination" / "overrides_manual.json"
 if manual.exists():
     m = json.loads(manual.read_text())

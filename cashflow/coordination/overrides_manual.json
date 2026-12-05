@@ -1,0 +1,12 @@
+{
+ "verdicts": {
+  "W2-01": {"verdict": "VALIDATE WITH A LOW-COST EXPERIMENT", "source": "coordinator (merged into C-03)",
+            "reason": "Language-correct refinement of C-03, not a separate opportunity. Red team RT1's C-03 verdict, score and Stage A kill rule apply; the scanner implements this join."},
+  "W3a-09": {"verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE", "source": "coordinator (not red-teamed)",
+             "reason": "Not independently reviewed. The only paid programme with published pay (Rebiotix, Roseville MN, $30 a donation) was last reported recruiting in 2023; current status, acceptance rate and other programmes' pay are UNKNOWN or third-party. Relevant only if the owner lives or works within about 10 minutes of a programme in the Twin Cities; first step is a free phone call to confirm recruiting."}
+ },
+ "scores": {
+  "W2-01": {"score": 55, "why": "merged into C-03 (RT1)"},
+  "W3a-09": {"score": 45, "why": "coordinator: unreviewed; recruiting status unknown; one metro"}
+ }
+}

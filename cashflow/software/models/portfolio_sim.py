@@ -4,8 +4,9 @@ Every input is a SUBJECTIVE estimate written in a JSON file (see streams.example
 propagates those estimates consistently. Results are labelled ESTIMATED, never "statistically derived".
 
 Model per stream s and horizon h (30, 60, 90, 180, 365 days):
-  - the stream "works" with probability p_work (otherwise it earns 0 at every horizon after its stop date and
-    its loss is capped at max_loss);
+  - the stream "works" with probability p_work. Otherwise it earns 0 at every horizon, except that at its
+    `loss_horizon` (default d30, the month the owner would stop) it books a one-time loss drawn uniformly from
+    [0, max_loss] (max_loss defaults to 0: a stream with no capital at risk just earns nothing);
   - shared shocks: streams in the same `risk_group` (e.g. the same platform) fail together with probability
     p_group_shock at each run, modelling correlated platform/policy risk;
   - if it works, monthly net profit at horizon h is drawn from a triangular(cons, base, opt) distribution.
@@ -42,9 +43,13 @@ def simulate(streams, groups, runs, seed):
         shocked = {g: rng.random() < p for g, p in groups.items()}
         for s in streams:
             works = rng.random() < s["p_work"] and not shocked.get(s.get("risk_group"), False)
+            loss = 0.0 if works else -rng.uniform(0.0, float(s.get("max_loss", 0) or 0))
             for h in HORIZONS:
-                lo, mode, hi = s["monthly_net"][h]
-                draws[s["id"]][h].append(tri(rng, lo, mode, hi) if works else min(0.0, float(lo)))
+                if works:
+                    lo, mode, hi = s["monthly_net"][h]
+                    draws[s["id"]][h].append(tri(rng, lo, mode, hi))
+                else:
+                    draws[s["id"]][h].append(loss if h == s.get("loss_horizon", "d30") else 0.0)
     return draws
 
 
@@ -75,6 +80,10 @@ def main(argv=None):
         for h in HORIZONS:
             if h not in s["monthly_net"]:
                 raise SystemExit(f"{s['id']}: monthly_net missing {h}")
+        if s.get("loss_horizon", "d30") not in HORIZONS:
+            raise SystemExit(f"{s['id']}: loss_horizon must be one of {HORIZONS}")
+        if not 0 <= s["p_work"] <= 1 or float(s.get("max_loss", 0) or 0) < 0:
+            raise SystemExit(f"{s['id']}: p_work must be in [0, 1] and max_loss >= 0")
     draws = simulate(streams, groups, a.runs, a.seed)
     tx = lambda x: x * (1 - a.tax_rate) if x > 0 else x
     res = {"label": "ESTIMATED (Monte Carlo over subjective inputs)", "runs": a.runs, "seed": a.seed,

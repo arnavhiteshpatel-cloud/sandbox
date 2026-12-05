@@ -131,7 +131,8 @@
     "p500": 0.04,
     "p1000": 0.01,
     "p_fail": 0.6
-   }
+   },
+   "loss_horizon": "d60"
   },
   {
    "id": "G-01 payroll_referrals",

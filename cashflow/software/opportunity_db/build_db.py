@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -35,6 +36,9 @@ COLUMNS = ["id", "team", "name", "verdict", "verdict_source", "verdict_reason", 
            "net_d365_cons", "net_d365_opt", "owner_hours_week", "time_to_first_revenue_days", "runs_without_claude",
            "platform_dependency", "legal_regulatory", "smallest_experiment", "fatal_flaw", "confidence",
            "n_evidence", "best_demand_label", "prior_overlap", "source_file"]
+NUMERIC = {"score", "acq_hours_week", "startup_cost_usd", "working_capital_usd", "max_capital_loss_usd", "net_d30",
+           "net_d90", "net_d365_cons", "net_d365_base", "net_d365_opt", "owner_hours_week",
+           "time_to_first_revenue_days", "n_evidence"}
 
 
 def _norm_verdict(v):
@@ -58,13 +62,20 @@ def _norm_label(lab):
 
 
 def _num(x):
-    """First number in x (handles 12, "12", "$1,200", "~5-10" -> 5). None if absent."""
+    """First number in x (handles 12, "12", "$1,200", "~5-10" -> 5, ".5", "−60" with a Unicode minus, "1.5k").
+    None if absent."""
     if x is None or isinstance(x, bool):
         return None
     if isinstance(x, (int, float)):
         return float(x)
-    m = re.search(r"-?\d[\d,]*\.?\d*", str(x))
-    return float(m.group(0).replace(",", "")) if m else None
+    t = str(x).strip().replace("\u2212", "-")          # Unicode minus sign
+    if t[:1] == "\u2013":                                 # an en dash used as a leading minus
+        t = "-" + t[1:]
+    m = re.search(r"(-?)\$?(\d[\d,]*\.?\d*|\.\d+)\s*([kKmM](?![a-zA-Z]))?", t)
+    if not m:
+        return None
+    v = float(m.group(2).replace(",", "")) * {"k": 1e3, "m": 1e6}.get((m.group(3) or "").lower(), 1)
+    return -v if m.group(1) else v
 
 
 def _triple(v):
@@ -109,7 +120,7 @@ def load_records():
             recs.append(r)
     seen = {}
     for r in recs:  # unique ids
-        rid = str(r.get("id") or f"{r['_team_dir'][:1]}-{len(seen) + 1:02d}")
+        rid = str(r.get("id") or f"{r['_team_dir']}-auto{len(seen) + 1:03d}")   # can't collide with real ids
         base, k = rid, 2
         while rid in seen:
             rid, k = f"{base}#{k}", k + 1
@@ -164,6 +175,9 @@ def build():
     recs, problems = load_records()
     ov = json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
     v_over, s_over = ov.get("verdicts", {}), ov.get("scores", {})
+    known = {r["id"] for r in recs}
+    for oid in sorted((set(v_over) | set(s_over)) - known):
+        print(f"[warning] override for unknown id {oid!r} ignored (check coordination/overrides.json)", file=sys.stderr)
     rows, evidence = [], []
     for r in recs:
         acq = r.get("acquisition") if isinstance(r.get("acquisition"), dict) else {}
@@ -212,27 +226,30 @@ def build():
     rows.sort(key=lambda x: (rank[x["verdict"]], -(x["score"] or 0), x["id"]))
 
     OUT.mkdir(parents=True, exist_ok=True)
-    db = OUT / "opportunities.sqlite"
-    if db.exists():
-        db.unlink()
-    con = sqlite3.connect(db)
-    con.execute(f"CREATE TABLE opportunities ({', '.join(c + ' TEXT' for c in COLUMNS)})")
+    db, tmp = OUT / "opportunities.sqlite", OUT / "opportunities.sqlite.tmp"
+    if tmp.exists():
+        tmp.unlink()
+    con = sqlite3.connect(tmp)
+    con.execute(f"CREATE TABLE opportunities ({', '.join(c + (' REAL' if c in NUMERIC else ' TEXT') for c in COLUMNS)})")
     con.execute("CREATE TABLE evidence (opp_id TEXT, claim TEXT, label TEXT, url TEXT, retrieved TEXT, note TEXT)")
+    cell = lambda c, v: None if v is None else (float(v) if c in NUMERIC else str(v))
     con.executemany(f"INSERT INTO opportunities VALUES ({', '.join('?' * len(COLUMNS))})",
-                    [[None if row[c] is None else str(row[c]) for c in COLUMNS] for row in rows])
+                    [[cell(c, row[c]) for c in COLUMNS] for row in rows])
     con.executemany("INSERT INTO evidence VALUES (?,?,?,?,?,?)", evidence)
     con.commit()
     con.close()
+    os.replace(tmp, db)                     # readers never see a half-written database
 
     def safe(v):  # spreadsheet formula-injection guard
         s = "" if v is None else str(v)
         return "'" + s if s[:1] in ("=", "+", "-", "@", "\t", "\r") and not re.fullmatch(r"-?\d+(\.\d+)?", s) else s
 
-    with open(OUT / "opportunities.csv", "w", newline="", encoding="utf-8") as f:
+    with open(OUT / "opportunities.csv.tmp", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLUMNS)
         for row in rows:
             w.writerow([safe(row[c]) for c in COLUMNS])
+    os.replace(OUT / "opportunities.csv.tmp", OUT / "opportunities.csv")
     try:
         import openpyxl
         from openpyxl.styles import Alignment, Font
@@ -241,7 +258,7 @@ def build():
         ws.title = "opportunities"
         ws.append(COLUMNS)
         for row in rows:
-            ws.append([safe(row[c]) for c in COLUMNS])
+            ws.append([row[c] if (c in NUMERIC and row[c] is not None) else safe(row[c]) for c in COLUMNS])
         for c in ws[1]:
             c.font = Font(bold=True)
         ws.freeze_panes = "D2"
@@ -254,7 +271,8 @@ def build():
         ws2.append(["opp_id", "claim", "label", "url", "retrieved", "note"])
         for e in evidence:
             ws2.append([safe(x) for x in e])
-        wb.save(OUT / "opportunities.xlsx")
+        wb.save(OUT / "opportunities.xlsx.tmp")
+        os.replace(OUT / "opportunities.xlsx.tmp", OUT / "opportunities.xlsx")
     except ImportError:
         print("openpyxl not installed: skipped XLSX", file=sys.stderr)
 
