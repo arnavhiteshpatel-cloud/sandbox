@@ -1,0 +1,891 @@
+{
+ "id": "F01",
+ "name": "Trades-focused bookkeeping + payroll-admin + tax firm for owner-operated contractors and home-service businesses, East-Central Illinois (founder: PTIN now, Enrolled Agent later)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "The legal path and the price points hold up: bookkeeping and tax prep are unlicensed in Illinois, PTIN at 18, no age rule for the EA exam, and Bench/Bookkeeper360/1-800Accountant/Pilot prices were re-verified. Three things weaken the team's economics. (1) Year-3 owner income: the team's $140k base comes from ~115 clients by year 3, which a 15 h/week premed student cannot sell or supervise. A driver model with an honest funnel gives about 31 active clients and ~$65k SDE in year 3. That matches the blind scorers' $60-70k, and roughly half of it is the founder's own wage. (2) AI and offshore pricing are compressing the low end: Pilot Essentials is $99/mo with AI closing the books, and 1-800Accountant says AI automates 25% of a return. Plain bookkeeping is becoming a commodity; only the trade-specific job-costing, payroll and tax bundle keeps a $400-700/mo price. (3) The Jan-Apr tax season collides with premed coursework and the MCAT, and the EA exam cannot be taken in March-April. It is still a good capital-generation and skills business with low regulatory risk. It is not a credible path to $60M by itself; that needs a later buy-and-build of retiring practices at ~1x revenue.",
+ "business_model": "Sell a fixed monthly fee to owner-operated trades firms (HVAC, plumbing, electrical, roofing, remodeling, landscaping, cleaning; 3-40 employees) in Champaign County and the surrounding 10 counties. The fee covers: monthly bookkeeping in the client's own QuickBooks Online with job/department costing; payroll administration run on the client's own Gusto or QuickBooks Payroll account (the firm never holds or moves client money; the client's EFTPS PIN stays with the client); 1099s; quarterly estimate calculations; and an annual business return plus owner 1040. Start every client with a paid catch-up/clean-up project ($500-1,500), then a 12-month retainer ($350-700/mo by size). The founder sells in person and by phone. He delivers the first ~4 clients himself, then hires half-time remote bookkeepers at ~$25-30/h, each serving ~11 clients. He prepares returns under his own PTIN, with a contract EA/CPA reviewing them until he passes the 3-part EA exam. The firm is an Illinois LLC that never uses 'CPA' or 'public accountant' and refers any audit, review or attest work to local CPA firms. Growth comes from referrals by clients, supply houses, insurance agents and bankers; later from buying retiring local tax/bookkeeping practices at ~1x revenue and cross-selling bookkeeping and payroll.",
+ "icps": [
+  {
+   "name": "ICP-A: Residential HVAC / plumbing / electrical service contractor",
+   "firmographics": "NAICS 238220/238210; 5-30 employees; ~$0.8-5M revenue; owner-operator with an office manager or spouse doing the books in QuickBooks; uses ServiceTitan/Housecall Pro/Jobber-type field software (U). Champaign County: 53 plumbing/HVAC + 31 electrical employer establishments, about half with 5+ employees; Illinois: 4,070 + 2,689",
+   "pain": "Books months behind; cannot see margin by job or by service vs install; payroll for technicians with overtime and on-call pay; owner's CPA only shows up at tax time; spouse/office manager overloaded",
+   "budget_evidence": "Contractor-specific bookkeeping marketed at $400-$1,500/mo (D, F01-S017); 1-800Accountant bundle with payroll $469/mo (C, S015); a Bench 1-star review from an HVAC business (Atlanta Air Conditioning) shows trades firms already pay online providers (D, S012)",
+   "source_ids": [
+    "F01-S001",
+    "F01-S002",
+    "F01-S015",
+    "F01-S017",
+    "F01-S012"
+   ]
+  },
+  {
+   "name": "ICP-B: Project-based specialty contractor (roofing, remodeling, concrete, painting, solar)",
+   "firmographics": "NAICS 2381/2383/238990/236118; 3-25 employees; deposits, progress billing, insurance-claim receivables, seasonal crews. Champaign County NAICS 238 = 218 employer establishments (99 with 5+ employees); 236 = 109",
+   "pain": "Deposits booked as income; under-billing and unbilled change orders; lenders/bonding companies ask for WIP and accrual statements the owner cannot produce",
+   "budget_evidence": "Same contractor price band (D, S017); Bookkeeper360 catch-up from $1,000 (C, S014)",
+   "source_ids": [
+    "F01-S001",
+    "F01-S014",
+    "F01-S017"
+   ]
+  },
+  {
+   "name": "ICP-C: Payroll-heavy home/commercial services (landscaping, janitorial, restoration, pest)",
+   "firmographics": "NAICS 561730/561720/5617; 5-40 mostly hourly employees; seasonal swings. Champaign County 5617 = 124 establishments (49 with 5-49 employees); region 413",
+   "pain": "High payroll volume, hourly and seasonal staff, workers' comp audits, cash-flow troughs in winter",
+   "budget_evidence": "Payroll admin from $200/mo (Bookkeeper360, C, S014); Bench $399-$699/mo by transaction volume (C, S008)",
+   "source_ids": [
+    "F01-S001",
+    "F01-S003",
+    "F01-S008",
+    "F01-S014"
+   ]
+  }
+ ],
+ "offer": "'Contractor Books & Payroll': (1) a fixed-price Books Health Check and Catch-up project ($500-1,500, paid 50% up front), producing reconciled books, a job/department P&L and a written list of issues; then (2) a monthly retainer of $450 (up to 10 employees, 1 entity) or $650 (11-30 employees) covering bookkeeping by the 10th business day, biweekly payroll runs on the client's own Gusto/QBO Payroll, 1099s, quarterly estimate calcs and a 30-minute monthly numbers call; (3) annual 1120-S/1065 + owner 1040 for $1,500-2,500 (prepared under the founder's PTIN, reviewed by a contract EA/CPA). Guarantee: books closed by the 10th or that month's fee is waived. Month-to-month after a 3-month minimum, with no long contract. That answers the Bench and 1-800Accountant billing complaints.",
+ "pricing": {
+  "our_price": "Catch-up $500-1,500 one-time; retainer $450/mo (<=10 employees) or $650/mo (11-30); business+owner return $1,500-2,500/yr; modelled blended recurring $500/client-month",
+  "rationale": "Price just under contractor-specialist quotes ($400-1,500, D) and at or under Bench Bookkeeping+Tax ($649) and Bookkeeper360 ($400 + $200 payroll + $1,200 return). It is well above AI-only books ($99 Pilot Essentials) because it adds payroll, job costing, a local face and tax. Being 19 with no track record forces discounting for the first 10 clients (E).",
+  "competitor_prices": [
+   {
+    "competitor": "Bench (Employer.com)",
+    "price": "$199/mo Light (<= $250k revenue); $399/mo Bookkeeping; $649/mo Bookkeeping+Tax; QBO tiers $399/$699/$999+; tax-only $300/mo or $2,880/yr",
+    "source_id": "F01-S008",
+    "grade": "C"
+   },
+   {
+    "competitor": "Pilot",
+    "price": "Essentials $99/mo (AI bookkeeping, up to $100k monthly expenses); tax SMLLC from $1,000/yr, S-corp/partnership from $2,000/yr",
+    "source_id": "F01-S013",
+    "grade": "C"
+   },
+   {
+    "competitor": "Bookkeeper360",
+    "price": "Bookkeeping from $400/mo; payroll from $200; catch-up from $1,000; business return from $1,200, individual from $550",
+    "source_id": "F01-S014",
+    "grade": "C"
+   },
+   {
+    "competitor": "1-800Accountant",
+    "price": "$209 / $299 / $469 per month billed annually (Business Complete includes bookkeeping from 75 txns + payroll + estimates)",
+    "source_id": "F01-S015",
+    "grade": "C"
+   },
+   {
+    "competitor": "Contractor Bookkeepers (lead-gen for one construction bookkeeping firm)",
+    "price": "From $250/mo; says the market runs $400-$1,500/mo for small contractors",
+    "source_id": "F01-S017",
+    "grade": "D"
+   },
+   {
+    "competitor": "Hiline",
+    "price": "Foundations from $499/mo; Financial Ops from $999/mo; CFO from $2,499/mo",
+    "source_id": "F01-S019",
+    "grade": "C"
+   },
+   {
+    "competitor": "AccountingDepartment.com",
+    "price": "Up to $1,500/mo for $1-3M revenue firms; $1,500-$7,500+/mo upper tiers",
+    "source_id": "F01-S020",
+    "grade": "C"
+   },
+   {
+    "competitor": "Local Champaign firms (Accounting Plus Tax Solutions, MH CPA, West & Company, Feller & Kuester, D'Amico, Katsaros)",
+    "price": "Not published (U)",
+    "source_id": "F01-S032",
+    "grade": "U"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Champaign County IL",
+    "metric": "Employer establishments NAICS 238 specialty trade contractors (2023)",
+    "value": "218 (119 <5 emp; 35 5-9; 28 10-19; 27 20-49; 9 50+)",
+    "source_id": "F01-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "NAICS 238220 plumbing/HVAC; 238210 electrical",
+    "value": "53; 31",
+    "source_id": "F01-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "NAICS 236 building construction; 5617 services to buildings (561730 landscaping 69); 811 repair & maintenance",
+    "value": "109; 124; 105",
+    "source_id": "F01-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Employer firms with 5-49 employees across 238+236+5617+811 (core ICP)",
+    "value": "~212",
+    "source_id": "F01-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Nonemployer NAICS 238 firms (too small for ICP)",
+    "value": "600 (avg receipts ~$62k)",
+    "source_id": "F01-S004",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Accounting/tax/bookkeeping employer establishments (NAICS 5412)",
+    "value": "41",
+    "source_id": "F01-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "10-county East-Central Illinois",
+    "metric": "NAICS 238 / 236 / 5617 / 811 establishments (5-49 employees, lower bound)",
+    "value": "863 (303) / 376 (91) / 413 (120) / 459 (185); ~700 ICP-size firms",
+    "source_id": "F01-S003",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "NAICS 238 establishments; with 5-49 employees",
+    "value": "18,685; 5,232",
+    "source_id": "F01-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "United States",
+    "metric": "NAICS 238 establishments; with 5-49 employees",
+    "value": "521,315; 173,787",
+    "source_id": "F01-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County serviceable revenue (E)",
+    "metric": "212 ICP firms x 30% outsourcing-willing x $6,000/yr",
+    "value": "~$0.4M/yr locally; ~$1.3M/yr across 10 counties (E)",
+    "source_id": "F01-S003",
+    "grade": "E"
+   }
+  ],
+  "notes": "The local market is small. 212 ICP-size firms in Champaign County, and maybe a third of them would switch from an in-house bookkeeper or a CPA's bookkeeping to an outsider (E), cap local revenue at roughly $0.4M/yr. Getting to 100+ clients needs the 10-county region (~700 ICP firms, incl. Bloomington-Normal), remote selling to the same vertical statewide or nationally (5,232 Illinois and 173,787 US trade establishments with 5-49 employees), or acquisitions. CBP counts establishments, not firms, and has no data on who already outsources."
+ },
+ "competitors": [
+  {
+   "name": "Bench (now Employer.com)",
+   "pricing": "$199-$999+/mo; Bookkeeping+Tax $649/mo",
+   "positioning": "National online bookkeeping with in-house bookkeepers on its own software or QBO",
+   "weakness": "Shut down without notice 2024-12-27 and defaulted on >$65M debt, then resumed under new owner (S010, S011); Trustpilot 14% 1-star, with recent complaints about tax errors, falling quality and billing after cancellation (one from an HVAC firm) (D, S012). Trades owners now have a reason to want a local, accountable provider",
+   "source_id": "F01-S008"
+  },
+  {
+   "name": "Pilot",
+   "pricing": "$99/mo AI Essentials; quote-based Core",
+   "positioning": "Startup/VC-backed companies; AI-first bookkeeping",
+   "weakness": "Built for startups, not job-costed trades; self-serve AI tier gives no payroll or tax depth",
+   "source_id": "F01-S013"
+  },
+  {
+   "name": "Bookkeeper360",
+   "pricing": "From $400/mo + payroll from $200 + returns from $1,200",
+   "positioning": "Remote full-stack bookkeeping/payroll/tax/CFO",
+   "weakness": "'From' pricing climbs with add-ons; remote only; not trade-specific",
+   "source_id": "F01-S014"
+  },
+  {
+   "name": "1-800Accountant",
+   "pricing": "$209-$469/mo billed annually",
+   "positioning": "Mass-market virtual accounting with annual prepay and heavy sales calls",
+   "weakness": "Complaints about high-pressure sales, unexpected fees and billing (D, S016); annual prepay; 75-transaction bookkeeping floor",
+   "source_id": "F01-S015"
+  },
+  {
+   "name": "Contractor-specialist remote bookkeepers (e.g. firm behind contractorbookkeepers.com; Serrano Bookkeeping)",
+   "pricing": "From $250/mo; $400-1,500 typical",
+   "positioning": "Construction job costing, WIP and payroll, any state",
+   "weakness": "No local presence; lead-gen sites route to one firm; quality unknown (D)",
+   "source_id": "F01-S017"
+  },
+  {
+   "name": "Local CPA / accounting firms (MH CPA PLLC with a Construction industry page; Accounting Plus Tax Solutions offering accounting, tax and payroll; West & Company; Feller & Kuester; others)",
+   "pricing": "Not published (U)",
+   "positioning": "Trusted local relationships, tax and attest work, existing contractor clients",
+   "weakness": "Capacity-constrained by the CPA pipeline shortage (team T23-S001, B); many prefer tax/advisory over monthly bookkeeping. They are also a potential referral and overflow channel",
+   "source_id": "F01-S032"
+  },
+  {
+   "name": "H&R Block / Block Advisors, Jackson Hewitt (7 offices in C-U)",
+   "pricing": "Block Advisors pages blocked this session (U)",
+   "positioning": "Retail tax plus small-business bookkeeping/payroll packages",
+   "weakness": "Retail, seasonal staff; not trade-specific (E)",
+   "source_id": "F01-S032"
+  },
+  {
+   "name": "DIY software + office manager (QuickBooks Online $38-$340/mo; AI features)",
+   "pricing": "Software only",
+   "positioning": "Status quo for most ICP firms",
+   "weakness": "Owner or spouse time; errors surface at tax time",
+   "source_id": "F01-S021"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "In-person visits to shops plus early-morning supply-house counters (Johnstone Supply, Crossroads Contractor Supply, Illini Contractors Supply etc.) with a one-page offer and a free 20-minute books check",
+    "why": "Trades owners answer in person more than by email; supply houses concentrate the ICP every morning; a 19-year-old's energy and responsiveness show best face to face",
+    "cost_per_month": 75,
+    "expected_conversion": "~30 owner conversations/month at 9 h/week -> 3-4 meetings -> ~1 signed client/month (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Cold calls to the business main line (owner or office manager) using a list built from prospects.csv and public listings",
+    "why": "Cheap, fast feedback on the message; B2B calls to business lines; keep a do-not-call list",
+    "cost_per_month": 20,
+    "expected_conversion": "100 dials -> ~25 conversations -> ~3 meetings -> ~0.5 client (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referral partners: local CPA firms wanting to hand off monthly bookkeeping/payroll; insurance agents (workers' comp audits); community bank lenders; supply-house counter staff",
+    "why": "Every successful bookkeeping firm cites referrals; CPA capacity is short (team T23-S001)",
+    "cost_per_month": 50,
+    "expected_conversion": "Slow first 6 months; from year 2, plausibly 30-50% of new clients (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Client referrals with a one-month-free credit",
+    "why": "Trades owners know each other; costs only margin",
+    "cost_per_month": 0,
+    "expected_conversion": "~1 referral per 10 clients per year (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Google Business Profile + a single trade-specific landing page + QuickBooks ProAdvisor directory listing",
+    "why": "Inbound from 'bookkeeper Champaign' searches; low cost",
+    "cost_per_month": 20,
+    "expected_conversion": "0-2 inbound leads/month in year 1 (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Direct-mail postcard to the 212 Champaign County ICP firms",
+    "why": "Tests the message at scale; follow up by phone",
+    "cost_per_month": 150,
+    "expected_conversion": "~1-2% response (E)",
+    "grade": "E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 60,
+   "reply_or_connect_rate": 0.25,
+   "meeting_rate": 0.12,
+   "close_rate": 0.25,
+   "cycle_days": 21,
+   "grade": "E",
+   "notes": "About 60 touches a week (visits, dials, follow-ups) give ~15 real owner/office-manager conversations, ~2 discovery meetings and ~0.5 signed client a week at best, i.e. 1-2 clients a month part-time. Those rates are guesses to be replaced with real data in the $1k test. Jan-Apr is the best demand window (tax panic, catch-up) and the worst for the founder's time."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Bookkeeping, tax preparation, compilations and taxpayer representation are not restricted to CPAs in Illinois; attest/assurance reports are",
+   "authority_or_statute": "225 ILCS 450/8.05 (Illinois Public Accounting Act)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F01-S030"
+  },
+  {
+   "requirement": "Never hold out as a CPA, use 'certified public accountant' or 'public accountant', or a misleading equivalent; civil penalty up to $10,000 per offense. Plain 'bookkeeping' or 'accounting services' wording is safest",
+   "authority_or_statute": "225 ILCS 450/9",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F01-S030"
+  },
+  {
+   "requirement": "Audits, reviews and other attest engagements (sometimes asked for by bonding companies or lenders)",
+   "authority_or_statute": "225 ILCS 450/8.05 and /14.4 (CPA firm majority CPA-owned)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 0,
+   "source_id": "F01-S030"
+  },
+  {
+   "requirement": "PTIN to prepare any federal return for pay; minimum age 18; renew annually",
+   "authority_or_statute": "IRS PTIN rules; penalties under IRC 6695",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 18.75,
+   "source_id": "F01-S005"
+  },
+  {
+   "requirement": "Enrolled Agent: pass SEE Parts 1-3 ($317 each) within 3 years; Form 23 ($140); suitability (tax compliance, criminal); 72 h CE per 3 years; testing only May/July-Feb (none Mar-Apr). No age or education requirement stated",
+   "authority_or_statute": "IRS Office of Enrollment; 31 CFR Part 10 (Circular 230)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1091,
+   "source_id": "F01-S007"
+  },
+  {
+   "requirement": "Optional Annual Filing Season Program for limited representation before becoming an EA",
+   "authority_or_statute": "IRS AFSP",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": "F01-S035"
+  },
+  {
+   "requirement": "Written Information Security Plan; tax and accounting firms are 'financial institutions regardless of size' under the FTC Safeguards Rule",
+   "authority_or_statute": "GLBA; 16 CFR Part 314; IRS Pub 5708",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F01-S024"
+  },
+  {
+   "requirement": "Client consent before using or disclosing tax return information for anything beyond preparing the return (e.g. cross-selling)",
+   "authority_or_statute": "26 U.S.C. 7216 and Treas. Reg. 301.7216 (text NOT verified this session; Cornell page rendered without statute text)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": null
+  },
+  {
+   "requirement": "Payroll: the employer stays liable for deposits; design the service so the client's own payroll provider debits the client's account and the client keeps EFTPS access. Never take custody of payroll or tax funds (avoids trust-fund 'responsible person' exposure under IRC 6672 and money-transmission questions)",
+   "authority_or_statute": "IRS 'Outsourcing payroll duties'; 26 U.S.C. 6672",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F01-S022"
+  },
+  {
+   "requirement": "Professional liability (E&O) insurance; not legally required but needed in engagement letters and to survive one bad payroll/tax error",
+   "authority_or_statute": "Contractual/prudential",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1000,
+   "source_id": "F01-S025"
+  },
+  {
+   "requirement": "Contingent fees generally barred for IRS matters once practising under Circular 230",
+   "authority_or_statute": "31 CFR 10.27",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F01-S038"
+  },
+  {
+   "requirement": "Business entity (Illinois LLC) and assumed-name filings; contracts enforceable at 18 (age of majority)",
+   "authority_or_statute": "Illinois Secretary of State / county clerk; fee not verified this session (ilga.gov/ilsos.gov unreachable) - U",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": null
+  },
+  {
+   "requirement": "Cold email must follow CAN-SPAM (accurate headers, physical address, opt-out); keep an internal do-not-call list for calls",
+   "authority_or_statute": "15 U.S.C. 7701 et seq. (not fetched this session)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": null
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Discovery call/visit: employees, entities, software, how far behind, payroll frequency",
+    "who": "Founder",
+    "hours_per_unit": 1.0,
+    "tools": "Phone, one-page checklist"
+   },
+   {
+    "step": "Engagement letter (scope, no CPA wording, client keeps money control, 7216 consent), 50% deposit by ACH",
+    "who": "Founder",
+    "hours_per_unit": 0.5,
+    "tools": "E-signature + practice-management tool"
+   },
+   {
+    "step": "Access setup: accountant user in client QBO, payroll admin role in Gusto/QBO Payroll, bank feeds, secure portal",
+    "who": "Founder/bookkeeper",
+    "hours_per_unit": 1.5,
+    "tools": "QBO Accountant (free), Gusto partner access"
+   },
+   {
+    "step": "Catch-up project: reconcile backlog, rebuild chart of accounts with job/department classes, fix payroll liabilities",
+    "who": "Bookkeeper, founder review",
+    "hours_per_unit": 8,
+    "tools": "QBO, receipt-capture app, AI categorisation"
+   },
+   {
+    "step": "Monthly close: categorise, reconcile, job-cost tagging, AP/AR ageing, P&L by job/department by the 10th",
+    "who": "Half-time bookkeeper",
+    "hours_per_unit": 4,
+    "tools": "QBO + AI categorisation + close checklist"
+   },
+   {
+    "step": "Payroll admin: 2 biweekly runs/month, new hires, time import, quarterly 941/IL-941 and IDES checks (filed by the payroll provider)",
+    "who": "Bookkeeper",
+    "hours_per_unit": 1.5,
+    "tools": "Gusto or QBO Payroll (client pays)"
+   },
+   {
+    "step": "Monthly 30-minute numbers call with the owner",
+    "who": "Founder",
+    "hours_per_unit": 0.5,
+    "tools": "Video/phone"
+   },
+   {
+    "step": "Annual business return + owner 1040",
+    "who": "Founder (PTIN) prepares; contract EA/CPA reviews until founder is an EA",
+    "hours_per_unit": 6,
+    "tools": "Professional tax software (price not verified, U)"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "QuickBooks Online (client-paid)",
+    "price": "$38-$340/mo list (S021)",
+    "purpose": "Client ledger"
+   },
+   {
+    "tool": "QuickBooks Online Accountant / ProAdvisor",
+    "price": "Free (E, not verified this session)",
+    "purpose": "Multi-client access, directory listing"
+   },
+   {
+    "tool": "Gusto or QuickBooks Payroll (client-paid)",
+    "price": "Not verified (pricing pages blocked) - U",
+    "purpose": "Payroll processing and tax filing on client's account"
+   },
+   {
+    "tool": "Practice management / client portal",
+    "price": "~$30-60 per user per month (E)",
+    "purpose": "Workflow, recurring tasks, secure document exchange"
+   },
+   {
+    "tool": "Professional tax software",
+    "price": "U (vendor pages not checked)",
+    "purpose": "1120-S/1065/1040 preparation"
+   },
+   {
+    "tool": "E&O insurance",
+    "price": "~$83/mo Illinois average (C, S025)",
+    "purpose": "Liability"
+   },
+   {
+    "tool": "Google Workspace + domain",
+    "price": "~$15-20/mo (E)",
+    "purpose": "Email, docs"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$500 per client-month blended (base); plus ~$800 one-time catch-up",
+  "variable_cost_per_unit": "~$50 tools/review/ACH (10%) + ~$227 delivery labour (half-time bookkeeper $2,500/mo / 11 clients) + ~$30 G&A (6%) = ~$307",
+  "gross_margin_pct": "~45% after delivery labour and tools; ~39% after variable G&A",
+  "cac": "$250 cash (E); about $2,000-2,500 fully loaded once founder selling time is valued at a $60k wage",
+  "ltv": "~$12,900 contribution ($193/mo / 1.5% monthly churn) (E)",
+  "payback_months": "~1.3 months on cash CAC; ~12 months fully loaded",
+  "grade": "E",
+  "notes": "Clients needed for owner profit, before founder wage, with fixed costs ~$500-1,000/mo: about 30 for $5k/mo, 55-60 for $10k/mo, 135-150 for $25k/mo (needs a manager), ~280-300 for $50k/mo (needs acquisitions). Labour is the dominant cost. AI categorisation cuts hours per client, but competitors pass those savings into price (Pilot $99)."
+ },
+ "answers_28": {
+  "q01": "What is sold: fixed-fee monthly bookkeeping with job/department costing, payroll administration on the client's own payroll platform, 1099s and estimate calcs, plus an annual business + owner tax return. Every client starts with a paid catch-up/clean-up project.",
+  "q02": "Who pays: the owner of a 3-40 employee trades or home-service firm (HVAC, plumbing, electrical, roofing, remodeling, landscaping, janitorial) with roughly $0.5-5M revenue. Champaign County has ~212 such employer firms and the 10-county region ~700 (A, F01-S001/S003).",
+  "q03": "Why they pay: books are behind, the owner cannot see profit by job, payroll is error-prone and stressful, the CPA only appears at tax time or has dropped bookkeeping, and online providers have failed them (Bench shutdown, D/C-grade complaints). Lenders, bonding companies and tax deadlines force clean books.",
+  "q04": "Problem solved: monthly accrual-ish books that tell the owner which jobs and crews make money; payroll done right without the firm holding money; no tax-season surprises.",
+  "q05": "Purchase frequency: a monthly retainer plus an annual tax return, with a one-off catch-up at the start. Retainers churn ~1-2.5%/month (E); construction establishments have ~56% 5-year survival (A, S028).",
+  "q06": "Competitors: Bench/Employer.com ($199-$999), Pilot ($99 AI tier), Bookkeeper360 (from $400 + $200 payroll), 1-800Accountant ($209-$469), Hiline ($499+), contractor-specialist remote firms ($250-$1,500), local CPA firms (MH CPA, Accounting Plus Tax Solutions, West & Co., Feller & Kuester etc.; prices not published), H&R Block/Jackson Hewitt retail, and DIY QuickBooks with an office manager.",
+  "q07": "How successful firms acquire customers: referrals from clients, CPAs, bankers and insurance agents; Google local search and the QuickBooks ProAdvisor directory; paid search and phone sales for national brands (1-800Accountant); vertical lead-gen sites (contractorbookkeepers.com). Local firms grow mostly by referral and by buying retiring practices (C/E).",
+  "q08": "Actual market prices: bookkeeping $99 (AI-only) to $999+/mo; mainstream $399-$649 (Bench, C); contractor-specific $400-$1,500 (D); payroll admin from $200/mo (C); business returns $1,000-$2,450 (Pilot, Bookkeeper360, C); catch-up from $1,000 (C).",
+  "q09": "Margins: gross margin after bookkeeper labour and tools ~45% at $500/client-month (E). SDE margin in the base model is ~36% in year 3 and ~35% in year 10, before charging the founder's wage. At year-3 scale (31 clients), EBITDA after a market wage for the founder's part-time role is ~$35k (E).",
+  "q10": "Sales cycle: 1-4 weeks from first conversation to a paid catch-up; Jan-Apr is the fastest window (E).",
+  "q11": "Licences and insurance: no Illinois licence for bookkeeping or tax prep (225 ILCS 450/8.05, A; not re-fetched this session). PTIN at 18 for $18.75 (A). EA via 3 x $317 exams + $140 enrollment, no stated age limit (A). No CPA or 'public accountant' titles (A). FTC Safeguards Rule WISP required (A, Pub 5708). E&O ~$1,000/yr (C). Attest work needs a CPA firm partner.",
+  "q12": "Credibility: hard. A 19-year-old asking for the bank and payroll keys of a 20-person HVAC company faces a real trust barrier. Mitigations: a narrow vertical; a named contract EA/CPA reviewer; E&O certificate; written WISP; month-to-month terms with a deadline guarantee; starting with smaller (3-10 employee) firms; passing EA Part 2 (Businesses) early.",
+  "q13": "Initial capital: ~$1,000 covers PTIN, insurance for the first months, domain/email, a contract reviewer and mailers. Realistic minimum to operate safely is ~$2,000-3,000 in year 1 (adds EA exam fees $951 + $140 and tax software) (E).",
+  "q14": "Capital to scale: organically, very little. Bookkeepers are hired as revenue arrives and fees are collected monthly in advance, so working capital is negligible. ~$10-25k smooths hiring ahead of demand. Scaling past ~150 clients is cheapest by acquiring practices at ~1x revenue (C, Poe), usually SBA/seller-financed with 10-25% down (C, APS).",
+  "q15": "What $1,000 validates: whether trades owners in C-U will pay a 19-year-old for (a) a $500-1,500 catch-up and (b) a $350+/mo retainer. It also measures real hours per client-month and the conversation-to-close funnel over 90 days.",
+  "q16": "What invalidates: <=1 paid client after 150 qualified owner conversations; realised retainer price <$300/mo; measured >10 h per client-month at <$500/mo; or the founder cannot keep both tax season and coursework going (missed deadlines).",
+  "q17": "Founder hours: 15 h/week in term (~9 selling, ~4 delivery/review, ~2 admin/learning); 40+ h/week in summers; EA study ~150-250 h over a year (E).",
+  "q18": "Can employees do it: yes. Bookkeeping and payroll admin are standard skills (1.5M US bookkeeping clerks, BLS) and remote half-time bookkeepers are available. Tax review needs an EA/CPA. Selling to trades owners is the hard part to delegate.",
+  "q19": "Recurring: yes. Monthly retainers with annual tax renewals.",
+  "q20": "What stops replication: little. Defensibility is local relationships, switching costs (once a firm runs your close and payroll, switching is painful), vertical know-how (job costing, WIP, workers' comp audits) and the EA credential. The barriers are low; anyone can copy the offer.",
+  "q21": "Operational risks: a payroll or tax error (penalties land on the client; E&O claims follow); data breach (Safeguards Rule); key-bookkeeper dependency; scope creep on messy clients; tax-season overload clashing with exams.",
+  "q22": "Likely bottleneck: founder selling time while a premed student, then quality control/review capacity once there are 3+ bookkeepers.",
+  "q23": "What extra capital unlocks: hiring delivery capacity ahead of sales (modest acceleration); later, buying retiring practices at ~1x revenue with seller/SBA financing, which is the real compounding lever. Capital does not fix the founder-selling bottleneck.",
+  "q24": "Recession performance: resilient revenue base (compliance work is non-discretionary) but trades clients fail (construction 5-yr survival ~56%, A) and fee pressure rises; expect churn up 1-2 points/year and slower new sales (E).",
+  "q25": "Failure modes: never getting past 10 clients because selling time is too thin; underpricing plus scope creep; founder stuck doing books; a payroll/tax error with a key client; premed workload forcing a shutdown; competing on price with AI tiers.",
+  "q26": "Exit: sell the client book to a local CPA firm, a regional consolidator or a PE-backed platform. Small practices trade at about 1x annual gross revenue (C, Poe; wide variation). PE platforms quote ~3-5x EBITDA for <$5M revenue firms (D). A 200-client, $1.5M revenue firm might fetch ~$1.2-1.8M (E).",
+  "q27": "Skills built: selling to blue-collar SMB owners face to face; reading and fixing small-business financials; payroll and tax law (EA); hiring and managing remote staff; QA systems. These carry over to private-equity, search-fund or acquisition entrepreneurship and to any SMB-services business.",
+  "q28": "Can it generate capital for a larger venture: modestly. Base cumulative cash is ~$54k by year 3 and ~$150k by year 5 (model). More importantly, it builds a track record, a cash-flowing entity that can carry SBA debt for practice acquisitions, and a trusted relationship with ~100+ local business owners. That makes it a credible platform for a buy-and-build or for adjacent SMB services."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Bench bookkeeping price range",
+   "team_value": "$199-$999/mo; +Tax $649/mo",
+   "verified_value": "$199 Light / $399 / $649 Bookkeeping+Tax / QBO $399-$999+; tax-only $300/mo",
+   "changed": false,
+   "source_id": "F01-S008",
+   "grade": "C"
+  },
+  {
+   "claim": "Bench collapse",
+   "team_value": "Shut down 2024-12-27; ~$65M debt default; 12,000-35,000 customers",
+   "verified_value": "Confirmed; resumed Jan 2025 under Employer.com and still trading; Trustpilot 4.1 with 14% 1-star and recent tax-error/billing complaints",
+   "changed": false,
+   "source_id": "F01-S010",
+   "grade": "C"
+  },
+  {
+   "claim": "Pilot bookkeeping entry price",
+   "team_value": "Essentials $99/mo",
+   "verified_value": "$99/mo, explicitly AI-run ('AI categorizes transactions, reconciles accounts, and closes books monthly'), which is evidence of AI compression at the low end",
+   "changed": false,
+   "source_id": "F01-S013",
+   "grade": "C"
+  },
+  {
+   "claim": "Bookkeeper360 / 1-800Accountant prices",
+   "team_value": "From $400/mo; payroll from $200; $209-$469/mo bundles",
+   "verified_value": "Same; 1-800Accountant says AI automates 25% of a return",
+   "changed": false,
+   "source_id": "F01-S014",
+   "grade": "C"
+  },
+  {
+   "claim": "PTIN age and fee",
+   "team_value": "18+, $18.75",
+   "verified_value": "18+, $18.75; 2027 PTINs now issuing",
+   "changed": false,
+   "source_id": "F01-S005",
+   "grade": "A"
+  },
+  {
+   "claim": "EA exam",
+   "team_value": "$317/part, no age/education requirement",
+   "verified_value": "$317/part + $140 enrollment fee; 72 h CE/3 yrs; no testing Mar-Apr (window 2026-07-01 to 2027-02-28); no age requirement stated",
+   "changed": true,
+   "source_id": "F01-S007",
+   "grade": "A"
+  },
+  {
+   "claim": "E&O insurance cost",
+   "team_value": "~$1-3k/yr (E)",
+   "verified_value": "Illinois average professional liability $83/mo (~$1,000/yr) across Insureon small-business policyholders",
+   "changed": true,
+   "source_id": "F01-S025",
+   "grade": "C"
+  },
+  {
+   "claim": "Small-practice sale multiple",
+   "team_value": "~0.8-1.2x revenue (E, unverified)",
+   "verified_value": "'Industry rule-of-thumb is one times annual gross revenue' (Poe Group); financing 10-25% down, 2-5 yr seller notes (APS)",
+   "changed": true,
+   "source_id": "F01-S026",
+   "grade": "C"
+  },
+  {
+   "claim": "Reachable local market",
+   "team_value": "Not quantified",
+   "verified_value": "Champaign County: 218 NAICS 238 employer estabs (99 with 5+ employees); ~212 ICP-size firms across 238/236/5617/811; ~700 in 10 counties",
+   "changed": true,
+   "source_id": "F01-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "Year-3 owner income (base)",
+   "team_value": "$140,000",
+   "verified_value": "~$65,000 SDE (~$35k after charging a market wage for the founder's part-time role); 31 active clients",
+   "changed": true,
+   "source_id": "F01-S001",
+   "grade": "E"
+  },
+  {
+   "claim": "Clients needed for $10k/mo owner profit",
+   "team_value": "53",
+   "verified_value": "~55-60 at $500 blended and $193 contribution (consistent)",
+   "changed": false,
+   "source_id": "F01-S014",
+   "grade": "E"
+  },
+  {
+   "claim": "Bookkeeper wage",
+   "team_value": "$24.36/h median (BLS)",
+   "verified_value": "Not re-fetched (BLS blocked, API limit reached); retained with flag",
+   "changed": false,
+   "source_id": "F01-S029",
+   "grade": "A"
+  },
+  {
+   "claim": "Illinois non-CPA permitted activities",
+   "team_value": "Only attest restricted (225 ILCS 450/8.05)",
+   "verified_value": "Could not re-fetch (ilga.gov 503/unreachable; FindLaw/Justia 403); retained from team with flag",
+   "changed": false,
+   "source_id": "F01-S030",
+   "grade": "A"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "PTIN",
+    "usd": 18.75,
+    "why": "Legal requirement to prepare any return for pay; signals seriousness"
+   },
+   {
+    "item": "Professional liability insurance, first ~3 months (monthly billing)",
+    "usd": 250,
+    "why": "Bought only when the first engagement letter is signed; needed to touch client books/payroll responsibly (IL avg ~$83/mo)"
+   },
+   {
+    "item": "Domain + business email for 3 months",
+    "usd": 55,
+    "why": "Credible sender identity and engagement-letter address"
+   },
+   {
+    "item": "Contract EA/CPA reviewer (~3 hours) for first catch-up deliverables and engagement-letter scope check",
+    "usd": 300,
+    "why": "Quality backstop and credibility ('reviewed by an Enrolled Agent/CPA')"
+   },
+   {
+    "item": "150 printed one-page offers/postcards for visits and a mailer to ICP firms",
+    "usd": 150,
+    "why": "Leave-behind for in-person visits; message test"
+   },
+   {
+    "item": "Mileage/coffee for ~40 in-person visits and supply-house mornings",
+    "usd": 100,
+    "why": "Face-to-face is the main channel"
+   },
+   {
+    "item": "Unallocated reserve",
+    "usd": 126.25,
+    "why": "Do not spend unless a signed client requires it (e.g. receipt-capture app)"
+   }
+  ],
+  "day1": [
+   "Get PTIN ($18.75)",
+   "Pick one vertical: residential HVAC/plumbing/electrical with 3-30 employees",
+   "Load the 46 organisations in prospects.csv into a spreadsheet CRM; add Bloomington firms",
+   "Write the one-page offer: $750 Books Health Check & Catch-up; then $450/$650 monthly; 'books closed by the 10th or the month is free'; month-to-month after 3 months",
+   "Draft engagement letter and WISP from IRS Pub 5708 (free)"
+  ],
+  "week1": [
+   "40 cold calls to business main lines + 15 in-person shop visits + 3 supply-house early mornings",
+   "Ask 5 local accounting firms whether they turn away monthly bookkeeping/payroll clients (referral test, no selling to their clients)",
+   "Line up the contract EA/CPA reviewer at an agreed hourly rate (no payment until needed)",
+   "Log every conversation: owner/office manager, size, software, how far behind, current provider and price"
+  ],
+  "month1": [
+   "150 qualified owner/office-manager conversations",
+   "10 discovery meetings",
+   "Target 2 paid catch-up projects (>= $500, 50% deposit collected)",
+   "Buy E&O only when the first engagement letter is signed",
+   "Time every hour of delivery per client"
+  ],
+  "day90": [
+   "Target >= 5 signed monthly retainers at >= $350/mo, each with a paid catch-up",
+   "Measured delivery <= 6 h/client-month",
+   "At least 1 referral-sourced lead",
+   "Decide on the EA exam (schedule Part 2 Businesses for summer) and on forming an LLC (only if continuing)"
+  ],
+  "continue_if": ">= 5 retainers at >= $350/mo (>= $1,750 MRR) AND >= $2,500 cash collected within 90 days AND measured <= 6 h per client-month AND zero missed payroll/close deadlines",
+  "pivot_if": "2-4 retainers, or realised price $250-350/mo, or 6-10 h/client-month: narrow to catch-up/tax-season projects only, or become a subcontract bookkeeper for local CPA firms, or sell remotely to one trade statewide",
+  "kill_if": "<= 1 paying client after 150 qualified conversations, or realised retainer price < $250/mo, or > 10 h per client-month, or the founder misses a client deadline because of coursework",
+  "why_this_tests_real_demand": "Every success metric is money from a stranger: a deposit on a catch-up project and a signed monthly retainer at a stated price, plus measured delivery hours. A website, LLC or logo is not bought until a client has paid."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "About 12 months of operating data with 25+ paying retainers at >= $450/mo average, < 1.5%/mo churn, <= 6 h/client-month delivered by hired half-time bookkeepers (not the founder), >= 30% of new clients from referrals, and monthly SDE >= $4k with clean accrual books for his own firm. Then show that one $10-25k increment (an extra bookkeeper hired ahead of demand) was filled within 3 months.",
+  "accelerate_vs_subsidise": "Capital before the demonstration subsidises: it would pay bookkeepers to wait for clients a part-time founder cannot sell. After it, small amounts ($10-50k) accelerate modestly by freeing founder selling time. The large, predictable use is buying retiring practices at ~1x revenue with seller/SBA financing, whose returns come from cross-selling bookkeeping/payroll and retaining clients. That only makes sense once the founder is full-time and has integrated one small acquisition. $500k+ is 'not useful yet' for at least 3-4 years."
+ },
+ "recession_behaviour": "Compliance revenue (payroll, tax, books for lenders) is sticky, but trades clients are cyclical: new construction and remodeling fall with rates and housing. Expect higher client failure (construction 5-yr establishment survival is ~56% in good years, A), more price shopping toward $99-$300 AI/offshore tiers, and some catch-up demand from distressed firms. Net: revenue flat to -15% in a recession year, slower new sales (E).",
+ "failure_modes": [
+  "Founder cannot sell enough in 15 h/week and the firm stalls at 5-10 clients (most likely)",
+  "Tax season (Jan-Apr) collides with organic chemistry/MCAT; missed deadlines destroy referrals",
+  "Underpricing plus scope creep: messy clients consume 10-15 h/month at $400",
+  "A payroll or tax error creates client penalties, an E&O claim and lost trust",
+  "AI and offshore pricing ($99 tiers) erode the bookkeeping-only price; only payroll+tax+job-costing bundles keep margin",
+  "Dependence on one or two bookkeepers; quality slips as they leave",
+  "Founder chooses medical school; business must be sold or wound down at ~1x revenue"
+ ],
+ "exit": {
+  "path": "Sell the client book (or the LLC) to a local CPA firm, a regional bookkeeping/tax consolidator or a PE-backed accounting platform. Price is usually set against trailing revenue, with deal terms (cash at close vs retention-based) driving real value. A medical-school exit would most likely be an asset sale to a local firm in year 3-5 at ~0.8-1.2x revenue (E based on C).",
+  "comps": [
+   {
+    "deal_or_benchmark": "Small accounting practice rule of thumb (Poe Group Advisors)",
+    "multiple": "~1.0x annual gross revenue (wide variation)",
+    "source_id": "F01-S026",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Accounting firm EBITDA multiples by size (MY-CPE/CPA Trendlines snippet)",
+    "multiple": "~3-5x EBITDA <$5M revenue; 5-7x $5-15M; 8-10x $15-30M",
+    "source_id": "F01-S037",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Record 194 accounting-firm deals in 2025, 54.8% by financial buyers",
+    "multiple": "n/a (deal count)",
+    "source_id": "F01-S036",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Bench: >$100M VC raised, ~12,000 customers at shutdown, sold in distress to Employer.com for undisclosed price",
+    "multiple": "n/a (distressed)",
+    "source_id": "F01-S010",
+    "grade": "C"
+   }
+  ]
+ },
+ "realistic_ceiling": "Organic, founder-led, central Illinois: 150-250 clients and $1-1.5M revenue with $350-550k SDE by year ~8-10 in the base model, which assumes he eventually goes full-time. Year 3 is ~$65k SDE. Beyond that only via acquisitions: a buy-and-build of retiring tax/bookkeeping practices could reach $5-10M revenue and $1-2M EBITDA, worth ~$5-15M at 3-8x (D-grade multiples). Even that is not $60M, so on its own this is a capital-generation business.",
+ "pathway_c": "Use the firm as (1) a cash-flowing, bankable entity with audited-quality own books, (2) a trust network of 100+ trades owners and their lenders, insurers and CPAs, and (3) proof of competence for the uncle. Two larger paths follow. (a) An accounting/bookkeeping buy-and-build: acquire retiring Illinois practices at ~1x revenue, standardise delivery with AI tooling, and sell to a PE platform at higher EBITDA multiples. (b) Acquire one of the trades businesses he serves (search-fund style; many owner-operators lack successors), using the financial visibility the bookkeeping relationship gives him. Path (b), buying a $1-3M EBITDA HVAC/plumbing firm with SBA and seller debt and rolling up, is the more plausible $60M route. The bookkeeping firm is the training ground and deal-flow engine, not the destination.",
+ "wrong_if": [
+  "Trades owners in C-U readily sign $500+/mo retainers with a 19-year-old (a >10% meeting-to-close rate). Then the team's faster ramp is plausible",
+  "The founder leaves premed and works full-time from year 2. Then base becomes close to optimistic (~100 clients by year 3)",
+  "AI tools cut delivery to <= 2 h/client-month without price falling as fast, lifting margins well above 45%",
+  "Local CPA firms hand over bookkeeping/payroll clients in bulk, or a retiring practice can be bought cheaply early",
+  "Conversely, it is worse than stated if trades owners will not hand payroll/bank access to a student, or if $99-$300 AI/offshore offers become 'good enough' for 3-30 employee contractors"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, is this the owner? My name is [Name]. I run a small bookkeeping and payroll service in Champaign that only works with trades companies: HVAC, plumbing, electrical. Quick question, and then I'll let you go: when you finish a month, can you see which jobs made money, or do you find out at tax time? [Listen.] Most shops your size tell me the books are a few months behind and payroll eats somebody's Friday. What we do: we catch the books up for a flat fee, then close them by the 10th every month, with profit by job, and run your payroll on your own Gusto or QuickBooks account. You keep control of the money. If we miss the 10th, that month is free. Could I come by for 20 minutes this week and look at where the books stand? No charge for the look. I'm a registered tax preparer with the IRS, and our work is reviewed by an Enrolled Agent.",
+  "cold_emails": [
+   "Subject: profit by job at [Company]?\n\nHi [First name],\n\nI run a Champaign bookkeeping and payroll service that only works with trades contractors. Most 5-30 person shops we talk to know revenue but not which jobs or crews actually made money, and the books are usually months behind.\n\nOffer: a flat-fee catch-up, then books closed by the 10th every month with profit by job, and payroll run on your own Gusto/QuickBooks account (you keep control of the money). Miss the 10th and that month is free. Month to month after 3 months.\n\nWorth a 20-minute look at your books this week? No charge.\n\n[Name], IRS-registered tax preparer (PTIN)\n[Firm], [physical address] | Reply 'no thanks' and I won't email again.",
+   "Subject: re: profit by job\n\nHi [First name], following up once. Two things I usually find in a 20-minute look at a contractor's QuickBooks: customer deposits booked as income, and payroll taxes sitting in the wrong account. Both distort what you think you earned. Happy to check yours, free, either at your shop or by screen share. Does Tuesday or Thursday morning work?\n\n[Name] | [Firm], [address] | Reply 'stop' to opt out.",
+   "Subject: closing the loop\n\nHi [First name], I'll stop here. If tax season gets busy and the books are behind, our catch-up is a fixed price quoted after a free look, and we work with your existing CPA if you have one. Number's below.\n\n[Name] | [Firm], [address], [phone] | Reply 'stop' to opt out."
+  ],
+  "linkedin_message": "Hi [Name], I run a small Champaign bookkeeping and payroll service just for trades contractors (job costing, payroll on your own Gusto/QBO, books closed by the 10th). Not selling anything here. I'd value 10 minutes of your view on what your office struggles with most at month-end.",
+  "voicemail": "Hi, this is [Name] with [Firm] in Champaign. We do bookkeeping and payroll just for trades contractors: books closed by the 10th with profit by job, payroll on your own account. I'd like to take a free 20-minute look at where your books stand. My number is [phone]. Again, [Name], [phone]. Thanks.",
+  "discovery_questions": [
+   "How many people on payroll, how often do you run it, and who runs it today?",
+   "What software: QuickBooks Online or Desktop, field-service software, payroll provider?",
+   "How far behind are the books right now? When did you last see a P&L you trusted?",
+   "Can you see profit by job or by service vs install? How do you price jobs today?",
+   "Do you take deposits, progress bill, or hold retainage?",
+   "Who does your taxes, and what do they charge? Do they also do your bookkeeping?",
+   "Has a lender, bonding company or insurer asked for financials recently?",
+   "What would have to be true for you to hand this off next month?",
+   "What do you pay now in total (bookkeeper wages/hours, CPA, software)?"
+  ],
+  "objections": [
+   {
+    "objection": "You're a college kid.",
+    "response": "Fair. That's why you keep control of the money: payroll runs on your own account, and every return and close is reviewed by an Enrolled Agent/CPA we contract. We're insured, we have a written data-security plan, it's month to month, and if we miss the 10th you don't pay. Try the catch-up first and judge the work."
+   },
+   {
+    "objection": "My CPA does this.",
+    "response": "Great, we work alongside them. Most CPAs would rather receive clean books than build them. We close monthly so they can focus on tax planning. Want me to send them a sample month-end package?"
+   },
+   {
+    "objection": "My wife/office manager does the books.",
+    "response": "Then we're backup and cleanup: she keeps entering, we reconcile, job-cost and close. That's usually 2-4 fewer hours a week for her."
+   },
+   {
+    "objection": "Too expensive / Bench is $399.",
+    "response": "Bench's $399 doesn't run your payroll or job-cost your work. Bookkeeper360 starts at $400 plus $200 for payroll. We're $450 for both, local, with a deadline guarantee."
+   },
+   {
+    "objection": "I don't want anyone in my bank account.",
+    "response": "We use read-only bank feeds and never hold or move your money. Your payroll provider debits your account under your login and you keep your IRS EFTPS access."
+   },
+   {
+    "objection": "Call me after tax season.",
+    "response": "Understood. Can I do the free 20-minute look now so you know what the catch-up would cost before your CPA asks for the books?"
+   }
+  ],
+  "proposal_outline": "1) What we found (books status, specific issues from the free look); 2) Catch-up scope, fixed price, deliverables and date; 3) Monthly service: what's included, the 10th-of-month close guarantee, payroll on the client's own account, monthly 30-minute call; 4) Tax return scope and price; 5) What we don't do (audits/reviews/attest; we never hold funds; we are not CPAs); 6) Price table and terms (3-month minimum, then month-to-month, ACH in advance); 7) Security and insurance (WISP, E&O); 8) Signature + deposit.",
+  "suppliers_or_partners": [
+   {
+    "name": "Contract Enrolled Agent or CPA reviewer (local or remote; to be identified, U)",
+    "role": "Review returns and catch-ups until founder is an EA",
+    "source_id": "F01-S007"
+   },
+   {
+    "name": "Johnstone Supply (Urbana), Crossroads Contractor Supply, Illini Contractors Supply",
+    "role": "Counter referrals/sponsorship to reach trades owners",
+    "source_id": "F01-S031"
+   },
+   {
+    "name": "Local accounting firms (e.g. Accounting Plus Tax Solutions, West & Company, Feller & Kuester, MH CPA PLLC)",
+    "role": "Potential overflow/referral partners for monthly bookkeeping (also competitors)",
+    "source_id": "F01-S032"
+   },
+   {
+    "name": "Intuit QuickBooks Online / ProAdvisor program",
+    "role": "Ledger platform and directory listing",
+    "source_id": "F01-S021"
+   },
+   {
+    "name": "Professional liability broker (e.g. Insureon marketplace)",
+    "role": "E&O policy",
+    "source_id": "F01-S025"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "QuickBooks Online (client-paid) + QBO Accountant",
+    "price": "$38-$340/mo client; accountant access free (E)",
+    "purpose": "Ledgers"
+   },
+   {
+    "tool": "Gusto or QuickBooks Payroll (client-paid)",
+    "price": "U",
+    "purpose": "Payroll on client's account"
+   },
+   {
+    "tool": "Practice management/portal",
+    "price": "~$30-60/user/mo (E)",
+    "purpose": "Workflow, secure document exchange"
+   },
+   {
+    "tool": "Professional tax software",
+    "price": "U",
+    "purpose": "Returns"
+   },
+   {
+    "tool": "Google Workspace",
+    "price": "~$15/user/mo (E)",
+    "purpose": "Email/docs"
+   },
+   {
+    "tool": "Spreadsheet CRM",
+    "price": "$0",
+    "purpose": "Pipeline tracking"
+   }
+  ],
+  "student_weekly_schedule": "Term (15 h): Mon/Wed/Fri 7:00-9:00 supply-house mornings + shop visits (6 h); Tue/Thu 12:00-13:30 call block to business lines (3 h); Sat 3 h delivery/review of client closes; Sun 2 h admin, pipeline review, follow-up emails, EA study log; plus 1 h of slack. Jan-Apr: drop new prospecting to ~4 h and protect delivery and exams. Summer: 40 h (20 selling, 10 delivery, 10 EA study).",
+  "weekly_metrics": [
+   {
+    "metric": "Owner/office-manager conversations",
+    "target": "15/week in term"
+   },
+   {
+    "metric": "Discovery meetings or free books-looks",
+    "target": "2/week"
+   },
+   {
+    "metric": "Signed catch-ups / retainers",
+    "target": "1 every 2-3 weeks"
+   },
+   {
+    "metric": "MRR",
+    "target": ">= $1,750 by day 90; >= $5,000 by month 12"
+   },
+   {
+    "metric": "Delivery hours per client-month",
+    "target": "<= 6"
+   },
+   {
+    "metric": "Closes delivered by the 10th",
+    "target": "100%"
+   },
+   {
+    "metric": "Monthly logo churn",
+    "target": "< 1.5%"
+   },
+   {
+    "metric": "Referral-sourced leads",
+    "target": ">= 1/month from month 4"
+   }
+  ],
+  "first_10_actions": [
+   "Get PTIN online ($18.75)",
+   "Choose the HVAC/plumbing/electrical vertical and write the one-page offer with a deadline guarantee",
+   "Build the CRM from prospects.csv (46 orgs) + Bloomington additions",
+   "Draft WISP from IRS Pub 5708 and an engagement letter that excludes CPA wording and fund custody",
+   "Identify 2-3 contract EA/CPA reviewers and agree hourly terms (no payment until needed)",
+   "Week 1: 40 calls, 15 visits, 3 supply-house mornings",
+   "Ask 5 local accounting firms if they turn away monthly bookkeeping/payroll (referral test)",
+   "Run the first free 20-minute books-looks; quote catch-ups at fixed prices",
+   "Buy E&O only upon first signed engagement; collect 50% deposits by ACH",
+   "Time-track every delivery hour; review continue/pivot/kill at day 90"
+  ]
+ }
+}

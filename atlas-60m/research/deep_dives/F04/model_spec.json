@@ -1,14 +1,14 @@
 {
  "id": "F04",
  "name": "Specialist outbound appointment setting (pay-per-held-meeting hybrid) for lab / scientific-instrument and lab-software vendors",
- "summary": "Founder-run outbound (cold email from separate authenticated domains, manual phone, LinkedIn) that books qualified first meetings between small/mid lab-instrument, lab-software and lab-service vendors and industrial/biopharma lab buyers. Sold as a paid pilot (setup fee + per held meeting), then a hybrid retainer (~$1,500/mo + $250-300 per held meeting). Delivered by the founder, then by part-time UIUC student SDRs under his scripts and QA. Base case: ~$60-80k/yr owner earnings by years 2-4, mostly a wage; scaling with hired SDRs and closers adds revenue but little profit.",
+ "summary": "Founder-run outbound (cold email from separate authenticated domains, manual phone, LinkedIn) that books qualified first meetings between small/mid lab-instrument, lab-software and lab-service vendors and industrial/biopharma lab buyers. Sold as a paid pilot (setup fee + per held meeting), then a hybrid retainer (~$1,500/mo + $250-300 per held meeting). Delivered by the founder, then by part-time UIUC student SDRs under his scripts and QA. Base case: ~$40-80k/yr owner earnings (SDE, before paying the founder) in years 2-4, mostly a wage; scaling with hired SDRs and closers adds revenue but little profit.",
  "model_notes": [
   "A 'customer' is one retained vendor client account; recurring revenue = blended retainer + held-meeting fees per month.",
   "Founder delivers up to founder_delivery_capacity clients himself; beyond that each delivery-staff FTE (SDR; blended part-time students) serves customers_per_delivery_staff clients.",
   "Hired 'sellers' are account executives who sign new vendor clients; they do not book meetings.",
   "Pessimistic never hires and stalls at ~2 clients (a side income that decays as fixed costs rise); base adds a closer only from year 5; optimistic assumes the founder goes full-time after year 1 and hires closers from year 2 (top-decile outcome; its 30-40% SDE margins exceed agency benchmarks of ~13% average, ~30% for narrowed specialists).",
   "Founder market wage in 'EBITDA after market wage' is the Champaign-Urbana median for sales representatives of services ($61,840, BLS OEWS 2025), pro-rated by selling FTE only; his delivery hours are NOT charged, so SDE overstates economic profit in years 1-4.",
-  "Base-case simulate(): SDE yr1 ~$34k, yr2 ~$59k, yr3 ~$78k, yr4 ~$78k, then ~$20-120k as AEs and SDRs are added; owner earnings first exceed $5k/month around month 9 but do not sustain $10k/month until ~month 116."
+  "Base-case simulate(): SDE yr1 ~$16k, yr2 ~$41k, yr3 ~$51k, yr4 ~$78k, then roughly -$4k to +$92k a year as AEs and SDRs are added (whole-unit hiring makes it lumpy); monthly owner earnings first reach $5k around month 22 and never sustain $10k/month in 10 years."
  ],
  "params": {
   "launch_lag_months": {
@@ -213,11 +213,11 @@
   },
   "founder_delivery_capacity": {
    "p": 2,
-   "b": 3,
-   "o": 4,
+   "b": 2,
+   "o": 3,
    "unit": "active clients",
    "grade": "E",
-   "source": "Each client ~5-6 h/week of research, sequencing, calls, QA while in term."
+   "source": "A Martal-style campaign is 3-5k prospects, 9-12k emails, 250-450 calls a month (F04-S014); a lighter niche programme is ~22-30 founder hours per client-month (E). 15 h/week (~65 h/month) minus ~20 h of selling leaves room for ~2 clients in term (more in summer)."
   },
   "customers_per_delivery_staff": {
    "p": 1.5,
@@ -360,7 +360,7 @@
   {
    "amount": 10000,
    "buys": "2-3 months of two part-time UIUC student SDRs (~20 h/wk each at ~$17-20/h) plus data/sending seats for 3-4 extra clients",
-   "mechanism": "Lifts delivery capacity above the founder's ~3 clients so already-signed demand is not turned away",
+   "mechanism": "Lifts delivery capacity above the founder's ~2 in-term clients so already-signed demand is not turned away",
    "incremental_annual_ebitda": 12000,
    "classification": "accelerates",
    "precondition": "3+ clients retained 3+ months, show rate >=75%, client-reported meeting-to-opportunity rate >=20%, and signed pilots/waitlist exceeding founder capacity"
@@ -408,8 +408,8 @@
  ],
  "milestone_notes": {
   "1000": "One retained client on hybrid ($1,500 + meetings), founder-delivered; tools ~$300/mo. Base case ~month 4.",
-  "5000": "About 3 retained clients at ~$2,800/mo delivered by the founder (his ~15 h/week ceiling). Base ~month 9; this is the realistic student-phase plateau.",
-  "10000": "~7-9 retained clients with 2-3 part-time student SDRs and founder QA; needs founder near full-time or a strong lead SDR. Base reaches it only fleetingly (sustained ~month 116); optimistic ~month 7.",
+  "5000": "About 2 founder-delivered clients plus 1-2 delivered by a part-time student SDR (~$2,800/mo each). Base ~month 22; this is the realistic student-phase plateau.",
+  "10000": "~7-9 retained clients with 2-3 part-time student SDRs and founder QA; needs founder near full-time or a strong lead SDR. Not reached in base within 10 years; optimistic ~month 10.",
   "25000": "~20-30 clients, 8-12 SDR FTE, a manager, one AE; churn <=6%/month and price >=$3,500 required. Not reached in base; optimistic ~month 20.",
   "50000": "~45-60 clients, ~20 SDRs, management layer. Optimistic only (~month 30).",
   "83333": "$1M/yr owner earnings needs ~75+ clients at ~$3.5k and 30+ SDRs at ~30% SDE margin: a top-decile specialist agency. Optimistic only (~month 37).",

@@ -1,0 +1,418 @@
+{
+ "id": "C01",
+ "name": "Equipment-finance dealer-referral brokerage (T02-001) - best of the three benchmarked middleman models",
+ "summary": "Solo broker in Champaign signs onto equipment funders that accept new brokers, recruits independent used construction/vocational/ag dealers within ~150 miles, packages credit apps and is paid points at funding. Each funded deal is modelled as a one-off customer worth ~$2,000; no recurring revenue. Base case is a part-time student business producing a modest wage, with any large outcome dependent on later balance-sheet lending.",
+ "model_notes": [
+  "Customer = one funded deal; recurring_rev = 0 and monthly_churn = 1, so revenue = funded deals x commission.",
+  "new_cust_per_seller_month is funded deals per full-time seller; founder effort is 0.3-0.45 FTE while a premed student.",
+  "Delivery capacity = deals the founder can package per month; processor added above that.",
+  "Hired reps are commission-heavy; at base productivity they roughly break even, so capital to reps is classed 'subsidises'.",
+  "Balance-sheet lending (capital ladder >= $500k) is a different business and is NOT in the operating params."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Funder approvals (C.H. Brown/Ameris/TimePayment onboarding = agreement+W-9+DL, C01-S003/S004/S007) take 2-6 weeks; dealer recruitment 1-3 months; T02 estimated 4 months to first funded deal."
+  },
+  "founder_eff_y1": {
+   "p": 0.25,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "FTE selling",
+   "grade": "E",
+   "source": "15 h/week in term, minus processing time; dealer visits only possible in business hours (Mon-Fri 7-5)."
+  },
+  "founder_eff_y2p": {
+   "p": 0.3,
+   "b": 0.45,
+   "o": 0.9,
+   "unit": "FTE selling",
+   "grade": "E",
+   "source": "Premed student through ~year 3-4; optimistic assumes he defers med school and goes full-time from year 2-3. Average over years 2-10."
+  },
+  "new_cust_per_seller_month": {
+   "p": 1.5,
+   "b": 3,
+   "o": 5,
+   "unit": "funded deals per full-time-equivalent seller-month (customer = one funded deal)",
+   "grade": "E",
+   "source": "BLS median loan officer $76,690 (C01-S032) ~= 3-4 deals/month at ~$2k; Marlin's 9,700-dealer network yielded ~0.16-0.21 deals per dealer-month (C01-S019) and Clicklease ~0.13 (C01-S035), so a full-time broker needs ~15-25 active dealers for 3 deals/month."
+  },
+  "max_new_cust_per_month": {
+   "p": 6,
+   "b": 15,
+   "o": 30,
+   "unit": "funded deals/month",
+   "grade": "E",
+   "source": "Market cap from reachable dealers: ~2,900 relevant dealer establishments in IL/IN/IA/WI (CBP 2023, C01-S030) but a new broker is a dealer's 2nd/3rd finance option; 150 active dealers x 0.1 deals/month = 15."
+  },
+  "rep_ramp_months": {
+   "p": 9,
+   "b": 6,
+   "o": 4,
+   "unit": "months",
+   "grade": "E",
+   "source": "Rep must recruit own dealers; dealer relationships take 1-3 months each."
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.6,
+   "o": 0.9,
+   "unit": "fraction of new_cust_per_seller_month",
+   "grade": "E",
+   "source": "Unmeasured; T02 audit flagged prior model's rep productivity as unsupported."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": "No hires before proof."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": "No hires before >=3 deals/month for 6 months."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": "Base: none - at base productivity a hired rep loses ~$10k/yr (0.6 x 3 deals x $2k = $3.6k/month vs $3k draw + 40% commission)."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 3,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 0,
+   "o": 4,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 0,
+   "o": 5,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 0,
+   "o": 6,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 0,
+   "o": 7,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 0,
+   "o": 8,
+   "unit": "hired sellers",
+   "grade": "E",
+   "source": "Reps only pay at >=0.85 productivity or commission-only comp (optimistic case)."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "USD",
+   "grade": "E",
+   "source": "Brokerage is per-transaction; dealer relationships recur but there is no contractual recurring revenue. Repeat borrowers are modelled as new funded deals."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 1200,
+   "b": 2000,
+   "o": 3000,
+   "unit": "USD commission per funded deal",
+   "grade": "C/E",
+   "source": "Funders publish only maxima: up to 15 points (Ameris, TimePayment, Maxim; C01-S003/S004/S005); ~4-5 points on ~$40-50k used construction/vocational ticket = ~$2,000 (E). Pessimistic = 3 pts on $40k; optimistic = 5 pts on $60k. OnDeck paid ISOs 7.5% on short-term loans (C01-S027) but equipment A-credit is more competitive."
+  },
+  "monthly_churn": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Not applicable: every funded deal is a one-off customer in this mapping."
+  },
+  "price_growth_per_year": {
+   "p": -0.02,
+   "b": 0,
+   "o": 0.02,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Points compress as competition/disclosure rules spread; ticket sizes inflate with equipment prices."
+  },
+  "variable_cost_pct": {
+   "p": 0.15,
+   "b": 0.08,
+   "o": 0.05,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Credit pulls, UCC/title help, mileage, early-default commission chargebacks (terms unpublished; Enova does not claw back on default, C01-S028; equipment funders unknown, U)."
+  },
+  "cac_per_new_cust": {
+   "p": 400,
+   "b": 200,
+   "o": 100,
+   "unit": "USD per funded deal",
+   "grade": "E",
+   "source": "Dealer visits ~150-300 mi round trips (~$100-200 mileage), lunches, small trade-show costs, amortised over deals."
+  },
+  "rep_cost_month": {
+   "p": 4000,
+   "b": 3000,
+   "o": 2500,
+   "unit": "USD/month per rep (draw + payroll cost)",
+   "grade": "E",
+   "source": "Commission-heavy draw; BLS loan officer 10th pct $39,430 (C01-S032)."
+  },
+  "rep_commission_pct": {
+   "p": 0.5,
+   "b": 0.4,
+   "o": 0.35,
+   "unit": "fraction of rep-sourced revenue",
+   "grade": "D/E",
+   "source": "MCA/ISO shops advertise ~50% rep payouts (T01-S024, D)."
+  },
+  "founder_delivery_capacity": {
+   "p": 4,
+   "b": 6,
+   "o": 10,
+   "unit": "funded deals/month the founder can process himself",
+   "grade": "E",
+   "source": "Packaging app + 3 months statements + docs + title/insurance follow-up ~4-8 h per funded deal plus dead deals."
+  },
+  "customers_per_delivery_staff": {
+   "p": 12,
+   "b": 20,
+   "o": 30,
+   "unit": "funded deals/month per processor",
+   "grade": "E",
+   "source": "Processor handles docs/funding checklists (C.H. Brown checklist, C01-S007)."
+  },
+  "delivery_staff_cost_month": {
+   "p": 4500,
+   "b": 4000,
+   "o": 3500,
+   "unit": "USD/month",
+   "grade": "E",
+   "source": "Part-to-full-time processor in Champaign."
+  },
+  "fixed_opex_month_y1": {
+   "p": 600,
+   "b": 400,
+   "o": 250,
+   "unit": "USD/month",
+   "grade": "E",
+   "source": "AACFB ~$369/yr (C01-S033), CRM ~$50, phone/Google Workspace ~$30, IL LLC $150 + $75/yr, E&O insurance ~$1-2k/yr (E, not quoted)."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.1,
+   "b": 0.08,
+   "o": 0.05,
+   "unit": "fraction",
+   "grade": "E",
+   "source": ""
+  },
+  "admin_overhead_pct": {
+   "p": 0.05,
+   "b": 0.03,
+   "o": 0.02,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Bookkeeping, tax prep, state registrations as states expand."
+  },
+  "founder_market_wage_year": {
+   "p": 20000,
+   "b": 18000,
+   "o": 15000,
+   "unit": "USD/year (opportunity cost at 15 h/week)",
+   "grade": "E",
+   "source": "~750 h/yr x $20-27/h student/analyst wage; full-time benchmark BLS $76,690 (C01-S032)."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 500,
+   "o": 1500,
+   "unit": "USD/month",
+   "grade": "E",
+   "source": ""
+  },
+  "owner_draw_start_month": {
+   "p": 18,
+   "b": 12,
+   "o": 8,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.28,
+   "b": 0.25,
+   "o": 0.22,
+   "unit": "fraction of SDE",
+   "grade": "E",
+   "source": "Self-employment + federal + IL 4.95%."
+  },
+  "ar_days": {
+   "p": 20,
+   "b": 10,
+   "o": 5,
+   "unit": "days",
+   "grade": "C/E",
+   "source": "Commission paid at/after funding against a 'Broker Commission Invoice' (C01-S007)."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "No inventory."
+  },
+  "ap_days": {
+   "p": 15,
+   "b": 20,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": ""
+  },
+  "startup_capex": {
+   "p": 1500,
+   "b": 900,
+   "o": 600,
+   "unit": "USD",
+   "grade": "E",
+   "source": "IL LLC $150, AACFB $399 incl. background check, business cards, CRM setup; laptop already owned."
+  },
+  "capex_pct_revenue": {
+   "p": 0.01,
+   "b": 0.01,
+   "o": 0.005,
+   "unit": "fraction",
+   "grade": "E",
+   "source": ""
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "USD",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 0.5,
+   "b": 1.0,
+   "o": 2.0,
+   "unit": "x SDE",
+   "grade": "C/E",
+   "source": "Solo brokerage relationships leave with owner; financial-services $0-1M EBITDA firms 1.7-3.2x non-recurring (C01-S031, C)."
+  },
+  "founder_ownership": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "fraction",
+   "grade": "E",
+   "source": ""
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Mileage/time for 60-100 more dealer visits, 1-2 regional farm/construction show visits, E&O insurance, CRM, credit-pull budget",
+   "mechanism": "More dealer touches -> more active dealers -> more funded deals",
+   "incremental_annual_ebitda": 8000,
+   "classification": "accelerates",
+   "precondition": ">=3 funded deals and >=5 dealers who have each sent >=1 application in the 120-day test; measured deals per dealer-month >=0.05"
+  },
+  {
+   "amount": 50000,
+   "buys": "One commission-heavy field rep on a 12-month draw",
+   "mechanism": "Second seller recruiting dealers in a new radius",
+   "incremental_annual_ebitda": -5000,
+   "classification": "subsidises",
+   "precondition": "Founder himself sustaining >=3 funded deals/month for 6 months with a documented dealer playbook; at base rep productivity (0.6 x 3 deals x $2k = $3.6k/month vs $3k draw + 40% commission) the rep roughly breaks even or loses money"
+  },
+  {
+   "amount": 100000,
+   "buys": "Processor + 2 reps for ~12 months",
+   "mechanism": "Founder sells, processor packages, reps add dealers",
+   "incremental_annual_ebitda": 10000,
+   "classification": "subsidises",
+   "precondition": "Founder full-time and >=5 deals/month; otherwise not useful yet"
+  },
+  {
+   "amount": 500000,
+   "buys": "First own-book capital: hold $0.5-1.5M of A/B small-ticket leases funded with equity plus a bank line",
+   "mechanism": "Earn lease spread instead of one-time points; ELFA small-ticket charge-offs 0.70% today (C01-S001) but Marlin lost 5.42% in 2009 (C01-S019)",
+   "incremental_annual_ebitda": 40000,
+   "classification": "not useful yet",
+   "precondition": "2+ years of originated deals with tracked performance, credit policy, servicing/collections capability, warehouse lender willing to lend; founder full-time"
+  },
+  {
+   "amount": 1000000,
+   "buys": "$1M equity + ~$3M bank line -> ~$4M lease book",
+   "mechanism": "Net spread after cost of funds and losses ~4-6% of book = $160-240k before ~$100-150k servicing/collections staff",
+   "incremental_annual_ebitda": 90000,
+   "classification": "not useful yet",
+   "precondition": "Same as above plus audited loss history; industry ROE only 7.9% in 2024 (C01-S002)"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Small independent lessor (~$20M book with leverage)",
+   "mechanism": "Balance-sheet lending; returns ~industry ROE 8-15% on equity if origination edge exists",
+   "incremental_annual_ebitda": 550000,
+   "classification": "not useful yet",
+   "precondition": "5+ years origination, loss data through at least one downturn, management team; this is Pathway C, not the starting business"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~0.5 funded deals/month at $2k (e.g. 3-4 active dealers each sending ~0.15 deals/month). Plausible in months 6-12 of the base case.",
+  "5000": "~3 funded deals/month net of costs = ~15-25 active dealers or a mix with direct repeat borrowers; roughly a full-time solo broker. Not reachable at 15 h/week in base.",
+  "10000": "~6 funded deals/month = the solo processing ceiling (founder_delivery_capacity 6); requires full-time founder + 30-50 active dealers.",
+  "25000": "~17 funded deals/month: founder + processor + 2-3 productive reps; rep productivity is unmeasured (U).",
+  "50000": "~35 funded deals/month: 6-10 productive reps; no verified example of a novice-founded brokerage reaching this from scratch.",
+  "100000": "Brokerage alone unlikely (~70 deals/month, ~15-20 reps). Requires own-book lending spread.",
+  "83333": "$1M/yr owner earnings: only via balance-sheet lending (e.g. $8-12M equity at 10%+ ROE) or a large broker shop; not credible from this business within 10 years in base.",
+  "250000": "$3M EBITDA: a mid-sized independent lessor (~$50-100M book). Pathway C, needs institutional capital and loss history."
+ }
+}
