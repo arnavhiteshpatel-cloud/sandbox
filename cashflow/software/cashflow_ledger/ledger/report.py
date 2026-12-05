@@ -79,7 +79,8 @@ def write_html(path, today, cfg, months, last30, rules, plasma_next):
         f"<tr><td>{m}</td><td class=n>{_money(v['total']['income'])}</td><td class=n>{_money(v['total']['expense'])}</td>"
         f"<td class=n><b>{_money(v['total']['net'])}</b></td><td class=n>{_money(v['total']['tax_set_aside'])}</td>"
         f"<td class=n>{_money(v['total']['after_tax'])}</td><td class=n>{v['total']['hours']:g}</td>"
-        f"<td>{'✓ met' if v['total']['net'] >= target else '✗ below'}</td></tr>" for m, v in months.items())
+        f"<td>{'✓ met' if v['total']['net'] >= target else ('… in progress' if m == today[:7] else '✗ below')}</td></tr>"
+        for m, v in months.items())
     rrows = "".join(
         f"<tr><td>{html.escape(r['stream'])}</td><td>{html.escape(r['metric'])} ≥ {r['min']:g} by {r['by']}</td>"
         f"<td class=n>{r['value']:g}</td><td class='st st-{r['status']}'>{ICON[r['status']]}</td>"

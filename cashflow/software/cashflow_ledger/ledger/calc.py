@@ -80,10 +80,14 @@ def metric_value(entries, stream, metric, start, today):
     if metric == "net_last_30":
         w = window(rows, today, 30)
         return w["total"]["net"]
+    if metric.startswith("count_last_30:"):
+        label = metric.split(":", 1)[1]
+        lo = today - timedelta(days=29)
+        return sum(e["amount"] for e in rows if e["kind"] == "count" and e["label"] == label and _d(e["day"]) >= lo)
     if metric.startswith("count:"):
         label = metric.split(":", 1)[1]
         return sum(e["amount"] for e in rows if e["kind"] == "count" and e["label"] == label)
-    raise ValueError(f"unknown stop-rule metric {metric!r} (use net, income, expense, hours, net_last_30 or count:<name>)")
+    raise ValueError(f"unknown stop-rule metric {metric!r} (use net, income, expense, hours, net_last_30, count:<name> or count_last_30:<name>)")
 
 
 def check_rules(entries, streams_cfg, today):
@@ -96,8 +100,11 @@ def check_rules(entries, streams_cfg, today):
         start = _d(cfg["start"])
         age = (today - start).days
         for r in cfg.get("stop_rules", []):
-            v = metric_value(entries, sid, r["metric"], start, today)
             due = start + timedelta(days=int(r["by_day"]))
+            # Cumulative metrics are judged on what had happened by the deadline (later money can't rescue a
+            # missed deadline). Trailing-30-day metrics are ongoing tests from the deadline on, judged today.
+            ongoing = "_last_30" in r["metric"]
+            v = metric_value(entries, sid, r["metric"], start, today if ongoing else min(today, due))
             if v >= r["min"]:
                 st = "pass"
             elif today >= due:
