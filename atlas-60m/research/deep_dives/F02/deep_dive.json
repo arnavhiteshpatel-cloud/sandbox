@@ -1,0 +1,209 @@
+{
+ "id": "F02",
+ "name": "Portable fire-extinguisher inspection & service route, Champaign-Urbana IL (Class A distributor), later kitchen suppression / emergency lighting / route roll-up",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Licensing is confirmed easy and cheap: age 18, an open-book online exam, $900 + $300 per 3 years, $1M liability insurance, and no experience requirement (A). The economics are weaker than the team assumed. Champaign County has only 4,237 employer establishments (CBP 2023, A). The whole local extinguisher and kitchen-system service market is roughly $0.5-1.5M a year (E), and 5+ licensed local and regional firms already serve it: Illini Fire Equipment (7 licensed techs), D I Fire (no trip charges), Getz (Champaign branch), Twin Lakes, Shambaugh, plus Cintas and Koorsen (A/C). A typical small site pays about $120-290 a year (E, private prices unverified). Organic growth at 15 h/week therefore gives year-3 owner earnings of about $0-10k in the base case and about $64k in the optimistic case, mostly the founder's own wage. That is below the team's $80k base and the blind $30-60k estimate. The business has real value as a licensed-trade apprenticeship and as a platform for buying retiring owners' routes: 63 of the 122 Illinois-addressed licensed distributors have 2 or fewer licensed employees (A), and Pye-Barker made 22 acquisitions in H1 2026 (C). That path needs operating proof plus outside capital, so it is a weak $1k-to-cash-flow engine.",
+ "business_model": "Register an Illinois assumed name or LLC. Pass the open-book ICC/NAFED Portable Fire Extinguisher (FE) exam online. Bind $1M general liability plus workers' comp evidence, and get a written affirmative statement from a DOT-PHMSA RIN holder who will do hydrostatic tests for you. Then file the OSFM Class A distributor ($900) and Class 1 employee ($300) applications together. Once licensed, canvass small commercial sites in Champaign-Urbana-Savoy: restaurants, bars, shops, offices, churches, apartment common areas, and light industrial units. The visible state-mandated tag colour and punched month show when each site's annual service is due (Green = 2026, Blue = 2027). Offer annual NFPA 10 inspection and tagging at a flat per-unit price with no trip charge inside the route. Pull through 6-year maintenance, recharges, replacement units, signage and emergency-light checks. Subcontract hydro and recharge to the RIN holder until volume justifies a bench. Bill on site by card or net-15, and put every site on an anniversary-month route so each month's visits cluster geographically. After 12 months, add Class B / 2K kitchen-system service (semiannual) if a manufacturer will authorise you. Refer sprinkler and alarm work to licensed partners: sprinkler inspectors must be 21+, and alarm contractors need years of experience. Then use the operating record to buy small retiring-owner routes from the OSFM licensee list.",
+ "icps": [
+  {
+   "name": "Independent restaurants and bars (downtown Champaign, Urbana, Campustown)",
+   "firmographics": "NAICS 7225/7224; Champaign County has 439 restaurants (188 full-service, 199 limited-service, 51 snack bars) + 62 bars (CBP 2023); 5-25 employees; owner-operator or GM decides; 3-8 extinguishers (ABC + Class K); ~50-60% likely have a hood suppression system (E)",
+   "pain": "Health/fire inspections and insurers check tags; Class K and hood systems add cost; owners want no-hassle, on-time, no-surprise invoices; small sites dislike trip charges",
+   "budget_evidence": "Mandatory annual maintenance (29 CFR 1910.157; NFPA 10 via 41 IAC 251.25). Typical spend $100-300/yr extinguishers + $300-600/yr if hood system serviced (E, unverified)",
+   "source_ids": [
+    "F02-S018",
+    "F02-S017",
+    "F02-S008",
+    "F02-S022"
+   ]
+  },
+  {
+   "name": "Student-housing and apartment property managers",
+   "firmographics": "NAICS 5313; Champaign County 58 real-estate management/agent establishments (5313) and 234 real-estate establishments overall; firms like Bankier, JSM, Royse+Brinkmeyer, Ramshaw, Green Street, MHM manage dozens of buildings near UIUC; one buyer controls 20-200 extinguishers",
+   "pain": "Hallway/common-area extinguishers get discharged/stolen; must be tagged for city rental inspections and insurers; summer turnover window; want consolidated invoices and digital records per building",
+   "budget_evidence": "Recurring annual line item across portfolio; multi-site accounts lower CAC per unit (E). No price data verified",
+   "source_ids": [
+    "F02-S018",
+    "F02-S035",
+    "F02-S042"
+   ]
+  },
+  {
+   "name": "Small commercial/light-industrial and nonprofit sites (shops, auto repair, churches, daycares, breweries, warehouses)",
+   "firmographics": "Champaign County: 562 retail, 477 other-services (incl. 150 religious, 82 auto repair), 125 manufacturing, 342 construction establishments (CBP 2023); 2,075 of 4,237 establishments have <5 employees",
+   "pain": "Compliance with OSHA/fire code at lowest cost; often forget until fire inspector cites; want reminders",
+   "budget_evidence": "OSHA requires annual maintenance and records (A); spend small ($60-200/yr, E)",
+   "source_ids": [
+    "F02-S018",
+    "F02-S017"
+   ]
+  }
+ ],
+ "offer": "'Champaign-Urbana Tag Day' annual service. Flat per-unit inspection and tag with no trip charge for 3+ units inside the C-U-Savoy route. Includes a free code-placement check, a photo report and an anniversary reminder. Six-year maintenance and recharges are fixed-price. Replacement units are priced against a printed retail benchmark. The customer signs a 12-month agreement with auto-renewal and can cancel anytime with 30 days' notice. Every account stays with the same technician.",
+ "pricing": {
+  "our_price": "Proposed (E, to be validated against collected invoices): $12/extinguisher annual inspection & tag; $0 trip charge for >=3 units in route, $35 below that; 6-year maintenance $35/unit; 5-lb ABC recharge $35; new 5-lb ABC installed $79; 6-L Class K installed $289; emergency/exit light annual 90-min test $8/fixture; hood system (after Class B) $195/semiannual inspection + links at cost+.",
+  "rationale": "No verified private Illinois per-unit price exists in public sources. Retail unit prices cap product markup ($46.99-$54.49 for 5-lb ABC; $209.99-$266.49 for 6-L Class K). D I Fire advertises 'no hidden fees (trip charges)', which makes trip charges a weak point for small sites. GSA ceiling labour rates are $37.65-$88.21 per hour. The founder must price at or below the incumbent invoice the prospect shows him.",
+  "competitor_prices": [
+   {
+    "competitor": "D I Fire & Safety",
+    "price": "'No hidden fees (trip charges)' (no list prices published)",
+    "source_id": "F02-S022",
+    "grade": "C"
+   },
+   {
+    "competitor": "Federal awardees (Access Fire Protection; Umpqua Valley Fire)",
+    "price": "~$45/unit/yr (monthly+annual, 1,281 units) and ~$112/unit/yr (monthly only, 300 units) - derived",
+    "source_id": "F02-S039",
+    "grade": "A/E"
+   },
+   {
+    "competitor": "GSA MAS vendors, 'Fire Extinguisher Repairer'",
+    "price": "$37.65-$88.21 per hour ceiling (19 contracts)",
+    "source_id": "F02-S020",
+    "grade": "A"
+   },
+   {
+    "competitor": "Federal awards in Illinois (Danville VA, Marion VAMC, Lovell FHCC)",
+    "price": "$21,675 for 5 yrs (Danville extinguishers + fixed systems); $23,646/yr (Marion); $69,600-$129,700/yr (Lovell) - unit counts undisclosed",
+    "source_id": "F02-S021",
+    "grade": "A"
+   },
+   {
+    "competitor": "WebstaurantStore (retail substitute for replacement units)",
+    "price": "5-lb ABC $46.99-$112.49; 10-lb ABC $74.49-$92.99; 6-L Class K $209.99-$266.49",
+    "source_id": "F02-S034",
+    "grade": "C"
+   },
+   {
+    "competitor": "Team T21 working assumption (all incumbents)",
+    "price": "$8-20/unit + $25-60 trip; recharge $25-60; new 5-lb $60-120",
+    "source_id": "F02-S041",
+    "grade": "E"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Champaign County IL",
+    "metric": "Employer establishments (all industries)",
+    "value": 4237,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Establishments with <5 employees",
+    "value": 2075,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Restaurants & other eating places (NAICS 7225)",
+    "value": 439,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Drinking places (NAICS 722410)",
+    "value": 62,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Retail trade establishments (NAICS 44-45)",
+    "value": 562,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Health care & social assistance establishments",
+    "value": 431,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Religious organisations (NAICS 8131)",
+    "value": 150,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Real estate establishments (NAICS 53)",
+    "value": 234,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign, Vermilion, Piatt, Ford, Douglas counties",
+    "metric": "Employer establishments",
+    "value": 6794,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "11-county ring (core 5 + McLean, Macon, Coles, DeWitt, Moultrie, Iroquois)",
+    "metric": "Employer establishments",
+    "value": 14932,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Sangamon County (Springfield)",
+    "metric": "Employer establishments",
+    "value": 4925,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Peoria County",
+    "metric": "Employer establishments",
+    "value": 4168,
+    "source_id": "F02-S018",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Active fire equipment distributor licences (OSFM, 12/3/2026)",
+    "value": 185,
+    "source_id": "F02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Active fire equipment employee licences (approx.)",
+    "value": 850,
+    "source_id": "F02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois-addressed licensed distributors",
+    "metric": "Firms with <=2 licensed employees (of ~122)",
+    "value": 63,
+    "source_id": "F02-S013",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County",
+    "metric": "Estimated annual extinguisher + kitchen-system service market ($)",
+    "value": "500,000-1,500,000",
+    "source_id": "F02-S018",
+    "grade": "E"
+   },
+   {
+    "geo": "Cintas 'All Other' (mostly Fire Protection Services), US",
+    "metric": "FY2026 revenue ($M)",
+    "value": 1251,
+    "source_id": "F02-S032",
+    "grade": "A"
+   }
+  ],
+  "notes": "Market estimate logic (E): about 2,500-3,400 Champaign County sites need annual extinguisher service (60-80% of employer establishments, plus public and nonprofit sites not counted in CBP). At $150-300 per site per year plus about 260 hood systems at $400-600 a year, the county is worth about $0.5-1.5M a year. A second cross-check gives a similar answer: about 15-20k extinguishers in the county at about $25 per unit per year all-in. Capturing 10-20% of the county is about $50-300k of revenue. Several sources of demand are captive: UIUC, the County (Champaign County Physical Plant holds its own Class A licence) and large chains on national contracts. Supply is ample. Within roughly 40 miles there are about 13 licensed techs on the OSFM list for Urbana/Champaign firms plus Paxton and Danville, and DI Fire, Getz, Cintas and Koorsen all serve the area."
+ }
+}
