@@ -819,7 +819,7 @@ SPOT_CHECKS: dict[str, str] = {w[0]: SPOT_CHECK for w in UPANISHADS}
 def run() -> list[str]:
     meta = ia_ocr.ia_metadata(IDENT)["metadata"]
     url, text, sha = ia_ocr.ia_text(IDENT, FNAME)
-    imprint = ia_ocr.check_imprint(text, r"OXFORD UNIVERSITY PRESS[\s\S]{0,400}?19[23]\d", window=20000)
+    imprint = ia_ocr.check_imprint(text, r"OXFORD\s+UNIVERSITY\s+PRESS\s+LONDON[\s\S]{0,300}?19[23]\d", window=20000)
     if "1921" not in imprint or re.search(r"SECOND\s+EDITION|REVISED", text[:20000]):
         raise ValueError(f"{IDENT}: title page imprint {imprint!r} is not the 1921 first edition")
     if "NOT_IN_COPYRIGHT" not in str(meta.get("possible-copyright-status", "")):

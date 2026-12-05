@@ -65,8 +65,18 @@ _REL_KNOWN = set(_REL_REQUIRED) | {"note", "schools", "source", "loci", "author"
 WORK_NAMES = {
     "bhagavad-gita": "Gītā", "mahabharata": "Mahābhārata", "ramayana-valmiki": "Rāmāyaṇa",
     "tirukkural": "Tirukkuṟaḷ", "yoga-sutra": "Yoga Sūtra", "brahma-sutra": "Brahma Sūtra",
-    "songs-of-kabir": "Songs of Kabir", "vishnu-purana": "Viṣṇu Purāṇa",
+    "songs-of-kabir": "Songs of Kabir", "vishnu-purana": "Viṣṇu Purāṇa", "harivamsha": "Harivaṃśa",
+    "markandeya-purana": "Mārkaṇḍeya Purāṇa", "sarvadarshana-sangraha": "Sarvadarśanasaṃgraha",
+    "yajnavalkya-smriti": "Yājñavalkyasmṛti", "vivekananda-jnana-yoga-2": "Vivekananda, Jñāna Yoga II",
+    "aitareya-upanishad": "Aitareya Upaniṣad", "chandogya-upanishad": "Chāndogya Upaniṣad",
+    "isha-upanishad": "Īśa Upaniṣad", "katha-upanishad": "Kaṭha Upaniṣad", "kena-upanishad": "Kena Upaniṣad",
+    "mundaka-upanishad": "Muṇḍaka Upaniṣad", "prashna-upanishad": "Praśna Upaniṣad",
 }
+
+
+def work_name(work_id: str) -> str:
+    """Short display name of a work; unknown ids are humanised ('taittiriya-upanishad' -> 'Taittiriya Upanishad')."""
+    return WORK_NAMES.get(work_id) or " ".join(w[:1].upper() + w[1:] for w in str(work_id or "").split("-"))
 SCHOOL_NAMES = {
     "advaita": "Advaita", "vishishtadvaita": "Viśiṣṭādvaita", "visistadvaita": "Viśiṣṭādvaita", "dvaita": "Dvaita",
     "srivaishnava": "Śrīvaiṣṇava", "shrivaishnava": "Śrīvaiṣṇava", "gaudiya": "Gauḍīya", "samkhya": "Sāṃkhya",
@@ -137,7 +147,7 @@ def gita_library_ref(ref: str) -> str:
 
 def locus_label(work_id: str, ref: str, ref_end: str | None = None) -> str:
     """'Gītā 13.3 (13.2 in the common numbering)', 'Mahābhārata 3.27–3.28'."""
-    name = WORK_NAMES.get(work_id, work_id)
+    name = work_name(work_id)
     s = f"{name} {ref}" + (f"–{ref_end}" if ref_end and ref_end != ref else "")
     if work_id == "bhagavad-gita" and str(ref).startswith("13."):
         def common(r):
@@ -797,7 +807,8 @@ PROMPT_HEADER = (
     "the words of a text; quote only the numbered sources. Each claim is labelled: \"Text:\" is what the passage "
     "itself says; a named commentator or tradition is that reader's view, not the text's; \"Application\" is "
     "Ananta's own suggestion and has limits; \"Contested:\" marks a real disagreement — say so when you use it. "
-    "Heed every caution and misreading listed.")
+    "Heed every caution and misreading listed. Jaina, Buddhist and Lokāyata views appear only for comparison: "
+    "they are not Hindu schools.")
 
 
 def _school(s: str | None, short: bool = False) -> str:
@@ -937,6 +948,44 @@ def _note_block(n: dict) -> _Block:
     return _Block("note", head, core, [tier1, tier2], tail)
 
 
+def _view_label(school: str | None) -> str:
+    k = str(school or "").strip().lower()
+    if k in COMPARISON_SCHOOLS:
+        return f"Comparison — {SCHOOL_NAMES.get(k, k)} (not a Hindu school):"
+    if k.startswith(("scholarly", "modern-critical")):
+        return f"Scholarship ({_school(k)}):"
+    return f"Tradition — {_school(k) or 'unnamed'}:"
+
+
+def _concept_block(c: dict) -> _Block:
+    """A phase-2 concept: core = definition; always kept = misunderstandings and cautions; tier 1 = up to four
+    school views (Jaina, Buddhist, Lokāyata marked as comparison positions) and the practical relevance as
+    Ananta's suggestion; tier 2 = the remaining views."""
+    gl = ", ".join(_as_list(c.get("english_glosses"))[:3])
+    head = f"CONCEPT: {c.get('term_iast') or c.get('concept_id')}" + (f" ({gl})" if gl else "")
+    core = [f"Definition (Ananta's summary): {c['definition']}"] if c.get("definition") else []
+    tail = []
+    mis = _as_list(c.get("misunderstandings"))
+    if mis:
+        tail.append("Misreadings to avoid: " + "; ".join(mis))
+    cau = _as_list(c.get("cautions"))
+    if cau:
+        tail.append("Cautions: " + "; ".join(cau))
+    views = [v for v in c.get("school_views") or [] if isinstance(v, dict) and v.get("view")]
+    lines = [f"{_view_label(v.get('school'))} {v['view']}" for v in views]
+    pr = _as_list(c.get("practical_relevance"))
+    tier1 = lines[:4] + [f"{_SUGGESTION} {x}" for x in pr[:1]]
+    tier2 = lines[4:] + [f"{_SUGGESTION} {x}" for x in pr[1:]]
+    return _Block("concept", head, core, [tier1, tier2], tail)
+
+
+def concept_note(c: dict) -> str:
+    """A phase-2 concept in full (definition, school views, practical relevance, misreadings, cautions), labelled
+    as in render_for_prompt. For a budgeted block use render_for_prompt(concepts=[c])."""
+    b = _concept_block(c)
+    return b.header + "".join("\n- " + x for x in b.core + [x for t in b.extras for x in t] + b.tail)
+
+
 def _relation_line(e: dict, concept_names: dict | None = None) -> str:
     nm = lambda c: (concept_names or {}).get(c, c)  # noqa: E731
     label = {"text_says": "Text", "commentator": "Commentator", "tradition": "Tradition",
@@ -951,7 +1000,8 @@ def _relation_line(e: dict, concept_names: dict | None = None) -> str:
 
 
 def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relations=(),
-                      concept_names: dict | None = None, header: bool = True, shown_passages=()) -> str:
+                      concept_names: dict | None = None, header: bool = True, shown_passages=(),
+                      concepts=()) -> str:
     """Compact text for the model: situations, then passage notes, then concept links, every claim labelled with
     its type and attribution ("Text:", "Śaṅkara (Advaita):", "Tradition — Śrīvaiṣṇava:", "Application (Ananta's
     suggestion; limits: …)", "Contested (…):").
@@ -959,7 +1009,7 @@ def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relation
     `situations`: match dicts from KB.match_situations (or situation dicts), best first. `notes`: locus notes in
     priority order (KB.gather puts the matched situations' primary loci first, then the retrieved passages').
     `shown_passages`: the source cards the model sees; a situation's remarks on those passages (with cautions) are
-    then always kept.
+    then always kept. `concepts`: phase-2 concept dicts (KB.concepts_for / gather), lowest priority of the entries.
 
     Truncation is deterministic. Entries are taken in priority order S1, N1, N2, S2, N3, N4, S3, N5, … — the core
     of each (with its misreadings, cautions, pitfalls and safety notes, which are never dropped from an entry that
@@ -977,6 +1027,8 @@ def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relation
         order += nblocks[ni:ni + 2]
         ni += 2
     order += nblocks[ni:]
+    cblocks = [_concept_block(c) for c in concepts or ()]
+    order += cblocks
     left = budget_words - (_words(PROMPT_HEADER) if header else 0)
     upto: dict[int, list[int]] = {}
     for b in order:
@@ -1006,7 +1058,7 @@ def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relation
                 upto[id(b)][tier] += 1
                 left -= w
     out = [PROMPT_HEADER] if header else []
-    for b in [b for b in sblocks if id(b) in upto] + [b for b in nblocks if id(b) in upto]:
+    for b in [b for b in sblocks + nblocks + cblocks if id(b) in upto]:
         extras = [x for t, n in zip(b.extras, upto[id(b)]) for x in t[:n]]
         lines = b.core + extras + b.tail
         out.append(b.header + "".join("\n- " + x for x in lines))
@@ -1104,8 +1156,10 @@ def validate(root: Path | str | None = None, check_refs: bool = True, include_dr
             continue
         check_status(e)
         for f in _LOCUS_REQUIRED:
-            if f not in e or e[f] in (None, "") or (f in ("readings",) and not e[f]):
+            if f not in e or e[f] in (None, ""):
                 P(e, "error", f"missing field {f}")
+        if isinstance(e.get("readings"), list) and not e["readings"]:
+            P(e, "warning", "no readings")
         for f in e:
             if not f.startswith("_") and f not in _LOCUS_KNOWN:
                 P(e, "warning", f"unknown field {f}")
@@ -1199,6 +1253,26 @@ def validate(root: Path | str | None = None, check_refs: bool = True, include_dr
             for r in e.get("related_situations") or []:
                 if r not in all_sids:
                     P(e, "warning", f"related situation {r!r} not defined (yet)")
+    # ---- phase-2 concepts
+    pids: dict[str, int] = {}
+    for e in kb.all_phase2_concepts:
+        if not want(e):
+            continue
+        check_status(e)
+        for f in ("concept_id", "term_iast", "definition"):
+            if not e.get(f):
+                P(e, "error", f"missing field {f}")
+        cid = e.get("concept_id")
+        if cid in pids:
+            P(e, "error", f"duplicate concept_id {cid} (also line {pids[cid]})")
+        pids[cid] = e["_line"]
+        for i, v in enumerate(e.get("school_views") or []):
+            if not isinstance(v, dict) or not v.get("school") or not v.get("view"):
+                P(e, "error", f"school_views[{i}]: needs school and view")
+        for i, lo in enumerate(e.get("key_loci") or []):
+            if isinstance(lo, dict) and lo.get("ref") and lo.get("work_id"):     # Phase I style: "work" title only
+                check_locus_ref(e, lo.get("work_id"), lo.get("ref"), lo.get("ref_end"), f"key_loci[{i}]",
+                                severity="warning")
     # ---- relations
     for e in kb.all_relations:
         if not want(e):

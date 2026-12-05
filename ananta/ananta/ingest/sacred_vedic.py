@@ -525,6 +525,15 @@ def ingest_thibaut() -> list[str]:
         if finish(cm, built.cm, src, checks[:1] + fixes + [note_line],
                   complete_main, strict_ok=ok):
             made.append(cm.edition_id)
+    # Part II (SBE 38, 2.3–4.4, Internet Archive OCR): re-extend the sūtra edition just rewritten and write the
+    # Part II commentary edition (ananta.ingest.sbe38_thibaut; uses the cached IA text, no request if cached).
+    if "brahma-sutra.en.thibaut-shankara" in made:
+        from . import sbe38_thibaut
+        try:
+            sbe38_thibaut.run()
+            made.append(sbe38_thibaut.CM2_ED)
+        except Exception as exc:   # network refusal / missing cache: Part I stays as written
+            print(f"SBE 38 extension skipped: {exc}", flush=True)
     return made
 
 

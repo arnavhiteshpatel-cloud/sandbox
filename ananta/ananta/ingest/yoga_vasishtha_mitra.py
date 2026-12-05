@@ -60,8 +60,11 @@ BOOK_NAMES = {
 }
 REF_SYSTEM = ("<book>.<chapter>.<verse> in V. L. Mitra's numbering of the vulgate Yogavāsiṣṭha (Books 1–5; "
               "Book 6 as 6.1.<ch>.<v> pūrvārdha and 6.2.<ch>.<v> uttarārdha) — not the Mokṣopāya numbering")
-SCOPE_NOTE = ""          # filled in from the hand spot check (see SPOT_CHECK)
-SPOT_CHECK = {"checked": 0, "defective": 0, "note": ""}
+# Conversation scope: hand check of the 30 seeded passages in logs/acq_b/yoga-vasishtha.en.mitra.spotcheck.txt
+SCOPE_NOTE = ""
+SPOT_CHECK = {"checked": 30, "defective": 0,
+              "note": "no transcription defects; Mitra's 1890s English is archaic and dense, with his own "
+                      "parenthetical glosses inside verses, but it is accurately transcribed and quotable"}
 
 _START = re.compile(r"^\*\*\* ?START OF (?:THE|THIS) PROJECT GUTENBERG.*?$(?:\n.*?\*\*\*)?", re.M)
 _END = re.compile(r"^\*\*\* ?END OF (?:THE|THIS) PROJECT GUTENBERG", re.M)
@@ -71,8 +74,10 @@ _VERSE = re.compile(r"^(<?)(\d{1,3})(?:\s?[-–—]\s?(\d{1,3}))?\.>?\s")     # 
 _NOTE_DEF = re.compile(r"^\[([A-Z]|\d{1,3})\]\s")
 _NOTE_MARK = re.compile(r"\[([A-Z]|\d{1,3})\]")
 _ARGUMENT = re.compile(r"^Argument\s*[.:]")
+_LEAD_MARK = re.compile(r"^(\[(?:[A-Z]|\d{1,3})\])(?=<?\d)")
+_VERSE_LOOSE = re.compile(r"^()(\d{1,3})(?:\s?(?:&|and|-)\s?(\d{1,3}))?\.?\s+(?=[A-Z(\u2018\u201c'\"])")
 _BACK = re.compile(r"^(CONCLUSION|END OF|FINIS|THE END|APPENDIX|INDEX|GENEALOGY)\b")
-_GLOSS = re.compile(r"^\(?_?Gloss_?\)?\s*[.:—-]")
+_GLOSS = re.compile(r"^(?:\(?_?Gloss_?\)?\s*[.:—-]|The gloss says|Commentary\s*:|i\.\s?e\.\s|See\s)")
 _EMBEDDED = re.compile("(?<=[.;:!?'\"\u201d\u2019)\\]])\\s+(\\d{1,3})\\.\\s+(?=[A-Z\u2018\u201c'\"(])")
 # Mitra's own notes between or after the verses ('NOTES:—', 'Note.—', 'NOTE TO CHAPTER X.', 'NOTES ON ...')
 _NOTES_PARA = re.compile(r"^\s*(?:NOTES?|Notes?)\b\s*(?:TO\b|ON\b|[.:—-])")
@@ -104,6 +109,17 @@ def is_heading(lines: list[str]) -> bool:
     t = " ".join(ln.strip() for ln in lines)
     return (len(t) <= 160 and len(re.findall(r"[A-Z]", t)) >= 3
             and not re.search(r"[a-zß-öø-ÿ]", strip_italics(t).replace("Argument", "")))
+
+
+def _balanced_outer(t: str) -> bool:
+    """True if the opening '(' of t closes only at its end (the paragraph is one bracketed remark)."""
+    depth = 0
+    for i, ch in enumerate(t):
+        depth += ch == "("
+        depth -= ch == ")"
+        if depth == 0:
+            return t[i + 1:].strip(" .") == ""
+    return False
 
 
 def upper_ratio(t: str) -> float:
@@ -344,7 +360,17 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
                 cur.notes.append({"mark": None, "after": "(Sanskrit printed in the text)", "text": t})
             st["devanagari_paragraphs_to_notes"] += 1
             continue
-        if _GLOSS.match(t) and cur is not None:
+        if re.fullmatch(r"[-—_=\s]{10,}", t):
+            st["rules_dropped"] += 1
+            continue
+        if cur is not None and sum("|" in ln for ln in p) >= 3 and not _VERSE.match(t) and "[Sanskrit" not in t:
+            cur.notes.append({"mark": None, "after": "(table)", "text": "\n".join(ln.rstrip() for ln in p)})
+            st["tables_to_notes"] += 1
+            continue
+        if cur is not None and (_GLOSS.match(t) or (t.startswith("(") and t.endswith((")", ").", ")."))
+                                                    and _balanced_outer(t))):
+            # a paragraph that is wholly Mitra's bracketed explanation, or headed 'Gloss'/'Commentary', is his
+            # note on the verse before it (inline parentheses inside a verse stay in the verse)
             cur.notes.append({"mark": None, "after": "(gloss)", "text": strip_italics(t)})
             st["gloss_paragraphs_to_notes"] += 1
             continue
@@ -365,7 +391,15 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
         queue = [unwrap(p)]
         while queue:
             raw = queue.pop(0)
+            lead = _LEAD_MARK.match(raw)            # '[4]54. He is ...': a footnote mark printed before the number
+            if lead:
+                raw = raw[lead.end():]
             mv = _VERSE.match(raw)
+            if not mv and cur is not None:
+                ml = _VERSE_LOOSE.match(raw)        # '18 The Mátres', '5 & 6. The fourth': only in sequence
+                if ml and int(ml.group(2)) == cur.end + 1:
+                    mv = ml
+                    st["verse_numbers_loose_form"] += 1
             if mv:
                 n = int(mv.group(2))
                 e = int(mv.group(3)) if mv.group(3) else n
@@ -384,6 +418,8 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
                 st["unnumbered_first_verses"] += 1
             else:
                 st["continuation_paragraphs"] += 1
+            if lead:
+                raw = lead.group(1) + raw
             # the next verse number printed inside this paragraph ('... the earth. 41. Thus they ...'): split
             for ms in _EMBEDDED.finditer(raw):
                 if int(ms.group(1)) == cur.end + 1:
@@ -535,7 +571,13 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         f"notes kept in extra.footnotes ({st['footnotes_attached']}); chapter titles, section headings and Mitra's "
         f"'Argument' chapter summaries ({st['arguments']}) moved out of the verse text into path / "
         "extra.chapter_title / extra.section / extra.chapter_argument (on the chapter's first passage); "
-        f"illustration captions dropped ({st['illustrations_dropped']}). A speaker line ('7. Agasti replied:--') "
+        f"illustration captions dropped ({st['illustrations_dropped']}). Paragraphs that are wholly Mitra's "
+        f"bracketed explanations or headed 'Gloss'/'Commentary' ({st['gloss_paragraphs_to_notes']}), his 'NOTES' "
+        f"after a chapter ({st['translator_note_paragraphs']}), tables ({st['tables_to_notes'] + st['indented_tables_to_notes']}) "
+        f"and Sanskrit lines printed between verses ({st['devanagari_paragraphs_to_notes']}) go to extra.footnotes "
+        f"of the passage they follow; his closing essays ('CONCLUSION', genealogy) and PG end notes are dropped "
+        f"({st['back_matter_paragraphs_dropped']} paragraphs). A verse number printed inside the previous paragraph "
+        f"is split off only when it is exactly the next number ({st['embedded_verse_numbers_split']}). A speaker line ('7. Agasti replied:--') "
         "and the paragraph that follows it form one passage. Mitra's parenthetical glosses are part of his printed "
         "translation and are kept. Devanagari words printed in Mitra's text are kept as transcribed. "
         + PG_LICENSE_NOTE

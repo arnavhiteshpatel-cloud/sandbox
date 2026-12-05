@@ -244,3 +244,51 @@ def roman_to_int(s: str) -> int | None:
         v = vals[c]
         tot += -v if k + 1 < len(s) and vals[s[k + 1]] > v else v
     return tot
+
+
+def one_digit_variants(v: int) -> set[int]:
+    """Numbers that differ from v in exactly one digit (OCR '30.' for 20, '17,' for 12)."""
+    sv, out = str(v), set()
+    for pos in range(len(sv)):
+        for d in "0123456789":
+            w = sv[:pos] + d + sv[pos + 1:]
+            if w != sv and not w.startswith("0"):
+                out.add(int(w))
+    return out
+
+
+def number_chain(cands: list[tuple[set, bool]], skip: float = 0.45, misread: float = 0.2,
+                 limit: int = 400) -> list[tuple[int | None, str]]:
+    """Choose printed section numbers that form the best increasing chain.
+
+    cands: per candidate paragraph (in order) its possible readings and whether the number was printed with its
+    period ('strict'). Each accepted number gains 1, each number skipped costs `skip`; a strict number may stand
+    for a value one digit away from its reading (gain `misread`), but only between its neighbours (w-1, w+1) in
+    the chain; a non-strict reading only as the very next number. Returns (value, 'printed' | 'misread digit')
+    or (None, '') per candidate. Deterministic; nothing is corrected in the text."""
+    alt = {(ci, w) for ci, (vals, strict) in enumerate(cands) if strict for v in vals
+           for w in one_digit_variants(v) if w not in vals}
+    opts = sorted({(ci, v) for ci, (vals, _) in enumerate(cands) for v in vals if 0 < v <= limit}
+                  | {k for k in alt if 0 < k[1] <= limit})
+    score: dict = {}
+    back: dict = {}
+    for ci, v in opts:
+        strict = cands[ci][1]
+        gain = misread if (ci, v) in alt else 1.0
+        sc, bk = ((gain - skip * (v - 1)) if (strict or v == 1) and (ci, v) not in alt else float("-inf")), None
+        for (cj, w), s in score.items():
+            if cj < ci and w < v and s > float("-inf"):
+                if (not strict or (ci, v) in alt or (cj, w) in alt) and v != w + 1:
+                    continue
+                c = s + gain - skip * (v - w - 1)
+                if c > sc:
+                    sc, bk = c, (cj, w)
+        score[(ci, v)], back[(ci, v)] = sc, bk
+    out: list = [(None, "")] * len(cands)
+    end = max((k for k in score if k not in alt and score[k] > float("-inf")),
+              key=lambda x: (score[x], -x[0]), default=None)
+    node = end
+    while node is not None:
+        out[node[0]] = (node[1], "misread digit" if node in alt else "printed")
+        node = back[node]
+    return out

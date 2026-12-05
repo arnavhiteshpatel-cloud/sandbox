@@ -75,6 +75,15 @@ SITS = [
      "safety": [], "related_situations": [], "author": "a", "checked_by": None, "status": "draft"},
 ]
 
+PHASE2_KSHAMA = {
+    "concept_id": "kshama-p2", "term_iast": "kṣamā", "english_glosses": ["forgiveness", "forbearance"],
+    "definition": "Forbearance toward one who has wronged you.",
+    "school_views": [{"school": "advaita", "view": "ADV-VIEW"}, {"school": "jaina", "view": "JAINA-VIEW"},
+                     {"school": "scholarly-historical", "view": "HIST-VIEW"}],
+    "misunderstandings": ["MISUNDERSTANDING: forgiving means staying"], "cautions": ["P2CAUTION: never in abuse"],
+    "practical_relevance": "Separate inner release from outer decisions.", "key_loci": [],
+    "author": "a", "checked_by": "b", "status": "checked"}
+
 RELS = [
     {"from": "krodha", "to": "moha", "relation": "leads_to", "claim_type": "text_says", "note": "anger to delusion",
      "schools": ["all"], "source": "Gītā 2.63", "loci": [], "author": "a", "checked_by": "b", "status": "checked"},
@@ -108,6 +117,8 @@ def kdir(tmp_path):
     _write(root / "concept_relations.jsonl", RELS)
     _write(root / "concepts.jsonl", [{"concept_id": c, "term_iast": c} for c in
                                      ("krodha", "moha", "kshama", "kama-desire", "manyu", "karma-yoga", "shoka")])
+    _write(root / "concepts.phase2.jsonl", [PHASE2_KSHAMA, dict(PHASE2_KSHAMA, concept_id="viveka",
+                                                                 status="draft", checked_by=None)])
     return root
 
 
@@ -283,6 +294,29 @@ def test_related_concepts(kdir):
     assert [e["from"] for e in kb.related_concepts("krodha", relations=("remedy_for",), direction="in")] == ["kshama"]
     assert all(e["from"] != "kama-desire" for e in rel)                          # draft edge not used
     assert len(K.KB(kdir, include_drafts=True).related_concepts("krodha")) == 4
+
+
+def test_phase2_concepts_and_comparison_schools(kdir):
+    kb = K.KB(kdir)
+    assert [c["concept_id"] for c in kb.concepts_for(["viveka", "kshama-p2", "krodha"])] == ["kshama-p2"]
+    assert kb.phase2_concept("viveka") is None and kb.concept("viveka")              # draft: name only
+    assert K.KB(kdir, include_drafts=True).phase2_concept("viveka")
+    out = K.concept_note(kb.phase2_concept("kshama-p2"))
+    for want in ("CONCEPT: kṣamā (forgiveness, forbearance)", "Tradition — Advaita: ADV-VIEW",
+                 "Comparison — Jaina (not a Hindu school): JAINA-VIEW", "Scholarship (historical scholarship): HIST-VIEW",
+                 "Application (Ananta's suggestion, not scripture): Separate", "P2CAUTION", "MISUNDERSTANDING"):
+        assert want in out, want
+    c = [kb.phase2_concept("kshama-p2")]
+    smallest = next(b for b in range(50, 400) if K.render_for_prompt([], [], concepts=c, budget_words=b))
+    r = K.render_for_prompt([], [], concepts=c, budget_words=smallest)
+    assert "P2CAUTION" in r and "MISUNDERSTANDING" in r and "ADV-VIEW" not in r     # core + always-kept tail
+    for sid, name in (("jaina", "Jaina"), ("buddhist", "Buddhist"), ("lokayata", "Lokāyata")):
+        assert K._school(sid) == f"{name} — a comparison position, not a Hindu school"
+        assert K.reading_label({"claim_type": "tradition", "school": sid}).startswith(f"Tradition — {name} — a comp")
+    assert K._school("shaiva") == "Śaiva"
+    line = K._relation_line({"from": "a", "to": "b", "relation": "disputed_between", "claim_type": "contested",
+                             "schools": ["advaita", "buddhist"]})
+    assert "Advaita, Buddhist [comparison]" in line
 
 
 # ----------------------------------------------------------------------------------------------- rendering
