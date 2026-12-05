@@ -160,16 +160,18 @@ raha rahi rahe tha thi hota hoti hote ab jab tab par pe liye lie wala wali wale 
 che chhe nathi ane hu tame mane maru mari tamaru"""
 
 
+_INDIC = re.compile(r"[\u0900-\u0DFF][\u0900-\u0DFF\s\u200c\u200d]*")
+
+
 def _fold(s: str) -> str:
     """Lower-case ASCII words: diacritics stripped ('kṣamā' -> 'ksama'); Devanagari, Gujarati and other Indic scripts
     transliterated with the library's folding (textutil.fold). Latin text is not phonetically folded: that folding
     merges English words ('father' and 'fat')."""
     s = s or ""
-    if any(ord(c) > 0x024F for c in s):
+    if _INDIC.search(s):
         try:
-            from ..textutil import detect_script, fold
-            if detect_script(s) != "Latn":
-                return fold(s)
+            from ..textutil import fold
+            s = _INDIC.sub(lambda m: " " + fold(m.group(0)) + " ", s)
         except Exception:   # pragma: no cover
             pass
     s = unicodedata.normalize("NFD", s.lower().replace("’", "'"))

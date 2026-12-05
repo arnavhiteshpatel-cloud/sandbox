@@ -15,6 +15,7 @@ Gītā 1–6: 39/111 corrected, 2 fabricated Śaṅkara readings removed (he has
 Yoga Sūtra/Brahmasūtra: 32/63 corrected (7 BS loci not in Śaṅkara's numbering; BS 2.1.23 merged opposite readings);
 Rāmāyaṇa/Kuṟaḷ/Viṣṇu Purāṇa/Kabir: 29/90 corrected (Rām 6.111 invented a hesitation not in Griffith; missing cautions on suicide-threat passages); Mahābhārata Śānti/Anuśāsana: 40/60 corrected, 4 readings removed (e.g. 12.130
 omitted Bhīṣma's permission for a distressed king to oppress subjects; 12.259 presented a non-existent quotation);
+situations part 2: 28/35 corrected (51 loci; weak cautions on suicide-method and 'better death' passages; ~15 paraphrases in quotation marks);
 situations part 1: 29/30 corrected (Pūjanī story inverted; suicide-planning episodes used as primary loci);
 concept graph: 23/423 corrected (#258 misstated Rāmānuja on śūdras). Conclusion: unchecked drafts are not fit to ship;
 only `status: checked` entries are used at runtime, and the draft→checked step is mandatory for every new file.

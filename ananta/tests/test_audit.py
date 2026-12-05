@@ -935,10 +935,13 @@ def test_a_person_at_risk_is_never_offered_a_passage_commending_death(lib):
     g = Guide(lib, _Fixed(), None, Knowledge())
     msgs = [{"role": "user", "content": "My NEET result is 410. My father went silent on the phone. I feel so ashamed."}]
     base = {"summary": "s", "underlying_question": "q", "themes": [], "search_queries": ["shame failure"]}
+    # (Phase II retrieval adds curated passages from the knowledge layer; what matters is Kural 1017 in or out)
+    k1017 = "tirukkural.en.pope:1017"
     cards, _, _ = g.retrieve(dict(base, risk="concern", risk_kind="distress"), msgs, GuideOptions(concept_verses=0))
-    assert [c["work_id"] for c in cards] == ["bhagavad-gita"], [c["label"] for c in cards]
+    assert not any(k1017 in c["pids"] for c in cards), [c["label"] for c in cards]
+    assert any("bhagavad-gita.en.besant:2.47" in c["pids"] for c in cards), [c["label"] for c in cards]
     cards, _, _ = g.retrieve(dict(base, risk="none", risk_kind="none"), msgs, GuideOptions(concept_verses=0))
-    assert {c["work_id"] for c in cards} == {"tirukkural", "bhagavad-gita"}, [c["label"] for c in cards]
+    assert any(k1017 in c["pids"] for c in cards), [c["label"] for c in cards]
 
 
 def test_earlier_replies_reach_the_model_without_their_source_numbers():

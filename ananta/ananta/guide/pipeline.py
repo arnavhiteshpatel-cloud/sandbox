@@ -636,6 +636,10 @@ class Guide:
             if c.get("work_id") not in self._COMMENTED_WORKS or (c.get("kind") or "").startswith("commentary"):
                 continue
             ref = c.get("ref") or ""
+            if c["work_id"] == "bhagavad-gita" and re.match(r"^(?:1\.|2\.[1-9]$)", ref):
+                # Śaṅkara's bhāṣya begins at 2.10: the edition's "commentary" rows in chapter 1 and 2.1–9 are plain
+                # verse renderings and headings, not his words (judges' finding K4)
+                continue
             rows = self.lib.by_ref(c["work_id"], ref)
             eds = {r["edition_id"]: self.lib.edition(r["edition_id"]) or {} for r in rows}
             comm = [r for r in rows if (eds[r["edition_id"]].get("kind") or "").startswith("commentary")
@@ -648,7 +652,7 @@ class Guide:
                     "LIMIT 3", (c["work_id"], ref + ".p%"))) if p]
             for r in comm[:1]:
                 pid = r.get("pid") or f"{r['edition_id']}:{r['ref']}"
-                if pid in used:
+                if pid in used or len((r.get("text") or "").strip()) < 200:     # a heading or a lead-in line only
                     continue
                 cc = self._source_card(len(cards) + 1, [pid], text=_best_window(r["text"], question, size=900))
                 if cc:

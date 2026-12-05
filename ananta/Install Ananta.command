@@ -54,7 +54,7 @@ if [ "$ARCH" != "arm64" ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" != "
 fi
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
 if [ "${FREE_GB:-99}" -lt 12 ]; then
-  fail "only ${FREE_GB} GB of disk space is free. Ananta needs about 12 GB on an 8 GB Mac and about 27 GB on a 24 GB Mac (program, library, speech and language models). Free up space, then run this installer again."
+  fail "only ${FREE_GB} GB of disk space is free. Ananta needs at least about 15 GB on an 8 GB Mac and about 27 GB on a 24–36 GB Mac (program, library, speech and language models). Free up space, then run this installer again."
 fi
 
 # Pinned downloads (D13). To update one: download the new file, check it, and replace the version and checksum here.

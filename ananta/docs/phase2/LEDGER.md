@@ -57,3 +57,4 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
 - 2026-12-05: Claude-authored knowledge is shipped as data read at runtime (reading notes, situation map, concept
   graph), each claim typed and checked against the library; no model training on Claude output pending the terms
   review (`research/TERMS_REVIEW.md`).
+- 2026-12-05: Kept situations `emptiness-after-success-or-fame` and `loss-of-purpose` separate despite shared primary loci (checker check-sit2 suggested merging): the phrasings differ and matching benefits; they cross-reference via related_situations.

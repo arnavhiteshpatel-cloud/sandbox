@@ -179,7 +179,10 @@ class NLIChecker:
             tok.enable_truncation(max_length=MAX_TOKENS)
             tok.enable_padding()
             so = ort.SessionOptions()
-            so.intra_op_num_threads = max(1, min(4, (os.cpu_count() or 2) // 2))
+            threads = os.environ.get("ANANTA_NLI_THREADS", "")
+            so.intra_op_num_threads = int(threads) if threads.isdigit() and int(threads) > 0 else \
+                max(1, min(4, (os.cpu_count() or 2) // 2))
+            so.inter_op_num_threads = 1
             so.log_severity_level = 3
             self._sess = ort.InferenceSession(str(self.model_dir / self.onnx_file), so,
                                               providers=["CPUExecutionProvider"])

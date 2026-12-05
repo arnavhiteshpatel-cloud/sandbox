@@ -118,7 +118,9 @@ _HEAD_LOOSE = re.compile(r"^\W{0,3}(?:\d{1,3}\s+.*)?[IVXLTl1inH]{1,5}\s*[,.]\s*[
                          r"(?:\s+[A-Za-z].*)?$|^\W{0,2}\d{1,3}\s+.*[A-Z]{3,}\s+[A-Z]{2,}|[A-Z]{3,}\.?\s+[A-Z]{3,}.*\s\d{1,3}\W{0,2}$")
 
 
-_NUMISH = re.compile(r"^\W{0,2}(?=\S{0,6}[\d^\]\[])\S{1,6}\s+")
+# a paragraph opening that is probably a damaged verse number ('2,^.', "']'].", 'yj.'); only ever used together
+# with the sequence check (the following verse numbers must continue the count)
+_NUMISH = re.compile(r"^\W{0,2}(?:(?=\S{0,6}[\d^\]\[])\S{1,6}|[A-Za-z]{1,2}['’\"^]?[.,:])\s+")
 _CAPS2 = re.compile(r"[A-Z]{3,}[.;,]?\s+(?:[A-Z&]{1,3}\s+)*[A-Z]{3,}")
 
 

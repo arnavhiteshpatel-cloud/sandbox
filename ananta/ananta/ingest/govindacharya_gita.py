@@ -130,6 +130,8 @@ class Unit:
     anchored: bool = False    # preceded by a pratīka line
     speaker: str | None = None
     notes: list = field(default_factory=list)
+    page: int = 0             # count of page breaks / removed zones before this unit
+    candidate: bool = False   # was a verse candidate (printed number or anchor)
 
 
 # ------------------------------------------------------------------------------------------ lectures
@@ -265,12 +267,14 @@ def units_of(kept, vocab, stats) -> list[Unit]:
     pending_num: list[int] | None = None
     pending_speaker = None
     after_break = False
+    page = 0
     for at, item in bl:
         if item == "\x00PRATIKA":
             pending_anchor = True
             continue
         if item == "\f":
             after_break = True
+            page += 1
             continue
         text_lines = [l.strip() for l in item]
         first = text_lines[0]
@@ -313,7 +317,15 @@ def units_of(kept, vocab, stats) -> list[Unit]:
         else:
             units.append(Unit("cm", txt, at))
         after_break = False
+    _tag_pages(units, bl)
     return units
+
+
+def _tag_pages(units: list[Unit], bl) -> None:
+    breaks = [at for at, item in bl if item == "\f"]
+    for u in units:
+        u.page = sum(1 for b in breaks if b < u.line)
+        u.candidate = u.kind == "verse"
 
 
 def _looks_like_next(units: list[Unit], n: int) -> bool:
@@ -442,6 +454,7 @@ def parse(text: str, bes: dict, ref_vocab: set | None = None) -> Parsed:
         units = units_of(kept, vocab, P.stats)
         placed = assign(ch, units, bes, P.issues)
         verse_at = {id(u): (a, b) for u, a, b in placed}
+        units = _late_footnotes(units, verse_at, notes, P.stats)
         cur_key = (ch, 0)
         intro_buf: list[str] = []
         for u in units:
@@ -488,6 +501,32 @@ def parse(text: str, bes: dict, ref_vocab: set | None = None) -> Parsed:
             P.colophons[ch] = colophon_text(lines, sp["colophon"], vocab)
     P.vocab = vocab
     return P
+
+
+def _late_footnotes(units: list[Unit], verse_at: dict, notes: list, stats: Counter) -> list[Unit]:
+    """A numbered paragraph that the verse placement rejected (not after a pratīka) is a page-foot note whose
+    block the page cleanup missed (no running head found). It and the following unplaced paragraphs on the same
+    page (at most 40 lines) go to the notes."""
+    out: list[Unit] = []
+    run_page, run_start = None, 0
+    for u in units:
+        if id(u) in verse_at:
+            run_page = None
+            out.append(u)
+            continue
+        if u.candidate and u.nums and not u.anchored:
+            run_page, run_start = u.page, u.line
+            notes.append((u.line, " ".join(str(x) for x in u.nums[:1]) + ". " + u.text))
+            stats["footnote_paragraphs_late"] += 1
+            continue
+        if run_page is not None and u.page == run_page and u.line - run_start < 40:
+            notes.append((u.line, u.text))
+            stats["footnote_paragraphs_late"] += 1
+            continue
+        run_page = None
+        out.append(u)
+    notes.sort()
+    return out
 
 
 def _move_intros(P: Parsed, ch: int) -> None:
