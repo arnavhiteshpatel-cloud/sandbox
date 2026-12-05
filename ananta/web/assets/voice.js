@@ -1,12 +1,17 @@
 // Voice mode: a quiet full-screen space to speak and listen.
 // States: idle → listening → transcribing → (review) → thinking → speaking → idle.
-// The microphone is opened only after the person taps, and is released the moment listening ends.
-import { h, button, iconButton, toast, fmtElapsed, escapeHtml, $ } from './ui.js';
+// The microphone is opened only after the person taps. Tap-to-talk releases it the moment listening ends.
+// Hands-free conversation keeps it open (with a visible "Microphone on" pill) until the person ends the
+// conversation, leaves voice mode or the page is hidden: Ananta then listens again after each reply, ends a turn
+// at a pause, and stops speaking when the person starts talking (barge-in).
+// Replies start speaking before they are complete: plain sentences in Ananta's own words are spoken from the
+// streamed draft; anything quoting or citing scripture waits for the verified reply (see SpeechPlayer).
+import { h, button, iconButton, toast, fmtElapsed, escapeHtml, toggle, $ } from './ui.js';
 import { icon, mark } from './icons.js';
 import { get, post } from './api.js';
 import { state, prefs, setPref, rememberPrivate } from './store.js';
 import { go } from './router.js';
-import { Recorder, transcribe, voiceAvailability, lowConfidenceWords, player, INSECURE_NOTE, micSupport, languageSelect } from './audio.js';
+import { Recorder, MicSession, BargeIn, transcribe, voiceAvailability, lowConfidenceWords, player, INSECURE_NOTE, micSupport, languageSelect } from './audio.js';
 import { startTurn, getTurn } from './turns.js';
 import { STAGES, STT_LANGUAGES, langName } from './names.js';
 import { renderText, wireCitations, crisisCard, plainText, sourcesList, explainError } from './render.js';
@@ -27,6 +32,11 @@ export async function voiceView(ctx) {
   let turn = null, offTurn = null;
   let tick = null;
   let replyData = { citations: [], notes: {} };
+  let session = null;          // the open microphone of a hands-free conversation
+  let offBarge = null;         // barge-in watcher while Ananta speaks
+  let interrupted = null;      // the turn whose speech the person cut short
+  let relisten = 0;
+  const handsFree = () => !!prefs().handsFree;
 
   // ---------------------------------------------------------------- elements
   const ring = h('span.orb-ring', { 'aria-hidden': 'true' });
@@ -37,7 +47,8 @@ export async function voiceView(ctx) {
   const controls = h('div.voice-controls');
   const panel = h('div.voice-panel');
   const careSlot = h('div.voice-care');
-  const micPill = h('div.mic-pill', { hidden: true, role: 'status' }, h('span.rec-dot', { 'aria-hidden': 'true' }), h('span', 'Microphone on'));
+  const micText = h('span', 'Microphone on');
+  const micPill = h('div.mic-pill', { hidden: true, role: 'status' }, h('span.rec-dot', { 'aria-hidden': 'true' }), micText);
   const convLink = h('a.btn.btn-quiet.btn-small.voice-conv', { href: cid ? `#/c/${encodeURIComponent(cid)}` : '#/conversations', hidden: !cid }, icon('text', { size: 16 }), h('span', 'Show conversation'));
   const closeBtn = iconButton('close', 'Leave voice mode', () => go(cid ? `/c/${encodeURIComponent(cid)}` : '/'));
 
@@ -53,7 +64,10 @@ export async function voiceView(ctx) {
     page.dataset.state = m;
     controls.replaceChildren();
     clearInterval(tick);
-    micPill.hidden = m !== 'listening';
+    const live = !!(session && session.open);
+    micPill.hidden = !(m === 'listening' || live);
+    micText.textContent = live ? 'Microphone on · hands-free' : 'Microphone on';
+    page.dataset.handsfree = live ? 'on' : 'off';
     orb.disabled = ['transcribing'].includes(m);
     let ic = 'mic';
     switch (m) {
@@ -66,21 +80,29 @@ export async function voiceView(ctx) {
         orb.setAttribute('aria-label', 'Voice input unavailable');
         break;
       case 'idle':
-        label.textContent = opts.after ? 'Tap to reply' : 'Tap to speak';
-        sub.textContent = prefs().autoEnd
-          ? `Ananta will finish listening after ${prefs().silenceSec} seconds of quiet.`
-          : 'Take your time. Pause as long as you like — tap again when you are done.';
+        if (handsFree()) {
+          label.textContent = opts.after ? 'Tap to continue the conversation' : 'Tap to start a conversation';
+          sub.textContent = opts.note || `Hands-free: Ananta replies when you pause for ${prefs().silenceSec} seconds, and listens again after speaking. Speak at any time to interrupt.`;
+        } else {
+          label.textContent = opts.after ? 'Tap to reply' : 'Tap to speak';
+          sub.textContent = opts.note || (prefs().autoEnd
+            ? `Ananta will finish listening after ${prefs().silenceSec} seconds of quiet.`
+            : 'Take your time. Pause as long as you like — tap again when you are done.');
+        }
         orb.setAttribute('aria-label', 'Start listening');
-        controls.append(langPicker());
+        controls.append(langPicker(), handsFreeSwitch());
         break;
       case 'listening': {
         ic = 'stop';
-        label.textContent = 'Listening…';
+        label.textContent = live ? 'I’m listening' : 'Listening…';
         const t0 = Date.now();
-        const drawT = () => { sub.textContent = `${fmtElapsed((Date.now() - t0) / 1000)} · tap when you’re done`; };
+        const drawT = () => {
+          sub.textContent = `${fmtElapsed((Date.now() - t0) / 1000)} · ` + (live ? 'take your time; I’ll answer when you pause' : 'tap when you’re done');
+        };
         drawT();
         tick = setInterval(drawT, 500);
         controls.append(button('Cancel', () => cancelListening(), { cls: 'btn btn-quiet btn-small' }));
+        if (live) controls.append(endButton());
         orb.setAttribute('aria-label', 'Finish speaking');
         break;
       }
@@ -106,20 +128,24 @@ export async function voiceView(ctx) {
         };
         draw();
         tick = setInterval(draw, 1000);
-        controls.append(button('Stop', () => { turn && turn.abort(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }));
+        controls.append(button('Stop', () => { turn && turn.abort(); p.stop(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }));
+        if (live) controls.append(endButton());
         orb.setAttribute('aria-label', 'Ananta is thinking');
         break;
       }
       case 'speaking': case 'paused': {
         ic = m === 'speaking' ? 'pause' : 'play';
         label.textContent = m === 'speaking' ? 'Speaking' : (opts.blocked ? 'Ready to speak' : 'Paused');
-        sub.textContent = opts.blocked ? 'Tap the circle to listen.' : (p.chunks.length ? `Part ${Math.min(p.idx + 1, p.chunks.length)} of ${p.chunks.length}` : '');
+        sub.textContent = opts.blocked ? 'Tap the circle to listen.'
+          : m === 'speaking' && offBarge ? 'Speak at any time to interrupt.'
+            : (p.chunks.length && !p.stream ? `Part ${Math.min(p.idx + 1, p.chunks.length)} of ${p.chunks.length}` : '');
         const speed = h('select.speed-select', { 'aria-label': 'Speaking speed' }, [0.8, 0.9, 1, 1.1, 1.2, 1.3].map((v) => h('option', { value: String(v), selected: Math.abs(p.speed() - v) < 0.01 }, `${v}×`)));
         speed.addEventListener('change', () => p.setSpeed(Number(speed.value)));
         controls.append(
           button(m === 'speaking' ? 'Pause' : 'Resume', () => p.toggle(), { cls: 'btn btn-small', icon: m === 'speaking' ? 'pause' : 'play' }),
-          button('Stop', () => { p.stop(); set('idle', { after: true }); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }),
+          button('Stop', () => { p.stop(); afterSpeech(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }),
           iconButton('replay', 'Replay from the start', () => p.replay()), speed);
+        if (live) controls.append(endButton());
         orb.setAttribute('aria-label', m === 'speaking' ? 'Pause' : 'Resume');
         break;
       }
@@ -127,14 +153,15 @@ export async function voiceView(ctx) {
         ic = 'wave';
         label.textContent = 'Preparing to speak…';
         sub.textContent = '';
-        controls.append(button('Stop', () => { p.stop(); set('idle', { after: true }); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }));
+        controls.append(button('Stop', () => { p.stop(); afterSpeech(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }));
+        if (live) controls.append(endButton());
         break;
       case 'error':
         ic = 'mic';
         label.textContent = opts.title || 'Something went wrong';
         sub.textContent = opts.message || '';
         if (opts.retry) controls.append(button('Try again', opts.retry, { cls: 'btn btn-small' }));
-        controls.append(button('Start over', () => { panel.replaceChildren(); set('idle'); }, { cls: 'btn btn-quiet btn-small' }));
+        controls.append(button('Start over', () => { panel.replaceChildren(); endConversation(); set('idle'); }, { cls: 'btn btn-quiet btn-small' }));
         break;
       default: break;
     }
@@ -148,15 +175,113 @@ export async function voiceView(ctx) {
     return h('label.voice-lang', h('span.muted', 'Language'), sel);
   }
 
+  // ---------------------------------------------------------------- hands-free conversation
+  function handsFreeSwitch() {
+    const row = toggle('Hands-free', handsFree(), (on) => {
+      setPref('handsFree', on);
+      if (!on) endConversation();
+      if (mode === 'idle') set('idle');
+    }, { hint: '' });
+    row.classList.add('voice-handsfree');
+    return row;
+  }
+  function endButton() {
+    return button('End conversation', () => { endConversation(); p.stop(); if (rec) { rec.cancel(); rec = null; } set('idle', { after: true, note: 'The microphone is off.' }); },
+      { cls: 'btn btn-quiet btn-small', icon: 'close' });
+  }
+  /** Closes the hands-free microphone (the conversation itself is kept). */
+  function endConversation() {
+    clearTimeout(relisten);
+    stopBargeWatch();
+    if (session) { const s = session; session = null; s.close(); }
+    page.dataset.handsfree = 'off';
+  }
+  async function openSession() {
+    if (session && session.open) return session;
+    session = new MicSession();
+    try {
+      await session.start();
+    } catch (e) {
+      session = null;
+      throw e;
+    }
+    session.on((f) => {
+      if (f.closed && f.closed !== 'closed') {   // the microphone went away underneath us
+        session = null;
+        stopBargeWatch();
+        if (rec) { rec.cancel(); rec = null; }
+        if (mode === 'listening') set('idle', { note: 'The microphone stopped. Tap to start again.' });
+      }
+    });
+    return session;
+  }
+
+  // Barge-in: while Ananta speaks in a hands-free conversation, the person's voice stops it. Recording starts
+  // at the first loud moment so the first words are kept; if it was only a cough (or echo), it is dropped.
+  function startBargeWatch() {
+    if (offBarge || !session || !session.open || prefs().bargeIn === false) return;
+    const b = new BargeIn();
+    let pre = null;
+    session.boost = 2;     // Ananta's own voice can leak back past echo cancellation: a higher bar while it speaks
+    const off = session.on((f) => {
+      if (f.closed) return;
+      const r = b.frame(f.speaking, f.ms);
+      if (r === 'onset') {
+        pre = new Recorder({ session, autoEnd: true, silenceSec: prefs().silenceSec, onAutoStop: () => finishListening() });
+        pre.start().catch(() => { pre = null; });
+      } else if (r === 'cancel') {
+        if (pre) pre.cancel();
+        pre = null;
+      } else if (r === 'confirm') {
+        const keep = pre;
+        pre = null;
+        stopBargeWatch();
+        interrupted = turn;
+        p.stop();
+        if (turn && !turn.done) toast('Stopped speaking — I’m listening.');
+        if (keep) {
+          rec = keep;
+          rec.onTick = ({ level }) => page.style.setProperty('--level', level.toFixed(3));
+          set('listening');
+        } else startListening();
+      }
+    });
+    offBarge = () => { off(); session && (session.boost = 1); if (pre) { pre.cancel(); pre = null; } };
+  }
+  function stopBargeWatch() { if (offBarge) { const o = offBarge; offBarge = null; o(); } }
+
+  /** After a reply has been spoken (or stopped): listen again in a hands-free conversation, else wait for a tap. */
+  function afterSpeech() {
+    stopBargeWatch();
+    if (session && session.open && handsFree()) {
+      set('idle', { after: true, note: 'Listening again in a moment…' });
+      clearTimeout(relisten);
+      relisten = setTimeout(() => { if (mode === 'idle' && session && session.open) startListening(); }, 700);
+    } else set('idle', { after: true });
+  }
+
   // ---------------------------------------------------------------- listening
   async function startListening() {
+    clearTimeout(relisten);
+    stopBargeWatch();
     p.stop();
     p.unlock();
     panel.replaceChildren();
+    const hf = handsFree();
+    try {
+      if (hf) await openSession();        // inside the tap on first use: iOS needs the gesture
+      else endConversation();
+    } catch (e) {
+      set('error', { title: 'The microphone could not start', message: e.name === 'NotAllowedError' ? 'Permission was not given. Allow the microphone for this site in your browser settings, then try again.' : e.message });
+      return;
+    }
     rec = new Recorder({
-      autoEnd: prefs().autoEnd, silenceSec: prefs().silenceSec,
+      session: hf ? session : null,
+      autoEnd: hf || prefs().autoEnd, silenceSec: prefs().silenceSec,
+      idleSec: hf ? 45 : 0,               // nobody spoke for 45 s: pause the conversation and close the microphone
       onTick: ({ level }) => page.style.setProperty('--level', level.toFixed(3)),
       onAutoStop: () => finishListening(),
+      onIdle: () => { cancelListening(); endConversation(); set('idle', { after: true, note: 'Paused, and the microphone is off. Tap when you want to continue.' }); },
     });
     try {
       await rec.start();
@@ -188,8 +313,9 @@ export async function voiceView(ctx) {
     try {
       const res = await transcribe(blob);
       const text = (res.text || '').trim();
+      if (!text && session && session.open) { startListening(); return; }   // hands-free: just listen again
       if (!text) { set('error', { title: 'No words were heard', message: res.note === 'no speech detected' ? 'The recording was silent. Check the microphone and try again.' : 'Try again, a little closer to the microphone.' }); return; }
-      if (prefs().reviewTranscript) review(text, res);
+      if (prefs().reviewTranscript && !(session && session.open)) review(text, res);
       else send(text);
     } catch (e) {
       set('error', { title: 'Transcription failed', message: e.message, retry: () => runTranscription(blob) });
@@ -254,8 +380,16 @@ export async function voiceView(ctx) {
 
   function attach(t) {
     turn = t;
+    interrupted = null;
     offTurn && offTurn();
     set('thinking');
+    // speak the reply as it is written (plain sentences first; scripture waits for the verified text)
+    const streaming = avail.output && !t.final;
+    if (streaming) {
+      p.startStream({ owner: 'voice' });
+      if (t.safety && t.safety.level === 'crisis') p.closeGate();
+      if (t.draft) p.streamDraft(t.draft);
+    }
     const showCare = () => {
       if (!t.safety || careSlot.childElementCount) return;
       const card = crisisCard(t.safety.resources || [], { crisis: t.safety.level === 'crisis' });
@@ -263,11 +397,15 @@ export async function voiceView(ctx) {
     };
     showCare();
     offTurn = t.listen((ev) => {
-      if (ev.type === 'safety') showCare();
+      if (ev.type === 'safety') { showCare(); if (ev.level === 'crisis' && p.stream) p.closeGate(); }
       if (ev.type === 'stage' && mode === 'thinking') set('thinking');
+      if (ev.type === 'delta' && streaming && interrupted !== t) p.streamDraft(t.draft);
       if (ev.type === 'final') onFinal(ev);
-      if (ev.type === 'error') set('error', { title: 'The reply could not be completed', message: explainError(ev.message).text, retry: () => send(t.content) });
-      if (ev.type === 'done' && ev.aborted && !t.final) { set('idle', { after: true }); toast('Stopped.'); }
+      if (ev.type === 'error') {
+        if (p.owner === 'voice') p.stop();
+        if (interrupted !== t) set('error', { title: 'The reply could not be completed', message: explainError(ev.message).text, retry: () => send(t.content) });
+      }
+      if (ev.type === 'done' && ev.aborted && !t.final && interrupted !== t) { if (p.owner === 'voice') p.stop(); afterSpeech(); toast('Stopped.'); }
     });
   }
 
@@ -284,9 +422,16 @@ export async function voiceView(ctx) {
       h('summary', icon('chevronRight', { size: 16, cls: 'disclose' }), h('span', 'Read the reply')),
       h('div.inline-host', text), sourcesList(replyData));
     const said = panel.querySelector('.voice-said');
+    if (interrupted && interrupted === turn) {       // the person cut this reply short: show it, don't speak it
+      if (mode === 'listening' || mode === 'transcribing' || mode === 'review') return;
+      panel.replaceChildren(...[said, details].filter(Boolean));
+      return;
+    }
     panel.replaceChildren(...[said, details].filter(Boolean));
     if (avail.output) {
-      p.speak(plainText(f.text), { owner: 'voice' });
+      // the raw reply (with its citation markers) lets the server tell quoted scripture from Ananta's own words
+      if (p.owner === 'voice' && p.stream) p.streamFinal(f.text);
+      else p.speak(f.text, { owner: 'voice' });
     } else {
       set('idle', { after: true });
       sub.textContent = 'Spoken replies aren’t set up on your Mac yet — the reply is shown below.';
@@ -297,16 +442,21 @@ export async function voiceView(ctx) {
 
   const offPlayer = p.on((ev) => {
     if (ev.owner !== 'voice') return;
-    if (ev.state === 'preparing') set('preparing');
-    else if (ev.state === 'playing') set('speaking');
-    else if (ev.state === 'paused') set('paused', { blocked: ev.blocked });
-    else if (ev.state === 'ended') set('idle', { after: true });
-    else if (ev.state === 'error') { set('idle', { after: true }); sub.textContent = ev.message || 'Speech failed — the reply is shown below.'; panel.querySelector('details.voice-reply')?.setAttribute('open', ''); }
+    const composing = turn && !turn.final && !turn.done;
+    if (ev.state === 'preparing') { if (!composing) set('preparing'); }
+    else if (ev.state === 'waiting') { if (composing) set('thinking'); }
+    else if (ev.state === 'playing') { if (mode !== 'speaking') set('speaking'); startBargeWatch(); if (offBarge && mode === 'speaking') sub.textContent = 'Speak at any time to interrupt.'; }
+    else if (ev.state === 'paused') { stopBargeWatch(); set('paused', { blocked: ev.blocked }); }
+    else if (ev.state === 'ended') afterSpeech();
+    else if (ev.state === 'error') { stopBargeWatch(); set('idle', { after: true }); sub.textContent = ev.message || 'Speech failed — the reply is shown below.'; panel.querySelector('details.voice-reply')?.setAttribute('open', ''); }
   });
+  // A hidden page (screen locked, another app) ends a hands-free conversation: the microphone is not left open.
+  const onHide = () => { if (document.hidden && session) { endConversation(); if (rec) { rec.cancel(); rec = null; } if (mode === 'listening') set('idle', { after: true, note: 'Paused while the page was hidden. Tap to continue.' }); } };
+  document.addEventListener('visibilitychange', onHide);
 
   // ---------------------------------------------------------------- the circle
   orb.addEventListener('click', () => {
-    if (mode === 'idle' || mode === 'error' || mode === 'review') startListening();
+    if (mode === 'idle' || mode === 'error' || mode === 'review') { p.unlock(); startListening(); }
     else if (mode === 'listening') finishListening();
     else if (mode === 'speaking' || mode === 'paused') p.toggle();
   });
@@ -328,6 +478,8 @@ export async function voiceView(ctx) {
     destroy() {
       if (rec) rec.cancel();
       rec = null;
+      endConversation();
+      document.removeEventListener('visibilitychange', onHide);
       clearInterval(tick);
       offTurn && offTurn();
       offPlayer();

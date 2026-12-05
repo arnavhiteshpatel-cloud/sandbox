@@ -205,8 +205,8 @@ class Guide:
                                             + M.fence("message_part", chunk, turn=turn)}]
         for attempt in range(2):
             try:
-                out = self.llm.chat_json(msgs if attempt == 0 else msgs + [{"role": "user", "content": M.REPAIR_INSTRUCTIONS}],
-                                         M.EXTRACT_SCHEMA, temperature=0.1, max_tokens=M.EXTRACT_MAX_TOKENS)
+                req = msgs if attempt == 0 else msgs + [{"role": "user", "content": M.REPAIR_INSTRUCTIONS}]
+                out = self.llm.chat_json(req, M.EXTRACT_SCHEMA, temperature=0.1, max_tokens=M.EXTRACT_MAX_TOKENS)
                 if isinstance(out, dict) and isinstance(out.get("facts"), list):
                     return out["facts"]
             except Exception:
@@ -287,7 +287,8 @@ class Guide:
         cap = min(B["u_summaries"], B["c_summaries"])
         while len(st["summaries"]) > 1 and M.estimate_tokens(M.render_summaries(st, 10 ** 6, fam), fam) > cap:
             a, b = st["summaries"][0], st["summaries"][1]
-            joined = f"Turns {a['turns'][0]}–{a['turns'][1]}: {a['text']}\nTurns {b['turns'][0]}–{b['turns'][1]}: {b['text']}"
+            joined = (f"Turns {a['turns'][0]}–{a['turns'][1]}: {a['text']}\n"
+                      f"Turns {b['turns'][0]}–{b['turns'][1]}: {b['text']}")
             text = self._summarize(M.fence("earlier_summaries", joined)) if use_llm else None
             if not text:
                 text = M.fit_text(a["text"], max(60, cap // 6), fam, keep="head", what="this summary") + " " + \
@@ -395,8 +396,8 @@ class Guide:
         else:
             for k, v in (prior_case or {}).items():
                 # a field the model left empty keeps its earlier value
-                if not str(k).startswith("_") and k not in ("search_queries", "new_facts") and a.get(k) in (None, "", []) \
-                        and v not in (None, "", []):
+                if not str(k).startswith("_") and k not in ("search_queries", "new_facts") \
+                        and a.get(k) in (None, "", []) and v not in (None, "", []):
                     a[k] = v
         a.setdefault("search_queries", [])
         if not a["search_queries"]:

@@ -126,7 +126,8 @@ _CAPS2 = re.compile(r"[A-Z]{3,}[.;,]?\s+(?:[A-Z&]{1,3}\s+)*[A-Z]{3,}")
 
 
 def is_running_head(ln: str) -> bool:
-    if len(ln) < 80 and (_CAPS2.search(ln) or re.search(r"\s\d\s?\d?\s?\d?\W{0,2}$|^\W{0,2}\d{1,3}\s+\S", ln)):
+    if len(ln) < 80 and (_CAPS2.search(ln) or (re.match(r"^\W{0,2}[IVXLl1TH]{1,4}\s?[,.]", ln)
+                                                and re.search(r"\s\d\s?\d?\s?\d?\W{0,2}$", ln))):
         return True
     return bool(_HEAD.search(ln) or (_HEAD_LOOSE.match(ln) and len(ln) < 70))
 

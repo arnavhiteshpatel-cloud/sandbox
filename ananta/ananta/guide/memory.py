@@ -92,10 +92,11 @@ def budgets(num_ctx: int | None, family: str = "default", max_sources: int = 8,
             understand_system: int = 0, compose_system: int = 0) -> dict:
     """Per-stage token budgets for one request, from the configured context size.
 
-    UNDERSTAND: num_ctx − reply (UNDERSTAND_MAX_TOKENS) − system prompt − 4% margin; within that the prior case file,
-    the facts ledger, the summaries and remembered items have caps, and the transcript gets everything left (at least
-    ~45%). COMPOSE: num_ctx − reply − system prompt − 4% margin − the context block (case file, ledger, summaries,
-    sources, notes) — planned here with ~550 tokens per source and 900 for notes, and fitted exactly at compose time.
+    UNDERSTAND: num_ctx − reply (UNDERSTAND_MAX_TOKENS) − system prompt − 4% margin; within that the prior case
+    file, the facts ledger, the summaries and remembered items have caps, and the transcript gets everything left (at
+    least ~45%). COMPOSE: num_ctx − reply − system prompt − 4% margin − the context block (case file, ledger,
+    summaries, sources, notes) — planned here with ~550 tokens per source and 900 for notes, fitted exactly at
+    compose time.
     """
     n = int(num_ctx or 16384)
     margin = max(256, int(n * 0.04))
@@ -454,7 +455,8 @@ def render_ledger(st: dict, max_tokens: int, family: str = "default") -> str:
         s = f"{f['id']} ({t}, {f.get('kind', 'other')}): {f['text']}"
         if f.get("was"):
             w = f["was"][0]
-            s += f" — CHANGED: earlier said \"{_short(w['text'], 120)}\"" + (f" (turn {w['turn']})" if w.get("turn") else "")
+            s += f" — CHANGED: earlier said \"{_short(w['text'], 120)}\""
+            s += f" (turn {w['turn']})" if w.get("turn") else ""
         if quotes and f.get("quote"):
             s += f" [their words: \"{_short(f['quote'], 140)}\"]"
         return s
