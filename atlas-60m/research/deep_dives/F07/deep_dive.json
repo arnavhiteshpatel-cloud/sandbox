@@ -1,0 +1,994 @@
+{
+ "id": "F07",
+ "name": "Lab calibration & certification services, Champaign IL: on-site pipette/balance calibration → NSF/ANSI 49 biosafety-cabinet certification → ISO/IEC 17025 → regional lab-services roll-up",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Demand is real and mandated, but the team's two load-bearing assumptions don't hold up. (1) The cheap entry product, pipette calibration, sells for about $17.50–25.50 per single-channel pipette on-site. Two itinerant vendors that already run campus 'clinic days' publish those prices: Maxim, ISO 17025-accredited, $24 (Dec 2025); Calibrations International $20–25.50, or $17.50 at 100+. Federal buyers in the region pay about $30 (FDA, Skokie) to $46 (Navy). The team's planned $45–50 average is therefore 1.5–2.5x the academic market. A Chicago-area A2LA-linked competitor, Novamed of Skokie, already services the USDA lab in Peoria. (2) The valuable layer, biosafety-cabinet (BSC) certification, is a real local gap. Only 7 NSF-accredited field certifiers are physically located in Illinois, none in Champaign, Peoria or Springfield; Indianapolis has about 13. UIUC outsources BSC certification to PO-paid vendors, and prices run $185–432 per cabinet. But entering needs an apprenticeship: NSF requires 20 test reports including 5 on B2 cabinets, plus written and practical exams. It also needs about $30–40k of test equipment, which a 19-year-old premed student with 15 h/week cannot reach quickly. UIUC fume-hood testing is done in-house, which removes that line on campus. Base-case year-3 owner earnings come out at about $35k, mostly the founder's own wage, below both the team's $70–85k and the blind $45–60k. Positive change: real exit comps now exist. Transcat paid about 1.0–3.0x revenue for small calibration labs and about 3.7x for Essco.",
+ "business_model": "Operate as an on-site lab-equipment calibration service from Champaign. Phase 1 (months 0–12): sell annual calibration of air-displacement pipettes to PI labs, core facilities, clinics, community-college teaching labs and state/federal labs within about 90 minutes. Use the ISO 8655-6:2022 gravimetric method with a semi-micro balance, evaporation control and logged temperature, pressure and humidity, and deliver as-found/as-left data, seal replacement and a recall tracker. Add analytical-balance verification with traceable weights. Price per instrument, invoiced by PO after service; book 'calibration days' per building to get density. Phase 2 (months 6–24): the founder trains (Eagleson Safety Cabinet Technology + Advanced Certification) and works summers or weekends under an NSF-accredited certifier to log 20 supervised NSF/ANSI 49 test reports, then sits the NSF written and practical exams. Meanwhile he refers BSC work to a partner certifier. Phase 3: buy the BSC test kit and certify cabinets at $250–350 for UIUC PIs, hospitals, the VA, NCAUR and other labs. Add USP <797> pharmacy cleanroom certification later (CNBT RCP-SCF). Seek ISO/IEC 17025 accreditation (A2LA/ANAB/NVLAP/PJLA) for pipettes and balances to reach CLIA/CAP, GLP and cGMP customers. Hire technicians at roughly $24–32/h once routes are full. Grow by adding Indianapolis/St. Louis routes or by buying retiring single-owner certifiers.",
+ "icps": [
+  {
+   "name": "Academic research lab (PI-run wet lab) at UIUC and regional universities",
+   "firmographics": "PI + 3–15 trainees; typically 10–30 pipettes, 0–3 balances, 0–2 BSCs; funded by federal grants (UIUC FY2024 R&D $906.8M, $511.6M federal). Purchasing via department business office, payment by PO (BSC work cannot use P-cards). Concentrated in IGB, MCB, Chemistry, Beckman, Vet Med, Carle Illinois.",
+   "pain": "BSCs must be certified at installation, at least annually and when moved, by accredited certifiers with a certificate of liability on file. The PI must find and schedule a vendor, and the nearest certifiers are 2–2.5 h away (Chicago, Indianapolis). Pipette accuracy drifts unchecked; mail-in OEM service costs ~$190–216 per pipette (team source, not re-verified) and takes pipettes away.",
+   "budget_evidence": "Annual BSC certification is a required recurring line paid by PO (F07-S002); peer campus prices $185 (CU Boulder contract) to $432 (UW in-house FY27); itinerant pipette clinics at $17.50–25.50 show labs do pay for calibration at low prices.",
+   "source_ids": [
+    "F07-S002",
+    "F07-S004",
+    "F07-S005",
+    "F07-S014",
+    "F07-S015",
+    "F07-S038"
+   ]
+  },
+  {
+   "name": "Regulated clinical / public-health / government labs (hospital labs, VA, state labs, USDA NCAUR)",
+   "firmographics": "Champaign County has 4 hospitals with 7,586 employees; Peoria 7 (7,935); Sangamon 4 (6,620); Macon 3. Medical labs: Champaign 3, Sangamon 9, Peoria 5. State labs in Springfield (IDPH, IEPA, Agriculture). Federal: NCAUR Peoria, VA Illiana (Danville). Procurement by competitive simplified acquisition (NCAUR fume hoods drew 4–5 offers) or via facility O&M primes.",
+   "pain": "CLIA 42 CFR 493.1252/1254 and GLP 21 CFR 58.63 require documented calibration, maintenance and function checks. Pharmacies need semiannual cleanroom certification under USP <797> (team source). Vendors are far away and book out over a month.",
+   "budget_evidence": "NCAUR: $3,978 for 51 balances (2021) and $12,000–24,953/yr for fume-hood/specialty-exhaust certification. FDA Skokie: $12,147 for up to 399 pipettes. VA Hines: $34,382 for semiannual BSC/hood certification. All A-grade federal records.",
+   "source_ids": [
+    "F07-S001",
+    "F07-S018",
+    "F07-S019",
+    "F07-S021",
+    "F07-S022",
+    "F07-S046",
+    "F07-S048"
+   ]
+  },
+  {
+   "name": "Food/ag-processing and industrial QC labs (Decatur/Champaign corridor)",
+   "firmographics": "Macon County: 22 food-manufacturing establishments (1,869 employees) and 5 chemical plants (1,160 employees); Champaign: 17 food (1,363) and 8 chemical (422). ADM (Decatur HQ), Primient (Decatur) and the Kraft Heinz Champaign plant. Plant QC labs with balances and pipettes.",
+   "pain": "Food-safety and customer audits require calibrated balances and pipettes with records. Corporate procurement often uses national vendors (Mettler, Transcat) at higher prices.",
+   "budget_evidence": "Balance calibration list prices $85–150 each (Calibrations International, Maxim). Mettler charged the DEA about $84/balance. Plant-level spend U.",
+   "source_ids": [
+    "F07-S001",
+    "F07-S014",
+    "F07-S015",
+    "F07-S020"
+   ]
+  }
+ ],
+ "offer": "'Central Illinois Lab Calibration Day': on-site, same-day pipette calibration in your building to the ISO 8655-6 gravimetric procedure. Includes cleaning, seals and O-rings, as-found/as-left results at 3 volumes, a pass/fail certificate per pipette with environmental conditions and traceable balance/weights, and a free online due-date tracker. Plus balance verification and a BSC scheduling service: we book your annual cabinet certification with an NSF-accredited partner until we certify in-house. Guarantee: if a pipette fails after adjustment we quote the repair before doing it, and there is no charge if we can't calibrate it. Never claim ISO 17025 accreditation or NSF accreditation before holding it.",
+ "pricing": {
+  "our_price": "Single-channel $28 (on-site, 3-volume as-found/as-left, seals included); $24 at 30+ in one building; multichannel $45 (8-ch) / $55 (12-ch); electronic $35; balance verification $85; repairs quoted. Later: BSC certification $275 (multi-cabinet same building $250); BSC decon quoted (~$400–500); ISO 17025-accredited certificate +$15/pipette once accredited.",
+  "rationale": "At the incumbents' level ($20–25.50 single) but with more data than their basic tier: Maxim's $24 basic is a 'cleaning & calibration' and charges extra per channel for 4-point certification. The edge is locality (no 2–2.5 h travel, flexible re-visits) rather than price. The team's $45 is above every published academic on-site price found and would only fit regulated buyers wanting full data, who usually require accreditation. BSC at $250–300 sits between the CU Boulder $185 contract and the UW $432 full-cost recharge; local Illinois list prices are unknown (U).",
+  "competitor_prices": [
+   {
+    "competitor": "Maxim Pipette Service (Plainfield IN, ISO 17025 accredited)",
+    "price": "$24 single-channel special; $40 8-ch; $50 12-ch; $25 electronic; balance $150; 4-point certification and ISO 17025 certificate extra (on-site date Dec 9 2025)",
+    "source_id": "F07-S014",
+    "grade": "C"
+   },
+   {
+    "competitor": "Calibrations International (Bozeman MT; 'ISO 17025 compliant')",
+    "price": "$25.50 (1–9) → $20.00 (30+) single; $17.50 at 100+ 'clinic days'; multichannel $38.50; balance $85",
+    "source_id": "F07-S015",
+    "grade": "C"
+   },
+   {
+    "competitor": "Novamed (Skokie IL; A2LA-linked)",
+    "price": "~$30.44/pipette implied by FDA award ($12,147 for up to 399, 2021–22); ~$78/balance implied at USDA NCAUR Peoria ($3,978 for 51, 2021)",
+    "source_id": "F07-S018",
+    "grade": "A (award) / E (unit derivation)"
+   },
+   {
+    "competitor": "Mettler-Toledo (OEM)",
+    "price": "~$84/balance/yr (DEA lab, 59 units, $4,978, 2017)",
+    "source_id": "F07-S020",
+    "grade": "A/E"
+   },
+   {
+    "competitor": "Federal Navy contract (vendor: individual contractor)",
+    "price": "~$46/pipette (300 units $13,851, 2021)",
+    "source_id": "F07-S023",
+    "grade": "A/E"
+   },
+   {
+    "competitor": "Eppendorf (OEM mail-in, ISO 17025)",
+    "price": "~$190–216 single-channel, $354 8-channel (team snippet; not re-verified, page 403)",
+    "source_id": "F07-S044",
+    "grade": "C (unverified)"
+   },
+   {
+    "competitor": "Technical Safety Services (via CU Boulder contract)",
+    "price": "$185 per BSC certification (negotiated campus rate)",
+    "source_id": "F07-S004",
+    "grade": "C"
+   },
+   {
+    "competitor": "University of Washington EH&S (in-house full-cost recharge, FY27)",
+    "price": "BSC certification $432; airflow-only $170; filter-only $170; decon $510; BSL-3 $510",
+    "source_id": "F07-S005",
+    "grade": "C"
+   },
+   {
+    "competitor": "ENV Services (federal, 77 BSCs semi-annual)",
+    "price": "~$360–720 per certification event (team derivation)",
+    "source_id": "F07-S045",
+    "grade": "A/E"
+   },
+   {
+    "competitor": "Clean Air Flow Inc. (Bannockburn IL) at USDA NCAUR",
+    "price": "$12,000–15,750/yr for annual fume-hood/clean-bench/exhaust certification (unit count U)",
+    "source_id": "F07-S021",
+    "grade": "A"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "UIUC",
+    "metric": "Total R&D expenditure FY2024 (federal $511.6M)",
+    "value": "$906.8M (rank 40 nationally)",
+    "source_id": "F07-S038",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "R&D establishments NAICS 5417 (541714 biotech 11; 541715 other 28)",
+    "value": "43 establishments, 331 employees",
+    "source_id": "F07-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County IL",
+    "metric": "Testing labs NAICS 541380 / medical labs 621511 / hospitals 622",
+    "value": "7 / 3 / 4 (hospital employment 7,586)",
+    "source_id": "F07-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Peoria / Sangamon / Macon / McLean counties",
+    "metric": "Hospitals (NAICS 622) establishments",
+    "value": "7 / 4 / 3 / 5",
+    "source_id": "F07-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Macon County IL (Decatur)",
+    "metric": "Food mfg / chemical mfg establishments",
+    "value": "22 (1,869 emp) / 5 (1,160 emp)",
+    "source_id": "F07-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Cook County IL",
+    "metric": "R&D 5417 / testing labs / medical labs / pharma mfg 3254",
+    "value": "274 / 119 / 154 / 31",
+    "source_id": "F07-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Marion County IN (Indianapolis)",
+    "metric": "R&D 5417 / medical labs / hospitals / pharma mfg employment",
+    "value": "60 / 87 / 25 / 5,203 employees",
+    "source_id": "F07-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois (physical location)",
+    "metric": "NSF-accredited BSC field certifiers (individuals)",
+    "value": "7, at 4 firms: Clean Air Flow (Bannockburn) 2, LabMetrics (Orland Park) 2, Winergy (Chicago) 2, Moore-Mattli (Griggsville) 1. None in Champaign, Peoria, Springfield or Decatur",
+    "source_id": "F07-S007",
+    "grade": "A"
+   },
+   {
+    "geo": "Indiana / Wisconsin / Missouri",
+    "metric": "NSF-accredited BSC field certifiers (individuals)",
+    "value": "19 / 19 / 3",
+    "source_id": "F07-S049",
+    "grade": "A"
+   },
+   {
+    "geo": "All listings (worldwide)",
+    "metric": "NSF enhanced-program certificate entries",
+    "value": "603",
+    "source_id": "F07-S007",
+    "grade": "A"
+   },
+   {
+    "geo": "UIUC",
+    "metric": "Biosafety cabinets on campus",
+    "value": "U — DRS publishes no count; analyst estimate 250–600 (E: large life-science base, $907M R&D; no ratio source)",
+    "source_id": "F07-S002",
+    "grade": "U/E"
+   },
+   {
+    "geo": "UIUC",
+    "metric": "Pipettes in use",
+    "value": "U — analyst estimate 8,000–15,000 (E: ~500–900 wet-lab groups × 10–20 pipettes)",
+    "source_id": "F07-S038",
+    "grade": "E"
+   },
+   {
+    "geo": "90-min radius of Champaign (excl. Chicago/Indy)",
+    "metric": "Annual certification/calibration spend reachable",
+    "value": "E: BSCs ~600–1,200 × $250–350 ≈ $0.15–0.4M/yr; pipettes ~15–30k × ~$25 × 40–60% calibrating ≈ $0.15–0.45M/yr; balances ~1.5–3k × $80 ≈ $0.1–0.25M/yr. Total ~$0.4–1.1M/yr, before repairs/filters",
+    "source_id": "F07-S001",
+    "grade": "E"
+   },
+   {
+    "geo": "US",
+    "metric": "Calibration technologists & technicians employed",
+    "value": "13,220; mean wage $32.39/h (May 2023)",
+    "source_id": "F07-S037",
+    "grade": "A"
+   }
+  ],
+  "notes": "The local market is small and dominated by one buyer (UIUC), which Census CBP does not count because public universities are not in CBP. A Champaign-only route can plausibly support 1–2 technicians in steady state (E). Growth beyond about $0.5M revenue needs Peoria, Springfield and Decatur plus Indianapolis or St. Louis, or acquisitions. Fume-hood testing at UIUC is insourced to campus OSH (F07-S003), so that line is limited to non-UIUC labs. BSC demand is protected by policy (UIUC DRS requires annual accredited certification) but exposed to federal research-funding cuts and to the risk that UIUC insources, as UW-Madison and UW Seattle have (F07-S005/S006)."
+ },
+ "competitors": [
+  {
+   "name": "Maxim Pipette Service (Plainfield, IN)",
+   "pricing": "$24 single / $40 8-ch / $50 12-ch; balance $150",
+   "positioning": "ISO 17025-accredited on-site pipette days at universities via campus stores/procurement",
+   "weakness": "Travels in from Indianapolis on scheduled dates; base price buys cleaning + calibration, with data-rich certification and ISO certificates charged extra",
+   "source_id": "F07-S014"
+  },
+  {
+   "name": "Calibrations International (Bozeman, MT; satellites KS, IA, AL, OH, PA)",
+   "pricing": "$17.50–25.50 single; $38.50 multichannel; $85 balance",
+   "positioning": "Low-price on-site 'clinic days' nationally (49 states); woman-owned small business, SAM-registered",
+   "weakness": "No accreditation body named ('ISO 17025 compliant'); infrequent visits; regulated certificates quoted separately",
+   "source_id": "F07-S015"
+  },
+  {
+   "name": "Novamed Inc. (Skokie, IL)",
+   "pricing": "Quote-only; implied ~$30/pipette (FDA) and ~$78/balance (NCAUR)",
+   "positioning": "Chicago-area accredited pipette/balance/analytical-instrument service with CLIA service plans; already wins federal work in Peoria and Skokie",
+   "weakness": "2.5 h from Champaign; federal awards suggest it competes on price",
+   "source_id": "F07-S017"
+  },
+  {
+   "name": "OEM services (Mettler-Toledo/Rainin, Eppendorf, Gilson, Sartorius)",
+   "pricing": "Mail-in ISO 17025 ~$190–216 single (Eppendorf, unverified); Mettler balance ~$84/unit to DEA",
+   "positioning": "Bundled at point of sale; accredited; preferred by regulated labs",
+   "weakness": "Expensive, pipettes leave the lab for days; brand-specific",
+   "source_id": "F07-S044"
+  },
+  {
+   "name": "Transcat (national, ISO 17025; owns pipettes.com)",
+   "pricing": "Quote-only",
+   "positioning": "Life-science calibration leader: >1.2M calibrations/yr, acquisitive; bought Martin (labs near Chicago)",
+   "weakness": "Targets pharma/industrial accounts; small academic labs are not its focus (E)",
+   "source_id": "F07-S029"
+  },
+  {
+   "name": "Clean Air Flow Inc. (Bannockburn, IL)",
+   "pricing": "$12–15.75k/yr NCAUR hood/clean-bench program (competed; 4–5 offers)",
+   "positioning": "NSF-accredited certifiers (2) north of Chicago; serves downstate federal work",
+   "weakness": "3+ h from Champaign; lost NCAUR work to the O&M prime after 2017",
+   "source_id": "F07-S021"
+  },
+  {
+   "name": "LabMetrics Inc. (Orland Park, IL)",
+   "pricing": "Quote-only",
+   "positioning": "NSF-accredited (2 certifiers); pharmacy/lab certification, monthly particle/bacterial counts; 'Illinois and surrounding areas'",
+   "weakness": "Chicago-based travel to central IL",
+   "source_id": "F07-S041"
+  },
+  {
+   "name": "Winergy LLC (Chicago IL; Fort Wayne IN)",
+   "pricing": "VA Hines semiannual BSC/hood program $34,382 (2018–20)",
+   "positioning": "NSF-accredited certifiers in Chicago (2) and Fort Wayne (4); strong in VA/federal",
+   "weakness": "Federal focus; distance",
+   "source_id": "F07-S022"
+  },
+  {
+   "name": "Lewis Testing Services (Indianapolis, IN)",
+   "pricing": "Quote-only; 'USP 797 monthly subscription'",
+   "positioning": "Contamination-control testing: BSCs, hoods, cleanrooms, isolators, decon, repairs; several NSF-accredited techs",
+   "weakness": "2 h from Champaign; Illinois service area not stated",
+   "source_id": "F07-S042"
+  },
+  {
+   "name": "Technical Safety Services (TSS, national)",
+   "pricing": "$185/BSC under CU Boulder contract",
+   "positioning": "Largest US controlled-environment certifier ('more CETA and NSF-certified technicians than any other'); ISO 17025 labs; acquisitive",
+   "weakness": "Midwest presence near Champaign U (Sussex, WI certifier listed); national firms price low under campus contracts",
+   "source_id": "F07-S043"
+  },
+  {
+   "name": "In-house university programs (UW-Madison, UW Seattle; UIUC OSH for fume hoods)",
+   "pricing": "UW $432 per BSC (full cost)",
+   "positioning": "Universities can insource certification",
+   "weakness": "UIUC currently uses outside vendors for BSCs (DRS)",
+   "source_id": "F07-S005"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "Building-by-building in-person 'calibration day' sign-ups (department business offices, lab managers, core directors), with a printed price sheet and sign-up form",
+    "why": "Incumbents win through campus calibration days; density is the economic lever; a local student can visit any week",
+    "cost_per_month": "$40–80 (printing, mileage)",
+    "expected_conversion": "E: 1 building day of 30–80 pipettes per 8–15 lab-manager conversations",
+    "grade": "E"
+   },
+   {
+    "channel": "Email to publicly listed lab managers / department safety contacts (CAN-SPAM compliant B2B email, opt-out honoured)",
+    "why": "Cheap reach to hundreds of labs; DRS says departments have safety contacts who coordinate BSC vendors",
+    "cost_per_month": "$0–20",
+    "expected_conversion": "E: 5–10% reply, 1–3% book",
+    "grade": "E"
+   },
+   {
+    "channel": "Referral partnership with an NSF-accredited certifier (Lewis Testing, LabMetrics, Winergy, Clean Air Flow) — founder aggregates central-IL cabinets into route days",
+    "why": "Fills a distance gap (no certifier south of Chicago in IL); route aggregation lowers the certifier's travel cost; doubles as the apprenticeship route",
+    "cost_per_month": "$0 (travel for meetings ~$50)",
+    "expected_conversion": "U: unknown whether certifiers pay referral fees or train a future competitor",
+    "grade": "U"
+   },
+   {
+    "channel": "Federal simplified acquisitions (SAM.gov) for NCAUR, VA Illiana; state BidBuy for IDPH/IEPA labs",
+    "why": "Documented recurring buys (balances, hoods, BSCs) with 4–5 bidders; payment reliable",
+    "cost_per_month": "$0 (SAM registration free; time)",
+    "expected_conversion": "E: 10–20% win rate once past performance exists; slow",
+    "grade": "E"
+   },
+   {
+    "channel": "Hospital lab / pharmacy directors (Carle, OSF, Memorial, HSHS, Sarah Bush Lincoln)",
+    "why": "CLIA/CAP and USP 797 recurring needs; procurement prefers accredited vendors",
+    "cost_per_month": "$50 (travel)",
+    "expected_conversion": "E: low until ISO 17025/NSF accredited",
+    "grade": "E"
+   },
+   {
+    "channel": "Community colleges and teaching labs (Parkland, Heartland, Richland, DACC, Lake Land)",
+    "why": "High pipette counts per visit; low price sensitivity to locality but low price ceiling",
+    "cost_per_month": "$20",
+    "expected_conversion": "E: 1 in 4 colleges books a summer calibration day",
+    "grade": "E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": "40 (25 emails + 15 in-person drop-ins/meetings) during term; 80 in summer",
+   "reply_or_connect_rate": "15% (E)",
+   "meeting_rate": "40% of connects → ~2–3 conversations/week (E)",
+   "close_rate": "35% of conversations → ~1 lab account/week; ~15–20 pipettes per account (E)",
+   "cycle_days": "14–45 days for a PI lab (PO creation); 60–180 days for core facilities, hospitals and federal bids (E)",
+   "grade": "E",
+   "notes": "No public conversion data exists for this niche (U). The $1k test below exists to measure these rates. Do not use purchased phone lists or text messages (TCPA). Email only to business addresses published by the organisation, with a clear opt-out."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "No Illinois occupational licence identified for pipette/balance calibration or BSC certification",
+   "authority_or_statute": "None found (team T21 also found none; ilga.gov not reachable to re-check). Balances used in commerce are a separate weights-and-measures regime — do not service legal-for-trade scales without checking IL Dept. of Agriculture rules",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F07-S002"
+  },
+  {
+   "requirement": "BSC work at UIUC: accredited certifier + certificate of liability insurance on file; PO required",
+   "authority_or_statute": "UIUC Division of Research Safety policy (institutional, rooted in CDC/NIH BMBL)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": "Insurance ~$600–3,000/yr (E); NSF accreditation costs below",
+   "source_id": "F07-S002"
+  },
+  {
+   "requirement": "NSF/ANSI 49 field-certifier accreditation (enhanced program): 20 test reports incl. 5 on Class II B2 cabinets, written (3.5 h, ≥80%) and practical (8 h) exams, annual equipment list; individual certificate, 5-year term",
+   "authority_or_statute": "NSF International accreditation program (private standard body)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": "Training $1,395 (SCT) + $445 (Intro) + $2,795 (Advanced) at Eagleson + NSF exam fee (U) + travel to Maine ~$1,000 (E) ≈ $5.5–7k+ excluding the supervised-report apprenticeship",
+   "source_id": "F07-S008"
+  },
+  {
+   "requirement": "CNBT credentials (optional): RCP-FH fume hood; RCP-SCF sterile compounding; new BSC exam (2026 pilot)",
+   "authority_or_statute": "CETA National Board of Testing",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "FH $1,865 non-member ($1,315 member); SCF $2,195/$1,645; BSC exam fee U; exams held in FL/TX/PA/AZ",
+   "source_id": "F07-S011"
+  },
+  {
+   "requirement": "ISO/IEC 17025 accreditation (optional at start; needed for CLIA/CAP, GLP, cGMP customers)",
+   "authority_or_statute": "Accreditation bodies: A2LA, ANAB, PJLA, NVLAP (ILAC MRA signatories)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "NVLAP $1,000 application + $5,750/yr + assessment (variable); UKAS benchmark ~£8.5k year 1, ~£4.2k/yr after; A2LA quote-only; plus quality-system time and proficiency testing (E: $10–20k first year all-in)",
+   "source_id": "F07-S034"
+  },
+  {
+   "requirement": "Customer-side mandates creating demand: GLP 21 CFR 58.63; drug cGMP 21 CFR 211.68; CLIA 42 CFR 493.1252/1254; USP <797> semiannual PEC/cleanroom certification",
+   "authority_or_statute": "FDA / CMS (eCFR); USP",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0 (they bind the customer)",
+   "source_id": "F07-S046"
+  },
+  {
+   "requirement": "General liability (and ideally professional/E&O) insurance; commercial auto if driving for business",
+   "authority_or_statute": "Customer contracts (UIUC requires a certificate of liability for BSC vendors)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "E: GL $500–1,500/yr; E&O $1,000–3,000/yr; auto endorsement U",
+   "source_id": "F07-S002"
+  },
+  {
+   "requirement": "Workers' compensation once employees are hired",
+   "authority_or_statute": "Illinois Workers' Compensation Act, 820 ILCS 305 (not fetched; ilga.gov blocked)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "E: ~1–3% of payroll",
+   "source_id": "F07-S002"
+  },
+  {
+   "requirement": "Business registration / tax: sole proprietorship or LLC; IL sales/service-occupation tax on parts (seals, filters) transferred during service may require IDOR registration",
+   "authority_or_statute": "Illinois Secretary of State (LLC filing fee U — ilsos.gov blocked; team cited $150); IL Dept. of Revenue",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0–150 (U)",
+   "source_id": "F07-S002"
+  },
+  {
+   "requirement": "Federal/state vendor registration (SAM.gov UEI; Illinois BidBuy); UIUC supplier onboarding",
+   "authority_or_statute": "FAR Part 4 / SAM; Illinois Procurement Code; UIUC OBFS (procurement pages blocked by Cloudflare — process U)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F07-S021"
+  },
+  {
+   "requirement": "Conflict of interest / use of university resources if the founder is also a UIUC student employee or researcher",
+   "authority_or_statute": "UIUC policies (not verified — U)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F07-S002"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Prospect and book a building calibration day (collect instrument list, PO number or signed quote, access time)",
+    "who": "Founder",
+    "hours_per_unit": "~1.5 h per lab account booked (E)",
+    "tools": "Google Sheets/CRM, printed price sheet, email"
+   },
+   {
+    "step": "Prepare: check balance with E2 weights, log environment (temperature, pressure, humidity), condition DI water",
+    "who": "Founder/tech",
+    "hours_per_unit": "0.5 h per day",
+    "tools": "Semi-micro balance, E2 weight set, calibrated thermometer/barometer/hygrometer (NIST SOP 14 requirements)"
+   },
+   {
+    "step": "Pipette as-found test (gravimetric, ISO 8655-6 method with evaporation control), clean, replace seals/O-rings, adjust, as-left test",
+    "who": "Founder/tech",
+    "hours_per_unit": "~8–15 min single-channel basic; 20–40 min for full 3-volume × 10-replicate data (E); multichannel longer",
+    "tools": "Balance, evaporation trap, tips, seal kits, laptop software/spreadsheet with Z-factor & uncertainty"
+   },
+   {
+    "step": "Issue certificate + update customer tracker; invoice against PO",
+    "who": "Founder",
+    "hours_per_unit": "~3 min per instrument (templated)",
+    "tools": "Certificate template, invoicing (Wave/QuickBooks)"
+   },
+   {
+    "step": "Balance verification (eccentricity, repeatability, linearity) with traceable weights",
+    "who": "Founder/tech",
+    "hours_per_unit": "20–30 min per balance (E)",
+    "tools": "OIML E2/F1 weights with accredited calibration"
+   },
+   {
+    "step": "BSC certification (after NSF accreditation): inflow (DIM or thermal anemometer), downflow velocity, HEPA leak scan (aerosol photometer + Laskin generator), smoke pattern, site installation, alarms, electrical; report",
+    "who": "NSF-accredited certifier",
+    "hours_per_unit": "~1.5–2 h per cabinet incl. report; 4–5 per day (E)",
+    "tools": "Aerosol photometer, Laskin generator, thermal anemometer, DIM/flow hood, smoke source, report software"
+   },
+   {
+    "step": "Annual re-booking: automated due-date reminders 60/30 days out",
+    "who": "Founder/admin",
+    "hours_per_unit": "0.2 h per account",
+    "tools": "Tracker + email"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "Semi-micro (5-place) or analytical balance",
+    "price": "$4,303 (220 g semi-micro, Grainger 2026) – $7,336 (Quintix semi-micro) new; used U",
+    "purpose": "Gravimetric pipette calibration"
+   },
+   {
+    "tool": "E2 weight set + accredited calibration",
+    "price": "E: $300–600 + ~$100–200/yr recalibration",
+    "purpose": "Balance traceability"
+   },
+   {
+    "tool": "Thermometer (≤0.1 °C water), barometer, hygrometer",
+    "price": "E: $300–600",
+    "purpose": "Air-density/evaporation corrections (NIST SOP 14)"
+   },
+   {
+    "tool": "ISO 8655-6:2022 standard (and parts 1–2)",
+    "price": "1,666 SEK (~$175) for part 6",
+    "purpose": "Method compliance"
+   },
+   {
+    "tool": "Seal/O-ring kits, tools, tips, DI water",
+    "price": "E: $250 initial; $1–4 per pipette",
+    "purpose": "Preventive maintenance"
+   },
+   {
+    "tool": "Artel PCS (optional, later)",
+    "price": "$22,535–36,119",
+    "purpose": "Faster photometric pipette calibration (esp. multichannel)"
+   },
+   {
+    "tool": "ATI 2i aerosol photometer",
+    "price": "$14,720 (2024 federal purchase)",
+    "purpose": "BSC HEPA leak test"
+   },
+   {
+    "tool": "Laskin-nozzle aerosol generator",
+    "price": "$8,044–10,227 (federal purchases 2022–23)",
+    "purpose": "Challenge aerosol"
+   },
+   {
+    "tool": "TSI 9565 VelociCalc",
+    "price": "$3,679 (2025–26 federal purchases)",
+    "purpose": "Air velocity"
+   },
+   {
+    "tool": "Direct inflow measurement hood (DIM)",
+    "price": "U (E $5–8k)",
+    "purpose": "BSC inflow"
+   },
+   {
+    "tool": "Photometer annual calibration",
+    "price": "~$1,515 per unit (7 units for $10,605, 2022)",
+    "purpose": "Equipment traceability"
+   },
+   {
+    "tool": "Liability insurance",
+    "price": "E $600–3,000/yr",
+    "purpose": "Required by UIUC for BSC vendors"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "Pipette (single-channel, blended with multichannel) ~$30; balance $85; BSC (later) ~$275",
+  "variable_cost_per_unit": "Pipette ~$4 (seals $1–4, consumables, mileage); BSC ~$25 (aerosol oil, mileage, photometer calibration amortised); labour excluded",
+  "gross_margin_pct": "~85% before labour; ~65–70% after paid technician labour at ~$30/h loaded and ~4–6 basic pipettes/h; ~55–65% for BSC with tech labour (E)",
+  "cac": "~$60 per lab account (mileage, printing, founder time excluded) (E)",
+  "ltv": "Account ~$490/yr (15 pipettes + 0.5 balance) × 65% contribution × ~5 yr life (1.5%/mo churn) ≈ $1,600; with BSC added ≈ $2,500–3,000 (E)",
+  "payback_months": "<1 month after first service visit (PO paid net 30–60) (E)",
+  "grade": "E (prices C/A; costs E)",
+  "notes": "Volume needed for founder profit (pipettes only, ~$26 contribution per pipette after variable cost, fixed ~$700/mo): $1k/mo ≈ 65 pipettes/mo; $5k/mo ≈ 220/mo; $10k/mo ≈ 410/mo (needs a tech); $25k/mo ≈ 1,000+/mo, beyond the reachable central-IL pipette market. With BSCs (~$250 contribution each): $5k/mo ≈ 20–25 cabinets/mo plus pipettes; $10k/mo ≈ 40–50 cabinets/mo; $25k/mo needs about 3 techs and multi-city routes. The founder's own labour is most of year-1–3 'profit'."
+ },
+ "answers_28": {
+  "q01": "What is sold: on-site calibration of pipettes (ISO 8655-6 gravimetric, as-found/as-left data, seals) and balances. Then NSF/ANSI 49 BSC certification, decon and filter changes. Later USP <797> cleanroom certification and ISO 17025-accredited certificates.",
+  "q02": "Who pays: PI grant budgets via department POs at UIUC (BSC work by PO only, F07-S002); hospital lab and pharmacy budgets; federal and state lab procurement (NCAUR, VA, IDPH, IEPA); food/ag plant QC budgets; community-college lab budgets.",
+  "q03": "Why they pay: institutional biosafety policy (UIUC: BSCs certified at install, at least annually and when moved, by accredited certifiers); CLIA/GLP/cGMP documented-calibration rules (F07-S046/S047/S048); USP <797> semiannual certification; and research reproducibility. Pipette calibration in academic labs is mostly discretionary.",
+  "q04": "Problem solved: compliance paperwork and inspection readiness; equipment accuracy; avoiding shipping pipettes away; a local certifier versus vendors 2–2.5 h away who 'can be booked out over a month' (F07-S004).",
+  "q05": "Purchase frequency: BSC annual (semiannual for pharmacy/BSL-3); pipettes annual or semiannual (quarterly in some GLP settings); balances annual; repairs ad hoc.",
+  "q06": "Competitors: Maxim Pipette (IN, accredited), Calibrations International, Novamed (Skokie IL), The Pipette Solution, The Scale People, OEMs (Mettler/Rainin, Eppendorf, Gilson, Sartorius), Transcat. BSC: Clean Air Flow, LabMetrics, Winergy, Lewis Testing, Reliance Engineering, CBRE, TSS, ENV Services, Moore-Mattli; in-house university programs.",
+  "q07": "How incumbents acquire: campus calibration/clinic days organised through stores or procurement (flyers hosted on UTHSC/UNL sites); approved-vendor lists (DRS keeps a list 'available upon request'); federal SAP bids (4–5 offers at NCAUR); OEM bundling at point of sale; facility O&M primes subcontracting (Alutiiq at NCAUR).",
+  "q08": "Market prices: pipettes $17.50–25.50 on-site academic (C); ~$30 (FDA Skokie) and ~$46 (Navy) federal (A/E); OEM mail-in ~$190–216 (C, unverified). Balances $78–150. BSC $185 (CU contract) – $432 (UW recharge); federal ~$360–720 per event (A/E). NCAUR hood program $12–25k/yr.",
+  "q09": "Margins: ~85% gross before labour; ~65–70% contribution after technician labour; owner-operator EBITDA after a market wage near zero until about 100+ accounts (E). At scale Transcat earns 32.5–33.4% service gross margin and 4–6% operating margin (A).",
+  "q10": "Sales cycle: 1–6 weeks for a PI lab; 2–6 months for cores/hospitals; 3–12 months for federal/state bids or approved-vendor listing.",
+  "q11": "Licences/insurance: no state licence found. NSF field-certifier accreditation is required in practice for BSCs (20 supervised reports, exams). ISO 17025 is optional but needed for regulated buyers. GL insurance certificate required by UIUC. Workers' comp once hiring. A 19-year-old can hold all of these; the binding constraint is the supervised NSF reports, not age.",
+  "q12": "Credibility difficulty: moderate for academic pipettes (data-rich certificates help; a 19-year-old student is credible to PIs); high for hospitals/GLP (they want accreditation); high for BSCs until NSF-accredited.",
+  "q13": "Initial capital: about $1k to validate (no equipment); about $6k for a pipette/balance kit after pre-sales; about $35–45k more for the BSC kit plus $6–7k training/exams.",
+  "q14": "Capital to scale: about $100–150k to reach a 2–3 tech, accredited, multi-line regional firm (kits ~$35k each, vans, accreditation, payroll runway); acquisitions $0.5–3M+ each.",
+  "q15": "What $1,000 validates: willingness of labs to commit purchase orders at about $25–30/pipette to a local student-run service, and the number of BSCs whose owners would sign an LOI to switch to a local certifier at $225–300. It does not validate delivery quality, NSF apprenticeship access or hospital demand.",
+  "q16": "What invalidates: <60 pipettes committed after 120 qualified contacts; achieved average <$20; UIUC campus contract or insourcing that excludes new vendors; no NSF certifier willing to train or partner within 6 months; <20 BSC LOIs from 40 BSC-owning labs.",
+  "q17": "Founder hours: 15 h/week in term (about 6–8 h selling, 6–8 h delivery on 1–2 weekday blocks); 40+ h/week in summers. Weekday daytime lab access is the main conflict with premed coursework.",
+  "q18": "Can employees do it: yes. Calibration technicians (BLS 13,220 nationally, $24–38/h interquartile) can be trained on pipettes in weeks; BSC certifiers need NSF accreditation (months). Quality management can be systematised under ISO 17025.",
+  "q19": "Recurring: yes. Annual mandated BSC cycle; pipettes/balances annual by habit or regulation.",
+  "q20": "What stops replication: little for pipettes (anyone with a $4–7k balance; national discounters already tour). Moderate for BSCs: the NSF accreditation apprenticeship, the $30–40k kit, approved-vendor relationships and route density. ISO 17025 adds a documentation moat.",
+  "q21": "Operational risks: calibration errors (evaporation and uncertainty mistakes at low volumes) damaging credibility; a BSC certified that later fails and exposes a worker (liability); weekday schedule conflicts; equipment calibration lapses; driving in winter.",
+  "q22": "Likely bottleneck: founder weekday time, then NSF accreditation (supervised reports), then technician hiring in a small labour market.",
+  "q23": "What extra capital unlocks: the BSC kit and training (step-change in revenue per account); a first technician (frees founder from field work); ISO 17025 accreditation (regulated buyers); later, acquisitions of retiring certifiers. Capital does NOT create demand; it only pays off after pre-sold volume.",
+  "q24": "Recession performance: defensive for mandated BSC/clinical/GMP work. Academic discretionary pipette spend falls when grants tighten. The larger risk is federal research budget cuts (UIUC 56% federal-funded R&D, F07-S038) slowing new labs and cabinets.",
+  "q25": "Failure modes: price war with $17.50–24 itinerant vendors; staying stuck in the cheap non-accredited tier; never getting NSF reports; UIUC insourcing BSCs as UW does; founder drops it for MCAT/medical school; buying equipment before route density.",
+  "q26": "Exit: sale to Transcat/TSS/regional certifier or a PE lab-services platform. Transcat paid ~1.0x (e2b), ~2.0x (Alliance), ~3.0x (TIC-MS), ~2.9x (Complete Calibrations) revenue for small labs and ~2.8–3.7x for Martin/Essco (A data, E derivation). A sub-$0.5M owner-operated shop likely sells for 2–3x SDE (E).",
+  "q27": "Skills built even if it fails: metrology and uncertainty, ISO 17025 quality systems, contamination-control testing, institutional/federal procurement, B2B selling to scientists, technician management. Relevant to medicine (lab medicine, research), pharma QA and TIC roll-ups.",
+  "q28": "Can it generate capital for a larger venture: modestly. Base-case owner earnings ~$35k in year 3 and ~$100k by year 10 without acquisitions. Its larger value is as an acquisition platform in a fragmented, actively consolidating niche (Transcat, TSS), which needs outside capital and a full-time founder."
+ },
+ "verified_numbers": [
+  {
+   "claim": "On-site single-channel pipette calibration price (low-price tier)",
+   "team_value": "$17.50 each for 100+ (CalIntl); $22 single / $40 8-ch (Maxim, 2024)",
+   "verified_value": "CalIntl $25.50 (1–9) → $20.00 (30+), $17.50 clinic days, $38.50 multichannel; Maxim $24 single, $40 8-ch, $50 12-ch (flyer for Dec 9 2025 on-site day)",
+   "changed": true,
+   "source_id": "F07-S014",
+   "grade": "C"
+  },
+  {
+   "claim": "Founder's achievable average price per pipette",
+   "team_value": "$45 offer; ~$50 average in team model",
+   "verified_value": "Published academic on-site prices $17.50–25.50; federal ~$30 (FDA Skokie 2021–22) and ~$46 (Navy 2021). Realistic academic average ~$25–30 (E)",
+   "changed": true,
+   "source_id": "F07-S018",
+   "grade": "A/C/E"
+  },
+  {
+   "claim": "BSC certification price",
+   "team_value": "$185 (CU Boulder contract); ~$360–720 federal derivation; assumption $225–400",
+   "verified_value": "$185 re-confirmed; new datapoint UW EH&S FY27 in-house $432 (decon $510); local IL price U",
+   "changed": true,
+   "source_id": "F07-S005",
+   "grade": "C"
+  },
+  {
+   "claim": "Local BSC certifier competition",
+   "team_value": "Not quantified (U)",
+   "verified_value": "7 NSF-accredited individuals physically in Illinois (4 firms; none in central IL); 19 in Indiana (13 in Indianapolis); 3 in Missouri",
+   "changed": true,
+   "source_id": "F07-S007",
+   "grade": "A"
+  },
+  {
+   "claim": "UIUC BSC certification is vendor-performed and PI-paid",
+   "team_value": "PIs responsible; accredited certifiers; certificate of liability; PO payment",
+   "verified_value": "Confirmed verbatim (DRS page, 2026-12-05)",
+   "changed": false,
+   "source_id": "F07-S002",
+   "grade": "B"
+  },
+  {
+   "claim": "UIUC fume-hood testing insourced",
+   "team_value": "Measured annually in-house by OSH",
+   "verified_value": "Confirmed: 'Fume hood velocity is measured annually by OSH'; F&S sheet-metal shop for critical research",
+   "changed": false,
+   "source_id": "F07-S003",
+   "grade": "B"
+  },
+  {
+   "claim": "CNBT RCP-FH exam fee",
+   "team_value": "$1,865 non-member",
+   "verified_value": "$1,865 non-member / $1,315 member; retests $935/$660; 2026 sittings only in FL, TX, PA, AZ (+ private KS, TX)",
+   "changed": false,
+   "source_id": "F07-S011",
+   "grade": "B"
+  },
+  {
+   "claim": "CNBT BSC credential as a self-certification path",
+   "team_value": "CNBT launched BSC exam in 2026",
+   "verified_value": "Page says 'introducing the BSC exam in 2026'; only a pilot at the Dallas conference; no evidence that UIUC/institutions accept it instead of NSF (DRS links the NSF directory)",
+   "changed": true,
+   "source_id": "F07-S009",
+   "grade": "B"
+  },
+  {
+   "claim": "BSC test-equipment kit cost",
+   "team_value": "$25–45k (E)",
+   "verified_value": "Components: ATI 2i photometer $14,720; Laskin generator $8,044–10,227; TSI 9565 $3,679; photometer calibration ~$1,515/yr; DIM U → kit ≈ $30–40k (A data, E sum)",
+   "changed": false,
+   "source_id": "F07-S024",
+   "grade": "A/E"
+  },
+  {
+   "claim": "Pipette starter equipment",
+   "team_value": "$6,000 startup",
+   "verified_value": "Semi-micro balance $4,303–7,336 new (federal purchases 2022–26) + environment monitors/weights ~$1k → $5.5–8.5k",
+   "changed": false,
+   "source_id": "F07-S025",
+   "grade": "A/E"
+  },
+  {
+   "claim": "Technician labour cost",
+   "team_value": "$25/h",
+   "verified_value": "BLS May 2023 calibration techs: median $30.19, mean $32.39; 25th percentile $24.06",
+   "changed": true,
+   "source_id": "F07-S037",
+   "grade": "A"
+  },
+  {
+   "claim": "Exit multiples",
+   "team_value": "3–5x SDE (E, no comps)",
+   "verified_value": "Transcat: e2b $3.10M on ~$3.1M revenue (~1.0x); Alliance $4.70M / $2.4M (~2.0x); TIC-MS $9.68M / $3.2M (~3.0x); Essco $85.4M / ~$23M annualised (~3.7x); Martin $81.8M / ~$29M annualised (~2.8x). EBITDA undisclosed",
+   "changed": true,
+   "source_id": "F07-S031",
+   "grade": "A data / E derivation"
+  },
+  {
+   "claim": "Transcat service economics",
+   "team_value": "Service GM 32.5%; 13.6% subcontracted",
+   "verified_value": "Confirmed FY2026: service revenue $217.2M, 13.6% via third-party vendors, >1.2M calibrations/yr; FY2025 service GM 33.4%",
+   "changed": false,
+   "source_id": "F07-S029",
+   "grade": "A"
+  },
+  {
+   "claim": "ISO 17025 accreditation cost",
+   "team_value": "UKAS initial ~£6,330; APHL median training $12,715",
+   "verified_value": "UKAS now: application £1,796 + initial assessment £6,743 (+ optional pre-assessment £4,694.50); surveillance £4,220/yr. NVLAP: $1,000 + $5,750/yr + assessment. A2LA quote-only",
+   "changed": true,
+   "source_id": "F07-S035",
+   "grade": "A/B"
+  },
+  {
+   "claim": "Balance calibration price",
+   "team_value": "$85 each",
+   "verified_value": "$85 (CalIntl), $150 (Maxim), ~$78 (Novamed at NCAUR), ~$84 (Mettler at DEA)",
+   "changed": false,
+   "source_id": "F07-S019",
+   "grade": "A/C"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "ISO 8655-6:2022 (gravimetric procedure) — buy only after first 5 signed commitments",
+    "usd": 175,
+    "why": "Deliver the method properly; quote it accurately in proposals"
+   },
+   {
+    "item": "Printed one-page price sheets + sign-up forms (300 copies)",
+    "usd": 60,
+    "why": "Building-by-building walk-ins; a sign-up form with PO field is the demand evidence"
+   },
+   {
+    "item": "Mileage to Peoria, Bloomington-Normal, Decatur, Springfield prospects (~700 miles)",
+    "usd": 150,
+    "why": "Test demand outside UIUC (hospitals, NCAUR, state labs, colleges)"
+   },
+   {
+    "item": "Seal/O-ring kits for top 3 brands (Rainin, Eppendorf, Gilson) — only after commitments ≥100 pipettes",
+    "usd": 200,
+    "why": "Needed for first service day"
+   },
+   {
+    "item": "First month of general-liability insurance (pay-monthly policy), bound only when the first service date is fixed",
+    "usd": 120,
+    "why": "Labs/UIUC ask for a certificate of insurance"
+   },
+   {
+    "item": "Eagleson e-learning or CETA membership — optional, only if ≥20 BSC LOIs collected",
+    "usd": 0,
+    "why": "Defer; do not spend on BSC training before BSC demand evidence"
+   },
+   {
+    "item": "Reserve (unspent unless needed: balance rental/subcontract fee, printing reorder)",
+    "usd": 295,
+    "why": "Do not spend just because budget exists"
+   }
+  ],
+  "day1": [
+   "List 150 target labs from public directories: UIUC department/institute pages (IGB, MCB, Chemistry, Vet Med, Beckman, Carle Illinois), Prairie Research Institute surveys, hospitals, colleges, NCAUR, state labs (use prospects.csv as the seed)",
+   "Write the one-page offer: $28 single / $45 8-ch / $85 balance; on-site in your building; as-found/as-left data; 'not ISO 17025 accredited — NIST-traceable'",
+   "Draft a 'Calibration Day sign-up' form: lab, PI, instrument count by type, PO number or signed quote, preferred dates",
+   "Read the UIUC DRS BSC page and confirm the founder is not barred by any UIUC employment/COI rule (if he is a paid lab employee, ask his supervisor in writing)"
+  ],
+  "week1": [
+   "25 emails/day to published lab-manager or department addresses (CAN-SPAM compliant, opt-out) plus 15 in-person drop-ins at department business offices and core facilities",
+   "Ask every lab 3 questions: who calibrates your pipettes now and at what price; when were your BSCs last certified, by whom, at what price; would you sign up for a local calibration day at $28",
+   "Book 2 'calibration day' anchor buildings (≥30 pipettes each) conditional on reaching the equipment threshold",
+   "Collect BSC data: count, type (A2/B2), current vendor and price, due month → BSC LOI sheet"
+  ],
+  "month1": [
+   "Target ≥150 pipettes committed in writing (PO or signed quote) from ≥8 paying entities at ≥$25 average",
+   "If met: buy/borrow a semi-micro balance (~$4.3k new; finance from founder savings or a documented loan against signed POs), run the first calibration day, invoice",
+   "If not met: run a demand test via a subcontract — the founder organises a 'clinic day' and a travelling accredited vendor performs it (ask CalIntl/Maxim whether they pay organiser/referral fees; if they won't, record that)",
+   "Meet 2–3 NSF-accredited certifiers (LabMetrics, Lewis Testing, Winergy, Clean Air Flow, Reliance) to propose central-IL route aggregation and ask about apprenticeship/summer employment toward NSF reports"
+  ],
+  "day90": [
+   "≥$3,000 invoiced and ≥70% of serviced labs agree to annual rebooking",
+   "≥40 BSCs listed under LOIs at ≥$225 from ≥10 labs, and at least one certifier agreeing in writing to a partnership or summer training position",
+   "Decide: continue (buy BSC training path), pivot, or kill per thresholds"
+  ],
+  "continue_if": "By day 90: ≥150 pipettes committed in writing from ≥8 entities at ≥$25 average AND ≥$3,000 invoiced or paid AND ≥70% rebooking intent; for the BSC phase: ≥40 cabinets under LOI at ≥$225 from ≥10 labs AND ≥1 NSF-accredited certifier agreeing in writing to partner/train within 6 months.",
+  "pivot_if": "Pipette commitments ≥150 but average <$25 → pivot to regulated/private labs (hospitals, food QC, state labs) or balance-heavy offers; OR pipette commitments <150 but BSC LOIs ≥60 → put pipettes aside, take summer employment with a certifier to earn NSF reports and run a referral route.",
+  "kill_if": "<60 pipettes committed after 120 qualified lab conversations, OR achieved average <$20, OR evidence that UIUC requires a campus contract that excludes new vendors, OR <20 BSC LOIs from 40 BSC-owning labs AND no certifier willing to partner/train within 6 months.",
+  "why_this_tests_real_demand": "Commitments must carry a PO number, signed quote or payment, and the threshold is set at the incumbents' price, not a discount. The BSC leg needs signed LOIs with cabinet counts and prices plus a written certifier commitment. No website, logo or LLC is counted."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "Twelve months of operating data: ≥40 paying lab accounts, ≥1,000 pipettes and ≥50 balances calibrated at ≥$25 average, ≥80% rebooking, ≥$30k revenue at ≥60% contribution. Plus the founder holding NSF field-certifier accreditation (or a signed hire of an accredited certifier) and ≥150 BSCs under PO/LOI. At that point a $50k BSC kit has a measurable return (~$45k/yr incremental EBITDA, E) before it is bought.",
+  "accelerate_vs_subsidise": "Capital accelerates only at two points: (1) a BSC kit + training once accreditation and cabinet LOIs exist; (2) a technician hire once the founder's route is full. Capital before then subsidises: it buys equipment for demand not yet proven, or pays a seller who cannot pay back on $700–1,000/yr accounts. Acquisitions (≥$500k) become 'accelerate' only after the founder has run and integrated an accredited operation full-time (years 3–5+)."
+ },
+ "recession_behaviour": "Defensive core (mandated BSC certification; CLIA/GMP calibration), cyclical edge (academic discretionary pipette service). The real macro risk is federal R&D funding: 56% of UIUC R&D is federally funded ($511.6M of $906.8M, F07-S038). NIH/NSF cuts slow new labs and BSC purchases but rarely stop certification of existing cabinets. Price pressure rises in downturns as campuses negotiate group contracts (CU Boulder $185).",
+ "failure_modes": [
+  "Commodity pricing: national itinerant vendors at $17.50–24 cap academic pipette prices; the business never escapes a low-margin wage",
+  "NSF accreditation stalls: no certifier lets a future competitor log 20 supervised reports (incl. 5 B2 cabinets)",
+  "UIUC insources BSC certification (as UW-Madison and UW Seattle do) or signs a campus-wide contract with a national firm",
+  "Founder time: weekday field work collides with premed labs, MCAT and clinical hours; the business is abandoned at the medical-school transition",
+  "Quality incident: incorrect low-volume calibration or a missed HEPA leak creates liability and reputational damage",
+  "Over-investment: buying the $35–40k BSC kit before cabinet commitments",
+  "Small local market: central IL alone supports maybe 1–3 technicians; expansion requires Indianapolis/St. Louis competition"
+ ],
+ "exit": {
+  "path": "Years 5–10: sell the accredited regional book (customer contracts, NSF-accredited staff, ISO 17025 scope) to a consolidator (Transcat, TSS, Lewis/Winergy-type regionals, or a PE lab-services platform), or merge into a roll-up. Before accreditation and staff exist, the business is mostly founder labour and largely unsellable.",
+  "comps": [
+   {
+    "deal_or_benchmark": "Transcat / e2b Calibration (Ohio), Sep 2022: $3.099M; FY24 revenue contribution $3.1M",
+    "multiple": "~1.0x revenue",
+    "source_id": "F07-S031",
+    "grade": "A/E"
+   },
+   {
+    "deal_or_benchmark": "Transcat / Alliance (Charlton Jeffmont, Raitz, Toolroom Calibration), May 2022: $4.703M; FY24 revenue $2.4M",
+    "multiple": "~2.0x revenue",
+    "source_id": "F07-S031",
+    "grade": "A/E"
+   },
+   {
+    "deal_or_benchmark": "Transcat / TIC-MS (Missouri), Mar 2023: $9.675M; first-year revenue $3.2M",
+    "multiple": "~3.0x revenue",
+    "source_id": "F07-S031",
+    "grade": "A/E"
+   },
+   {
+    "deal_or_benchmark": "Transcat / Complete Calibrations (Ireland), Sep 2022: $1.177M; FY24 revenue $0.4M",
+    "multiple": "~2.9x revenue",
+    "source_id": "F07-S031",
+    "grade": "A/E"
+   },
+   {
+    "deal_or_benchmark": "Transcat / Martin Calibration (Minneapolis + Chicago-area labs), Dec 2024: $81.8M; ~$29M annualised revenue",
+    "multiple": "~2.8x revenue",
+    "source_id": "F07-S030",
+    "grade": "A/E"
+   },
+   {
+    "deal_or_benchmark": "Transcat / Essco Calibration (Boston), Aug 2025: $85.4M; ~$23M annualised revenue",
+    "multiple": "~3.7x revenue",
+    "source_id": "F07-S029",
+    "grade": "A/E"
+   },
+   {
+    "deal_or_benchmark": "Small owner-operated service businesses (no verified listing data; BizBuySell blocked)",
+    "multiple": "2–3x SDE (E)",
+    "source_id": "F07-S031",
+    "grade": "E"
+   }
+  ]
+ },
+ "realistic_ceiling": "Organic, Champaign-based: ~$0.3–0.6M revenue and ~$80–150k EBITDA after a market wage by years 7–10 (base model: $337k revenue, ~$96k SDE in year 10). With Indianapolis/St. Louis routes and BSC + cleanroom + accredited calibration: $1–2M revenue, $0.2–0.4M EBITDA. $3M+ EBITDA only as an acquisition-led Midwest lab-compliance platform (Transcat's Martin alone was ~$29M revenue).",
+ "pathway_c": "Use the local calibration/certification business to (1) earn NSF accreditation and an ISO 17025 quality system, (2) build relationships with EHS offices, lab managers and federal buyers, and (3) learn route economics. Then become the acquirer of retiring single-owner certifiers and calibration shops across IL/IN/MO/WI. Many NSF certifiers are one- or two-person firms, and Transcat paid only ~1–3x revenue even for small labs. The exit is a sale to Transcat/TSS/PE at a platform multiple. This needs outside capital (uncle or SBA 7(a)) only after an operating track record, and a full-time founder, which conflicts with the premed path.",
+ "wrong_if": [
+  "UIUC (or a department) already has a campus pipette contract or free in-house pipette checks that makes outside service unattractive (not checkable: UIUC procurement pages blocked)",
+  "UIUC BSC count is <150 or BSC work is tied up in a multi-year contract with a national firm",
+  "Local labs will pay ≥$40/pipette for documented ISO 8655 data (would strengthen the case)",
+  "An NSF-accredited certifier offers the founder a paid summer apprenticeship and a central-IL subcontract (would make the BSC path fast and cheap)",
+  "The CNBT BSC credential becomes accepted by UIUC DRS and hospitals as equivalent to NSF (would remove the 20-report barrier)",
+  "The founder commits full-time (gap year or no medical school), roughly doubling achievable sales capacity"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, this is [Name]. I'm a UIUC student running a local on-site lab calibration service in Champaign. Quick question: who handles pipette calibration and biosafety-cabinet certification for your lab? [Pause.] We calibrate pipettes in your building to the ISO 8655 gravimetric method, with before-and-after data, new seals and a certificate for each pipette, for $28 a single-channel. No shipping, and done in a day. Several labs in [building] are booking a calibration day in [month]. How many pipettes and balances do you have, and when were they last calibrated? [Listen.] Would it help if I held a slot for your lab on that day? I'd just need a PO number or a signed quote to confirm.",
+  "cold_emails": [
+   "Subject: Pipette calibration day in [Building], [Month] (on-site, $28/pipette)\n\nHi [Lab manager/PI],\nI run a local on-site pipette and balance calibration service in Champaign. We're organising a calibration day in [Building] on [dates]. Your pipettes never leave the building. Each one gets an ISO 8655 gravimetric as-found/as-left test at 3 volumes, cleaning and new seals, and an individual certificate with the environmental conditions recorded. Price: $28 single-channel, $45 for 8-channel, $85 per balance, invoiced to your PO after service.\nCould you reply with roughly how many pipettes and balances your lab has? I'll hold a slot.\n[Name], [Business], Champaign IL. Not ISO 17025 accredited; NIST-traceable weights and balance. Reply 'no' and I won't email again.",
+   "Subject: Re: calibration day in [Building]\n\nHi [Name], a quick follow-up. [N] labs in [Building] have signed up for [date]. If your pipettes haven't been checked in the last 12 months, this is the cheapest way to get documented results without shipping them away. Want me to add you? A PO number or a signed quote confirms the slot. Reply 'no' to opt out.",
+   "Subject: Last call: [Building] calibration day + BSC certification question\n\nHi [Name], last note on the [date] calibration day, which closes on [date]. Separately: when is your biosafety cabinet due for its annual certification? I'm collecting cabinet counts to bring an NSF-accredited certifier to central Illinois on a shared route day. If you share the due month and what you paid last time, I'll send you the route-day price. Reply 'no' to opt out."
+  ],
+  "linkedin_message": "Hi [Name], I'm a UIUC student running an on-site pipette/balance calibration service for central-Illinois labs (ISO 8655 gravimetric data, $28 per pipette, done in your building). I'm organising calibration days at [institution] in [month]. Would a 10-minute call to see whether it fits your lab's QA schedule be useful?",
+  "voicemail": "Hi, this is [Name] from [Business] in Champaign, calling about on-site pipette calibration. We're doing a calibration day in [building] on [date] at $28 a pipette, with as-found/as-left data and no shipping. Call or email me at [number/email]. Again, [Name], [number].",
+  "discovery_questions": [
+   "How many pipettes (single, multichannel, electronic) and balances does the lab use?",
+   "Who calibrates them now, how often, at what price, and how long does it take?",
+   "Do you need ISO 17025-accredited certificates, or is NIST-traceable data enough (GLP/CLIA/CAP/GMP)?",
+   "How many biosafety cabinets, what type (A2/B2), when were they last certified, by whom, and at what price? Any scheduling problems?",
+   "How do you pay vendors: PO, standing PO, departmental account? Is there a preferred-vendor list?",
+   "Who else in the building or department should be on the calibration day?",
+   "Would you sign a quote today if the date works?"
+  ],
+  "objections": [
+   {
+    "objection": "Maxim/Calibrations International does it for $20–24.",
+    "response": "Fair. We match the price at 30+ pipettes in a building. The difference is locality (re-checks within days, no waiting for the next tour) and full as-found/as-left data at 3 volumes included, not extra."
+   },
+   {
+    "objection": "We need ISO 17025 accredited certificates.",
+    "response": "Understood. We're not accredited yet, so for regulated instruments keep your accredited vendor. We can handle the research-only instruments and balances now. Accreditation is on our roadmap; may I keep you posted?"
+   },
+   {
+    "objection": "You're a student — how do we know it's accurate?",
+    "response": "Every certificate shows the raw weighings, environmental conditions and the reference weights' calibration certificate, so you can audit it. If any result looks off we re-test free."
+   },
+   {
+    "objection": "We already have a BSC vendor through DRS.",
+    "response": "Great, keep them for now. I'm only collecting due dates so a local route day can save travel time and cost. No commitment until you see a price."
+   },
+   {
+    "objection": "No budget this month.",
+    "response": "No problem. I'll put you on the next calibration day and send a reminder 30 days before, with a quote for your PO."
+   }
+  ],
+  "proposal_outline": "1) Lab and instrument inventory (by type/brand/volume); 2) scope (ISO 8655-6 gravimetric as-found/as-left at 3 volumes, seals, balance checks); 3) traceability statement (balance and weight calibration certificates, environmental logging), explicitly 'not ISO 17025 accredited'; 4) schedule and on-site requirements; 5) price per instrument, repair rates, PO/invoice terms (net 30); 6) certificate sample; 7) insurance certificate; 8) annual renewal option with reminder service.",
+  "suppliers_or_partners": [
+   {
+    "name": "Calibrations International (clinic-day discounts for organisers)",
+    "role": "Possible subcontract/demand-test partner if the founder lacks equipment",
+    "source_id": "F07-S015"
+   },
+   {
+    "name": "Maxim Pipette Service",
+    "role": "Possible subcontractor for accredited certificates; also main competitor",
+    "source_id": "F07-S014"
+   },
+   {
+    "name": "Lewis Testing Services / LabMetrics / Winergy / Clean Air Flow / Reliance Engineering",
+    "role": "NSF-accredited certifiers for BSC referral route days and potential apprenticeship toward NSF test reports",
+    "source_id": "F07-S007"
+   },
+   {
+    "name": "Eagleson Institute",
+    "role": "NSF/ANSI 49 training (SCT $1,395; Intro $445; Advanced $2,795) and on-site NSF exams",
+    "source_id": "F07-S012"
+   },
+   {
+    "name": "CETA / CNBT",
+    "role": "RCP-FH, RCP-SCF, new BSC credential; industry network",
+    "source_id": "F07-S011"
+   },
+   {
+    "name": "Balance distributors (Grainger, Sartorius/Mettler resellers)",
+    "role": "Semi-micro balance ($4.3–7.3k)",
+    "source_id": "F07-S025"
+   },
+   {
+    "name": "Air Techniques International (ATI)",
+    "role": "Aerosol photometer/generator and photometer calibration",
+    "source_id": "F07-S024"
+   },
+   {
+    "name": "A2LA / ANAB / PJLA / NVLAP",
+    "role": "ISO 17025 accreditation",
+    "source_id": "F07-S034"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Google Workspace or free email + Sheets",
+    "price": "$0–7/month",
+    "purpose": "Prospect list, instrument tracker, sign-up forms"
+   },
+   {
+    "tool": "Wave or QuickBooks Simple Start",
+    "price": "$0–35/month",
+    "purpose": "Invoices against POs, bookkeeping"
+   },
+   {
+    "tool": "Spreadsheet calculation template (ISO 8655 Z-factor, systematic/random error, uncertainty)",
+    "price": "$0 (build and validate yourself)",
+    "purpose": "Certificates"
+   },
+   {
+    "tool": "Calendly-type booking page (free tier)",
+    "price": "$0",
+    "purpose": "Calibration-day slots"
+   },
+   {
+    "tool": "Cloud storage of raw data/certificates",
+    "price": "$0–3/month",
+    "purpose": "Audit trail for future ISO 17025"
+   }
+  ],
+  "student_weekly_schedule": "Term (15 h): Mon/Wed 1 h each on email outreach and follow-ups (2 h); Tue/Thu 3 h of in-person building visits between classes (6 h); Friday afternoon or a free weekday block of 5 h for service delivery, invoicing and certificates (5 h); Sunday 2 h for planning, pipeline review and certificate QA. Summers: 40–50 h/week, with 2–3 calibration days a week and travel to Peoria/Springfield/Decatur plus BSC apprenticeship time with a partner certifier.",
+  "weekly_metrics": [
+   {
+    "metric": "Qualified lab conversations (lab managers/PIs/core directors)",
+    "target": "≥10/week in term"
+   },
+   {
+    "metric": "Pipettes committed in writing (PO/signed quote)",
+    "target": "≥40/week until 150"
+   },
+   {
+    "metric": "Average committed price per pipette",
+    "target": "≥$25"
+   },
+   {
+    "metric": "BSCs recorded with due month and current price",
+    "target": "≥10/week until 60"
+   },
+   {
+    "metric": "Instruments serviced / revenue invoiced",
+    "target": "≥60 instruments, ≥$1,500 per service week once launched"
+   },
+   {
+    "metric": "Rebooking/renewal acceptance",
+    "target": "≥70% of serviced labs"
+   },
+   {
+    "metric": "Certificate re-test/complaint rate",
+    "target": "<2%"
+   }
+  ],
+  "first_10_actions": [
+   "Confirm in writing that no UIUC employment/COI rule restricts selling to campus labs (if he is a paid lab employee)",
+   "Build a 150-lab target list from public UIUC/PRI/hospital/college directories (seed: prospects.csv)",
+   "Write the one-page offer and sign-up form with a PO field ($28/$45/$85)",
+   "Read UIUC DRS BSC and fume-hood pages; build a BSC LOI sheet (count, type, due month, last price)",
+   "Email 25 published lab-manager/department addresses per day with a CAN-SPAM opt-out",
+   "Walk 3 buildings per week (IGB, MCB/Chemistry, Vet Med) and book anchor calibration days",
+   "Contact 3 NSF-accredited certifiers (LabMetrics, Lewis Testing, Winergy) about central-IL route days and summer training",
+   "At 150 committed pipettes, buy the semi-micro balance + environmental monitors; validate the method on own pipettes first",
+   "Run the first calibration day; issue certificates within 48 h; invoice by PO",
+   "At day 90, apply continue/pivot/kill thresholds; if continuing, apply for summer certifier work and Eagleson SCT + Advanced courses"
+  ]
+ }
+}

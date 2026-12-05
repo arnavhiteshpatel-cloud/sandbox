@@ -726,8 +726,8 @@
   ],
   "week1": [
    "60 touches: 40 calls to main lines + 20 appointment requests; target 15 decision-maker conversations and 2 walkthroughs booked.",
-   "Post (later, when allowed by rules of this project) a part-time evening cleaner job to know whether W-2 staff at $16-17.50/h are available. Until then, list 3 UIUC students willing to work.",
-   "Approach 2-3 genuine multi-client local cleaning firms as overflow partners (read-only research now; contact only in the live test)."
+   "Line up W-2 labour before the first signature: identify 3 students/local adults willing to work 2-3 evenings a week at $16-17.50/h, and price payroll and workers' comp.",
+   "Identify 2-3 genuine multi-client insured cleaning firms (e.g., from the YP janitorial list) as overflow partners for floor/carpet/window work."
   ],
   "month1": [
    "~240 touches, ~60 conversations, 6-8 walkthroughs, 2 signed service agreements with price and start date.",
@@ -803,5 +803,154 @@
   "The founder goes all-in on the business (drops premed): the base case is then too pessimistic and the optimistic scenario becomes plausible.",
   "Federal and franchise data turn out to be poor proxies, and private small-office prices in C-U are materially lower than $650-$1,000/month.",
   "The City of Champaign/Urbana regulates B2B canvassing more strictly than assumed."
- ]
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, this is [Name] with [Company], a local commercial cleaning service here in Champaign. Who handles the cleaning for your office? ... I'll be quick. We clean small clinics and offices in the evenings, and every visit comes with a photo log and a room-by-room checklist, so you never have to wonder whether it got done. Are you happy with how cleaning is going right now, or is there anything you'd change? [listen] Would it be worth 15 minutes for me to walk through after hours this week and give you a fixed monthly price? There's no contract; it's 30 days' notice either way. Is Tuesday or Thursday better?",
+  "cold_emails": [
+   "Subject: Evening cleaning for [Practice] - fixed monthly price, photo-verified\n\nHi [Name],\nI run [Company], a Champaign-based cleaning service for small clinics and offices. We clean after hours, follow a written room-by-room checklist, and send you a photo log every week. If anything is missed, we fix it within 24 hours. We are insured and bonded; certificate on request. Month-to-month, 30-day cancel.\nCould I do a 15-minute walkthrough this week and send you a fixed monthly quote within 24 hours?\n[Name], [phone]\n[Company], [physical mailing address] - reply 'no thanks' and I won't email again.",
+   "Subject: Re: Evening cleaning for [Practice]\n\nHi [Name], following up in case this got buried. Most practices our size need 2-3 evening visits a week, which typically runs $450-$900 a month depending on square footage and restrooms. I attached the checklist we'd use for your rooms. Is a quick walkthrough Tuesday or Thursday after 5 possible?\n[Name] - reply 'no thanks' to opt out.",
+   "Subject: Last note - cleaning quote\n\nHi [Name], I'll close the loop here. If your cleaning ever becomes a headache (no-shows, missed rooms, turnover), I'm 10 minutes away and can usually start within a week. I'll leave my number: [phone].\n[Name], [Company], [address]. Reply 'no thanks' to opt out."
+  ],
+  "linkedin_message": "Hi [Name], I run a small Champaign cleaning service focused on clinics and professional offices: evening visits, written checklists, weekly photo logs. If you ever want a second quote for [Practice], I'd be glad to do a 15-minute walkthrough. No pressure either way.",
+  "voicemail": "Hi [Name], this is [Name] from [Company], a local evening cleaning service for small offices and clinics in Champaign-Urbana. I'd like to give you a fixed monthly quote after a 15-minute walkthrough. My number is [phone]. Again, [Name], [phone]. Thanks.",
+  "discovery_questions": [
+   "Who cleans now, how often, and what do you pay per month?",
+   "What is the one thing that annoys you about the current cleaning?",
+   "Which rooms matter most (operatories, exam rooms, restrooms, waiting room, break room)?",
+   "Any sharps, regulated waste or lab areas we must NOT touch?",
+   "Hard floors vs carpet; when were floors last scrubbed or extracted?",
+   "Preferred days/times; alarm and key procedures?",
+   "Who signs off on a vendor change, and what notice does your current vendor require?",
+   "Do you supply paper goods/liners, or should we include them?",
+   "How do you want proof of service: weekly photo report, sign-off sheet, or both?",
+   "Do you have other locations or know other practice owners who might want a quote?"
+  ],
+  "objections": [
+   {
+    "objection": "You're a student - what if you disappear during exams?",
+    "response": "Fair question. Each site has a trained cleaner and a backup cleaner, and I inspect weekly. It's month-to-month with 30 days' notice, so if we slip, you can leave without penalty. Here's my COI and the checklist we'll follow."
+   },
+   {
+    "objection": "We already have someone.",
+    "response": "Great. Keep them if they're reliable. Many offices keep a second quote on file in case of no-shows. Can I do a 15-minute walkthrough so you have a backup price?"
+   },
+   {
+    "objection": "Too expensive / my cleaner charges $20 an hour.",
+    "response": "A solo cleaner at $20/h often has no insurance, bond, backup or payroll taxes. Our price includes a W-2 employee, workers' comp, liability insurance, a bond and inspections. We can also reduce the frequency to fit the budget."
+   },
+   {
+    "objection": "Are you insured?",
+    "response": "Yes. $1M/$2M general liability and a janitorial bond. I'll name your practice as certificate holder or additional insured. (Only say this once the policy is bound.)"
+   },
+   {
+    "objection": "HIPAA / patient privacy?",
+    "response": "Our cleaners sign a confidentiality agreement, never open charts, files or screens, and leave paper exactly where it is. We can sign your confidentiality or business-associate paperwork if your compliance officer requires it."
+   },
+   {
+    "objection": "Send me something.",
+    "response": "Will do. Can I put a 15-minute walkthrough on the calendar now, so the quote is accurate rather than a guess?"
+   }
+  ],
+  "proposal_outline": "1) Site summary (sq ft, rooms, restrooms, floors). 2) Scope by room and frequency (checklist attached). 3) Exclusions (sharps/regulated waste, high windows, floor strip/wax unless quoted). 4) Schedule and access/key procedures. 5) Quality assurance (weekly inspection, photo log, 24-hour make-good). 6) Staffing (W-2 employees, background-checked, trained in OSHA BBP boundaries). 7) Insurance and bond (COI attached). 8) Price: fixed monthly fee, initial deep clean, optional add-ons (glass, carpet, pressure wash). 9) Terms: billed monthly in advance by ACH/card, 30-day cancellation, annual price review. 10) Signature block.",
+  "suppliers_or_partners": [
+   {
+    "name": "CDC Paper & Janitor Supply (Champaign)",
+    "role": "Local janitorial chemicals/paper/equipment supplier",
+    "source_id": "F09-S035"
+   },
+   {
+    "name": "Insureon (or a local independent agent, e.g., agencies in prospects.csv)",
+    "role": "GL, janitorial bond, workers' comp",
+    "source_id": "F09-S012"
+   },
+   {
+    "name": "Local multi-client cleaning firms (e.g., Precision Maintenance for windows; carpet/floor specialists such as Steam Tech or Ability Steam Cleaning listed on YP)",
+    "role": "Overflow/specialty subcontractors (genuine independent businesses only)",
+    "source_id": "F09-S023"
+   },
+   {
+    "name": "Out-of-state federal primes holding Champaign sites (e.g., Reliance Contractors)",
+    "role": "Potential subcontract customer",
+    "source_id": "F09-S016"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Google Sheets/Forms (CRM, estimator, inspection checklist)",
+    "price": "$0 (E)",
+    "purpose": "Pipeline, quotes, QA"
+   },
+   {
+    "tool": "Payroll provider (e.g., Gusto/ADP - price not verified)",
+    "price": "~$50-80/month (E)",
+    "purpose": "W-2 payroll, IDES and tax filings"
+   },
+   {
+    "tool": "Invoicing with ACH autopay (QuickBooks/Square/Stripe - fees not verified)",
+    "price": "transaction fees (E)",
+    "purpose": "Collections"
+   },
+   {
+    "tool": "Phone photo log (shared album or free checklist app)",
+    "price": "$0 (E)",
+    "purpose": "Proof of service"
+   },
+   {
+    "tool": "Scheduling (Google Calendar; later janitorial software, price not verified)",
+    "price": "$0 (E)",
+    "purpose": "Shifts and backup coverage"
+   }
+  ],
+  "student_weekly_schedule": "Mon 4-6pm: 30 calls + follow-up emails. Tue 3-6pm: walk-ins/appointment visits on one corridor (e.g., S Neil St) + 1 walkthrough. Wed 6-7pm: site inspections (2-3 sites). Thu 3-6pm: calls + walkthroughs + proposals. Fri 1 h: payroll, invoicing, CRM update. Sat 2 h: hiring/training or covering one shift. Total ~15 h. Until the first cleaner is hired, he cleans account #1 himself (~4.5 h/week), which displaces selling time. During exam weeks, outreach pauses but inspections and backup coverage continue.",
+  "weekly_metrics": [
+   {
+    "metric": "Touches (calls + visits + emails)",
+    "target": "60"
+   },
+   {
+    "metric": "Decision-maker conversations",
+    "target": "15"
+   },
+   {
+    "metric": "Walkthroughs completed",
+    "target": "1.5-2"
+   },
+   {
+    "metric": "Proposals sent within 24 h",
+    "target": "100% of walkthroughs"
+   },
+   {
+    "metric": "Signed agreements (rolling 4 weeks)",
+    "target": ">=2"
+   },
+   {
+    "metric": "Actual vs quoted labour hours",
+    "target": "within +/-15%"
+   },
+   {
+    "metric": "Missed visits / complaints per account-month",
+    "target": "0 / <=0.25"
+   },
+   {
+    "metric": "Realised gross margin (W-2)",
+    "target": ">=38%"
+   },
+   {
+    "metric": "AR days",
+    "target": "<30"
+   }
+  ],
+  "first_10_actions": [
+   "Read the Champaign commercial-solicitor rules; ask the City Clerk whether B2B walk-ins need the licence; check Urbana's equivalent.",
+   "Build the estimator and room-by-room checklist (dental/vet/office variants), with sharps/regulated-waste exclusions.",
+   "Load the 37 prospects in prospects.csv into a CRM and add 60 more from the same categories.",
+   "Get GL + bond + WC quotes; bind GL/bond only when the first walkthrough is booked.",
+   "Write the one-page offer and the three emails (CAN-SPAM opt-out line and physical address).",
+   "Make 40 calls and 20 appointment requests in week 1.",
+   "Line up 3 potential part-time W-2 cleaners and a payroll provider; prepare the IDES REG-UI-1 information.",
+   "Do the first 2 walkthroughs and send proposals within 24 h.",
+   "Clean account #1 personally and log real hours versus estimate.",
+   "At day 30, compare against thresholds (2 signed, >=$35/labour-hour accepted) and decide whether to push, pivot to the T06-003 storefront route, or stop."
+  ]
+ }
 }

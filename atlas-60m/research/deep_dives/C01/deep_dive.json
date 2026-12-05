@@ -1,0 +1,889 @@
+{
+ "id": "C01",
+ "name": "Benchmark C01: equipment-finance dealer-referral brokerage (T02-001) vs general commercial-loan brokerage (T01-001) vs factoring brokerage with residuals (T01-005)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "The blind ranks (41, 61 and 36 of 76) are fair. If anything they are slightly generous to factoring residuals and fair to equipment. Primary sources confirm the teams' legal and market facts: the Illinois 15-80(a)(5) contingent-fee exemption, 'up to 15 points' commissions, ELFA approval and loss rates, and that funders gate brokers. But four decision-critical numbers move against the teams. (1) The factoring residual per client is about $54/month gross, or $27 at a 50/50 split, implied by Factor Finders' 2025 payouts. T01 assumed $150. (2) The broker channel is the first thing lenders cut in a downturn. Marlin's financed volume fell 65% in 2009, its broker share was cut from ~26% to 2%, and equipment originations fell 52% in 2020. (3) Deal flow per dealer, now anchored on A-grade data, is ~0.16–0.21 funded deals per dealer-month even for an established direct lender with 9,700 dealers. A new broker who is a dealer's second or third option should expect 0.05–0.10. (4) At the founder's real 0.3–0.45 FTE while premed, base year-3 owner SDE for the best option (equipment) is ~$20k, before charging his time. That is versus T02's $55k, T01-001's $60k and T01-005's $40k. Equipment is the best of the three, but it is not superior to a recurring B2B service on owner income, durability or exit value. Its only structural edge is a long-dated route to balance-sheet lending.",
+ "business_model": "Form an Illinois LLC. Sign broker agreements with 3–6 equipment funders that accept first-time brokers: C.H. Brown, Ameris/Balboa, TimePayment, Maxim, North Mill and Quality. Onboarding is an agreement plus W-9, ID and voided check. Then visit independent and used-equipment dealers, trailer and truck dealers and equipment auctioneers within ~150 miles of Champaign. Ask each for the buyers their OEM captive or bank declined or will not touch: start-ups, B–D credit, private-party and auction purchases, and older units. For each buyer, collect a one-page credit application plus 3 months of bank statements. Pre-screen against the funder's published box (e.g. C.H. Brown: 625+ score, no MCA on statements) and submit to ONE funder. Relay the approval, then chase docs, insurance and title until funding. The funder pays points (typically 3–6 on a $30–60k ticket, about $1.2–3k) against a commission invoice. Never charge the borrower an upfront fee, which keeps the 815 ILCS 175/15-80(a)(5) exemption. Serve only IL/IN/IA/WI businesses. Never broker MCA. Never take California or New York deals.",
+ "icps": [
+  {
+   "name": "Independent used construction/vocational equipment and trailer dealers",
+   "firmographics": "1–20 employees; NAICS 423810/423830/423110/441228. CBP 2023: IL has 196 construction-machinery and 201 motor-vehicle/truck wholesaler establishments; the 14-county ring around Champaign has ~100–160 relevant establishments, including OEM dealers. No captive finance arm; tickets $15–150k.",
+   "pain": "They lose sales when a buyer cannot get a fast payment quote, especially start-ups, B–D credit and older units. Banks are slow; captives only finance their own new or certified units.",
+   "budget_evidence": "Dealer pays nothing; funders pay up to 15 points (Ameris, TimePayment, Maxim). Marlin built a 9,700-dealer network on this need.",
+   "source_ids": [
+    "C01-S030",
+    "C01-S003",
+    "C01-S004",
+    "C01-S005",
+    "C01-S019"
+   ]
+  },
+  {
+   "name": "Shortline/ag dealers and equipment auctioneers in central IL and western IN",
+   "firmographics": "CBP 2023 NAICS 423820: IL 308, IN 232, IA 406, WI 269 establishments; 51 in the 14-county ring. Auctioneers such as Sullivan run IL/IN farm sales.",
+   "pain": "Auction and private-party buyers need financing within days. Farm Credit and captives are slow or decline, especially for start-up farmers.",
+   "budget_evidence": "Agriculture is 19.5% of equipment-finance volume and 73% of ag acquisitions are financed (ELFA via T02).",
+   "source_ids": [
+    "C01-S030",
+    "C01-S002",
+    "C01-S036"
+   ]
+  },
+  {
+   "name": "(Secondary, T01-005 add-on) new-authority trucking carriers and small staffing firms",
+   "firmographics": "CBP 2023: IL has 6,973 TL long-distance and 4,635 local general-freight establishments and 1,511 temp-help establishments. Champaign County has 74 trucking and 14 temp-help establishments.",
+   "pain": "30–60-day receivables against weekly payroll and fuel; banks decline.",
+   "budget_evidence": "Triumph bought $11.7B of invoices in 2025 (average transportation invoice $1,717). The broker share is small: Factor Finders implies ~$54/month gross per active deal.",
+   "source_ids": [
+    "C01-S030",
+    "C01-S024",
+    "C01-S022"
+   ]
+  }
+ ],
+ "offer": "To dealers: 'Send me the buyers your captive or bank turned down. Most get a decision the same day or next business day from a broker-only funder. It costs you and your buyer nothing upfront, and I will never approach your customers for anything else.' To borrowers: one application, one funder chosen to fit their credit. They see the funder's terms before signing. No fee unless funded, and paid by the funder.",
+ "pricing": {
+  "our_price": "Paid by the funder: base 4 points on a ~$45–50k ticket (~$2,000 per funded deal); range 3–6 points. No borrower fee.",
+  "rationale": "Funders publish only maxima (11–15 points). B–D credit buyers already pay high rates, and every point the broker adds raises their payment. Pricing at ~4 points keeps the deal competitive against captives and Clicklease-type point-of-sale offers. This is an estimate (E): no funder publishes typical payouts (U).",
+  "competitor_prices": [
+   {
+    "competitor": "Ameris Bank Equipment Finance (broker programme)",
+    "price": "Up to 15-point broker commissions",
+    "source_id": "C01-S003",
+    "grade": "C"
+   },
+   {
+    "competitor": "TimePayment (broker programme)",
+    "price": "Name-your-own commission up to 15% of sale amount",
+    "source_id": "C01-S004",
+    "grade": "C"
+   },
+   {
+    "competitor": "Maxim Commercial Capital",
+    "price": "Fees up to 15%",
+    "source_id": "C01-S005",
+    "grade": "C"
+   },
+   {
+    "competitor": "North Mill Equipment Finance",
+    "price": "Commissions up to 11 points (2025 Monitor profile via T02)",
+    "source_id": "C01-S036",
+    "grade": "C"
+   },
+   {
+    "competitor": "OnDeck ISO channel (general commercial, for comparison)",
+    "price": "Average 7.5% of principal to brokers, 2.5% to strategic partners (2013)",
+    "source_id": "C01-S027",
+    "grade": "A"
+   },
+   {
+    "competitor": "Factor Finders (factoring brokerage, comparison)",
+    "price": "~$653 per active deal-year of total broker commission (~$54/month); $327 to referral partner at 50/50 (E: derived)",
+    "source_id": "C01-S022",
+    "grade": "C"
+   },
+   {
+    "competitor": "Clicklease (point-of-sale alternative competing for dealer)",
+    "price": "Up to $30k, instant decision, doc fee $79–499 (via T02)",
+    "source_id": "C01-S036",
+    "grade": "C"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "US",
+    "metric": "Equipment finance new business volume 2026 forecast (ELFA CFI)",
+    "value": "$141.3B",
+    "source_id": "C01-S001",
+    "grade": "B"
+   },
+   {
+    "geo": "US",
+    "metric": "ELFA small-ticket approval rate / charge-offs (Oct 2026)",
+    "value": "80.5% / 0.70%",
+    "source_id": "C01-S001",
+    "grade": "B"
+   },
+   {
+    "geo": "US",
+    "metric": "2024 equipment-finance industry ROA / ROE (SEFA)",
+    "value": "1.1% / 7.9%",
+    "source_id": "C01-S002",
+    "grade": "B"
+   },
+   {
+    "geo": "IL / IN / IA / WI",
+    "metric": "Establishments, construction & mining machinery wholesalers (NAICS 423810), 2023",
+    "value": "196 / 101 / 90 / 112",
+    "source_id": "C01-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "IL / IN / IA / WI",
+    "metric": "Establishments, farm & garden machinery wholesalers (NAICS 423820), 2023",
+    "value": "308 / 232 / 406 / 269",
+    "source_id": "C01-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "IL / IN / IA / WI",
+    "metric": "Establishments, motor vehicle (incl. truck) wholesalers (423110), 2023",
+    "value": "201 / 160 / 78 / 149",
+    "source_id": "C01-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "14 counties around Champaign (Champaign, Vermilion, McLean, Macon, Piatt, Douglas, Ford, Coles, Sangamon, Peoria, Kankakee, DeWitt, Edgar, Iroquois)",
+    "metric": "Establishments 423810 / 423820 / 423110 / 441228 / 423830",
+    "value": "14 / 51 / 24 / 16 / 59",
+    "source_id": "C01-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County",
+    "metric": "All employer establishments / truck transportation (484) / temp help (561320)",
+    "value": "4,237 / 74 / 14",
+    "source_id": "C01-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "General freight trucking TL long-distance (484121) / local (484110) establishments",
+    "value": "6,973 / 4,635",
+    "source_id": "C01-S030",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Factoring: Triumph invoices purchased 2025, average transportation invoice",
+    "value": "$11.699B; $1,717",
+    "source_id": "C01-S024",
+    "grade": "A"
+   }
+  ],
+  "notes": "The national market is huge, but the reachable pool for a part-time student is ~2,900 dealer establishments in four states (many of them OEM dealers with captives) and ~160 in a drivable ring. Applying Marlin's ~0.16–0.21 deals per dealer-month (an established lender's average, A) and discounting to 0.05–0.10 for a new second-look broker (E): 20 active dealers produce ~1–2 funded deals/month. Market size is not the constraint. Activation of dealers and founder hours are."
+ },
+ "competitors": [
+  {
+   "name": "OEM captives (John Deere Financial, CNH Industrial Capital, Cat Financial, Kubota Credit)",
+   "pricing": "Subsidised promotional rates (e.g. Bobcat '0% for 60 months', Vermeer '0% up to 48 months' on select products)",
+   "positioning": "Embedded at the franchise dealer and finance most new units",
+   "weakness": "Narrow box: own brand, prime credit; weak on start-ups, private-party, auction and older units",
+   "source_id": "C01-S045"
+  },
+  {
+   "name": "Clicklease",
+   "pricing": "Up to $30k, instant, no hard pull; doc fee $79–499",
+   "positioning": "Point-of-sale app embedded at 7,000+ partners",
+   "weakness": "Micro-ticket only; collections-heavy (most open roles are collections per T02)",
+   "source_id": "C01-S035"
+  },
+  {
+   "name": "Marlin/HPS-type direct small-ticket lenders",
+   "pricing": "Not published",
+   "positioning": "Telephonic dealer-direct origination (98% direct in 2009)",
+   "weakness": "Cut broker channels in downturns, which is a risk to the broker as well as a competitor",
+   "source_id": "C01-S019"
+  },
+  {
+   "name": "Taycor Financial, LeaseQ",
+   "pricing": "Not published",
+   "positioning": "Dealer white-label portals; multi-funder instant quotes",
+   "weakness": "National and remote; no local field presence (T02)",
+   "source_id": "C01-S036"
+  },
+  {
+   "name": "Farm Credit / AgDirect, local community banks",
+   "pricing": "Bank rates",
+   "positioning": "Prime ag and commercial borrowers",
+   "weakness": "Slower, documentation-heavy, decline start-ups (E)",
+   "source_id": "C01-S036"
+  },
+  {
+   "name": "Established regional and national brokers (AACFB members)",
+   "pricing": "Points from funders",
+   "positioning": "Experienced, with many funder relationships",
+   "weakness": "Rarely do in-person dealer visits in rural central IL (E, unverified)",
+   "source_id": "C01-S033"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "In-person visits to independent used construction/truck/trailer dealers (IL/IN), weekday afternoons",
+    "why": "Dealers trust faces; the ask is concrete ('one stalled deal')",
+    "cost_per_month": 150,
+    "expected_conversion": "~25% of dealers met send >=1 application within 60 days; ~10% become recurring senders (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Phone calls to dealers from CBP/OEM-locator/auction lists (manual dialling, business lines)",
+    "why": "Cheap volume between visits; TCPA-safe if manual",
+    "cost_per_month": 0,
+    "expected_conversion": "40% connect, 20–30% of connects take a visit or send a deal (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Equipment auctioneers (e.g. Sullivan Auctioneers) - buyer financing for sale days",
+    "why": "Auction and private-party buyers are outside the captives' box and need speed",
+    "cost_per_month": 50,
+    "expected_conversion": "U - untested",
+    "grade": "U"
+   },
+   {
+    "channel": "Repeat and referral from funded borrowers (2–5-year equipment cycles)",
+    "why": "The only quasi-recurring source; Taycor reports >50% repeat (C via T02)",
+    "cost_per_month": 0,
+    "expected_conversion": "Year 2+ only",
+    "grade": "C/E"
+   },
+   {
+    "channel": "Farm/construction shows (attend, no booth)",
+    "why": "Meet many dealers in one day",
+    "cost_per_month": 40,
+    "expected_conversion": "Low; use for list-building",
+    "grade": "E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 15,
+   "reply_or_connect_rate": 0.4,
+   "meeting_rate": 0.3,
+   "close_rate": "Of dealers met, ~25% send >=1 app in 60 days (E). Of applications: ~65–75% approved (ELFA 77.5% is funders' all-channel rate; broker B–D deals lower) and ~55–65% of approvals fund. So ~0.4 funded deals per application (E).",
+   "cycle_days": "Dealer activation 30–90 days; deal 3–15 business days from application to funding",
+   "grade": "E",
+   "notes": "15 touches/week → ~6 connects → ~2 meetings/week → ~8 meetings/month → ~2 newly active dealers/month → at 0.05–0.1 deals per active dealer-month the book builds to ~1–2 funded deals/month after 6–9 months. All E, which is why the $1k test measures it."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Illinois Loan Brokers Act registration. Exempt if the fee is wholly contingent on funding and no upfront fee is taken. The broker carries the burden of proving the exemption, so keep written commission terms and never take an advance fee.",
+   "authority_or_statute": "815 ILCS 175/15-10, 15-5.15, 15-80(a)(5) and (d)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S012"
+  },
+  {
+   "requirement": "If he ever charged borrowers upfront, he would need to register as an Illinois loan broker ($300 application + $50 exam + $10 fee, per T01) and lose the exemption. Do not do this.",
+   "authority_or_statute": "14 Ill. Adm. Code 145 (via T01-S002, B)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 360,
+   "source_id": "C01-S037"
+  },
+  {
+   "requirement": "Business entity and EIN. Funder agreements require an entity; Ameris notes 'Corp only' (meaning unexplained).",
+   "authority_or_statute": "Illinois Secretary of State LLC Act (filing fee ~$150, not re-verified, E)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 150,
+   "source_id": "C01-S003"
+  },
+  {
+   "requirement": "Funder broker approval: agreement, W-9, voided check, ID (Ameris). Experienced-only funders (FinPac, YES, Stearns) want resumes, references and funding-source references.",
+   "authority_or_statute": "Private contracts",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 0,
+   "source_id": "C01-S008"
+  },
+  {
+   "requirement": "California: an unlicensed person may only make bare referrals on CFL loans (APR ≤36%). AB 2116 requires a broker licence for ≤$500k small-business financing, including leases and factoring, from 2028-07-01. Decline CA borrowers.",
+   "authority_or_statute": "Cal. Fin. Code 22602; AB 2116 (Ch. 823, Stats. 2026), Fin. Code 22655–22662",
+   "founder_can_do_at_19": "no",
+   "cost_usd": 0,
+   "source_id": "C01-S014"
+  },
+  {
+   "requirement": "New York CFDL: a broker presenting offers is a 'provider'. True leases are exempt, but EFAs are covered. Decline NY borrowers.",
+   "authority_or_statute": "NY Fin. Serv. Law 801–812; 23 NYCRR 600",
+   "founder_can_do_at_19": "no",
+   "cost_usd": 0,
+   "source_id": "C01-S039"
+  },
+  {
+   "requirement": "Missouri: broker registration plus a $10,000 surety bond for non-lease, non-PMSI commercial financing to MO businesses. Avoid MO, or limit to leases and purchase-money deals.",
+   "authority_or_statute": "RSMo 427.300",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 200,
+   "source_id": "C01-S034"
+  },
+  {
+   "requirement": "Utah: commercial loans and factoring covered (≤$1M); registration is a provider duty; brokers defined. Not a target state.",
+   "authority_or_statute": "Utah Code 7-27-101 et seq.",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S017"
+  },
+  {
+   "requirement": "Virginia, Texas, Connecticut: sales-based (revenue-share/MCA) financing only, with broker registration. Not triggered by fixed-payment equipment finance or factoring, as long as he never brokers MCA.",
+   "authority_or_statute": "Va. Code 6.2-2228 et seq.; Tex. Fin. Code ch. 398 (HB 700); Conn. Gen. Stat. 36a-861 et seq. (CT scope per vendor, C)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S018"
+  },
+  {
+   "requirement": "Florida, Georgia, Kansas: disclosure laws (≤$500k) and bans on broker advance fees. Florida excludes leases and purchase-money obligations.",
+   "authority_or_statute": "Fla. Stat. 559.961–.9615; O.C.G.A. 10-1-393.18; K.S.A. 75-783 et seq. (GA/KS per vendor, C)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S038"
+  },
+  {
+   "requirement": "Vermont: from 2027-07-01, anyone arranging sales-based financing or factoring needs a licence. Avoid VT.",
+   "authority_or_statute": "8 V.S.A. 2247 (Act 142 of 2026, per vendor)",
+   "founder_can_do_at_19": "no",
+   "cost_usd": 0,
+   "source_id": "C01-S016"
+  },
+  {
+   "requirement": "ECOA/Reg B: a regular referrer is a 'creditor' for the anti-discrimination and discouragement rules. Screen only on the funder's credit box, and never discourage applicants on prohibited bases.",
+   "authority_or_statute": "12 CFR 1002.2(l), 1002.4(a)-(b)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S044"
+  },
+  {
+   "requirement": "FTC Act s.5 (unfair/deceptive acts): no 'guaranteed approval' claims; quote payments only from actual funder rate sheets.",
+   "authority_or_statute": "15 U.S.C. 45 (FTC SMB-finance forum per T01)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S037"
+  },
+  {
+   "requirement": "TCPA/DNC and CAN-SPAM: manual dialling of dealer business lines; no autodialled or pre-recorded calls or texts to cell phones; CAN-SPAM footer on emails.",
+   "authority_or_statute": "47 U.S.C. 227; 15 U.S.C. 7701 et seq.",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "C01-S037"
+  },
+  {
+   "requirement": "E&O / professional liability insurance (optional; some funders may ask)",
+   "authority_or_statute": "Contractual",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1500,
+   "source_id": "C01-S037"
+  },
+  {
+   "requirement": "Balance-sheet commercial lending later. No Illinois commercial-lender licence was found (C), but a warehouse lender needs capital, loss history and audited statements.",
+   "authority_or_statute": "Harbor Compliance via T01-S037 (C)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": null,
+   "source_id": "C01-S037"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Dealer prospecting: list from CBP/OEM locators/auction calendars; call, then visit",
+    "who": "Founder",
+    "hours_per_unit": "~1.5 h per dealer visit incl. driving; ~0.2 h per call",
+    "tools": "Google Sheets/HubSpot free CRM"
+   },
+   {
+    "step": "Intake: one-page credit app, 3 months bank statements, equipment invoice/spec, driver's licence",
+    "who": "Founder",
+    "hours_per_unit": "1 h per application",
+    "tools": "Funder apps; e-sign (funder-provided)"
+   },
+   {
+    "step": "Pre-screen against funder boxes (score, time in business, MCA on statements, collateral) and choose ONE funder",
+    "who": "Founder",
+    "hours_per_unit": "0.5 h",
+    "tools": "Funder credit-box matrix (spreadsheet)"
+   },
+   {
+    "step": "Submit, answer underwriter questions, attend interview for start-ups or deals over $100k (C.H. Brown)",
+    "who": "Founder",
+    "hours_per_unit": "1 h",
+    "tools": "Email/phone"
+   },
+   {
+    "step": "Present approval and payment to borrower via dealer; collect docs: insurance binder naming loss payee, title reassignment, invoice, verification call",
+    "who": "Founder",
+    "hours_per_unit": "2–3 h",
+    "tools": "Funder doc checklist"
+   },
+   {
+    "step": "Funding; send broker commission invoice; log deal performance for future loss data",
+    "who": "Founder",
+    "hours_per_unit": "0.5 h",
+    "tools": "QuickBooks Simple Start or Wave"
+   },
+   {
+    "step": "Dead deals (declines, walk-aways): ~1.5 applications per funded deal",
+    "who": "Founder",
+    "hours_per_unit": "~2 h per funded deal",
+    "tools": "-"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "HubSpot CRM (free tier)",
+    "price": "$0",
+    "purpose": "Dealer pipeline"
+   },
+   {
+    "tool": "Google Voice",
+    "price": "$0",
+    "purpose": "Business line"
+   },
+   {
+    "tool": "Google Workspace",
+    "price": "~$7–14/user-month (E, not re-verified)",
+    "purpose": "Domain email"
+   },
+   {
+    "tool": "Wave or spreadsheet bookkeeping",
+    "price": "$0",
+    "purpose": "Commission tracking"
+   },
+   {
+    "tool": "AACFB broker membership",
+    "price": "$369/yr + $30 background check (T02)",
+    "purpose": "Funder directory, credibility; buy only after 2 funder approvals"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$2,000 commission per funded deal (base; range $1,200–3,000; E)",
+  "variable_cost_per_unit": "~$160 (8%: credit/UCC help, mileage, chargeback reserve) + ~$200 dealer-acquisition cost per funded deal",
+  "gross_margin_pct": "~92% before founder labour; ~82% after CAC",
+  "cac": "~$300–600 per ACTIVE dealer (mileage + time-cost excluded) (E)",
+  "ltv": "Per active dealer: 0.05–0.10 deals/month × 24 months × ~$1,640 = ~$2,000–3,900 (E). Per funded deal: ~$1,640 contribution, one-off.",
+  "payback_months": "~2–6 months after a dealer is activated (E)",
+  "grade": "E",
+  "notes": "Founder hours: ~8–10 h per funded deal, including dead deals and prospecting share, so $2k/deal ≈ $200–250/h when it works. Volume is the constraint. Revenue needed for owner profit: $5k/month ≈ 3.3 deals; $10k ≈ 6.2 (solo processing ceiling); $25k ≈ 17 deals + processor + reps; $50k ≈ 35 deals + 6–10 productive reps (unproven). By comparison, a factoring residual client is worth ~$54/month gross (C, derived), and a general-commercial deal under a 50% sub-ISO split ~$1.5k (T01, E)."
+ },
+ "answers_28": {
+  "q01": "What is sold: arrangement of equipment loans/leases (EFAs, true leases) for small businesses buying from dealers. The founder sells the dealer a fast 'second-look' financing route and sells the funder a packaged, pre-screened application. Comparators: T01-001 sells placement of term loans, LOCs and SBA; T01-005 sells placement with a factor and earns a residual.",
+  "q02": "Who pays: the funder pays points at funding; the cost is usually built into the borrower's rate. Dealers and borrowers pay no fee. In T01-005, the factor shares its discount fees.",
+  "q03": "Why they pay: funders buy origination they cannot staff locally (North Mill works 'never directly with businesses', C01-S006). Dealers close more units when a payment is quoted fast.",
+  "q04": "Problem solved: buyers outside the captive or bank box (start-ups, B–D credit, used, private-party, auction) cannot get timely financing, and dealers lose the sale.",
+  "q05": "Purchase frequency: per transaction. A dealer relationship yields ~0.05–0.2 deals/month (Marlin ~0.16–0.21 as an established lender, A; new broker E). Borrowers repeat every 2–5 years.",
+  "q06": "Competitors: OEM captives (Deere, CNH, Cat, Kubota), Clicklease (7,000+ partners), Marlin-type dealer-direct lenders, Taycor, LeaseQ, Farm Credit/AgDirect, community banks, AACFB brokers. For T01-001: Lendio, National Business Capital and thousands of ISOs. For T01-005: Factor Finders, FactoringClub, and factors' own sales teams.",
+  "q07": "How winners acquire: dealer networks via field and telephonic reps (Marlin: 9,700 dealers; 74–98% direct); point-of-sale apps (Clicklease); white-label dealer portals (Taycor); repeat customers. General brokers use paid search, UCC/telemarketing lists and CPA/bank alliances. Factoring brokers use SEO and co-broker networks.",
+  "q08": "Market prices: up to 15 points (Ameris, TimePayment, Maxim, C); up to 11 (NMEF, C); typical payout unpublished (U). Base ~4 points on ~$45–50k = ~$2k (E). OnDeck ISOs averaged 7.5% of principal (A, 2013). Factoring: Factor Finders implies ~$54/month per active deal in total broker commission (C, derived).",
+  "q09": "Margins: ~92% gross on commission, ~82% after CAC (E). Net owner SDE in base year 3 is ~$20k on ~$32k revenue at 0.45 FTE. That is essentially a wage at ~$25–30/h.",
+  "q10": "Sales cycle: dealer activation 1–3 months; individual deal 3–15 business days from application to funding.",
+  "q11": "Licences: Illinois exempt if commission-only (A). Avoid CA, NY, MO (non-lease) and VT. FL/GA/KS ban advance fees. VA/TX/CT apply only to MCA-type deals. LLC + EIN. No age bar found anywhere; funder approval is the real gate.",
+  "q12": "Credibility: hard. A 19-year-old asking dealers to trust him with their customers has no track record; some funders want references (FinPac). Mitigate by using funders that welcome first-timers (C.H. Brown), showing a funder roster, and asking only for declined deals.",
+  "q13": "Initial capital: ~$400–900 (LLC $150, mileage ~$250, optional AACFB $399).",
+  "q14": "Capital to scale: brokerage needs ~$50–100k to fund reps and a processor, and at base rep productivity that capital subsidises. The balance-sheet path needs $0.5–5M+ of equity plus warehouse lines.",
+  "q15": "What $1k validates: funder approvals (3+), dealer activation (≥5 dealers sending applications) and funded deals with real commission cheques. That is real paid demand.",
+  "q16": "What invalidates: <3 funder approvals by day 45; 0 funded deals after 60 dealer contacts and 120 days; average commission <$1,200; >15 founder hours per funded deal.",
+  "q17": "Founder hours: ~8–10 h per funded deal plus ~5 h/week prospecting. At 15 h/week that is ~1–1.5 deals/month at steady state.",
+  "q18": "Can employees do it? Processing, yes (processor at ~$3.5–4.5k/month handles ~20 deals/month). Selling: commission reps are possible, but productivity is unmeasured. At 0.6× founder productivity a rep on a $3k draw loses money.",
+  "q19": "Recurring? No contractual recurrence; dealer flow is quasi-recurring. T01-005 is the only recurring one, but residuals are ~$27–54/client/month and carriers churn.",
+  "q20": "What stops replication: little. Dealer relationships are personal and portable, and funder agreements are non-exclusive. There is no licence moat in IL, and CA's 2028 licence is a moat only for licensed CA brokers.",
+  "q21": "Operational risks: fraud (fake vendors or equipment; Marlin lost $0.9M to one vendor partner in 2019), early-default chargebacks (terms unpublished), funder withdrawal (National Funding closed), dual submissions.",
+  "q22": "Likely bottleneck: dealer activation and founder hours during business hours (dealers work 7–5 on weekdays, which clashes with premed classes and labs).",
+  "q23": "What extra capital unlocks: little until rep productivity is proven. Later, own-book lending converts capital into spread, but only with loss history and credit infrastructure.",
+  "q24": "Recession: severe. BEA equipment investment fell 20.7% in 2009 and 10.3% in 2020 (A). Marlin's originations fell 65% in 2009 and 52% in 2020, and it cut broker-channel volume to 2% in 2009 (A). Funders tighten B–D boxes first, which is exactly the broker's segment.",
+  "q25": "Failure modes: months of dealer visits with no deals; funders ignore a new broker; drift into MCA because it closes fast; premed schedule conflict; one fraud event ends funder relationships.",
+  "q26": "Exit: a solo brokerage is hard to sell. Expect ~0.5–2× SDE because relationships leave with the owner; financial services $0–1M EBITDA trade at 1.7–3.2× non-recurring (C). Realistic exit is folding into a funder or another broker, or the founder becoming a lender.",
+  "q27": "Skills even if it fails: commercial credit reading (bank statements, bureaus, collateral), field B2B sales, negotiation, funder relationships. These transfer to lending, private credit, PE and to running any B2B sales operation.",
+  "q28": "Can it generate capital for a larger venture? Only modestly: ~$10–40k/yr while a student (base ~$20k). Its strategic value is as a data-gathering front end for a future lending business (Pathway C). It is not a capital engine."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Funder broker commissions (maximum)",
+   "team_value": "Up to 15 points (Ameris, TimePayment, Maxim); up to 11 (NMEF)",
+   "verified_value": "Up to 15 confirmed live for Ameris, TimePayment and Maxim on 2026-12-05. NMEF's 11 not re-fetched; NMEF page confirms broker-only model.",
+   "changed": false,
+   "source_id": "C01-S003",
+   "grade": "C"
+  },
+  {
+   "claim": "Typical commission per funded deal for a new broker",
+   "team_value": "~$2,000 (T02); ~$3,000 or $1,500 under split (T01-001)",
+   "verified_value": "Still unpublished by any funder (U). Keep $2,000 base (E). OnDeck ISO average 7.5% (A, 2013, short-term loans) is the only audited broker-rate datapoint.",
+   "changed": false,
+   "source_id": "C01-S027",
+   "grade": "E"
+  },
+  {
+   "claim": "Factoring residual per client (T01-005)",
+   "team_value": "~$150/client/month",
+   "verified_value": "~$54/month total broker commission per active deal; ~$27 to a 50/50 referral partner ($214,566.84 / 657 active deals, 2025)",
+   "changed": true,
+   "source_id": "C01-S022",
+   "grade": "C"
+  },
+  {
+   "claim": "Funded deals per dealer per month",
+   "team_value": "0.1–0.3 (prior Atlas); ~0.13 (Clicklease, T02)",
+   "verified_value": "Marlin 2008: 24,869 receivables / 9,700+ dealers ≈ 0.21 per dealer-month incl. brokers; ≈0.16 direct-only. That is an established lender's average. New second-look broker: 0.05–0.10 (E).",
+   "changed": true,
+   "source_id": "C01-S019",
+   "grade": "A"
+  },
+  {
+   "claim": "Recession behaviour of broker-sourced equipment volume",
+   "team_value": "Approvals fell to 61.8% in 2024; OnDeck -57% in 2020 (C)",
+   "verified_value": "Marlin financed volume $256.6M→$88.9M in 2009 (-65%), net charge-offs 5.42%, broker channel cut from ~26% to 2%; equipment originations -52% in 2020; BEA equipment investment -20.7% (2009), -10.3% (2020)",
+   "changed": true,
+   "source_id": "C01-S019",
+   "grade": "A"
+  },
+  {
+   "claim": "Year-3 owner income, equipment brokerage (T02-001)",
+   "team_value": "$5k / $55k / $150k",
+   "verified_value": "~-$6k / $20k / $180k SDE in this model; base assumes 0.45 FTE as a student and no hired reps",
+   "changed": true,
+   "source_id": "C01-S036",
+   "grade": "E"
+  },
+  {
+   "claim": "Year-3 owner income, general commercial brokerage (T01-001) and factoring (T01-005)",
+   "team_value": "$15k/$60k/$180k and $10k/$40k/$120k",
+   "verified_value": "T01-001 ~$0 / $15k / $90k (gated funders, 50% sub-ISO split, slow CPA channel); T01-005 ~$0 / $10k / $45k (at ~$54/client/month gross with direct factor agreements or ~$27 via a 50/50 co-broker, ~20–30 active clients by year 3 after carrier churn)",
+   "changed": true,
+   "source_id": "C01-S037",
+   "grade": "E"
+  },
+  {
+   "claim": "Illinois Loan Brokers Act exemption",
+   "team_value": "Contingent-fee exemption 15-80(a)(5) applies",
+   "verified_value": "Confirmed. Burden of proof on the claimant (15-80(d)); 'successful procurement' = binding commitment accepted by the borrower; any upfront non-third-party fee kills the exemption.",
+   "changed": false,
+   "source_id": "C01-S012",
+   "grade": "A"
+  },
+  {
+   "claim": "California AB 2116 broker licence date",
+   "team_value": "From 2028 (T02 C vendor); T01 had 2028-01-01 vs 2028-07-01 conflict",
+   "verified_value": "Licensing operative 2028-07-01; most substantive provisions 2028-01-01; covers loans, factoring, MCA and 'lease financing' ≤$500k",
+   "changed": true,
+   "source_id": "C01-S015",
+   "grade": "B"
+  },
+  {
+   "claim": "ELFA approval / delinquency (Oct 2026)",
+   "team_value": "77.5% / 80.5% small-ticket / 1.8%",
+   "verified_value": "Confirmed; plus charge-offs 0.45% overall, 0.70% small-ticket; release dated 2026-11-24",
+   "changed": false,
+   "source_id": "C01-S001",
+   "grade": "B"
+  },
+  {
+   "claim": "Industry lender returns 2024",
+   "team_value": "ROA 1.1%, ROE 7.9%, approval 61.8%",
+   "verified_value": "Confirmed (ROE was 11.1% in 2023)",
+   "changed": false,
+   "source_id": "C01-S002",
+   "grade": "B"
+  },
+  {
+   "claim": "New-broker access",
+   "team_value": "C.H. Brown welcomes first-timers; FinPac wants experience; National Funding closed",
+   "verified_value": "All three confirmed live 2026-12-05. Ascentium's '2 years in business' text not visible in fetched HTML (U).",
+   "changed": false,
+   "source_id": "C01-S007",
+   "grade": "C"
+  },
+  {
+   "claim": "Commission clawbacks",
+   "team_value": "Enova: no clawback on default; Credibly: full clawback on early payoff",
+   "verified_value": "Enova confirmed (A). Credibly's wording is ambiguous ('Full clawbacks of commissions are returned if associated deals are remitted in full'). Equipment funders' chargeback terms: U.",
+   "changed": true,
+   "source_id": "C01-S028",
+   "grade": "A"
+  },
+  {
+   "claim": "Factoring as a balance-sheet business",
+   "team_value": "'Most capital-predictable' (E)",
+   "verified_value": "Triumph factoring: yield on receivables 12.9–13.8%, charge-offs 0.18–0.97%, operating margin 19–31% (2023–25) at $1.1B scale",
+   "changed": true,
+   "source_id": "C01-S024",
+   "grade": "A"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "Illinois LLC filing (needed for funder agreements; Ameris states 'Corp only')",
+    "usd": 150,
+    "why": "Funders contract with entities; EIN is free"
+   },
+   {
+    "item": "Mileage and meals for ~30 dealer/auction visits within ~120 miles",
+    "usd": 300,
+    "why": "In-person activation is the core hypothesis"
+   },
+   {
+    "item": "Business cards and printed one-page funder/credit-box sheet",
+    "usd": 40,
+    "why": "Leave-behind for dealers"
+   },
+   {
+    "item": "AACFB broker membership (only after ≥2 funder approvals)",
+    "usd": 399,
+    "why": "Funder directory, credibility, ethics code; skip if approvals come without it"
+   },
+   {
+    "item": "Reserve (do not spend unless a funded deal needs e.g. a UCC search)",
+    "usd": 111,
+    "why": "Not spending is a valid outcome"
+   }
+  ],
+  "day1": [
+   "Read the C.H. Brown 2026 Broker Guide and the Ameris/TimePayment/Maxim/North Mill/Quality broker pages; build a credit-box matrix (score, TIB, ticket, collateral, MCA rule, start-up rule).",
+   "Write a one-page compliance memo: commission-only, no borrower fees (815 ILCS 175/15-80(a)(5)); IL/IN/IA/WI borrowers only; no CA/NY/VT; MO leases or PMSI only; no MCA.",
+   "List 60 target dealers, auctioneers and truck/trailer lots within ~120 miles, starting with prospects.csv plus OEM locators and auction calendars (independent used dealers first)."
+  ],
+  "week1": [
+   "File the IL LLC and get an EIN.",
+   "Submit broker applications to 5 funders that accept new brokers (C.H. Brown, Ameris, TimePayment, Maxim, Quality); BSB Leasing as fallback.",
+   "Call 20 dealers (manual dial, business lines) and book 5 visits for the following week's free afternoons.",
+   "Optional zero-cost add-on: register as a Factor Finders Refer & Earn partner only if a dealer customer mentions receivables problems (do not prospect carriers yet)."
+  ],
+  "month1": [
+   "≥3 funder approvals in hand.",
+   "30 dealer contacts, ≥12 in-person visits. Ask each for one stalled or declined deal.",
+   "≥3 complete applications submitted to ONE funder each.",
+   "Log every touch, application, decision and hour spent."
+  ],
+  "day90": [
+   "Target ≥8 applications, ≥3 approvals and ≥2 funded deals with commission received.",
+   "≥5 dealers have each sent ≥1 application.",
+   "Compute actual commission per deal, hours per funded deal, deals per active dealer-month and the approval-to-funding ratio. These are the four unknown model drivers.",
+   "Run the day-120 decision using the numeric rules below."
+  ],
+  "continue_if": "By day 120: ≥3 funded deals AND average commission ≥$1,500 AND ≥5 dealers each sent ≥1 application AND ≤12 founder hours per funded deal.",
+  "pivot_if": "1–2 funded deals, or average commission $1,200–1,500, or only 2–4 sending dealers. Pivot to an associate seat under an established broker (T02-014), or redirect the dealer-sales skill into a recurring B2B service offer to the same dealers.",
+  "kill_if": "<3 funder approvals by day 45; OR 0 funded deals after ≥60 dealer contacts and 120 days; OR average commission <$1,200; OR >15 founder hours per funded deal.",
+  "why_this_tests_real_demand": "The only success metric is commission cheques from funders on funded deals. That requires a dealer to hand over a real customer, a funder to approve real credit, and a borrower to sign. A website, LLC or funder approval alone counts for nothing. It also measures the three unknowns that decide the economics: points, deals per dealer and hours per deal."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "Twelve consecutive months with ≥3 funded deals/month (≥$6k/month commission) from ≥15 active dealers, with tracked early performance of every deal (0 fraud events, no funder terminations). Plus one hire or contractor who independently activates ≥5 dealers. Only then is a rep or processor budget an accelerant. Before own-book lending: 2+ years of deal-level loss data.",
+  "accelerate_vs_subsidise": "$10k accelerates (travel and dealer touches) once the funnel is measured. $50–100k for reps SUBSIDISES at base productivity: a rep producing 0.6× of 3 deals × $2k = $3.6k/month costs ~$3k draw + 40% commission and loses ~$10k/yr. $500k+ is NOT USEFUL YET; it becomes useful only as lending capital after loss history, and even then the industry earned only 7.9% ROE in 2024. The uncle's capital should not be what makes this viable."
+ },
+ "recession_behaviour": "Worse than the teams said. BEA private equipment investment fell 20.7% in 2009 and 10.3% in 2020 (A). Financed small-ticket volume fell much more: Marlin -65% in 2009 and -52% in 2020 (A). Marlin also 'discontinued substantially all origination activity from indirect origination channels' in 2009, which is the broker channel (A). Its net charge-offs rose to 5.42% (A). Funders tighten B–D credit first, and that is the second-look broker's whole segment. Expect broker volume to fall 50–80% for 12–24 months in a credit recession (E). Factoring demand rises in freight recessions, but carrier failures and fraud cut residual books. General commercial brokerage behaves like OnDeck in 2020 (originations -57%, per T01, C).",
+ "failure_modes": [
+  "Dealers listen but never send deals: the captive or bank covers the good buyers and the bad ones are unfundable.",
+  "Funders approve the broker but quietly deprioritise low-volume brokers, or close the programme (National Funding).",
+  "Fraud: fake vendor, inflated invoice or straw borrower. One event can end a funder relationship (Marlin's $0.9M vendor-fraud loss).",
+  "Drift into MCA or stacked working capital because it closes fastest: high regulatory and ethical risk (DISQUALIFY territory).",
+  "Premed schedule: dealers deal on weekdays 7–5; exam weeks kill pipeline momentum.",
+  "Commission compression as more states require disclosures and CA licensing (2028) spreads.",
+  "Recession: broker channel cut first; pipeline collapses for 12–24 months."
+ ],
+ "exit": {
+  "path": "Little sale value as a solo brokerage. Options: (a) fold dealer relationships into a funder or larger broker for ~0.5–1× annual commission (E); (b) use the origination data to become a lender (Pathway C), whose value is in the book, not the brokerage; (c) treat it as a skills and credit track record that does not need an exit.",
+  "comps": [
+   {
+    "deal_or_benchmark": "Financial services firms with $0–1M EBITDA (First Page Sage meta-analysis)",
+    "multiple": "1.7–3.2× EBITDA non-recurring; 2.1–3.8× recurring",
+    "source_id": "C01-S031",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Ascentium Capital acquired by Regions (2020): goodwill rose ~$345M (balance-sheet lender with tech origination, not a broker)",
+    "multiple": "n/a (goodwill $345M)",
+    "source_id": "C01-S036",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "Balboa Capital acquired by Ameris (Dec 2021): goodwill $84.6M + intangibles $68.9M",
+    "multiple": "n/a",
+    "source_id": "C01-S036",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "Solo brokerage book (team estimate)",
+    "multiple": "~1× annual commission",
+    "source_id": "C01-S036",
+    "grade": "E"
+   }
+  ]
+ },
+ "realistic_ceiling": "As a student, ~$15–40k/yr SDE. Full-time solo, ~$80–150k (6 deals/month processing ceiling, $2–2.5k each). With a processor and 3–6 productive reps, ~$250–500k EBITDA. That outcome is undocumented for a novice founder, and the teams found no verified example. Above ~$1M EBITDA only as a balance-sheet lender, where value is driven by capital and credit discipline rather than brokerage.",
+ "pathway_c": "Broker → originate-and-hold lessor. Years 1–3: broker and record every deal's performance. Years 3–5: hold a small slice of A/B deals with $0.5–1M of equity and a bank line, or sell participations (BHG-style, via T02). Years 5–10: independent lessor with a $20–100M book. Benchmarks: industry ROE 7.9% in 2024 (B). Small-ticket charge-offs 0.70% in good times (B) and 5.42% at Marlin in 2009 (A). Ascentium and Balboa exits ($150–345M of goodwill) were lenders with tech-enabled direct origination, not brokers. The factoring analogue (Triumph: 12.9–13.8% yield, 0.18–0.97% charge-offs, 19–31% operating margin, A) is the most capital-predictable use of the uncle's lending appetite. But it requires a credit and fraud-control operation the founder will not have for years.",
+ "wrong_if": [
+  "A real 120-day test produces ≥3 funded deals/month at ≥$2.5k each from a part-time student. Then the base income doubles and equipment beats the $20–40k band.",
+  "Funders' typical points for B–D used-equipment deals are actually 8–12, not 3–6 (unpublished; only a live rate sheet or first commission cheques can tell).",
+  "Rep productivity proves ≥0.85× the founder's, making rep hiring an accelerant.",
+  "The founder leaves premed and goes full-time by year 2 (then year-3 SDE of $80–150k is plausible).",
+  "Factoring residual percentages for a broker with direct factor agreements are well above Factor Finders' implied ~$54/month (then T01-005 rises)."
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, is this the owner or the sales manager? My name is [Name] with [LLC], an equipment-finance broker based in Champaign. Quick question: when a buyer gets turned down by [captive/bank], or it's a used unit or a start-up, what do you do with that deal? ... I work with broker-only funders that look at start-ups, B and C credit and private-party deals, with most decisions the same or next business day. It costs you and the buyer nothing upfront, and I never solicit your customers for anything else. Could I stop by Thursday afternoon and you hand me one deal that's stuck right now?",
+  "cold_emails": [
+   "Subject: The buyers your lender turned down\n\n[Owner name], I'm an equipment-finance broker in Champaign working with funders that only take deals through brokers (C.H. Brown, Ameris, TimePayment and others). If you have a buyer who was declined, is a start-up, or is buying used or private-party, send me the deal. I'll match it to one funder, usually with a decision the same or next business day. No cost to you or the buyer unless it funds. Can I stop by this week? [Name], [phone]. Reply 'no thanks' and I won't email again.",
+   "Subject: Re: stuck deals\n\nFollowing up. One funder I use finances owner-operators' first truck or machine with 3 months of bank statements and a 625+ score. If you have one of those sitting, I'll turn it around in a day. [Name]",
+   "Subject: Last note\n\nI'll stop here. If a deal stalls on financing this season, my number is [phone]. [Name]"
+  ],
+  "linkedin_message": "Hi [Name], I'm a Champaign-based equipment-finance broker focused on the deals captives and banks pass on (start-ups, used, B–C credit). Would a second-look option be useful for your store?",
+  "voicemail": "Hi, [Name] with [LLC] in Champaign. I help dealers fund the buyers their lender turns down: start-ups, used units, B and C credit. No cost unless it funds. [phone], again [phone].",
+  "discovery_questions": [
+   "What share of your buyers need financing, and who do you send them to now?",
+   "How many deals a month die on financing?",
+   "What kinds: start-up, credit, age of unit, private-party?",
+   "How fast does your current lender decide?",
+   "Would you want a second option for declines only?",
+   "Who on your team handles finance paperwork?"
+  ],
+  "objections": [
+   {
+    "objection": "We already have [captive/bank].",
+    "response": "Keep them for the good buyers. I only want the ones they decline or won't touch."
+   },
+   {
+    "objection": "You're young / new.",
+    "response": "Fair. The funders underwrite, not me. Give me one stuck deal and judge me on whether it funds."
+   },
+   {
+    "objection": "Will you poach my customers?",
+    "response": "No. My funders also don't solicit dealers' customers (C.H. Brown says so in writing). I'll put it in an email."
+   },
+   {
+    "objection": "Rates are too high for bad credit.",
+    "response": "I show the buyer the funder's actual payment before anything is signed; they decide."
+   }
+  ],
+  "proposal_outline": "One page: who I fund (start-ups, B–D, used, private-party); funder roster and credit boxes; process and timeline; no cost to dealer or buyer upfront; non-solicitation promise; contact.",
+  "suppliers_or_partners": [
+   {
+    "name": "C.H. Brown Co.",
+    "role": "Funder accepting first-time brokers",
+    "source_id": "C01-S007"
+   },
+   {
+    "name": "Ameris Bank Equipment Finance",
+    "role": "Funder, up to 15 points",
+    "source_id": "C01-S003"
+   },
+   {
+    "name": "TimePayment",
+    "role": "Micro/small-ticket funder",
+    "source_id": "C01-S004"
+   },
+   {
+    "name": "Maxim Commercial Capital",
+    "role": "B–D credit/truck funder",
+    "source_id": "C01-S005"
+   },
+   {
+    "name": "North Mill Equipment Finance",
+    "role": "Broker-only funder",
+    "source_id": "C01-S006"
+   },
+   {
+    "name": "Quality Equipment Finance",
+    "role": "Midwest funder",
+    "source_id": "C01-S010"
+   },
+   {
+    "name": "BSB Leasing",
+    "role": "Fallback syndicator for new brokers",
+    "source_id": "C01-S009"
+   },
+   {
+    "name": "Factor Finders",
+    "role": "Optional factoring referral outlet (50/50)",
+    "source_id": "C01-S023"
+   },
+   {
+    "name": "AACFB",
+    "role": "Broker association",
+    "source_id": "C01-S033"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "HubSpot CRM free",
+    "price": "$0",
+    "purpose": "Pipeline"
+   },
+   {
+    "tool": "Google Voice",
+    "price": "$0",
+    "purpose": "Phone"
+   },
+   {
+    "tool": "Google Sheets",
+    "price": "$0",
+    "purpose": "Credit-box matrix, deal log"
+   },
+   {
+    "tool": "Wave",
+    "price": "$0",
+    "purpose": "Bookkeeping"
+   }
+  ],
+  "student_weekly_schedule": "15 h/week in term: 2 weekday afternoons (6 h incl. driving) for 4–6 dealer visits; 3 h of calls in 30-minute windows between classes, during dealer hours; 4 h of deal processing and funder follow-up (evenings, by email); 1 h updating the CRM and metrics; 1 h on funder and credit-box learning. Exam weeks: process live deals only.",
+  "weekly_metrics": [
+   {
+    "metric": "Dealer touches (calls + visits)",
+    "target": "15"
+   },
+   {
+    "metric": "New dealer visits",
+    "target": "4"
+   },
+   {
+    "metric": "Applications submitted",
+    "target": "1–2 by month 2"
+   },
+   {
+    "metric": "Active sending dealers (cumulative)",
+    "target": "5 by day 90"
+   },
+   {
+    "metric": "Funded deals",
+    "target": "≥1/month from month 3"
+   },
+   {
+    "metric": "Hours per funded deal",
+    "target": "≤12"
+   }
+  ],
+  "first_10_actions": [
+   "Read the 6 funder broker pages and C.H. Brown guide; build the credit-box matrix.",
+   "Write the compliance memo (commission-only; IL/IN/IA/WI; no CA/NY/VT/MCA).",
+   "File the IL LLC; get an EIN; open a business checking account.",
+   "Apply to C.H. Brown, Ameris, TimePayment, Maxim and Quality.",
+   "Build a 60-dealer list (independent used dealers, trailer and truck lots, auctioneers).",
+   "Call 20 dealers; book 5 visits.",
+   "Visit; ask each for one stuck deal; leave the one-pager.",
+   "Submit the first complete application to ONE funder.",
+   "Log hours, decisions and commission for every deal.",
+   "Day-45 checkpoint: ≥3 funder approvals or kill."
+  ]
+ },
+ "head_to_head": {
+  "question": "How does the best of the three (equipment dealer-referral brokerage) compare with a generic recurring B2B service ($1–3k/month retainers, 85–95% annual retention)?",
+  "best_of_three": "T02-001 equipment dealer-referral brokerage. It narrowly beats T01-005 factoring (residual ~$27–54/client/month verified vs $150 assumed) and clearly beats T01-001 general commercial (gated funders, 50% splits, MCA drift).",
+  "assumptions": "Same founder effort (0.3–0.45 FTE while premed) for both. Recurring service base: 0.4 new clients/month after a 3-month lag, $2,000/month, 90% annual retention, 45% contribution after delivery staff, $500/month fixed. Pessimistic: 0.25 clients/month, $1,000, 85%, 40%. Optimistic: 0.7/month, $3,000, 95%, 55%. All E (generic service; no specific competitor verified).",
+  "owner_income_year3": {
+   "equipment_brokerage": "p ~-$6k / b ~$20k / o ~$180k SDE (model_spec; optimistic assumes full-time from year 2)",
+   "recurring_b2b_service": "p ~$21k / b ~$99k / o ~$353k SDE (E). Base: ~11.5 clients at end of year 3, ~$235k revenue in year 3.",
+   "why": "Brokerage revenue resets to zero every month (churn = 100%). Retainer revenue compounds: at 90% retention a client bought in month 4 is still ~75% likely to pay in month 36. One base retainer client is worth ~$44k of contribution over a capped 5 years (2,000 × 12 × 0.45 × 4.1), about the same as ~26 funded equipment deals at ~$1,700 contribution."
+  },
+  "durability": {
+   "equipment_brokerage": "Volume -52% to -65% in the last two recessions at a dealer-focused lender, and the broker channel was cut from ~26% to 2% in 2009 (A, C01-S019/S020). No contractual revenue.",
+   "recurring_b2b_service": "Revenue is contracted month to month. A recession typically adds churn and price pressure rather than wiping out volume. Plausibly retention drops 5–15 points, e.g. 90%→78% (E, unverified; depends on whether the service is cost-saving or discretionary).",
+   "winner": "Recurring service (E, with A-grade evidence on the brokerage side)"
+  },
+  "capital_usefulness": {
+   "equipment_brokerage": "Weak now. Reps subsidise at base productivity. Strong only much later as lending capital: industry ROE 7.9% (2024, B); factoring at scale 13–15% yield on funds (Triumph, A). This is the one dimension where the finance path is structurally better: capital IS the product, so very large sums can be deployed. But returns are spread-plus-losses, not a business multiple.",
+   "recurring_b2b_service": "Moderate-to-good once CAC and retention are measured. A $3–6k CAC on a $2k/month, 45%-margin client pays back in ~3–7 months (E). Capital can also buy competitors at ~2–4× SDE (C). Deployable capital is limited to $0.1–5M before acquisitions.",
+   "winner": "Service for $10k–$1M; lending for $5M+, conditional on years of loss data"
+  },
+  "exit_value": {
+   "equipment_brokerage": "~0.5–2× SDE: at $20k base ≈ $10–40k (E). Relationships leave with the owner.",
+   "recurring_b2b_service": "~2.1–3.8× EBITDA recurring for $0–1M EBITDA services (C, C01-S031): at ~$99k base ≈ $200–375k at year 3, before any growth.",
+   "winner": "Recurring service, by ~10×"
+  },
+  "verdict": "Equipment financing is the best of these three financing middleman models for a 19-year-old in Champaign. Several funders explicitly welcome first-time brokers, Illinois requires no licence for commission-only brokers, and it costs <$1k to get paid evidence. It is NOT superior to middleman or service businesses with recurring revenue. On base assumptions a generic recurring B2B service earns ~5× more by year 3, is more recession-durable, and is worth ~10× more at exit. The brokerage's only structural advantage is a 5–10-year path to deploying large capital as a lender, which needs loss data and infrastructure the founder does not have. Run the brokerage only as a cheap 120-day test, or as a credit-education side line. Do not make it the core wealth engine unless the test beats the continue thresholds by ~2×."
+ },
+ "benchmark_rank_check": {
+  "blind_ranks": {
+   "T02-001": 41,
+   "T01-001": 61,
+   "T01-005": 36
+  },
+  "credible_y3_owner_income_blind": "$20–40k",
+  "c01_view": "Fair. Revised base year-3 SDE as a student: T02-001 ~$20k, T01-005 ~$10k, T01-001 ~$15k. All sit at or below the bottom of the $20–40k band. Our ordering is equipment ≥ general commercial ≈ factoring on income, factoring > equipment > general on recurrence and the lending path, general last on feasibility (funder gating, MCA drift). The 36-vs-41 order of factoring and equipment is within noise; 61 for general commercial is fair."
+ }
+}
