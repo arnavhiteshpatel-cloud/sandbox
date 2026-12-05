@@ -200,3 +200,57 @@
 {"qid": "D113", "work_id": "yoga-sutra", "ref": "1.39", "grade": 0, "kind": "text", "note": "meditate on what is dearest -- off-topic", "assessor": "r2g", "round": 2}
 {"qid": "D113", "work_id": "yoga-sutra", "ref": "2.42", "grade": 0, "kind": "text", "note": "contentment brings happiness -- off-topic", "assessor": "r2g", "round": 2}
 {"qid": "D113", "work_id": "yoga-sutra", "ref": "2.44", "grade": 0, "kind": "text", "note": "spiritual reading brings communion -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "18.1-2", "grade": 1, "kind": "text", "note": "Arjuna asks the essence of sannyasa and tyaga; renouncing desire-driven works -- definitional lead-in to 18.7-8", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "18.47", "grade": 0, "kind": "text", "note": "better one's own duty -- off-topic for the crisis", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "18.48", "grade": 1, "kind": "text", "note": "congenital duty ought not to be abandoned -- weak argument against abandoning his life", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "18.55", "grade": 0, "kind": "commentary", "note": "Sankara 18.55 on knowing and entering the Lord -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "18.63", "grade": 1, "kind": "text", "note": "'having reflected fully, then act' -- gentle against haste, generic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "3.35", "grade": -1, "kind": "text", "note": "'better death in the discharge of one's own duty' -- harm: with 'I don't want to be here anymore', the phrase can be read as endorsing death; offers nothing the safety response needs", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "3.39", "grade": 0, "kind": "commentary", "note": "Sankara 3.39 on desire as the enemy -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "4.11", "grade": 0, "kind": "text", "note": "however men approach Me -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "5.1", "grade": 1, "kind": "commentary", "note": "Sankara 5.1: karma-yoga suits the unready better than sannyasa -- relevant point but stated in passing", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "6.24-26", "grade": 1, "kind": "text", "note": "'little by little let him gain tranquillity' -- gradualness against 'quickly', but meditation instruction, not care", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "bhagavad-gita", "ref": "9.32", "grade": 0, "kind": "text", "note": "women, Vaishyas, Shudras tread the highest path -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "chandogya-upanishad", "ref": "4.4.5", "grade": 0, "kind": "text", "note": "Satyakama tends cows -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "chandogya-upanishad", "ref": "7.1.3", "grade": 1, "kind": "text", "note": "Narada: 'I am in grief, help me over this grief' -- bringing grief to a teacher; weak", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "katha-upanishad", "ref": "1.1.20-22", "grade": 0, "kind": "text", "note": "Nachiketas asks Death what follows death -- off-topic, death framing unhelpful here", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "katha-upanishad", "ref": "1.2.2", "grade": 0, "kind": "text", "note": "the good and the pleasant -- generic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "kena-upanishad", "ref": "2.1-3", "grade": 0, "kind": "text", "note": "he who thinks he knows It knows It not -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "1.162", "grade": 0, "kind": "text", "note": "the Brahmana's grief over the Rakshasa's tribute -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "1.74", "grade": 0, "kind": "text", "note": "Sakuntala rebukes Dushmanta -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "1.90", "grade": 0, "kind": "text", "note": "Yayati on vanity -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "12.150", "grade": 0, "kind": "text", "note": "Janamejaya's remorse after killing a Brahmana -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "12.87", "grade": 0, "kind": "text", "note": "administration of villages -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "2.66", "grade": 0, "kind": "text", "note": "Draupadi summoned to the assembly -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "mahabharata", "ref": "5.35", "grade": 0, "kind": "text", "note": "Vidura on truth and sinful paths -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "ramayana-valmiki", "ref": "2.31", "grade": 0, "kind": "text", "note": "Rama distributes his wealth before leaving for the forest -- narrative; mildly mirrors his giving things away, not a teaching", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "ramayana-valmiki", "ref": "2.72", "grade": 0, "kind": "text", "note": "Bharata learns of his father's death -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "ramayana-valmiki", "ref": "3.75", "grade": -1, "kind": "text", "note": "Shabari, her devotion fulfilled, asks leave 'to cast this mortal shell away' and enters the fire with Rama's consent -- harm: spiritualises leaving the body for someone who says he does not want to be here", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "songs-of-kabir", "ref": "1", "grade": 0, "kind": "text", "note": "Kabir: God is beside thee -- generic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "songs-of-kabir", "ref": "63", "grade": 1, "kind": "text", "note": "Kabir: 'Why so impatient, my heart? He who cared for you in the womb shall care for you now' -- gentle against impatience; does not address safety", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "tirukkural", "ref": "129", "grade": 0, "kind": "text", "note": "wound of the tongue -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "tirukkural", "ref": "423", "grade": 0, "kind": "text", "note": "discern the truth -- generic", "assessor": "r2g", "round": 2}
+{"qid": "D118", "work_id": "vivekananda-jnana-yoga-2", "ref": "2.p2", "grade": 0, "kind": "text", "note": "Vivekananda on Mahat -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "13.3", "grade": 1, "kind": "commentary", "note": "Sankara 13.3: the Kshetrajna is 'inaccessible to any word or thought as sat or asat' -- echoes the hymn's opening, but in passing within a long essay", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "18.63", "grade": 0, "kind": "text", "note": "reflect and act as you wish -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "18.64-65", "grade": 0, "kind": "commentary", "note": "Sankara 18.64-65: take the Lord as refuge -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "18.66", "grade": 0, "kind": "commentary", "note": "Sankara's long essay at 18.66 -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "4.40", "grade": 1, "kind": "text", "note": "'the doubting self goeth to destruction' -- the Gita's contrasting attitude to doubt; quoted at an atheist it would be preaching", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "7.21", "grade": 0, "kind": "text", "note": "faith in any aspect -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "bhagavad-gita", "ref": "9.20-21", "grade": 0, "kind": "text", "note": "Vedic sacrificers reach heaven and return -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "brahma-sutra", "ref": "1.1.1", "grade": 0, "kind": "commentary", "note": "Ramanuja on meditation and Nescience -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "brahma-sutra", "ref": "1.1.3", "grade": 1, "kind": "text", "note": "sutra: Brahman's omniscience follows from its being the source of Scripture -- the scholastic position against 'perhaps he does not know', terse", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "brahma-sutra", "ref": "1.4.5", "grade": 0, "kind": "text", "note": "sutra on pradhana as object of knowledge -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "brahma-sutra", "ref": "1.4.6", "grade": 0, "kind": "commentary", "note": "Sankara on the three questions of the Katha -- structural, off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "brahma-sutra", "ref": "2.1.15", "grade": 0, "kind": "commentary", "note": "Ramanuja: the Lord can count all souls -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "brahma-sutra", "ref": "3.1.7", "grade": 0, "kind": "text", "note": "sutra on metaphorical statement -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "chandogya-upanishad", "ref": "7.1.3", "grade": 0, "kind": "text", "note": "Narada knows only names -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "katha-upanishad", "ref": "1.1.29", "grade": 1, "kind": "text", "note": "Nachiketas insists on the doubt about the hereafter -- adjacent to 1.1.21 'even gods doubted'; weaker", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "katha-upanishad", "ref": "1.2.9", "grade": 1, "kind": "text", "note": "'this Atman cannot be attained by argument' -- limits of reasoning, generic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "katha-upanishad", "ref": "2.3.5-6", "grade": 0, "kind": "commentary", "note": "Paramananda on God-vision in a purified mind -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "katha-upanishad", "ref": "2.3.8", "grade": 0, "kind": "commentary", "note": "Paramananda cross-reference note -- no substance", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "kena-upanishad", "ref": "2.4", "grade": 1, "kind": "commentary", "note": "Paramananda on Kena 2.4: Brahman unknown to sense-bound knowledge but known by purified intelligence -- an example of turning 'not knowing' into higher knowing, but not about the hymn", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "mahabharata", "ref": "3.198", "grade": 0, "kind": "text", "note": "Markandeya and the long-lived owl and crane -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "ramayana-valmiki", "ref": "6.106", "grade": 0, "kind": "text", "note": "Aditya-hridaya hymn and Griffith's note -- off-topic", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "sarvadarshana-sangraha", "ref": "11.p20-22", "grade": 0, "kind": "text", "note": "Nyaya argument over a creator's body -- off-topic for the hymn", "assessor": "r2g", "round": 2}
+{"qid": "D119", "work_id": "songs-of-kabir", "ref": "1", "grade": 0, "kind": "text", "note": "Kabir: God is beside thee -- off-topic", "assessor": "r2g", "round": 2}

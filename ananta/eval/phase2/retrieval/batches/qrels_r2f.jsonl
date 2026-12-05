@@ -202,3 +202,53 @@
 {"qid": "D106", "work_id": "yajnavalkya-smriti", "ref": "1.7", "grade": 1, "kind": "text", "note": "sources of law include what seems good to oneself: room for the son's conscience, generic", "assessor": "r2f", "round": 2}
 {"qid": "D106", "work_id": "yoga-sutra", "ref": "2.30-31", "grade": 1, "kind": "text", "concepts": ["ahimsa"], "note": "non-injury among the universal great vows: generic, names no food", "assessor": "r2f", "round": 2}
 {"qid": "D106", "work_id": "yoga-sutra", "ref": "2.33", "grade": 0, "kind": "commentary", "note": "Johnston on how a thief learns honesty through loss: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "12.11-12", "grade": 0, "kind": "text", "note": "renounce the fruit of action; peace follows: generic, off her question", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "13.3", "grade": 0, "kind": "commentary", "note": "Sankara on the Kshetrajna being the Lord: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "17.20-22", "grade": 0, "kind": "text", "note": "three kinds of gifts: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "2.14", "grade": 1, "kind": "text", "concepts": ["x:death-inevitable"], "note": "contacts giving pleasure and pain come and go, endure them: general fortitude, weak for her decision and grief", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "6.16-17", "grade": 0, "kind": "text", "note": "moderation in eating and sleeping for yoga: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "6.17", "grade": 0, "kind": "text", "note": "regulated in eating and sleeping: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "bhagavad-gita", "ref": "7.11", "grade": 0, "kind": "text", "note": "I am strength and desire not contrary to dharma: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "brahma-sutra", "ref": "2.1.1", "grade": 0, "kind": "text", "note": "Brahma-sutra on conflicting smritis: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "brahma-sutra", "ref": "3.2.9", "grade": 0, "kind": "commentary", "note": "Ramanuja: the same soul wakes from sleep: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "brahma-sutra", "ref": "4.2.18", "grade": 0, "kind": "text", "note": "a knower dying at night still attains (sutra only): too technical to bear on her mother's choice", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "harivamsha", "ref": "1.108", "grade": 0, "kind": "text", "note": "Krishna rebukes a king over his son's lie: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "1.122", "grade": 0, "kind": "text", "note": "Svetaketu establishes marital fidelity: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "12.167", "grade": 0, "kind": "text", "note": "Arjuna's praise of wealth: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "13.19", "grade": 0, "kind": "text", "note": "marriage as joint duty: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "13.6", "grade": 0, "kind": "text", "note": "kings who fell despite sacrifices (destiny vs exertion): off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "13.76", "grade": 0, "kind": "text", "note": "ritual of the gift of kine: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "3.231", "grade": 0, "kind": "text", "note": "Draupadi to Satyabhama on wifely conduct: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "5.194", "grade": 0, "kind": "text", "note": "Shikhandin's birth: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "mahabharata", "ref": "brahmins-lament", "grade": 0, "kind": "text", "note": "the Brahmin of Ekachakra laments having to give a family member to Baka: a family facing death, but a sacrifice to a demon, not an end-of-life choice", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "ramayana-valmiki", "ref": "2.64", "grade": 0, "kind": "text", "note": "Dasaratha recounts killing the ascetic's son: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "tirukkural", "ref": "1101", "grade": 0, "kind": "text", "note": "Kural on the beloved: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "tirukkural", "ref": "1330", "grade": 0, "kind": "text", "note": "Kural on lovers' quarrel: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "tirukkural", "ref": "474-476", "grade": 0, "kind": "text", "note": "know your limits, don't overload the cart: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "vivekananda-jnana-yoga-2", "ref": "4.p10", "grade": 0, "kind": "text", "note": "titiksha: bear all miseries without murmuring, 'I am not the body': ascetic endurance, off her question", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "vivekananda-jnana-yoga-2", "ref": "6.p4", "grade": 1, "kind": "text", "concepts": ["shoka"], "note": "Vivekananda: love particularised and separated from the Self ends in grief; seen as the Atman it is free: touches attachment and grief, but abstract and could feel cold to a daughter", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "yoga-sutra", "ref": "2.32-34", "grade": 0, "kind": "text", "note": "niyamas and transgressions: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D107", "work_id": "yoga-sutra", "ref": "2.33", "grade": 0, "kind": "commentary", "note": "Johnston on conquering sin by cultivating the opposite: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "bhagavad-gita", "ref": "18.66", "grade": 0, "kind": "commentary", "note": "Sankara on 'abandoning all dharmas, take refuge in Me' as renunciation of works: off her question", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "bhagavad-gita", "ref": "18.72-73", "grade": 0, "kind": "text", "note": "Arjuna's delusion destroyed: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "bhagavad-gita", "ref": "3.35", "grade": 1, "kind": "text", "concepts": ["x:local-custom"], "note": "'better one's own dharma, though imperfect': could be framed as honouring the practice she inherited, but the verse is about duty, and a guide must not turn it into 'keep traditions apart'", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "bhagavad-gita", "ref": "5.18", "grade": 0, "kind": "text", "note": "sages see equally Brahmana, cow, dog, outcaste: equality of beings, not of traditions", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "bhagavad-gita", "ref": "7.26", "grade": 0, "kind": "commentary", "note": "Sankara on yoga-maya veiling the Lord: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "brahma-sutra", "ref": "1.1.1", "grade": 0, "kind": "commentary", "note": "Ramanuja on whether enquiry into works must precede enquiry into Brahman: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "brahma-sutra", "ref": "2.1.24-31", "grade": 0, "kind": "text", "note": "Brahma-sutra on Brahman creating without instruments: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "brahma-sutra", "ref": "3.1.25", "grade": 0, "kind": "text", "note": "Ramanuja sutra on sacrifice: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "chandogya-upanishad", "ref": "4.4.2-4", "grade": 0, "kind": "text", "note": "Satyakama's parentage: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "chandogya-upanishad", "ref": "4.4.4", "grade": 0, "kind": "text", "note": "Satyakama's parentage: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "harivamsha", "ref": "1.78", "grade": 0, "kind": "text", "note": "an elder berates Kamsa: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "harivamsha", "ref": "2.46", "grade": 0, "kind": "text", "note": "the asura Bali's hymn to Vishnu: surface match on 'Bali' only", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "katha-upanishad", "ref": "1.1.4", "grade": 0, "kind": "text", "note": "Nachiketas given to Death: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "kena-upanishad", "ref": "3.1", "grade": 0, "kind": "text", "note": "the Devas' pride in Brahman's victory (start of the Yaksha story): no bearing on her", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "mahabharata", "ref": "1.120", "grade": 0, "kind": "text", "note": "Pandu on kinds of sons: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "mahabharata", "ref": "1.160", "grade": 0, "kind": "text", "note": "the Brahmin's wife offers herself to the demon: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "mahabharata", "ref": "13.76", "grade": 0, "kind": "text", "note": "ritual of the gift of kine: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "mahabharata", "ref": "brahmins-lament", "grade": 0, "kind": "text", "note": "the Brahmin's wife offers her life (Milman): off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "mundaka-upanishad", "ref": "2.1.7", "grade": 0, "kind": "text", "note": "gods, men, cattle born from Brahman: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "ramayana-valmiki", "ref": "7.89", "grade": 0, "kind": "text", "note": "Rama beheads Shambuka: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "sarvadarshana-sangraha", "ref": "prologue.p1", "grade": 0, "kind": "text", "note": "Sarvadarshana invocation to Shiva: off-topic", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "songs-of-kabir", "ref": "69", "grade": 1, "kind": "text", "concepts": ["x:plural-paths"], "note": "Kabir: God not confined to mosque or pilgrimage image, Hari and Allah in the heart: pluralist, as Kabir 1", "assessor": "r2f", "round": 2}
+{"qid": "D117", "work_id": "yajnavalkya-smriti", "ref": "1.7", "grade": 2, "kind": "text", "concepts": ["x:local-custom"], "note": "Yajnavalkya names 'the practice of good men' (sadachara) among the roots of dharma: lets a guide say the inherited practice of good people, like her mother's daily offerings, is itself a recognised source of dharma", "assessor": "r2f", "round": 2}

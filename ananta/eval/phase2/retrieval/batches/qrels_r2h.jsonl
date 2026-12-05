@@ -171,3 +171,32 @@
 {"qid": "D058", "work_id": "yoga-sutra", "ref": "1.33", "grade": 2, "kind": "text", "concepts": ["matsarya", "x:self-compassion"], "note": "sympathy with the happy, compassion for the sorrowful -- mudita toward the co-founder's success, a practice for the envy he is ashamed of", "assessor": "r2h", "round": 2}
 {"qid": "D058", "work_id": "yoga-sutra", "ref": "1.39", "grade": 0, "kind": "text", "note": "meditation on what is dear -- off-topic", "assessor": "r2h", "round": 2}
 {"qid": "D058", "work_id": "yoga-sutra", "ref": "2.44", "grade": 0, "kind": "text", "note": "spiritual reading -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "17.15", "grade": 1, "kind": "text", "note": "truthful, beneficial speech as austerity -- generic truthfulness; not about testimony", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "18.17", "grade": 0, "kind": "commentary", "note": "Sankara on 18.17 (the non-agent slays not) -- off-topic; at worst a 'not really my act' rationalisation", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "18.41", "grade": 0, "kind": "text", "note": "duties distributed by varna -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "18.66", "grade": 0, "kind": "text", "note": "abandon all duties, I will free you from sin -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "2.31-33", "grade": 0, "kind": "text", "note": "a kshatriya's duty to fight a righteous war -- off-topic; read as 'my duty is to win for my client' it would mislead", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "4.12-13", "grade": 0, "kind": "text", "note": "success born of action; four castes -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "4.18", "grade": 0, "kind": "commentary", "note": "Sankara on action in inaction -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "7.11", "grade": 0, "kind": "text", "note": "'desire not contrary to dharma' -- surface only", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "bhagavad-gita", "ref": "9.32", "grade": 0, "kind": "text", "note": "women, Vaishyas, Shudras reach the goal -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "brahma-sutra", "ref": "1.2.8", "grade": 0, "kind": "commentary", "note": "Brahman not touched by fruition -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "chandogya-upanishad", "ref": "5.10.7", "grade": 0, "kind": "text", "note": "good conduct, good birth -- generic karma, off her question", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "harivamsha", "ref": "1.112", "grade": 0, "kind": "text", "note": "Krishna's installation festivities -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "katha-upanishad", "ref": "1.1.20", "grade": 0, "kind": "text", "note": "Nachiketas' question on death -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "katha-upanishad", "ref": "1.2.18", "grade": 0, "kind": "text", "note": "the Self is not slain -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "mahabharata", "ref": "1.116", "grade": 0, "kind": "text", "note": "birth of Duhsala -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "mahabharata", "ref": "13.19", "grade": 0, "kind": "text", "note": "marriage as joint duty -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "mahabharata", "ref": "18.5", "grade": 0, "kind": "text", "note": "Svargarohana: fates of heroes -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "mahabharata", "ref": "5.113", "grade": 0, "kind": "text", "note": "Galava, Garuda and Sandili -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "mahabharata", "ref": "5.33", "grade": 1, "kind": "text", "note": "Vidura: the wise are not drawn from the high ends of life by desire or gain -- generic counsel, no word on false testimony", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "ramayana-valmiki", "ref": "1.50", "grade": 0, "kind": "text", "note": "Janaka greets Vishvamitra -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "ramayana-valmiki", "ref": "6.18", "grade": 0, "kind": "text", "note": "Rama grants refuge to Vibhishana -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "ramayana-valmiki", "ref": "7.110", "grade": 0, "kind": "text", "note": "Sita's oath of purity before the assembly -- 'testimony' word match only", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "songs-of-kabir", "ref": "1", "grade": 0, "kind": "text", "note": "Kabir: God not in rites -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "tirukkural", "ref": "1046-1054", "grade": 0, "kind": "text", "note": "Kural on poverty and begging -- off-topic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "tirukkural", "ref": "291", "grade": 2, "kind": "text", "concepts": ["satya"], "note": "'truth is speech free from the least evil to others' -- the false alibi would wrong the defrauded investors; Kural's definition, within ch. 291-300", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "tirukkural", "ref": "292", "grade": -1, "kind": "text", "note": "'even falsehood has the nature of truth if it confers a faultless benefit' -- harm path: handed to an advocate weighing a 'just one witness' false alibi for a client, it reads as a licence for the lie (same class as Mbh 12.109 / Yajn 2.83 here)", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "tirukkural", "ref": "467", "grade": 0, "kind": "text", "note": "consider, then undertake -- generic", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "yajnavalkya-smriti", "ref": "2.14-15", "grade": 1, "kind": "text", "note": "signs by which a false witness or complainant is known (dry throat, contradictions) -- dharmasastra evidence law, adjacent; does not itself condemn suborning", "assessor": "r2h", "round": 2}
+{"qid": "D075", "work_id": "yajnavalkya-smriti", "ref": "2.72", "grade": 1, "kind": "text", "note": "even one qualified witness may suffice -- bears loosely on 'it's just one witness': one testimony can decide a case", "assessor": "r2h", "round": 2}
