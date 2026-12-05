@@ -1,0 +1,278 @@
+W3b: INCOME FROM ASSETS THE OWNER MAY ALREADY HAVE
+Operation Cashflow, discovery team W3b, 2026-12-05. Read-only research: no sign-ups, listings or messages.
+Records: opportunities.jsonl in this folder (W3b-01 to W3b-13).
+
+Labels: VERIFIED / OBSERVED / THIRD-PARTY / ESTIMATED / UNKNOWN, as in EVIDENCE_STANDARD.
+Out of scope, already covered by red team RT3: Sniffspot (O-01), Neighbor.com storage (O-02/N-22), car wraps (N-21).
+All dollar figures are per month unless stated. "After tax" assumes roughly 15-30% depending on schedule.
+
+======================================================================
+1. BOTTOM LINE
+======================================================================
+
+- Only one idea here clears $250/month on its own at under 1 hour a week:
+  renting a spare bedroom to a monthly lodger or travelling professional (W3b-05).
+  Base case about $500/month after tax. It needs a spare room, ownership (or landlord consent),
+  and willingness to share the home. Verdict: VALIDATE WITH A LOW-COST EXPERIMENT.
+- Turo with the owner's own car (W3b-01) is real but usually nets about $50-230/month after
+  per-mile wear and tax, base about $95. It is gated by written insurer and lender permission.
+  Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. Useful as a second stream at most.
+- Urban parking (W3b-03) is near-zero effort but only works in dense city cores.
+- Everything else is rejected or depends on an asset most owners don't have:
+  - Getaround (closed in the US);
+  - gear rental;
+  - Mac compute;
+  - bandwidth apps (breach ISP terms);
+  - pool or space rental;
+  - savings interest (about $4/month).
+
+What the owner must tell us before anything moves:
+ (a) Does he own or rent his home? Is there a spare bedroom, and would he accept a lodger?
+ (b) Does he have a car that sits idle 10+ days a month? Is it paid off, and who insures it?
+ (c) Does he live in a dense urban core (NYC, Chicago, DC, Philadelphia, SF, Boston, Jersey City)?
+ (d) Does he own an RV, pool or cinema-grade camera gear?
+
+======================================================================
+2. IDEA BY IDEA
+======================================================================
+
+----------------------------------------------------------------------
+W3b-05  SPARE BEDROOM TO A MONTHLY LODGER  [VALIDATE WITH A LOW-COST EXPERIMENT]
+----------------------------------------------------------------------
+Requires:
+- a spare bedroom, ideally furnished;
+- an owner-occupied home, or written landlord consent if renting (most leases forbid subletting);
+- no HOA bar;
+- telling the homeowner insurer;
+- willingness to live with a stranger.
+
+Prices (real market asking prices):
+- SpareRoom Q1 2026 index, "based on asking rents for almost 63,000 room-offered ads" (OBSERVED,
+  spareroom.com/content/info-statistics/us-rental-index-q1-2026):
+  - San Antonio $736, Houston $809, Fort Worth $830;
+  - SF Bay Area $1,353, Miami $1,341, New York $1,511.
+  These are asking rents, not achieved rents.
+- Q2 2026 releases: Philadelphia record $914, San Antonio $750 (THIRD-PARTY, search excerpts).
+- Furnished Finder (travel nurses and other 1-6 month stays):
+  - Landlord fee $199/year per listing, no booking commission (THIRD-PARTY: excerpt of the official
+    support page, which returned 403 to a direct fetch).
+  - Example Tampa private rooms at $850 and $950/month (THIRD-PARTY, a single listing).
+
+Net (ESTIMATED):
+- Rent $800, occupied 11 months of 12.
+- Costs:
+  - extra utilities $50-100;
+  - insurance endorsement $10-30;
+  - wear $25;
+  - listing about $17.
+- About $580 pre-tax.
+- Tax: Schedule E for a plain lodger (IRS Topic 415, OBSERVED), so no self-employment tax.
+  About $500 after tax.
+- Range $350-700.
+
+Hours:
+- Setup 10-15 h (photos, listing, viewings, screening, written agreement).
+- Then about 0.5 h/week.
+- Re-letting every 3-12 months costs another 5-8 h.
+
+First revenue: about 30 days (deposit plus first month).
+
+Worst case:
+- A non-paying occupant who must be formally evicted: weeks to months, about $500-5,000 including
+  lost rent.
+- Property damage; personal safety and privacy.
+
+Legal:
+- Stays of 30+ days avoid most short-term-rental ordinances. NYC LL18, for example, exempts 30+ day
+  rentals (THIRD-PARTY, nyc.gov excerpt).
+- They do create landlord-tenant duties.
+- Fair-housing exemptions for owner-occupied shared housing vary by state.
+
+Experiment:
+- $0, 1 h: pull comparable rooms within 3 miles; check lease, HOA and insurer.
+- Pass: 5 or more comparable rooms at $600 or more and no prohibition.
+- Then list for 21 days. Pass: 5 or more qualified enquiries. Kill: fewer than 2.
+
+----------------------------------------------------------------------
+W3b-01  TURO WITH THE OWNER'S OWN CAR  [PROMISING BUT REQUIRES ADDITIONAL EVIDENCE]
+----------------------------------------------------------------------
+Requires:
+- a car no more than 12 years old with under 130,000 miles (OBSERVED, Turo eligibility);
+- owned outright, or with written lender/lessor permission;
+- an insurer that will not cancel him;
+- the car free on many days.
+
+Host share (OBSERVED, help.turo.com "Earnings plans - In detail | US hosts", updated 2026-11-05).
+Turo cut five plans to three in January 2026:
+
+    Plan                 Host share   Damage responsibility per claim
+    More peace of mind   70%          $250
+    Balanced             80%          $1,500
+    More earnings        90%          $2,750
+
+- All plans: third-party liability up to $750,000 (NY: state peer-to-peer minimums).
+- None of these is reimbursed:
+  - exterior wear (dings, dents, cracks or scratches of 3 inches or less);
+  - interior wear;
+  - deterioration and tyre road wear;
+  - mechanical failure;
+  - diminished value;
+  - loss of hosting income.
+- Total loss is paid at actual cash value, capped at $200k.
+- Turo: "is NOT an insurance company".
+- Tickets, tolls, fuel and approved cleaning are reimbursed at 100% (OBSERVED, "Earnings and host
+  share", 2026-10-19).
+
+Utilisation. The real evidence is Turo's SEC S-1/A, amendment 12 (OBSERVED):
+- 2023: 24.4M booked days, gross booking value $2,409.7M, net revenue $879.7M.
+- 9 months of 2024: 20.1M days, GBV $1,980.3M, net revenue $722.0M.
+- About 350,000 active listings and 150,000 active hosts at 2024-09-30.
+
+What that implies (ESTIMATED from the filing):
+- About 58-68 booked days per active listing per year, roughly 5-6 a month (16-19% utilisation).
+- About $62.5 per booked day left after Turo's revenue. That is an upper bound for the host,
+  because GBV includes pass-through taxes.
+- So about $350-400/month gross per active listing, and that average includes multi-car fleet hosts.
+
+Turo's own marketing figure conflicts with this:
+- It claims $10,489 per car per year ($874/month) and 15 booked days a month in 2025
+  (THIRD-PARTY company claim, seen via search excerpt; turo.com returns 403 to fetches).
+- The filing supports about a third of that utilisation.
+- Getaround closed its US business in February 2025 (THIRD-PARTY, PYMNTS and NerdWallet; W3b-02 REJECT).
+
+Costs per mile:
+- IRS 2026 standard mileage rate 72.5c, of which 35c is depreciation (Notice 2026-10; VERIFIED,
+  IRS newsroom and KPMG agree).
+- AAA 2025 maintenance, repair and tyres: 11.04c/mile (THIRD-PARTY).
+- For an older car, marginal depreciation is lower; we use 15-35c.
+
+Net (ESTIMATED, 80% plan):
+- Base: 6 booked days x $55 = $330.
+- Minus 420 miles x (25c depreciation + 11c maintenance) = $151.
+- Minus cleaning $20 and a claims reserve $30.
+- About $130 pre-tax. Self-employment tax applies (Schedule C), so about $95 after tax.
+- Conservative: about $20 (3 days a month and an occasional $1,500 claim).
+- Optimistic: about $230 (12 days a month).
+- So a single personal car does not reach $250 in the base case.
+
+Insurance and loan (the main gate):
+- Turo help (OBSERVED, updated 2026-05-21): "We don't expect your insurer to cover losses that occur
+  while your vehicle is being shared."
+- It tells hosts to check lease, financing and lien terms, and warns of state anti-subleasing laws.
+- Progressive's and Safeco's pages say personal policies typically exclude peer-to-peer rental
+  (THIRD-PARTY).
+- Turo's own S-1 risk factor: "some of our hosts may list ... in violation of their lease or financing
+  agreements or personal automobile insurance policies" (OBSERVED).
+- Off-trip commercial cover such as INSHUR starts at $40/month (OBSERVED, inshur.com) but caps
+  personal use at 125 miles a month. That is incompatible with a daily driver.
+
+Owner hours (ESTIMATED):
+- About 1-1.5 h per trip: two handoffs unless the car has remote unlock, cleaning, photos and messages.
+- At 2-4 trips a month that is about 0.5-1.5 h/week.
+- Hidden cost: he cannot use the car while it is booked.
+
+Worst case:
+- $1,500-2,750 per claim on the 80% and 90% plans, plus uncovered wear and diminished value.
+- Insurer non-renewal.
+- A loan gap if the car is totalled and paid only at actual cash value.
+
+Experiment:
+- $0: get written answers from his insurer and lender first.
+- If both allow it, list for 60 days on the 70% plan ($250 damage responsibility).
+- Pass: $250 or more earned with no claim. Kill: fewer than 3 trips, or any insurer objection.
+- If the car is a second, otherwise idle car, also price selling it. That removes its insurance and
+  registration costs, which may beat its Turo net.
+
+Local demand could not be observed: turo.com/search is disallowed in robots.txt, so we did not fetch it.
+
+----------------------------------------------------------------------
+W3b-03  URBAN DRIVEWAY OR GARAGE MONTHLY PARKING  [PROMISING BUT REQUIRES ADDITIONAL EVIDENCE]
+----------------------------------------------------------------------
+This extends RT3's O-02 (Neighbor) with SpotHero.
+
+SpotHero:
+- Accepts independent sellers via a form. Spots available 24/7 "tend to perform the best".
+- Daily, monthly and event listings are allowed. No fee is published (OBSERVED, independent-sellers FAQ).
+
+City average monthly asking prices on SpotHero, mostly downtown commercial garages (THIRD-PARTY,
+search excerpts of spothero.com city pages):
+
+    NYC ~$570 (Brooklyn ~$188)   Philadelphia ~$275   DC ~$250
+    Chicago ~$190                Denver ~$155         Milwaukee ~$115
+
+A residential spot would price below these. Estimated $75-200 in a dense core; about $0 in suburbs.
+- Net after tax: $0 / $60 / $150 (conservative / base / optimistic).
+- Hours about 0.1/week.
+- Requires lease or HOA permission.
+
+----------------------------------------------------------------------
+W3b-06  AIRBNB PRIVATE ROOM, SHORT STAYS  [PROMISING BUT REQUIRES ADDITIONAL EVIDENCE]
+----------------------------------------------------------------------
+- Airbnb fee: most hosts now pay a 15.5% host-only fee (14-16%); the 3% split fee is being phased
+  out (OBSERVED, airbnb.com/help/article/1857).
+- Local nightly rates and occupancy: UNKNOWN (AirDNA is paywalled).
+- Estimate: 15 nights x $65, about $450-550/month after tax, at about 2.5 h/week for 6 turnovers.
+  Purely assumption-based.
+- Many cities require registration or host presence, or ban stays under 30 days. Example: NYC LL18
+  requires the host present, a maximum of two guests and registration.
+- Compared with a monthly lodger (W3b-05), it means more hours, more legal exposure and more strangers
+  for similar money.
+
+----------------------------------------------------------------------
+REJECTED (one line each; details in the jsonl)
+----------------------------------------------------------------------
+- W3b-02 Getaround/HyreCar: closed its US operations in February 2025.
+- W3b-04 Event-day stadium parking: needs a home beside a venue; the owner must be on site each event;
+  permits; no evidence gathered.
+- W3b-07 ShareGrid camera gear:
+  - terms are fine (OBSERVED: 15% owner fee, renter-paid coverage, guarantees "are not insurance");
+  - but it needs pro gear in a film-hub city, with in-person handoffs, and utilisation is UNKNOWN.
+- W3b-08 General tool and camping rental:
+  - no operating US peer-to-peer marketplace found;
+  - Fat Llama is UK-based and was reportedly retired in Nov 2025 (THIRD-PARTY).
+- W3b-09 Mac compute:
+  - Team N's Darkbloom data (N-05) already show $0-47/month by chip.
+  - New checks: CommonCompute publishes no rates or usage ("illustrative" ledger, OBSERVED);
+    Hatch pays in credits or USDC, not bank cash (THIRD-PARTY).
+  - Vast, Salad and Akash don't support Apple Silicon (N-07).
+  - It would also tie up the Mac the mission needs for local models.
+- W3b-10 Bandwidth apps:
+  - Xfinity's residential AUP (effective 2026-12-01, OBSERVED) prohibits "running public servers,
+    proxies, or gateways" and providing access "beyond your service address".
+  - Pay is about $2-5 per device per month (THIRD-PARTY).
+  - Excluded under the mission rules.
+- W3b-11 RV rental: Outdoorsy 20-25% and RVshare about 25% host fee (THIRD-PARTY). Needs an RV,
+  with 2-4 h per trip. Left open only if he owns one.
+- W3b-12 Swimply/Peerspace:
+  - needs a pool or a distinctive space;
+  - Peerspace host fee about 18-20%, and hosts reportedly need their own commercial liability cover
+    (THIRD-PARTY);
+  - on-site presence and high liability.
+- W3b-13 Savings baseline: 3.5-4.2% APY (THIRD-PARTY, dated May 2026). $2,000 earns about $4-5/month
+  after tax. Any use of working capital must beat this.
+
+======================================================================
+3. COMBINATIONS THAT COULD REACH $250/MONTH
+======================================================================
+
+- Spare room alone (W3b-05): about $350-700 after tax, about 0.5 h/week. The clear best, if he has
+  the room and accepts a lodger.
+- Turo plus urban parking: about $95 + $60, roughly $155. That falls short. Plasma (N-01) or user
+  research (N-02) would be needed to close the gap.
+- With no spare room, no idle car and a suburban address, nothing in this family reaches $250.
+  The RT3 options (plasma, user research) remain the fallback.
+
+======================================================================
+4. SOURCES BLOCKED OR NOT USED
+======================================================================
+
+Blocked (403): turo.com marketing and blog pages, the Furnished Finder support page.
+- turo.com/search: not fetched, because robots.txt disallows it.
+- Help-centre pages, the SEC filing and search excerpts were used instead.
+
+Did not load:
+- SpotHero's monthly city page: too many redirects; search excerpts were used.
+- Turo's car-sharing-regulations page: returned only its title.
+- AirDNA and Neighbor: paywalled or behind Cloudflare; not attempted.
+
+Search and fetch budget used: about 40 calls.
