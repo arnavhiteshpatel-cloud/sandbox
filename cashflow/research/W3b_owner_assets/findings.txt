@@ -1,3 +1,5 @@
+COORDINATOR NOTE (2026-12-05): nothing establishes the owner's sex or gender. Read any "he" or "his" below as "the owner".
+
 W3b: INCOME FROM ASSETS THE OWNER MAY ALREADY HAVE
 Operation Cashflow, discovery team W3b, 2026-12-05. Read-only research: no sign-ups, listings or messages.
 Records: opportunities.jsonl in this folder (W3b-01 to W3b-13).
