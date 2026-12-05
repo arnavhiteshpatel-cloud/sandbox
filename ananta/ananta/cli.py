@@ -495,9 +495,26 @@ def cmd_setup(a) -> None:
             embed_knowledge(emb)
         else:
             cmd_embed(argparse.Namespace(backend="onnx", model=None))
+        _setup_nli()
     if not a.no_model:
         choose_model(model=a.model, profile=getattr(a, "profile", None))
     _say(f"Setup finished in {time.time() - t0:.0f}s.")
+
+
+def _setup_nli() -> None:
+    """The small local model that checks a reply's claims against the passages it cites (guide/faithfulness.py).
+    Optional: without it the checker falls back to word overlap, so a failed download never stops setup."""
+    try:
+        from .guide.faithfulness import NLIChecker, download, model_dir
+        if NLIChecker(model_dir()).available():
+            _say("Citation checker is installed.")
+            return
+        _say("Downloading the citation checker (about 245 MB, once)…")
+        download(progress=_say)
+        _say("Citation checker installed.")
+    except Exception as e:  # offline, disk full, hub error: keep the lexical fallback
+        _say(f"  the citation checker could not be downloaded ({type(e).__name__}); replies are still checked, "
+             "by word overlap. Run setup again later to add it.")
 
 
 def choose_model(model: str | None = None, profile: str | None = None, pull: bool = True) -> dict | None:
@@ -600,6 +617,12 @@ def cmd_doctor(_a=None) -> int:
     line(cur or None, "meaning-search index", f"{idx.meta.get('count')} passages" if cur else
          ("out of date — run: ananta setup" if idx.exists() else
           "not built (search still works by words; run: ananta embed)"))
+    try:
+        from .guide.faithfulness import NLIChecker, model_dir
+        line(NLIChecker(model_dir()).available() or None, "citation checker",
+             "installed" if NLIChecker(model_dir()).available() else "not installed (word-overlap fallback; run: ananta setup)")
+    except Exception as e:
+        line(None, "citation checker", f"unavailable ({type(e).__name__})")
     s = Settings.load(UserData().get_settings())
     if s.llm_provider == "ollama":
         up = ollama_up()
