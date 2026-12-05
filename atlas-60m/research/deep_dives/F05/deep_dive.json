@@ -2,14 +2,14 @@
  "id": "F05",
  "name": "Flat-fee Google Local Services Ads + Google Ads management for home-service contractors (central Illinois first, then Midwest mid-size metros)",
  "verdict_vs_team": "weakened",
- "verdict_reason": "Still the cheapest, fastest route to paid recurring revenue for this founder: no licence, client pays Google directly, owner decides alone, and a pilot can be sold within weeks. Several of the team's supports are weaker on re-checking. (1) Google removed manual LSA lead disputes in July-Aug 2024 and replaced them with automatic credits. It also merged the Guaranteed/Screened badges into one 'Google Verified' badge in Oct 2025 and ended the Google Guarantee for services booked from Dec 7, 2025 (A). These changes remove some of the manual work a manager used to justify a fee. (2) The local market is small. Champaign County has only 97 employer establishments across plumbing/HVAC, roofing and electrical (CBP 2023, A), many of them commercial; seven central-IL counties total 554. (3) The market is not unserved. Of 48 live central-IL contractor sites, 4 credit RYNO/Blue Corona, ~10 reference Thryv, ~6 reference hibu, and 4 already carry Google Ads tags (C). (4) SearchKings sells LSA management month-to-month with no setup fee and calls itself the largest LSA manager. (5) SMB churn is about 5%/month: LocaliQ reports 95% budget retention, and its customer count fell 7% in 2025 (A). Base year-3 SDE is about $40k (the model gives $40k; owner earnings including his own labour ~$40-60k), well below the team's $90k and close to the blind ~$60k.",
+ "verdict_reason": "Still the cheapest, fastest route to paid recurring revenue for this founder: no licence, client pays Google directly, owner decides alone, and a pilot can be sold within weeks. Several of the team's supports are weaker on re-checking. (1) Google removed manual LSA lead disputes in July-Aug 2024 and replaced them with automatic credits. It also merged the Guaranteed/Screened badges into one 'Google Verified' badge in Oct 2025 and ended the Google Guarantee for services booked from Dec 7, 2025 (A). These changes remove some of the manual work a manager used to justify a fee. (2) The local market is small. Champaign County has only 97 employer establishments across plumbing/HVAC, roofing and electrical (CBP 2023, A), many of them commercial; seven central-IL counties total 554. (3) The market is not unserved. Of 48 live central-IL contractor sites, 4 credit RYNO/Blue Corona, 9 reference Thryv, 5 reference hibu, and 4 already carry Google Ads tags (C). (4) SearchKings sells LSA management month-to-month with no setup fee and calls itself the largest LSA manager. (5) SMB churn is about 5%/month: LocaliQ reports 95% budget retention, and its customer count fell 7% in 2025 (A). Base year-3 SDE is about $40k (the model gives $40k; owner earnings including his own labour ~$40-60k), well below the team's $90k and close to the blind ~$60k.",
  "business_model": "Sell owner-operated residential HVAC, plumbing, drain/sewer, electrical and roofing contractors (3-40 staff, roughly $0.5-10M revenue) a month-to-month, flat-fee 'Google lead engine' service. It covers: getting the firm through Google Local Services Ads screening and verification (documents, licence and insurance upload, background-check coordination; Google says 3-4 weeks); setting and adjusting the LSA weekly budget, bid mode (Maximize leads / Target CPL / Max per lead), job types, service area and hours; building and running a small Google Search campaign for high-value jobs LSA misses (installs, replacements, roofing); cleaning up the Google Business Profile and running a review-request routine, since reviews and responsiveness drive LSA ranking; call tracking; and a monthly one-page report of leads, booked jobs and cost per booked job. The client owns all ad accounts and pays Google directly by card. The agency invoices $400/month for LSA-only or $750-900/month for LSA + Search, by card/ACH, billed in advance, with no setup fee or a small optional one, cancellable with 30 days' notice. Sales are by phone and in-person walk-ins to owners, using a free 15-minute 'how you show up on Google' audit. Delivery is by the founder until ~9 clients, then by a salaried account manager per ~20 clients.",
  "icps": [
   {
    "name": "ICP1: Owner-operated residential HVAC/plumbing service shop",
    "firmographics": "3-25 employees, $0.5-5M revenue, 1-3 trucks to 15 trucks, Champaign/McLean/Peoria/Sangamon/Macon/Vermilion counties; NAICS 238220 (CBP 2023: Champaign Co. 53 establishments, 22 with <5 employees). Website built by Thryv/hibu or a local designer, no Google Ads tag visible",
    "pain": "Seasonal call volume; owner answers phones and runs jobs; pays a directory/SMB vendor with unclear results; not on LSA or LSA paused/unverified",
-   "budget_evidence": "Already pays SMB vendors (Thryv/hibu references on ~16 of 48 sites, F05-S030); LocaliQ's SMB core-platform ARPU is $2,794/month incl. media (F05-S017); search CPL for HVAC ~$128 and plumbing ~$129 (F05-S016)",
+   "budget_evidence": "Already pays SMB vendors (Thryv/hibu references on 14 of 48 sites, F05-S030); LocaliQ's SMB core-platform ARPU is $2,794/month incl. media (F05-S017); search CPL for HVAC ~$128 and plumbing ~$129 (F05-S016)",
    "source_ids": [
     "F05-S001",
     "F05-S016",
@@ -192,7 +192,7 @@
    {
     "geo": "Central IL (48 sites)",
     "metric": "Sites crediting RYNO/Blue Corona / referencing Thryv / hibu / with Google Ads tag",
-    "value": "4 / ~10 / ~6 / 4",
+    "value": "4 / 9 / 5 / 4",
     "source_id": "F05-S030",
     "grade": "C"
    }
@@ -719,5 +719,149 @@
   "Google re-introduces manual levers or new LSA formats that require expert management and raise willingness to pay",
   "The founder goes full-time early and can sell remotely across Midwest metros at 3+ clients/month",
   "Conversely, wrong in the other direction if Google's AI Mode/LSA automation makes third-party LSA management largely redundant within 2-3 years"
- ]
+ ],
+ "launch_kit": {
+  "cold_call_script": "[Ask for the owner by role, not name: 'Is the owner in today?'] 'Hi, this is [Name]. I run a small Champaign-based service that manages Google Local Services Ads, the \"Google Verified\" listings at the very top of search, for local HVAC and plumbing companies. I'm not with Google. I searched \"furnace repair [town]\" this morning, and [Company] [wasn't in the Google Verified box / was #3 with 41 reviews vs 300 for the top shop]. Can I bring you a one-page printout of what I found? It takes 15 minutes, there's no charge, and you keep it either way. Would Tuesday or Thursday afternoon be better?' [If yes, book it. If 'we already have someone': 'Great. Do they report booked jobs and cost per booked job, or calls and clicks? I'll leave the audit anyway so you can compare.']",
+  "cold_emails": [
+   "Subject: [Company] on Google for 'furnace repair [town]'\n\nHi,\nI searched 'furnace repair [town]' today. [Company] [does not appear in the Google Verified (Local Services) box / appears 3rd]. The top listing is [Competitor] with [N] reviews. Screenshot attached.\n\nI manage Google Local Services Ads and Google Ads for local trades. Month-to-month, you pay Google directly, and I report booked jobs, not clicks. A 60-day pilot is $400/month.\n\nWorth a 15-minute look at the full audit this week?\n\n[Name], [Business], [physical postal address]\nReply 'no thanks' and I won't email again.",
+   "Subject: Re: [Company] on Google\n\nQuick follow-up. LSA charges per lead, and since 2024 Google no longer lets you dispute wrong-area or wrong-job leads, so your service area and job-type settings matter more than they used to. I can check yours in 15 minutes, free.\n\n[Name], [address]. Reply 'stop' to opt out.",
+   "Subject: closing the loop\n\nI'll stop here. If you'd like the one-page Google audit for [Company] later, just reply 'audit' and I'll drop it off.\n\n[Name], [address]. Reply 'stop' to opt out."
+  ],
+  "linkedin_message": "Hi [Name], I help central-Illinois HVAC and plumbing shops run Google Local Services Ads month-to-month, reporting booked jobs rather than clicks. I put together a short Google-visibility snapshot for [Company]. Happy to send it if useful, no pitch attached.",
+  "voicemail": "Hi, this is [Name], [phone]. I run a small Champaign service that manages Google Local Services Ads for local trades. I'm not Google. I have a free one-page printout showing where [Company] shows up for '[service] [town]'. I'll swing by Thursday afternoon, or call me at [phone]. Thanks.",
+  "discovery_questions": [
+   "Where do your best jobs come from today, and roughly what share is Google?",
+   "Are you on Local Services Ads now? Verified? What weekly budget and bid mode?",
+   "Who answers the phone during the day and after hours? What happens to missed calls?",
+   "What does a typical service call, install and replacement job bring in?",
+   "What are you paying any marketing vendor now, on what contract term, and what do they report?",
+   "How many booked jobs a week would make this clearly worth it?",
+   "Busy and slow months? Can you take more work in [month]?",
+   "Do you use ServiceTitan, Housecall Pro, Jobber or another job system we could pull booked jobs from?",
+   "Who else needs to agree before you try something?"
+  ],
+  "objections": [
+   {
+    "objection": "You're a college kid.",
+    "response": "Fair. That's why it's month-to-month, you pay Google directly, you own every account, and the first 60 days are $400. If I don't show booked jobs, you cancel and keep everything I set up."
+   },
+   {
+    "objection": "I already have an agency.",
+    "response": "Keep them if they report booked jobs and cost per booked job. If they report clicks and impressions, compare my one-page audit with their report and decide."
+   },
+   {
+    "objection": "Google leads are junk/spam.",
+    "response": "Google now auto-credits many invalid leads, but not wrong-area or wrong-job ones, so we tighten service area, job types and hours, rate every lead, and answer fast. That's most of the job."
+   },
+   {
+    "objection": "I'm too busy for more work.",
+    "response": "Then we run LSA only in slow months or only for higher-margin job types, like replacements, and pause anytime."
+   },
+   {
+    "objection": "Too expensive.",
+    "response": "One furnace replacement covers years of the fee. If the report doesn't show at least [X] booked jobs a month by day 60, cancel."
+   },
+   {
+    "objection": "I tried LSA, it didn't work.",
+    "response": "Let's look at why: verification status, reviews, budget, bid mode, call answering. The audit shows which one held it back."
+   }
+  ],
+  "proposal_outline": "1) What we saw: screenshots of their Google presence vs top 3 local competitors. 2) Goal: booked jobs per week and target cost per booked job. 3) Scope: LSA verification/launch, budgets/bids/job types, Search campaign for high-value jobs, GBP and reviews routine, call tracking, weekly lead log, monthly 20-min review. 4) Client responsibilities: answer calls, mark jobs booked, provide licences/insurance docs, pay Google directly. 5) Price: $400/mo pilot for 60 days, then $750/mo or $400 LSA-only, month-to-month, 30 days' notice, no setup. 6) Ownership: client owns all ad accounts and data. 7) No guarantee of results or rankings; no affiliation with Google. 8) Signature and first-month payment.",
+  "suppliers_or_partners": [
+   {
+    "name": "Google Skillshop (Google Ads certifications)",
+    "role": "Free credibility/training",
+    "source_id": "F05-S010"
+   },
+   {
+    "name": "WhatConverts",
+    "role": "Call tracking",
+    "source_id": "F05-S033"
+   },
+   {
+    "name": "Google Local Services Ads",
+    "role": "Ad platform (client-paid)",
+    "source_id": "F05-S002"
+   },
+   {
+    "name": "Local supply houses / trade associations (unverified)",
+    "role": "Referral sources",
+    "source_id": "U"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Google Ads manager account + LSA",
+    "price": "$0",
+    "purpose": "Client account management"
+   },
+   {
+    "tool": "WhatConverts",
+    "price": "$40/mo per client (single) or $500/mo unlimited",
+    "purpose": "Call/form tracking"
+   },
+   {
+    "tool": "Looker Studio",
+    "price": "$0",
+    "purpose": "Monthly reports"
+   },
+   {
+    "tool": "Google Workspace",
+    "price": "~$10-20/mo (E)",
+    "purpose": "Email, docs, calendar"
+   },
+   {
+    "tool": "Google Sheets CRM",
+    "price": "$0",
+    "purpose": "Pipeline tracking"
+   }
+  ],
+  "student_weekly_schedule": "Tue 2-5pm and Thu 2-5pm: dials + walk-ins in Champaign-Urbana (6 h). Fri 1-3pm: audits/meetings (2 h). Sat 9-12: client delivery (LSA lead review, bids, reports) (3 h). Sun 2-4pm: delivery + weekly client updates (2 h). Weeknight 2x30 min: admin, follow-up emails, tracker (1 h). Exam weeks: delivery only (5 h); breaks/summer: 30-40 h incl. Bloomington/Peoria/Danville trips.",
+  "weekly_metrics": [
+   {
+    "metric": "Dials + walk-ins",
+    "target": "75"
+   },
+   {
+    "metric": "Owner conversations",
+    "target": "15"
+   },
+   {
+    "metric": "Audits delivered",
+    "target": "3-4"
+   },
+   {
+    "metric": "Paid pilots signed",
+    "target": "0.75 (3/month)"
+   },
+   {
+    "metric": "Active paying clients",
+    "target": "+1 net/month"
+   },
+   {
+    "metric": "Client booked jobs reported",
+    "target": "tracked weekly for 100% of clients"
+   },
+   {
+    "metric": "Delivery hours per client",
+    "target": "<=1.5/week"
+   },
+   {
+    "metric": "Logo churn",
+    "target": "<=5%/month"
+   }
+  ],
+  "first_10_actions": [
+   "Pass Google Ads Search certification (Skillshop, free)",
+   "Read LSA help pages on bidding, leads, credits, verification and the Verified badge; write a 1-page internal SOP",
+   "Build a 150-firm prospect sheet starting from prospects.csv",
+   "Run public-search audits for the first 20 firms (LSA presence, rating, reviews, ad tag)",
+   "Write the call script, the one-page audit template and the month-to-month agreement",
+   "Make 60 dials + 15 walk-ins in week 1; log everything",
+   "Deliver 4 audits with a written $400 pilot offer",
+   "Take payment in advance for each signed pilot; get manager access; client keeps billing",
+   "Submit LSA verification and set up call tracking for each pilot within 72 h",
+   "Set day-90 decision meeting with yourself; compare against continue/pivot/kill numbers"
+  ]
+ }
 }

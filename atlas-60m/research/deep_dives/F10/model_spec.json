@@ -1,0 +1,421 @@
+{
+ "id": "F10",
+ "name": "Employee-to-owner acquisition of a central-Illinois pest-control route business, then tuck-in roll-up",
+ "summary": "The founder works as a technician and then route/operations manager at an independent pest-control company (part-time while at UIUC, full-time after graduation) for at least 24 months, then buys it from the owner under SBA 7(a) 'Owner Buyout' rules (lender may reduce the 10% equity; DSC 1.25x; no QoE required) with a seller standby note, and adds 1-3-truck competitors as tuck-ins. The model covers the post-acquisition business; the pre-acquisition employment years are a zero-revenue launch lag (54 months base). It is a 5-10 year path to a $0.8-1M EBITDA platform in the base case, not a near-term capital generator.",
+ "model_notes": [
+  "UNIT: one 'customer' = one route-equivalent block of $100k annual recurring revenue ($8,333/month, ~170-230 residential accounts at $37-50/month). New blocks come from acquisitions (founder as deal-maker) and from hired sales reps (organic).",
+  "PRE-ACQUISITION YEARS = launch_lag_months (p 84 / b 54 / o 36). During the lag the business has no revenue; the founder earns a technician wage outside the model (BLS May 2025 Illinois pest-control workers mean $22.84/h, $47,510/yr; Champaign-Urbana MSA $22.14/h). Part-time in term (~10 paid h/week) is ~$11-12k/yr; full-time ~$45-50k/yr. Only the founder's own exam/study/mileage costs (~$150/month) are charged.",
+  "LUMPINESS: a real buyout adds the whole platform (~12 blocks, $1.2M revenue, ~$300k SDE) on one day. The template can only add blocks as a constant monthly flow after the lag, so base revenue ramps over ~24 months instead of jumping. Year-by-year SDE in the first two post-close years is therefore UNDERSTATED, and years 3-5 after close are roughly right. Step check (my calculation): $1.2M revenue / $300k SDE platform at 3.0x SDE = $900k price; project ~$966k; Owner Buyout equity 10% of price = $90k (half may be seller standby); SBA loan ~$876k at 10.0% (prime 7.00% + 3%) for 10 years = ~$139k/yr debt service; EBITDA after a $110k GM salary = $190k; DSCR 1.37 (needs 1.25); cash after debt service ~$51k + the founder's $110k salary.",
+  "DEBT: acquisition debt service is carried in capex_pct_revenue (12% base) so owner free cash flow is honest; EBITDA/SDE lines are pre-debt. EV = ev_multiple x EBITDA after market wage; acquisition debt (roughly 0.6-0.7x acquired revenue at close, amortising over 10 years) must be deducted to get the founder's equity.",
+  "EQUITY: startup_capex holds the buyer's cash equity injection (p $90k / b $45k / o $0) at month 1 because the template has no close-date capex. It must come from saved wages or a family gift, which the SOP treats as an unlimited equity source. It must not come from borrowed money repaid from business cash flow.",
+  "OVERHEAD: business fixed costs (office, CSR, facility, insurance, software) are in admin_overhead_pct (22% base), not in fixed_opex. The template starts fixed costs in month 1, which would wrongly charge them during the employment years.",
+  "COMPETITION FOR DEALS IS THE BINDING CONSTRAINT, NOT CUSTOMER DEMAND. Rentokil paid about 1.5-1.8x annualised revenue for its 2024-25 tuck-ins (derived from 20-F). At 1.5x revenue an SBA-financed buyer's DSCR falls to ~0.7x, so the founder only wins sellers who take about half the strategic price for legacy, employee or continuity reasons, or businesses too small for strategics. max_new_cust_per_month and the pessimistic case reflect this.",
+  "Fractional blocks are expected values. Base case reaches ~$0.93M SDE / ~$0.84M EBITDA after market wage in year 10 (founder age ~29). Pessimistic never reaches $25k/month SDE within 10 years. Optimistic (36-month lag, 4 reps, ~1.5 blocks/month) reaches ~$3.4M EBITDA by year 10 and would need outside equity beyond SBA limits."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 84,
+   "b": 54,
+   "o": 36,
+   "unit": "months",
+   "grade": "E",
+   "source": "Pre-acquisition employment years. SOP 50 10 8.1 Owner Buyout needs >=24 months' employment before application (F10-S001). Base 54 = part-time technician from mid-2027, full-time after graduation (May 2029, age 22), buyout closes ~mid-2031 (age ~24). Optimistic 36 = leaves premed early, 24+ months tenure, owner ready. Pessimistic 84 = first employer does not sell / sells to a strategic; second employer needed. Founder's technician wage in these years (BLS IL mean $22.84/h, F10-S016) is OUTSIDE the model."
+  },
+  "founder_eff_y1": {
+   "p": 0.3,
+   "b": 0.3,
+   "o": 0.3,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "Unused in practice: lag >12 months in all scenarios, so year-1 selling capacity is zero. Set to 0.3 per template guidance."
+  },
+  "founder_eff_y2p": {
+   "p": 0.7,
+   "b": 0.8,
+   "o": 0.9,
+   "unit": "FTE deal-maker",
+   "grade": "E",
+   "source": "Share of founder time on acquiring/selling route blocks after close; remainder is running operations. Lower in pessimistic because integration consumes him."
+  },
+  "new_cust_per_seller_month": {
+   "p": 0.45,
+   "b": 0.65,
+   "o": 0.8,
+   "unit": "$100k-revenue route blocks per FTE-month",
+   "grade": "E",
+   "source": "A 'customer' = one route-equivalent block of $100k annual recurring revenue (~170-230 residential accounts at $37-50/month, F10-S022/S023). Base 0.65 x 0.8 FTE = 0.52 blocks/month = ~$620k of acquired+sold annual revenue added per year, i.e. platform (~$1.2M revenue) spread over its first ~2 years then ~one $400-600k tuck-in a year. Flow approximation of a lumpy acquisition step - see model_notes."
+  },
+  "max_new_cust_per_month": {
+   "p": 0.5,
+   "b": 1.0,
+   "o": 1.5,
+   "unit": "blocks/month",
+   "grade": "E",
+   "source": "Market ceiling: central-IL employer pest establishments total ~$58M receipts across C-U, Bloomington, Decatur, Springfield, Peoria, Danville (2022 Economic Census, F10-S014), and strategics (Rollins 26 deals/yr, Rentokil 36/yr) compete for the same sellers (F10-S017/S018). 1 block/month = $1.2M/yr of acquired revenue = ~2% of the central-IL market per year."
+  },
+  "rep_ramp_months": {
+   "p": 9,
+   "b": 6,
+   "o": 4,
+   "unit": "months",
+   "grade": "E",
+   "source": "Months before a hired residential/commercial salesperson produces."
+  },
+  "rep_productivity": {
+   "p": 0.12,
+   "b": 0.18,
+   "o": 0.25,
+   "unit": "fraction of a full-time founder seller",
+   "grade": "E",
+   "source": "A rep sells ~0.12 blocks/month (~$144k new annual recurring revenue/yr) vs founder 0.65 blocks/month. No primary benchmark found (U); Rollins selling & marketing = 12.9% of revenue (F10-S017)."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y9": {
+   "p": 1,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "reps_y10": {
+   "p": 1,
+   "b": 3,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired residential/commercial SALES reps after close only; zero during employment years (pessimistic: none until year 9)."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 8333,
+   "b": 8333,
+   "o": 8333,
+   "unit": "$/block/month",
+   "grade": "E",
+   "source": "Definition: $100k/yr block = $8,333/month (unit choice, not a market claim). Residential price points $37-50/month (C, F10-S022, F10-S023)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$",
+   "grade": "E",
+   "source": "One-time/termite/wildlife revenue is folded into the block's recurring revenue (Rollins: 75% recurring, 10% ancillary, 15% one-time, F10-S017)."
+  },
+  "monthly_churn": {
+   "p": 0.012,
+   "b": 0.006,
+   "o": 0.002,
+   "unit": "fraction of blocks/month",
+   "grade": "E",
+   "source": "NET revenue attrition after inbound organic replacement. Base 0.6%/mo (~7%/yr). Pessimistic 1.2%/mo (owner-relationship accounts leave after sale). Optimistic 0.2%/mo (Rollins residential organic +5.0%, F10-S017). No small-firm churn data retrieved (U)."
+  },
+  "price_growth_per_year": {
+   "p": 0.02,
+   "b": 0.03,
+   "o": 0.04,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Annual price escalation; not verified (U)."
+  },
+  "variable_cost_pct": {
+   "p": 0.53,
+   "b": 0.5,
+   "o": 0.47,
+   "unit": "fraction of revenue",
+   "grade": "B",
+   "source": "Technician labour, chemicals, fleet, field insurance. Rollins cost of services 47.2% (employee 31.0%, materials 6.0%, fleet 4.2%, insurance 1.8%, other 4.3%) (A, F10-S017); 2022 Economic Census: payroll is 36% of revenue for US pest firms, 34% in IL (A, F10-S014). Small firms lack Rollins' scale, so 0.50 base."
+  },
+  "cac_per_new_cust": {
+   "p": 10000,
+   "b": 6000,
+   "o": 4000,
+   "unit": "$/block",
+   "grade": "E",
+   "source": "Deal costs per acquired $100k block: valuation, legal, accounting, part of SBA upfront fee (3-3.75% of guaranteed portion, F10-S001) plus marketing on organic blocks. Purchase price itself is financed, not expensed (see capex_pct_revenue)."
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4800,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Loaded cost of a sales rep in central IL; not verified (U)."
+  },
+  "rep_commission_pct": {
+   "p": 0.05,
+   "b": 0.05,
+   "o": 0.05,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Commission on rep-attributed revenue."
+  },
+  "founder_delivery_capacity": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "blocks",
+   "grade": "E",
+   "source": "Founder does not run a route after close; technicians are in variable cost."
+  },
+  "customers_per_delivery_staff": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "blocks/FTE",
+   "grade": "E",
+   "source": "0 = technician labour modelled inside variable_cost_pct."
+  },
+  "delivery_staff_cost_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Unused (see above)."
+  },
+  "fixed_opex_month_y1": {
+   "p": 150,
+   "b": 150,
+   "o": 150,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Founder's own pre-acquisition costs (exam fees $75, study material, mileage, CE) during the lag; business overhead after close is in admin_overhead_pct because the model cannot start fixed costs at the close date."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Small drift."
+  },
+  "admin_overhead_pct": {
+   "p": 0.24,
+   "b": 0.22,
+   "o": 0.2,
+   "unit": "fraction of revenue",
+   "grade": "B",
+   "source": "Office/CSR/billing, managers, facility, insurance, software, retention marketing. Rollins SG&A 30.1% incl. 12.9% selling & marketing (A, F10-S017); a roll-up that buys customers spends less on marketing but has less scale: 0.22 base. Gives SDE ~20-21% and EBITDA after market wage ~19% at scale, below Rollins' 22.7% adj. EBITDA."
+  },
+  "founder_market_wage_year": {
+   "p": 135000,
+   "b": 110000,
+   "o": 90000,
+   "unit": "$/yr",
+   "grade": "A",
+   "source": "GM/owner-operator replacement cost. BLS May 2025 Illinois general & operations managers mean $135,540 (A, F10-S016); a $1-3M pest firm GM is likely below that: base $110k."
+  },
+  "owner_draw_month": {
+   "p": 5000,
+   "b": 6500,
+   "o": 8000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Cash the founder takes once the platform is running (salary-equivalent)."
+  },
+  "owner_draw_start_month": {
+   "p": 97,
+   "b": 67,
+   "o": 49,
+   "unit": "month",
+   "grade": "E",
+   "source": "Lag + 12: the flow model ramps acquired revenue gradually, so draws start a year after the modelled close (in reality his salary is paid from SDE from day one; see model_notes)."
+  },
+  "tax_rate": {
+   "p": 0.25,
+   "b": 0.2,
+   "o": 0.18,
+   "unit": "fraction of SDE",
+   "grade": "E",
+   "source": "Effective pass-through tax on SDE after interest and 15-year goodwill amortisation shields on asset purchases; base 20%."
+  },
+  "ar_days": {
+   "p": 30,
+   "b": 20,
+   "o": 15,
+   "unit": "days",
+   "grade": "E",
+   "source": "Residential autopay + commercial net-30 mix."
+  },
+  "inventory_days": {
+   "p": 8,
+   "b": 5,
+   "o": 4,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Chemical/bait stock."
+  },
+  "ap_days": {
+   "p": 5,
+   "b": 5,
+   "o": 5,
+   "unit": "days",
+   "grade": "E",
+   "source": "Supplier terms."
+  },
+  "startup_capex": {
+   "p": 90000,
+   "b": 45000,
+   "o": 0,
+   "unit": "$",
+   "grade": "A",
+   "source": "Buyer CASH equity injection at the platform purchase, placed in month 1 because the model has no close-date capex. Owner Buyout equity = 10% of purchase price, lender MAY reduce or eliminate it (A, F10-S001); base: $900k price x 10% = $90k with half on full-standby seller note -> $45k cash; pessimistic: Initial Acquisition rules (<24 months employed) -> 10% of total project, non-reducible, no standby available -> ~$90k; optimistic: lender waives (needs positive net worth and liquidity). Sources: savings from wages or a GIFT (unborrowed cash incl. gift is an unlimited equity source, F10-S001)."
+  },
+  "capex_pct_revenue": {
+   "p": 0.16,
+   "b": 0.12,
+   "o": 0.1,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "PROXY FOR ACQUISITION DEBT SERVICE + vehicles: price ~0.75x revenue (3.0x SDE), ~90% SBA-financed at prime 7.00% + 3% = 10% (F10-S001, F10-S002), 10-year amortisation -> ~10% of acquired revenue per year, plus ~2% vehicles/equipment. Pessimistic 16% (3.5x SDE, higher spread). Strictly, interest is below EBITDA and principal is financing; it sits here so owner free cash flow is honest."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief: $1,000 validation budget."
+  },
+  "ev_multiple": {
+   "p": 3.5,
+   "b": 5.0,
+   "o": 7.0,
+   "unit": "x EBITDA after market wage",
+   "grade": "B",
+   "source": "BizBuySell Q3 2026: >$1M deals 3.73x SDE, <$1M 2.30x (B, F10-S019). Strategics: Rentokil paid ~1.5-1.8x annualised revenue in 2024-25 (E derived from A, F10-S018) = roughly 6-9x EBITDA for 20-25% margin firms. Base 5.0x for a $1M-EBITDA platform; pessimistic 3.5x; optimistic 7.0x. EV is BEFORE deducting acquisition debt (not modelled)."
+  },
+  "founder_ownership": {
+   "p": 0.8,
+   "b": 0.9,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Base 0.9: up to ~10% for a key manager or an uncle minority stake (<20% to avoid the guarantee; no distributions except tax until loan repaid, F10-S001)."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Technician exam and restricted-use subcategories ($75 each application), study texts, 12 months of mileage to visit ~60 central-IL owners, and an attorney review of a right-of-first-offer letter. There is no business to put the rest into.",
+   "mechanism": "Personal development; no operating asset",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "None. The $1k test covers the essentials; more money does not shorten the 24-month SBA employment clock."
+  },
+  {
+   "amount": 50000,
+   "buys": "Buyer cash equity at the Owner Buyout of a ~$0.9-1.0M platform: 10% of price, with the other half on a full-standby seller note.",
+   "mechanism": "Gift from the uncle, which counts as unlimited 'cash that is not borrowed (e.g. gift)' equity under SOP 50 10 8.1. Alternatively a personal loan to the founder repaid from non-business income. The uncle cannot take equity if he provides standby debt.",
+   "incremental_annual_ebitda": 190000,
+   "classification": "accelerates",
+   "precondition": "24+ consecutive months of employment at the target, signed LOI at <=3.5x SDE, lender term sheet showing historical DSCR >=1.25x without the injection subsidising operations. The $190k is the platform's EBITDA after GM salary, mostly debt-financed; the gift makes the deal possible but does not create the EBITDA alone."
+  },
+  {
+   "amount": 100000,
+   "buys": "Full 10% equity on a ~$1.0M project without needing seller standby, or half of the 10% on a ~$2M platform ($400-500k SDE). Leaves a liquidity cushion that lets the lender waive or reduce the injection.",
+   "mechanism": "Gift or non-controlling (<20%) minority equity. Minority equity gets no distributions except tax until the SBA loan is repaid; a <20% holder avoids the personal-guarantee requirement.",
+   "incremental_annual_ebitda": 290000,
+   "classification": "accelerates",
+   "precondition": "Same as $50k, plus a QoE-grade accountant review even though Owner Buyout does not require QoE."
+  },
+  {
+   "amount": 500000,
+   "buys": "Two or three 1-3-truck tuck-ins ($250-400k revenue each) for cash plus seller notes outside SBA, or the 10% equity on SBA Business Expansion loans. Business Expansion needs DSCR 1.15x and the lender may waive equity once the platform has 2 full fiscal years under his ownership.",
+   "mechanism": "Subordinated loan from the uncle to the operating company at a fixed coupon (not SBA standby, so it can be repaid), or preferred equity in a holding company.",
+   "incremental_annual_ebitda": 120000,
+   "classification": "accelerates",
+   "precondition": "2 full fiscal years post-close with revenue retention >=90% of the acquired book, documented route-density integration of a first small tuck-in, and DSCR >=1.4x on the existing SBA loan."
+  },
+  {
+   "amount": 1000000,
+   "buys": "A second platform in an adjacent central-IL MSA (Peoria, Springfield or Bloomington; $1.5-3M revenue) or a fire/life-safety inspection company as a second vertical.",
+   "mechanism": "Equity into a holding company plus SBA or conventional senior debt at the operating company.",
+   "incremental_annual_ebitda": 350000,
+   "classification": "accelerates",
+   "precondition": "First platform at >=$500k EBITDA after market GM wage, a GM hired below the founder, and at least 2 integrated tuck-ins. Before that it subsidises an unproven integrator."
+  },
+  {
+   "amount": 5000000,
+   "buys": "Becoming a PE-style regional consolidator bidding against Rollins, Rentokil, Anticimex and PE platforms at strategic prices (~1.5x revenue).",
+   "mechanism": "Institutional or family-office equity with preferred return; founder becomes the sponsor-CEO.",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": ">= $1M EBITDA platform with a 3-5 year integration record. Yale data show non-MBA solo ETA CEOs had a 0% median IRR. Until then, bidding at strategic prices with family money is overpaying."
+  }
+ ],
+ "milestone_notes": {
+  "1000": "Pre-acquisition: met by wages alone (about 11 paid hours a week at ~$22/h is ~$1k/month), but that is employment income, not business profit. Post-close: the first month after the Owner Buyout.",
+  "5000": "Base model month ~64 (age ~24-25). In reality it is met from the first month after close, because platform SDE of ~$25k/month includes his salary.",
+  "10000": "Requires a closed platform of >= ~$0.6M revenue with DSCR >= 1.25x. Base model month ~69.",
+  "25000": "Platform SDE ~ $300k/yr, i.e. a ~$1.2M-revenue company bought at <= 3.0-3.5x SDE. In the base model this is reached in year 7 (age ~26). Most of it is the founder's wage plus debt service cushion.",
+  "50000": "$600k/yr SDE requires the platform plus 3-5 tuck-ins and net revenue retention >= 93%/yr. Base model year 9 (age ~27-28).",
+  "100000": "$1.2M/yr SDE (about $1M+ EBITDA after market wage). Base model reaches ~$0.93M SDE in year 10. Needs the optimistic acquisition pace, a second MSA, or a second vertical, likely with outside equity. Optimistic case month ~68.",
+  "83333": "$1M/yr owner earnings: base model month ~119 (age ~29). This is SDE before debt principal; free cash to the owner is much lower while acquisition debt amortises.",
+  "250000": "$3M EBITDA: optimistic case only (~year 10). Requires about $12M revenue, roughly 3% of Illinois pest receipts ($540M in 2022), assembled from ~10-15 acquisitions while strategics bid ~2x what SBA math supports. Not a base expectation."
+ }
+}

@@ -1,0 +1,876 @@
+{
+ "id": "F04",
+ "name": "Pay-per-held-meeting B2B appointment setting / outsourced SDR - recommended niche: lab, scientific-instrument and lab-software vendors selling to industrial and biopharma labs",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Demand-test economics hold up: tools cost $150-400/month, no licence is needed, and first revenue in 1-2 months is plausible. But the scaling thesis is weaker than the teams said. (1) Per-held-meeting prices are not publicly evidenced. No named firm publishes them, the two vendor blogs found contradict each other ($15-100 vs $50-500, grade D), and SalesHive explicitly refuses per-meeting pricing because it drives disputes. The real market prices SDR seats: CIENCE $4,249-5,999/month all-in for one SDR, SalesRoads $11,950 per 4 weeks, Leadium budgets from $2,500/month. (2) When staff deliver instead of the founder, contribution falls to roughly 20-35% (staff wages graded A, the margin itself E). That makes the business a founder wage, not an enterprise: the base case gives about $41-78k a year of owner earnings in years 2-4, and hiring sellers lowers profit. (3) The best niche for this founder is lab and scientific-instrument vendors, chosen for his edge and the high value per meeting. But the largest instrument maker found (Bruker, 10-K) reports a material hit from 2025 US academic funding cuts. So targeting must be limited to vendors selling into industrial, QC and biopharma labs. The year-3 owner income of about $50k in the blind scorers' estimate is confirmed.",
+ "business_model": "Sign small and mid-sized vendors (roughly $2-50M revenue) that sell lab instruments, lab software (LIMS) or lab services into industrial QC, testing, biopharma and CRO labs. Offer them a 30-day paid pilot: a $500 setup fee, refundable if fewer than 3 qualified meetings are held, then $300 per qualified held meeting. A qualified meeting has a named buyer-side role agreed in writing: a lab manager, QA/QC head, R&D director or procurement lead at a target-list company, with an active or 12-month project. The prospect must attend for at least 15 minutes. After the pilot, move each client to a hybrid: $1,500/month plus $250-300 per held meeting, month to month with 30 days' notice. Deliver with a client-approved account list (Apollo/Clay), 3-step plain-text email sequences from 2-3 separate authenticated domains (under 30 emails per inbox per day, Gmail spam rate under 0.1%), manual dialing of company main lines and published direct lines, and manual LinkedIn messages. Booked meetings get calendar invites and 24-hour and 1-hour reminders. A held meeting is verified by the client's calendar plus a one-question client form within 48 hours, and invoiced weekly by card. The founder sells and delivers the first 2 clients. Part-time UIUC student SDRs, paid hourly under a written script and QA, deliver the rest. Never quote, advise or misrepresent, and honour every opt-out within 2 days.",
+ "icps": [
+  {
+   "name": "ICP-1 (primary): small analytical/benchtop instrument makers and US subsidiaries of foreign instrument makers",
+   "firmographics": "NAICS 334516/333/423490; ~10-200 staff; US sales team of 0-5 field reps; product ticket $5k-$250k; buyers in industrial QC, materials, environmental, food and biopharma labs (examples: GOW-MAC, SRI Instruments, Linseis Inc, Rudolph Research Analytical, Pine Research, Harrick Plasma, Brookhaven)",
+   "pain": "A few field reps cover the whole US and spend their time on demos, not prospecting. Trade shows are expensive and seasonal. Generic SDR shops cannot hold a credible first conversation about GC, thermal analysis or electrochemistry.",
+   "budget_evidence": "Outsourced SDR market prices: CIENCE $4,249-5,999/month per seat (F04-S010); SalesRoads $11,950 per 4 weeks (F04-S013); Sopro from about GBP3k/month (F04-S015). Manufacturing B2B CPL averages $391 (F04-S027). No vendor-specific budget data was found (U).",
+   "source_ids": [
+    "F04-S001",
+    "F04-S010",
+    "F04-S013",
+    "F04-S015",
+    "F04-S027",
+    "F04-S033"
+   ]
+  },
+  {
+   "name": "ICP-2: lab-software and lab-service vendors (LIMS, lab automation, calibration and testing services)",
+   "firmographics": "SaaS or service firms with $1-30M ARR selling to testing labs (food, cannabis, environmental, clinical) and small biotechs; 30-120 day sales cycles (examples: QBench, CloudLIMS, Opentrons, FORMULATRIX, Scientific Bioprocessing)",
+   "pain": "They need a high volume of first demos with lab managers, a hard-to-reach persona, and their cycles are short enough to show ROI within a 90-day pilot.",
+   "budget_evidence": "Software B2B CPL averages $595 (team source T14-S032, i.e. Sopro); Leadium budget bands start at $2,500/month (F04-S012).",
+   "source_ids": [
+    "F04-S012",
+    "F04-S027"
+   ]
+  },
+  {
+   "name": "ICP-3 (fallback, local): independent commercial P&C agencies in Champaign/central Illinois",
+   "firmographics": "NAICS 524210: 91 establishments in Champaign County, 67 of them with fewer than 5 employees; 5,679 in Illinois (F04-S002/S003); commercial lines producers",
+   "pain": "Producers hate prospecting, and commercial accounts renew annually.",
+   "budget_evidence": "Business insurance B2B CPL $424 (F04-S027). Agency willingness to pay per appointment is U. The licensing boundary on 'solicit' is unclear (F04-S009). Use only after a licensing review.",
+   "source_ids": [
+    "F04-S002",
+    "F04-S003",
+    "F04-S009",
+    "F04-S027",
+    "F04-S035"
+   ]
+  }
+ ],
+ "offer": "'Lab-market pipeline pilot': within 30 days, 3-8 qualified first meetings with lab decision-makers at accounts the client approves, booked by a chemistry-trained setter. $500 setup (refunded if fewer than 3 meetings are held) plus $300 per held qualified meeting, capped at 8. No-shows are free and rebooked. Disputed meetings are decided by the written qualification checklist. After the pilot, $1,500/month plus $275 per held meeting, month to month.",
+ "pricing": {
+  "our_price": "Pilot: $500 setup + $300/held meeting (cap 8). Ongoing: $1,500/month + $250-300/held meeting (~$2,800/month blended at ~5 meetings). Later target $3,500+/month once case studies exist.",
+  "rationale": "Undercuts US-staffed firms (CIENCE $5,999 for one US SDR seat; SalesRoads $11,950) while charging more than the poorly evidenced generic per-meeting range of $15-500. The hybrid fee funds list-building and deliverability work whether or not meetings happen, which removes the main per-meeting dispute incentive that SalesHive describes.",
+  "competitor_prices": [
+   {
+    "competitor": "CIENCE",
+    "price": "$2,000/mo campaign team + $499/mo platform + SDR $1,750/mo offshore or $3,500/mo US; bonus vs held-meeting target",
+    "source_id": "F04-S010",
+    "grade": "C"
+   },
+   {
+    "competitor": "SalesRoads",
+    "price": "$11,950 per 4 weeks for 1 dedicated SDR; $16,750 for 2; $43,150 for 6",
+    "source_id": "F04-S013",
+    "grade": "C"
+   },
+   {
+    "competitor": "Leadium",
+    "price": "Not published; budget bands start at $2,500-3,500/month; month-to-month",
+    "source_id": "F04-S012",
+    "grade": "C"
+   },
+   {
+    "competitor": "Sopro",
+    "price": "From ~GBP3,000/month; no minimum contract",
+    "source_id": "F04-S015",
+    "grade": "C"
+   },
+   {
+    "competitor": "SalesHive",
+    "price": "Custom quote; explicitly 'No per-meeting pricing'",
+    "source_id": "F04-S025",
+    "grade": "C"
+   },
+   {
+    "competitor": "Belkins",
+    "price": "Not published; packages by appointments/year (30+/100+/200+); its blog cites basic retainers ~$2,000/mo and per-appointment $50-500",
+    "source_id": "F04-S011",
+    "grade": "C/D"
+   },
+   {
+    "competitor": "Martal Group",
+    "price": "Flat monthly fee (+commission on higher tiers); 3-4 month pilot; no public dollar figure",
+    "source_id": "F04-S014",
+    "grade": "C"
+   },
+   {
+    "competitor": "Generic market (vendor blog)",
+    "price": "$15-100 per meeting; $25-50/hour",
+    "source_id": "F04-S029",
+    "grade": "D"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "US",
+    "metric": "Analytical laboratory instrument manufacturing establishments (NAICS 334516), 2023",
+    "value": "652 (50,576 employees; 184 with <5 emp, 101 with 20-49)",
+    "source_id": "F04-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Other professional equipment merchant wholesalers (NAICS 423490, includes lab equipment distributors), 2023",
+    "value": "2,392",
+    "source_id": "F04-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "R&D in biotechnology (541714) / other physical & life sciences R&D (541715) establishments, 2023 (potential buyers and lab-service vendors)",
+    "value": "5,670 / 12,929",
+    "source_id": "F04-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "NAICS 334516 / 423490 establishments",
+    "value": "19 / 102",
+    "source_id": "F04-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Insurance agencies & brokerages (524210)",
+    "value": "133,728 (96,709 with <5 employees)",
+    "source_id": "F04-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Insurance agencies & brokerages (524210)",
+    "value": "5,679 (4,169 <5 emp; 990 5-9; 299 10-19; 132 20-49)",
+    "source_id": "F04-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County, IL",
+    "metric": "Insurance agencies & brokerages (524210)",
+    "value": "91 (67 <5 emp)",
+    "source_id": "F04-S003",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "Computer systems design & related services (5415; MSPs sit mainly in 541512/541513/541519)",
+    "value": "145,813 (541512: 58,113)",
+    "source_id": "F04-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "5415 / 541512 establishments",
+    "value": "6,023 / 2,200 (1,653 of 541512 have <5 emp)",
+    "source_id": "F04-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County, IL",
+    "metric": "5415 / 541512 establishments",
+    "value": "57 / 15",
+    "source_id": "F04-S003",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign-Urbana",
+    "metric": "UIUC Research Park",
+    "value": "100+ companies present, 350+ startups nurtured, 2,000+ employees",
+    "source_id": "F04-S034",
+    "grade": "C"
+   }
+  ],
+  "notes": "The reachable client universe for the lab niche is national, not local: about 650 instrument-maker establishments plus about 2,400 professional-equipment wholesalers plus lab-software and lab-service firms. Perhaps 1,000-2,000 are plausible clients after excluding large firms with in-house SDR teams (E). At about 12-month client lives and 2-6 new clients a month, a single-niche firm needs about 25-70 new logos a year, which is 2-5% of that universe a year (E). That is feasible, but the market ceiling binds before 100 clients. The P&C niche has the largest local count (91 in Champaign County), and the MSP universe is the largest nationally. Neither gives this founder a skill edge. Census API calls now require a key, so CBP 2023 flat files were used instead."
+ },
+ "competitors": [
+  {
+   "name": "CIENCE",
+   "pricing": "$2,000 + $499 + $1,750 (offshore) or $3,500 (US) per SDR per month",
+   "positioning": "Scaled multi-channel SDR-as-a-service with own data platform; month-to-month",
+   "weakness": "Trustpilot 1.6/5 on 21 reviews, 95% 1-star: off-ICP or 'fabricated' leads, no refund after 6 months of zero results (D)",
+   "source_id": "F04-S031"
+  },
+  {
+   "name": "SalesRoads",
+   "pricing": "$11,950 per 4 weeks for one dedicated US SDR",
+   "positioning": "Premium US-based cold-calling SDR teams, cancel anytime",
+   "weakness": "Price; out of reach for $2-20M instrument makers",
+   "source_id": "F04-S013"
+  },
+  {
+   "name": "Belkins",
+   "pricing": "Retainer packages by yearly appointment volume; no public prices",
+   "positioning": "Multi-channel appointment setting; acquires many clients via Clutch (~$140 per lead, 3% lead-to-deal)",
+   "weakness": "No guarantee; at least one review cites useless leads and sign-up pressure (D)",
+   "source_id": "F04-S011"
+  },
+  {
+   "name": "SalesHive",
+   "pricing": "Custom quotes; 12-month or month-to-month; no per-meeting pricing",
+   "positioning": "US SDR teams sold on activity volume (100-500+ touches/day)",
+   "weakness": "Does not guarantee meeting counts",
+   "source_id": "F04-S025"
+  },
+  {
+   "name": "Leadium",
+   "pricing": "Budgets from $2,500/month",
+   "positioning": "Outsourced appointment setting; month-to-month; 7-10 day launch",
+   "weakness": "No outcome guarantees",
+   "source_id": "F04-S012"
+  },
+  {
+   "name": "Martal Group",
+   "pricing": "Flat fee + optional commission; 3-4 month pilot",
+   "positioning": "Tech/B2B outbound with SDR + AE options",
+   "weakness": "Pilot lock-in of 3-4 months; generalist",
+   "source_id": "F04-S014"
+  },
+  {
+   "name": "Sopro",
+   "pricing": "From ~GBP3k/month",
+   "positioning": "UK-based managed prospecting at volume",
+   "weakness": "Generalist; UK-centric",
+   "source_id": "F04-S015"
+  },
+  {
+   "name": "AI-SDR tools and do-it-yourself stacks (Instantly, Smartlead, Apollo, Clay)",
+   "pricing": "$39-$205/month per tool",
+   "positioning": "Vendors can run cold email themselves for a few hundred dollars",
+   "weakness": "Needs someone who knows the buyer and handles calls and replies well, which is the founder's opening",
+   "source_id": "F04-S018"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "Direct cold calls to vendor main lines asking for the sales leader, plus a short personalised email from the founder's own domain",
+    "why": "Small instrument makers have few reps and an owner or VP who takes calls. The founder's chemistry fluency shows within 30 seconds. Dogfooding is how incumbents sell too.",
+    "cost_per_month": "$66-115 (Apollo Basic + Quo)",
+    "expected_conversion": "75-150 dials/week -> 8-15 conversations -> 2-4 discovery calls -> 15-25% close (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "LinkedIn manual messages to VP Sales / US country managers of foreign instrument makers",
+    "why": "US subsidiaries (e.g., Linseis Inc) have tiny US teams",
+    "cost_per_month": "$0 (free account; no automation tools, U on LinkedIn ToS)",
+    "expected_conversion": "10-20% acceptance, 2-5% to call (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Proof-first offer: book 2 real meetings for a vendor at no charge, then ask for a paid pilot",
+    "why": "Converts scepticism about a 19-year-old into evidence. Use sparingly, as it is not a demand test on its own.",
+    "cost_per_month": "founder time only",
+    "expected_conversion": "50% to paid pilot if meetings are good (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Trade shows as a visitor (e.g., Pittcon, SLAS), walking exhibitor booths",
+    "why": "Hundreds of target vendors in one hall; the founder can attend cheaply",
+    "cost_per_month": "Event fees and travel U (not retrieved)",
+    "expected_conversion": "U",
+    "grade": "U"
+   },
+   {
+    "channel": "Clutch/agency directories and SEO",
+    "why": "Belkins reports ~$140 per lead and 3% lead-to-deal from Clutch",
+    "cost_per_month": "Bid-based, U",
+    "expected_conversion": "3% lead-to-deal (Belkins, D)",
+    "grade": "D"
+   },
+   {
+    "channel": "Referrals from satisfied clients",
+    "why": "85% of agencies win business by referral and 71% report very high referral ROI",
+    "cost_per_month": "$0",
+    "expected_conversion": "Only after month 4-6",
+    "grade": "B/C"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": "Selling to vendors: ~300 emails + 75-150 dials + 30 LinkedIn messages. Delivering per client: ~250 emails + 60-100 dials.",
+   "reply_or_connect_rate": "Vendor outreach 2-5% positive reply; phone connects to a decision-maker 8-12% of dials (E)",
+   "meeting_rate": "Delivery: about 5-15 meetings per client per month at Martal-scale volume (Martal reports 5-15 'flipped' leads from 9-12k emails and 250-450 calls, C). A lighter founder-run programme: 3-6 held per month (E).",
+   "close_rate": "15-25% of vendor discovery calls to a paid pilot; 50-60% of pilots to a retained client (E)",
+   "cycle_days": "14-30 days to pilot; 30 days of pilot; client decides about day 45-60",
+   "grade": "E",
+   "notes": "Agencies report cold outreach as a weak channel: 18% report negative ROI (F04-S041) and outbound produces new business for only 33% of agencies (F04-S040). The founder's own outbound is the only channel that tests the offer quickly."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "CAN-SPAM: no deceptive headers or subjects, physical postal address, working opt-out honoured within 10 business days; applies to B2B; client and sender both liable",
+   "authority_or_statute": "15 USC 7701 et seq.; FTC compliance guide (penalty up to $53,088 per email)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S006"
+  },
+  {
+   "requirement": "Gmail/Yahoo sender rules: SPF/DKIM (bulk: plus DMARC with alignment), one-click unsubscribe for bulk, spam rate <0.10% (never 0.30%), Yahoo unsubscribes within 2 days",
+   "authority_or_statute": "Google Workspace Admin Help 81126; Yahoo Sender Hub",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S004"
+  },
+  {
+   "requirement": "TCPA: no autodialer or prerecorded/artificial voice calls to cell numbers without prior express consent; telephone solicitations to residential subscribers only 8am-9pm and not to DNC-registered numbers. Hence manual dialing of business lines only, no texting prospects, and screen sole-proprietor mobiles.",
+   "authority_or_statute": "47 USC 227; 47 CFR 64.1200(a)(1)(iii), (c), (e)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S008"
+  },
+  {
+   "requirement": "Telemarketing Sales Rule: B2B calls exempt except the misrepresentation and false-statement provisions (310.3(a)(2),(4)) and sales of nondurable office/cleaning supplies",
+   "authority_or_statute": "16 CFR 310.6(b)(7) (amended 2024)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S007"
+  },
+  {
+   "requirement": "Illinois Telephone Solicitations Act (815 ILCS 413) and Automatic Telephone Dialers Act (815 ILCS 305): disclosure and hours rules",
+   "authority_or_statute": "ilga.gov returned HTTP 503 on 2026-12-05, so the text was NOT verified (U). Operate as if 8am-9pm, identify name and company at call start, honour do-not-call requests, use no recorded messages.",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S008"
+  },
+  {
+   "requirement": "Insurance producer licensing (only for the P&C niche): a person may not 'solicit' (ask or urge someone to apply for a particular kind of insurance from a particular company) without a licence, and unlicensed persons may not be paid for soliciting. Illinois P&C licence: 20 prelicensing hours per line plus Pearson VUE exams.",
+   "authority_or_statute": "NAIC Producer Licensing Model Act secs. 2N, 3, 13; Illinois Dept of Insurance; Illinois statute text (215 ILCS 5/500-) U",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": null,
+   "source_id": "F04-S009"
+  },
+  {
+   "requirement": "Hiring freelance SDRs: a written contract (parties, itemised services, rate, due date) for work of $500 or more in 120 days; pay within 30 days if no due date",
+   "authority_or_statute": "Illinois Freelance Worker Protection Act, 820 ILCS 193 (contracts after 2024-07-01)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S036"
+  },
+  {
+   "requirement": "Hiring employee SDRs: $15.00/h minimum wage (18+), 1 h paid leave per 40 worked (up to 40 h/yr), payroll registration (IDES/IDOR, U)",
+   "authority_or_statute": "Illinois Minimum Wage Law; Paid Leave for All Workers Act",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": "F04-S024"
+  },
+  {
+   "requirement": "Business form: a sole proprietorship is enough to test. An LLC is optional (Illinois filing fee not retrieved, U). An assumed-name filing is needed if trading under a brand (U). General liability or E&O insurance is optional at test stage.",
+   "authority_or_statute": "Illinois SOS (site returned 403)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": "F04-S036"
+  },
+  {
+   "requirement": "Data and platform terms: no scraping or automation on LinkedIn; follow Apollo/Clay terms on data use; avoid EU/UK prospects (GDPR/PECR) and California-specific consumer data issues",
+   "authority_or_statute": "Platform ToS (not retrieved, U)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F04-S017"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Kick-off: client signs a 1-page order form with the written qualification checklist, target account list approval and calendar access",
+    "who": "Founder",
+    "hours_per_unit": 3,
+    "tools": "Google Docs, Calendly/Google Calendar"
+   },
+   {
+    "step": "Build 500-1,000 contacts at approved accounts (lab manager, QA/QC manager, R&D director, procurement) and verify emails",
+    "who": "Founder, then SDR",
+    "hours_per_unit": 4,
+    "tools": "Apollo Basic, Clay Launch (optional), email verification"
+   },
+   {
+    "step": "Write 3-step plain-text sequences in the client's voice with a technical hook (method, compliance, throughput)",
+    "who": "Founder",
+    "hours_per_unit": 3,
+    "tools": "Google Docs"
+   },
+   {
+    "step": "Set up 2-3 secondary domains and 2 inboxes each (SPF/DKIM/DMARC); warm up for 14-21 days",
+    "who": "Founder",
+    "hours_per_unit": 2,
+    "tools": "Google Workspace, Instantly or Smartlead"
+   },
+   {
+    "step": "Send (<=30/inbox/day) and handle replies the same day",
+    "who": "SDR",
+    "hours_per_unit": 6,
+    "tools": "Instantly/Smartlead"
+   },
+   {
+    "step": "Manual calls to published direct and main lines; 60-100 dials/week per client, 9-11am and 3-5pm buyer time",
+    "who": "SDR",
+    "hours_per_unit": 10,
+    "tools": "Quo"
+   },
+   {
+    "step": "Book; send invite plus agenda; reconfirm 24 h and 1 h before; rebook no-shows",
+    "who": "SDR",
+    "hours_per_unit": 2,
+    "tools": "Calendar, Quo"
+   },
+   {
+    "step": "Verify held meeting (client form within 48 h); QA call recordings weekly; invoice weekly",
+    "who": "Founder",
+    "hours_per_unit": 2,
+    "tools": "Stripe/QuickBooks (pricing U), HubSpot free CRM (U)"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "Apollo.io Basic",
+    "price": "$49/user/month (Professional $99)",
+    "purpose": "Contact data and sequencing"
+   },
+   {
+    "tool": "Instantly Outreach Growth",
+    "price": "$47/month ($37.6 annual)",
+    "purpose": "Cold email sending and warm-up"
+   },
+   {
+    "tool": "Smartlead Base (alternative)",
+    "price": "$39/month",
+    "purpose": "Cold email sending"
+   },
+   {
+    "tool": "Clay Launch",
+    "price": "$54-60/month entry tier",
+    "purpose": "Enrichment and personalisation"
+   },
+   {
+    "tool": "Quo Starter",
+    "price": "$15-19/user/month",
+    "purpose": "Business phone, unlimited US calling (fair use)"
+   },
+   {
+    "tool": "Google Workspace inboxes + domains",
+    "price": "Price not rendered on Google's page (U); domains ~$10-15/yr (E)",
+    "purpose": "Sending infrastructure"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "~$2,800/client/month blended ($1,500 + ~5 held meetings x $260); pilot $500 + $300/meeting",
+  "variable_cost_per_unit": "Tools/data ~$250-400/client/month (C prices) + card fees ~3%. If an SDR delivers it, ~$1,700-1,800/client/month (a part-time student at $17-20/h for ~80 h, or 1 FTE at $4,500 per 2.5 clients)",
+  "gross_margin_pct": "Founder-delivered ~85-88% (before his ~25 h/client-month); SDR-delivered ~24-35% before management",
+  "cac": "Cash ~$300-1,200 per retained client (data, trips, free meetings) plus ~15-25 founder hours",
+  "ltv": "~12.5-month life at 8%/month churn: revenue ~$35k; gross profit ~$8-12k SDR-delivered or ~$30k founder-delivered",
+  "payback_months": "<1 month on cash CAC; 2-4 months counting founder selling time at $30/h",
+  "grade": "E (inputs C/A)",
+  "notes": "Volumes for monthly owner profit at $2,800/client, SDR-delivered contribution ~$700-950/client after ~10% management. $5k/mo: 2 founder-delivered + ~3-4 SDR-delivered clients. $10k/mo: ~10-12 clients with founder full-time QA. $25k/mo: ~30 clients and ~12 SDRs plus a manager. $50k/mo: ~60 clients. Founder-delivered, the business pays ~$85-100 per founder hour, an excellent student wage but not an enterprise."
+ },
+ "answers_28": {
+  "q01": "First meetings with qualified lab-side buyers for lab instrument, software and service vendors, as a paid pilot and then a hybrid retainer plus per held meeting.",
+  "q02": "The vendor's owner, VP Sales or US country manager, at firms with roughly 10-200 staff.",
+  "q03": "Few reps cover a national territory; one won instrument or LIMS deal is worth $10k-250k; an in-house SDR costs ~$5k+/month loaded and takes 3-6 months to ramp (F04-S016, S022).",
+  "q04": "Top-of-funnel pipeline with technically credible first conversations that generic offshore SDRs cannot hold.",
+  "q05": "Monthly; meetings billed weekly.",
+  "q06": "CIENCE, SalesRoads, Belkins, SalesHive, Leadium, Martal, Sopro, Callbox, freelancers, and DIY stacks (Apollo/Instantly/Clay) plus AI-SDR tools.",
+  "q07": "Their own outbound, Clutch (Belkins: ~$140/lead, 3% lead-to-deal), SEO/content and referrals (85% of agencies cite referrals).",
+  "q08": "SDR seats: $4,249-5,999/month (CIENCE single seat), $11,950/4 weeks (SalesRoads), $2,500+/month (Leadium budgets), GBP3k+ (Sopro). Per meeting: only grade-D blog ranges ($15-100; $50-500).",
+  "q09": "Founder-delivered gross ~85-88% (his time excluded). SDR-delivered contribution ~24-35%; net SDE margin ~10-20% at 10-30 clients (E); agency benchmark average net 13%, ~30% for narrowed specialists (team T13-S001/S018, B).",
+  "q10": "Vendor sale 2-4 weeks to pilot and 30-60 days to retained. Meeting-to-revenue for the client: 1-12 months, which is a churn risk.",
+  "q11": "No licence for lab or MSP niches. CAN-SPAM, Gmail/Yahoo rules, TCPA (manual dialing only), TSR misrepresentation rules, Illinois telemarketing acts (text U). P&C niche: producer-licensing boundary (needs a partner or licence). Employment law once hiring.",
+  "q12": "Moderate. Age is invisible on the phone, and chemistry fluency plus a performance-priced pilot offsets having no track record. Credibility will be hardest with VP Sales at larger firms.",
+  "q13": "~$300-600 for the first 2-3 months of tools and domains.",
+  "q14": "~$30-60k to carry 4-8 SDR FTE and receivables ahead of revenue to reach ~20 clients; more capital does not create demand.",
+  "q15": "Whether vendors will pay upfront ($500 pilot fees) and convert to a monthly fee, whether he can book held meetings with lab buyers, show rate, and the client-reported opportunity rate.",
+  "q16": "No paid pilot after ~600 vendor touches and 15 conversations; or fewer than 4 held meetings per pilot after ~1,500 prospect touches; or clients report <15% of meetings becoming opportunities; or spam complaints over 0.3%.",
+  "q17": "15 h/week in term: ~5 h selling, ~8-10 h delivery for 1-2 clients, 1-2 h admin. Full-time from summer.",
+  "q18": "Yes for delivery (student SDRs with scripts, QA and call recording). Selling to vendors stays founder-led until a closer is affordable.",
+  "q19": "Partially: month-to-month retainers, ~8%/month churn assumed (E).",
+  "q20": "Little. Niche knowledge, lab-buyer lists, client case studies and the founder's technical credibility are mild advantages; tools are commodities.",
+  "q21": "Deliverability collapse (domain burn), SDR turnover (~34%/yr, D), meeting-quality disputes, founder bandwidth in exam periods, client concentration.",
+  "q22": "Demand (signing vendors) and then quality control at scale, not capital.",
+  "q23": "SDR capacity ahead of signed demand ($10-50k accelerates only with a waitlist); beyond that it subsidises.",
+  "q24": "Pro-cyclical. Budget cuts are the #1 agency churn reason (42%), and Bruker reports US academic buyers delaying purchases after 2025 funding cuts. Some vendors outsource more instead of hiring, which partly offsets this.",
+  "q25": "Pilots that book meetings that never convert; disputes and non-payment under per-meeting pricing; founder becoming the only producer; churn faster than replacement; deliverability bans; AI-tool price compression.",
+  "q26": "Sale to a larger outbound agency or a vendor-marketing firm at ~2.5-3.5x SDE if under $500k (FE International); founder-dependent books often fetch less or are unsellable. Earn-outs pay ~21% of potential dollars.",
+  "q27": "Cold calling, copywriting, deliverability, B2B selling and pricing, hiring and QA of reps, and deep knowledge of the lab-equipment market and its buyers. All transferable, including to any life-science venture later.",
+  "q28": "Modestly. It can fund itself and throw off ~$40-80k/yr during college and build a vendor and buyer network in the lab market. It is a launchpad for a product, distribution or manufacturer's-rep business, not a $60M vehicle on its own."
+ },
+ "verified_numbers": [
+  {
+   "claim": "CIENCE outsourced SDR price",
+   "team_value": "$2,000/mo team + $499 platform + SDR $1,750 offshore / $3,500 US",
+   "verified_value": "Same; month-to-month; bonus starts at 60% of held-meeting target; 1 offshore seat all-in $4,249, 1 US seat $5,999",
+   "changed": false,
+   "source_id": "F04-S010",
+   "grade": "C"
+  },
+  {
+   "claim": "Per-held-meeting market price",
+   "team_value": "$200-500/meeting (E)",
+   "verified_value": "No named firm publishes per-meeting prices; vendor blogs conflict ($15-100 SalesRoads; $50-500 Belkins, both D); SalesHive refuses per-meeting pricing. The market prices SDR seats ($2,500-11,950/month)",
+   "changed": true,
+   "source_id": "F04-S028",
+   "grade": "D"
+  },
+  {
+   "claim": "Sopro B2B CPL (IT/MSP, business insurance)",
+   "team_value": "$501 / $424",
+   "verified_value": "Same ($501 range $385-617; $424 range $388-460); 'lead' undefined; no life-science line; updated 2025-09-22",
+   "changed": false,
+   "source_id": "F04-S027",
+   "grade": "C"
+  },
+  {
+   "claim": "Clay entry price",
+   "team_value": "Launch from $167/mo; Growth $446/mo",
+   "verified_value": "Launch tiers start at $54/mo annual or $60 monthly (headline $167); Growth from $185-205",
+   "changed": true,
+   "source_id": "F04-S020",
+   "grade": "C"
+  },
+  {
+   "claim": "Apollo price",
+   "team_value": "Prices not rendered",
+   "verified_value": "Basic $49/user/mo; Professional $99 (schema data)",
+   "changed": true,
+   "source_id": "F04-S017",
+   "grade": "C"
+  },
+  {
+   "claim": "Gmail spam-rate rule",
+   "team_value": "<0.3%",
+   "verified_value": "Keep below 0.10%; never reach 0.30%; bulk = >5,000/day to Gmail; Yahoo: unsubscribes within 2 days",
+   "changed": true,
+   "source_id": "F04-S004",
+   "grade": "A"
+  },
+  {
+   "claim": "CAN-SPAM penalty and B2B coverage",
+   "team_value": "$53,088/email; no B2B exemption",
+   "verified_value": "Same (Jan-2024 adjustment shown)",
+   "changed": false,
+   "source_id": "F04-S006",
+   "grade": "A"
+  },
+  {
+   "claim": "Founder-run gross margin",
+   "team_value": "85-95%",
+   "verified_value": "True only if founder time is free; SDR-delivered contribution ~24-35% given Illinois $15 minimum wage and $61,840 Champaign sales-rep median",
+   "changed": true,
+   "source_id": "F04-S022",
+   "grade": "E (wage inputs A)"
+  },
+  {
+   "claim": "Agency exit multiples",
+   "team_value": "2.5-3.5x SDE (<$500k EBITDA)",
+   "verified_value": "Same (FE International, 2026-10-19); also only 21% of potential earn-out dollars paid; founder-run sales means SDE pricing and longer earn-outs",
+   "changed": false,
+   "source_id": "F04-S026",
+   "grade": "C"
+  },
+  {
+   "claim": "Year-3 owner income",
+   "team_value": "T14 base $90k; T13 base $80k; blind scorers ~$50k",
+   "verified_value": "Model base: SDE ~$51k in year 3 (~$20k after charging selling time at market wage); $78k in year 4",
+   "changed": true,
+   "source_id": "F04-S022",
+   "grade": "E"
+  },
+  {
+   "claim": "Illinois P&C producer licence",
+   "team_value": "U",
+   "verified_value": "20 prelicensing hours per P&C line (7.5 in classroom), Pearson VUE exams; NAIC model defines 'solicit' broadly; Illinois age rule and statute text U",
+   "changed": true,
+   "source_id": "F04-S035",
+   "grade": "A"
+  },
+  {
+   "claim": "SDR ramp and turnover",
+   "team_value": "not given (ramp cost $6-10k E)",
+   "verified_value": "Ramp 3-6 months (C); SDR turnover 34%, tenure 1.8 years (Bridge Group 2021 via SalesRoads, D)",
+   "changed": true,
+   "source_id": "F04-S030",
+   "grade": "D"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "2 secondary .com domains",
+    "usd": 25,
+    "why": "Protect the main domain while sending cold email"
+   },
+   {
+    "item": "Google Workspace: 4 sending inboxes x 3 months",
+    "usd": 100,
+    "why": "Authenticated sending (price page did not render; estimate)"
+   },
+   {
+    "item": "Instantly Outreach Growth x 3 months (or Smartlead Base)",
+    "usd": 141,
+    "why": "Sequencing, warm-up and reply handling"
+   },
+   {
+    "item": "Apollo Basic x 2 months (start on free tier)",
+    "usd": 98,
+    "why": "Contact data for vendor targets and pilot lists"
+   },
+   {
+    "item": "Quo Starter x 3 months",
+    "usd": 57,
+    "why": "Business phone for manual dialing"
+   },
+   {
+    "item": "Clay Launch x 1 month, only after a pilot is signed",
+    "usd": 60,
+    "why": "Enrichment for the first client list"
+   },
+   {
+    "item": "One day trip: Moline (Parr) and Vernon Hills/Lake Bluff (Heathrow, Buehler) in-person visits, only if phone contact gets a yes",
+    "usd": 90,
+    "why": "In-person credibility with Illinois vendors"
+   },
+   {
+    "item": "Unspent reserve",
+    "usd": 429,
+    "why": "Do not spend; keep for a second niche test if the first fails"
+   }
+  ],
+  "day1": [
+   "Pick ICP-1 and ICP-2; take the 43 organisations in prospects.csv and extend to 150 small vendors",
+   "Write the 1-page offer, qualification checklist and order form",
+   "Buy 2 domains; set up SPF/DKIM/DMARC; start inbox warm-up",
+   "Write the call script; make 25 practice dials to vendor main lines"
+  ],
+  "week1": [
+   "150 dials and 100 personal emails from the main domain to vendor sales leaders",
+   "Goal: 10 conversations, 4 discovery calls",
+   "Book 2 'proof' meetings for one vendor at no charge to create a case study",
+   "Track every touch in a CRM sheet"
+  ],
+  "month1": [
+   "Sign 2 paid pilots ($500 upfront each), or written LOIs stating the price",
+   "Launch pilot campaigns once domains are warm (day 14-21)",
+   "Deliver 3+ held meetings per pilot; measure show rate and get client feedback within 48 h",
+   "Keep vendor-side outreach at ~300 touches/week"
+  ],
+  "day90": [
+   "2+ retained clients paying >=$1,500/month",
+   "Cumulative cash collected >=$4,000",
+   "Show rate >=75%; client-reported meeting-to-opportunity >=20%",
+   "Spam complaints <0.1%; zero CAN-SPAM/TCPA issues",
+   "Decide on the first part-time SDR hire"
+  ],
+  "continue_if": "By day 90: >=2 clients retained at >=$1,500/month, >=$4,000 cash collected, show rate >=75%, >=20% of held meetings judged opportunities by clients, Gmail spam rate <0.1%",
+  "pivot_if": "Vendors take calls (>=8 discovery calls) but <=1 pays: switch the ICP to lab-software/testing-services vendors (ICP-2), or after a licensing review to local P&C agencies with a flat, non-contingent fee. If meetings book but <15% become opportunities: narrow to industrial/QC buyers only",
+  "kill_if": "By day 60: 0 paid pilots after >=600 vendor touches and >=15 decision-maker conversations; or <4 held meetings for a pilot after ~1,500 prospect touches; or spam complaints >0.3%; or both pilot clients decline to continue at any price",
+  "why_this_tests_real_demand": "Success requires vendors to pay cash upfront and then renew monthly at a stated price, with held meetings verified by the client. A website, logo or LLC counts for nothing here."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "Six consecutive months with >=5 retained clients, >=$12k MRR, churn <=6%/month, >=2 part-time SDRs delivering clients at >=75% show rate under founder QA, SDR-delivered accounts showing >=25% contribution after wages, and at least one client renewal at a higher price.",
+  "accelerate_vs_subsidise": "$10-50k accelerates only when signed demand exceeds delivery capacity (a waitlist). Money for closers, an SDR floor or a $500k+ agency acquisition subsidises in the base case, because demand and churn, not capital, are the constraints. This is not a capital-absorbing business."
+ },
+ "recession_behaviour": "Pro-cyclical and fragile. Budget cuts are the top reason agencies lose clients (42%). Lab vendors exposed to academic buyers are already facing a demand shock: Bruker reports that 2025 US funding cuts had a material adverse effect. Some vendors may outsource instead of hiring SDRs, which only partly offsets this. Expect monthly churn to rise from ~8% toward 12%+ in a downturn (E).",
+ "failure_modes": [
+  "Meetings held but never converted, so clients churn after the pilot (long instrument cycles hide ROI)",
+  "Qualification disputes and non-payment under per-meeting pricing (SalesHive: per-booking pay drives volume over quality)",
+  "Domain or inbox burn from over-sending; Gmail rejects above a 0.3% spam rate",
+  "Founder is the only producer; exams or organic chemistry squeeze delivery, and the client churns",
+  "Student SDR turnover each semester; quality drops (~34% annual SDR turnover even in industry, D)",
+  "Commoditisation: vendors run Instantly/Apollo/AI-SDR stacks themselves for $100-300/month",
+  "Client concentration: one client at >25% of revenue",
+  "Academic-funding shock spreading to industrial lab capex"
+ ],
+ "exit": {
+  "path": "Sell to a larger outbound or life-science marketing agency, or merge into a client. Realistically the value is the cash and skills it generates. Under $250k SDE with founder-run sales it may be unsellable apart from the client contracts.",
+  "comps": [
+   {
+    "deal_or_benchmark": "FE International agency benchmark: <$500k EBITDA",
+    "multiple": "2.5-4x EBITDA (usually 2.5-3.5x SDE); revenue 0.4-1.0x",
+    "source_id": "F04-S026",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "FE International: $1-2.5M EBITDA agencies",
+    "multiple": "4-6.5x EBITDA",
+    "source_id": "F04-S026",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Flippa listing: agency with 'lead generation systems', asking price",
+    "multiple": "2.7x annual profit (asking, LOI received)",
+    "source_id": "F04-S039",
+    "grade": "D"
+   }
+  ]
+ },
+ "realistic_ceiling": "Owner-operated: ~$60-120k/yr SDE (base). A disciplined specialist with 30-60 clients: ~$300-700k EBITDA (optimistic tail, ~top decile). Above ~$1M EBITDA needs a multi-vertical national agency, which this niche choice works against.",
+ "pathway_c": "The agency is a paid way to map the lab-equipment market. Within 2-3 years the founder would know which vendors grow, which buyers purchase, and where US distribution is thin. Three larger plays follow: (1) a commission-based manufacturer's representative or distributor for foreign instrument makers entering the US (commission economics U, not researched); (2) acquiring a small lab-equipment distributor or service company with uncle-backed capital once competence is shown (multiples not researched here, U); (3) a vertical data or intent product for lab vendors. None is proven by this research. The agency's honest role is cash, skills and network.",
+ "wrong_if": [
+  "Lab vendors routinely pay $500+/held meeting or $4k+/month for specialist setters (would raise margins enough to scale)",
+  "SDR-delivered clients retain for more than 18 months (churn <=5%/month)",
+  "Part-time student SDRs reach founder-level meeting quality within 4 weeks",
+  "Industrial/biopharma lab capex holds up while academic demand recovers (would widen the client universe)",
+  "AI-SDR tools make one SDR serve 5+ clients at the same quality (margin up), or make vendors stop outsourcing (demand down)",
+  "Illinois law treats non-contingent P&C appointment fees as clearly lawful, making the local P&C niche cheaper to sell in person",
+  "The founder leaves the premed track early and sells full-time (optimistic case)"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi [Name], this is [Founder] in Champaign, Illinois. I'll be quick. I set up first meetings between instrument companies and lab managers and QA/QC leads. I have a chemistry research background, so the conversations are technical, not scripted. Most small instrument makers I talk to have a handful of reps covering the whole US. Is prospecting something your reps do themselves today? [Listen] What does a good first meeting look like for you: which labs, which roles? [If fit] I run a 30-day pilot: $500 setup, refunded if I don't get you 3 qualified meetings that are actually held, then $300 per held meeting, capped at 8. Could we take 15 minutes this week to agree the target list and what counts as qualified?",
+  "cold_emails": [
+   "Subject: first meetings with [industry] QC labs\n\nHi [Name], [Company] sells [product] into [QC/biopharma/testing] labs with what looks like a small US team. I book first meetings between instrument vendors and lab managers, QA/QC leads and R&D directors. I have a chemistry research background, so I can talk method and throughput, not just 'do you have 15 minutes'. Pilot: $500 setup, refunded if fewer than 3 qualified meetings are held in 30 days, then $300 per held meeting. Worth a 15-minute call?\n\n[Founder], [Business name], [postal address]. Reply 'no' and I won't email again.",
+   "Subject: re: first meetings with [industry] QC labs\n\n[Name], one specific idea: labs running [method/regulation, e.g. USP <711> dissolution] are often re-evaluating [category] in Q1 budgets. I'd target [3 named account types] and only count a meeting if your rep says it was the right person. Open to a quick look at a draft target list?\n\n[signature, address, opt-out line]",
+   "Subject: close the loop?\n\n[Name], I'll assume prospecting is covered. If that changes, the pilot terms stand: 3 held meetings or your setup fee back. Thanks either way.\n\n[signature, address, opt-out line]"
+  ],
+  "linkedin_message": "Hi [Name], I book first meetings between lab-instrument vendors and lab managers and QA/QC leads (chemistry background, based at UIUC). I noticed [Company] covers the US with a small team. Would a pilot where you pay only for held, qualified meetings be useful? Happy to share a draft target list.",
+  "voicemail": "Hi [Name], [Founder] calling from Champaign, Illinois. I set up first meetings between instrument vendors and QA/QC and R&D lab leaders, with a pilot where you only pay for meetings that are held. I'll send a short email. Again, [Founder], [number].",
+  "discovery_questions": [
+   "Who are your best customers by lab type and role, and why did they buy?",
+   "How many US reps do you have, and how many first meetings does each need a month?",
+   "What is your average deal size and time from first meeting to PO?",
+   "What counts as a qualified first meeting, and who on your side takes it?",
+   "What have you tried for outbound before (agency, SDR, trade shows), and why did it stop?",
+   "Which accounts or competitors' customers should we exclude?",
+   "What would make this pilot an obvious yes to continue at day 30?"
+  ],
+  "objections": [
+   {
+    "objection": "We tried an appointment-setting agency and the meetings were junk.",
+    "response": "That's common: per-booking pay rewards volume. That's why the checklist is written before we start, you confirm each meeting within 48 hours, and no-shows or off-profile meetings are free."
+   },
+   {
+    "objection": "You're a student; our buyers are PhDs.",
+    "response": "That's why I'm a fit. I've worked in research labs and can talk method and instrumentation. The pilot is priced so you only pay if your reps say the meeting was real."
+   },
+   {
+    "objection": "Our sales cycle is 9 months; 30 days proves nothing.",
+    "response": "Agreed, so we judge the pilot on meeting quality and opportunity creation, not closed deals, and target QC and testing labs where cycles are shorter."
+   },
+   {
+    "objection": "We can just buy Apollo and Instantly ourselves.",
+    "response": "You can, for about $100 a month. The cost is rep time and deliverability. I handle lists, domains, calls and replies, and you only pay per held meeting."
+   },
+   {
+    "objection": "Send me something.",
+    "response": "Happy to. If I send a 20-account draft target list for your territory, would you look at it for 10 minutes on Thursday?"
+   }
+  ],
+  "proposal_outline": "1) Objective and ICP (lab types, roles, accounts, exclusions) 2) Qualification checklist and held-meeting definition 3) Channels and volumes (emails/week, dials/week) with compliance commitments (CAN-SPAM, opt-outs, manual dialing) 4) Pilot terms: $500 setup refundable below 3 held meetings, $300/held meeting, cap 8, 30 days 5) Reporting (weekly sheet, call recordings on request) 6) Post-pilot hybrid pricing and 30-day notice 7) Dispute rule: client confirms within 48 h or the meeting counts 8) Signatures.",
+  "suppliers_or_partners": [
+   {
+    "name": "Apollo.io",
+    "role": "Contact data",
+    "source_id": "F04-S017"
+   },
+   {
+    "name": "Instantly.ai / Smartlead.ai",
+    "role": "Email sending and warm-up",
+    "source_id": "F04-S018"
+   },
+   {
+    "name": "Clay",
+    "role": "Enrichment",
+    "source_id": "F04-S020"
+   },
+   {
+    "name": "Quo",
+    "role": "Business phone",
+    "source_id": "F04-S021"
+   },
+   {
+    "name": "UIUC students (chemistry, biology, engineering) as part-time SDRs under Illinois wage rules",
+    "role": "Delivery capacity",
+    "source_id": "F04-S024"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Apollo Basic",
+    "price": "$49/user/mo",
+    "purpose": "Data + sequencing"
+   },
+   {
+    "tool": "Instantly Growth",
+    "price": "$47/mo",
+    "purpose": "Cold email"
+   },
+   {
+    "tool": "Quo Starter",
+    "price": "$19/mo",
+    "purpose": "Calling"
+   },
+   {
+    "tool": "Clay Launch (later)",
+    "price": "$54-60/mo",
+    "purpose": "Enrichment"
+   },
+   {
+    "tool": "Google Workspace inboxes",
+    "price": "U (page did not render)",
+    "purpose": "Sending"
+   },
+   {
+    "tool": "Free CRM / Google Sheets",
+    "price": "$0 (U for HubSpot free terms)",
+    "purpose": "Pipeline tracking"
+   }
+  ],
+  "student_weekly_schedule": "Tue/Thu 8:30-10:30am CT: 75-100 vendor dials (East Coast 9:30-11:30). Mon/Wed/Fri 30 min: reply handling and booking. Sunday 2 h: list building and next week's sequences. Wednesday 1 h: client reporting, QA and invoicing. Friday 1.5 h: discovery and pilot calls. ~15 h total; double the dials in breaks and summer.",
+  "weekly_metrics": [
+   {
+    "metric": "Vendor dials / conversations / discovery calls",
+    "target": "100 / 10 / 3"
+   },
+   {
+    "metric": "Vendor emails sent / positive replies",
+    "target": "200 / 4"
+   },
+   {
+    "metric": "Paid pilots signed (cumulative)",
+    "target": "2 by day 45"
+   },
+   {
+    "metric": "Held meetings per active client per week",
+    "target": ">=1"
+   },
+   {
+    "metric": "Show rate",
+    "target": ">=75%"
+   },
+   {
+    "metric": "Client-confirmed qualified share",
+    "target": ">=80%"
+   },
+   {
+    "metric": "Gmail spam rate (Postmaster)",
+    "target": "<0.1%"
+   },
+   {
+    "metric": "Cash collected",
+    "target": ">=$4,000 by day 90"
+   }
+  ],
+  "first_10_actions": [
+   "Read FTC CAN-SPAM guide and Google sender guidelines; write a 1-page compliance checklist",
+   "Pick ICP-1/ICP-2 and extend prospects.csv to 150 small vendors with public main lines",
+   "Write the offer, qualification checklist and order form",
+   "Register 2 sending domains and set up SPF/DKIM/DMARC; start warm-up",
+   "Draft the call script and practise on 25 dials",
+   "Call 150 vendor main lines in week 1; log every outcome",
+   "Book 2 proof meetings for one willing vendor",
+   "Ask for 2 paid pilots ($500 upfront) or signed LOIs with price",
+   "Launch pilot sequences after warm-up; reconfirm every meeting",
+   "Day-30 review with each pilot client, using the continue/pivot/kill numbers"
+  ]
+ },
+ "niche_decision": {
+  "chosen": "Lab / scientific-instrument, lab-software and lab-service vendors (T13-004 niche), restricted to vendors selling into industrial QC, testing, biopharma and CRO labs",
+  "why": [
+   "Founder edge: chemistry and research-lab experience lets him hold a technical first conversation. Generic SDR shops are generalists (CIENCE, SalesHive, Leadium, Martal), and CIENCE's reviews complain of off-ICP leads.",
+   "Value per meeting: instrument and LIMS deals run $5k-250k+ (E), and manufacturing CPL is $391 vs construction $227 (Sopro, C). That supports $300/meeting or a $1.5k+ retainer.",
+   "Client buyers have small US teams: US subsidiaries of foreign makers and small makers (e.g., Linseis Inc, GOW-MAC, SRI) are natural outsourcing buyers (E, team sizes not verified).",
+   "Pathway C: builds a network in a market adjacent to his science/medical future; the P&C and MSP niches do not."
+  ],
+  "against_it": [
+   "Bruker 10-K (A): 2025 US academic funding cuts had a material adverse effect. Avoid academic-dependent vendors.",
+   "Long instrument sales cycles hide ROI within a 30-90 day pilot, which raises churn risk.",
+   "Small universe: ~650 US instrument establishments (A), only 19 in Illinois, so no local in-person advantage."
+  ],
+  "runner_up": "Independent commercial P&C agencies (T14-002): 91 agencies in Champaign County and 5,679 in Illinois (A), so it can be sold door to door. But the NAIC 'solicit' definition (A) makes unlicensed booking of coverage reviews a grey area (Illinois text U); agents' per-appointment willingness to pay is U; and the founder has no edge. Use it only as a pivot after a licensing review, or with the founder getting an Illinois P&C licence (20 h per line plus exam; age rule U).",
+  "rejected": "MSP/IT (T14-001 default): the largest universe (58,113 US / 2,200 IL establishments in 541512) and a high CPL ($501), but no founder edge, and MSPs sell commodity IT to SMBs, so meetings are easy to book and hard to convert. No evidence was found that it is a better market (competitive density E)."
+ }
+}
