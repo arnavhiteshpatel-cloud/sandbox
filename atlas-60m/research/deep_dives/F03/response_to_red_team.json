@@ -1,0 +1,163 @@
+{
+ "id": "F03",
+ "overall": "partially accept",
+ "responses": [
+  {
+   "criticism_or_correction": "RT rank 1: the base hides the premed/insurance binary inside a blended 0.6 FTE",
+   "position": "accept",
+   "evidence": "Correct. My own notes conceded the pessimistic case is 'he stays premed'. The base should have been split. Two explicit bases: (A) stays premed, 0.25 FTE in year 1 and 0.30 after; (B) commits full-time after graduation. The decision date is May 2028, before the AMCAS cycle for 2029 matriculation. My subjective probability of (B) is ~30% (E) for a committed premed.",
+   "source_ids": [],
+   "proposed_value_if_any": "Report both cases. Probability-weighted base y3 SDE ~0.7 x $6.5k + 0.3 x $22k = ~$11k (E)."
+  },
+  {
+   "criticism_or_correction": "RT rank 2 / input correction new_cust_per_seller_month: founder not discounted for ~50% producer failure",
+   "position": "partially accept",
+   "evidence": "Partly wrong as stated. 5 accounts per FTE-month x $900 = ~$54k retained new commission per FTE-year, already only ~40-50% of the Reagan survivors' annual book growth ($111k yr2, $142k yr3, $153k yr4; F03-S010). Net of the 30% network share, that is roughly the failure-adjusted survivor rate. Once account size is cut to ~$600/yr (see next item), holding the count at 3.5 discounts twice. Smaller accounts are written faster (online raters; Coterie, Hiscox, Guard and AmTrust are on Smart Start Illinois, F03-S051), so the count per hour should rise as size falls. But a further discount is fair: he is solo, 19, through an aggregator, with no agency brand or leads, and Reagan's producers were full-time at median-$23M agencies. 3.5 gives $25k/FTE-year at $600; 4 gives $29k. The difference is small (student y3 SDE $6.5k vs ~$8-10k). I accept the direction and use 4 as my point estimate, to be replaced by his measured rate.",
+   "source_ids": [
+    "F03-S010",
+    "F03-S051"
+   ],
+   "proposed_value_if_any": "4 accounts/FTE-month (p 2.5, o 6), replaced after the test by the measured accounts per 10 selling hours"
+  },
+  {
+   "criticism_or_correction": "RT rank 3 / input correction recurring_rev_per_cust_month: $8.5k average premium overstated; micro accounts ~$160/yr",
+   "position": "accept",
+   "evidence": "Accept. The $8.5k was my assumption (E), not data. Insureon median-based premiums are BOP $83/mo, WC $54/mo and GL $45/mo (F03-S024/S025/S052), so a micro account yields ~$160-300 of retained commission. Census size classes show ~58% of target establishments in the 9 counties have <5 employees, leaving ~1,050 non-micro targets (F03-S053). Suppose a newcomer wins ~65% micro (~$230 retained) and ~35% small 5-20-employee firms (~$1,200 retained, E). The blend is ~$570/yr = ~$48/month. $50/month is the right base.",
+   "source_ids": [
+    "F03-S024",
+    "F03-S025",
+    "F03-S052",
+    "F03-S053"
+   ],
+   "proposed_value_if_any": "$50/month base (p $25, o $90)"
+  },
+  {
+   "criticism_or_correction": "Coordinator harmonisation: base selling FTE capped at 0.25 in year 1 and 0.30 after while premed",
+   "position": "accept",
+   "evidence": "This is consistent with ~15 h/week in term, about half of which goes to servicing and admin. The full-time case should be shown separately.",
+   "source_ids": [],
+   "proposed_value_if_any": "Student base 0.25/0.30; full-time case 0.6-0.8 from year 3"
+  },
+  {
+   "criticism_or_correction": "Coordinator harmonisation: fractional delivery staff",
+   "position": "accept",
+   "evidence": "Small agencies use part-time CSRs and carrier/aggregator service desks. Whole-headcount steps overstated costs in my run: the base y10 dip partly came from integer CSR hiring.",
+   "source_ids": [
+    "F03-S016"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "Coordinator harmonisation: founder delivery (servicing) time charged at market wage",
+   "position": "accept",
+   "evidence": "Correct. 'EBITDA after market wage' charged only selling FTE, so my servicing hours (~4 h/account/yr) were free labour. Charging them at the Champaign median ($53,050, F03-S013) is the honest test of whether the agency earns more than a wage. It does not, organically, before ~$150k of commissions.",
+   "source_ids": [
+    "F03-S013"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "RT rank 4: book asset purchases are SBA 'Initial Acquisition' (10% equity non-waivable, DSC 1.25), not Business Expansion; earnouts prohibited",
+   "position": "accept",
+   "evidence": "Accept. I re-read SOP 50 10 8.1 Appendix 15. Initial Acquisition expressly includes 'A small business is acquiring another small business through an asset purchase'; Business Expansion requires buying '100% of the ownership interest'. Buying all or substantially all of a retiring agent's assets and continuing the business is a change of ownership (F03-S048). No lender told me otherwise. My deep dive implied Business Expansion would apply after 2 fiscal years, and my hand-back flagged asset-only categorisation as unverified; I should have resolved it from the text. Business Expansion (1.15x, waivable equity) applies only to stock purchases of whole agencies in the same 4-digit NAICS. Two corrections to the critique. (a) Retention protection is not wholly lost: 'buyer rebates based on business performance are allowed', with rebates applied to 7(a) principal. A retention-based clawback can therefore be written as a buyer rebate. (b) For purchase prices <= $350,000 the lender may value internally, which keeps small book deals cheap to underwrite (F03-S048).",
+   "source_ids": [
+    "F03-S048",
+    "F03-S017"
+   ],
+   "proposed_value_if_any": "Model book deals as Initial Acquisition (10% equity, 1.25x, 10-yr term, Prime+6% max on $50-250k loans = 13.0% today) or as non-SBA seller-note deals with retention adjustments"
+  },
+  {
+   "criticism_or_correction": "RT rank 5: whole agencies pencil only at <=~5x EBITDA vs 11.5x market; small books pencil at 1.5-1.75x",
+   "position": "accept",
+   "evidence": "My own recomputation with Prime 7.00% (F03-S049), SBA max spreads (F03-S048), 10% equity, 3% fees and 10-yr amortisation reproduces the red team within ~0.05x. Agency with $450k EBITDA (loan capped at $5M): 4x DSCR 1.70, 5x 1.36, 6x 1.13, 7x 0.97, 11.5x 0.59 (needs ~$533k equity). Only off-market deals at <=5x work under SBA. My capital-ladder line ('$2-3M at 5-6x') was too generous at 6x.",
+   "source_ids": [
+    "F03-S048",
+    "F03-S049",
+    "F03-S014",
+    "F03-S015"
+   ],
+   "proposed_value_if_any": "SBA whole-agency purchases only at <=5x EBITDA; above that, seller paper or equity must fill the gap"
+  },
+  {
+   "criticism_or_correction": "RT rank 6: supply of orphaned books supports a $0.3-1M EBITDA agency, not a $5-8M platform without PE-price competition",
+   "position": "accept",
+   "evidence": "87% have a perpetuation tool or plan (F03-S027), and ~854 tracked deals a year across ~37k agencies is about 2.3%/yr (F03-S042). Untracked micro-book sales are not counted, but I have no evidence of their volume (U). My 'realistic ceiling' already put $5-7M EBITDA as low probability. I now state explicitly that the SBA/organic route tops out at roughly $0.3-1M EBITDA, and anything beyond needs PE-style capital at platform prices.",
+   "source_ids": [
+    "F03-S027",
+    "F03-S042"
+   ],
+   "proposed_value_if_any": "Self-funded/SBA ceiling ~$0.3-1M EBITDA (E)"
+  },
+  {
+   "criticism_or_correction": "RT rank 7: SBA guaranty cap limits an SBA-financed platform",
+   "position": "accept",
+   "evidence": "SOP: maximum SBA guaranty to any one business including affiliates is $3,750,000 (~$5M of loans at 75%) (F03-S048). At 5x and 90% leverage, that finances at most ~$1.1M of acquired EBITDA outstanding at once. Beyond that: (1) non-standby seller notes within the valuation/DSC limit; (2) conventional debt (Live Oak says conventional loans 'do not have specific size constraints', F03-S028); (3) refinancing seller debt after 36 months current (F03-S048); (4) minority equity (<20% holders allowed, no distributions until repaid); (5) a PE or family-office recap. On (5), I estimate (E) he keeps ~40-70% at $3-5M EBITDA, less if he takes PE platform money.",
+   "source_ids": [
+    "F03-S048",
+    "F03-S028"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "RT rank 8: carrier access depends on an aggregator whose acceptance of a 19-year-old is unstated",
+   "position": "partially accept",
+   "evidence": "New evidence narrows but does not close this. Smart Choice's 'Become an Agency Partner' page states no eligibility requirements: no experience, entity, E&O, minimum age or premium minimum (F03-S050). Its Illinois page lists ~20 Smart Start commercial carriers, including contractor-relevant WC/GL writers (AmTrust, Guard, Hanover, Hartford, Travelers, Liberty) (F03-S051). Absence of stated criteria is not acceptance, so dependence and termination risk remain. The employee-producer route (the agency's appointments) is the hedge.",
+   "source_ids": [
+    "F03-S050",
+    "F03-S051",
+    "F03-S021",
+    "F03-S022"
+   ],
+   "proposed_value_if_any": null
+  },
+  {
+   "criticism_or_correction": "Validation test critique: ~$700 buys an option, not a demand test; 3 binds is statistically weak; agency-sourced binds prove the agency's demand; nothing tests the enterprise thesis",
+   "position": "accept",
+   "evidence": "Agreed on all four points. Revised test: (1) count only self-sourced accounts; (2) extend to 6 months and require >=8 self-sourced binds before opening his own agency; (3) record the premium of every quote. Continue only if mean retained commission per bound account is >=$600/yr and >=30% of accounts are >=$1,000. I prefer mean plus share over the red team's median >=$600, because a skewed mix with a few 5-20-employee contractors is acceptable. (4) Accounts per 10 selling hours >=0.2 in months 3-6. (5) 10 conversations with agency principals aged 60+ recording asking-price expectations (target: >=3 at <=1.75x commissions). (6) One lender pre-screen conversation (no application) on how a book asset purchase is categorised.",
+   "source_ids": [
+    "F03-S048"
+   ],
+   "proposed_value_if_any": "Spend unchanged (~$860); enterprise-thesis checks cost only time"
+  },
+  {
+   "criticism_or_correction": "Red team's book-acquisition deal table (SBA Initial Acquisition, 1.5-1.75x commissions)",
+   "position": "accept",
+   "evidence": "My independent table uses 90% year-1 retention, 50% incremental margin, 10% equity, 3% fees, 10-yr term, Prime 7% plus the SBA max spread. Books with $50-100k commissions (loans <=$250k at 13.0%): DSCR 1.81 at 1.5x, 1.55 at 1.75x, 1.35 at 2.0x, 1.08 at 2.5x. Stressed (85% retention, 45% margin): 1.54/1.32/1.15/0.92. $250k book (10-11.5%): 1.92/1.75/1.53/1.22. $500k book: 2.04/1.75/1.53/1.22. So the red team is right: 1.5-1.75x pencils, 2.0x is marginal under stress, 2.5x fails the 1.25x test. Small loans' 13% maximum rate makes seller financing at lower rates competitive. One caveat: SBA DSC is measured on the acquired business's historical cash flow, and sole-agent books' tax returns may understate transferable margin (U).",
+   "source_ids": [
+    "F03-S048",
+    "F03-S049",
+    "F03-S015"
+   ],
+   "proposed_value_if_any": "Bid ceiling 1.75x commissions for SBA-financed books; up to 2.0x only with a seller note on partial standby"
+  }
+ ],
+ "answers_to_questions": [
+  {
+   "question": "What share of accounts a 19-year-old actually wins are micro (<$300 commission)?",
+   "answer": "Unknown (U); no source measures it. Estimate 60-70% by count (E): ~58% of target establishments in the 9 counties have <5 employees (F03-S053), and newcomers win the least-contested accounts. By commission dollars, micro accounts would be only ~25-35%. The revised test measures this directly."
+  },
+  {
+   "question": "Under SOP 50 10 8.1, is an asset purchase of a book by his agency Initial Acquisition or Business Expansion? Name the lender that told you otherwise.",
+   "answer": "Initial Acquisition. The SOP lists 'a small business acquiring another small business through an asset purchase' under Initial Acquisition, and Business Expansion requires buying 100% of the ownership interest (F03-S048). No lender told me otherwise; the error was mine. A purchase of only part of a book while the seller keeps operating may not be a change of ownership at all. Its treatment is U, which is why the test adds a lender pre-screen."
+  },
+  {
+   "question": "How are retention protections handled in an SBA book deal when earnouts are prohibited and the seller can only consult <=24 months?",
+   "answer": "(1) A performance-based buyer rebate (seller refunds part of the price if retained commissions fall below a threshold), which the SOP allows; rebate proceeds must prepay the 7(a) loan (F03-S048). (2) A seller note on full standby, which counts for up to half of the 10% equity. (3) A 12-24-month seller consulting agreement covering introduction letters and joint renewal visits. (4) Pricing on trailing-12-month commissions with retention history, at <=1.75x. Lender acceptance of a rebate clause tied to retention is U."
+  },
+  {
+   "question": "Why is the founder not discounted for the ~50% producer failure rate applied to hires?",
+   "answer": "He was partly discounted: 5 accounts/FTE-month was ~40-50% of survivor dollar productivity. But that was implicit and not labelled, which was a fault. His own failure is better modelled as a probability on the whole path (the kill criteria and the pessimistic case) than as a productivity haircut. Revised: 4 accounts/FTE-month at $50/month, with ~50% probability that he fails or quits before validating."
+  },
+  {
+   "question": "How is growth past ~$5M of SBA debt financed, and what ownership does he keep?",
+   "answer": "Sequenced capital: SBA up to the $3.75M guaranty cap, then non-standby seller notes, then conventional bank debt (F03-S028), refinancing seller debt after 36 months, minority equity and finally a PE/family-office recap. I estimate he keeps ~40-70% at $3-5M EBITDA (E), less with a platform recap. Uncle capital fits at the minority-equity stage only after 2+ integrated deals."
+  },
+  {
+   "question": "What happens to the plan if he matriculates to medical school in 2029-30?",
+   "answer": "The plan effectively ends. Medical school and running an agency are incompatible. Student-base book at that point: ~50-70 accounts, ~$30-40k of retained commissions. Options: sell the book to a local agency or aggregator member at ~1.0-2.0x commissions (~$30-80k, E), or transfer servicing and let it run off at 10-15%/yr. The licence (24 h CE) can lapse. Residual value is small but positive, plus skills. This is why the May 2028 decision date matters."
+  }
+ ],
+ "revised_base_y3_sde_estimate": "Stays-premed base (the true base): ~$6.5k (red-team inputs) to ~$9.7k (my 4 accounts/FTE-month at $55/month); point estimate ~$8k. Full-time-from-year-3 case: ~$20-22k. Probability-weighted at 30% commitment: ~$11k (E). These are wage-level numbers: EBITDA after market wage is about zero or negative through year 5 in both cases.",
+ "revised_verdict": "Weakened (was 'unchanged'). As a near-term capital generator for a premed, F03 does not work: year-3 owner earnings are ~$6-10k and year-10 ~$16-27k. As an enterprise it survives only as a conditional path: commit full-time by May 2028, prove >=8 self-sourced binds at >=$600 mean retained commission, then buy books at <=1.75x commissions under SBA Initial Acquisition rules or with seller paper. That yields a credible $0.3-1M EBITDA agency over ~10-15 years. Larger outcomes need PE-style capital at platform prices. Keep it as an option (the licence costs ~$700), not as the primary vehicle, unless he leaves medicine.",
+ "what_would_change_your_mind": "Upward: measured >=0.3 self-sourced accounts per 10 selling hours with mean retained commission >=$800; written Smart Start acceptance; >=3 of 10 retiring principals quoting <=1.75x commissions; a lender confirming a book asset purchase at those terms; a firm decision to go full-time. Further downward: <0.1 accounts per 10 h; mean commission <$400; no network acceptance; or retiring owners quoting >=2.5x. Any of these would make it a PARK/REJECT for this founder."
+}
