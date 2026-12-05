@@ -1,93 +1,342 @@
 {
+ "C01_corrections_applied": [
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "C01_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "C01_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "C02_corrections_applied": [
+  "customers_per_delivery_staff",
+  "delivery_staff_cost_month",
+  "founder_delivery_capacity",
+  "monthly_churn",
+  "founder_eff_y2p",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "C02_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "C02_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "C03_corrections_applied": [
+  "customers_per_delivery_staff",
+  "delivery_staff_cost_month",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "C03_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "C03_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F01_corrections_applied": [
+  "monthly_churn",
+  "founder_eff_y1",
+  "founder_eff_y2p",
+  "recurring_rev_per_cust_month",
+  "founder_eff_y2p(cap)"
+ ],
  "F01_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F01_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F02_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "F02_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F02_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F03_corrections_applied": [
+  "new_cust_per_seller_month",
+  "recurring_rev_per_cust_month",
+  "founder_eff_y2p(cap)"
+ ],
  "F03_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F03_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F04_corrections_applied": [
+  "monthly_churn",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "F04_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F04_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F05_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "monthly_churn",
+  "founder_delivery_capacity",
+  "founder_eff_y1",
+  "founder_eff_y2p(cap)"
+ ],
  "F05_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F05_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F06_corrections_applied": [
+  "max_new_cust_per_month",
+  "one_time_rev_per_new_cust",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "F06_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F06_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F07_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "price_growth_per_year",
+  "capex_pct_revenue",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "F07_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F07_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F08_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "one_time_rev_per_new_cust",
+  "founder_eff_y2p",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "F08_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F08_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F09_corrections_applied": [
+  "variable_cost_pct",
+  "founder_delivery_capacity",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
  "F09_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  },
+ "F09_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F10_corrections_applied": [
+  "launch_lag_months",
+  "owner_draw_start_month",
+  "new_cust_per_seller_month",
+  "max_new_cust_per_month"
+ ],
  "F10_analyst": {
   "checked": 96,
   "mismatches": 0,
   "formula_errors": [],
   "n_errors": 0,
-  "missing_params_defaulted": []
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
+ },
+ "F10_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": [
+   "fractional_staffing",
+   "founder_delivery_fte_at_capacity"
+  ]
  }
 }

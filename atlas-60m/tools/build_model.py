@@ -39,6 +39,8 @@ PARAMS = [
     ("rep_commission_pct", 0.1, "fraction of revenue", "Seller commission on revenue attributable to hired sellers (approximation)"),
     ("founder_delivery_capacity", 10, "active customers", "Active customers the founder can fulfil himself before hiring delivery staff"),
     ("customers_per_delivery_staff", 0, "active customers/FTE", "Active customers one delivery employee can serve (0 = no delivery staff needed)"),
+    ("fractional_staffing", 0, "0/1", "1 = delivery staff hired in fractional/part-time units as needed; 0 = whole full-time hires only"),
+    ("founder_delivery_fte_at_capacity", 0, "FTE", "Founder time spent delivering when his own client load is at capacity; charged at market wage in EBITDA-after-wage"),
     ("delivery_staff_cost_month", 4500, "$/month", "Fully loaded cost of one delivery/ops employee"),
     ("fixed_opex_month_y1", 150, "$/month", "Fixed overhead in year 1 (software, phone, insurance, accounting)"),
     ("fixed_opex_growth_per_year", 0.5, "fraction/yr", "Annual growth of fixed overhead (office, managers, systems)"),
@@ -97,12 +99,18 @@ def simulate(spec, s):
         L = G * g("cac_per_new_cust")
         M = D * g("rep_cost_month") + J * g("rep_commission_pct") * (E / (C + E) if (C + E) > 0 else 0)
         cps = g("customers_per_delivery_staff")
-        N = max(0, math.ceil(round((H - g("founder_delivery_capacity")) / cps, 9))) if cps > 0 else 0
+        if cps > 0:
+            raw = (H - g("founder_delivery_capacity")) / cps
+            N = max(0, raw) if g("fractional_staffing") >= 1 else max(0, math.ceil(round(raw, 9)))
+        else:
+            N = 0
         O = N * g("delivery_staff_cost_month")
         P = g("fixed_opex_month_y1") * (1 + g("fixed_opex_growth_per_year")) ** (yr - 1)
         Q = J * g("admin_overhead_pct")
         R = J - K - L - M - O - P - Q
-        S = R - g("founder_market_wage_year") / 12 * C
+        fcap = g("founder_delivery_capacity")
+        dfte = (min(H, fcap) / fcap * g("founder_delivery_fte_at_capacity")) if fcap > 0 else 0
+        S = R - g("founder_market_wage_year") / 12 * min(1.0, C + dfte)
         T = max(0, R) * g("tax_rate")
         U = (J - J_prev) * g("ar_days") / 30 + (K - K_prev) * (g("inventory_days") - g("ap_days")) / 30
         V = (g("startup_capex") if m == 1 else 0) + J * g("capex_pct_revenue")
@@ -199,13 +207,16 @@ def build(spec, path):
             f["K"] = f"=J{r}*{R('variable_cost_pct')}"
             f["L"] = f"=G{r}*{R('cac_per_new_cust')}"
             f["M"] = f"=D{r}*{R('rep_cost_month')}+J{r}*{R('rep_commission_pct')}*IF((C{r}+E{r})>0,E{r}/(C{r}+E{r}),0)"
-            f["N"] = (f"=IF({R('customers_per_delivery_staff')}>0,MAX(0,ROUNDUP(ROUND((H{r}-{R('founder_delivery_capacity')})/"
-                      f"{R('customers_per_delivery_staff')},9),0)),0)")
+            f["N"] = (f"=IF({R('customers_per_delivery_staff')}>0,IF({R('fractional_staffing')}>=1,"
+                      f"MAX(0,(H{r}-{R('founder_delivery_capacity')})/{R('customers_per_delivery_staff')}),"
+                      f"MAX(0,ROUNDUP(ROUND((H{r}-{R('founder_delivery_capacity')})/"
+                      f"{R('customers_per_delivery_staff')},9),0))),0)")
             f["O"] = f"=N{r}*{R('delivery_staff_cost_month')}"
             f["P"] = f"={R('fixed_opex_month_y1')}*(1+{R('fixed_opex_growth_per_year')})^(B{r}-1)"
             f["Q"] = f"=J{r}*{R('admin_overhead_pct')}"
             f["R"] = f"=J{r}-K{r}-L{r}-M{r}-O{r}-P{r}-Q{r}"
-            f["S"] = f"=R{r}-{R('founder_market_wage_year')}/12*C{r}"
+            f["S"] = (f"=R{r}-{R('founder_market_wage_year')}/12*MIN(1,C{r}+IF({R('founder_delivery_capacity')}>0,"
+                      f"MIN(H{r},{R('founder_delivery_capacity')})/{R('founder_delivery_capacity')}*{R('founder_delivery_fte_at_capacity')},0))")
             f["T"] = f"=MAX(0,R{r})*{R('tax_rate')}"
             if m > 1:
                 f["U"] = (f"=(J{r}-J{pr})*{R('ar_days')}/30+(K{r}-K{pr})*({R('inventory_days')}-{R('ap_days')})/30")
