@@ -69,14 +69,20 @@ export function annotate(html) {
   return out;
 }
 
+let explainSeq = 0;
 function toggleExplain(el) {
-  const next = el.nextElementSibling;
-  if (next && next.classList.contains('annot-explain')) {
-    next.remove();
+  const open = el.getAttribute('aria-controls') && document.getElementById(el.getAttribute('aria-controls'));
+  if (open) {
+    open.remove();
+    el.removeAttribute('aria-controls');
     el.setAttribute('aria-expanded', 'false');
     return;
   }
-  el.after(h('span.annot-explain', { role: 'note' }, el.dataset.explain || ''));
+  // the explanation goes after the paragraph, so the sentence it explains is not split in two
+  const id = 'annot-x' + (++explainSeq);
+  const block = el.closest('p, li') || el;
+  block.after(h('p.annot-explain#' + id, { role: 'note' }, el.dataset.explain || ''));
+  el.setAttribute('aria-controls', id);
   el.setAttribute('aria-expanded', 'true');
 }
 
@@ -142,7 +148,7 @@ export function voiceOf(item) {
     const who = String(item.author || '').split(';')[0].trim();
     return { cls: 'commentary', label: 'A commentator’s reading', detail: who || null };
   }
-  return { cls: 'scripture', label: 'Scripture', detail: k === 'original' ? 'the original text' : 'in translation' };
+  return { cls: 'scripture', label: 'Scripture', detail: k === 'original' ? 'original text' : k === 'word-meanings' ? 'word meanings' : 'in translation' };
 }
 
 /** One line on where the passage sits: who speaks to whom, and the moment (from Ananta's checked reading notes).
@@ -178,8 +184,7 @@ export function sourceCard(item, { onAsk = null, onClose = null, compact = false
   const card = h('article.source-card.kind-' + k.cls + '.voice-' + v.cls, { 'aria-label': `Source ${item._ref || item.n}: ${item.label} — ${v.label}` },
     h('header.source-head',
       h('div.source-meta',
-        h('span.voice-tag.voice-' + v.cls, v.label, v.detail ? h('span.voice-detail', ` · ${v.detail}`) : null),
-        h('span.badge.kind-' + k.cls, k.long),
+        h('span.voice-tag.voice-' + v.cls, v.label, v.detail ? h('span.voice-detail', `· ${v.detail}`) : null),
         item.mentioned_only ? h('span.badge.badge-quiet', 'Mentioned') : null,
         h('span.source-n', `[${item._ref || item.n}]`)),
       onClose ? iconButton('close', 'Close source', onClose, { cls: 'source-close' }) : null),
@@ -227,7 +232,7 @@ function noteCard(item, { onAsk, onClose }) {
     : 'An AI-curated summary written for Ananta — not scripture, and never quoted as such. Check the text locations it lists.';
   return h('article.source-card.kind-note', { 'aria-label': `${sub} ${item._ref}: ${item.title}` },
     h('header.source-head',
-      h('div.source-meta', h('span.voice-tag.voice-ananta', 'Ananta’s own note', h('span.voice-detail', ' · not scripture')), h('span.badge.badge-quiet', sub), h('span.source-n', `[${item._ref}]`)),
+      h('div.source-meta', h('span.voice-tag.voice-ananta', 'Ananta’s own note', h('span.voice-detail', '· not scripture')), h('span.badge.badge-quiet', sub), h('span.source-n', `[${item._ref}]`)),
       onClose ? iconButton('close', 'Close note', onClose, { cls: 'source-close' }) : null),
     h('h3.source-label.serif', item.title || 'Note'),
     body,

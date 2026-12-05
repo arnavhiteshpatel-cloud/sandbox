@@ -1,0 +1,28 @@
+{
+ "edition_id": "ashtavakra-gita.en.richards",
+ "work_id": "ashtavakra-gita",
+ "title": "Aṣṭāvakra Gītā — tr. John Richards (1996)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/AshtavakraGita_201904/AshtavakraGita_djvu.txt",
+ "license": "Public domain by dedication. John Richards, The Heart of Awareness: Ashtavakra Gita, 2nd ed. 1996; the translator's introduction says the translation 'is presented to the public domain with his affection' (the realization.org copy reads 'Text copyright 1994 and 1997 John Henry Richards; donated by him to the public domain'). Not public domain by age: the dedication is the legal basis, in the US and in India.",
+ "rights_class": "redistributable",
+ "attribution": "John Richards (tr.), The Heart of Awareness: Ashtavakra Gita (2nd ed., 1996), dedicated to the public domain; text from the Internet Archive item AshtavakraGita_201904.",
+ "ref_system": "chapter.verse as printed by Richards; 'intro' = translator's introduction",
+ "author": "John Richards",
+ "year": "1996",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": false,
+ "validation_notes": "298 verses in 20 chapters (Richards' own chapter.verse numbers, printed after each verse). Compared with ashtavakra-gita.sa.dcs: 303 verses; chapter counts differ in 5 chapters (ch.5: 4 vs 5; ch.8: 4 vs 5; ch.9: 8 vs 9; ch.17: 20 vs 21; ch.19: 8 vs 9) — Richards' recension/numbering is kept, not re-aligned. Numbering issues 0",
+ "notes": "IA text of the 1996 second edition (IA AshtavakraGita_201904; raw text sha256 8857ae4d9f786301a24729dc65ab23800081ccfa8a92f4959c855a279de198a5); born-digital PDF, IA's ABBYY OCR layer. Mechanical cleanup only: the printed verse number moved from the end of each verse to the ref; repeated book title removed (0); speaker lines (21) carried into extra.speaker; the PDF's line-end hyphen glyph '¬' read as '-' (2); line ends re-joined (hyphens joined 1, compound hyphens kept 4). OCR errors left as they are. Spot check (2026-12-05, 30 random verses, ia_ocr.sample default seed): 0/30 serious defects, 1/30 minor (3.9 'self¬ nature', the PDF hyphen glyph, now read as a line-end hyphen), 29/30 clean. Known OCR error kept: the pronoun 'I' read as '1' in chapters 12–14 (e.g. 12.1 'which is why 1 am now established'; 13 lines). Clean enough to quote: conversation scope.",
+ "ingester": "ananta.ingest.richards_ashtavakra",
+ "ingested_at": "2026-12-05T01:57:53+00:00",
+ "stats": {
+  "passages": 299,
+  "chars": 44853,
+  "duplicate_refs": 0
+ }
+}

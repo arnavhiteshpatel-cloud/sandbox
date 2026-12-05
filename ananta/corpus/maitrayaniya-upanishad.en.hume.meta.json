@@ -1,0 +1,28 @@
+{
+ "edition_id": "maitrayaniya-upanishad.en.hume",
+ "work_id": "maitrayaniya-upanishad",
+ "title": "Maitri (Maitrāyaṇīya) Upaniṣad — tr. R. E. Hume (1921)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/thirteenprincip00humegoog/thirteenprincip00humegoog_djvu.txt",
+ "license": "Public domain. Robert Ernest Hume (1877–1948), The Thirteen Principal Upanishads, translated from the Sanskrit, Oxford University Press (Humphrey Milford), London 1921 — first edition; the scanned title page reads '1921' (the 2nd, revised edition of 1931 is not used). US: published before 1930 → public domain. India: author died 1948, more than 60 years ago (Copyright Act 1957 s.22) → public domain.",
+ "rights_class": "redistributable",
+ "attribution": "R. E. Hume, The Thirteen Principal Upanishads (Oxford, 1921); OCR text from the Internet Archive scan thirteenprincip00humegoog (Google Books, digitised from a library copy).",
+ "ref_system": "Prapāṭhaka.paragraph/verse as numbered by Hume (1921); '.0' = matter before the first number of a section",
+ "author": "Robert Ernest Hume",
+ "year": "1921",
+ "commentary_on": null,
+ "script": "Latn",
+ "completeness": "complete",
+ "validated": false,
+ "validation_notes": "72 units; numbered sections compared with no Sanskrit edition (not in the library); numbering issues 4: maitrayaniya-upanishad 6: printed '16.' read as 26 (one digit misread; sequence) at line 25503; maitrayaniya-upanishad 6: printed '38.' read as 28 (one digit misread; sequence) at line 25563; maitrayaniya-upanishad 6: printed 'So,' at line 24985 out of sequence (kept as text of the preceding paragraph); maitrayaniya-upanishad 6: number(s) 5 not found",
+ "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 30 and running heads 47 removed; 72 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (53) moved to extra.topic; hyphenation joined 0, compound hyphens kept 0; verse line breaks kept 0; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
+ "ingester": "ananta.ingest.hume_upanishads",
+ "ingested_at": "2026-12-05T01:43:23+00:00",
+ "stats": {
+  "passages": 72,
+  "chars": 79084,
+  "duplicate_refs": 0
+ }
+}

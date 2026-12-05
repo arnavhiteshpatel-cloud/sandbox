@@ -183,6 +183,17 @@ def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
         if v is not None:
             b["n"], b["how"] = v, how
             b["end"] = _range_end(v, b["m"].group(2)) if b["strict"] and b["m"].lastindex == 2 else v
+    # a number without its period right after a combined passage ('4-5.' ... '6  Let'): the chain saw 4, not 5
+    last = None
+    for b in blocks:
+        if b["n"] is not None:
+            last = b
+        elif b["m"] and not b["strict"] and last is not None and b["vals"] == {last["end"] + 1}:
+            nxt = next((x["n"] for x in blocks[blocks.index(b) + 1:] if x["n"] is not None), None)
+            if nxt is None or nxt > last["end"] + 1:
+                b["n"] = b["end"] = last["end"] + 1
+                b["how"] = "printed"
+                last = b
     # numbers the OCR garbled beyond reading ('fi^S.'): fill a gap when the paragraphs that start like a verse
     # between two accepted numbers are exactly as many as the missing numbers
     acc = [i for i, b in enumerate(blocks) if b["n"] is not None]

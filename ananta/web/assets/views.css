@@ -595,6 +595,7 @@ code { background: var(--bg-sunk); padding: .05rem .3rem; border-radius: 5px; ov
 .stance { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .6rem; }
 .stance-label { font-size: .82rem; color: var(--muted); }
 .stance-chips { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+.composer-dock .stance-chips { flex-wrap: nowrap; }
 .stance-chip {
   min-height: 34px; padding: .25rem .75rem; border-radius: 999px; border: 1px solid var(--line);
   background: transparent; color: var(--muted); font-size: .84rem;
@@ -602,20 +603,19 @@ code { background: var(--bg-sunk); padding: .05rem .3rem; border-radius: 5px; ov
 }
 .stance-chip:hover { color: var(--ink-2); border-color: var(--line-strong); }
 .stance-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
-.composer-dock .stance { justify-content: flex-start; max-width: calc(var(--measure) + .4rem); margin: 0 auto .45rem; padding: 0 .3rem; }
+.composer-dock .stance { justify-content: flex-start; flex-wrap: nowrap; max-width: calc(var(--measure) + .4rem); margin: 0 auto .45rem; padding: 0 .3rem; }
 @media (max-width: 719px) {
   /* one quiet scrolling row on a phone, so the reply box keeps its room */
-  .composer-dock .stance { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .composer-dock .stance { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .composer-dock .stance::-webkit-scrollbar { display: none; }
-  .composer-dock .stance-chips { flex-wrap: nowrap; }
-  .composer-dock .stance-label, .composer-dock .stance-chip { white-space: nowrap; flex: none; }
+    .composer-dock .stance-label, .composer-dock .stance-chip { white-space: nowrap; flex: none; }
 }
 
 /* ------------------------------------------------------------------ whose words: reply, scripture, commentary, note */
 .reply-voice { margin: 0 0 .35rem; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
 .reply-voice-note { text-transform: none; letter-spacing: 0; font-weight: 400; }
 @media (max-width: 519px) { .reply-voice-note { display: none; } }
-.voice-tag { display: inline-flex; align-items: center; font-size: .78rem; font-weight: 600; letter-spacing: .02em; padding: .15rem .55rem; border-radius: 999px; }
+.voice-tag { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3em; font-size: .78rem; font-weight: 600; letter-spacing: .02em; padding: .15rem .55rem; border-radius: 999px; }
 .voice-detail { font-weight: 400; }
 .voice-tag.voice-scripture { background: var(--k-original-bg); color: var(--k-original); }
 .voice-tag.voice-commentary { background: var(--k-commentary-bg); color: var(--k-commentary); }

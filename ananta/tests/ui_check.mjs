@@ -239,7 +239,7 @@ try {
     await page.goto(base + '/#/settings?s=appearance');
     await page.waitForSelector('#s-appearance');
     await page.locator('label[for="seg-textsize-larger"]').click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(1000);          // preferences are saved to the Mac after a short pause
     ok(await page.evaluate(() => document.documentElement.dataset.text) === 'larger', 'larger text applies at once');
     await page.goto(base + '/#/');
     await page.reload();
