@@ -41,3 +41,22 @@ test('amortisation ends at zero balance', () => {
   const rows = F.amortization(40000, 0.13, 36, 0, 1);
   assert.equal(rows.length, 35); close(rows.at(-1).balance, 0, 1e-6);
 });
+test('AW-04: residuals are a % of equipment cost, not of the amount financed', () => {
+  // audit repro: $85k equipment, $20k down -> PUT residual $8,500 (not $6,500), FMV 15% -> $12,750
+  const rows = F.compareStructures({ amount: 85000 - 20000, equipmentCost: 85000, rate: 0.115, n: 60, advance: 1, fmvResidualPct: 0.15 });
+  close(rows[2].residual, 8500, 1e-9); close(rows[3].residual, 12750, 1e-9);
+  close(F.presentValue(rows[2].payment, 0.115, 60, 8500, 1), 65000, 1e-6);
+  // without a down payment, equipmentCost defaults to amount
+  close(F.compareStructures({ amount: 85000, rate: 0.115, n: 60 })[2].residual, 8500, 1e-9);
+  // a residual at/above the amount financed is flagged, not turned into a negative payment
+  const big = F.compareStructures({ amount: 10000, equipmentCost: 85000, rate: 0.1, n: 36, fmvResidualPct: 0.15 });
+  assert.ok(big[3].invalid && Number.isNaN(big[3].payment)); assert.ok(!big[2].invalid);
+});
+test('AW-05: implied rates above 500% are solved, beyond MAX_RATE reported as Infinity, never capped', () => {
+  close(F.impliedRate(10000, F.payment(10000, 6.0, 12), 12), 6.0, 1e-7);              // 600% APR, was capped at 5
+  close(F.impliedRate(10000, F.payment(10000, 20.0, 12), 12), 20.0, 1e-6);
+  assert.equal(F.impliedRate(10000, F.payment(10000, 150, 12), 12), Infinity);       // above MAX_RATE
+  assert.ok(Number.isNaN(F.sellRateForPoints(50000, 0.10, -0.2, 12)));             // would need a negative rate
+  const sr = F.sellRateForPoints(10000, 0.30, 3.0, 6);
+  close(F.spreadCommission(10000, 0.30, sr, 6).points, 3.0, 1e-6);
+});

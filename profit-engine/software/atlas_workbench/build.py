@@ -27,6 +27,8 @@ def main():
     safe = lambda o: json.dumps(o).replace("</", "<\\/")
     html = (html.replace("/*FINANCE*/", (HERE / "src" / "finance.js").read_text())
                 .replace("/*SIMULATOR*/", (HERE / "src" / "simulator.js").read_text())
+                .replace("/*FUNDERLIB*/", (HERE / "src" / "funders.js").read_text())
+                .replace("/*PIPELINELIB*/", (HERE / "src" / "pipeline.js").read_text())
                 .replace("/*FUNDERS*/", safe(funders)).replace("/*FUNDERS_META*/", safe(meta)))
     out = HERE / "dist" / "atlas_workbench.html"
     out.parent.mkdir(exist_ok=True)

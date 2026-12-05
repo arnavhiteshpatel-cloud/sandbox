@@ -785,14 +785,14 @@
   "steps": [
    "Normalize SDE: TTM net profit + owner add-backs only if documented; subtract paid acquisition that sustains revenue (e.g., Google Ads), subtract LLM/API/vendor costs at current pricing, subtract market cost of owner hours above 1 h/wk at $40/h (estimated rate).",
    "Use conservative SDE = min(TTM SDE, last-3-months SDE x 4).",
-   "Base multiple = median from EF sold data for the monetization type, blended 50/50 with the EF price-band median; for SaaS <$50k use 2.1x (EF <$50k band) not SaaS-wide 2.9x.",
-   "Apply additive risk adjustments (turns) from risk_adjustments; floor at 0.8x, cap at the type p75.",
-   "Fatal flags (unverifiable financials, policy-grey category, <6 months revenue, >40% customer concentration) => no bid.",
+   "Base multiple = median from EF sold data for the monetization type, blended 50/50 with the EF price-band median; for SaaS <$50k use 2.1x (EF <$50k band) not SaaS-wide 2.9x. The <$50k rule applies to SaaS only. The price band is chosen from the buyer's indicative value (type median x conservative SDE), never from the seller's asking price, so the max bid does not move with the ask (audit AE-01/AE-03, 2026-12-05).",
+   "Apply additive risk adjustments (turns) from risk_adjustments, plus a -0.5 turn google_dependence step when Google organic is 50-70% of traffic (-0.75 above 70%) (buyer policy, added after red team 2026-12-05); floor at 0.8x, cap at the LOWER of the type p75 and the buyer policy cap MAX_BID_MULTIPLE = 2.5x conservative SDE (a 30-month payback). Every type p75 is >= 2.5x, so the 2.5x policy is normally the binding cap and positive adjustments rarely change the bid.",
+   "Fatal flags (unverifiable financials, policy-grey category, <6 months revenue, >40% customer concentration) => no bid. Verifiability unknown => verdict UNVERIFIED: do not bid until read-only processor + bank access (an indicative max bid is shown, nothing more).",
    "Max bid = adjusted multiple x conservative SDE; structure 70-85% at close via escrow, 15-30% holdback/earnout over 3-6 months tied to verified revenue.",
-   "Sanity: payback months = price / monthly conservative SDE; require <=30 months for <$25k deals, <=36 months for $25k-$100k (estimated hurdle)."
+   "Sanity: payback months = price / monthly conservative SDE; require <=30 months for <$25k deals, <=36 months for $25k-$100k and <=36 months above $100k (estimated hurdle; the >$100k value is buyer policy)."
   ],
   "label": "estimated",
-  "note": "Formula: bid = clamp(base(type,size) + sum(adj_turns), 0.8, p75(type)) * min(SDE_TTM, 4*SDE_3m). Multiples are annual."
+  "note": "Formula: bid = clamp(base(type, band(median(type) x SDE_cons)) + sum(adj_turns), 0.8, min(p75(type), 2.5)) * SDE_cons, SDE_cons = min(SDE_TTM, 4*SDE_3m). Multiples are annual. Implemented in software/acquisition_evaluator/acqeval/core.py (MAX_BID_MULTIPLE, payback_hurdle)."
  },
  "dd_checklist": [
   {

@@ -25,10 +25,18 @@
     return pmt * (advance + annuity) + fv / Math.pow(1 + r, n);
   }
 
-  // Solve for the annual rate that makes presentValue == amount (bisection; robust, monotone in rate).
+  /* Solve for the annual rate that makes presentValue == amount (bisection; robust, monotone in rate).
+     Returns NaN when no non-negative rate works (payments never repay principal) and Infinity when the rate is
+     above MAX_RATE (10,000% APR): callers must show both as "not achievable", never as a number. Rates between
+     500% and MAX_RATE are solved exactly (the bracket widens) rather than silently capped. */
+  const MAX_RATE = 100;
   function impliedRate(amount, pmt, n, fv = 0, advance = 0) {
-    if (pmt * n + fv < amount - 1e-9) return NaN;            // payments never repay principal
-    let lo = 0, hi = 5;                                        // 0% .. 500% APR
+    if (!(amount > 0) || !(pmt >= 0) || pmt * n + fv < amount - 1e-9) return NaN;   // never repays principal
+    let lo = 0, hi = 5;                                                             // start at 0% .. 500% APR
+    while (presentValue(pmt, hi, n, fv, advance) > amount) {
+      if (hi >= MAX_RATE) return Infinity;
+      hi = Math.min(hi * 2, MAX_RATE);
+    }
     for (let i = 0; i < 200; i++) {
       const mid = (lo + hi) / 2;
       if (presentValue(pmt, mid, n, fv, advance) > amount) lo = mid; else hi = mid;
@@ -54,20 +62,29 @@
     return impliedRate(amount, pmt, n, fv, advance);
   }
 
-  /* Compare common structures for the same equipment. residualPct applies to FMV (assumed by the user — FMV
-     residuals are set by the funder) and to 10% PUT. $1-out and EFA have no residual. */
-  function compareStructures({ amount, rate, n, advance = 0, fmvRate = null, fmvResidualPct = 0.15, docFee = 0 }) {
+  /* Compare common structures for the same equipment. Residuals are a % of the EQUIPMENT COST (not the amount
+     financed after a down payment): FMV uses residualPct (assumed by the user — FMV residuals are set by the
+     funder), the PUT lease uses 10%. $1-out and EFA have no residual. `amount` is the amount financed;
+     `equipmentCost` defaults to it (no down payment). A residual at or above the amount financed is not a
+     workable structure: that row gets payment NaN and `invalid: true`. */
+  function compareStructures({ amount, rate, n, advance = 0, fmvRate = null, fmvResidualPct = 0.15, docFee = 0,
+                               equipmentCost = amount }) {
     const rows = [];
     const add = (name, r, fv, note) => {
+      if (fv >= amount) {
+        rows.push({ name, rate: r, payment: NaN, residual: fv, totalPaid: NaN, costOfFinancing: NaN, rateFactor: NaN,
+                    invalid: true, note: 'Residual is at or above the amount financed: structure not applicable' });
+        return;
+      }
       const p = payment(amount, r, n, fv, advance);
       rows.push({ name, rate: r, payment: p, residual: fv, totalPaid: p * n + fv + docFee,
                   costOfFinancing: p * n + fv + docFee - amount, rateFactor: p / amount, note });
     };
     add('EFA / loan', rate, 0, 'Customer owns from day one; no residual');
     add('$1 buyout lease', rate, 0, 'Economically like an EFA; title transfers for $1 at end');
-    add('10% PUT lease', rate, amount * 0.10, 'Customer MUST buy at 10% at end');
-    add('FMV lease', fmvRate ?? rate, amount * fmvResidualPct,
-        'Residual is an ASSUMPTION; customer may return, renew or buy at fair market value');
+    add('10% PUT lease', rate, equipmentCost * 0.10, 'Customer MUST buy at 10% of equipment cost at end');
+    add('FMV lease', fmvRate ?? rate, equipmentCost * fmvResidualPct,
+        'Residual (% of equipment cost) is an ASSUMPTION; customer may return, renew or buy at fair market value');
     return rows;
   }
 
@@ -92,7 +109,7 @@
     return rows;
   }
 
-  const api = { payment, presentValue, impliedRate, rateFactor, spreadCommission, sellRateForPoints,
+  const api = { MAX_RATE, payment, presentValue, impliedRate, rateFactor, spreadCommission, sellRateForPoints,
                 compareStructures, brokerDeal, amortization };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AtlasFinance = api;
 })(this);

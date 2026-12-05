@@ -68,15 +68,16 @@ button.s{font:inherit;background:none;color:var(--acc);border:1px solid var(--li
 <label>Equipment keyword<input id="f_eq" placeholder="truck, medical, construction…"></label>
 <label>State<input id="f_st" maxlength="2" placeholder="IL"></label>
 </div>
+<div id="f_msg" class="note"></div>
 <table id="f_tbl"></table>
-<p class="note">Green = meets every criterion the funder publishes. Grey "?" = the funder does not publish that criterion: confirm with the funder's rep. Never submit a deal to a funder you have not signed a broker agreement with.</p>
+<p class="note">Green = meets every criterion the funder publishes. Grey "?" = the funder does not publish that criterion. "check" = the funder's published text is ambiguous for your input (e.g. lists only examples, or "continental US" for AK): confirm with the funder's rep. State lists are read as whole 2-letter codes with exclusions ("nationwide except AK, HI"). Never submit a deal to a funder you have not signed a broker agreement with.</p>
 </section>
 
 <section id="sim" data-title="Training simulator">
 <div class="banner"><b>Synthetic training cases.</b> Businesses, people and numbers are fictitious. The credit tiers, document thresholds, rate/point bands and term limits are a simplified teaching model, not any funder's credit policy, and grades are not predictions of real approvals. Replace the rules with your funders' actual guidelines as you sign them.</div>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
 <button class="p" id="s_new">New case</button><label style="flex-direction:row;align-items:center;gap:6px">Case #<input id="s_seed" type="number" style="width:90px"></label><button class="s" id="s_load">Load</button>
-<span class="note" id="s_hist"></span></div>
+<span class="note" id="s_hist"></span> <span class="note" id="s_notice"></span></div>
 <div class="card" id="s_case"></div>
 <h3>Your assessment</h3>
 <div class="grid">
@@ -103,39 +104,47 @@ button.s{font:inherit;background:none;color:var(--acc);border:1px solid var(--li
 <label>Expected commission ($)<input id="p_comm" type="number"></label>
 </div>
 <button class="p" id="p_add">Add / update deal</button> <button class="s" id="p_csv">Export CSV</button> <button class="s" id="p_imp">Import CSV</button><input type="file" id="p_file" accept=".csv" hidden>
-<div class="card kpi" id="p_kpi"></div><table id="p_tbl"></table>
+<div id="p_msg"></div><div class="card kpi" id="p_kpi"></div><table id="p_tbl"></table>
 <p class="note">Stored only in this browser's local storage. Export regularly as a backup. Stage probabilities for the weighted pipeline: Lead 5%, Application 15%, Submitted 30%, Approved 60%, Docs out 80%, Funded 100%.</p>
 </section>
 </main>
 <script>/*FINANCE*/</script>
 <script>/*SIMULATOR*/</script>
+<script>/*FUNDERLIB*/</script>
+<script>/*PIPELINELIB*/</script>
 <script>const FUNDERS = /*FUNDERS*/; const FUNDERS_META = /*FUNDERS_META*/;</script>
 <script>
 'use strict';
-const F = AtlasFinance, S = AtlasSim, $ = id => document.getElementById(id);
+const F = AtlasFinance, S = AtlasSim, FM = AtlasFunders, PL = AtlasPipeline, $ = id => document.getElementById(id);
 const usd = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString();
 const usd2 = x => '$' + x.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const pct = x => (x * 100).toFixed(2) + '%';
+// Rates that cannot be met are shown as words, never as NaN% / Infinity% / a silently capped number.
+const ratePct = x => Number.isNaN(x) ? 'not achievable' : !Number.isFinite(x) ? `not achievable (above ${(F.MAX_RATE * 100).toLocaleString()}% APR)` : pct(x);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num = id => parseFloat($(id).value) || 0;
 
 // tabs
-document.querySelectorAll('section').forEach((s, i) => {
+const SECTIONS = [...document.querySelectorAll('section')];
+const startTab = SECTIONS.some(s => s.id === location.hash.slice(1)) ? location.hash.slice(1) : SECTIONS[0].id;  // unknown #hash -> first tab
+SECTIONS.forEach(s => {
   const b = document.createElement('button'); b.textContent = s.dataset.title;
   b.onclick = () => { document.querySelectorAll('section,nav button').forEach(x => x.classList.remove('on')); s.classList.add('on'); b.classList.add('on'); location.hash = s.id; };
-  $('tabs').appendChild(b); if ((location.hash.slice(1) || 'calc') === s.id) { s.classList.add('on'); b.classList.add('on'); }
+  $('tabs').appendChild(b); if (startTab === s.id) { s.classList.add('on'); b.classList.add('on'); }
 });
 
 // calculator
 function calc() {
-  const amt = num('c_amt') - num('c_down'), r = num('c_rate') / 100, n = num('c_n'), adv = +$('c_adv').value;
-  if (amt <= 0 || n <= adv) { $('c_kpi').innerHTML = '<span class="bad">Check amount and term.</span>'; return; }
-  const rows = F.compareStructures({amount: amt, rate: r, n, advance: adv, fmvResidualPct: num('c_res') / 100, docFee: num('c_doc')});
+  const cost = num('c_amt'), amt = cost - num('c_down'), r = num('c_rate') / 100, n = num('c_n'), adv = +$('c_adv').value;
+  if (amt <= 0 || n <= adv) { $('c_kpi').innerHTML = '<span class="bad">Check amount and term.</span>'; $('c_tbl').innerHTML = ''; return; }
+  // residuals are a % of the equipment cost, not of the amount financed after the down payment
+  const rows = F.compareStructures({amount: amt, equipmentCost: cost, rate: r, n, advance: adv, fmvResidualPct: num('c_res') / 100, docFee: num('c_doc')});
   const efa = rows[0];
   $('c_kpi').innerHTML = `<div><b>${usd2(efa.payment)}</b><span>monthly (EFA)</span></div><div><b>${efa.rateFactor.toFixed(4)}</b><span>rate factor</span></div>
     <div><b>${usd(adv * efa.payment + num('c_down') + num('c_doc'))}</b><span>due at signing</span></div><div><b>${usd(efa.costOfFinancing)}</b><span>total finance cost</span></div>`;
   $('c_tbl').innerHTML = '<tr><th>Structure</th><th class="n">Payment</th><th class="n">Rate factor</th><th class="n">Residual</th><th class="n">Total paid</th><th class="n">Cost of financing</th><th>Note</th></tr>' +
-    rows.map(x => `<tr><td>${x.name}</td><td class="n">${usd2(x.payment)}</td><td class="n">${x.rateFactor.toFixed(4)}</td><td class="n">${usd(x.residual)}</td><td class="n">${usd(x.totalPaid)}</td><td class="n">${usd(x.costOfFinancing)}</td><td class="note">${x.note}</td></tr>`).join('');
+    rows.map(x => x.invalid ? `<tr><td>${x.name}</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">${usd(x.residual)}</td><td class="n">n/a</td><td class="n">n/a</td><td class="note warn">${esc(x.note)}</td></tr>`
+      : `<tr><td>${x.name}</td><td class="n">${usd2(x.payment)}</td><td class="n">${x.rateFactor.toFixed(4)}</td><td class="n">${usd(x.residual)}</td><td class="n">${usd(x.totalPaid)}</td><td class="n">${usd(x.costOfFinancing)}</td><td class="note">${x.note}</td></tr>`).join('');
 }
 ['c_amt','c_down','c_rate','c_n','c_adv','c_res','c_doc'].forEach(i => $(i).addEventListener('input', calc)); calc();
 
@@ -148,8 +157,10 @@ function comm() {
   $('m_kpi').innerHTML = `<div><b>${usd2(sc.payment)}</b><span>customer payment</span></div><div><b>${usd(sc.commission)}</b><span>spread commission (${(sc.points * 100).toFixed(2)} pts)</span></div>
     <div><b>${usd(d.gross)}</b><span>gross incl. doc fee</span></div><div><b>${usd(d.net)}</b><span>net after rep & reserve</span></div>`;
   const target = num('m_pts') / 100, sr = F.sellRateForPoints(a, buy, target, n, 0, adv);
-  $('m_inv').innerHTML = `To earn <b>${(target * 100).toFixed(2)} points (${usd(a * target)})</b> at a ${pct(buy)} buy rate, the customer rate must be <b>${pct(sr)}</b>
-    (payment ${usd2(F.payment(a, sr, n, 0, adv))}/mo). Check that rate against what the customer can get elsewhere before quoting it.`;
+  $('m_inv').innerHTML = Number.isFinite(sr)
+    ? `To earn <b>${(target * 100).toFixed(2)} points (${usd(a * target)})</b> at a ${pct(buy)} buy rate, the customer rate must be <b>${pct(sr)}</b>
+    (payment ${usd2(F.payment(a, sr, n, 0, adv))}/mo).${sr > 1 ? ' <span class="bad">That is above 100% APR: not a realistic quote.</span>' : ''} Check that rate against what the customer can get elsewhere before quoting it.`
+    : `<span class="bad">${(target * 100).toFixed(2)} points at a ${pct(buy)} buy rate is <b>${ratePct(sr)}</b>${Number.isNaN(sr) ? ' (it would need a customer rate below 0%)' : ''}.</span>`;
 }
 ['m_amt','m_buy','m_sell','m_n','m_adv','m_doc','m_rep','m_claw','m_pts'].forEach(i => $(i).addEventListener('input', comm)); comm();
 
@@ -157,23 +168,27 @@ function comm() {
 $('f_src').innerHTML = FUNDERS.length ? `${FUNDERS.length} funders from public broker-program pages (${esc(FUNDERS_META.source)}, retrieved ${esc(FUNDERS_META.retrieved)}). Criteria are only what each funder publishes; verify before submitting.`
   : 'No funder list embedded. Put a funders.csv next to build.py (see README) and rebuild.';
 function fund() {
-  const a = num('f_amt'), fico = num('f_fico'), tib = num('f_tib'), eq = $('f_eq').value.trim().toLowerCase(), st = $('f_st').value.trim().toUpperCase();
+  const a = num('f_amt'), fico = num('f_fico'), tib = num('f_tib'), eq = $('f_eq').value.trim(), st = $('f_st').value.trim().toUpperCase();
+  const badState = st && !FM.isStateCode(st);
+  $('f_msg').innerHTML = badState ? `<span class="bad">"${esc(st)}" is not a US state code: state filter ignored.</span>` : '';
   const chk = (v, ok) => v === null || v === undefined || v === '' ? '?' : ok ? '✓' : '✗';
   const rows = FUNDERS.map(f => {
     const c = {
       fico: chk(f.min_fico, fico >= +f.min_fico), tib: chk(f.min_tib_years, tib >= +f.min_tib_years),
       amt: chk(f.max_deal_usd, a <= +f.max_deal_usd), app: chk(f.app_only_max_usd, a <= +f.app_only_max_usd),
       su: tib < 2 ? chk(f.startups_ok, String(f.startups_ok).toLowerCase().startsWith('y')) : '–',
-      eq: eq ? chk(f.equipment_focus, String(f.equipment_focus).toLowerCase().includes(eq) || /general|all/i.test(f.equipment_focus)) : '–',
-      st: st ? chk(f.states, /all|nation|usa/i.test(f.states) || String(f.states).toUpperCase().includes(st)) : '–',
+      eq: eq ? FM.equipmentMatch(f.equipment_focus, eq) : '–',
+      st: st && !badState ? FM.stateMatch(f.states, st) : '–',
     };
-    const vals = Object.values(c), fails = vals.filter(v => v === '✗').length, unk = vals.filter(v => v === '?').length;
+    const vals = Object.values(c), fails = vals.filter(v => v === '✗').length, unk = vals.filter(v => v === '?' || v === 'check').length;
     return {f, c, fails, unk};
   }).sort((x, y) => x.fails - y.fails || x.unk - y.unk);
-  const cell = v => `<td class="n ${v === '✓' ? 'ok' : v === '✗' ? 'bad' : 'note'}">${v}</td>`;
+  const cell = (v, k, f) => `<td class="n ${v === '✓' ? 'ok' : v === '✗' ? 'bad' : v === 'check' ? 'warn' : 'note'}"${v === 'check' ? ` title="check manually: ${esc(k === 'st' ? f.states : f.equipment_focus)}"` : ''}>${v}</td>`;
+  const link = f => { const u = FM.safeUrl(f.broker_program_url) || FM.safeUrl(f.url);
+    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>` : esc(f.name); };
   $('f_tbl').innerHTML = '<tr><th>Funder</th><th class="n">FICO</th><th class="n">TIB</th><th class="n">Max deal</th><th class="n">App-only</th><th class="n">Start-up</th><th class="n">Equip.</th><th class="n">State</th><th>Published criteria / notes</th></tr>' +
-    rows.map(({f, c, fails}) => `<tr style="${fails ? 'opacity:.55' : ''}"><td><a href="${esc(f.broker_program_url || f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a></td>${['fico','tib','amt','app','su','eq','st'].map(k => cell(c[k])).join('')}
-    <td class="note">${esc([f.min_fico && 'FICO ≥' + f.min_fico, f.min_tib_years && 'TIB ≥' + f.min_tib_years + 'y', f.app_only_max_usd && 'app-only ≤ $' + (+f.app_only_max_usd).toLocaleString(), f.equipment_focus, f.notes].filter(Boolean).join(' · '))}</td></tr>`).join('');
+    rows.map(({f, c, fails}) => `<tr style="${fails ? 'opacity:.55' : ''}"><td>${link(f)}</td>${['fico','tib','amt','app','su','eq','st'].map(k => cell(c[k], k, f)).join('')}
+    <td class="note">${esc([f.min_fico && 'FICO ≥' + f.min_fico, f.min_tib_years && 'TIB ≥' + f.min_tib_years + 'y', f.app_only_max_usd && 'app-only ≤ $' + (+f.app_only_max_usd).toLocaleString(), f.equipment_focus, f.states && 'states: ' + f.states, f.notes].filter(Boolean).join(' · '))}</td></tr>`).join('');
 }
 ['f_amt','f_fico','f_tib','f_eq','f_st'].forEach(i => $(i).addEventListener('input', fund)); fund();
 
@@ -200,7 +215,7 @@ $('s_grade').onclick = () => {
   const ans = {decision: $('s_dec').value, funder: $('s_fun').value, term: num('s_term'), commission: num('s_comm'),
     missing: [...document.querySelectorAll('#s_docs input:checked')].map(x => x.value), flags: [...document.querySelectorAll('#s_flags input:checked')].map(x => x.value)};
   const g = S.grade(cur, ans), ref = g.reference;
-  const hist = JSON.parse(localStorage.getItem('atlas_sim_hist') || '[]'); hist.push({seed: cur.seed, score: g.score, at: new Date().toISOString()}); localStorage.setItem('atlas_sim_hist', JSON.stringify(hist.slice(-500)));
+  const hist = loadStored('atlas_sim_hist', 's_notice', v => { if (!Array.isArray(v)) throw new TypeError('not a list'); return v; }); hist.push({seed: cur.seed, score: g.score, at: new Date().toISOString()}); localStorage.setItem('atlas_sim_hist', JSON.stringify(hist.slice(-500)));
   $('s_hist').textContent = `${hist.length} graded · last 10 avg ${Math.round(hist.slice(-10).reduce((s, h) => s + h.score, 0) / Math.min(10, hist.length))}`;
   $('s_result').innerHTML = `<div class="card"><b style="font-size:18px">${g.score}/100</b><table>${g.items.map(i => `<tr><td class="${i.ok ? 'ok' : i.partial > 0 ? 'warn' : 'bad'}">${i.ok ? '✓' : i.partial > 0 ? '~' : '✗'}</td><td>${esc(i.label)}</td><td class="note">${esc(i.explain)}</td></tr>`).join('')}</table>
   ${ref.rateBand ? `<div class="note">Teaching-model rate band for this program: ${pct(ref.rateBand[0])}–${pct(ref.rateBand[1])}.</div>` : ''}${ref.notes.map(n => `<div class="note">• ${esc(n)}</div>`).join('')}</div>`;
@@ -212,16 +227,29 @@ $('o_list').innerHTML = S.OBJECTIONS.map((o, i) => `<div class="card"><b>“${es
 <details><summary>Model response</summary><p>${esc(o.a)}</p><p class="note">Key points: ${o.keys.map(esc).join(' · ')}</p></details></div>`).join('');
 
 // pipeline
-const PROB = {Lead: .05, Application: .15, Submitted: .3, Approved: .6, 'Docs out': .8, Funded: 1, Declined: 0, Lost: 0};
-const P = () => JSON.parse(localStorage.getItem('atlas_pipeline') || '[]'), save = d => localStorage.setItem('atlas_pipeline', JSON.stringify(d));
+/* Read a JSON value from localStorage. A corrupt value is moved aside to <key>_corrupt_<time> (so nothing is lost),
+   the key is reset, and a visible notice is shown in element `noticeId`. */
+function loadStored(key, noticeId, check) {
+  const raw = localStorage.getItem(key);
+  try { return check(JSON.parse(raw || '[]')); }
+  catch (e) {
+    const aside = key + '_corrupt_' + new Date().toISOString().replace(/[:.]/g, '-');
+    try { localStorage.setItem(aside, raw); } catch (e2) { /* storage full: still reset */ }
+    localStorage.removeItem(key);
+    const el = $(noticeId); if (el) el.innerHTML = `<span class="bad">Saved data in this browser was unreadable (${esc(e.message)}) and has been reset. The old text was kept under local-storage key "${esc(aside)}".</span>`;
+    return [];
+  }
+}
+const PROB = PL.PROB, COLS = PL.COLS;
+const P = () => loadStored('atlas_pipeline', 'p_msg', PL.sanitiseRows), save = d => localStorage.setItem('atlas_pipeline', JSON.stringify(d));
 function pipe() {
   const d = P(), funded = d.filter(x => x.stage === 'Funded'), open = d.filter(x => !['Funded', 'Declined', 'Lost'].includes(x.stage));
   const closed = d.filter(x => ['Funded', 'Declined', 'Lost'].includes(x.stage));
   $('p_kpi').innerHTML = `<div><b>${usd(funded.reduce((s, x) => s + x.comm, 0))}</b><span>commission funded</span></div>
-  <div><b>${usd(open.reduce((s, x) => s + x.comm * PROB[x.stage], 0))}</b><span>weighted open pipeline</span></div>
+  <div><b>${usd(open.reduce((s, x) => s + x.comm * (PROB[x.stage] ?? 0), 0))}</b><span>weighted open pipeline</span></div>
   <div><b>${usd(funded.reduce((s, x) => s + x.amt, 0))}</b><span>volume funded</span></div><div><b>${closed.length ? Math.round(100 * funded.length / closed.length) + '%' : '–'}</b><span>closed-won rate</span></div>`;
   $('p_tbl').innerHTML = '<tr><th>Deal</th><th>Source</th><th class="n">Amount</th><th>Funder</th><th>Stage</th><th class="n">Commission</th><th>Updated</th><th></th></tr>' +
-    d.map((x, i) => `<tr><td>${esc(x.name)}</td><td>${esc(x.src)}</td><td class="n">${usd(x.amt)}</td><td>${esc(x.fun)}</td><td>${esc(x.stage)}</td><td class="n">${usd(x.comm)}</td><td class="note">${esc(x.at.slice(0, 10))}</td>
+    d.map((x, i) => `<tr><td>${esc(x.name)}</td><td>${esc(x.src)}</td><td class="n">${usd(x.amt)}</td><td>${esc(x.fun)}</td><td${x.stage in PROB ? '' : ' class="bad" title="unknown stage: weighted 0"'}>${esc(x.stage)}</td><td class="n">${usd(x.comm)}</td><td class="note">${esc(x.at.slice(0, 10))}</td>
     <td><button class="s" data-e="${i}">edit</button> <button class="s" data-d="${i}">×</button></td></tr>`).join('');
 }
 $('p_add').onclick = () => {
@@ -234,18 +262,20 @@ $('p_tbl').onclick = e => {
   if (e.target.dataset.d !== undefined && confirm('Delete this deal?')) { d.splice(+e.target.dataset.d, 1); save(d); pipe(); }
   if (e.target.dataset.e !== undefined) { const x = d[+e.target.dataset.e]; $('p_name').value = x.name; $('p_src').value = x.src; $('p_amt').value = x.amt; $('p_fun').value = x.fun; $('p_stage').value = x.stage; $('p_comm').value = x.comm; }
 };
-const COLS = ['name', 'src', 'amt', 'fun', 'stage', 'comm', 'at'];
 $('p_csv').onclick = () => {
-  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-  const csv = [COLS.join(','), ...P().map(x => COLS.map(k => q(x[k])).join(','))].join('\n');
+  const csv = PL.exportPipelineCsv(P());   // cells starting = + - @ tab CR are prefixed with ' (formula-injection guard)
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'atlas_pipeline.csv'; a.click();
 };
 $('p_imp').onclick = () => $('p_file').click();
 $('p_file').onchange = async e => {
-  const text = await e.target.files[0].text(), lines = text.trim().split(/\r?\n/).slice(1);
-  const parse = l => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
-  const rows = lines.map(l => { const v = parse(l); const o = Object.fromEntries(COLS.map((k, i) => [k, v[i] ?? ''])); o.amt = +o.amt || 0; o.comm = +o.comm || 0; return o; });
-  if (confirm(`Replace current pipeline with ${rows.length} imported deals?`)) { save(rows); pipe(); }
+  const file = e.target.files[0]; if (!file) return;
+  const res = PL.importPipelineCsv(await file.text()); e.target.value = '';
+  const rej = res.rejected.length ? `<b>${res.rejected.length} row(s) rejected (not imported):</b><table><tr><th>Line</th><th>Reason</th><th>Row</th></tr>${res.rejected.map(r => `<tr><td>${r.line}</td><td class="bad">${esc(r.reason)}</td><td class="note">${esc(r.raw)}</td></tr>`).join('')}</table>` : '';
+  if (res.error || !res.rows.length) { $('p_msg').innerHTML = `<div class="card"><span class="bad">Import cancelled: ${esc(res.error || 'no valid rows')}</span>${rej}</div>`; return; }
+  if (confirm(`Replace current pipeline with ${res.rows.length} imported deals?` + (res.rejected.length ? ` ${res.rejected.length} row(s) were rejected and will be listed.` : ''))) {
+    save(res.rows); pipe();
+    $('p_msg').innerHTML = `<div class="card"><span class="ok">Imported ${res.rows.length} deal(s).</span> ${rej}</div>`;
+  } else $('p_msg').innerHTML = rej ? `<div class="card">Import cancelled. ${rej}</div>` : '';
 };
 pipe();
 </script></body></html>

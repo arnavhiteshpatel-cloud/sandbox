@@ -4,12 +4,12 @@ Started 2026-12-05. Home: sandbox/profit-engine (branch claude/quirky-lovelace-6
 ## Phase log
 - [x] P0 Inspect existing work: playground=OsteoQuant (shelved micro-CT SaaS), sandbox=Parity cube timer. No Atlas/business research present to reuse.
 - [x] P0 Network check: USAspending API 200, Chicago Socrata 200, PyPI 200, Flippa 200; SEC EFTS 403, GovDeals 403, BidNet 403, SAM.gov needs key.
-- [ ] P1 Research teams (8) running
-- [ ] P2 Core intelligence software
-- [ ] P3 Central scoring + dedupe -> master DB
-- [ ] P4 Red team on finalists
-- [ ] P5 Builds
-- [ ] P6 Independent audits
+- [x] P1 Research teams (8) running
+- [x] P2 Core intelligence software
+- [x] P3 Central scoring + dedupe -> master DB
+- [x] P4 Red team on finalists
+- [x] P5 Builds
+- [x] P6 Independent audits
 - [ ] P7 Deliverables 01-12
 
 ## Checkpoint 1
@@ -23,3 +23,11 @@ Started 2026-12-05. Home: sandbox/profit-engine (branch claude/quirky-lovelace-6
 - Atlas Workbench built (single offline HTML, 36 real funders embedded, finance math + simulator 13 node tests pass, browser-tested with no console errors).
 - Red teams RT1 (CA DROP compliance + energy benchmarking) and RT2 (trucking authority leads + permit alerts) running.
 - Verdict trend: A (marketplaces) REJECT-ish, C/G REJECT, E mostly REJECT (2 validate), F <$5k REJECT / $25-100k SaaS viable, D procurement = Category B only, surplus alerts REJECT.
+
+## Checkpoint 3 (2026-12-05)
+- RT1, RT2, RT3 red teams complete (research/RT_redteam/). RT3: Atlas BUILD AND LAUNCH (70), procurement REJECT (55), micro-SaaS REJECT as Cat B (43).
+- Master opportunity DB built (software/opportunity_db/build_master.py -> deliverables/02): 80 records, 50 rejected; verdict overrides + hand scores in coordination/score_overrides.json.
+- eCPR converter built (software/ecpr_converter): 40 tests, XSD-valid, byte-identical to DIR sample.
+- Independent technical audit: 1 critical + 13 major. Signal Engine SE-01..12 fixed by coordinator (22 tests; live DB migrated, reprocessed: +1,321 permit-contact signals, 161 duplicate entities merged). AW-*/AE-* fixes delegated to a helper agent. Re-verification pending.
+- RT3 fixes: equipment scoring ignores pending authorities / single trucks / licenses; >$2M awards down-weighted; same-address re-registration flag (35 of 183 multi-truck new fleets flagged); acqeval 2.5x bid cap + Google >=50% penalty.
+- Deliverables written: 02, 03, 04, 06, 07, 08, 10, 11. Remaining: 01, 05, 09 (after re-audit), 12.

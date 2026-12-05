@@ -1,14 +1,26 @@
 from __future__ import annotations
 
 import json
+import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 FACTORS = json.loads((Path(__file__).resolve().parent.parent / "data" / "valuation_factors.json").read_text())
 OWNER_RATE = 40.0        # $/hour, estimated market cost of owner time (valuation_method step 1)
 FREE_HOURS = 1.0         # hours/week not charged
-MAX_BID_MULTIPLE = 2.5   # buyer policy: never bid above 2.5x conservative SDE (30-month payback), whatever the market pays
+MAX_BID_MULTIPLE = 2.5   # buyer policy: never bid above 2.5x conservative SDE (30-month payback), whatever the market pays.
+#                          Documented deviation from valuation_factors.json (which caps at the type p75 only): the
+#                          effective cap is min(type p75, 2.5x). Every type p75 is >= 2.5x except YouTube/Agency (2.5),
+#                          so in practice the 2.5x policy is the binding cap and positive adjustments rarely matter.
+SMALL_DEAL_VALUE = 50_000  # below this buyer-side value, SaaS uses the EF <$50k band median (method step 3, SaaS only)
+UNVERIFIED_VERDICT = "UNVERIFIED — do not bid until read-only processor + bank access"
+
+
+def payback_hurdle(price: float) -> int:
+    """Max payback months at a given price. <$25k: 30; $25k-$100k: 36 (valuation_method step 7, estimated).
+    Above $100k the method was silent; buyer policy fixes it at 36 months too (never looser than smaller deals)."""
+    return 30 if price < 25_000 else 36
 
 TYPE_SEGMENT = {  # listing type -> Empire Flippers sold-data segment
     "saas": "SaaS", "subscription": "Subscription", "application": "Application", "extension": "Application",
@@ -16,8 +28,111 @@ TYPE_SEGMENT = {  # listing type -> Empire Flippers sold-data segment
     "amazon_associates": "Amazon Associates", "ecommerce": "eCommerce", "fba": "Amazon FBA", "kdp": "Amazon KDP",
     "youtube": "YouTube", "agency": "Agency", "digital_product": "Digital Product", "dropshipping": "DropShipping",
 }
-RECURRING_TYPES = {"saas", "subscription", "application", "extension", "wp_plugin"}
-PLATFORM_TYPES = {"extension", "wp_plugin", "fba", "kdp", "youtube", "amazon_associates"}
+TYPE_SEGMENT["marketplace_app"] = "Application"   # plugin/add-on/app/API sold through a third-party marketplace or app store
+RECURRING_TYPES = {"saas", "subscription", "application", "extension", "wp_plugin", "marketplace_app"}
+PLATFORM_TYPES = {"extension", "wp_plugin", "marketplace_app", "fba", "kdp", "youtube", "amazon_associates"}
+
+# Restricted / policy-grey categories (valuation_factors.json risk_adjustments.policy_grey_category and
+# listing_screening_rules.restricted_category). Matched as whole words after folding "-", "_", "/" to spaces, so
+# "sponsored-post" and "link selling" match but "signals" does not fire inside "signalsmith".
+RESTRICTED_KEYWORDS = {
+    "iptv": r"iptv",
+    "casino": r"casinos?",
+    "betting": r"betting|sportsbook|gambling",
+    "guest post": r"guest posts?|guest posting",
+    "sponsored post": r"sponsored posts?",
+    "link selling": r"link selling|selling links|links? for sale|paid links?|link sales|pbn",
+    "homework": r"homework",
+    "humanizer": r"humani[sz]er|humani[sz]ing",
+    "rewriter": r"rewriter|rewriting|re writing|article spinn(?:er|ing)|spinner|spinning|paraphras(?:er|ing)",
+    "signals": r"(?:crypto|trading|forex|fx|stock|options|betting) signals?|signals? (?:group|service|channel|bot)",
+}
+_RESTRICTED_RE = {k: re.compile(r"\b(?:" + v + r")\b") for k, v in RESTRICTED_KEYWORDS.items()}
+
+
+def restricted_categories(*texts: str) -> list[str]:
+    """Restricted-category keywords found as whole words in any of `texts` (title, business type, notes)."""
+    blob = " ".join(re.sub(r"[-_/]+", " ", (t or "").lower()) for t in texts)
+    return [k for k, rx in _RESTRICTED_RE.items() if rx.search(blob)]
+
+
+# Bulk-screen business-type map. Applied to the main type (text outside parentheses) first; the parenthetical is a
+# description ("SaaS (AI KDP puzzle-book generator)" is SaaS, a tool for KDP authors, not a KDP catalogue).
+# First match wins. Nothing defaults to SaaS: an unmatched type returns None ("classify manually").
+BUSINESS_TYPE_MAP = [
+    (r"amazon kdp|\bkdp\b|kindle|e ?books?|low content books?|book catalogue|publishing", "kdp"),
+    (r"amazon fba|\bfba\b", "fba"),
+    (r"amazon associates", "amazon_associates"),
+    (r"youtube channel|^youtube\b|tiktok account|instagram account", "youtube"),
+    (r"drop ?shipping", "dropshipping"),
+    (r"e ?commerce|shopify store|online store|\bstore\b", "ecommerce"),
+    (r"\bagency\b|done for you service", "agency"),
+    (r"newsletter|membership|subscription box|paid community", "subscription"),
+    (r"^content\b|content site|niche site|\bblog\b", "content"),
+    (r"wordpress|\bwp\b", "wp_plugin"),
+    (r"chrome extension|browser extension|firefox add ?on|\bextension\b", "extension"),
+    (r"plugin|add ?on|\bapi\b|ios app|android app|mobile app|\bapp\b|shopify app", "marketplace_app"),
+    (r"micro ?saas|\bsaas\b|software as a service|web app|\bsoftware\b", "saas"),
+    (r"digital products?|templates?|courses?|printables?", "digital_product"),
+    (r"affiliate site|affiliate blog", "affiliate"),
+    (r"content|blog|niche site|website|directory|news site|display ads", "content"),
+]
+_TYPE_RX = [(re.compile(rx), t) for rx, t in BUSINESS_TYPE_MAP]
+
+
+def classify_business_type(text: str):
+    """Map a free-text marketplace business type to an evaluator type, or None if it cannot be classified.
+    Content sites monetised by affiliate links are 'affiliate'; by Amazon Associates, 'amazon_associates'."""
+    raw = re.sub(r"[-_/+]+", " ", (text or "").lower())
+    main = re.sub(r"\([^)]*\)", " ", raw).strip()
+    for part in (main, raw):
+        for rx, t in _TYPE_RX:
+            if rx.search(part):
+                if t == "content":
+                    if "amazon associates" in raw:
+                        return "amazon_associates"
+                    if re.search(r"\baffiliate\b", raw):
+                        return "affiliate"
+                return t
+    return None
+
+
+SHARE_FIELDS = ("monthly_churn", "top_customer_share", "google_organic_share", "recurring_share", "api_cost_share")
+
+
+def validate(l: "Listing") -> tuple["Listing", list[str]]:
+    """Range-check inputs. Shares given as percentages (1 < x <= 100, e.g. 55 for 55%) are normalised to fractions
+    with a warning; impossible values raise ValueError. Returns (clean listing, warnings)."""
+    warns, changes = [], {}
+    for f in ("asking_price", "ttm_net_profit", "last3m_net_profit", "ttm_revenue", "documented_addbacks",
+              "ad_spend_not_in_profit", "api_costs_not_in_profit", "owner_hours_week", "age_months",
+              "processor_history_months") + SHARE_FIELDS:
+        v = getattr(l, f)
+        if v is None:
+            continue
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            raise ValueError(f"{f} must be a number, got {v!r}")
+        if math.isnan(v) or math.isinf(v):
+            raise ValueError(f"{f} must be a finite number, got {v!r}")
+    if l.asking_price <= 0:
+        raise ValueError(f"asking_price must be > 0, got {l.asking_price!r}")
+    for f in ("documented_addbacks", "ad_spend_not_in_profit", "api_costs_not_in_profit", "owner_hours_week",
+              "age_months", "processor_history_months", "ttm_revenue"):
+        v = getattr(l, f)
+        if v is not None and v < 0:
+            raise ValueError(f"{f} must be >= 0, got {v!r}")
+    if l.owner_hours_week > 168:
+        raise ValueError(f"owner_hours_week {l.owner_hours_week!r} exceeds 168 hours in a week")
+    for f in SHARE_FIELDS:
+        v = getattr(l, f)
+        if v is None:
+            continue
+        if v < 0 or v > 100:
+            raise ValueError(f"{f} must be a fraction 0-1 (or a percentage 0-100), got {v!r}")
+        if v > 1:
+            changes[f] = v / 100
+            warns.append(f"{f} given as {v:g}: read as {v:g}% ({v / 100:g}). Enter shares as fractions (0.55 = 55%).")
+    return (replace(l, **changes) if changes else l), warns
 
 
 def _seg(name):
@@ -99,18 +214,19 @@ def screen(l: Listing) -> list[str]:
     for ph in ["newbie friendly", "no tech experience", "sign nda to watch", "turnkey", "passive income", "urgent"]:
         if ph in t:
             out.append(f"template_phrase: '{ph}'")
-    for kw in ["iptv", "casino", "betting", "guest post", "sponsored post", "homework", "humanizer", "rewriter", "signals"]:
-        if kw in t or kw in (l.notes or "").lower():
-            out.append(f"restricted_category: '{kw}'")
+    for kw in restricted_categories(l.title, l.notes):
+        out.append(f"restricted_category: '{kw}'")
     if l.verification_badge is False and l.asking_price < 50_000:
         out.append("no_verification_badge: full manual DD required before spending time")
     return out
 
 
 def evaluate(l: Listing) -> Result:
-    r = Result(listing=l)
     if l.type not in TYPE_SEGMENT:
         raise ValueError(f"unknown type {l.type!r}; one of {sorted(TYPE_SEGMENT)}")
+    l, input_warnings = validate(l)
+    r = Result(listing=l)
+    r.warnings.extend(input_warnings)
     r.screening_flags = screen(l)
     owner_cost = max(0.0, l.owner_hours_week - FREE_HOURS) * OWNER_RATE * 52
     hidden = l.ad_spend_not_in_profit + l.api_costs_not_in_profit
@@ -123,13 +239,18 @@ def evaluate(l: Listing) -> Result:
         r.warnings.append("No last-3-months profit given: conservative SDE equals TTM (request monthly P&L).")
 
     seg = _seg(TYPE_SEGMENT[l.type])
-    band = _band(l.asking_price)
-    if l.type in RECURRING_TYPES and l.asking_price < 50_000:
+    # The price band is chosen from the BUYER's own indicative value (type median x conservative SDE), never from the
+    # seller's asking price, so the max bid cannot be moved by where the seller sets the ask.
+    band_value = max(r.sde_conservative, 0.0) * seg["median"]
+    band = _band(band_value)
+    if l.type == "saas" and band_value < SMALL_DEAL_VALUE:
         r.base_multiple = band["median"]
-        r.adjustments.append(("base", 0, f"small software deal: EF <$50k band median {band['median']}x (not SaaS-wide {seg['median']}x)"))
+        r.adjustments.append(("base", 0, f"small SaaS deal (indicative value ${band_value:,.0f} < $50k): EF <$50k band "
+                                         f"median {band['median']}x (not SaaS-wide {seg['median']}x)"))
     else:
         r.base_multiple = round((seg["median"] + band["median"]) / 2, 3)
-        r.adjustments.append(("base", 0, f"50/50 blend of {TYPE_SEGMENT[l.type]} median {seg['median']}x and price-band median {band['median']}x"))
+        r.adjustments.append(("base", 0, f"50/50 blend of {TYPE_SEGMENT[l.type]} median {seg['median']}x and price-band "
+                                         f"median {band['median']}x (band from indicative value ${band_value:,.0f})"))
     turns = 0.0
 
     def adj(aid, t, why):
@@ -175,7 +296,7 @@ def evaluate(l: Listing) -> Result:
     if (l.api_cost_share or 0) > 0.15:
         adj("ai_api_cost_exposure", -0.5, f"API costs {l.api_cost_share:.0%} of revenue")
     if l.financials_verifiable is None:
-        r.warnings.append("Verifiability of financials unknown: treat as fatal until read-only processor + bank access is granted.")
+        r.warnings.append("Verifiability of financials unknown: no bid until read-only processor + bank access is granted.")
 
     cap = min(seg["p75"], MAX_BID_MULTIPLE)
     raw = r.base_multiple + turns
@@ -193,9 +314,12 @@ def evaluate(l: Listing) -> Result:
         r.payback_months_at_ask = round(l.asking_price / (r.sde_conservative / 12), 1)
         if r.max_bid:
             r.payback_months_at_bid = round(r.max_bid / (r.sde_conservative / 12), 1)
-    hurdle = 30 if l.asking_price < 25_000 else 36
+    hurdle = payback_hurdle(l.asking_price)
     if r.fatal:
         r.verdict = "NO BID — " + "; ".join(r.fatal)
+    elif l.financials_verifiable is None:
+        r.verdict = (f"{UNVERIFIED_VERDICT} (indicative max bid ${r.max_bid:,.0f} only if the figures verify; "
+                     f"asking ${l.asking_price:,.0f})")
     elif l.asking_price <= r.max_bid:
         r.verdict = f"ASK WITHIN MAX BID — proceed to due diligence (payback at ask {r.payback_months_at_ask} months, hurdle {hurdle})"
     else:
@@ -232,7 +356,8 @@ def report_md(r: Result) -> str:
              f"## Verdict\n**{r.verdict}**", "",
              "| | |", "|---|---|",
              f"| Normalised SDE (TTM) | ${r.sde_ttm:,.0f} |", f"| Conservative SDE (min of TTM, 4× last 3 months) | ${r.sde_conservative:,.0f} |",
-             f"| Adjusted multiple | {r.multiple}x |", f"| Max bid | ${r.max_bid:,.0f} |",
+             f"| Adjusted multiple | {r.multiple}x (cap: min of type p75, buyer policy {MAX_BID_MULTIPLE}x) |",
+             f"| Max bid | ${r.max_bid:,.0f} |",
              f"| Asking / claimed TTM profit | {r.asking_multiple}x |",
              f"| Payback at ask / at max bid | {r.payback_months_at_ask} / {r.payback_months_at_bid} months |", "",
              "## Multiple build-up"] + [f"- `{a}` {t:+.2f}: {w}" for a, t, w in r.adjustments]
@@ -246,6 +371,8 @@ def report_md(r: Result) -> str:
     for d in r.dd:
         lines.append(f"- [ ] **{d['category']} — {d['id']}**: {d['verification_method']}")
     lines += ["", "_Multiples: Empire Flippers sold listings 2023–2026 (list price at sale, observed via public API) — "
-              "see data/valuation_factors.json for sources. Risk adjustments are estimated. This is a screening "
+              "see data/valuation_factors.json for sources. Risk adjustments are estimated. Price band is chosen from the "
+              "buyer's indicative value (type median x conservative SDE), not the ask. The multiple is capped at the "
+              f"lower of the type p75 and the buyer policy cap of {MAX_BID_MULTIPLE}x (a 30-month payback). This is a screening "
               "tool, not an appraisal; no offer should be made without the DD items above._"]
     return "\n".join(x for x in lines if x is not None)
