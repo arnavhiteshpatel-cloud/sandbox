@@ -1,0 +1,412 @@
+[
+ {
+  "id": "G-01",
+  "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+  "score": 41,
+  "reason": "Miter $1,000/sale, Foundation $100/demo and P4C $100/lead payouts CONFIRMED on primary pages and the converter exists, but converter traffic is unproven; this is a $0 add-on to E02, not a standalone stream",
+  "experiment": "Add a disclosed opt-in panel to the E02 converter before it is published (2-3 h, $0 beyond the E02 domain). PASS: >=5 opt-ins and >=1 vendor-confirmed qualified lead within 75 days of publishing. KILL: <50 sessions/month by day 60 or 0 qualified leads by day 75",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    50
+   ],
+   "d180": [
+    0,
+    20,
+    120
+   ],
+   "d365": [
+    0,
+    40,
+    250
+   ]
+  },
+  "p250": 0.05,
+  "p500": 0.02,
+  "p1000": 0.01,
+  "p_fail": 0.8,
+  "hours_week": 0.4,
+  "cash_before_revenue": 12,
+  "max_loss": 12
+ },
+ {
+  "id": "K-01",
+  "verdict": "PROMISING BUT REQUIRES ADDITIONAL EVIDENCE",
+  "score": 37,
+  "reason": "Fulfilment verified (WP Umbrella $2.19/site) and ~$74/site net at $79, but no evidence of any reachable buyer at >=$49/mo except the owner's undocumented warm network (Upwork pays $20/mo)",
+  "experiment": "$0, 15 min: the owner lists personal contacts with WordPress business sites; proceed only if >=10. Then 2 h of warm offers. PASS: 2 paying >=$49/mo within 30 days; KILL: <1",
+  "model": {
+   "d30": [
+    0,
+    0,
+    75
+   ],
+   "d60": [
+    0,
+    70,
+    150
+   ],
+   "d90": [
+    0,
+    70,
+    220
+   ],
+   "d180": [
+    0,
+    150,
+    300
+   ],
+   "d365": [
+    0,
+    150,
+    450
+   ]
+  },
+  "p250": 0.15,
+  "p500": 0.05,
+  "p1000": 0.01,
+  "p_fail": 0.7,
+  "hours_week": 1.0,
+  "cash_before_revenue": 0,
+  "max_loss": 10
+ },
+ {
+  "id": "A-01",
+  "verdict": "REJECT",
+  "score": 31,
+  "reason": "Programme terms require a decision-maker contact or a connection (King Surplus explicit; Rasmus 'connect us'; MFO phone follow-up); a public WARN tip with no relationship is unlikely to be registered as new or paid",
+  "experiment": "Optional only: 3 email tips to Sterling (1 h); kill unless a written registration arrives within 3 weeks",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    0
+   ],
+   "d180": [
+    0,
+    0,
+    150
+   ],
+   "d365": [
+    0,
+    20,
+    250
+   ]
+  },
+  "p250": 0.05,
+  "p500": 0.02,
+  "p1000": 0.01,
+  "p_fail": 0.88,
+  "hours_week": 1.5,
+  "cash_before_revenue": 0,
+  "max_loss": 0
+ },
+ {
+  "id": "I-01",
+  "verdict": "REJECT",
+  "score": 27,
+  "reason": "The incumbent's >=10k downloads come from an app approved 2023-01-23, before paid apps existed (Aug 2024), so they are not purchase evidence; ~10 sauna clones were approved in Nov 2026; a $100/yr fee plus 15% leaves the base case near $0-40/mo",
+  "experiment": "None recommended (an optional $0 API re-pull of the Oct-Nov 2026 paid cohort on 2027-01-05)",
+  "model": {
+   "d30": [
+    -8,
+    0,
+    20
+   ],
+   "d60": [
+    -8,
+    5,
+    50
+   ],
+   "d90": [
+    -8,
+    10,
+    80
+   ],
+   "d180": [
+    -8,
+    20,
+    120
+   ],
+   "d365": [
+    -8,
+    20,
+    150
+   ]
+  },
+  "p250": 0.04,
+  "p500": 0.01,
+  "p1000": 0.0,
+  "p_fail": 0.8,
+  "hours_week": 0.5,
+  "cash_before_revenue": 100,
+  "max_loss": 100
+ },
+ {
+  "id": "K-02",
+  "verdict": "REJECT",
+  "score": 27,
+  "reason": "Seasonal, with a ceiling of ~$100/mo averaged even in the team's base case; zero buyer demand observed; IRS-confirmed $2,000 threshold shrinks the market; TIN/PII liability",
+  "experiment": "Optional $0 read-only count of Upwork 1099-prep jobs 2027-01-02..16; revisit only if >=12 with budget >=$75 and <20 proposals",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    25,
+    100
+   ],
+   "d90": [
+    0,
+    25,
+    100
+   ],
+   "d180": [
+    0,
+    25,
+    100
+   ],
+   "d365": [
+    0,
+    25,
+    100
+   ]
+  },
+  "p250": 0.02,
+  "p500": 0.0,
+  "p1000": 0.0,
+  "p_fail": 0.85,
+  "hours_week": 0.5,
+  "cash_before_revenue": 20,
+  "max_loss": 20
+ },
+ {
+  "id": "L-04",
+  "verdict": "REJECT",
+  "score": 22,
+  "reason": "No published rep-commission terms; incumbents already market directly to municipalities via associations (NUR flyer); cold outreach to public officials; first payout 4-9+ months via the auditor's unauditable reporting",
+  "experiment": "None",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    0
+   ],
+   "d180": [
+    0,
+    0,
+    0
+   ],
+   "d365": [
+    0,
+    0,
+    250
+   ]
+  },
+  "p250": 0.04,
+  "p500": 0.02,
+  "p1000": 0.01,
+  "p_fail": 0.92,
+  "hours_week": 2.5,
+  "cash_before_revenue": 30,
+  "max_loss": 30
+ },
+ {
+  "id": "K-03",
+  "verdict": "REJECT",
+  "score": 20,
+  "reason": "~$20 tickets, ~1-2 Upwork jobs per fortnight, per-state credential and penalty risk; $250/mo needs ~40 seller-state returns a quarter",
+  "experiment": "None",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    25
+   ],
+   "d90": [
+    0,
+    10,
+    50
+   ],
+   "d180": [
+    0,
+    15,
+    80
+   ],
+   "d365": [
+    0,
+    20,
+    100
+   ]
+  },
+  "p250": 0.02,
+  "p500": 0.0,
+  "p1000": 0.0,
+  "p_fail": 0.9,
+  "hours_week": 1.5,
+  "cash_before_revenue": 15,
+  "max_loss": 15
+ },
+ {
+  "id": "E-11",
+  "verdict": "REJECT",
+  "score": 20,
+  "reason": "Same mechanism as prior #36: new Fiverr seller vs leaders with 600-900 reviews, free chatbot restoration substitutes, buyer distrust of AI faces; no reachable-buyer evidence",
+  "experiment": "None",
+  "model": {
+   "d30": [
+    0,
+    0,
+    20
+   ],
+   "d60": [
+    0,
+    0,
+    40
+   ],
+   "d90": [
+    0,
+    10,
+    60
+   ],
+   "d180": [
+    0,
+    15,
+    80
+   ],
+   "d365": [
+    0,
+    15,
+    100
+   ]
+  },
+  "p250": 0.03,
+  "p500": 0.01,
+  "p1000": 0.0,
+  "p_fail": 0.88,
+  "hours_week": 2.0,
+  "cash_before_revenue": 0,
+  "max_loss": 0
+ },
+ {
+  "id": "M-04",
+  "verdict": "REJECT",
+  "score": 17,
+  "reason": "Existing eBay gasket stores already list True-compatible made-to-order gaskets at $39.95-49.95 (one shows 3.6K sold); at $45 the reseller net is about -$1/order after eBay fees, fabricator cost, shipping and remakes",
+  "experiment": "None",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    20
+   ],
+   "d180": [
+    0,
+    0,
+    40
+   ],
+   "d365": [
+    0,
+    0,
+    60
+   ]
+  },
+  "p250": 0.01,
+  "p500": 0.0,
+  "p1000": 0.0,
+  "p_fail": 0.95,
+  "hours_week": 2.5,
+  "cash_before_revenue": 230,
+  "max_loss": 300
+ },
+ {
+  "id": "J-06",
+  "verdict": "REJECT",
+  "score": 14,
+  "reason": "No acquisition route for a non-credentialed seller against certified safety consultants; ~40 h setup tracking proprietary ISN/Avetta protocols; refund and liability risk if RAVS review fails",
+  "experiment": "None",
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    0
+   ],
+   "d180": [
+    0,
+    0,
+    80
+   ],
+   "d365": [
+    0,
+    0,
+    150
+   ]
+  },
+  "p250": 0.02,
+  "p500": 0.0,
+  "p1000": 0.0,
+  "p_fail": 0.93,
+  "hours_week": 3.0,
+  "cash_before_revenue": 50,
+  "max_loss": 50
+ }
+]

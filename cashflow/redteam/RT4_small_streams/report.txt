@@ -1,0 +1,395 @@
+# RT4 red team: small streams (Operation Cashflow), 2026-12-05
+
+Mandate: reject weak opportunities. Ten ids reviewed: G-01, A-01, L-04, K-01, K-02, K-03, E-11, J-06, I-01, M-04.
+Budget used: about 22 fetches and searches, 1 public-API re-pull and 1 local git check. No sign-ups, no contact with anyone, no listings.
+Blocked: miter.com/pricing (404), payroll4construction.com/pricing (404), kingsurplus.com/finders-program (404; read via search excerpt only), DIR ecprfaq.html (404; DIR V2 FAQ PDF used instead), developer.garmin.com/connect-iq/monetization (JS shell, no fee numbers), eBay store pages (403).
+
+## Summary table
+
+| id | verdict | score | decisive claim | status of decisive claim |
+|---|---|---|---|---|
+| G-01 | VALIDATE WITH A LOW-COST EXPERIMENT (only as a $0 add-on to E02, not as a stream) | 41 | Vendors pay for referrals from a free-tool funnel, and the converter gets eCPR-intent traffic | Payout terms CONFIRMED for all three vendors. Traffic UNVERIFIABLE (the converter is not published) |
+| K-01 | PROMISING BUT REQUIRES ADDITIONAL EVIDENCE | 37 | Owner can reach SMBs who will pay $49-79/mo | UNVERIFIABLE. Depends entirely on the owner's own warm network. Only marketplace evidence: $20/mo on Upwork |
+| A-01 | REJECT | 31 | Dealers pay for public-data WARN tips without an introduction | UNVERIFIABLE. The primary pages point the other way |
+| I-01 | REJECT | 27 | The incumbent's ">=10k downloads" shows paid demand a newcomer can win | CONTRADICTED as purchase evidence: the app was approved 2023-01-23, before paid apps existed (Aug 2024). Clone flood confirmed |
+| K-02 | REJECT | 27 | A newcomer can win January 1099 clients | UNVERIFIABLE. Zero current demand observed. Seasonal ceiling of about $100/mo even in the base case |
+| L-04 | REJECT | 22 | A contingency auditor will pay a cold-email rep a share | UNVERIFIABLE. No published rep programme. Incumbents already market directly through municipal associations |
+| K-03 | REJECT | 20 | Enough sellers pay ~$20 per zero return | CONTRADICTED on volume: about 1-2 Upwork jobs per fortnight |
+| E-11 | REJECT | 20 | A new Fiverr seller gets restoration orders | UNVERIFIABLE. Leaders hold hundreds of reviews; free chatbot substitutes exist |
+| M-04 | REJECT | 17 | A gasket listing priced at about $62 nets about $12 | CONTRADICTED: existing eBay made-to-order gasket stores list True-compatible gaskets at $39.95-49.95 (one store shows 3.6K sold) |
+| J-06 | REJECT | 14 | A non-credentialed newcomer can be found by ISN/Avetta contractors | UNVERIFIABLE. 40 h setup, liability, no channel |
+
+## Portfolio view
+
+None of the ten reaches $250/month on its own in any base case I can defend.
+
+The least-correlated cheap pair is **G-01 + K-01**:
+- G-01 is passive referral income from contractors who find a free tool through search.
+- K-01 is recurring SMB service income from the owner's personal network.
+- They share no buyer, channel or platform.
+
+The combined base case at 12 months is about $40 + $150, or about $190/month, below the target. The optimistic case is about $650/month.
+
+K-02 could be added as a January-only probe that costs $0 (read-only Upwork count). It is not worth building ahead of that count.
+
+Treat the pair as experiments that cost a few owner hours, not as the answer to the $250 goal. Nothing in this set should displace a stronger candidate from another red team.
+
+---
+
+## G-01: construction-payroll referral panel on the free eCPR converter
+
+**Claims re-verified (2026-12-05)**
+1. Miter pays $1,000 when a referred contractor buys within 6 months. CONFIRMED (https://www.miter.com/referral/).
+   - No company-size minimum is stated.
+   - Exclusions: existing customers, contractors in an active evaluation, contractors already referred, and referrers who are decision-makers at the referred company.
+   - Miter emails the referrer to arrange payment.
+2. Foundation Software pays a $100 check per qualified lead that completes a demo within 6 months. CONFIRMED (https://www.foundationsoft.com/?p=24152).
+   - Capped at 19 per calendar year. Qualification is at Foundation's sole discretion (size, trade, sales, budget). Referrals before 2026-03-24 are excluded.
+   - The team's quote "most mid-to-large contractors qualify" is NOT on the page I fetched (CONTRADICTED as a quote).
+   - The page's "good fit" list helps the case: it includes contractors "Outgrowing generic accounting software" and those "Bidding on federally funded projects – requiring certified payroll reporting". A small subcontractor using spreadsheets plus a converter is close to that profile. The size bar is therefore UNKNOWN, not proven against.
+3. Payroll4Construction pays a $100 check per Qualified Lead. CONFIRMED (https://www.payroll4construction.com/referus-program).
+   - Qualification is at the vendor's sole discretion. The programme can be cancelled at any time.
+   - The home page states no size minimum and quotes custom pricing. It does not mention CA DIR eCPR submission.
+4. DIR supports V1 XML until 2027-01-13. CONFIRMED (DIR eCPR-XML-Submission-V2-FAQ.pdf, text extracted locally: "V1 submissions will still be supported until January 13, 2027").
+5. The converter exists. CONFIRMED: the files are in the sandbox repo at `profit-engine/software/ecpr_converter/` (build.py, app.html, ecpr.js, tests with the V2 schema fixtures).
+   - Not published, so traffic = UNVERIFIABLE.
+
+**Is "tiny CA subcontractors qualify" settled?** No.
+- Miter states no minimum.
+- Foundation and P4C qualify at their discretion.
+- The tool's users are self-selected small subs, so many will fall below the ICP. Assume 10-25% qualify.
+
+**Economics (ESTIMATED)**
+- Value per visitor:
+  - base: 3% opt-in x 15% qualify x $100 = $0.45, plus 3% x 0.3% Miter close x $1,000 = $0.09, total about $0.54
+  - optimistic: about $1.35
+- Minus income tax, roughly 25%, on 1099 income.
+- Visitors to a new tool page: UNKNOWN. I assume 0 / 80 / 300 per month by month 6-12, which gives about $0 / $40 / $300 a month gross.
+- Owner minutes:
+  - about 10 minutes to forward each opted-in lead plus vendor follow-up emails
+  - 2-3 h once to add the disclosed panel and a privacy note
+  - steady state 15-30 min/week
+
+**Acquisition attack**
+- The only channel is organic search for eCPR/V2 phrases on a new page. That is pattern 5 from PRIOR_FINDINGS (platform discovery assumed).
+- The V1 sunset helps, but a page published mid-December has about 4 weeks to be indexed before 2027-01-13.
+- The users most affected by V1->V2 are those exporting XML from software; their vendors will update it. Users of DIR's manual web form are not affected.
+
+**Legal**
+- FTC endorsement disclosure next to the panel.
+- Explicit opt-in consent before passing any contractor's details.
+- Privacy notice.
+- No wage or classification advice.
+- Miter excludes referrers who hold a partnership agreement (n/a).
+
+**Hidden burden**
+- Lead forwarding and vendor emails.
+- Keeping the converter current with DIR schema changes (the E02 burden, not new).
+
+**Verdict: VALIDATE WITH A LOW-COST EXPERIMENT, score 41.**
+- Reason: confirmed payouts attach to an asset that already exists, at about $0 marginal cost, but contractor-side traffic is entirely unproven. It is an add-on, not a stream.
+- Experiment: add the panel to E02 before it is published (2-3 h, $0 beyond the E02 domain).
+  - PASS: >=5 opt-ins AND >=1 vendor-confirmed qualified lead within 75 days of publishing.
+  - KILL: <50 converter sessions/month by day 60, OR 0 qualified leads by day 75.
+
+**Model (net $/month, conservative/base/optimistic)**
+- d30 0/0/0
+- d60 0/0/0
+- d90 0/0/50
+- d180 0/20/120
+- d365 0/40/250
+- P($250/mo within 12 months) 5%, P($500) 2%, P($1,000) 1% (SUBJECTIVE)
+- Cash before revenue about $12 (domain, shared with E02)
+- Break-even: 1 qualified lead
+- Effective rate: about $20-30/h base if traffic exists
+- Max loss $12
+- P(permanent failure) 80% (SUBJECTIVE)
+
+---
+
+## A-01: WARN-notice closure tips to machinery dealers' finder programmes
+
+**Claims re-verified**
+1. Sterling Machinery Exchange solicits closure leads; "basic information is enough to start, such as a company name, city, contact, and short explanation". CONFIRMED (https://www.sterlingmachinery.com/finders-fees-machinery-opportunities).
+   - The fee is not published. It is "subject to review, qualification, verification, and final agreement".
+   - No statement either way on public-data tips or leads already known.
+2. MFO pays "up to $2,500" for a seller lead that becomes an outright purchase, or 10% of profits on a brokered sale. CONFIRMED (https://mfo.machinehub.com/?p=9432).
+   - After registration, MFO "follows up by phone". Phone contact contradicts the owner's email-only preference.
+   - No exclusions and no payment timing stated.
+3. Rasmus pays $500 if a referred auction grosses more than $10,000, but the reward is for when you "connect us with a qualified seller". CONFIRMED (https://rasmus.com/auction/turn-your-connections-into-rewards/).
+   - A relationship or introduction is implied.
+4. King Surplus (search excerpt; the direct fetch returned 404 again):
+   - The finder must register the opportunity in writing first.
+   - The contact must be the person with authority over the assets, "not a switchboard, a general inbox or staff on the plant floor".
+   - A W-9 is required, and nothing is binding until a King Surplus executive signs.
+   - CONFIRMED via excerpt only. It points directly against anonymous public-data tips.
+
+**Decisive claim: does a dealer pay for a tip built purely from a public WARN notice?** UNVERIFIABLE.
+- Every programme frames the finder as someone who connects them to a decision-maker.
+- WARN data is already sold commercially (team evidence) and covered by local press.
+- A WARN-derived tip therefore adds information only where the dealer is not already watching.
+- Sterling is in California (626 area code), where WARN is especially visible.
+
+**Economics**
+- Fees of $500-2,500 per converted deal, but conversions depend on dealers buying, which takes 60-120+ days.
+- Base expectation is far below the team's $150/month, because the "already known" and "need an introduction" filters probably remove most tips.
+- Owner time: about 6 h setup, plus 10-20 min per tip and any follow-up. MFO's phone follow-up would breach the email-only preference.
+
+**Verdict: REJECT, score 31.**
+- Reason: the programmes' own terms require a decision-maker contact or a connection (King Surplus explicitly; Rasmus "connect us"; MFO phone follow-up). A public-data tip with no relationship is very unlikely to be registered as new and paid.
+- If the owner wants a probe anyway: 3 tips by email to Sterling only (1 h). Kill unless a written registration arrives within 3 weeks.
+
+**Model**
+- d30-d90 0/0/0
+- d180 0/0/150
+- d365 0/20/250
+- P($250) 5%, P($500) 2%, P($1,000) 1% (SUBJECTIVE)
+- Cash $0
+- Break-even: 1 deal
+- Effective rate: base about $0/h
+- Max loss $0
+- P(fail) 88% (SUBJECTIVE)
+
+---
+
+## L-04: referral rep for a utility/telecom contingency auditor
+
+**Claims re-verified**
+1. NUR's 2026 municipal flyer is hosted by the NY Association of Towns. CONFIRMED (PDF text extracted: "NO RISK · NO OBLIGATION · PURELY CONTINGENT", toll-free number, direct marketing to "Towns, Counties & Public Agencies").
+   - No rep or partner programme is mentioned, and no contingency percentage.
+2. Search for published rep or partner commission terms among utility/telecom audit firms: none found. Rep share UNVERIFIABLE.
+3. TRI was presented to Warren County through an independent rep (ST Network) at an in-person board session (team evidence, 2022). That shows the channel is relationship and presentation selling.
+
+**Attack**
+- The incumbents already reach this buyer through association flyers.
+- Public bodies often need board approval or procurement for contingency contracts.
+- Cold email to finance officers is unsolicited outreach with no reply-rate evidence.
+- First commission arrives 4-9+ months later, through the auditor's own reporting, which the owner cannot audit.
+- The base case assumes ~3 clients a year at a commission share that is UNKNOWN.
+
+**Verdict: REJECT, score 22.**
+- Reason: no published rep terms exist; acquisition is cold outreach to public officials who are already marketed to directly; and payment is 4-9+ months away and unverifiable.
+
+**Model**
+- d30-d180 0/0/0
+- d365 0/0/250
+- P($250) 4%, P($500) 2%, P($1,000) 1% (SUBJECTIVE)
+- Cash $30
+- Max loss $30
+- P(fail) 92% (SUBJECTIVE)
+- 2.5 h/week
+
+---
+
+## K-01: software-fulfilled WordPress care plan
+
+**Claims re-verified**
+1. WP Umbrella costs EUR1.99 ($2.19)/site/month. Included: safe updates with rollback, backups, uptime, SSL and domain monitoring, vulnerability scans and white-label reports. No minimum; 14-day free trial without a card. CONFIRMED (https://wp-umbrella.com/pricing).
+2. Upwork buyers pay $20-25/month or $6-15/hour (team's read-only observations; not re-pulled). This is the only marketplace evidence, and it argues against selling there.
+3. The owner's warm network of WordPress-site owners: UNVERIFIABLE by me. This decides the case.
+
+**Economics at $79/month per site (ESTIMATED)**
+- Card fee about $2.59 and WP Umbrella $2.19, so about $74 net per site before income tax.
+- Owner time 0.5-1 h per site per month, covering edits, emails and update breakage.
+- 4 sites: about $296/month net for about 3-4 h/month.
+- Tail risk: a hacked or broken site at a bad moment can cost several hours. Needs a written scope, a liability cap, and an exclusion for hosting-level incidents.
+
+**Acquisition**
+- Only warm contacts. Cold outreach for site audits was already rejected (prior #37).
+- If the owner knows fewer than about 10 business owners with WordPress sites, this is dead.
+
+**Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE, score 37.**
+- Reason: fulfilment cost and hours are excellent and verified, but there is no evidence of any reachable buyer at >= $49/month except through the owner's undocumented network.
+- Evidence needed, $0 and 15 minutes: the owner lists personal contacts who own WordPress business sites. Proceed only if there are >= 10.
+- Then offer to them (2 h). PASS: 2 paying at >= $49/month within 30 days. KILL: < 1.
+
+**Model**
+- d30 0/0/75
+- d60 0/70/150
+- d90 0/70/220
+- d180 0/150/300
+- d365 0/150/450
+- P($250) 15%, P($500) 5%, P($1,000) 1% (SUBJECTIVE)
+- Cash $0 (trial), then $2.19/site
+- Break-even: 1 client
+- Effective rate: about $50-70/h if clients exist
+- Max loss about $10
+- P(fail) 70% (SUBJECTIVE)
+
+---
+
+## K-02: January 1099/W-9 desk
+
+**Claims re-verified**
+1. The Form 1099 series is on the IRS list of PTIN-exempt forms. CONFIRMED (https://www.irs.gov/tax-professionals/frequently-asked-questions-do-i-need-a-ptin).
+2. IRIS Taxpayer Portal:
+   - It is free, takes up to 100 returns per upload, and requires an IRIS TCC; e-filing is mandatory at 10+ returns. CONFIRMED (https://www.irs.gov/filing/e-file-information-returns-with-iris).
+   - Whether a third party may file for other payers through the Portal: not stated on the page (UNKNOWN).
+   - TCC processing time is not stated there. It is commonly cited as up to 45 days, so applying now runs close to the Feb 1 deadline. Use Avalara at about $3/form as the fallback.
+3. The threshold rises to $2,000 for payments made in 2026. CONFIRMED on IRS pages (Publication 15 (2026); "Am I required to file a Form 1099" page; i1099mec Rev. Dec 2026, via IRS-domain search results). This shrinks the pool of small payers who need forms.
+4. Demand: zero Upwork 1099-filing jobs on 2026-12-05 (team). The Fiverr $15/form comparable is a snippet only.
+
+**Additional risks**
+- Handling TINs and SSNs. The FTC Safeguards Rule may apply to paid preparers (applicability UNVERIFIED), which would require a written information-security programme.
+- Penalty exposure if the deadline is missed.
+- Competition: QuickBooks, Gusto, Track1099/Avalara and Tax1099 self-serve at a few dollars per form.
+
+**Economics**
+- 8 clients x $171 = $1,368 per season, minus about $150 in filing fees and $41 in card fees, about $1,175 per year: roughly $98/month averaged, for about 12 h in January.
+- With no channel, a realistic newcomer base is 2 clients, about $25/month averaged.
+
+**Verdict: REJECT, score 27.**
+- Reason: seasonal, with a ceiling of about $100/month averaged even in the team's base case; no observed buyer channel; and the $2,000 threshold shrinks the market.
+- Optional $0 read-only probe: count Upwork 1099-prep jobs posted 2027-01-02..16. Revisit only if >= 12 jobs with budget >= $75 and < 20 proposals.
+
+**Model (12-month average run-rate)**
+- d30 0/0/0
+- d60 0/25/100
+- d90 0/25/100
+- d180 0/25/100
+- d365 0/25/100
+- P($250) 2%, P($500) 0%, P($1,000) 0% (SUBJECTIVE)
+- Cash $0-20 (Connects)
+- Max loss $20
+- P(fail) 85% (SUBJECTIVE)
+
+---
+
+## K-03: zero/marketplace-only sales-tax returns
+
+**Assessment**
+- The decisive volume claim is weak by the team's own data: about 1-2 genuine Upwork filing jobs per fortnight, some needing state-specific expertise or CPA oversight.
+- At $20 a return, $250/month net needs about 40 seller-state returns a quarter.
+
+**Other burdens**
+- Credential handling and per-state third-party access rules (UNKNOWN).
+- Penalty liability.
+- Many states let facilitator-only sellers move to annual filing or close the account, which erodes the obligation.
+
+**Verdict: REJECT, score 20.**
+- Reason: tiny tickets, a thin channel, and per-state credential and penalty risk.
+
+**Model**
+- d365 0/20/100
+- P($250) 2% (SUBJECTIVE)
+- P(fail) 90% (SUBJECTIVE)
+
+---
+
+## E-11: photo restoration with local models (Fiverr)
+
+**Assessment**
+- This is the same mechanism as prior #36 (Fiverr software-produced gigs) with a different deliverable.
+- Demand evidence is THIRD-PARTY snippets (Fiverr returns 403).
+- A new seller gets no discovery against leaders with 600-900 reviews.
+- Free consumer chatbot restoration covers the low end.
+- A $103k-spend Upwork buyer explicitly refuses AI work (team, OBSERVED).
+- Unit economics: $15-25 less the 20% fee = $12-20 net, for 10-20 min of human face-fidelity QA plus messaging. The rate per hour is acceptable; volume is the problem.
+
+**Verdict: REJECT, score 20.**
+- Reason: new-seller marketplace discovery (pattern 5) plus free AI substitutes, with no evidence of a reachable buyer.
+
+**Model**
+- d365 0/15/100
+- P($250) 3% (SUBJECTIVE)
+- P(fail) 88% (SUBJECTIVE)
+
+---
+
+## J-06: written safety-programme kits for ISNetworld/Avetta
+
+**Assessment**
+- Price evidence is THIRD-PARTY excerpts from pages that are now gone (410, 403).
+- Setup is about 40 h, which needs Claude or the owner, and the content has to track proprietary ISN/Avetta protocol requirements that change.
+- A non-credentialed seller has no trust signal against certified safety professionals.
+- If a contractor fails a RAVS review, the result is refunds and reputational liability.
+
+**Verdict: REJECT, score 14.**
+- Reason: no acquisition route, plus heavy setup and liability.
+
+**Model**
+- d365 0/0/150
+- P($250) 2% (SUBJECTIVE)
+- P(fail) 93% (SUBJECTIVE)
+- Max loss $50 plus 40 h
+
+---
+
+## I-01: Garmin Connect IQ paid sauna app
+
+**Claims re-verified**
+1. Re-pulled the public store API for Sauna tracker PRO (id 4260583a-...). The record exists and matches the team's dataset. CONFIRMED as data.
+   - However, its firstApprovalDate is 2023-01-23. Garmin paid apps began in August 2024 (the5krunner 2024-08-07, via search; THIRD-PARTY).
+   - So the ">=10,000 downloads" bucket very likely includes years of free installs. It is NOT evidence of 10k purchases. CONTRADICTED as demand evidence.
+2. Clone flood. CONFIRMED in the team's CSV: at least 10 sauna or cold-plunge watch-apps approved 2026-11-04..12-03 (Saunaround, Steamstone, Astra Sauna/Pro, Sauna Cockpit, Sauna & Cold, Sauna & Plunge, Sauna Activity, Sauna Ritual, Löyly, Loyly).
+   - Saunaround (paid, approved 2026-11-30) re-pulled today: downloadCount 0.
+3. Fees. The developer agreement (https://developer.garmin.com/downloads/connect-iq/sdks/agreement.html) CONFIRMS "a non-refundable annual fee" plus a percentage service fee "in the amounts specified in the Documentation".
+   - Search excerpts attribute 15% plus a $100/year merchant fee to Garmin's documentation (THIRD-PARTY; the docs page did not render).
+   - Garmin can hold funds or claw back refunds.
+
+**Economics**
+- 20 sales/month x $2.99 x 0.85 = $51, minus the $8.33/month annual fee = about $42/month before income tax.
+- Upfront: $100 cash plus about 15 h of build.
+- The recent cohort (Oct-Nov 2026) shows 4 of 29 paid apps in the 100-999 bucket. Base of 0-20 sales a month: about $0-40/month.
+
+**Verdict: REJECT, score 27.**
+- Reason: the headline demand signal comes from an app's free-era installs; the niche flooded with about 10 new competitors in November; and a $100/year fee makes the base case close to breakeven.
+
+**Model**
+- d30 -8/0/20
+- d90 -8/10/80
+- d180 -8/20/120
+- d365 -8/20/150
+- P($250) 4%, P($500) 1%, P($1,000) 0% (SUBJECTIVE)
+- Cash $100
+- Break-even: about 40 sales a year
+- Max loss $100 plus build time
+- P(fail) 80% (SUBJECTIVE)
+
+---
+
+## M-04: made-to-order refrigeration door gaskets on eBay
+
+**Claims re-verified**
+1. Supplier terms (the deciding unknown): one search found no public wholesale or blind-dropship programme. UNVERIFIABLE.
+2. Competitive price: the search surfaced existing eBay stores already doing exactly this.
+   - glacialsealgaskets lists "Compatible with True 810803" gaskets mostly at $49.95, and its storefront header shows "3.6K items sold".
+   - gasketworld lists True gaskets mostly at $39.95.
+   - THIRD-PARTY (search-result snippets; eBay pages return 403 to the fetcher). This CONTRADICTS the team's $62 selling-price assumption. These sellers are probably the fabricators, or their direct outlets.
+
+**Recomputed economics at $45 (between the two incumbents)**
+- eBay fee 13.6% + $0.40 = $6.52.
+- Assumed fabricator cost $28, shipping $8, remake allowance (8%) $3.60.
+- Net about -$1.12 per order. Even at $49.95 the net is about +$3.6.
+- It cannot reach $250/month at any plausible volume, and owner hours go to fit questions and remakes on top.
+
+**Verdict: REJECT, score 17.**
+- Reason: incumbent fabricator-sellers already occupy the eBay part-number long tail at $39.95-49.95, which wipes out a reseller margin.
+
+**Model**
+- d365 0/0/60
+- P($250) 1% (SUBJECTIVE)
+- Cash about $230
+- Max loss $300
+- P(fail) 95% (SUBJECTIVE)
+
+---
+
+## Sources fetched (2026-12-05)
+- https://www.miter.com/referral/
+- https://www.foundationsoft.com/?p=24152 (fetched twice)
+- https://www.payroll4construction.com/referus-program
+- https://www.payroll4construction.com/
+- https://www.dir.ca.gov/Public-Works/CPR/eCPR-XML-Submission-V2-FAQ.pdf (text extracted locally)
+- https://www.sterlingmachinery.com/finders-fees-machinery-opportunities
+- https://mfo.machinehub.com/?p=9432
+- https://rasmus.com/auction/turn-your-connections-into-rewards/
+- kingsurplus.com/finders-program (404; search excerpt)
+- https://www.nytowns.org/common/Uploaded%20files/NUR%20Municipal%20Flyer%20%202026.pdf (text extracted)
+- https://wp-umbrella.com/pricing
+- https://www.irs.gov/filing/e-file-information-returns-with-iris
+- https://www.irs.gov/tax-professionals/frequently-asked-questions-do-i-need-a-ptin
+- IRS-domain search on the $2,000 threshold
+- https://developer.garmin.com/downloads/connect-iq/sdks/agreement.html
+- Garmin public apps API (2 records)
+- Search snippets for Miter pricing, Garmin revenue share, gasket dropship and the eBay gasket stores
