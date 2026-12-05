@@ -126,7 +126,8 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
             guard let self else { return }
             self.view.window?.makeFirstResponder(self.view)
-            self.view.paste(nil)
+            // Same path as ⌘V: the web view is first responder, so paste: goes to the page.
+            NSApp.sendAction(#selector(NSText.paste(_:)), to: nil, from: self.view)
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 saved.restore(to: pb)
                 completion?()
