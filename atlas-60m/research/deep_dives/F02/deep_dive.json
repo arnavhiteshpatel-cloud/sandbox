@@ -439,5 +439,271 @@
    "cost_usd": 0,
    "source_id": "F02-S009"
   }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Route planning: group sites by anniversary month and street cluster; book visits 2-3 weeks ahead",
+    "who": "Founder (later office admin)",
+    "hours_per_unit": 0.1,
+    "tools": "Inspection/route software or spreadsheet + Google Maps"
+   },
+   {
+    "step": "Annual inspection & maintenance per NFPA 10 (weigh/gauge, pin & seal, hose/nozzle, mounting, signage, placement/travel distance), punch & hang Illinois tag, photo record",
+    "who": "Licensed Class 1 technician (founder)",
+    "hours_per_unit": 0.1,
+    "tools": "Scale, tag punch, seals/pins, O-rings, collar tags, phone app"
+   },
+   {
+    "step": "Site visit overhead (drive, check-in, walk building, paperwork, payment)",
+    "who": "Technician",
+    "hours_per_unit": 0.5,
+    "tools": "Vehicle, card reader"
+   },
+   {
+    "step": "Swap units due for 6-yr maintenance/hydro/recharge with loaners; take to RIN-holder subcontractor; return",
+    "who": "Technician + RIN partner",
+    "hours_per_unit": 0.4,
+    "tools": "Loaner pool (8-15 units), cylinder transport rack"
+   },
+   {
+    "step": "Sell & install replacement units/signage/cabinets",
+    "who": "Technician",
+    "hours_per_unit": 0.25,
+    "tools": "Small stock of 5-lb/10-lb ABC, Class K, brackets"
+   },
+   {
+    "step": "Invoice, collect, reminders, records retention (OSHA record for 1 yr)",
+    "who": "Founder",
+    "hours_per_unit": 0.1,
+    "tools": "Invoicing software"
+   },
+   {
+    "step": "Canvass/sell new sites",
+    "who": "Founder",
+    "hours_per_unit": 3.0,
+    "tools": "Leave-behind sheet, intent/agreement form, CRM"
+   },
+   {
+    "step": "Licence/insurance/cert maintenance (3-yr renewals; 100 EECs; insurance certificates to OSFM before expiry)",
+    "who": "Founder",
+    "hours_per_unit": 0.0,
+    "tools": "Calendar"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "ICC/NAFED FE exam",
+    "price": "~$200-260 (E; ICC fee page not readable)",
+    "purpose": "Required Class 1 credential"
+   },
+   {
+    "tool": "NAFED NFPA 10 prep course (optional)",
+    "price": "$350 non-member",
+    "purpose": "Exam prep + EECs"
+   },
+   {
+    "tool": "OSFM Class A + Class 1 licences",
+    "price": "$900 + $300 per 3 yrs",
+    "purpose": "Legal to inspect/tag"
+   },
+   {
+    "tool": "$1M GL + workers' comp evidence",
+    "price": "~$3,000-8,000/yr (E; no quotes obtained)",
+    "purpose": "Licence condition"
+   },
+   {
+    "tool": "Illinois-format certification tags & hydro/6-yr labels",
+    "price": "~$100-200 per 500 (E)",
+    "purpose": "Tagging"
+   },
+   {
+    "tool": "Hand tools, platform scale, tag punch, seals, O-rings, valve stem tools",
+    "price": "~$600-1,200 (E)",
+    "purpose": "Inspection & minor maintenance"
+   },
+   {
+    "tool": "Loaner/replacement extinguishers",
+    "price": "$47-$112 each for 5-lb ABC retail (C); wholesale lower (U)",
+    "purpose": "Swap-outs and sales"
+   },
+   {
+    "tool": "Vehicle (founder's own car/SUV initially; used cargo van later)",
+    "price": "$0 initial; van $15-30k used (E)",
+    "purpose": "Transport"
+   },
+   {
+    "tool": "Inspection/route software",
+    "price": "$0-150/month (E, unverified)",
+    "purpose": "Scheduling, digital reports, reminders"
+   },
+   {
+    "tool": "Recharge & 6-yr maintenance bench (later)",
+    "price": "$5-15k (E)",
+    "purpose": "Bring recharge in-house when volume justifies"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "Per site per year (base): ~$180 recurring (5 units x ~$12 + pull-through) + ~$60 first-visit catch-up (E)",
+  "variable_cost_per_unit": "~30% of revenue (~$54/site/yr): tags, seals, subcontracted hydro/recharge, product COGS, fuel, card fees (E)",
+  "gross_margin_pct": 70,
+  "cac": "~$35 cash + ~3-5 founder hours per won site (E)",
+  "ltv": "~$126/yr contribution x ~7.4-yr expected life at 1.2%/month churn ~ $930 undiscounted contribution (E); falls to ~$300 if a $6.3k/month tech+van does the work",
+  "payback_months": "Cash CAC ~3 months; including founder time at $20/h ~9-12 months (E)",
+  "grade": "E",
+  "notes": "Founder-delivered sites contribute about $9.75 per site per month after variable costs and 5% admin. A $950 per month fixed base (insurance, licences, vehicle, software) needs about 100 sites just to break even. Sites served by a hired tech plus van ($6,300 per month for about 1,000 sites) contribute only about $4.20 per site per month at $180 per site per year. Extinguisher-only routes are thin unless revenue per site rises through kitchen systems, emergency lights and product sales; Cintas's fire-heavy segment earns 47.6% gross margin including labour. Monthly owner profit (SDE) of $1k / $5k / $10k / $25k / $50k needs roughly 200 / 890 (1 tech) / 2,100 (2 techs) / 5,600 (6 techs) / 11,000+ sites at base pricing. Champaign County probably has only 2,500-3,400 serviceable sites (E), so anything above about $10k a month requires kitchen-system revenue, multi-county routes or acquisitions."
+ },
+ "answers_28": {
+  "q01": "What is sold: state-licensed annual NFPA 10 inspection and tagging of portable extinguishers, plus 6-year maintenance, recharge, hydro-test (via a RIN holder), replacement units, signage and emergency-light checks. Kitchen-suppression semiannual service comes later. Sprinkler and alarm work is referred to licensed partners.",
+  "q02": "Who pays: owners and operators of commercial sites. Main groups are restaurants and bars (439 restaurants + 62 bars in Champaign County), property managers, retailers, churches, daycares, light industry and small public agencies (CBP 2023, A).",
+  "q03": "Why they pay: OSHA 29 CFR 1910.157 requires an annual maintenance check, 6-year maintenance and hydro tests (A). Illinois requires a licensed distributor and a state tag for any servicing (41 IAC 251, A). Champaign has adopted the 2021 IFC (A), fire inspectors check tags, and insurers require compliance.",
+  "q04": "Problem solved: compliance without hassle. Equipment works when needed, citations and insurance problems are avoided, and records are kept.",
+  "q05": "Purchase frequency: annual for each extinguisher. Kitchen systems are semiannual. Recharge, 6-year and hydro work is periodic, and replacement units are sold as needed.",
+  "q06": "Competitors: Illini Fire Equipment (Urbana, 7 licensed techs), D I Fire & Safety (Danville/Bloomington, Ansul-authorised), Getz Fire Equipment (Champaign branch), Twin Lakes Fire Service, Shambaugh & Son, Cintas Fire Protection, Koorsen (Indiana), Johnson Controls/APi (East Peoria), and Pye-Barker (Chicago suburbs, active acquirer). Large public owners self-perform, e.g. Champaign County Physical Plant (A/C).",
+  "q07": "How successful companies acquire customers: route sales and walk-ins that read competitor tags (E), quote requests, bundling (Cintas cross-sells to uniform and first-aid route customers, A), an inspection-first strategy that pulls through repair and installation work (APi 10-K, A), and buying routes (Pye-Barker: >100 acquisitions in 2 years, 22 in H1 2026, C).",
+  "q08": "Actual market prices: no Illinois private per-unit price could be verified from public pages (U). Benchmarks found: GSA ceiling labour $37.65-$88.21 per hour (A); federal awards derive to ~$45-112 per unit per year including monthly checks (A/E); retail 5-lb ABC $46.99-$54.49 and 6-L Class K $209.99-$266.49 (C); DI Fire advertises no trip charges (C). The working assumption is $10-15 per unit plus $0-35 trip, giving ~$120-290 per site per year (E).",
+  "q09": "Margins: founder-delivered gross margin is ~60-78% (E). With a hired tech and van, gross margin is ~28-45% at base pricing (E), against Cintas's fire-heavy segment at 47.6% gross and 15.3% operating (A). Net SDE margin for a small owner-operated route is ~15-35% once it is past ~300 sites (E).",
+  "q10": "Sales cycle: 0-30 days when a tag is due. Otherwise the sale waits for the anniversary month, so most wins land months later. Property managers and public agencies take 1-4 months (E).",
+  "q11": "Licences and insurance: OSFM Class A distributor ($900/3 yrs) and Class 1 employee ($300/3 yrs), age 18+, ICC/NAFED FE certification (open-book online exam), $1M liability, workers' comp evidence, and a RIN-holder statement (A). Kitchen work adds Class B ($1,500) plus 2K ($300) and FK certification. Sprinkler inspection is for ages 21+ only; alarm work requires experience (A).",
+  "q12": "Difficulty of credibility: moderate. The state licence and tag are the main credential and the founder can hold them at 19. His youth and lack of references matter to property managers and public buyers. Small owners mainly care about price, reliability and showing up.",
+  "q13": "Initial capital: ~$5-9k to operate legally. Licences $1,200, exam ~$250 (E), first insurance down payment or premium $1-8k (U), tools and loaner stock ~$1.5-2.5k, tags and printing ~$300. The founder's own vehicle is assumed.",
+  "q14": "Capital to scale: organically ~$40-80k (van, bench, first tech's runway, Class B). Through acquisitions, $100k-$1.5M per route depending on size; small-route multiples are unverified (U).",
+  "q15": "What $1,000 validates: real local prices (collected invoices), tag-due distribution, switching intent at a stated price (signed conditional agreements), FE certification, insurance quotes, and whether a licensed distributor or RIN holder will partner or sub-license. It cannot validate paid service before licensure, because unlicensed work and advertising as a distributor are prohibited.",
+  "q16": "What invalidates it: <10 signed conditional agreements per 100 doors; incumbent invoices averaging <$8 per unit with no trip charge; insurance >$8k per year; no RIN holder willing to sign a statement; or the founder unable to sustain ~8 field hours a week during term.",
+  "q17": "Founder hours: ~7 h/week selling plus ~8 h/week delivering during term. That supports ~400 sites before a tech is needed, and summers allow surges.",
+  "q18": "Can employees do it: yes. Any 18+ hire with the ICC/NAFED FE certificate can be licensed; trainees can work for up to 1 year under supervision but cannot tag (A). Champaign-Urbana maintenance wages average ~$26-30/h (BLS, A).",
+  "q19": "Recurring: yes. Annual mandated inspections, and APi says inspection revenue recurs on 'consistent renewal rates' (A). Churn comes from business closures and price switching (~10-20% a year, E).",
+  "q20": "What stops replication: very little. The licence is cheap and ~14-23 new distributor licences start each year (includes ownership changes, A). Defensibility comes only from route density, relationships and service quality.",
+  "q21": "Operational risks: liability if a serviced extinguisher fails; licence suspension if insurance or employee licence lapses (automatic suspension, A); hazmat handling; vehicle accidents; dependence on the founder as the only licensed tech.",
+  "q22": "Likely bottleneck: founder hours in term-time for both selling and delivery, and the small local market (~$0.5-1.5M a year, E) shared with 5+ incumbents.",
+  "q23": "What extra capital unlocks: a van, recharge bench, Class B kitchen capability and a first tech (helps but mostly subsidises until ~1,000 sites). Above all it buys existing routes from retiring owners, where capital converts to EBITDA predictably IF licensed techs stay.",
+  "q24": "Recession performance: defensive. Inspections are legally required, and APi says inspection revenue is 'less cyclical' (A). Restaurant and retail closures raise churn and customers defer product purchases (E).",
+  "q25": "Failure modes: too few sites per hour of travel; underpricing to win; the founder's academic load; insurance cost or availability for a 19-year-old new contractor; incumbent retaliation on price; a kitchen-system manufacturer refusing authorisation; lapsed licence or insurance.",
+  "q26": "Exit: sale to a strategic or local buyer (Pye-Barker, APi, Cintas, Getz, DI Fire, Illini). Large-cap comp: APi paid ~13.3x LTM adjusted EBITDA incl. synergies (14.6x pre-synergy) for Chubb (A). APi did 14 deals for $233M in 2025 (A). Pye-Barker bought a 2016-founded extinguisher firm (C). Small-route multiples are unverified; 2-4x SDE is an estimate (E).",
+  "q27": "Skills built even if it fails: licensed-trade operations, NFPA code literacy, route-density economics, B2B field selling, pricing, insurance and compliance management, and a map of acquisition targets.",
+  "q28": "Can it generate capital for a larger venture: only modestly in organic form (base year-3 SDE ~$0-10k, optimistic ~$64k). It can become a capital engine only as an acquisition-led regional fire & life-safety platform, which needs outside capital and operating proof."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Governing statute",
+   "team_value": "225 ILCS 218 (task brief)",
+   "verified_value": "225 ILCS 217 Fire Equipment Distributor and Employee Regulation Act of 2011; rules 41 IAC 251",
+   "changed": true,
+   "source_id": "F02-S010",
+   "grade": "A"
+  },
+  {
+   "claim": "Employee licence age and fee",
+   "team_value": "Age >=18, $300/3 yrs",
+   "verified_value": "Confirmed: age >=18; $300 per class per 3 yrs; filed by employing distributor",
+   "changed": false,
+   "source_id": "F02-S003",
+   "grade": "A"
+  },
+  {
+   "claim": "Distributor licence conditions and fee",
+   "team_value": "Class A $900/3 yrs, $1M liability, workers' comp, RIN or RIN-holder statement",
+   "verified_value": "Confirmed; plus Illinois entity or assumed-name compliance, separate licence per location, automatic suspension if conditions lapse, new licence on >=51% equity transfer",
+   "changed": false,
+   "source_id": "F02-S002",
+   "grade": "A"
+  },
+  {
+   "claim": "Certification difficulty",
+   "team_value": "ICC or NAFED portable certification (details unverified)",
+   "verified_value": "Open-book, 100 Q, 2 h, online proctored via ICC PRONTO, pass 75 scaled; no experience prerequisite; 3-yr validity, 100 EECs to renew; prep course $250/$350",
+   "changed": true,
+   "source_id": "F02-S015",
+   "grade": "B"
+  },
+  {
+   "claim": "Can a trainee/founder learn on the job before licence",
+   "team_value": "Not addressed",
+   "verified_value": "Trainees allowed only under a licensed employee of a licensed distributor, max 1 yr, cannot tag - so founder must pass exam and license his own firm or work for an incumbent",
+   "changed": true,
+   "source_id": "F02-S005",
+   "grade": "A"
+  },
+  {
+   "claim": "Hydrostatic intervals",
+   "team_value": "12-year hydro",
+   "verified_value": "12 yr for dry chemical (mild steel/aluminium) and Halon; 5 yr for CO2, water, wet chemical/stainless (Class K); 6-yr maintenance for stored-pressure dry chem",
+   "changed": true,
+   "source_id": "F02-S017",
+   "grade": "A"
+  },
+  {
+   "claim": "Private per-unit price",
+   "team_value": "$8-20/unit + $25-60 trip (E)",
+   "verified_value": "Still unverified (U). New anchors: GSA ceiling $37.65-88.21/h (A); retail units $46.99+ (C); DI Fire 'no trip charges' (C)",
+   "changed": false,
+   "source_id": "F02-S020",
+   "grade": "U"
+  },
+  {
+   "claim": "Startup capital",
+   "team_value": "$6,000",
+   "verified_value": "$5-9k (licences $1,200 A; exam ~$250 E; insurance U; tools/stock E)",
+   "changed": true,
+   "source_id": "F02-S004",
+   "grade": "E"
+  },
+  {
+   "claim": "Local competition",
+   "team_value": "'hundreds of local distributors' statewide (no local count)",
+   "verified_value": "185 active distributor licences statewide; ~13 licensed employees at firms in Urbana/Champaign/Paxton + DI Fire (Danville, 5) + Getz Champaign branch + Cintas/Koorsen; Pye-Barker has no central-IL branch",
+   "changed": true,
+   "source_id": "F02-S013",
+   "grade": "A"
+  },
+  {
+   "claim": "Pye-Barker scale",
+   "team_value": "~248 locations, >100 acquisitions",
+   "verified_value": "~248 locations, >100 acquisitions in last 2 years, 22 in H1 2026, 9,000+ staff",
+   "changed": true,
+   "source_id": "F02-S028",
+   "grade": "C"
+  },
+  {
+   "claim": "Year-3 owner income (base)",
+   "team_value": "$80,000",
+   "verified_value": "Base model ~$1-2k SDE in year 3 (~$12k in year 5); optimistic ~$64k; pessimistic negative",
+   "changed": true,
+   "source_id": "F02-S018",
+   "grade": "E"
+  },
+  {
+   "claim": "Time to first revenue",
+   "team_value": "4 months",
+   "verified_value": "5 months base (exam + OSFM review/invoice + insurance); OSFM processing time unpublished (U)",
+   "changed": true,
+   "source_id": "F02-S011",
+   "grade": "E"
+  },
+  {
+   "claim": "Exit multiple",
+   "team_value": "0.7-1.2x revenue / 3-5x SDE (E)",
+   "verified_value": "Small-route multiples still unverified (U); large comp Chubb 14.6x pre-synergy / 13.3x incl. synergies adj. EBITDA, 1.4x revenue (A)",
+   "changed": false,
+   "source_id": "F02-S031",
+   "grade": "A/U"
+  },
+  {
+   "claim": "Kitchen-system add-on",
+   "team_value": "Class B $1,500 + 2K; manufacturer authorisation unverified",
+   "verified_value": "Confirmed Class B $1,500, 2K $300, ICC/NAFED FK exam (80 Q); manufacturer authorisation still unverified; DI Fire is Ansul-authorised",
+   "changed": false,
+   "source_id": "F02-S007",
+   "grade": "A"
+  },
+  {
+   "claim": "Sprinkler/alarm expansion via founder",
+   "team_value": "'via partners'",
+   "verified_value": "Sprinkler inspector licence requires age >=21; alarm contractor requires prior experience - partners only for years",
+   "changed": true,
+   "source_id": "F02-S036",
+   "grade": "A"
+  }
  ]
 }
