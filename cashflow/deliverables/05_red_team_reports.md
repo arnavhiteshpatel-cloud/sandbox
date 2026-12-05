@@ -114,7 +114,7 @@ Scores are out of 100: demand 25, acquisition 25, net profit 15, hours 15, capit
   - Card Kingdom pays 80% for EX non-foils and 75% for EX foils, not 85%.
   - The singles price export does not specify language (found by W2).
   - 56% of gaps close because Card Kingdom cuts its price.
-  - The scanner was rebuilt on the language-specific feed with these costs. The 2026-12-05 snapshot yields 30 qualifying printings, 15 of them at $1.60 a card or more.
+  - The scanner was rebuilt on the language-specific feed. With one card per $1.35 seller package (the default since the second audit), the 2026-12-05 snapshot yields 12 qualifying printings; at two cards per package it would be 30.
 - **E-rate briefs (H-01):**
   - The research team's bid counts were double-counted.
   - USAC's Open Data privacy policy bars harvesting emails for bulk mailing. That removes the only acquisition channel.

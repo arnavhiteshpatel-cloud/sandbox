@@ -27,12 +27,14 @@ def mp(name="Card", sid="s1", price=300, finish="NF", lang="EN", cond="NM", qty=
             "available_quantity": qty, "promo_types": list(promos), "is_oversized": False, "url": url}
 
 
-C = core.Costs()
+# The tests were calibrated on $0.68 shipping a card (two cards per $1.35 package). The shipped default is now
+# $1.35 (one card per package); tests pin the old figure so their expected values stay hand-checkable.
+C = core.Costs(buy_ship_per_card=0.68)
 
 
-def fo(*a, **k):
+def fo(ck_rows, mp_rows, costs=C, *a, **k):
     """find_opportunities without the watch list (most tests only need opportunities and stats)."""
-    return core.find_opportunities(*a, **k)[:2]
+    return core.find_opportunities(ck_rows, mp_rows, costs, *a, **k)[:2]
 
 
 def expect_net(buy, ask, foil=False):
@@ -160,6 +162,14 @@ def test_watch_rows_ignore_rule_changes():
     assert opps == [] and len(watch) == 1 and watch[0].qualifies is False and watch[0].net >= 1.50
 
 
+def test_watch_band_ignores_price_and_quantity_rules():
+    # audit A-19: max_ck_buy / min_ck_qty / min_ask_qty must not shrink what Stage A counts
+    tight = core.Rules(max_ck_buy=5, min_ck_qty=10, min_ask_qty=5)
+    opps, _, watch = core.find_opportunities([ck(buy="6.00", qty=2)], [mp(price=300, qty=1)], C, tight, watch_floor=1.50)
+    assert opps == [] and len(watch) == 1 and watch[0].qualifies is False
+    _, _, watch = core.find_opportunities([ck(buy="150")], [mp(price=300)], C, core.Rules(), watch_floor=1.50)
+    assert watch == []                                          # outside the fixed $1-$100 band
+
 def test_real_fixture_snapshot():
     ckd, _ = fetch.load_ck_path(FIX / "ck_pricelist.json", min_rows=1)
     vx, as_of = fetch.load_mp_path(FIX / "mp_variants.json", min_rows=1)
@@ -258,7 +268,7 @@ def test_fetch_all_with_stub_opener(tmp_path):
 
 
 @pytest.mark.parametrize("err", [socket.timeout("t"), http.client.IncompleteRead(b"x"), EOFError("e"),
-                                 ssl.SSLError("s"), ConnectionResetError("r")])
+                                 ssl.SSLError("s"), ConnectionResetError("r"), __import__("zlib").error("bad block")])
 def test_download_errors_are_retried_then_reported(tmp_path, err):
     calls, sleeps = [], []
 
@@ -268,6 +278,17 @@ def test_download_errors_are_retried_then_reported(tmp_path, err):
     with pytest.raises(RuntimeError, match="could not fetch"):
         fetch.download("https://x", tmp_path / "f", opener=opener, sleep=sleeps.append)
     assert len(calls) == 3 and sleeps == [10, 20]           # no pointless sleep after the last attempt
+
+
+def test_stale_download_folders_are_removed(tmp_path):
+    import os, time
+    old = tmp_path / "download_old"
+    old.mkdir()
+    (old / "mp.json").write_text("x")
+    os.utime(old, (time.time() - 86400, time.time() - 86400))
+    with pytest.raises(RuntimeError):
+        fetch.fetch_all(tmp_path, opener=lambda req, timeout: _Resp(b"{}", fail=EOFError("e")), sleep=lambda s: None)
+    assert not old.exists() and not list(tmp_path.glob("download_*"))
 
 
 def test_cli_maps_download_failure_to_exit_4(tmp_path, monkeypatch):
@@ -321,11 +342,31 @@ def test_cli_offline_end_to_end(tmp_path):
     assert (tmp_path / "d" / "reports" / "latest.html").exists()
     con = sqlite3.connect(tmp_path / "d" / "history.sqlite")
     assert con.execute("SELECT COUNT(*) FROM scans").fetchone()[0] == 2
+    csv2 = (tmp_path / "d" / "reports" / "spreads_2026-12-05.csv").read_text()
+    csv1 = (tmp_path / "d" / "reports" / "spreads_2026-12-04.csv").read_text()
+    assert "still open" in csv2 and ",new," not in csv2       # same data twice: nothing is new on day 2
+    assert "still open" not in csv1
     assert cli.main(["--config", str(cfg), "stats"]) == 0
+    assert cli.main(args + ["--date", "2026-12-05", "--skip-if-done"]) == 0
+    assert con.execute("SELECT COUNT(*) FROM scans").fetchone()[0] == 2
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps({"costs": {"typo_rate": 1}}))
-    with pytest.raises(SystemExit):
-        cli.main(["--config", str(bad), "stats"])
+    assert cli.main(["--config", str(bad), "stats"]) == 6           # unknown setting: one line, exit 6
+    bad.write_text("{not json")
+    assert cli.main(["--config", str(bad), "stats"]) == 6           # syntax error: one line, exit 6
+
+
+def test_trade_log_rejects_bad_numbers(tmp_path, capsys):
+    cfg = tmp_path / "config.json"
+    cfg.write_text(json.dumps({"data_dir": str(tmp_path / "d")}))
+    base = ["--config", str(cfg), "trade-add", "--name", "X", "--qty", "4", "--unit-cost"]
+    assert cli.main(base + ["nan"]) == 2
+    assert cli.main(base + ["-1"]) == 2
+    assert cli.main(["--config", str(cfg), "trade-add", "--name", "X", "--qty", "0", "--unit-cost", "1"]) == 2
+    assert cli.main(base + ["2"]) == 0
+    assert cli.main(["--config", str(cfg), "trade-sold", "1", "--unit-payout", "inf"]) == 2
+    con = sqlite3.connect(tmp_path / "d" / "history.sqlite")
+    assert con.execute("SELECT COUNT(*) FROM trades").fetchone()[0] == 1
 
 
 def _scans(tmp_path, name, days, todays_keys):
@@ -339,7 +380,7 @@ def _scans(tmp_path, name, days, todays_keys):
     return c
 
 
-DAYS = [f"2026-12-{i:02d}" for i in range(1, 10)]          # 9 consecutive daily scans
+DAYS = [f"2026-12-{i:02d}" for i in range(1, 22)]          # 21 consecutive daily scans: 14 look-back + 7
 
 
 def test_stage_a_pass_borderline_kill(tmp_path):
@@ -357,6 +398,24 @@ def test_stage_a_wobbling_prices_are_not_new(tmp_path):
     c = _scans(tmp_path, "wobble", DAYS, lambda i: [(f"k{x}", 1.61 if i % 2 == 0 else 1.59) for x in range(24)])
     a = store.stage_a(c, 1.60, 40)
     assert a["new_last_7_days"] == 0 and a["status"] == "KILL"
+
+
+def test_stage_a_waits_for_full_look_back(tmp_path):
+    # audit B-01: the same 50 printings wobbling 1.55 / 1.62 looked "new" on day 8 with one day of history
+    c = _scans(tmp_path, "thin", DAYS, lambda i: [(f"k{x}", 1.62 if i % 2 else 1.55) for x in range(50)])
+    for n in range(8, 19):
+        a = store.stage_a(c, 1.60, 40, end=DAYS[n - 1])
+        assert a["status"].startswith(("collecting history", "insufficient")), (n, a)
+    for n in range(19, 22):
+        assert store.stage_a(c, 1.60, 40, end=DAYS[n - 1])["status"] == "KILL"
+
+
+def test_stage_a_tolerates_one_missed_day(tmp_path):
+    # audit B-07: a single missed scan (Mac off) doesn't take the verdict away for a week
+    days = [d for d in DAYS if d != "2026-12-18"]
+    life = lambda i: [(f"d{j}k{x}", 2.0) for j in range(max(0, i - 2), i + 1) for x in range(6)]
+    a = store.stage_a(_scans(tmp_path, "missed", days, life), 1.60, 40)
+    assert a["window_scans"] == 6 and a["status"] in ("PASS", "BORDERLINE")
 
 
 def test_stage_a_needs_recent_scans(tmp_path):

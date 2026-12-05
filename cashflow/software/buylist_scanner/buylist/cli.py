@@ -39,7 +39,7 @@ def load_config(path: Path):
     bad += [k for k in cfg["stage_a"] if k not in DEFAULT_CONFIG["stage_a"]]
     bad += [k for k in cfg if k not in DEFAULT_CONFIG]
     if bad:
-        raise SystemExit(f"config.json: unknown settings {bad}")
+        raise ValueError(f"unknown settings {bad}")
     return cfg
 
 
@@ -48,10 +48,26 @@ def _data_dir(cfg):
     return d if d.is_absolute() else HOME / d
 
 
+class ConfigError(Exception):
+    pass
+
+
+def _check_amounts(**vals):
+    import math
+    for k, v in vals.items():
+        if v is None:
+            continue
+        if not math.isfinite(v) or v < 0:
+            raise ConfigError(f"--{k.replace('_', '-')} must be a normal number of 0 or more, got {v}")
+
+
 def cmd_scan(a, cfg):
     scan_date = a.date or dt.date.today().isoformat()
     dd = _data_dir(cfg)
     con = store.connect(dd / "history.sqlite")
+    if a.skip_if_done and con.execute("SELECT 1 FROM scans WHERE scan_date=?", (scan_date,)).fetchone():
+        print(f"{scan_date}: already scanned today; nothing to do.")
+        return 0
     if a.offline:
         ck, ck_created = fetch.load_ck_path(a.offline[0], min_rows=1)
         mp, mp_as_of = fetch.load_mp_path(a.offline[1], min_rows=1)
@@ -105,6 +121,9 @@ def cmd_stats(a, cfg):
 
 
 def cmd_trade_add(a, cfg):
+    _check_amounts(unit_cost=a.unit_cost, shipping_in=a.shipping_in)
+    if a.qty < 1:
+        raise ConfigError(f"--qty must be 1 or more, got {a.qty}")
     con = store.connect(_data_dir(cfg) / "history.sqlite")
     with con:
         cur = con.execute("INSERT INTO trades(key,name,qty,bought_date,unit_cost,shipping_in,note) VALUES (?,?,?,?,?,?,?)",
@@ -114,6 +133,7 @@ def cmd_trade_add(a, cfg):
 
 
 def cmd_trade_sold(a, cfg):
+    _check_amounts(unit_payout=a.unit_payout, shipping_out=a.shipping_out)
     con = store.connect(_data_dir(cfg) / "history.sqlite")
     with con:
         n = con.execute("UPDATE trades SET sold_date=?, unit_payout=?, downgraded=?, shipping_out=? WHERE id=?",
@@ -132,6 +152,7 @@ def main(argv=None):
     s = sub.add_parser("scan")
     s.add_argument("--offline", nargs=2, metavar=("CK_PRICELIST_JSON", "MP_VARIANTS_JSON"))
     s.add_argument("--date", help="override scan date (YYYY-MM-DD), for tests/backfills")
+    s.add_argument("--skip-if-done", action="store_true", help="do nothing if today's scan is already recorded")
     sub.add_parser("stats")
     t = sub.add_parser("trade-add")
     t.add_argument("--name", required=True)
@@ -148,16 +169,23 @@ def main(argv=None):
     u.add_argument("--downgraded", action="store_true")
     u.add_argument("--date")
     a = ap.parse_args(argv)
-    for d in (getattr(a, "date", None),):
+    for d in (getattr(a, "date", None),):  # scan, trade-add and trade-sold all take --date
         if d:
             try:
                 if dt.date.fromisoformat(d).isoformat() != d:
                     raise ValueError
             except ValueError:
                 ap.error(f"--date must look like 2026-12-05, got {d!r}")
-    cfg = load_config(Path(a.config))
+    try:
+        cfg = load_config(Path(a.config))
+    except (ValueError, OSError) as e:   # JSONDecodeError is a ValueError
+        print(f"[error] config file {a.config}: {e}", file=sys.stderr)
+        return 6
     try:
         return {"scan": cmd_scan, "stats": cmd_stats, "trade-add": cmd_trade_add, "trade-sold": cmd_trade_sold}[a.cmd](a, cfg)
+    except ConfigError as e:
+        print(f"[error] {e}", file=sys.stderr)
+        return 2
     except fetch.SourceChanged as e:
         print(f"[error] {e}", file=sys.stderr)
         return 3

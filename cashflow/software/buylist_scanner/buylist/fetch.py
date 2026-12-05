@@ -9,6 +9,7 @@ import http.client
 import shutil
 import tempfile
 import time
+import zlib
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -25,7 +26,7 @@ CK_FIELDS = {"scryfall_id", "name", "edition", "variation", "is_foil", "price_bu
 MP_FIELDS = {"scryfall_id", "name", "product_type", "language_id", "condition_id", "finish_id", "low_price",
              "available_quantity", "url"}
 # Everything that can go wrong while downloading: network, TLS, truncated body or gzip, bad status.
-DOWNLOAD_ERRORS = (OSError, http.client.HTTPException, EOFError, ValueError)
+DOWNLOAD_ERRORS = (OSError, http.client.HTTPException, EOFError, ValueError, zlib.error)
 
 
 class SourceChanged(RuntimeError):
@@ -120,6 +121,13 @@ def fetch_all(work_dir=None, opener=urllib.request.urlopen, sleep=time.sleep):
     """Download both files into a temporary folder inside work_dir, parse them, delete the downloads."""
     work_dir = Path(work_dir or tempfile.gettempdir())
     work_dir.mkdir(parents=True, exist_ok=True)
+    # A run killed mid-download (logout, shutdown, kill -9) skips the cleanup below; remove its leftovers.
+    for old in work_dir.glob("download_*"):
+        try:
+            if old.is_dir() and time.time() - old.stat().st_mtime > 6 * 3600:
+                shutil.rmtree(old, ignore_errors=True)
+        except OSError:
+            pass
     tmp = Path(tempfile.mkdtemp(prefix="download_", dir=work_dir))
     try:
         ck_path = download(CK_URL, tmp / "ck.json", opener=opener, sleep=sleep)

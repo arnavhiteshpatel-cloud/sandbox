@@ -1,0 +1,374 @@
+AUDIT 2 - Operation Cashflow software and kalshi-itf (independent re-audit)
+Date: 2026-12-05. Auditor: Claude (read-only; no audited source file was modified, nothing committed or pushed).
+Scratch work: /tmp/claude-0/s/986373651879/scratchpad/audit2/
+Code audited: sandbox branch claude/quirky-lovelace-6e696k at 3b3c4b3 ("Audit 1: fix log"). While this audit ran, three
+more commits landed (37ec457, d153d87, 1aa944f). Under software/ they only reformat and extend
+cashflow_ledger/config.example.json and add opportunity_db/make_redteam_md.py. All suites were re-run at 1aa944f with the
+same results. newrev: kalshi-itf at 905f9c1.
+Interpreters: CPython 3.9.25 for the scanner, ledger, model and opportunity DB; 3.11.18 venv for kalshi-itf. The
+scanner, ledger and model suites were also re-checked on 3.11 where noted.
+Offline data: the real 2026-12-05 snapshots, Card Kingdom pricelist (155,414 rows) and Mana Pool /prices/variants
+(594,157 rows), from the scratch area. No request was made to Card Kingdom, Mana Pool, Kalshi, ntfy or Telegram.
+Repository hygiene: every pytest run used -p no:cacheprovider and PYTHONDONTWRITEBYTECODE=1. The only cache directories
+in the repos were there before this audit (software/models/.pytest_cache, models/__pycache__, models/tests/__pycache__,
+dated 06:22-06:46). They are git-ignored and were left alone.
+
+=====================================================================================================================
+TEST SUITES (target interpreters)
+=====================================================================================================================
+buylist_scanner   Python 3.9.25    28 passed
+cashflow_ledger   Python 3.9.25     6 passed
+models            Python 3.9.25     4 passed
+kalshi-itf        Python 3.11.18   12 passed
+These match the counts claimed in AUDIT_1_fixes.txt. All .py files in software/ parse under 3.9 (ast.parse). A grep
+for 3.10+ syntax and APIs found nothing: match, zip(strict=), pairwise, datetime.UTC, tomllib, runtime X|Y.
+Real-data scan on 3.9 (scratch copy, offline mode):
+  30 qualifying of 37,540 matched, 2,632 skipped as ambiguous; basket 27 cards, $149.79 at checkout, expected net
+  $51.75; peak RSS 432 MB; 10.0 s.
+This matches the README and the A-28 claim.
+
+=====================================================================================================================
+PART 1 - STATUS OF AUDIT 1 FINDINGS
+=====================================================================================================================
+
+A-01  VERIFIED-FIXED  buylist/report.py:34
+  The payload is built before the f-string. The module compiles on 3.9; 28/28 tests and a full real scan pass on 3.9.
+
+A-02  VERIFIED-FIXED  ledger/report.py:71
+  Same fix. 6/6 tests pass on 3.9, and the ledger CLI ran end to end on 3.9 (add, visit, status, report, list).
+
+A-03  VERIFIED-FIXED  buylist/core.py:148-180 (CardKingdomList.key_counts), 245
+  The key is counted over every CK row, any qty. On the real snapshot with loose costs (tax 0, no shipping, min_net 0.5,
+  min_margin 0), none of the Audit 1 examples qualify any more: Technodrome, Anhelo, Chandra SDCC, Teferi List, and the
+  World Championship Wastelands. The 30 default qualifiers were inspected by hand and showed no shared-ID pairings.
+
+A-04  VERIFIED-FIXED  buylist/store.py:37-39; core.py:263-266
+  Keys are de-duplicated before INSERT. test_two_ck_skus_on_one_scryfall_id_are_skipped_and_never_crash passes.
+
+A-05  PARTIAL  buylist/store.py:81-130
+  In steady state the 14-day look-back stops wobbling prices from counting as new (the test passes). But a verdict is
+  issued before 14 days of look-back history exist, which brings back the A-05 over-count in exactly the period the
+  README uses for the experiment. See B-01.
+
+A-06  PARTIAL  buylist/fetch.py:28, 48-51
+  OSError, HTTPException, EOFError and ValueError are now retried, and there is no sleep after the last attempt. Still
+  escaping: a corrupt deflate stream raises zlib.error, which is not an OSError subclass.
+  Repro (3.9, stub opener, gzip body with bytes 10-11 overwritten):
+    -> "ESCAPED zlib error Error -3 while decompressing data: invalid block type", attempts 1.
+  There is no retry. main() turns it into exit 5 ("unexpected") instead of exit 4.
+  Fix: add zlib.error to DOWNLOAD_ERRORS.
+
+A-07  VERIFIED-FIXED  buylist/core.py:288-307
+  The budget is charged ask x (1 + tax + fee) + shipping. The real run gives $149.79 cash for a $150 budget; the README
+  figures reproduce.
+
+A-08  VERIFIED-FIXED  buylist/store.py:118-121
+  A verdict needs 7 scans in the window plus a baseline scan within 2 days of it. test_stage_a_needs_recent_scans
+  passes. Side effects are in B-01 and B-07.
+
+A-09  VERIFIED-FIXED  ledger/calc.py:142-156
+  Fuzzed 3,000 random additions against a brute-force legality check (min gap 2 days, at most 2 in any 7-day window):
+  0 mismatches. In 4,000 legal histories, plasma_next always returned the earliest legal date. In 20,000 histories
+  that include forced violations, plasma_next never proposed a date that plasma_violation then refuses. The CLI repro
+  passes: visits 01-04 and 01-05 (the latter forced), then 2027-02-01 is accepted.
+
+A-10  VERIFIED-FIXED  ledger/cli.py:99-104; db.py:45-54
+  CLI repro on 3.9: `visit --pay -100 --date 2027-01-04` gives rc 2 and stores nothing. Then `visit --pay 100` on the
+  same day gives rc 0 and stores one visit plus its income.
+
+A-11  VERIFIED-FIXED (by definition)  README "Counts are increments"; config notes
+  The README defines counts as increments and says to log at least weekly. The CLI help says only "add to a named
+  counter", which implies increments but doesn't say "never log a running total".
+
+A-12  VERIFIED-FIXED  models/portfolio_sim.py:44-52, 79-86
+  A failed stream books U(0, max_loss) once, at loss_horizon. Re-running all four published scenarios (20,000 runs,
+  seed 7) reproduces deliverables/06_financial_models/*.json and *.txt byte for byte. For a semantic problem in the
+  inputs, see B-10.
+
+A-13  PARTIAL  kalshi-itf itfmon/notify.py:21, 130-145; config.py:45; config.example.toml:11; __main__.py:96-104
+  The Telegram token is now read from ~/.config/itfmon/telegram_token. A-13 also covered ITFMON_NTFY_TOPIC (and the
+  same applies to ITFMON_TELEGRAM_CHAT_ID). config.example.toml:11 still tells the user "Or leave empty and set
+  ITFMON_NTFY_TOPIC in the environment". The launchd job does not see that variable, and test-notify warns only when
+  the Telegram token came from the environment. A user who follows the example file gets "delivered" from test-notify
+  in the shell and no background alerts.
+  Fix: drop the environment option from config.example.toml, or make test-notify warn whenever ntfy_topic or
+  telegram_chat_id came from the environment.
+
+A-14  VERIFIED-FIXED (direct paths)  all three install_mac.sh (scanner:9, ledger:7, kalshi:10)
+  Verified with a fake HOME: an install from $HOME/Documents/... is refused. A symlink into Documents bypasses the guard
+  (B-09).
+
+A-15  PARTIAL  tests
+  Python 3.9 runs, the new error-path tests and the regression tests for A-03..A-10 and A-24 exist and pass. Gaps
+  remain:
+    - test_cli_offline_end_to_end still never checks "new" vs "still open", which Audit 1 listed;
+    - no test covers a verdict with thin look-back (B-01), zlib.error (A-06) or a non-canonical date on 3.11 (B-06).
+
+A-16  VERIFIED-FIXED (exception path)  notify.py:42, 67
+  test_token_never_logged_on_failure passes. With -v the token still reaches the log (B-08).
+
+A-17  VERIFIED-FIXED  buylist/core.py:99-116
+  Word boundaries are in place. "Kligerman" gives EN; "Non-English" and "Elven" give None (skipped as ambiguous).
+
+A-18  VERIFIED-FIXED  buylist/core.py:17-24, 125-140
+  The pattern is matched against the variation only. A "Kamigawa: Neon Dynasty" row qualifies; a "Neon Ink Yellow"
+  variation is skipped. The List and World Championship rows compare only with a matching set family (real examples:
+  plst/c20-4 Brallin, wc03 Moment's Peace).
+
+A-19  PARTIAL  buylist/cli.py:67-68; core.py:236
+  Watch rows ignore min_net and min_margin. But they are still filtered by max_ck_buy, min_ck_buy, min_ck_qty and
+  min_ask_qty before the watch floor is applied, and the README invites the user to tune max_ck_buy ("keep it low at
+  first").
+  Repro (real snapshot): printings at >= $1.60 that Stage A counts:
+    max_ck_buy 100 -> 19
+    max_ck_buy 50  -> 16
+    max_ck_buy 25  -> 12
+    min_ck_qty 5   -> 17
+  So the "Stage A ignores changes to the trading rules" claim is only half true.
+  Fix: apply the Stage A band (fixed $1-$100, qty >= 1) to watch rows, independent of Rules.
+
+A-20  VERIFIED-FIXED  buylist/cli.py:151-157, 61-65
+  `--date 2026-12-7` exits 2 before anything is written. The canonical-form check also rejects 3.11-only forms such
+  as 20261205. Scans whose two source timestamps are unchanged are not recorded (test passes).
+
+A-21  VERIFIED-FIXED  core.py:288-307 (default 1 copy); report.py heading uses the copies value.
+
+A-22  VERIFIED-FIXED  all three installers now use plistlib
+  The scanner and ledger installers ran with a fake HOME, launchctl stubbed and python3 = 3.9, from the folder
+  "Cards & Co #1 <x>". Both plists are valid and their paths are exact. The kalshi plistlib snippet, run on its own
+  with the same path, gives the same result. The scanner skips the download when today's report exists
+  (install_mac.sh:24-25). `bash -n` passes for all three installers.
+
+A-23  VERIFIED-FIXED (code reading; pip/venv steps need network)  kalshi install_mac.sh:25-29; .gitignore:11
+  A .venv whose Python is missing or older than 3.11 is rebuilt; .venv/ is git-ignored.
+
+A-24  VERIFIED-FIXED  ledger/db.py:35
+  `add income plasma nan` and `... inf` both give "[error] amount must be a normal number" (rc 2). The scanner trade
+  log has the same hole (B-05).
+
+A-25  PARTIAL  ledger/calc.py:41-63 fixed; calc.py:32 (_finish) is still used by window(), cli.py:148 and
+  report.py:96
+  The monthly table is year-to-date. The headline figures still use the old rule: the `status` line "after 25% tax
+  set-aside" and the dashboard tile "after tax set-aside, last 30 days" take rate x the positive 30-day net.
+  Repro (3.9 CLI): expense 350 on 2027-01-02, income 400 on 2027-02-10.
+    status --date 2027-02-10 -> "net $400.00, after 25% tax set-aside $300.00 ... Target $250 net/month: met"
+    dashboard tiles: $400 net / $300 after tax
+    months table:   Feb set-aside $12, after tax $388
+  So the same page shows $300 and $388 after tax. The headline "Target met" also ignores the January cost that
+  produced the February income. This is the Stage B pattern A-25 was about.
+  Fix: derive the 30-day after-tax figure from the YTD set-aside, or label the tile "before YTD adjustment". Consider
+  judging the target on trailing net that includes the matching cost.
+
+A-26  VERIFIED-FIXED  ledger/db.py:76
+  Backups are named with datetime.now(), whatever --date says.
+
+A-27  VERIFIED-FIXED  opportunity_db/build_db.py
+  Rebuilt from a scratch copy of research/, coordination/ and redteam/ on 3.9:
+    - 382 records, 546 evidence items, no unknown-override warnings;
+    - opportunities.csv and 12_rejected_opportunities.md are byte-identical to the committed ones;
+    - make_overrides.py reproduces coordination/overrides.json byte for byte;
+    - the SQLite numeric columns are typed REAL; the XLSX numeric cells are ints/floats.
+  Leftovers are in B-15.
+
+A-28  VERIFIED-FIXED  fetch.py, jsonstream.py
+  Peak RSS 432 MB and 10.0 s on the real files under 3.9 (claimed: 434 MB, 10.7 s). One new path is in B-14.
+
+=====================================================================================================================
+PART 2 - NEW DEFECTS
+=====================================================================================================================
+
+B-01  HIGH  buylist_scanner/buylist/store.py:98-127 (stage_a)
+  Problem: "new" means "not at >= $1.60 on any scan in the previous 14 days". The verdict gate (line 119) only asks for
+  7 window scans plus one baseline scan. On a fresh install the first verdict comes on day 8, with 1 day of look-back.
+  The look-back is not complete until day 21, and the README's experiment ("Stage A: 14 days") is decided inside that
+  period. Any long-standing printing that was just below the line on the baseline day and above it in the window counts
+  as "new". This is the A-05 inflation again, and Stage A is the gate to the ~$350 Stage B spend. The bias is towards
+  PASS. The same happens after any gap in history.
+  Repro (3.9, in-memory DB): the same 50 printings throughout, net alternating 1.55 / 1.62 day by day.
+    after 8 scans:  new_last_7_days 50, retained_48h 1.0 -> PASS
+    after 9 scans:  new 0 -> KILL
+    after 24 scans: new 0 -> KILL
+  Same printings, opposite verdict one day apart.
+  Fix: require look-back coverage before a verdict, e.g. at least lookback_days - 1 scans in [lo - lookback_days, lo).
+  Otherwise report "collecting (look-back incomplete)". Add a test with this data, and say in the README that the
+  first verdict comes on about day 21.
+
+B-02  MEDIUM  buylist_scanner/buylist/core.py:30-31; README.md:73 (buy_ship_per_card default 0.68)
+  Problem: the default shipping cost assumes about 2 profitable cards per $1.35 seller package. The comment credits
+  "red team RT1" ("profitable copies sit 1-2 per seller"). The project has since declared RT1's seller-depth figures
+  unusable for decisions (deliverables/05; opportunity_db/make_redteam_md.py:43-50, 90-93: they came from the Mana Pool
+  page fetches that breached the Terms). The README line contradicts itself ("spread across sellers, about 2 per
+  package"). The basket buys one copy per printing, so one card per seller is the natural worst case. Every money
+  figure the tool prints rests on this default.
+  Repro (real snapshot, otherwise default config):
+    buy_ship_per_card 0.68 -> 30 qualifying, 19 counted by Stage A, basket 27 cards, $149.79, expected net $51.75
+    buy_ship_per_card 1.35 -> 12 qualifying, 12 counted by Stage A, basket 12 cards,  $94.73, expected net $25.07
+  Fix: default to 1.35 (one card per package) until the owner's own cart shows otherwise. Or report both figures.
+  Remove the RT1 attribution from the comment and the README.
+
+B-03  MEDIUM  kalshi-itf/itfmon/collector.py:82-99 (snapshot_books); db.py (no pruning anywhere)
+  Problem: every 10-minute cycle stores the full book of every open market, and nothing is ever deleted or vacuumed.
+  Measured on a real one-cycle database in scratch (dbstat): 142 markets used 159,744 bytes of book_snapshots plus
+  index, about 1.1 KB per row. At 144 cycles a day:
+    142 open markets (that sample)        -> about 23 MB/day, about 8 GB/year
+    534 per cycle (data/derived/liquidity_observations.csv, 2026-11-16) -> about 86 MB/day, about 31 GB/year
+  The monitor runs under KeepAlive with no end date. The dashboard query (MAX(id) GROUP BY ticker over all snapshots)
+  also slows down as the table grows.
+  Fix: keep full ladders only for a short period (e.g. 30 days) or only inside the strategy window (1-6 h after open).
+  Keep the top-of-book columns beyond that. Run VACUUM or auto_vacuum, and document the expected size.
+
+B-04  LOW  kalshi-itf/itfmon/collector.py:187 (kv_set baseline_done after discover, even when discover failed)
+  Problem: if the first cycle fails (the installer runs `itfmon once` at install time while offline, or during an API
+  outage), baseline_done is still set. The first good cycle then treats every rule template as new and raises
+  high-priority "rule_change" alerts: "Review before trusting any analysis of this series".
+  Repro (3.11, stub clients): first cycle down, second normal -> alerts {data_feed: 2, rule_change: 2}. First cycle
+  normal -> {data_feed: 2}, no rule_change.
+  Fix: set baseline_done only after a discover that stored at least one market.
+
+B-05  LOW  buylist_scanner/buylist/cli.py:137-149 (trade-add / trade-sold); store.py:133-141
+  Problem: no validation. A NaN unit cost is stored as NULL, and trade_summary treats NULL as $0 (store.py:136). The
+  realised net, which Stage B's "continue only if >= $1.50 a card" rule depends on, is then overstated. Negative
+  quantities and infinite payouts are also accepted.
+  Repro (3.9 CLI):
+    trade-add --qty 4 --unit-cost nan --shipping-in 2, then trade-sold 1 --unit-payout 5 --shipping-out 1
+      -> realised_net 17.0 (4 x 5 - 1 - 2; the card cost is ignored)
+    trade-add --qty -3, then trade-sold 2 --unit-payout inf
+      -> realised_net -Infinity
+  Fix: require finite values, qty >= 1 and costs/payouts >= 0, as the ledger does.
+
+B-06  LOW  cashflow_ledger/ledger/db.py:34; cli.py:64-65 (--date accepted in any form date.fromisoformat takes)
+  Problem: on Python 3.11+ (the installer accepts any python3 >= 3.9, and Homebrew's python3 is often first in PATH),
+  date.fromisoformat accepts 20270104 and 2027-W02-1. These are stored verbatim.
+    - Month grouping uses day[:7], so the dashboard shows months "2027010" and "2027-W0".
+    - Under 3.9 (the system python3, if launchd or the user uses it), every status and report then fails with
+      "[error] Invalid isoformat string" until the row is deleted.
+  Repro: `add income plasma 100 --date 20270104` and `visit --date 2027-W02-3` under 3.11 both succeed (rc 0).
+  calc.monthly keys: ['2027-W0', '2027010']. `status` under 3.9 -> "[error] Invalid isoformat string: '2027-W02-1'".
+  Fix: use the scanner's canonical check (fromisoformat(d).isoformat() == d) in db._check and for stream start dates.
+
+B-07  LOW  buylist_scanner/buylist/store.py:119; deploy plist (one daily run)
+  Problem: a verdict needs a scan on each of the last 7 calendar days. One missed day takes the verdict away for 6
+  days. Causes: the Mac powered off at 09:17, exit 4 after a network failure (no retry until the next day), or both
+  feeds unchanged. Over the README's 14-day experiment, two missed days can leave no verdict at all.
+  Repro (3.9): 30 daily scans with day 13 missing -> "insufficient" from 12-14 to 12-19, a verdict again from 12-20.
+  Fix: allow 6 of 7 (or 12 of 14) scans. And/or add a second StartCalendarInterval entry (e.g. 15:17) that is skipped
+  when today's scan exists.
+
+B-08  LOW  kalshi-itf/itfmon/__main__.py:53 (-v sets the root logger to DEBUG); notify.py:56
+  Problem 1: with -v, urllib3 logs every request line at DEBUG, Telegram path included.
+    Repro (3.11, local HTTP server standing in for api.telegram.org, same path):
+      urllib3.connectionpool: ... "POST /bot999:SECRETTOKEN/sendMessage HTTP/1.1" 200
+    The plist doesn't pass -v, but `itfmon -v test-notify`, an obvious debugging step, prints the token to the
+    terminal. With -v in the plist it goes to data/itfmon.log.
+  Problem 2: "ntfy failed: %s" logs the exception, whose URL holds the topic. The topic works as a password (anyone who
+  knows it can read the alerts).
+  Fix: set the urllib3 logger to WARNING whatever -v says, and redact the topic like the token.
+
+B-09  LOW  all three install_mac.sh (the case "$DIR" guard)
+  Problem: the guard tests the logical path from pwd. A symlink such as ~/ledger -> ~/Documents/proj/cashflow_ledger
+  passes. The plist then points at the symlink, and the background job still hits TCC.
+  Repro (fake HOME): the direct install is refused; the same folder installed via the symlink is accepted, and the
+  WorkingDirectory written is the symlink path.
+  Also: the match is case-sensitive while APFS normally is not, so a path typed as ~/documents/... is not refused.
+  Fix: test "$(pwd -P)", compare without regard to case, and/or have the job check readability and log a clear
+  message.
+
+B-10  LOW  models/streams_if_eligible.json (W3b-05 lodger: max_loss 6000, loss_horizon d90); portfolio_sim.py:46-52;
+      deliverables/06_financial_models.md:74
+  Problem: the model books a stream's loss only when it fails (p 0.25 for the lodger), and draws it uniformly from
+  $0-6,000. The lodger removal loss, though, can only happen when a lodger was found (the stream "worked"). The
+  "failed" branch (no suitable lodger found) gets an average $3,000 loss it cannot incur. The document calls this a
+  "rare" loss, but the model books it in 25% of runs.
+  Re-run: lodger d90 p10 -$3,590, mean -$290; plasma + lodger d90 p10 -$3,337. P(>=$X) figures are unaffected (failed
+  runs are below every threshold either way), so the headline probabilities stand; the means and p10s at d90 do not.
+  Fix: model the removal loss as a separate low-probability event inside the working branch. Correct the text.
+
+B-11  LOW  models/portfolio_sim.py:31-35, 45, 79-86 (input validation)
+  Problem:
+    - a risk_group missing from risk_groups is silently never shocked: a typo "owner_propety" gives a 0.0 failure
+      share instead of 0.30;
+    - reversed or out-of-order triangles are silently re-sorted: tri(300, 100, 50) returns a value instead of an
+      error;
+    - a monthly_net entry with fewer than 3 numbers gives a traceback.
+  The current inputs are consistent; the risk is with future edits (09 tells the owner to re-run with their own
+  numbers).
+  Fix: validate risk_group membership, the cons <= base <= opt order and the triple length in main().
+
+B-12  LOW  configuration error handling (ledger cli.py:217 and :55; scanner cli.py:158; kalshi config.py:41-44)
+  Problem: config errors give tracebacks or nothing at all, under launchd as well:
+    - scanner: a config.json syntax error is a JSONDecodeError traceback, outside the documented exit codes, because
+      load_config runs before the try;
+    - ledger: a misspelt metric or a start of "2027-1-1" is a ValueError traceback (tests/test_ledger.py:135 even
+      asserts the raise);
+    - kalshi: a TOML error crashes `run`, and KeepAlive restarts it every 60 s indefinitely; unknown keys (e.g.
+      ntfy_topc) are silently ignored (`if hasattr(cfg, k)`).
+  Repro: shown on 3.9 for the scanner and the ledger (both tracebacks, as above).
+  Fix: catch config errors with a one-line message and a fixed exit code; reject unknown kalshi keys.
+
+B-13  LOW  cashflow_ledger/ledger/db.py:83 (keep the newest `keep` backups by file count)
+  Problem: every `report` and `backup` run adds a backup, and the README's workflow invites running `report` by hand.
+  After a burst of manual runs, 30 backups can cover only a day or two. A mistaken `delete` noticed a week later can
+  then no longer be undone from backups.
+  Fix: keep one backup per day for N days (plus the latest few), not N files.
+
+B-14  LOW  buylist_scanner/buylist/fetch.py:123-130
+  Problem: the download folder is removed in a finally block. A SIGKILL, or a SIGTERM (Python's default handler runs
+  no finally blocks, e.g. at logout or shutdown during the 09:17 scan), leaves data/download_*/ with up to about 380
+  MB. Later runs never clean it up.
+  Repro (3.9): fetch_all with a slow stub opener, kill -9 after 1 s -> data dir keeps download_owobt0fo/.
+  Fix: at the start of fetch_all, remove download_* folders older than a day.
+
+B-15  LOW  opportunity_db/build_db.py:64-78 (_num); build_db.py:287; make_overrides.py:21
+  Problem:
+    - _num reads a hyphen glued to a word as a minus sign, and "m" as millions:
+        "Year-1: 300" -> -1;  "pre-2027" -> -2027;  "COVID-19 era 40" -> -19;  "3m" -> 3,000,000;  "2 m" -> 2,000,000
+    - 12_rejected_opportunities.md and coordination/overrides.json are still written in place, not atomically.
+  No current record is affected (0 of 382 records' numeric string fields parse negative, >= 1000 or with a suffix).
+  Fix: accept a sign only at the start or after whitespace or "$"; take k/m only right after the digits with no space;
+  write both files atomically.
+
+Other observations (not counted):
+- buylist_scanner/README.md "The language-correct join on 2026-12-05 found 73 qualifying printings, against 85 with
+  the simpler file" sits next to "30 qualifying printings" for the same date and default costs. The 73/85 figures were
+  evidently computed under other costs; say which.
+- kalshi-itf has no order-placing code path, confirmed:
+    - the only HTTP methods are Session.get in itfmon/client.py:40 (public Kalshi GETs) and requests.post to ntfy
+      and Telegram (notify.py:50, 60);
+    - there are no auth headers, keys or signing code, and no portfolio or order endpoints;
+    - scripts/ uses only KalshiPublicClient;
+    - report/build_report.py's only subprocess call runs pytest.
+- kalshi-itf paper fills charge the taker fee at the ladder's average price (collector.py:153-154). By concavity of
+  P(1-P) that over-states fees slightly, which is the conservative direction.
+
+=====================================================================================================================
+SUMMARY
+=====================================================================================================================
+
+A-items (28)                         B-items (15)
+  VERIFIED-FIXED  22                   CRITICAL  0
+  PARTIAL          6  (A-05, A-06,     HIGH      1  (B-01)
+                      A-13, A-15,      MEDIUM    2  (B-02, B-03)
+                      A-19, A-25)      LOW      12  (B-04..B-15)
+  NOT-FIXED        0
+  REGRESSED        0
+
+Overall judgement.
+
+Buylist scanner: now runs correctly on the macOS system Python 3.9 and is safe to leave running unattended. It never
+buys, the installer and plist are sound, memory is modest, and failures exit with documented codes. Its money output
+is not yet trustworthy for a decision. The Stage A verdict can say PASS on day 8 from look-back it does not have
+(B-01). The default shipping cost behind every net figure rests on data the project has withdrawn (B-02); with one
+card per package, the expected basket net halves. Treat any Stage A verdict before about day 21, and every dollar
+figure, as provisional until both are fixed.
+
+Cashflow ledger: fit to run unattended. The plasma spacing logic held up under exhaustive fuzzing against the 21 CFR
+640.65 reading, visits are atomic, and amounts are validated. Two cautions. The headline "after tax set-aside" and
+"target met" figures still use 30-day rather than year-to-date logic (A-25). Install it with the system python3, or
+add a canonical date check (B-06).
+
+Portfolio model and opportunity DB: reproducible on 3.9 and consistent with the published outputs. The model's d90
+means and p10s for the lodger scenario are distorted (B-10), but the probability figures in 06 stand.
+
+kalshi-itf: confirmed read-only, with no order path. Fit to run unattended for weeks. Before leaving it for months,
+it needs snapshot pruning (B-03, several GB to tens of GB a year). Fix the baseline flag (B-04) and drop the
+environment-variable route for ntfy, which launchd cannot see (A-13).

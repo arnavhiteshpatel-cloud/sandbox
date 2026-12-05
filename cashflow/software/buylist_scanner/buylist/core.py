@@ -24,11 +24,15 @@ EDITION_FAMILIES = [(re.compile(r"mystery booster|\bthe list\b", re.I), ("plst",
                     (re.compile(r"oversize", re.I), ())]
 
 
+STAGE_A_BAND = (1.0, 100.0)   # CK buy prices the Stage A test watches, whatever the trading rules say
+
+
 @dataclass(frozen=True)
 class Costs:
     sales_tax_rate: float = 0.07          # tax charged on marketplace purchases (0 if you hold a resale certificate)
-    buy_ship_per_card: float = 0.68       # Mana Pool charges $1.35 per seller package under $60; profitable copies
-    #                                       sit 1-2 per seller, so about 2 cards share each package (red team RT1)
+    buy_ship_per_card: float = 1.35       # Mana Pool charges $1.35 per seller package under $60. The basket buys one
+    #                                       copy per printing, so assume one card per package until your own cart
+    #                                       shows otherwise (then use: cart shipping / cards).
     buy_fee_rate: float = 0.042           # Mana Pool singles buyer fee (its low_price excludes it)
     sell_ship_per_card: float = 0.20      # postage + packaging share per card to Card Kingdom
     downgrade_share: float = 0.20         # share of cards CK grades below NM
@@ -233,7 +237,11 @@ def find_opportunities(ck, mp, costs: Costs = Costs(), rules: Rules = Rules(), w
     for c in ckl.rows:
         qty = int(c.get("qty_buying") or 0)
         buy = _f(c.get("price_buy"))
-        if qty < rules.min_ck_qty or not (rules.min_ck_buy <= buy < rules.max_ck_buy):
+        in_rules = qty >= rules.min_ck_qty and rules.min_ck_buy <= buy < rules.max_ck_buy
+        # Stage A watches a fixed band ($1-$100 CK price, any quantity) so that tuning the trading rules can't
+        # change the test.
+        in_band = qty >= 1 and STAGE_A_BAND[0] <= buy < STAGE_A_BAND[1]
+        if not (in_rules or (watch_floor is not None and in_band)):
             continue
         stats["ck_buying"] += 1
         sid = c.get("scryfall_id")
@@ -257,9 +265,10 @@ def find_opportunities(ck, mp, costs: Costs = Costs(), rules: Rules = Rules(), w
             continue
         ask = nm_ask(m)
         ask_qty = int(m.get("available_quantity") or 0)
-        if ask is None or ask_qty < rules.min_ask_qty:
+        if ask is None or ask_qty < 1:
             stats["no_nm_ask"] += 1
             continue
+        in_rules = in_rules and ask_qty >= rules.min_ask_qty
         k = f"{sid}|{fin}|{lang}"
         if k in seen:
             continue
@@ -267,8 +276,9 @@ def find_opportunities(ck, mp, costs: Costs = Costs(), rules: Rules = Rules(), w
         net = costs.net(buy, ask, foil=fin != "normal")
         landed = costs.landed_cost(ask)
         margin = net / landed if landed > 0 else 0.0
-        ok = net >= rules.min_net and margin >= rules.min_margin
-        if not ok and (watch_floor is None or net < watch_floor):
+        ok = in_rules and net >= rules.min_net and margin >= rules.min_margin
+        watched = watch_floor is not None and in_band and net >= watch_floor
+        if not ok and not watched:
             continue
         o = Opportunity(key=k, name=c.get("name", ""), edition=c.get("edition", ""),
                         variation=c.get("variation", ""), finish=fin, ck_buy=round(buy, 2), ck_qty=qty,
@@ -277,7 +287,7 @@ def find_opportunities(ck, mp, costs: Costs = Costs(), rules: Rules = Rules(), w
                         mp_url=str(m.get("url") or ""), language=lang, qualifies=ok)
         if ok:
             out.append(o)
-        if watch_floor is not None and net >= watch_floor:
+        if watched:
             watch.append(o)
     out.sort(key=lambda o: (-o.net, o.key))
     watch.sort(key=lambda o: (-o.net, o.key))

@@ -63,7 +63,7 @@ Labels:
   - Mana Pool charges $1.35 per seller package (OBSERVED).
   - Profitable copies are scattered across sellers.
 - **What must be true.** The scanner's Stage A must find at least 40 new printings a week at $1.60+ net, with half still open 48 h later.
-  - The 2026-12-05 snapshot shows only about 15 in total, so expect a KILL.
+  - The 2026-12-05 snapshot shows only about 12 in total at the default costs, so expect a KILL.
 - **Rules.**
   - Use only Mana Pool's published price feeds; no scraping and no automated carts.
   - Mana Pool may limit orders that look like a dealer's.
@@ -72,7 +72,7 @@ Labels:
   - Stage A shows a KILL (under 25 a week); or
   - the Stage B basket nets under $0.75 a card, under 70% grade NM, or handling takes over 5 min a card.
 - **Approval needed:**
-  - Stage A: none ($0, read-only).
+  - Stage A: none ($0, read-only, about 21 days).
   - Stage B: yes. About $350 of card purchases, which is spending money; maximum loss about $150. Partly reversible: you hold sellable cards.
 
 ## G-01 Construction-payroll referral panel: organic search only (VALIDATE as a $0 add-on)

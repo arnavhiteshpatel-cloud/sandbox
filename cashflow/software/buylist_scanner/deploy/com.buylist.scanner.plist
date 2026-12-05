@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Reference copy only: install_mac.sh writes the real file with your folder and python3 path filled in.
-     Daily scan at 09:17 local time; if the Mac is asleep then, launchd runs it when it wakes. -->
+     Daily scan at 09:17 local time, with a 15:17 retry that does nothing if the morning scan worked;
+     if the Mac is asleep then, launchd runs it when it wakes. -->
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.buylist.scanner</string>
   <key>ProgramArguments</key>
-  <array><string>/usr/bin/python3</string><string>-m</string><string>buylist</string><string>scan</string></array>
+  <array><string>/usr/bin/python3</string><string>-m</string><string>buylist</string><string>scan</string><string>--skip-if-done</string></array>
   <key>WorkingDirectory</key><string>/Users/YOU/buylist_scanner</string>
-  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>17</integer></dict>
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>17</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>17</integer></dict>
+  </array>
   <key>StandardOutPath</key><string>/Users/YOU/buylist_scanner/data/scan.log</string>
   <key>StandardErrorPath</key><string>/Users/YOU/buylist_scanner/data/scan.log</string>
   <key>RunAtLoad</key><false/>

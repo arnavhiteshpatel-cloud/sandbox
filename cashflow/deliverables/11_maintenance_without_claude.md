@@ -12,7 +12,7 @@ Nothing recommended in this mission needs an AI subscription to operate.
 | When paid for a study | `python3 -m ledger add income user_research <amount>` and `add hours ...` | 30 s |
 | Sunday | `python3 -m ledger status`: read any **STOP** line and act on it | 2 min |
 | Monthly | Move the tax set-aside shown on the dashboard into savings. Copy `data/` to a second place | 5 min |
-| Card test only | Glance at the scanner report. On day 8+ read the Stage A verdict | 1 min |
+| Card test only | Glance at the scanner report. From about day 21, read the Stage A verdict | 1 min |
 
 ## When something breaks
 

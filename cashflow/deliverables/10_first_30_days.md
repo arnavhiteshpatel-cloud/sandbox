@@ -23,7 +23,7 @@ Answer four questions. They decide the plan.
 | Day | Action | Approval? | Cost | Time | Reversible? |
 |---|---|---|---|---|---|
 | 1 | Install the ledger (09, section 2). Set `start` dates only for streams you begin | No (local software) | $0 | 15 min | Yes: delete the folder |
-| 1 | Optional: install the buylist scanner for the free 14-day Stage A test | No (read-only, local) | $0 | 10 min | Yes: unload and delete |
+| 1 | Optional: install the buylist scanner for the free Stage A test (about 21 days) | No (read-only, local) | $0 | 10 min | Yes: unload and delete |
 | 1–2 | **Plasma:** book a first visit at the nearest centre that has a new-donor offer. Bring ID, proof of address and SSN as the centre requires. Eat and hydrate well | Your own decision. It isn't an online account, though the centre registers you | $0 | 2–4 h first visit | Yes: stop any time |
 | 1 | **Lodger branch:** the 1-hour desk check. Find 10+ comparable rooms within 3 miles; you pass if 5+ ask $600 or more. Read your state's lodger and eviction rule. Ask your insurer in writing whether a lodger is covered | Asking the insurer is sending a message: **approval** | $0 | 1 h | Yes |
 | 2–3 | **User research:** create truthful Respondent and User Interviews profiles | **Approval** (account creation) | $0 | 2 h | Yes: delete the accounts |
@@ -46,7 +46,7 @@ Answer four questions. They decide the plan.
 |---|---|---|---|---|
 | Keep up plasma and studies | Own decision | $0 | 4.5 h/week | Yes |
 | **Lodger:** viewings, ID and income checks, a written lodger agreement, deposit and first month | **Approval** (entering an agreement; screening services may cost money) | about $0–50 for screening | 2–4 h | Only under the agreement's notice terms |
-| **Scanner:** on day 8+ it shows Stage A. By day 14: KILL means stop; PASS means a decision on Stage B | Stage B is **approval** (spending about $350) | $0, or about $350 | — | Partly: the cards can be resold |
+| **Scanner:** from about day 19–21 it shows Stage A. KILL means stop; PASS means a decision on Stage B | Stage B is **approval** (spending about $350) | $0, or about $350 | — | Partly: the cards can be resold |
 | **G-01 referral panel** (optional): publish the eCPR converter with a disclosed vendor panel | **Approval** (public deployment, partner agreements, about $12 domain) | about $12/year | 2–3 h | Yes: take the page down |
 | **K-01** (optional): list WordPress-site owners you personally know; offer only if there are 10+ | **Approval** (sending messages; WP Umbrella account) | about $2/site/month | 2 h | Yes |
 

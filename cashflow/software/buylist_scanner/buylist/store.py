@@ -87,8 +87,10 @@ def stage_a(con, min_net: float = 1.60, min_new_per_week: int = 40, kill_below: 
       any scan in the `lookback_days` before that day. A price wobbling around the line counts once at most.
     - retained_48h: of the new printings whose scan two days later exists, the share still at min_net - hysteresis.
     - PASS: new >= min_new_per_week and retained_48h >= min_retained_48h. KILL: new < kill_below. Else BORDERLINE.
-    - A verdict needs at least 7 scans inside the window and a baseline scan in the 2 days before it; otherwise it
-      reports "insufficient recent scans" (e.g. after the Mac was off for a while)."""
+    - A verdict needs at least 6 scans inside the 7-day window and at least `lookback_days` - 2 scans in the
+      look-back period before it, so "new" is judged against a real history. On a fresh install the first verdict
+      therefore comes on about day 19-21; before that the status reads "collecting history". After the Mac has
+      been off for a while it reads "insufficient recent scans" until the history fills in again."""
     D = dt.date.fromisoformat
     days = [r[0] for r in con.execute("SELECT scan_date FROM scans ORDER BY scan_date")]
     if end:
@@ -115,17 +117,21 @@ def stage_a(con, min_net: float = 1.60, min_new_per_week: int = 40, kill_below: 
             checked += len(fresh)
             kept += sum(1 for k in fresh if at[later].get(k, -1e9) >= min_net - hysteresis)
     retained = round(kept / checked, 3) if checked else None
-    baseline = [d for d in span if lo - dt.timedelta(days=2) <= D(d) < lo]
-    if len(window) < 7 or not baseline:
-        status = f"insufficient recent scans ({len(window)} of 7 in the window" + \
-                 ("" if baseline else ", no baseline scan just before it") + ")"
+    look = [d for d in span if D(d) < lo]
+    need_look = max(1, lookback_days - 2)
+    if len(window) < 6:
+        status = f"insufficient recent scans ({len(window)} of 7 days scanned in the window; 6 needed)"
+    elif len(look) < need_look:
+        status = (f"collecting history ({len(look)} of {need_look} look-back scans; "
+                  f"a verdict needs {lookback_days} days of history before the 7-day window)")
     elif len(new_keys) < kill_below:
         status = "KILL"
     elif len(new_keys) >= min_new_per_week and retained is not None and retained >= min_retained_48h:
         status = "PASS"
     else:
         status = "BORDERLINE"
-    return {"scan_days": len(days), "window_scans": len(window), "new_last_7_days": len(new_keys),
+    return {"scan_days": len(days), "window_scans": len(window), "lookback_scans": len(look),
+            "new_last_7_days": len(new_keys),
             "retained_48h": retained, "min_net": min_net, "needed": min_new_per_week, "kill_below": kill_below,
             "status": status}
 
