@@ -216,6 +216,12 @@ def test_each_system_imports_only_its_own_code_root(tmp_path):
     resolved = json.loads((tmp_path / "o" / "fake-phase1" / "spec.resolved.json").read_text())
     assert resolved["ananta_file"].startswith(str(PHASE1_ROOT))
     assert resolved["info"]["memory_state_supported"] is False     # Phase I GuideOptions has no `state`
+    # the Phase I pipeline itself (no memory state event; the case file is the last analysis, as its app kept it)
+    r = _run(_spec("fake-phase1-pipe", code_root=PHASE1_ROOT), scen, tmp_path / "o", "T001")
+    assert r.returncode == 0, (r.stdout + r.stderr)[-2000:]
+    turns = _jsonl(tmp_path / "o" / "fake-phase1-pipe.jsonl")[0]["turns"]
+    assert len(turns) == 5 and "after 4 earlier replies" in turns[4]["reply"]
+    assert not any(t["memory"]["state_passed"] for t in turns)
     r = _run(_spec("fake-phase1b", code_root=PHASE1_ROOT, options={"state": None}), scen, tmp_path / "o", "T002")
     assert r.returncode == 3 and "state" in r.stderr
 

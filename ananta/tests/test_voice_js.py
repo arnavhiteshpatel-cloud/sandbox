@@ -143,7 +143,7 @@ def _run(tmp_path: Path) -> dict:
     changed = REPLY.replace("Caring for your father", "Looking after your father")
     table = {}
     for text, partial in [(x, True) for x in drafts] + [(REPLY, False), (changed, False)]:
-        table[json.dumps([text, partial], ensure_ascii=False)] = T.plan_speech(text, partial=partial)
+        table[json.dumps([text, partial], ensure_ascii=False, separators=(",", ":"))] = T.plan_speech(text, partial=partial)
     js = (HARNESS.replace("TABLE", json.dumps(table, ensure_ascii=False))
           .replace("DRAFTS", json.dumps(drafts, ensure_ascii=False))
           .replace("FINAL_CHANGED", json.dumps(changed, ensure_ascii=False))
