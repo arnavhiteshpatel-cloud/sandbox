@@ -8,6 +8,8 @@ decision it led to. Failed experiments stay here.
   weights into anonymous memory for CPU). Restarted 01:05 with the runner option `use_mmap: true`, passed through a
   benchmark-only env hook (`ANANTA_OLLAMA_OPTIONS`) added to the frozen worktree's `llm/client.py`. The hook changes memory
   handling only, not prompts or sampling. This container is not a Mac; speeds here say nothing about Apple Silicon.
+- 01:30: S001 was killed again after 1,643 s (a qwen3.5:4b runner from another team's job was also resident). The error
+  record was removed and the run restarted 08:45 with nothing else loaded; ~10 GB used at load, 5 GB available.
 
 ## E2 — How often Claude-drafted knowledge was wrong (independent checking)
 Checkers re-read every cited passage in the library. Corrections per file so far:
@@ -125,3 +127,24 @@ Findings:
   rule was not followed by the 12B).
 - Decision: kept. Open: the medical/legal fact rule needs either the 26B or a deterministic hint from UNDERSTAND
   (case-file facts) — not attempted here.
+
+## E4 — Retrieval round 2 (retrieval-2 team; split A tuned, split B scored once at the end)
+
+User mode, k=8, scored against qrels after pool round 2. R / P / Hit / nDCG / Harm / unjudged fraction. Details and
+negative results: `changes/retrieval-2.md`.
+
+| System | A | B |
+|---|---|---|
+| legacy (Phase I) | .051/.065/.150/.120/.150/.037 | .070/.108/.233/.148/.250/.034 |
+| full before retrieval-2 (E3) | .123/.160/.417/.304/.217/.025 | .141/.175/.550/.287/.183/.008 |
+| full after retrieval-2 (default, no model call) | .115/.154/.417/.297/.083/.056 | .140/.173/.550/.285/.150/.019 |
+| + model situation picks (opt-in, qwen3.5:4b) | .134/.173/.467/.310/.067/.267 | .154/.188/.567/.307/.150/.221 |
+
+- Harm fell at equal hit on A (.217 → .083) and less on B (.183 → .150), from wider general hazard contexts
+  (`hazards.py`) and the regex safety screen. Hit is unchanged and far from the 85% target.
+- The pick rows are lower bounds: 22–27% of their top 8 was unjudged. The 159 new loci go to pool round 3 (three new
+  blind assessors, r3a–r3c), after which these rows are re-scored.
+- Latency on this CPU: retrieval 0.9 s per turn; the pick call adds 12–13 s (p90 15–17 s).
+- Gemma 4 12B as picker: no better than qwen on 10 queries at 4× the latency; 10 more crashed (out of memory).
+- Negative, left off: draft narrative phrasings, hubness penalty, merge decay, cap/RRF/k tweaks; a pick field inside
+  UNDERSTAND (+3,560 prompt tokens, +43 s per turn, pick precision .41 vs .67 for the separate call).
