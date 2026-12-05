@@ -168,6 +168,20 @@ def _align_chapter(verses: list[tuple[str, str]], paras: list[tuple[str, str]]) 
     return out
 
 
+class _NullDB:
+    """Stands in for library.db when the library has none (test stubs, a missing build): every query finds nothing."""
+
+    class _Rows(list):
+        def fetchone(self):
+            return None
+
+        def fetchall(self):
+            return []
+
+    def execute(self, *a, **k):
+        return self._Rows()
+
+
 def _build_id(db) -> str:
     r = db.execute("SELECT value FROM meta WHERE key='build_id'").fetchone()
     return r[0] if r else "unknown"
@@ -176,6 +190,8 @@ def _build_id(db) -> str:
 def gita_alignment(db, cache_dir: Path | None = None) -> dict[str, list[str]]:
     """{pid of an Arnold/Telang/Judge/Ganguli-Gītā paragraph: [Gītā verse refs, Besant numbering]}, cached per
     library build. Accuracy ±1–2 verses at paragraph edges (PROTOCOL.md §6)."""
+    if isinstance(db, _NullDB):
+        return {}
     bid = _build_id(db)
     cp = (cache_dir or vectors_dir()) / f"gita_alignment.{bid}.json"
     if cp.exists():
@@ -219,7 +235,8 @@ class UnitIndex:
 
     def __init__(self, lib, embedder=None, chunk_index=None):
         self.lib = lib
-        self.db = lib.db
+        db = getattr(lib, "db", None)
+        self.db = db if hasattr(db, "execute") else _NullDB()
         self.embedder = embedder
         self.chunk_index = chunk_index
         self._units: list[dict] | None = None

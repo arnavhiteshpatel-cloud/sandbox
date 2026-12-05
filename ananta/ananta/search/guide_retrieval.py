@@ -378,9 +378,13 @@ class GuideRetriever:
         by_r = sorted(range(len(head)), key=lambda i: -head[i].rerank)
         rpos = {i: r for r, i in enumerate(by_r)}
         fused = sorted(range(len(head)), key=lambda i: -(1 / (10 + i) + 1 / (10 + rpos[i])))
+        scores = sorted((it.score for it in head), reverse=True)
         head = [head[i] for i in fused]
         # hazard-demoted items stay behind the safe ones
         head = [it for it in head if not it.hazards] + [it for it in head if it.hazards]
+        # selection works on scores, so hand the fused order the same score scale (a permutation of the old scores)
+        for it, s in zip(head, scores):
+            it.score = s
         return head + tail
 
     def _select(self, pool: list[Item], k: int, focus: set[str]) -> list[Item]:

@@ -1,0 +1,44 @@
+{
+ "user/v2": {
+  "n": 60,
+  "mean_s": 0.873,
+  "p90_s": 1.576,
+  "maxrss_mb": 1927
+ },
+ "user/v2-sitmax": {
+  "n": 60,
+  "mean_s": 0.7,
+  "p90_s": 1.233,
+  "maxrss_mb": 1927
+ },
+ "user/v2-k5": {
+  "n": 60,
+  "mean_s": 0.759,
+  "p90_s": 1.342,
+  "maxrss_mb": 1927
+ },
+ "user/v2-rsit": {
+  "n": 60,
+  "mean_s": 3.317,
+  "p90_s": 5.333,
+  "maxrss_mb": 3914
+ },
+ "user/v2-rr": {
+  "n": 60,
+  "mean_s": 9.32,
+  "p90_s": 12.877,
+  "maxrss_mb": 5438
+ },
+ "user/v2-rsit-rr": {
+  "n": 60,
+  "mean_s": 11.16,
+  "p90_s": 16.447,
+  "maxrss_mb": 5654
+ },
+ "user/v2-rsit-k5": {
+  "n": 60,
+  "mean_s": 3.039,
+  "p90_s": 5.094,
+  "maxrss_mb": 5655
+ }
+}
