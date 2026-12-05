@@ -237,3 +237,44 @@ def test_library_builds_chunks_only_from_admitted_passages(tmp_path, monkeypatch
     assert library.passage_in_conversation(ed, {"extra": row[0]}) is True
     assert library.passage_in_conversation({"retrieval": "study"}, {"extra": row[0]}) is False
     assert library.passage_admitted({"extra": None}) is True
+
+
+class _FakeLib:
+    """Two passages of one passage-gated edition: 1.1 passed the OCR gate, 1.2 was rejected."""
+    def __init__(self):
+        gate = lambda ok: json.dumps({"quality": {"gate": {"version": Q.GATE_VERSION, "pass": ok}}})
+        self.ps = {f"w.en.t:1.{i}": {"pid": f"w.en.t:1.{i}", "edition_id": "w.en.t", "work_id": "w", "ref": f"1.{i}",
+                                      "ref_label": f"W 1.{i}", "lang": "en", "path": "[]", "text": f"text {i}",
+                                      "translit": None, "extra": gate(i == 1)} for i in (1, 2)}
+        self.ed = {"edition_id": "w.en.t", "kind": "translation", "lang": "en", "retrieval": "conversation",
+                   "ref_system": "n", "title": "W"}
+
+        class _Spk:
+            def for_refs(self, *a):
+                return None
+        self.speakers = _Spk()
+
+    def passage(self, pid):
+        return self.ps.get(pid)
+
+    def edition(self, eid):
+        return self.ed
+
+    def work(self, wid):
+        return {"title": "W"}
+
+    def aligned(self, wid, ref):
+        return [p for p in self.ps.values() if p["ref"] == ref]
+
+
+def test_rejected_passage_is_never_a_source_card():
+    from ananta.guide.pipeline import Guide
+    from ananta.library import passage_admitted, passage_in_conversation
+    lib = _FakeLib()
+    g = Guide.__new__(Guide)
+    g.lib = lib
+    assert g._source_card(1, ["w.en.t:1.2"]) is None
+    c = g._source_card(1, ["w.en.t:1.1", "w.en.t:1.2"], text="text 1\ntext 2")
+    assert c["pids"] == ["w.en.t:1.1"] and c["text"] == "text 1"
+    assert passage_admitted(lib.ps["w.en.t:1.1"]) and not passage_admitted(lib.ps["w.en.t:1.2"])
+    assert not passage_in_conversation(lib.ed, lib.ps["w.en.t:1.2"])

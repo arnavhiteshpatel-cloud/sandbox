@@ -501,10 +501,13 @@ class Guide:
     def _source_card(self, n: int, pids: list[str], text: str | None = None) -> dict | None:
         ps = [self.lib.passage(pid) for pid in pids]
         # a passage the OCR quality gate rejected is never shown as a source, whatever path picked it (Q1)
-        ps = [p for p in ps if p and passage_admitted(p)]
-        if not ps:
+        kept = [p for p in ps if p and passage_admitted(p)]
+        if not kept:
             return None
-        pids = [p["pid"] for p in ps] if all("pid" in p for p in ps) else pids
+        if len(kept) < len([p for p in ps if p]):
+            ps, pids, text = kept, [p["pid"] for p in kept], None    # rebuild the text from admitted passages only
+        else:
+            ps = kept
         first, last = ps[0], ps[-1]
         ed = self.lib.edition(first["edition_id"]) or {}
         work = self.lib.work(first["work_id"]) or {}

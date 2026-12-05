@@ -435,12 +435,11 @@ for _eid in ("apastamba-dharmasutra.en.buhler", "gautama-dharmasutra.en.buhler",
 
 GATED_NOTE = "retrieval=passage-gated"
 
-# library.build honours the gate for retrieval chunks, but five places pick passages by ref and check only the
-# edition's scope (search/units.py units() and _english_passages; guide/pipeline.py ~459, ~567, ~671 — owned by the
-# retrieval and guide teams). Until they call library.passage_in_conversation, an edition that qualifies is held in
-# study scope, because a rejected passage could otherwise be quoted when a person cites its ref. Set True once they do
-# and re-run `python -m ananta.ingest.quality_gate apply`.
-REF_CONSUMERS_HONOUR_GATE = False
+# library.build honours the gate for retrieval chunks; the ref-based lookups (search/units.py units() and
+# _english_passages; guide/pipeline.py pinned refs, verse cards, commentary cards) call library.passage_in_conversation
+# or passage_admitted, and Guide._source_card drops any rejected passage whatever path picked it (wired 2026-12-05,
+# issue Q1; tests/test_quality_gate.py). Set False again if a new ref-based consumer is added without the check.
+REF_CONSUMERS_HONOUR_GATE = True
 
 
 def unit_of(edition_id: str) -> str | None:
