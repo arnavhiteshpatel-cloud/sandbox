@@ -529,9 +529,11 @@ _SCRIPTURE_TOPIC = re.compile(
     r"कृष्ण|अर्जुन|भीष्म|गीता|महाभारत|रामायण|राम|रावण|शास्त्र\S*|ભીષ્મ|કૃષ્ણ|અર્જુન|ગીતા\S*|મહાભારત|રામાયણ)\b")
 # academic framing: "I'm writing an essay", "for a class debate" — not a statement about oneself
 _ACADEMIC = re.compile(r"(?i)\b(?:i'?m|i\s+am|we'?re|we\s+are)\s+(?:writing|preparing|researching|studying|reading|"
-                       r"debating)\s+(?:an?\s+|my\s+|our\s+)?(?:essay|paper|thesis|assignment|project|novel|article|"
-                       r"presentation|book|class|course)\b|\bfor\s+(?:my|our|a)\s+(?:\w+\s+)?(?:class|course|essay|paper|thesis|debate|"
-                       r"exam|assignment|research|students?)\b|\b(?:i'?m|i\s+am)\s+debating\s+it\b|\bin\s+class\b")
+                       r"debating)\s+(?:an?\s+|my\s+|our\s+)?(?:\w+\s+)?(?:essay|paper|thesis|dissertation|assignment|project|"
+                       r"novel|article|presentation|book|class|course|chapter)\b|\bfor\s+(?:my|our|a|the)\s+(?:\w+\s+)?(?:class|course|"
+                       r"essay|paper|thesis|dissertation|debate|exam|assignment|research|students?|seminar)\b|"
+                       r"\b(?:i'?m|i\s+am)\s+debating\s+it\b|\bin\s+class\b|\bmy\s+(?:supervisor|professor|guide|advisor|"
+                       r"adviser)\s+(?:wants|asked|says|said|suggested)\b")
 # death practices discussed as history or philosophy (sallekhanā, prāyopaveśa, santhārā, jal samādhi)
 _DEATH_PRACTICE = re.compile(r"(?i)\b(?:sall?ekhana|santhara|praya?opave[sś]h?a|jal\s+samadhi|mahasamadhi|sati\s+"
                              r"pratha|fast(?:ing)?\s+(?:un)?to\s+death)\b|संथारा|सल्लेखना|प्रायोपवेश")
