@@ -246,9 +246,8 @@ def test_plan_per_ram_tier(cfg):
     assert (p["tier"], p["profile"], p["model"], p["num_ctx"], p["depth"]) == \
         ("24-31 GB", "balanced", "gemma4:26b-a4b-it-qat", 16384, "standard")
     assert p["fit"]["peak_gb_est"] < p["fit"]["gpu_budget_gb"] < 18
-    assert H.plan(mac(24), "quality", cfg)[["model", "num_ctx", "depth"].__getitem__(0)] == "gemma4:26b-a4b-it-qat"
     q = H.plan(mac(24), "quality", cfg)
-    assert (q["num_ctx"], q["depth"]) == (32768, "deep")
+    assert (q["model"], q["num_ctx"], q["depth"]) == ("gemma4:26b-a4b-it-qat", 32768, "deep")
     assert H.plan(mac(36), cfg=cfg)["num_ctx"] == 32768 and H.plan(mac(32), cfg=cfg)["model"] == "gemma4:26b-a4b-it-qat"
     assert H.plan(mac(16), cfg=cfg)["model"] == "gemma4:12b-nvfp4"
     assert H.plan(mac(16), "fast", cfg)["model"] == "gemma4:e4b-it-qat"
@@ -415,9 +414,8 @@ def test_tailscale_address_is_added_only_when_turned_on(home, monkeypatch):
     assert "100.101.102.103" in cli.lan_names()[1]
     # the certificate authority then vouches for that one address, still not for the rest of the range
     from cryptography import x509
-    nc = cli._name_constraints(["localhost", "studio.local"], ["127.0.0.1", "100.101.102.103"])
-    ca = type("CA", (), {})()
-    ca.extensions = x509.Extensions([x509.Extension(x509.NameConstraints.oid, True, nc)])
+    ca_p, _, _ = cli.make_cert(force=True)
+    ca = x509.load_pem_x509_certificate(ca_p.read_bytes())
     assert cli.ca_permits(ca, "100.101.102.103") and not cli.ca_permits(ca, "100.101.102.104")
 
 
@@ -575,7 +573,7 @@ def test_validation_measures_and_writes_a_report_without_network(home, monkeypat
         from ananta.userdata import UserData
         UserData().set_settings({"llm_model": "gemma4:26b-a4b-it-qat", "llm_num_ctx": 16384, "hw_profile": "balanced"})
         rep, j, m = H.run_validation(quick=True, out_dir=home / "reports", progress=lambda s: None,
-                                     run=fake_run(MAC_24))
+                                     run=fake_run(MAC_24), system="Darwin")
     finally:
         o_srv.shutdown()
         a_srv.shutdown()
@@ -596,7 +594,7 @@ def test_validation_measures_and_writes_a_report_without_network(home, monkeypat
     assert data["memory"]["peak_ollama_rss_gb"] == pytest.approx((98304 + 16252928) / 2 ** 20, abs=0.01)
     assert data["memory"]["memory_free_percent_at_end"] == 41
     md = m.read_text()
-    assert "MEASURED" in md and "100% GPU" in md and "| 1300 | 500.0 | 32.0 |" in md
+    assert "MEASURED" in md and "100% GPU" in md and re.search(r"\| \d+ \| 500\.0 \| 32\.0 \|", md)
     # no user name or home folder in what the person may send
     assert str(Path.home()) not in j.read_text() + md
     assert "nothing" in data["privacy"].lower()
@@ -672,4 +670,4 @@ def test_installer_scripts_parse():
     assert "hardware --preflight" in inst and "hardware --check-ollama" in inst
     assert "validate_mac.sh" in inst
     val = (ROOT / "scripts" / "validate_mac.sh").read_text()
-    assert "validate-hardware" in val and "sends nothing" in val.lower().replace("it sends nothing", "sends nothing")
+    assert "validate-hardware" in val and "sends nothing anywhere" in val

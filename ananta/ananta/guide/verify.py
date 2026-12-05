@@ -990,6 +990,11 @@ def _claim(sent: str, lib=None) -> str | None:
             if m:
                 rest = rest[m.end():]
         clause = _bare_claim(rest[_THAT.match(rest).end():])
+        if re.match(r"(?i)(?:why|how|what|whether|when|where)\b", clause):
+            # "explains why birth and death cannot apply: what has always existed …": the claim is after the colon;
+            # "explains how to let go" makes none
+            after = clause.split(":", 1)[1].strip() if ":" in clause else ""
+            return after if len(after.split()) >= 4 else None
         if len(clause.split()) >= 3:
             return clause
         # the verb at the end: "Act without attachment, the Gītā teaches [1]."

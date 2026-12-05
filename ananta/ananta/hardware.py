@@ -835,7 +835,7 @@ def app_url() -> str:
 
 def run_validation(model: str | None = None, quick: bool = False, turn: bool = True, voice: bool = True,
                    out_dir: Path | None = None, progress: Callable[[str], None] = print,
-                   run: Callable[[list[str]], str] = _run) -> tuple[dict, Path, Path]:
+                   run: Callable[[list[str]], str] = _run, system: str | None = None) -> tuple[dict, Path, Path]:
     """Measure this Mac. Talks only to Ollama and Ananta on 127.0.0.1; downloads nothing."""
     _local_url(ollama_url())
     _local_url(app_url())
@@ -846,7 +846,7 @@ def run_validation(model: str | None = None, quick: bool = False, turn: bool = T
     from .userdata import UserData
     s = Settings.load(UserData().get_settings())
     progress("Checking this Mac…")
-    hw = detect(run=run)
+    hw = detect(run=run, system=system)
     stored = UserData().get_settings().get("hw_profile")
     p = plan(hw, profile=stored)
     settings = {"llm_model": s.effective_model(), "llm_num_ctx": s.llm_num_ctx, "depth": s.depth,

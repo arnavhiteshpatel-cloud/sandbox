@@ -2,8 +2,9 @@
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #  Ananta — uninstall from this Mac.  Double-click this file.
 #  Stops Ananta and removes it from login items and Applications. Your conversations, notes and journal (and a
-#  saved external-model API key, kept in your keychain) are deleted only if you say so below. Ollama and its
-#  models are left in place (they may be used by other apps).
+#  saved external-model API key, kept in your keychain, and hardware reports) are deleted only if you say so below.
+#  Ollama and its models are left in place (they may be used by other apps).
+#  NOTE: written on Linux and checked with bash -n; not yet run on a Mac.
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
 cd "$(dirname "$0")" || exit 1
@@ -46,6 +47,9 @@ if [ "$SRC_DIR" != "$APP_DIR" ] && is_ananta "$SRC_DIR"; then
   fi
 fi
 echo
+echo "The language model Ananta downloaded stays in Ollama (3–19 GB, depending on the Mac). To remove only that"
+echo "model, run in Terminal:  ollama list   then   ollama rm <name>   (for example: ollama rm gemma4:26b-a4b-it-qat)."
 echo "If you also want to remove the AI runtime: quit Ollama, delete Ollama from Applications, and delete the"
 echo "folder ~/.ollama (its downloaded models)."
+echo "If you installed Tailscale for Ananta, remove it like any other app; Ananta did not install it."
 printf "\nDone. You can close this window.\n"
