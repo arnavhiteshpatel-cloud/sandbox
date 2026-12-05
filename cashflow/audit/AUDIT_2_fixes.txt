@@ -1,0 +1,74 @@
+AUDIT 2: what was done about each finding
+=========================================
+Commits (branch claude/quirky-lovelace-6e696k):
+  sandbox 000385c  buylist scanner (B-01, B-02, B-05, B-07, B-09, B-12, B-14; A-06, A-15, A-19)
+  sandbox 7a1e44a  cashflow ledger (A-25, B-06, B-09, B-12, B-13)
+  sandbox de06905  portfolio model and opportunity DB (B-10, B-11, B-15)
+  newrev  26d5b80  kalshi-itf (A-13, B-03, B-04, B-08, B-09, B-12)
+Tests after the fixes:
+  - scanner: 34 passed on 3.9 and 3.11;
+  - ledger: 8 passed on 3.9 and 3.11;
+  - portfolio model: 9 passed on 3.9;
+  - kalshi-itf: 24 passed on 3.11.
+The kalshi-itf work was done by a delegated agent. I re-ran its suite and re-checked by grep that it has no
+order, authentication or portfolio code; the only POSTs go to ntfy and Telegram.
+
+PARTIAL items from Audit 1
+A-05/B-01 FIXED  Stage A gives no verdict until at least lookback_days - 2 (12) scans exist before the 7-day
+                 window. Until then it reports "collecting history"; the first verdict comes on about day 19-21.
+                 Test: test_stage_a_waits_for_full_look_back, which uses the auditor's 1.55/1.62 wobble data.
+                 It shows no verdict on days 8-18 and KILL from day 19 on.
+A-06      FIXED  zlib.error was added to DOWNLOAD_ERRORS and to the parametrised retry test.
+A-13      FIXED  The example config no longer suggests environment variables. test-notify warns for each setting
+                 that came from the environment.
+A-15      FIXED  Added tests:
+                 - new vs still open in the end-to-end CLI test;
+                 - thin look-back (B-01);
+                 - zlib errors;
+                 - non-canonical dates on 3.11 (B-06);
+                 - trade-log validation;
+                 - one missed day;
+                 - the watch band;
+                 - stale download folders.
+A-19      FIXED  Stage A watches a fixed band (CK price $1-$100, quantity 1 or more, any ask quantity) whatever
+                 the trading rules say. Test: test_watch_band_ignores_price_and_quantity_rules.
+A-25      FIXED  The last-30-day after-tax figure in status and on the dashboard is the change in the
+                 year-to-date set-aside, including across 1 January. The auditor's repro now gives $387.50 in
+                 every view. The target is judged after tax: on the trailing 30 days for the first 89 days of
+                 history, then on the 90-day monthly average, so a month funded by an earlier month's costs
+                 doesn't count as met.
+
+NEW findings
+B-01 FIXED     See A-05 above.
+B-02 FIXED     buy_ship_per_card now defaults to 1.35, one card per seller package. The RT1 attribution was
+               removed. The real snapshot gives 12 qualifying printings and a $94.73 basket with an expected
+               net of $25.07. The README also gives the two-per-package figures, clearly labelled. The
+               deliverables were updated: 05, 07, 08, 09, 10, 11.
+B-03 FIXED     kalshi-itf strips full order-book ladders older than keep_book_snapshots_days (30). It keeps
+               the top-of-book columns, and any ladder a paper trade filled against. It uses incremental
+               vacuum at most weekly. The expected size and a one-off VACUUM recipe are in the README.
+B-04 FIXED     baseline_done is set only after a discover step that stored at least one market.
+B-05 FIXED     trade-add and trade-sold refuse NaN, infinite and negative values and qty below 1, with exit 2.
+B-06 FIXED     The ledger accepts only YYYY-MM-DD, for entries, --date and stream start dates, on every
+               Python version.
+B-07 FIXED     6 of 7 window scans are enough. launchd runs a second time at 15:17 with --skip-if-done.
+B-08 FIXED     kalshi-itf pins the urllib3 logger at WARNING and redacts the ntfy topic as well as the token.
+B-09 FIXED     All three installers test the physical path (pwd -P), case-insensitively.
+B-10 FIXED     A new tail_risk field books a rare loss only when the stream works. The lodger now loses up to
+               $300 if no lodger is found. Once one is found, it has a 5% chance of a removal loss of up to
+               $6,000. That 5% is a coordinator ESTIMATE and is labelled as one in 06 and in the input file.
+               The headline odds hardly changed: lodger alone 0.73, plasma + lodger 0.81, plasma + research +
+               lodger 0.86 after tax at 12 months.
+B-11 FIXED     The model rejects an unknown risk_group, out-of-order or short triangles, a bad tail_risk,
+               duplicate IDs and bad group probabilities. Tests were added.
+B-12 FIXED     Config errors give one line and a fixed exit code: scanner 6, ledger 6, kalshi-itf 78. kalshi-itf
+               rejects unknown keys. KeepAlive is kept, with a 60 s throttle, so the monitor recovers on its own
+               once the file is fixed. The reason is documented.
+B-13 FIXED     Ledger backups keep the last copy of each of the newest 30 days, plus the 5 most recent.
+B-14 FIXED     fetch_all deletes download_* folders older than 6 hours before starting.
+B-15 FIXED     A hyphen inside a word is no longer read as a minus. k and m count only directly after the
+               digits. The rejected list and overrides.json are written atomically. Rebuilt DB contents are
+               identical.
+
+Other observation: the scanner README's 73/85 figures are now labelled as coming from the earlier, lower cost
+assumptions.

@@ -26,6 +26,7 @@ Nothing recommended in this mission needs an AI subscription to operate.
 | Dashboard didn't update | Mac was asleep or the job was unloaded | Run `python3 -m ledger report` by hand; check `launchctl list` |
 | `python3` not found | Command-line tools missing | `xcode-select --install` |
 | kalshi-itf stopped | Python 3.11+ missing or upgraded | Re-run `bash deploy/install_mac.sh` in `kalshi-itf` |
+| A log or the terminal says `[error] config file ...` (exit 6 for the ledger and scanner, 78 for kalshi-itf) | A typo in a config file | Fix the named setting; the next run picks it up |
 
 ## Things that will change, and what to watch
 

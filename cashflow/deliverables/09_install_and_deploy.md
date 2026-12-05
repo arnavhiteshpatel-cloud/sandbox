@@ -83,6 +83,8 @@ cd newrev && git checkout claude/quirky-lovelace-6e696k && cd kalshi-itf && bash
 - It needs Python 3.11+, because the macOS system Python 3.9 can't read its `config.toml`. The installer finds a suitable Python and makes its own virtual environment.
 - It only reads Kalshi's public market data and records paper trades. It has no order code, never logs in and needs no exchange key.
 - **Do not enable live trading.** The research verdict stands: no out-of-sample edge.
+- Alerts are optional. Put the ntfy topic in `config.toml`, and a Telegram token, if you use one, in `~/.config/itfmon/telegram_token` (chmod 600). The background job can't see shell environment variables, and `test-notify` warns if you rely on them.
+- Disk use: full order books older than 30 days are trimmed automatically. Expect about 1–3 GB after the first month (see its README).
 - Check it:
 
 ```bash
