@@ -543,5 +543,265 @@
   "payback_months": "<1 month on cash CAC; ~2-3 months if founder time is charged at $25/h (E)",
   "grade": "E",
   "notes": "Monthly owner profit vs accounts (W-2 model, $700 average, ~$255 contribution after admin): $1k/month ~ 5-6 accounts; $5k ~ 38-40 (one salaried ops lead); $10k ~ 60-65; $25k ~ 140 (more than the realistic C-U small-account share); $50k ~ 270 (multi-city). Working capital: the client pays monthly in advance or net-30 while cleaners are paid bi-weekly, so float is ~0.5-1 month of payroll (~$300-400 per account)."
- }
+ },
+ "answers_28": {
+  "q01": "Recurring evening cleaning of small commercial premises (offices, dental/vet/eye/chiro clinics, churches, small retail) for a fixed monthly fee, plus one-off deep cleans and storefront glass/pressure-wash add-ons.",
+  "q02": "Practice owners, office managers, church administrators and small landlords/property managers; occasionally federal agencies (directly or via out-of-state primes).",
+  "q03": "Patient- and client-facing cleanliness, staff time and hassle, and the reliability of a vendor with backup staff and proof of service. Solo cleaners no-show, and in-house staff are costly.",
+  "q04": "It turns an unreliable, unmanaged chore into an accountable, insured, inspected service with one contact.",
+  "q05": "Monthly invoice under a 30-day-cancellable agreement; visits 1-5x per week. Deep cleans are quarterly or annual.",
+  "q06": "RamClean (W-2, Champaign office), Coverall of Illinois (franchise, claims Champaign), ServiceMaster Facility Services CU, Precision Maintenance, Illini Janitorial, McGuire Janitorial, Upkeep Maintenance, ESS Clean, Simply Spotless, Magical Cleaning; 372 nonemployer cleaners; out-of-state federal primes. Jan-Pro, Jani-King and Vanguard showed no Central Illinois region on their sites.",
+  "q07": "Face-to-face and phone prospecting of office managers, bids/RFQs (federal awards show 2-14 offers per small site), property-manager relationships, franchisor-supplied accounts (Coverall), and long-tenure referrals. No local review or complaint data could be retrieved.",
+  "q08": "Local A-grade: $650/month (USDA county office, 2015-16), $988/month (Army recruiting station Urbana, 2025-26, 14 bids), ~$1,209/month (same site 2021-25), $2,750/month (FAA tower 2016), ~$3,300/month (USGS Urbana 2020-25). Marketplace C-grade: Champaign $25-$90/h, office clean ~$200/visit; national $161-$402 per clean.",
+  "q09": "Gross ~40% with W-2 staff at $38-42 billed per labour-hour (E); 25-27% subcontracted (E); ABM 12.3% (A). Net/SDE: about 0-15% while sub-scale (salaried ops lead from ~15 accounts). Mature small firms run ~12-20% (model calibration; listings D).",
+  "q10": "1-6 weeks (walkthrough, proposal, owner sign-off, start). Federal RFQs take 30-90 days.",
+  "q11": "No state janitorial licence found and no general Champaign business licence (A). Possibly a Champaign commercial-solicitor licence ($225/yr + $1,000 bond, A). IDES employer registration and UI tax (3.45% on $14,250), workers' comp, $15 minimum wage, PLAWA paid leave, and OSHA BBP for clinical accounts are required. GL + bond are contractual. All are obtainable at 19.",
+  "q12": "Moderate. Age and no references are the main hurdle with clinic owners. Offset with a COI, written scope checklist, photo-log reporting, a free first deep clean or 30-day cancel, and doing account #1 himself to get a reference.",
+  "q13": "About $700-1,000 to start (insurance first month, supplies kit, printing, possible solicitor licence). Fits the $1,000 budget.",
+  "q14": "Organic to ~60 accounts: ~$50-80k cumulative (payroll float, ops lead ahead of revenue, equipment); base model trough ~-$80k by year 7 with a rep and leads. Acquisitions: $100k-$1M at ~1.5-3x SDE (D).",
+  "q15": "Whether owner-run C-U clinics/offices will sign recurring agreements at >=$35-40/labour-hour with a 19-year-old operator. Whether he can staff W-2 cleaners at $16-17.50/h within weeks. Actual labour hours vs quote. Early churn/complaints.",
+  "q16": "0 signed accounts after ~250 decision-maker contacts and >=10 walkthroughs; prices accepted only at <$30/labour-hour (gross margin <25%); cannot hire/keep a cleaner; >1 account lost per 3 won to quality in the first 6 months.",
+  "q17": "Year 1: ~15 h/week in term (6-9 selling, 3-4 supervising/inspecting, 2 admin/hiring), plus cleaning account #1 himself (~4-5 h/week) until a hire. Rises with call-out cover during exams, which is the main schedule risk.",
+  "q18": "Yes. Cleaning, inspections and eventually sales can all be done by employees; the founder's irreplaceable early role is selling and quality control.",
+  "q19": "Yes, monthly recurring, but cancellable on 30 days' notice (ABM too: 30-90 days).",
+  "q20": "Very little: no licence barrier, low capital. Mild switching costs (keys/alarm codes, trained crew, trust), density, a documented QA system and owner relationships.",
+  "q21": "Cleaner no-shows/turnover (BLS ~321,800 openings/yr nationally); theft/damage claims; key/alarm mistakes; chemical/BBP injuries; exam-week coverage; payroll float; misclassification if using individual 'subs'.",
+  "q22": "Founder selling time while a premed student; then labour reliability and a trustworthy ops lead.",
+  "q23": "Payroll float and an ops lead ahead of revenue (accelerate only after retention is proven); acquisitions of retiring owner-operators' books (most predictable use); not hired sellers before a proven close rate.",
+  "q24": "Moderately defensive. ABM revenue fell only 3.9% FY2008->FY2009 and ~14% peak-to-trough in the 2020 COVID quarters (A). Small offices cut frequency (5x to 3x) and re-bid on price; clinics are stickier than general offices.",
+  "q25": "Undercut by solo cleaners; quality failures during exams; a theft accusation; growth outrunning supervision; subcontractor or employee poaching clients; misclassification claim; founder abandons it for medical school.",
+  "q26": "Sale of the book of accounts to a local competitor (RamClean, ServiceMaster, Precision) or an individual buyer at ~1-3x SDE (asking-price evidence D); tuck-in to a regional roll-up if it reaches $1M+ revenue.",
+  "q27": "B2B selling to owners, estimating/pricing, hiring and managing hourly staff, payroll/compliance (IDES, WC, PLAWA, OSHA), QA systems, cash-flow management, and small-business acquisition diligence.",
+  "q28": "Modestly. Realistically $20-150k/yr of owner cash by years 3-6 if run seriously, plus a track record that can support an SBA-financed acquisition. It will not fund a large venture on its own; its value is proof of operating competence for the uncle."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Illinois minimum wage",
+   "team_value": "$15/h (A)",
+   "verified_value": "$15.00/h for 18+; OT after 40 h",
+   "changed": false,
+   "source_id": "F09-S006",
+   "grade": "A"
+  },
+  {
+   "claim": "Insurance costs",
+   "team_value": "GL $705/yr, bond ~$108/yr, WC ~$1,368/yr (C)",
+   "verified_value": "GL $59/month ($705/yr), bond $9/month, WC $114/month ($1,364/yr); Insureon page updated 2026-10-12. WC scales with payroll.",
+   "changed": false,
+   "source_id": "F09-S012",
+   "grade": "C"
+  },
+  {
+   "claim": "Local account price",
+   "team_value": "$450-$1,200/month modelled (E)",
+   "verified_value": "Local federal small sites $650-$1,209/month (A); Champaign marketplace $25-$90/h, office clean ~$200/visit (C). Base $700/month.",
+   "changed": true,
+   "source_id": "F09-S016",
+   "grade": "A"
+  },
+  {
+   "claim": "Worker misclassification risk",
+   "team_value": "Only construction Employee Classification Act verified; UI ABC test not fetched",
+   "verified_value": "IDES applies the 3-prong ABC test to all services; 24% interest on unpaid contributions; uninsured-WC felony exposure. The 'subcontract to individual cleaners' phase is high-risk; W-2 from day one.",
+   "changed": true,
+   "source_id": "F09-S004",
+   "grade": "A"
+  },
+  {
+   "claim": "City licensing",
+   "team_value": "No general Champaign business licence (A)",
+   "verified_value": "Confirmed, BUT the commercial-solicitor licence definition covers 'building to building' canvassing for future services ($25 + $200/yr + $1,000 bond). Urbana unverified.",
+   "changed": true,
+   "source_id": "F09-S009",
+   "grade": "A"
+  },
+  {
+   "claim": "Franchise competitors present",
+   "team_value": "Jan-Pro, Coverall, Anago, Vanguard",
+   "verified_value": "Only Coverall claims Champaign coverage; Jan-Pro and Jani-King show Chicago-area regions only, Vanguard Chicago/Indianapolis. Key incumbent is RamClean (W-2, inspections, backup crews).",
+   "changed": true,
+   "source_id": "F09-S026",
+   "grade": "C"
+  },
+  {
+   "claim": "Number of local competitors",
+   "team_value": "'dozens of local owner-operators'",
+   "verified_value": "40 employer janitorial establishments (779 employees) in Champaign County 2023 + 372 nonemployer janitorial firms (2022).",
+   "changed": true,
+   "source_id": "F09-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "W-2 gross margin",
+   "team_value": "40-50% (E)",
+   "verified_value": "~40% at $38-42/labour-hour after burden 17% (SUI 3.45% on $14,250, PLAWA 2.5%, FICA, WC est.), travel and supplies; 35% if billed $35/h.",
+   "changed": true,
+   "source_id": "F09-S005",
+   "grade": "E"
+  },
+  {
+   "claim": "Year-3 owner income (base)",
+   "team_value": "$70k (team); blind $45-50k",
+   "verified_value": "~$5-20k/yr SDE in years 1-3 with founder selling 0.3-0.45 FTE as a student (model base); $40-50k only by ~year 5-6.",
+   "changed": true,
+   "source_id": "F09-S001",
+   "grade": "E"
+  },
+  {
+   "claim": "Large-account margin benchmark",
+   "team_value": "ABM 12.3% gross, labour 68%",
+   "verified_value": "Confirmed; contracts cancellable on 30-90 days' notice; 'high rate of client retention'.",
+   "changed": false,
+   "source_id": "F09-S021",
+   "grade": "A"
+  },
+  {
+   "claim": "Exit multiples",
+   "team_value": "1.3-3x SDE (D listings)",
+   "verified_value": "Still asking prices only (BusinessBroker.net); price/revenue on current listings ~0.26-0.83x. No closed-deal data accessible (BizBuySell blocked).",
+   "changed": false,
+   "source_id": "F09-S032",
+   "grade": "D"
+  },
+  {
+   "claim": "Recession behaviour",
+   "team_value": "moderately defensive (E)",
+   "verified_value": "ABM revenue -3.9% FY2008->FY2009; -13.6% Q1->Q3 FY2020 (COVID).",
+   "changed": true,
+   "source_id": "F09-S022",
+   "grade": "A"
+  },
+  {
+   "claim": "Franchisee economics (FDD Item 19)",
+   "team_value": "not covered; Awuah <$1,300/month (2014)",
+   "verified_value": "Item 19s NOT retrieved: MN CARDS/WI DFI 403, CA DFPI 502. Awuah figure re-confirmed (ABA Journal).",
+   "changed": false,
+   "source_id": "F09-S030",
+   "grade": "U"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "General liability $1M/$2M first month (monthly-pay policy), bound only once the first walkthrough is booked",
+    "usd": 100,
+    "why": "Clients ask for a COI before signing; median $59/month (Insureon)."
+   },
+   {
+    "item": "Janitorial bond (monthly or annual)",
+    "usd": 60,
+    "why": "Theft coverage; median $9/month."
+   },
+   {
+    "item": "Champaign commercial-solicitor licence + bond premium (only if the City Clerk says B2B walk-ins need it)",
+    "usd": 300,
+    "why": "Legal compliance for door-to-door canvassing; $25 + $200 + bond premium (E)."
+   },
+   {
+    "item": "Printing: 300 one-page offers + sample checklist + cards",
+    "usd": 80,
+    "why": "Leave-behind for walk-ins."
+   },
+   {
+    "item": "Supplies kit (backpack vacuum, microfiber, disinfectant, caddy) - bought only after first signature",
+    "usd": 250,
+    "why": "He cleans account #1 himself to learn true hours and earn a reference."
+   },
+   {
+    "item": "Assumed-name filing or LLC (only after first signed agreement; fees unverified)",
+    "usd": 150,
+    "why": "Contracting entity and bank account."
+   },
+   {
+    "item": "Mileage/gas",
+    "usd": 60,
+    "why": "Walk-ins and walkthroughs."
+   }
+  ],
+  "day1": [
+   "Read the Champaign commercial-solicitor ordinance and email the City Clerk to ask whether B2B walk-ins into commercial offices require it (reading/asking only). Until answered, use phone calls and appointment-only visits.",
+   "Build the estimator sheet: sq ft / production rate, restrooms, frequency, $38-42/labour-hour.",
+   "Load prospects.csv (37 verified C-U organisations) into a Google Sheet CRM; add 60 more from the same YP categories.",
+   "Write the 1-page offer and room-by-room checklist; get insurance quotes (no purchase until a walkthrough is booked)."
+  ],
+  "week1": [
+   "60 touches: 40 calls to main lines + 20 appointment requests; target 15 decision-maker conversations and 2 walkthroughs booked.",
+   "Post (later, when allowed by rules of this project) a part-time evening cleaner job to know whether W-2 staff at $16-17.50/h are available. Until then, list 3 UIUC students willing to work.",
+   "Approach 2-3 genuine multi-client local cleaning firms as overflow partners (read-only research now; contact only in the live test)."
+  ],
+  "month1": [
+   "~240 touches, ~60 conversations, 6-8 walkthroughs, 2 signed service agreements with price and start date.",
+   "First account cleaned by the founder: log actual hours per visit versus estimate.",
+   "Hire the first W-2 cleaner via payroll provider; WC bound; IDES registration filed."
+  ],
+  "day90": [
+   "Target: >=3 signed recurring agreements, >=2 paid invoices, MRR >=$1,500, accepted price >=$35/labour-hour, actual hours within 20% of quote, 0 accounts lost.",
+   "Collect 2 written references; ask each client for one referral.",
+   "Decide continue/pivot/kill using the numeric thresholds below."
+  ],
+  "continue_if": ">=3 signed recurring agreements AND MRR >=$1,500 AND >=2 invoices paid on time AND realised gross margin >=35% with W-2 labour AND walkthrough-to-close >=25% AND <=1 quality complaint per account-month.",
+  "pivot_if": "1-2 agreements or MRR $500-$1,499, OR clients accept only <$35/labour-hour (gross margin 25-35%). Pivot to: (a) storefront glass/pressure-wash route (T06-003) for faster same-day closes; (b) property-manager common-area and move-out cleaning; (c) local subcontractor for out-of-state federal primes.",
+  "kill_if": "0 signed agreements after >=250 decision-maker contacts and >=10 walkthroughs by day 90, OR accepted prices imply gross margin <25% with W-2 labour, OR no W-2 cleaner can be hired at <=$18/h within 3 weeks of a signature, OR the founder cannot reliably cover call-outs without missing coursework.",
+  "why_this_tests_real_demand": "Success is measured by signed agreements with a price, paid invoices and repeat monthly billing from unrelated businesses, plus measured labour hours that show the margin is real. Nothing is spent on a website, logo or LLC until a customer has signed."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12 months of operation with >=20 active accounts and >=$14k MRR. All W-2 staffed, gross margin >=38%, monthly logo churn <=2.5% measured over >=6 months, AR <35 days, CAC payback <2 months, a written QA system, and the founder no longer cleaning. Show monthly P&L and payroll records.",
+  "accelerate_vs_subsidise": "Capital accelerates only (1) payroll float and equipment for already-signed accounts, (2) an ops lead hired slightly ahead of the 15-account trigger once churn and close rate are measured, and (3) acquisitions of retiring owner-operators' books at <=2.5x SDE with seller notes and retention earn-outs. It subsidises if spent on hired sellers, advertising or office space before a proven close rate, or on bidding federal RFQs below cost. $5M+ is not useful at any foreseeable stage."
+ },
+ "recession_behaviour": "Defensive in revenue, weaker in price. ABM's revenue fell only 3.9% from FY2008 to FY2009 and ~14% from Q1 to Q3 of FY2020 (A). Small accounts are more fragile: office closures, frequency cuts from 5x to 3x a week, re-bids on price, and a solo cleaner offering $20/h. Medical/dental/vet accounts are the stickiest. Labour becomes easier to hire in recessions, which partly offsets price pressure.",
+ "failure_modes": [
+  "Founder's premed workload (MCAT, exams) breaks call-out coverage and quality, and accounts churn.",
+  "Using individual 'subcontractors' who fail the IL ABC test leads to back UI contributions, 24% interest, WC exposure, and personal liability.",
+  "Undercut by nonemployer cleaners; price war compresses margin below 25%.",
+  "Theft or damage accusation at a clinic; key/alarm mistakes; reputation loss in a small town.",
+  "Growth outruns supervision; hires a weak ops lead; quality falls.",
+  "Cleaner turnover (industry ~321,800 openings/yr nationally) and no-shows.",
+  "Payroll float squeezes cash when several accounts start at once.",
+  "Accounts below the solicitor-licence radar are fine, but canvassing without a needed licence draws a citation (low-probability, A-grade rule)."
+ ],
+ "exit": {
+  "path": "Owner-operated book sold to a local competitor or individual buyer once it has 30+ accounts and an ops lead; or used as the platform for tuck-in acquisitions and later sold to a regional facility-services consolidator (multiples for that path unverified).",
+  "comps": [
+   {
+    "deal_or_benchmark": "Sioux Falls commercial cleaning listing: ask $199,000, revenue $344,000",
+    "multiple": "0.58x revenue (asking); team reported cash flow $148,600 -> 1.34x SDE",
+    "source_id": "F09-S032",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Seattle commercial cleaning (grease filters) listing: ask $545,000, revenue $671,704",
+    "multiple": "0.81x revenue (asking); ~2.95x reported cash flow per team",
+    "source_id": "F09-S032",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Scottsdale residential+commercial cleaning listing: ask $299,900, revenue $1,145,090",
+    "multiple": "0.26x revenue (asking)",
+    "source_id": "F09-S032",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "Cincinnati carpet/floor cleaning listing: ask $199,000, revenue $239,791",
+    "multiple": "0.83x revenue (asking)",
+    "source_id": "F09-S032",
+    "grade": "D"
+   },
+   {
+    "deal_or_benchmark": "ABM Industries (public consolidator) - large-account benchmark",
+    "multiple": "12.3% gross margin; EV multiple not retrieved (U)",
+    "source_id": "F09-S021",
+    "grade": "A"
+   }
+  ]
+ },
+ "realistic_ceiling": "As a C-U owner-operated firm: ~60-150 accounts, $0.5-1.2M revenue, $50-180k SDE (base model year 8-10: $1.2-1.6M revenue, $100-190k SDE with 2 reps and 3 ops leads across more than one city). Upside (optimistic, founder full-time): $5-7M revenue and $1-1.9M SDE by year 7-10 across Central Illinois. That needs acquisitions and much better churn than verified data supports. $3M EBITDA is not credible from this start.",
+ "pathway_c": "Use the janitorial firm as (1) proof of operating competence (hiring, payroll compliance, QA, B2B sales) and (2) a platform to buy retiring local owner-operators' books with seller financing. That leads to a Central Illinois facility-services roll-up (janitorial + window + floor care + day porter), where capital from the uncle would accelerate predictable acquisition returns. Alternatively, the cash and skills fund a different, higher-ceiling venture. The janitorial business itself is not the $60M vehicle.",
+ "wrong_if": [
+  "Small owner-run clinics in C-U already have satisfied vendors and churn is <1%/yr, so walkthrough-to-close is <10% (the 'unreliable incumbent' thesis fails).",
+  "Local W-2 cleaners cannot be hired below ~$18-20/h, which pushes gross margin under 30% at market prices.",
+  "Coverall/RamClean undercut on price for small accounts, or offer the same proof-of-service for less.",
+  "The founder goes all-in on the business (drops premed): the base case is then too pessimistic and the optimistic scenario becomes plausible.",
+  "Federal and franchise data turn out to be poor proxies, and private small-office prices in C-U are materially lower than $650-$1,000/month.",
+  "The City of Champaign/Urbana regulates B2B canvassing more strictly than assumed."
+ ]
 }
