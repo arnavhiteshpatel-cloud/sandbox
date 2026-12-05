@@ -53,7 +53,7 @@ if [ "$ARCH" != "arm64" ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" != "
   echo "Note: this is an Intel Mac. Ananta works, but the AI model runs on the processor only, so replies are slow."
 fi
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
-if [ "${FREE_GB:-99}" -lt 12 ]; then
+if [ "${FREE_GB:-99}" -lt 12 ] && [ ! -d "$APP_DIR/.venv" ]; then     # first install (an update needs less)
   fail "only ${FREE_GB} GB of disk space is free. Ananta needs at least about 15 GB on an 8 GB Mac and about 27 GB on a 24–36 GB Mac (program, library, speech and language models). Free up space, then run this installer again."
 fi
 

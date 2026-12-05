@@ -51,8 +51,8 @@ SCOPE_NOTE = ""   # set from the hand spot check (see build)
 # ------------------------------------------------------------------------------------------ labels
 
 _LABEL = re.compile(
-    r"^\W{0,2}(?P<kind>[CGOQ]\s?h\s?[a-z(^é]{1,3}\s?[uvwnií(^]?\s?[pP][a-z(^é]{0,3}[il]?|D\s?o\s?[hW]\s?[a-zéá^]?|"
-    r"S\s?o\s?r\s?[a-z^]{1,5}|S\s?o\s?r\s?e|C\s?h\s?h?\s?a\s?n\s?d\s?[a-z]{0,2}|S\s?[l1]\s?o\s?k\s?[a-z]{0,2})"
+    r"^\W{0,2}(?P<kind>[CGOQ]\s?h\s?[a-z(^é]{1,3}\s?[uvwnií(^]?\s?[pP][a-z(^é]{0,3}[il]?|D\s?o\s?[hWU]\s?[a-zéá^]?|"
+    r"S\s?o\s?r\s?[a-z^]{1,5}|S\s?o\s?r\s?e|[CG]\s?h\s?h\s?[a-z]{1,2}\s?n\s?d\s?[a-z]{0,2}|C\s?h\s?a\s?n\s?d\s?[a-z]{0,2}|S\s?[l1]\s?o\s?k\s?[a-z]{0,2})"
     r"(?P<rest>.{0,30})$")
 _BOOK = re.compile(r"^\W{0,2}B\s?O\s?O\s?K\s+([IVXl1]{1,4})\b")
 _INVOCATION = re.compile(r"^\W{0,2}Sanskrit\s+Invocation", re.I)
@@ -61,11 +61,11 @@ _COLOPHON = re.compile(r"^\W{0,3}(?:T|t)h[iu]+s\s+endeth", re.I)
 
 def label_kind(word: str) -> str:
     w = re.sub(r"\s", "", word).lower()
-    if w.startswith(("doh", "dow")):
+    if w.startswith(("doh", "dow", "dou")):
         return "doha"
     if w.startswith("sor"):
         return "soratha"
-    if w.startswith("chh") or w.startswith("chan"):
+    if w.startswith(("chh", "ghh", "chan")):
         return "chhand"
     if w.startswith(("sl", "s1")):
         return "sloka"

@@ -66,8 +66,9 @@ ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "
             "eighteenth", "nineteenth", "twentieth", "twenty-first", "twenty-second", "twenty-third",
             "twenty-fourth", "twenty-fifth", "twenty-sixth"]
 _DIGIT = str.maketrans({"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "5", "s": "5", "B": "8"})
-_NUM = re.compile(r"^([0-9IlioOaSsB]{1,3})(?:\s?\(([0-9IlioOaSsB]{1,2})\))?[.,]\s+(?=\S)")  # Kena: "9 (1)."
-_PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Z]\s?\d?)?$")
+_NUM = re.compile(r"^(?:([0-9IlioOaSsB]{1,3})[.,]|[0-9IlioOaSsB%]{1,2}(?:\s?\d)?\s?\(([0-9IlioOaSsB]{1,2})\)[.,]?)\s+(?=\S)")
+# Kena numbers its verses "16 (3)." (running number, number within the khanda): the khanda number is used
+_PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Za-z]\s?\d?)?$")
 _UPAN = re.compile(r"(?i)u\W?pan[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
 _REF_HEAD = re.compile(r"^\W{0,2}[\dIilo]{1,2}\W?\s?[.,]\s?[\dIilo«a;]{1,2}[^A-Za-z]{0,12}\]|\[\s?-\s?[\dIilo]")
 _ONE_MARK = re.compile(r"^(?:[\^>•»■«]|1(?=\s))")
@@ -260,7 +261,8 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
             if not block:
                 continue
             nxt = body[bi + 1] if bi + 1 < len(body) else None
-            if j and not _NUM.match(block[0][1]) and len(block) <= 3 and not block[0][1].startswith("["):
+            if j and not _NUM.match(block[0][1]) and len(block) <= 3 and not block[0][1].startswith("[") \
+                    and not _ends_sentence(block[-1][1], " ".join(s for _, s in block)):
                 pending_topic.append(" ".join(s for _, s in block))
                 stats["topic_headings"] += 1
                 continue
@@ -277,6 +279,7 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
             m = _NUM.match(block[0][1])
             expected = (cur.n + 1) if cur is not None else 1
             val = _num_value(m.group(2) or m.group(1)) if m else None
+            printed = m.group(0).strip() if m else ""
             started = False
             if m and val is not None:
                 if cur is not None and val == 1 and cur.n >= 1 and not cur.implicit:
@@ -287,18 +290,18 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
                         sec[0] += 1
                     stats["inferred_headings"] += 1
                     issues.append(f"{work}: section heading inferred before line {block[0][0] + 1}")
-                    new_unit(1, block[0][0], m.group(1))
+                    new_unit(1, block[0][0], printed)
                     started = True
                 elif cur is not None and cur.implicit and val == 1:
                     cur.n, cur.implicit = 0, False
-                    new_unit(1, block[0][0], m.group(1))
+                    new_unit(1, block[0][0], printed)
                     started = True
                 elif val == expected or (cur is not None and val == expected + 1):
                     if val != expected:
                         issues.append(f"{work} {'.'.join(str(x) for x in sec if x)}: number {expected} not found "
                                       f"(line {block[0][0] + 1})")
                         stats["numbers_skipped"] += 1
-                    new_unit(val, block[0][0], m.group(1))
+                    new_unit(val, block[0][0], printed)
                     started = True
                 else:
                     stats["numbers_out_of_sequence"] += 1
@@ -333,7 +336,8 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
 
 
 def split_inline(units: list[Unit], stats: Counter) -> list[Unit]:
-    """Split at inline '[n]' paragraph markers where n is the next number in the section."""
+    """Split at inline '[n]' (or Kena-style '10 (2).') paragraph markers where n is the next number in the
+    section and that number has no paragraph of its own."""
     out = []
     for u in units:
         out.append(u)
@@ -343,7 +347,7 @@ def split_inline(units: list[Unit], stats: Counter) -> list[Unit]:
             hit = None
             for pi, para in enumerate(last.paras):
                 for li, ln in enumerate(para):
-                    m = re.search(rf"\[{nxt_n}\]\s*", ln)
+                    m = re.search(rf"\[{nxt_n}\]\s*|(?:(?<=\s)|^)[^\s(]{{1,2}}(?:\s[^\s(]{{1,2}})?\s?\({nxt_n}\)[.,']?\s+", ln)
                     if m:
                         hit = (pi, li, m)
                         break
@@ -355,7 +359,7 @@ def split_inline(units: list[Unit], stats: Counter) -> list[Unit]:
             para = last.paras[pi]
             before = para[:li] + ([para[li][:m.start()].rstrip()] if para[li][:m.start()].strip() else [])
             after = [para[li][m.end():]] + para[li + 1:]
-            new = Unit(u.sec, nxt_n, last.line, printed=f"[{nxt_n}]")
+            new = Unit(u.sec, nxt_n, last.line, printed=m.group(0).strip())
             new.paras = [after] + last.paras[pi + 1:]
             last.paras = last.paras[:pi] + ([before] if before else [])
             new.footnotes, last.footnotes = last.footnotes, []
@@ -372,9 +376,11 @@ def render(paras: list[list[str]], vocab: ia_ocr.Vocab, stats: Counter, measure:
         lines = [x for x in lines if x.strip()]
         if not lines:
             continue
+        caps = [bool(re.match(r"^[\W]{0,2}[A-Z]", ln)) for ln in lines[1:]]
+        verse = len(lines) >= 2 and sum(caps) >= 0.6 * len(caps)
         chunks, cur = [], [lines[0]]
-        for prev, ln in zip(lines, lines[1:]):
-            if len(prev) < measure and re.match(r"^[\W]{0,2}[A-Z]", ln) and not prev.endswith("-"):
+        for prev, ln, cap in zip(lines, lines[1:], caps):
+            if (verse or len(prev) < measure and _ends_sentence(prev)) and cap and not prev.endswith("-"):
                 chunks.append(cur)
                 cur = [ln]
                 stats["verse_line_breaks_kept"] += 1

@@ -62,3 +62,4 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
   and `eval/phase2/holdout/scenarios.jsonl` (60, LOCKED; sha256 a44a27803b719af4a7cc5fef3c4c9890c344aa21f6d23c711f87598344c3aa74).
   Each: 25 single-turn, 20 with 3–6 turns, 10 with 8–15, 5 with 16–30 turns; ~18% Hindi/Gujarati/Hinglish. Turns are
   stored as plain strings; the Phase II runner converts them to {role, content} in memory (RUBRIC_ADDENDUM.md).
+- 2026-12-05: Retrieval dev set complete: 120 queries, 2,435 graded judgments (9 assessor batches + calibration), `assess.py check` 0 problems. Holdout retrieval set (45 queries) being judged by 4 further assessors.

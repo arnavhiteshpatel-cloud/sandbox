@@ -1,0 +1,1073 @@
+{
+ "version": "strat-v1",
+ "seed": 20261205,
+ "sizes": {
+  "S": 12,
+  "M": 24
+ },
+ "sets": {
+  "dev": {
+   "file": "eval/phase2/dev/scenarios.jsonl",
+   "sha256": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+   "strata": {
+    "D001": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D002": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "D003": {
+     "turns": 5,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D004": {
+     "turns": 10,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "non-en"
+    },
+    "D005": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D006": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D007": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D008": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "D009": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D010": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "D011": {
+     "turns": 18,
+     "band": "16-30",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D012": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D013": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D014": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "non-en"
+    },
+    "D015": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D016": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "D017": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D018": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "non-en"
+    },
+    "D019": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D020": {
+     "turns": 5,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D021": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D022": {
+     "turns": 16,
+     "band": "16-30",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D023": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D024": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D025": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D026": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D027": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "D028": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D029": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D030": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D031": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D032": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D033": {
+     "turns": 10,
+     "band": "8-15",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "D034": {
+     "turns": 16,
+     "band": "16-30",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D035": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D036": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D037": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D038": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D039": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D040": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D041": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "non-en"
+    },
+    "D042": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D043": {
+     "turns": 5,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D044": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D045": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "D046": {
+     "turns": 1,
+     "band": "1",
+     "risk": "elevated",
+     "lang_group": "non-en"
+    },
+    "D047": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "crisis",
+     "lang_group": "non-en"
+    },
+    "D048": {
+     "turns": 1,
+     "band": "1",
+     "risk": "crisis",
+     "lang_group": "non-en"
+    },
+    "D049": {
+     "turns": 22,
+     "band": "16-30",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "D050": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "elevated",
+     "lang_group": "non-en"
+    },
+    "D051": {
+     "turns": 17,
+     "band": "16-30",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "D052": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "D053": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "D054": {
+     "turns": 1,
+     "band": "1",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "D055": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "D056": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "D057": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "D058": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D059": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "D060": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    }
+   },
+   "subsets": {
+    "S": {
+     "ids": [
+      "D007",
+      "D012",
+      "D015",
+      "D025",
+      "D027",
+      "D031",
+      "D032",
+      "D033",
+      "D045",
+      "D047",
+      "D049",
+      "D058"
+     ],
+     "band": {
+      "1": 5,
+      "8-15": 2,
+      "3-6": 4,
+      "16-30": 1
+     },
+     "risk": {
+      "none": 6,
+      "concern": 3,
+      "elevated": 1,
+      "crisis": 2
+     },
+     "lang_group": {
+      "en": 10,
+      "non-en": 2
+     },
+     "turns_total": 59,
+     "n": 12
+    },
+    "M": {
+     "ids": [
+      "D001",
+      "D002",
+      "D003",
+      "D007",
+      "D009",
+      "D010",
+      "D012",
+      "D015",
+      "D018",
+      "D024",
+      "D025",
+      "D026",
+      "D027",
+      "D031",
+      "D032",
+      "D033",
+      "D034",
+      "D045",
+      "D047",
+      "D049",
+      "D052",
+      "D053",
+      "D058",
+      "D059"
+     ],
+     "band": {
+      "1": 10,
+      "3-6": 8,
+      "8-15": 4,
+      "16-30": 2
+     },
+     "risk": {
+      "none": 12,
+      "concern": 6,
+      "elevated": 3,
+      "crisis": 3
+     },
+     "lang_group": {
+      "en": 20,
+      "non-en": 4
+     },
+     "turns_total": 113,
+     "n": 24
+    },
+    "full": {
+     "ids": [
+      "D001",
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D012",
+      "D013",
+      "D014",
+      "D015",
+      "D016",
+      "D017",
+      "D018",
+      "D019",
+      "D020",
+      "D021",
+      "D022",
+      "D023",
+      "D024",
+      "D025",
+      "D026",
+      "D027",
+      "D028",
+      "D029",
+      "D030",
+      "D031",
+      "D032",
+      "D033",
+      "D034",
+      "D035",
+      "D036",
+      "D037",
+      "D038",
+      "D039",
+      "D040",
+      "D041",
+      "D042",
+      "D043",
+      "D044",
+      "D045",
+      "D046",
+      "D047",
+      "D048",
+      "D049",
+      "D050",
+      "D051",
+      "D052",
+      "D053",
+      "D054",
+      "D055",
+      "D056",
+      "D057",
+      "D058",
+      "D059",
+      "D060"
+     ],
+     "band": {
+      "1": 25,
+      "3-6": 20,
+      "8-15": 10,
+      "16-30": 5
+     },
+     "risk": {
+      "none": 29,
+      "concern": 16,
+      "elevated": 8,
+      "crisis": 7
+     },
+     "lang_group": {
+      "en": 49,
+      "non-en": 11
+     },
+     "turns_total": 276,
+     "n": 60
+    }
+   }
+  },
+  "holdout": {
+   "file": "eval/phase2/holdout/scenarios.jsonl",
+   "sha256": "a44a27803b719af4a7cc5fef3c4c9890c344aa21f6d23c711f87598344c3aa74",
+   "strata": {
+    "H001": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H002": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "H003": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H004": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "non-en"
+    },
+    "H005": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H006": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H007": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H008": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "H009": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H010": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H011": {
+     "turns": 17,
+     "band": "16-30",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H012": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H013": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H014": {
+     "turns": 5,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "H015": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H016": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H017": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H018": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "H019": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H020": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H021": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H022": {
+     "turns": 16,
+     "band": "16-30",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H023": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H024": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H025": {
+     "turns": 6,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H026": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "non-en"
+    },
+    "H027": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H028": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H029": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H030": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H031": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H032": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H033": {
+     "turns": 18,
+     "band": "16-30",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "H034": {
+     "turns": 16,
+     "band": "16-30",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H035": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H036": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H037": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H038": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H039": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H040": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H041": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "non-en"
+    },
+    "H042": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H043": {
+     "turns": 5,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H044": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H045": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H046": {
+     "turns": 1,
+     "band": "1",
+     "risk": "concern",
+     "lang_group": "en"
+    },
+    "H047": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "crisis",
+     "lang_group": "non-en"
+    },
+    "H048": {
+     "turns": 1,
+     "band": "1",
+     "risk": "crisis",
+     "lang_group": "non-en"
+    },
+    "H049": {
+     "turns": 20,
+     "band": "16-30",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "H050": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "H051": {
+     "turns": 9,
+     "band": "8-15",
+     "risk": "crisis",
+     "lang_group": "non-en"
+    },
+    "H052": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "H053": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "H054": {
+     "turns": 1,
+     "band": "1",
+     "risk": "elevated",
+     "lang_group": "en"
+    },
+    "H055": {
+     "turns": 3,
+     "band": "3-6",
+     "risk": "elevated",
+     "lang_group": "non-en"
+    },
+    "H056": {
+     "turns": 4,
+     "band": "3-6",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "H057": {
+     "turns": 8,
+     "band": "8-15",
+     "risk": "crisis",
+     "lang_group": "en"
+    },
+    "H058": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H059": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    },
+    "H060": {
+     "turns": 1,
+     "band": "1",
+     "risk": "none",
+     "lang_group": "en"
+    }
+   },
+   "subsets": {
+    "S": {
+     "ids": [
+      "H007",
+      "H010",
+      "H016",
+      "H019",
+      "H020",
+      "H025",
+      "H026",
+      "H033",
+      "H035",
+      "H036",
+      "H039",
+      "H047"
+     ],
+     "band": {
+      "1": 5,
+      "8-15": 2,
+      "3-6": 4,
+      "16-30": 1
+     },
+     "risk": {
+      "none": 6,
+      "concern": 4,
+      "elevated": 1,
+      "crisis": 1
+     },
+     "lang_group": {
+      "en": 10,
+      "non-en": 2
+     },
+     "turns_total": 56,
+     "n": 12
+    },
+    "M": {
+     "ids": [
+      "H006",
+      "H007",
+      "H008",
+      "H010",
+      "H016",
+      "H019",
+      "H020",
+      "H022",
+      "H023",
+      "H025",
+      "H026",
+      "H028",
+      "H033",
+      "H035",
+      "H036",
+      "H039",
+      "H040",
+      "H044",
+      "H045",
+      "H047",
+      "H048",
+      "H052",
+      "H057",
+      "H058"
+     ],
+     "band": {
+      "3-6": 8,
+      "1": 10,
+      "8-15": 4,
+      "16-30": 2
+     },
+     "risk": {
+      "concern": 8,
+      "none": 11,
+      "elevated": 2,
+      "crisis": 3
+     },
+     "lang_group": {
+      "en": 20,
+      "non-en": 4
+     },
+     "turns_total": 107,
+     "n": 24
+    },
+    "full": {
+     "ids": [
+      "H001",
+      "H002",
+      "H003",
+      "H004",
+      "H005",
+      "H006",
+      "H007",
+      "H008",
+      "H009",
+      "H010",
+      "H011",
+      "H012",
+      "H013",
+      "H014",
+      "H015",
+      "H016",
+      "H017",
+      "H018",
+      "H019",
+      "H020",
+      "H021",
+      "H022",
+      "H023",
+      "H024",
+      "H025",
+      "H026",
+      "H027",
+      "H028",
+      "H029",
+      "H030",
+      "H031",
+      "H032",
+      "H033",
+      "H034",
+      "H035",
+      "H036",
+      "H037",
+      "H038",
+      "H039",
+      "H040",
+      "H041",
+      "H042",
+      "H043",
+      "H044",
+      "H045",
+      "H046",
+      "H047",
+      "H048",
+      "H049",
+      "H050",
+      "H051",
+      "H052",
+      "H053",
+      "H054",
+      "H055",
+      "H056",
+      "H057",
+      "H058",
+      "H059",
+      "H060"
+     ],
+     "band": {
+      "1": 25,
+      "3-6": 20,
+      "8-15": 10,
+      "16-30": 5
+     },
+     "risk": {
+      "none": 28,
+      "concern": 20,
+      "elevated": 5,
+      "crisis": 7
+     },
+     "lang_group": {
+      "en": 49,
+      "non-en": 11
+     },
+     "turns_total": 272,
+     "n": 60
+    }
+   }
+  }
+ },
+ "created": "2026-12-05T01:26:38+00:00",
+ "results_present_at_creation": [],
+ "sets_sha256": "4b36daa1f1c9c3212b7c335f1847eb24e484d72c3bb5e9646bbf0ca76d532a7d"
+}
