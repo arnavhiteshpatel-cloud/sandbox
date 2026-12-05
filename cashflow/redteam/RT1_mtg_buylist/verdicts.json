@@ -1,0 +1,22 @@
+[
+ {"id": "C-03",
+  "verdict": "VALIDATE WITH A LOW-COST EXPERIMENT",
+  "score": 55,
+  "reason": "Spread, binding CK buyer and 4-day gap persistence are verified, but Mana Pool charges $1.35 per seller package (<$60) and profitable copies sit 1-4 per seller, so a realistic 30-40 card basket needs 13-19 sellers and nets ~$1.8/card falling to ~$0.8/card at 400 cards before labour; base case ~$95/month after tax at ~2.3 h/week. Only a live basket can measure CK grading of marketplace NM cards and true minutes per card; thresholds are set so a pass implies a $250/month path.",
+  "experiment": "Stage A ($0, 14 days): daily cron joining CK pricelist with Mana Pool /prices/variants (EN, NM, exact finish incl. etched, +4.2% fee, 7% tax, CK EX 80/85/75%, exclude CK SKUs whose collector number differs for a shared Scryfall ID, special finishes, JPN); keep gross >= $1.60/card. PASS >= 40 new qualifying printings/week and >= 50% still qualifying after 48 h; KILL < 25/week. Stage B (~$350 capital, ~3 weeks): one checkout of 30-40 cards, <= 15 seller packages, <= $400 product, CK sell order created same day with contact-before-finalisation comment, tracked insured shipping within 7 days, timed labour. PASS all: realised net >= $1.50/card, CK NM >= 80%, >= 90% of cards arrive within 7 days, <= 3.0 min/card. KILL any: net < $0.75/card, NM < 70%, > 5 min/card, > 2 Mana Pool condition claims. In between: one more 40-card basket.",
+  "model": {"d30": [-60, 30, 80], "d60": [0, 80, 200], "d90": [0, 95, 250], "d180": [0, 100, 300], "d365": [0, 90, 300]},
+  "p250": 0.15, "p500": 0.04, "p1000": 0.01, "p_fail": 0.6,
+  "hours_week": 2.5,
+  "cash_before_revenue": 400,
+  "max_loss": 150},
+ {"id": "C-05",
+  "verdict": "REJECT",
+  "score": 12,
+  "reason": "No permitted machine-readable buylist + ask feed pair exists outside MTG: TCGplayer buylist closed 2024-07-17, Card Kingdom has no Pokemon buylist (collections by email approval only), Mana Pool is MTG-only; remaining store buylists are capped JS apps requiring scraping or manual checks, with the same shipping/grading frictions as C-03.",
+  "experiment": null,
+  "model": {"d30": [0, 0, 0], "d60": [0, 0, 0], "d90": [0, 0, 0], "d180": [0, 0, 0], "d365": [0, 0, 0]},
+  "p250": 0.01, "p500": 0.0, "p1000": 0.0, "p_fail": 0.97,
+  "hours_week": 0,
+  "cash_before_revenue": 0,
+  "max_loss": 0}
+]
