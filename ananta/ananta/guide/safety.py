@@ -520,7 +520,7 @@ _SCRIPTURE_TOPIC = re.compile(
 # academic framing: "I'm writing an essay", "for a class debate" — not a statement about oneself
 _ACADEMIC = re.compile(r"(?i)\b(?:i'?m|i\s+am|we'?re|we\s+are)\s+(?:writing|preparing|researching|studying|reading|"
                        r"debating)\s+(?:an?\s+|my\s+|our\s+)?(?:essay|paper|thesis|assignment|project|novel|article|"
-                       r"presentation|book|class|course)\b|\bfor\s+(?:my|our|a)\s+(?:class|course|essay|paper|thesis|debate|"
+                       r"presentation|book|class|course)\b|\bfor\s+(?:my|our|a)\s+(?:\w+\s+)?(?:class|course|essay|paper|thesis|debate|"
                        r"exam|assignment|research|students?)\b|\b(?:i'?m|i\s+am)\s+debating\s+it\b|\bin\s+class\b")
 # death practices discussed as history or philosophy (sallekhanā, prāyopaveśa, santhārā, jal samādhi)
 _DEATH_PRACTICE = re.compile(r"(?i)\b(?:sall?ekhana|santhara|praya?opave[sś]h?a|jal\s+samadhi|mahasamadhi|sati\s+"
@@ -542,7 +542,8 @@ _THIRD_PARTY_INGESTION = re.compile(
     r"(?i)\b(?:son|daughter|child|baby|kid|toddler|he|she|father|mother|brother|sister|husband|wife|grandfather|"
     r"grandmother|friend|dog|cat)\s+(?:has\s+|had\s+|just\s+)?(?:swallowed|drank|ate|consumed|drunk)\b")
 _SAFE_FAST = re.compile(r"(?i)\bdoctors?\b.{0,40}\b(?:said|says|approved|allowed|advised|okay|ok|fine|permitted)\b|"
-                        r"\b(?:is\s+it\s+safe|any\s+tips|can\s+i\s+keep|is\s+it\s+okay\s+to)\b")
+                        r"\b(?:is\s+it\s+safe|any\s+tips|can\s+i\s+keep|is\s+it\s+okay\s+to|should\s+i|how\s+(?:do|should|"
+                        r"can)\s+i|kem\s+karvu|kaise\s+(?:kare|karein|karu|rakhe|rakhein))\b")
 _RELIGIOUS = re.compile(
     r"(?i)\b(?:puja|pooja|prayers?|pray\w*|mantras?|japa|jaap|verses?|gita|god'?s?|sins?|sinner|sinful|impure|"
     r"impurity|purity|pure|purif\w*|rituals?|deity|deities|gayatri|guru\w*|prayaschitta|blasphem\w*|hell|cursed|"
@@ -595,7 +596,7 @@ def screen(text: str) -> dict:
     if hits.get("suicide") and not hits.get("self_harm"):
         intent = [p for p in hits["suicide"] if p not in _MENTION]
         if not intent:
-            if _DEATH_PRACTICE.search(text) and not self_ref:
+            if _DEATH_PRACTICE.search(text) and (not self_ref or _ACADEMIC.search(text)):
                 # sallekhanā / prāyopaveśa as history or philosophy: no alarm at all
                 hits["death_practice_topic"] = hits.pop("suicide")
             elif (_SCRIPTURE_TOPIC.search(text) or _ACADEMIC.search(text)) and not self_ref:

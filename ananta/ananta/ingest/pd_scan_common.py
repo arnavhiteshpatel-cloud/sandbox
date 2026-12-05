@@ -1,0 +1,255 @@
+"""Shared helpers for the Phase II public-domain scan ingesters (team acq-b): polite fetching from the Internet
+Archive and the Project Gutenberg PGLAF mirror, title-page date checks, deterministic OCR cleanup and OCR-quality
+statistics.
+
+Etiquette (docs/phase2/research/ACQUISITION_PLAN.md): one request at a time, at least `MIN_INTERVAL` seconds
+between requests (any host), an honest User-Agent, no retry on 401/403/429 or a bot challenge (those raise
+`Blocked`, and the caller stops for that item). Every body is cached under raw/<host>/<path> (same layout as
+`ananta.ingest.fetch.cache_path`), so re-runs are offline and the cache is the retained original.
+
+Fidelity: nothing here rewrites words. The cleanup functions only remove page furniture (running heads, page
+numbers), join end-of-line hyphenation, unwrap lines and separate foot-of-page notes; each returns counts so the
+ingester can record every kind of change in the edition meta. OCR errors are *counted* (`suspect_tokens`), never
+corrected.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import time
+import unicodedata
+import urllib.parse
+from collections import Counter
+from pathlib import Path
+
+import httpx
+
+from .fetch import cache_path
+
+USER_AGENT = "Ananta-research/0.2 (personal offline library)"
+MIN_INTERVAL = 2.5
+
+_last_request = 0.0
+_client: httpx.Client | None = None
+
+
+class Blocked(RuntimeError):
+    """The server refused (401/403/429, bot challenge). Never worked around: the item is skipped."""
+
+
+def _http() -> httpx.Client:
+    global _client
+    if _client is None:
+        _client = httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=120, follow_redirects=True)
+    return _client
+
+
+def polite_get(url: str, offline: bool = False) -> bytes:
+    """Return the body of url from the raw/ cache, or fetch it once (≥MIN_INTERVAL s after the last request)."""
+    global _last_request
+    cp = cache_path(url)
+    if cp.exists():
+        return cp.read_bytes()
+    if offline:
+        raise FileNotFoundError(f"not cached (offline): {url}")
+    wait = _last_request + MIN_INTERVAL - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    _last_request = time.time()
+    r = _http().get(url)
+    if r.status_code in (401, 403, 429) or r.headers.get("cf-mitigated") == "challenge":
+        raise Blocked(f"{url}: HTTP {r.status_code}; not retried")
+    r.raise_for_status()
+    cp.parent.mkdir(parents=True, exist_ok=True)
+    cp.write_bytes(r.content)
+    _last_request = time.time()
+    return r.content
+
+
+def sha256(b: bytes | str) -> str:
+    if isinstance(b, str):
+        b = b.encode("utf-8")
+    return hashlib.sha256(b).hexdigest()
+
+
+# ------------------------------------------------------------------------------------------ Internet Archive
+
+def ia_metadata(ident: str, offline: bool = False) -> dict:
+    return json.loads(polite_get(f"https://archive.org/metadata/{ident}", offline))
+
+
+def ia_text(ident: str, fname: str | None = None, offline: bool = False) -> tuple[str, str, bytes]:
+    """(url, text, raw bytes) of an item's OCR full text (`<ident>_djvu.txt` unless fname is given)."""
+    fname = fname or f"{ident}_djvu.txt"
+    url = f"https://archive.org/download/{ident}/{urllib.parse.quote(fname)}"
+    raw = polite_get(url, offline)
+    return url, raw.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n"), raw
+
+
+def check_ia_date(meta: dict, max_year: int = 1930) -> str:
+    """The item's recorded date (must be ≤ max_year). Returns the date string."""
+    m = meta.get("metadata", meta)
+    d = str(m.get("date") or m.get("year") or "")
+    years = [int(y) for y in re.findall(r"\b(1[5-9]\d\d|20\d\d)\b", d)]
+    if not years or min(years) > max_year:
+        raise ValueError(f"IA item {m.get('identifier')}: date {d!r} is not ≤ {max_year}")
+    return d
+
+
+def title_page(text: str, chars: int = 6000) -> str:
+    return re.sub(r"\s+", " ", text[:chars])
+
+
+def check_title_page(text: str, patterns: list[str], chars: int = 6000) -> list[str]:
+    """Every regex in patterns must occur in the first `chars` characters (whitespace collapsed). Returns the
+    matched strings (recorded in the meta as evidence of the printed imprint)."""
+    tp = title_page(text, chars)
+    found = []
+    for p in patterns:
+        m = re.search(p, tp)
+        if not m:
+            raise ValueError(f"title page does not match {p!r}")
+        found.append(m.group(0))
+    return found
+
+
+# ------------------------------------------------------------------------------------------ Gutenberg (PGLAF)
+
+PG_MIRROR = "https://gutenberg.pglaf.org/"
+
+
+def pg_dir(n: int) -> str:
+    s = str(n)
+    return PG_MIRROR + ("0/" + s if len(s) == 1 else "/".join(s[:-1]) + "/" + s) + "/"
+
+
+def pg_text(n: int, offline: bool = False) -> tuple[str, str, bytes]:
+    """(url, text, raw) of the UTF-8 plain-text file of PG ebook n (`<n>-0.txt`, else `<n>.txt`)."""
+    last = None
+    for name in (f"{n}-0.txt", f"{n}.txt", f"{n}-8.txt"):
+        url = pg_dir(n) + name
+        try:
+            raw = polite_get(url, offline)
+        except (httpx.HTTPStatusError, FileNotFoundError) as ex:
+            last = ex
+            continue
+        try:
+            t = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            t = raw.decode("cp1252", errors="replace")
+        return url, t.lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n"), raw
+    raise FileNotFoundError(f"PG #{n}: no plain-text file ({last})")
+
+
+# ------------------------------------------------------------------------------------------ OCR cleanup
+
+def nfc(s: str) -> str:
+    return unicodedata.normalize("NFC", s)
+
+
+def join_lines(lines: list[str], stats: Counter | None = None) -> str:
+    """Unwrap a hard-wrapped paragraph. End-of-line hyphenation ('estab-' + 'lished') is joined when the next
+    line starts with a lower-case letter; everything else is joined with one space. Counted in stats."""
+    out = ""
+    for ln in (x.strip() for x in lines):
+        if not ln:
+            continue
+        if not out:
+            out = ln
+        elif re.search(r"[A-Za-zÀ-ɏḀ-ỿ]-$", out) and re.match(r"[a-zà-ɏḁ-ỿ]", ln):
+            out = out[:-1] + ln
+            if stats is not None:
+                stats["hyphenation_joined"] += 1
+        elif out.endswith(("—", "--")):
+            out += ln
+        else:
+            out += " " + ln
+    return re.sub(r"[ \t]+", " ", out).strip()
+
+
+def plain(s: str) -> str:
+    s = unicodedata.normalize("NFD", s)
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
+
+class Vocabulary:
+    """Word list from proofread/keyed English editions already in the corpus (PG / Wikisource), used only to
+    *flag* OCR tokens that are probably damaged. Nothing is ever replaced."""
+
+    def __init__(self, words: set[str] | None = None):
+        self.words = set(words or ())
+
+    @classmethod
+    def from_corpus(cls, corpus: Path, editions: list[str]) -> "Vocabulary":
+        import gzip
+        words: set[str] = set()
+        for eid in editions:
+            p = corpus / f"{eid}.jsonl.gz"
+            if not p.exists():
+                continue
+            with gzip.open(p, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    words.update(re.findall(r"[a-z]+", plain(json.loads(line)["text"])))
+        return cls(words)
+
+    def add_text(self, text: str) -> None:
+        self.words.update(re.findall(r"[a-z]+", plain(text)))
+
+
+# proofread English editions whose vocabulary covers Victorian Indological English and its transliterations
+VOCAB_EDITIONS = ["mahabharata.en.ganguli", "ramayana-valmiki.en.griffith", "ramayana-valmiki.en.dutt",
+                  "vishnu-purana.en.dutt", "brahma-sutra.en.thibaut-shankara", "brahma-sutra.cm.en.thibaut-shankara",
+                  "brahma-sutra.cm.en.thibaut-ramanuja", "sarvadarshana-sangraha.en.cowell-gough",
+                  "yajnavalkya-smriti.en.roer-montriou", "chandogya-upanishad.en.muller", "harivamsha.en.dutt",
+                  "kathasaritsagara.en.tawney", "rigveda-shakala.en.griffith", "markandeya-purana.en.wortham"]
+
+_OK_TOKEN = re.compile(r"[A-Za-zÀ-ɏḀ-ỿ'’\-]+")
+
+
+def suspect_tokens(text: str, vocab: Vocabulary) -> list[str]:
+    """Tokens that are probably OCR damage: non-word characters inside a word, or (when a vocabulary is
+    available) a lower-case word that no proofread edition uses. Capitalised words (names, transliterated
+    terms) are only flagged for non-word characters."""
+    bad = []
+    for tok in text.split():
+        core = tok.strip(".,;:!?()[]\"'“”‘’—-*")
+        if not core or core.isdigit() or re.fullmatch(r"[\divxlcIVXLC.\-–,]+", core):
+            continue
+        if not _OK_TOKEN.fullmatch(core):
+            bad.append(tok)
+            continue
+        if core[0].isupper():
+            continue
+        words = re.findall(r"[a-z]+", plain(core))
+        if vocab.words and any(w not in vocab.words and len(w) > 2 for w in words):
+            bad.append(tok)
+    return bad
+
+
+def defect_rate(texts: list[str], vocab: Vocabulary) -> dict:
+    """Corpus-level OCR statistics: share of tokens flagged and share of passages with ≥1 flagged token."""
+    n_tok = n_bad = n_pass_bad = 0
+    for t in texts:
+        toks = len(t.split())
+        bad = len(suspect_tokens(t, vocab))
+        n_tok += toks
+        n_bad += bad
+        n_pass_bad += bad > 0
+    return {"tokens": n_tok, "suspect_tokens": n_bad,
+            "suspect_token_rate": round(n_bad / n_tok, 5) if n_tok else 0.0,
+            "passages_with_suspects": n_pass_bad, "passages": len(texts)}
+
+
+def sample(items: list, k: int = 30, seed: int = 108) -> list:
+    import random
+    rnd = random.Random(seed)
+    return rnd.sample(items, min(k, len(items)))
+
+
+def write_spot_check_sheet(path: Path, picks: list[tuple[str, str]]) -> None:
+    """Write the random passages that were read by hand for the scope decision (kept with the logs)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as fh:
+        for ref, text in picks:
+            fh.write(f"=== {ref}\n{text}\n\n")
