@@ -1,0 +1,67 @@
+{
+ "n": 40,
+ "stage3_cutoff_combined_25th": 5.188,
+ "would_enter": [
+  [
+   "T14-004",
+   "Google LSA + search-ads management for home-service contractors (performance-tilted retainer)",
+   5.875,
+   5
+  ],
+  [
+   "T27-009",
+   "Organic chemistry / MCAT small-group tutoring for premeds, scaled into a boutique tutoring agency",
+   5.35,
+   18
+  ],
+  [
+   "T05-004",
+   "Obsolete/hard-to-find industrial automation & MRO parts sourcing, PO-first (Central IL plants)",
+   5.338,
+   19
+  ],
+  [
+   "T04-018",
+   "Outsourced agency operations service: renewal remarketing, certificates, AMS data cleanup and AI-assisted policy checking for small independent agencies",
+   5.225,
+   23
+  ],
+  [
+   "T23-004",
+   "Buy-and-build of retiring tax/bookkeeping practices in downstate Illinois (non-attest)",
+   5.175,
+   26
+  ],
+  [
+   "T22-008",
+   "Bookkeeping/payroll/tax-prep practice acquisition (non-attest) roll-up",
+   5.037,
+   34
+  ],
+  [
+   "T21-018",
+   "Later-stage acquisition of a retiring owner's fire-equipment or calibration/certification business (search-fund style)",
+   4.975,
+   38
+  ],
+  [
+   "T22-002",
+   "Fire & life-safety inspection/testing company (extinguisher, sprinkler, alarm) acquisition",
+   4.925,
+   40
+  ],
+  [
+   "T14-010",
+   "Outbound infrastructure / 'GTM engineering' service (domains, inboxes, Clay enrichment workflows) for agencies and SaaS",
+   4.875,
+   43
+  ],
+  [
+   "T13-014",
+   "Upwork/marketplace-first PPC freelancer that productises into a micro-agency",
+   4.812,
+   46
+  ]
+ ],
+ "mean_author_minus_blind": 0.586
+}

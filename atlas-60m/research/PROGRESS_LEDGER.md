@@ -52,3 +52,17 @@ access to each other's outputs, not different human analysts.
 - Coordinator draft thesis written for attack (research/COORDINATOR_DRAFT_THESIS.md).
 - Red team: RT1 (F01,F05,F04,F09), RT2 (F07,F06,F08), RT3 (F03,F10,F02 + acquisition arithmetic),
   RT4 (steelman C01–C03 + funnel re-entry audit), RT5 (strategy, T25/T26, uncle, methodology). Only RT5 sees the thesis.
+
+## 2026-12-05 — Post-red-team follow-ups (coordinator)
+- Engine corrected (fractional staffing, founder delivery wage); 26 workbooks rebuilt and verified, 0 mismatches. Decision table
+  built on corrected and harmonised inputs (tools/decision_table.py).
+- Stage-2 bias check (RT4): the 40 highest author-scored PARK records were blind re-scored by both scorers on the same scale
+  (tools/park_combine.py; research/screening/park_blind_combined.csv). 10 would have entered Stage 3. Of these:
+  - 8 duplicate or extend existing finalists: T14-004 = F05; T04-018 is now in R03; T23-004 and T22-008 = practice
+    acquisitions on the F01 path; T21-018 and T22-002 = fire-safety acquisitions on the F02 path; T14-010; T13-014.
+  - 2 are distinct and were sent to deep dive: T27-009 tutoring (R04) and T05-004 MRO parts sourcing (R05).
+  - Mean author-minus-blind gap for PARKs is +0.59, versus +0.85 for the ADVANCE records.
+- Re-entry deep dives launched per RT4: R01 T27-001 (water/Legionella), R02 T07-001+003 (lab/QC recruiting),
+  R03 T17-001+T04-018 (insurance agency back office).
+- Teams-respond step: all 13 deep-dive analysts were sent their red-team critique
+  (research/deep_dives/<ID>/red_team_critique.json). Each responds in response_to_red_team.json.

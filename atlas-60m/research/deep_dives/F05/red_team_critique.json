@@ -1,0 +1,161 @@
+{
+ "id": "F05",
+ "red_team_items": [
+  {
+   "red_team": "RT1",
+   "id": "F05",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Above one person, the economics do not scale. With 5.5-6.5% monthly churn, a hired seller producing 1.4 clients/month sustains a book of only ~21-25 clients. At a realistic $600 fee that book contributes ~$5k/month against ~$6.1k of rep cost, so every hire beyond the founder loses money. The $750 fee itself equals WebFX's floor for small spenders and is 15-30% of the ~$2.6-5.6k/month spend that Google's own 'minimum 10 leads per week' recommendation implies. The corrected base (price $600, churn 6.5%, the analyst's own delivery capacity of ~5) is negative after staffing. F05 is a $30-60k/yr student job, not a business.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "unit economics / scaling",
+     "criticism": "Hired sellers and account managers do not pay at SMB-agency churn. Steady-state rep book = 0.7 x 2 / churn = ~25 clients at 5.5% (~$8.9k/month contribution vs $6.7k rep cost: thin) and ~21 at 6.5% with a $600 price ($5.0k vs $6.1k: negative). The model's base growth from year 4 depends on hires that barely break even.",
+     "evidence": "Recomputed with simulate() and a closed-form steady state.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Show a measured founder close rate and 6-month churn. If churn exceeds 5%, abandon the hiring plan and treat F05 as a capped side income."
+    },
+    {
+     "rank": 2,
+     "category": "price",
+     "criticism": "$750 is WebFX's Lite fee for $100-5,000 of monthly spend, from a large agency. Its own guidance is 10-20% of spend. Google recommends at least 10 leads/week on Maximize leads, so a typical contractor spends ~$2.6-5.6k/month at LocaliQ's CPLs, and $750 is 15-30% of that. The analyst's own LSA-only tier is $400. A 19-year-old with no case studies will realise below $750.",
+     "evidence": "WebFX pricing; Google bidding help; LocaliQ CPLs.",
+     "source_id": "RT1-S011; RT1-S009",
+     "grade": "C/A",
+     "what_would_resolve_it": "Measure the realised blended price at the day-90 renewal, not the pilot price."
+    },
+    {
+     "rank": 3,
+     "category": "platform dependence / AI",
+     "criticism": "The deliverable is shrinking. Lead disputes are now automatic credits; badges are merged; Maximize-leads and Target-CPL bidding automate bid management; AI Max and AI Mode ads automate Search (all A, analyst). What remains is setup, job types and reviews, which is largely one-time work. That argues for a setup fee, not a retainer.",
+     "evidence": "F05-S003/S005/S006/S022/S023; Google bidding help.",
+     "source_id": "RT1-S009",
+     "grade": "A",
+     "what_would_resolve_it": "Show in pilots that clients with management beat self-managed LSA on cost per booked job, against a baseline."
+    },
+    {
+     "rank": 4,
+     "category": "churn (graded B/E)",
+     "criticism": "The LocaliQ figure is revenue-weighted 'budget retention' with an undefined period in the passages I read. LocaliQ still lost 7% of customers net, despite a national salesforce. The AgencyAnalytics lifetimes (86% >1 yr) come from surviving, referral-fed agencies and do not apply to cold-called contractors. The analyst also misreads '85% referrals' as the share of new business; it is the share of agencies citing referrals.",
+     "evidence": "USA TODAY Co. 10-K; AgencyAnalytics methodology.",
+     "source_id": "RT1-S002; RT1-S012",
+     "grade": "A/B",
+     "what_would_resolve_it": "Use 6.5% base and 9% pessimistic until the founder's own cohort shows otherwise."
+    },
+    {
+     "rank": 5,
+     "category": "founder time double-count",
+     "criticism": "The analyst gives the founder 0.35 FTE of selling plus 9 clients of delivery while saying he has 15 h/week split 60/40. 25 h/month of delivery at 4-6 h per client is 4-6 clients, and setup adds 8-12 h per new client.",
+     "evidence": "Analyst's own model_spec text.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Set founder_delivery_capacity to 5 and founder_eff_y1 to 0.25."
+    },
+    {
+     "rank": 6,
+     "category": "validation timing",
+     "criticism": "Google verification 'takes 3-4 weeks after submitting your documents', and urgent trades (HVAC, plumbing, electrical) need extra technician background checks. A pilot signed in weeks 3-4 goes live around days 50-60, so the day-90 requirement of '45 days of live LSA data' and the '>=2 renewals at $700 by day 90' cannot both be met with real data. Owners will renew or churn on roughly 30 days of leads, in winter (roofing off-season).",
+     "evidence": "Google screening page.",
+     "source_id": "RT1-S010",
+     "grade": "A",
+     "what_would_resolve_it": "Target firms already running LSA (they have a baseline). Extend the decision point to day 120 and require a cost-per-booked-job baseline at signing."
+    },
+    {
+     "rank": 7,
+     "category": "market size / competition",
+     "criticism": "Champaign County has 97 employer establishments in the three trades and ~300-350 residential-facing firms across 7 counties (A/E). Incumbent vendors (RYNO/Blue Corona, Thryv, hibu, SearchKings) are already present (C). At 6.5% churn, a 30-client book needs ~2 new clients/month, i.e. ~7% of the residential pool every year, just to stay flat.",
+     "evidence": "F05-S001; F05-S030.",
+     "source_id": "F05-S001; F05-S030",
+     "grade": "A/C",
+     "what_would_resolve_it": "Accept remote selling across Midwest metros, which removes the in-person edge."
+    },
+    {
+     "rank": 8,
+     "category": "overlap with F01",
+     "criticism": "Same owners (8 shared named prospects). F05's only advantages are speed and a low trust barrier; F01 beats it on retention and on the acquisition path (practices at ~1x revenue vs agency books whose revenue churns).",
+     "evidence": "Prospect overlap computation.",
+     "source_id": "RT1-S021",
+     "grade": "E",
+     "what_would_resolve_it": "Choose one. F05-style audits can be the door-opener for F01, not a second business."
+    }
+   ],
+   "validation_test_critique": "It tests willingness to pay for a $400 pilot well. It does not credibly test the $700+ retained price, because Google verification (3-4 weeks after documents) leaves only ~30 days of live leads before the day-90 renewal. It also cannot observe 5.5-6.5% churn in 90 days, and 'continue' (3 clients by day 60) sits above the base trajectory (~1 client). The 'cost per booked job vs prior channel' kill test assumes owners know their prior cost per booked job, which most small contractors do not. Fixes: a day-120 decision, a baseline captured at signing, renewal at >=$600 after >=45 live days, and a separate metric for setup-fee-only demand.",
+   "base_case_is_really_base": "No. It uses WebFX's floor price ($750), delivery capacity (9) that its own hour budget does not support, and churn at the generous edge of the LocaliQ evidence. With RT1 corrections the founder-only steady state is ~5-9 clients x ~$600, about $3-5k/month of near-pure founder wage, and the staffed base loses money (min cumulative cash ~-$138k in the mechanical model).",
+   "questions_for_analyst": [
+    "What LSA cost per lead applies to Champaign HVAC/plumbing (U), and what ad spend does a pilot client need to commit?",
+    "How many of the 48 prospects already run LSA, and do they self-manage?",
+    "Why is founder_delivery_capacity 9 when your hour budget supports ~5?",
+    "How does the day-90 renewal get 45 days of live data if verification takes 3-4 weeks after documents?",
+    "What does SearchKings actually charge (U)? It is the self-described largest LSA manager and sells month-to-month with no setup fee.",
+    "Is the 95% LocaliQ budget retention monthly, and is it logo or revenue retention?"
+   ],
+   "unable_to_verify": [
+    "LSA per-lead prices by trade/metro",
+    "SearchKings / Scorpion fees",
+    "Definition/period of LocaliQ 'budget retention' in the passages read",
+    "Illinois statutes (ilga.gov blocked)"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "monthly_churn",
+  "founder_delivery_capacity",
+  "founder_eff_y1",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F05",
+   "name": "Flat-fee Google Local Services Ads + Google Ads management for home-service contractors (M",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 9766.475992472582,
+   "sde_y3": 34613.36793189185,
+   "sde_y5": 40447.93395338909,
+   "sde_y10": 44463.27317501662,
+   "ebitda_after_wage_y5": 17947.933953389092,
+   "ebitda_after_wage_y10": 21963.27317501662,
+   "cum_sde_10y": 368342.26834364847,
+   "min_cum_cash": 429.0833333333333,
+   "ev_y10": 54908.182937541555,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 9.227099892557822,
+   "pess_sde_y3": 5640.374927858943,
+   "pess_min_cash": -45638.91419837986,
+   "opt_sde_y3": 291570.54691497085,
+   "opt_sde_y10": 1080705.0810683921
+  },
+  {
+   "id": "F05",
+   "name": "Flat-fee Google Local Services Ads + Google Ads management for home-service contractors (M",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 9766.475992472582,
+   "sde_y3": 66312.64356223869,
+   "sde_y5": 88948.59972477323,
+   "sde_y10": 112112.27458099351,
+   "ebitda_after_wage_y5": 38948.59972477323,
+   "ebitda_after_wage_y10": 62112.274580993515,
+   "cum_sde_10y": 806777.8900316858,
+   "min_cum_cash": 429.0833333333333,
+   "ev_y10": 155280.6864524838,
+   "month_sde_5k": 26,
+   "month_sde_10k": null,
+   "active_end": 24.600882479854477,
+   "pess_sde_y3": 5640.374927858943,
+   "pess_min_cash": -45638.91419837986,
+   "opt_sde_y3": 291570.54691497085,
+   "opt_sde_y10": 1080705.0810683921
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 19746,
+  "sde_y3": 40205,
+  "sde_y5": 61360,
+  "sde_y10": 241071,
+  "min_cum_cash": 499
+ }
+}

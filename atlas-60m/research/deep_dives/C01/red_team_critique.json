@@ -1,0 +1,119 @@
+{
+ "id": "C01",
+ "red_team_items": [
+  {
+   "red_team": "RT4",
+   "id": "C01",
+   "verdict": "FAILS (as primary)",
+   "rejection_as_primary_justified": "yes",
+   "steelman_case": "Strongest honest case: (1) it is the only option whose large-capital endgame (an originate-and-hold lessor or factor) matches an asset class the uncle already invests in, and Triumph's factoring segment shows 12.9-13.8% yields with 0.18-0.97% charge-offs (C01-S024, A); (2) it costs <$900 to get a hard demand signal (funder approvals + funded deals), Illinois needs no licence for contingent-fee brokers (815 ILCS 175/15-80(a)(5), A), and several funders accept first-time brokers (C01-S007, C); (3) per hour it pays well when it works (~$200-250/h at $2k per funded deal and 8-10 h per deal, E); (4) a niche the analyst did not test - financing desk for vendors without captives where the founder has domain credibility (used lab/analytical equipment resellers, i.e. F06's sellers and buyers) - would turn one-off deals into a recurring vendor channel and pair with F06/F07. None of this changes the verdict: even at 4 deals/FTE-month and $2,500 per deal (both above any evidence) base y3 SDE is ~$38k (RT4-S015), still below F01, and the A-grade Marlin evidence (broker channel 26%->2% in 2009, -52% originations in 2020) is decisive on durability.",
+   "most_damaging_finding": "The rejection is right, but partly for an overstated reason: the head-to-head comparator (generic recurring B2B service, y3 SDE ~$99k base) is ~1.5x better than the best real finalist in its own analyst model (F01 $65k) and 2-3x better than F03/F05/F07/F08 ($34-42k). Against real finalists C01's gap is ~$20-45k/yr at year 3, not ~$80k. The decisive evidence is recession behaviour and non-recurrence, not the phantom comparator.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "comparator inflation (analyst too harsh)",
+     "criticism": "Head-to-head uses an untested generic retainer business (0.4 new clients/month at $2k/month, 90% retention, all E) that no deep-dived finalist matches; '5x more by year 3' and '10x exit value' are relative to a phantom.",
+     "evidence": "C01 head_to_head y3 generic $99k vs comparison_metrics base y3: F01 65.1k, F03 41.6k, F05 40.2k, F07 35.2k, F08 34.3k",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Restate the head-to-head against F01/F05 actual model outputs."
+    },
+    {
+     "rank": 2,
+     "category": "unexplored niche",
+     "criticism": "Only construction/ag/truck dealers were considered - verticals where the founder has no edge and captives dominate. A science-equipment vendor-finance desk (F06 counterparties, lab-equipment resellers) was not examined.",
+     "evidence": "C01 icps list contains only dealers/auctioneers and trucking (deep_dive.json icps)",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Check whether 2-3 broker-friendly funders accept used lab/analytical equipment and whether resellers lack a finance option; still a test, not a primary."
+    },
+    {
+     "rank": 3,
+     "category": "recession / durability (supports rejection)",
+     "criticism": "Broker-sourced B-D credit is the first channel cut in downturns; analyst evidence is A-grade and I found nothing contradicting it.",
+     "evidence": "Marlin 2009 originations -65%, broker share ~26%->2%; 2020 -52%",
+     "source_id": "RT4-S015",
+     "grade": "A",
+     "what_would_resolve_it": "Not resolvable by a $1k test; structural."
+    },
+    {
+     "rank": 4,
+     "category": "commission per deal",
+     "criticism": "$2,000/deal is E; no funder publishes typical points. Raising it to $2,500-3,000 lifts base y3 SDE to $27-34k only.",
+     "evidence": "Sensitivity run on analyst spec",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "First 3 commission statements."
+    }
+   ],
+   "validation_test_critique": "Good test: it measures funder approvals, dealer activation and funded deals with real money moving, and kill thresholds (<3 approvals by day 45; 0 funded after 60 dealer contacts/120 days; <$1,200 average; >15 h/deal) are meaningful. Weakness: 120 days of weekday-only dealer visits for a premed student mostly measures his schedule, not demand; and it cannot test recession behaviour, the decisive risk.",
+   "base_case_is_really_base": "yes - if anything fair; base equals ~1.35 funded deals/month at $2k, consistent with A-grade Marlin deals-per-dealer data and a part-time founder.",
+   "questions_for_analyst": [
+    "Re-run the head-to-head against F01 and F05 model outputs rather than a generic service.",
+    "Would any broker-friendly funder take used lab/analytical equipment from a specialist reseller (F06 synergy)?",
+    "What share of the 2008-09 independent-broker population survived to 2011?"
+   ],
+   "unable_to_verify": [
+    "Typical (not maximum) broker points for B-D credit used equipment - unpublished.",
+    "Equipment funders' chargeback terms."
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "C01",
+   "name": "Equipment-finance dealer-referral brokerage (T02-001) - best of the three benchmarked midd",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 4680.0,
+   "sde_y3": 11465.279999999997,
+   "sde_y5": 10533.652991999996,
+   "sde_y10": 7468.777789898718,
+   "ebitda_after_wage_y5": 4728.652991999996,
+   "ebitda_after_wage_y10": 1663.7777898987179,
+   "cum_sde_10y": 93520.50016363275,
+   "min_cum_cash": -1500.0,
+   "ev_y10": 1663.7777898987179,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 0.8999999999999999,
+   "pess_sde_y3": -5893.286400000001,
+   "pess_min_cash": -92019.99518813714,
+   "opt_sde_y3": 179609.82,
+   "opt_sde_y10": 492237.3002143062
+  },
+  {
+   "id": "C01",
+   "name": "Equipment-finance dealer-referral brokerage (T02-001) - best of the three benchmarked midd",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 4680.0,
+   "sde_y3": 39905.28000000001,
+   "sde_y5": 38973.65299200001,
+   "sde_y10": 35908.77778989873,
+   "ebitda_after_wage_y5": 23133.652992000007,
+   "ebitda_after_wage_y10": 20068.77778989873,
+   "cum_sde_10y": 349480.5001636329,
+   "min_cum_cash": -1500.0,
+   "ev_y10": 20068.77778989873,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 2.4000000000000004,
+   "pess_sde_y3": -5893.286400000001,
+   "pess_min_cash": -92019.99518813714,
+   "opt_sde_y3": 179609.82,
+   "opt_sde_y10": 492237.3002143062
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 6576,
+  "sde_y3": 19997,
+  "sde_y5": 19066,
+  "sde_y10": 16001,
+  "min_cum_cash": -1500
+ }
+}

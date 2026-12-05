@@ -1,0 +1,133 @@
+{
+ "id": "C02",
+ "red_team_items": [
+  {
+   "red_team": "RT4",
+   "id": "C02",
+   "verdict": "FAILS (as primary)",
+   "rejection_as_primary_justified": "yes on durability and $60M fit; NO on the stated income basis - the $30k year-3 figure is mostly a model artifact",
+   "steelman_case": "(1) The base y3 SDE of $30k is depressed by the engine's whole-FTE delivery hiring: at ~5 clients the model pays a $54k/yr strategist for ~1.2 clients. With per-client contract strategists at the analyst's own cost per client, founder capacity cut to a more honest 2 clients, churn at the only creative-specific datapoint (~8%/month, Adcrate 12-month tenure) and founder effort at finalist parity, base y3 SDE is ~$76k and y5 ~$70k (RT4-S015) - level with F01 ($65-80k) and F05 ($40-86k depending on the same staffing fix). Even with the analyst's 10% churn the fix alone gives $65-76k. (2) Fastest cash of any option (first revenue month 2-3) and the best skills transfer into owned brands, the e-commerce question the founder asked. (3) A niche the analyst listed but did not model: claims-substantiated creative for supplement/skincare/oral-care brands, where FTC 16 CFR 465 / 255 exposure ($53,088 per knowing violation, C02-S012, A) and TikTok AIGC rejection rules make a science-literate reviewer worth a premium and plausibly reduce churn. What does not change: y10 SDE ~$53-99k vs F01 $527k / F08 $640k; Icon-type $1,000 human-UGC anchors (RT4-S013) and AI price deflation cap pricing; no moat; enterprise value ~0. As a primary $60M vehicle it still fails; as a cash engine it is a legitimate alternative to F04/F05, not a $2-5k/month hobby.",
+   "most_damaging_finding": "For the founder's question the analyst's headline ('~$30k, a job, ~$0 above market wage') is wrong by ~2.5x at year 3 because of a model step-cost, not evidence; the correct rejection basis is churn-driven non-compounding (y10) and zero defensibility.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "model mechanics (analyst too harsh)",
+     "criticism": "Whole-unit delivery staff in simulate() make SDE fall from $40.5k (y2) to $30.4k (y3) to $17k (y10) while revenue rises from $134k to $792k. Fractional/per-client staffing: y3 $76.5k, y10 $60k.",
+     "evidence": "Recomputed with a copy of simulate() (one-line change)",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Coordinator re-runs all models with per-client delivery or fixes the engine; F04/F05/F08/F09 move too."
+    },
+    {
+     "rank": 2,
+     "category": "inconsistent founder effort",
+     "criticism": "Benchmarks get base founder_eff_y2p 0.35-0.45 (mean 0.40) vs finalists 0.45-0.6 (mean 0.52) for the same 15 h/week founder.",
+     "evidence": "model_spec.json params across 12 deep dives",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Harmonise founder effort assumptions or document why each differs."
+    },
+    {
+     "rank": 3,
+     "category": "churn evidence",
+     "criticism": "10%/month is U and sits above the only creative-specific datapoint (Adcrate ~12-month tenure = ~8.3%/mo); AgencyAnalytics (B) implies much lower for agencies generally. Churn remains the decisive uncertainty either way.",
+     "evidence": "C02-S023 (C); RT4-S014 (B)",
+     "source_id": "RT4-S014",
+     "grade": "B",
+     "what_would_resolve_it": "Month-6 renewal data from the test; ask 3-5 operators for cohort retention."
+    },
+    {
+     "rank": 4,
+     "category": "comparator inflation",
+     "criticism": "Head-to-head generic B2B service at the same 1.5 new clients/FTE-month yields y3 $134k - 2x the best real finalist. Selling a $2k/month B2B retainer is not as easy as selling a $950 creative pilot.",
+     "evidence": "C02 head_to_head vs comparison_metrics",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Compare against F04/F05 outputs."
+    },
+    {
+     "rank": 5,
+     "category": "price anchor (supports rejection)",
+     "criticism": "Icon's '$1000 for 6 human UGC ads' (page ambiguous whether monthly or one-time) pins the low end; the $2.8k blended retainer is 2-3x that anchor and unproven.",
+     "evidence": "icon.com fetched 2026-12-05",
+     "source_id": "RT4-S013",
+     "grade": "C",
+     "what_would_resolve_it": "Pilot-to-retainer conversion at $2.5k in the test."
+    }
+   ],
+   "validation_test_critique": "Sound and demand-real (paid $950 pilots, retainers, renewal). Thresholds are meaningful except that 90 days cannot measure churn, the decisive variable; the analyst correctly adds a month-6 churn gate. Add: one claims-sensitive (supplement/skincare) segment arm to test whether a science-review premium lowers churn.",
+   "base_case_is_really_base": "no - it is a pessimistic-leaning base because of the whole-FTE staffing step and low founder effort; corrected base y3 ~$65-76k, y10 ~$53-99k (still far below F01/F08 at y10).",
+   "questions_for_analyst": [
+    "Why does base SDE fall while revenue grows 5x - would a rational operator hire a full strategist for 1.2 clients?",
+    "Why is founder effort 0.35 when F-series analysts use 0.5-0.6 for the same student?",
+    "Is there any cohort retention data for $2-5k/month creative retainers beyond Adcrate's claim?"
+   ],
+   "unable_to_verify": [
+    "Creative-retainer churn for small DTC clients (no public cohort data).",
+    "Whether Icon's $1,000 is recurring (page contradicts itself)."
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "customers_per_delivery_staff",
+  "delivery_staff_cost_month",
+  "founder_delivery_capacity",
+  "monthly_churn",
+  "founder_eff_y2p",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "C02",
+   "name": "Compliance-first hybrid UGC + AI creative-testing studio for DTC brands (best version of T",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 17013.740025236097,
+   "sde_y3": 59159.12421967668,
+   "sde_y5": 62277.68464111116,
+   "sde_y10": 48143.71430671902,
+   "ebitda_after_wage_y5": 30777.684641111166,
+   "ebitda_after_wage_y10": 16643.714306719026,
+   "cum_sde_10y": 526147.4234535084,
+   "min_cum_cash": -645.3125,
+   "ev_y10": 41609.28576679756,
+   "month_sde_5k": 32,
+   "month_sde_10k": null,
+   "active_end": 5.624613187785861,
+   "pess_sde_y3": 4812.349388169196,
+   "pess_min_cash": -24180.980222921757,
+   "opt_sde_y3": 436025.3722755067,
+   "opt_sde_y10": 3572516.707858079
+  },
+  {
+   "id": "C02",
+   "name": "Compliance-first hybrid UGC + AI creative-testing studio for DTC brands (best version of T",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 17013.740025236097,
+   "sde_y3": 126860.20109775226,
+   "sde_y5": 147103.45652781922,
+   "sde_y10": 135628.23081989682,
+   "ebitda_after_wage_y5": 77103.45652781922,
+   "ebitda_after_wage_y10": 65628.23081989682,
+   "cum_sde_10y": 1228508.5048384112,
+   "min_cum_cash": -645.3125,
+   "ev_y10": 164070.57704974205,
+   "month_sde_5k": 15,
+   "month_sde_10k": 28,
+   "active_end": 14.998462237328813,
+   "pess_sde_y3": 4812.349388169196,
+   "pess_min_cash": -24180.980222921757,
+   "opt_sde_y3": 436025.3722755067,
+   "opt_sde_y10": 3572516.707858079
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 20546,
+  "sde_y3": 30368,
+  "sde_y5": 25329,
+  "sde_y10": 17059,
+  "min_cum_cash": -668
+ }
+}

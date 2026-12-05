@@ -1,0 +1,140 @@
+{
+ "id": "F09",
+ "red_team_items": [
+  {
+   "red_team": "RT1",
+   "id": "F09",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "On the analyst's own base inputs the business needs ~$81k of outside cash (cumulative cash trough around month 85) and loses money after a market wage in year 3 (-$10.9k). Replacing the below-median $16.50/h cleaner wage with the BLS median of $17.71/h (A) pushes the trough to ~-$150-196k. Under the brief's rule that backing must never make an unprofitable business viable, the base case does not qualify.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "working capital / profitability",
+     "criticism": "Base min cumulative cash is -$81.5k and EBITDA after market wage is negative in year 3 and only +$20k in year 5. Driver: 30 AR days against bi-weekly payroll, a 40% gross margin, and salaried supervisors hired in whole units.",
+     "evidence": "comparison_metrics.json; simulate() reproduction.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Demand cash-in-advance or autopay billing (AR <=5 days) and show >=38% realised gross margin, or the business is backing-dependent."
+    },
+    {
+     "rank": 2,
+     "category": "labour cost",
+     "criticism": "$16.50/h is below the BLS janitor median of $17.71 (national). The analyst's kill rule tolerates $18. The variable cost line is understated by 3-6 points, which halves contribution per account.",
+     "evidence": "F09-S033.",
+     "source_id": "F09-S033",
+     "grade": "A",
+     "what_would_resolve_it": "Price hourly offers in the test and record the actual hiring wage."
+    },
+    {
+     "rank": 3,
+     "category": "churn (graded E) and competition",
+     "criticism": "2.5%/month has no source (the analyst concedes U). Local evidence points to active price competition: 14 bids on a $988/month federal site won by a Miami firm, 40 employer firms plus 372 one-person janitorial businesses in the county, and RamClean with W-2 crews and GPS inspections. ABM contracts are cancellable on 30-90 days' notice.",
+     "evidence": "Analyst F09-S016/S001/S021/S024; RT1 could not retrieve any churn statistic.",
+     "source_id": "RT1-S019",
+     "grade": "A/U",
+     "what_would_resolve_it": "Measure 6-month retention on the first 5 accounts; no backing before that."
+    },
+    {
+     "rank": 4,
+     "category": "founder time / operations",
+     "criticism": "Cleaner call-outs happen in the evening and are unpredictable. A premed covering them breaks either coursework or service. The founder supervising 15 sites while selling at 0.3 FTE is inconsistent with a 15 h/week budget.",
+     "evidence": "Analyst's own time budget.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Have a second W-2 lead cleaner on call from account #2. Cap founder delivery capacity at ~10 sites."
+    },
+    {
+     "rank": 5,
+     "category": "validation measurement",
+     "criticism": "The founder cleans account #1 himself 'to learn true hours'. If his hours are not costed at the W-2 rate, the '>=35% realised gross margin' threshold is met artificially.",
+     "evidence": "Analyst's test design.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Cost all hours, including his, at a loaded $20.7/h in the margin calculation."
+    },
+    {
+     "rank": 6,
+     "category": "ceiling / $60M relevance",
+     "criticism": "The ceiling as an owner-run Champaign-Urbana firm is $50-180k (analyst). Asking multiples are 1.3-3x SDE (D). The path to scale is a facility-services roll-up for which there is no evidence the founder can finance or operate it.",
+     "evidence": "F09-S032.",
+     "source_id": "F09-S032",
+     "grade": "D",
+     "what_would_resolve_it": "Not resolvable at this stage; treat it as an operating apprenticeship."
+    }
+   ],
+   "validation_test_critique": "It tests demand properly: signed agreements and paid invoices from strangers, with local A-grade price anchors. Weaknesses: 'continue' at 3 agreements is above the base trajectory (~0.8 accounts by day 90). Margin is measured on tiny samples, one of them founder-cleaned. Churn and cleaner turnover are unobservable in 90 days. There is no working-capital criterion, although cash is what breaks the base case. Add AR <=10 days, all hours costed at the loaded W-2 rate, and a 6-month retention gate.",
+   "base_case_is_really_base": "No as a business. It is cash-negative (needs ~$81k from outside by about month 85) and loses money after a market wage through year 4. With a median wage the trough is ~-$150-196k. The realistic standalone outcome is a $5-20k/yr operating apprenticeship.",
+   "questions_for_analyst": [
+    "Who funds the ~$81k working-capital trough in your base, and does that violate the brief's backing rule?",
+    "Why is the cleaner wage below the BLS median when the kill rule accepts $18/h?",
+    "What evidence supports 2.5%/month churn for small accounts?",
+    "Can clients be billed in advance by autopay, i.e. is AR of 30 days necessary?"
+   ],
+   "unable_to_verify": [
+    "Small-janitorial customer churn (CleanLink 500, sweptworks 404)",
+    "Champaign MSA janitor wages (BLS blocked)",
+    "Franchise Item 19s",
+    "Urbana licensing"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "variable_cost_pct",
+  "founder_delivery_capacity",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F09",
+   "name": "Small-commercial janitorial, Champaign-Urbana (offices, dental/medical/vet, small retail) ",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 3189.6261885637923,
+   "sde_y3": 32389.415091912164,
+   "sde_y5": 47044.213661091046,
+   "sde_y10": 58437.71804507837,
+   "ebitda_after_wage_y5": 26794.213661091046,
+   "ebitda_after_wage_y10": 38187.71804507837,
+   "cum_sde_10y": 426380.8039588402,
+   "min_cum_cash": -1914.3919311759946,
+   "ev_y10": 95469.29511269592,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 28.414979185742755,
+   "pess_sde_y3": 882.1493624954404,
+   "pess_min_cash": -36631.67388607732,
+   "opt_sde_y3": 217847.89208058882,
+   "opt_sde_y10": 1881482.2585303574
+  },
+  {
+   "id": "F09",
+   "name": "Small-commercial janitorial, Champaign-Urbana (offices, dental/medical/vet, small retail) ",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 3189.6261885637923,
+   "sde_y3": 66481.79776074387,
+   "sde_y5": 115112.50712120754,
+   "sde_y10": 178513.97201398114,
+   "ebitda_after_wage_y5": 70112.50712120754,
+   "ebitda_after_wage_y10": 133513.97201398114,
+   "cum_sde_10y": 1102042.1147489236,
+   "min_cum_cash": -1914.3919311759946,
+   "ev_y10": 333784.9300349528,
+   "month_sde_5k": 28,
+   "month_sde_10k": 59,
+   "active_end": 75.16808227634276,
+   "pess_sde_y3": 882.1493624954404,
+   "pess_min_cash": -36631.67388607732,
+   "opt_sde_y3": 217847.89208058882,
+   "opt_sde_y10": 1881482.2585303574
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 5338,
+  "sde_y3": 9340,
+  "sde_y5": 40284,
+  "sde_y10": 188103,
+  "min_cum_cash": -81497
+ }
+}

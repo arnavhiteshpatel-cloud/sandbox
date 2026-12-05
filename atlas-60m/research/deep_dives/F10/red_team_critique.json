@@ -1,0 +1,161 @@
+{
+ "id": "F10",
+ "red_team_items": [
+  {
+   "red_team": "RT3",
+   "id": "F10",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "The deal's coverage is thin and rests on one pick. At 3.0x SDE the headline DSCR is 1.37. But Owner Buyout requires no QoE, and DSCR falls to 1.05 if normalised SDE is 15% lower, 0.94 if 10% of revenue leaves after the owner exits, and 1.19 if the GM wage is set at the BLS Illinois mean ($135k). Strategics pay 1.47-1.80x revenue (Rentokil 20-F, re-derived), which is a DSCR of 0.57-0.69. So the plan only works if one of ~5 Champaign-Urbana employers (several of them chain branches) has an owner who sells to him below strategic price, at exactly the end of a 24-consecutive-month clock he can only run full-time after graduation.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "acquisition arithmetic",
+     "criticism": "Debt-service coverage is fragile ($1.2M revenue, $300k SDE, $110k GM wage, Prime 7% + 3%, 10-year term, half the equity on seller standby). At 2.5x SDE DSCR is 1.65; at 3.0x 1.37; at 3.5x 1.18 (fails). At 3.0x with SDE 15% lower it is 1.05; with 10% attrition 0.94. Owner Buyouts are exempt from QoE, so a seller's add-backs may reach the lender untested.",
+     "evidence": "RT3 arithmetic; SOP DSC and QoE rules.",
+     "source_id": "RT3-S016",
+     "grade": "E",
+     "what_would_resolve_it": "Get 3 years of tax returns reconciled to bank deposits and price at \u22642.7x normalised SDE. Fund a QoE-lite review regardless."
+    },
+    {
+     "rank": 2,
+     "category": "price competition",
+     "criticism": "Rentokil bought 36 businesses for $115m in 2025 on ~$64m annualised revenue (~1.80x) and for $232m in 2024 on ~$158m (~1.47x). Part of that was contingent consideration tied to revenue and profit targets, which an SBA buyer cannot offer. The SBA price ceiling for these margins is ~0.85x revenue, so he wins only sellers who value legacy over ~half their price.",
+     "evidence": "Rentokil 20-F note (re-fetched, numbers reproduced).",
+     "source_id": "RT3-S009",
+     "grade": "A",
+     "what_would_resolve_it": "In the $1k test, ask owners what number they would need and whether they have had strategic approaches. Record it."
+    },
+    {
+     "rank": 3,
+     "category": "supply / single point of failure",
+     "criticism": "Champaign-Urbana MSA has 5 employer pest establishments with $7.67M of receipts, and several are Orkin/Terminix/Rentokil branches. Independents are often multi-generation family firms (TLC since 1968, American Pest 75 years, Stolley since 1934; Getz shows family succession in 2000 and 2021). The 24-month clock binds him to one employer, and a switch restarts it.",
+     "evidence": "Census EC 2022 / CBP 2023 as reported by the analyst (not re-fetched); company pages.",
+     "source_id": "F10-S014",
+     "grade": "A",
+     "what_would_resolve_it": "Before committing 24 months, get a signed non-binding LOI framework with a price formula (e.g. \u22643x trailing normalised SDE), not just a ROFO."
+    },
+    {
+     "rank": 4,
+     "category": "premed conflict / timeline",
+     "criticism": "The SOP requires 'actively participating ... for at least the last 24 consecutive months'. Part-time term work is unlikely to satisfy a credit committee looking for management experience. Realistically the clock starts at graduation. The base lag of 54 months has zero slack, and the path rules out medical school outright.",
+     "evidence": "SOP text.",
+     "source_id": "RT3-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Get a written view from 2 SBA preferred lenders on part-time tenure. Make an explicit career decision before starting the clock."
+    },
+    {
+     "rank": 5,
+     "category": "model mechanics",
+     "criticism": "The template turns a lump platform purchase into a monthly flow. Equity value (EV x EBITDA) ignores ~$2M+ of acquisition debt. Cumulative cash bottoms at -$273k with no funding source. The base tuck-in pace (0.52 blocks/month, ~$620k acquired revenue a year, ~3 deals a year) assumes capturing ~$3.4M of a ~$55M regional market at below-strategic prices. Corrected base at year 10: revenue ~$2.1M, SDE ~$0.33M, EBITDA after market wage ~$0.24M (analyst: $4.5M / $0.93M / $0.84M).",
+     "evidence": "tools/build_all_models.py equity formula; RT3 re-run.",
+     "source_id": "RT3-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Model each acquisition as a discrete event with its own price, debt schedule and equity, and report net equity after debt."
+    },
+    {
+     "rank": 6,
+     "category": "personal risk",
+     "criticism": "Every 20%+ owner gives an unlimited personal guarantee. If the loan is not fully secured (goodwill-heavy deals usually are not), the lender must take available equity in personal real estate, and life insurance is required for a business dependent on one owner. At ~24 he would carry ~$0.85M of personal recourse.",
+     "evidence": "SOP collateral, life insurance and guarantee sections.",
+     "source_id": "RT3-S002",
+     "grade": "A",
+     "what_would_resolve_it": "Show a downside case (20% revenue loss) with debt service still covered, before signing."
+    },
+    {
+     "rank": 7,
+     "category": "uncle capital",
+     "criticism": "A gift is unlimited, clean equity. But the uncle cannot fix DSC: matching a 1.5x-revenue strategic bid needs ~$0.8-0.9M of extra equity earning a ~4% cash yield, and a PE-literate investor will refuse. If he owns 20% or more he must guarantee; under 20% he gets no non-tax distributions until the loan is repaid; a standby lender cannot also hold equity.",
+     "evidence": "SOP equity-source rules.",
+     "source_id": "RT3-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Limit the uncle's role to the gift or tuck-in mezzanine after 2 post-close fiscal years, as the analyst says. Do not count it in the base."
+    },
+    {
+     "rank": 8,
+     "category": "bankability of a young buyer",
+     "criticism": "The SOP sets no age or experience minimum, but lenders weigh 'management experience' and 'loan size relative to the age of the business'. The only lender page found (Live Oak, pest) returned 404, and SBA loan-level data was unreachable. Whether a 23-24-year-old gets an ~$850k Owner Buyout approved is unverified. Brokers cite SBA funding as a leading obstacle (38%).",
+     "evidence": "BizBuySell/SBT; SOP 'other factors'.",
+     "source_id": "RT3-S011",
+     "grade": "B",
+     "what_would_resolve_it": "Do an informational lender pre-screen (no application) during the 90-day test."
+    }
+   ],
+   "validation_test_critique": "It does test supply-side demand (a paid job, owners' openness, the employer's attitude), which is the right constraint. But '8 of 30 owners open to a succession conversation' is cheap talk, and a non-binding ROFO has almost no value. Neither tests price, which is where the plan breaks. Better thresholds: at least 3 owners state a price expectation \u22643x SDE (or \u22640.85x revenue); the employer agrees in writing to a price formula and to share tax returns at month 12; one lender pre-screen says part-time tenure counts or does not. Caution: canvassing 30 owners about succession while employed by one of them can damage the very relationship the plan depends on.",
+   "base_case_is_really_base": "No. It assumes a zero-slack 54-month clock, ~3 below-strategic tuck-ins a year in a ~$55M regional market, and equity value without debt. Its own cash path needs $273k of unfunded capital. Corrected base: revenue ~$2.1M, SDE ~$0.33M by year 10 (age ~29).",
+   "questions_for_analyst": [
+    "Which named independent employer would he join, and what is known about its owner's succession plans?",
+    "Does part-time term employment count toward 'actively participating ... 24 consecutive months' for any named lender?",
+    "What is the DSCR after 10% post-close attrition and a QoE-style normalisation, and what price keeps it \u22651.25?",
+    "Where do the 10% equity ($45-90k) and the ~$273k cumulative cash shortfall come from in the no-uncle case?",
+    "Why is acquisition debt not deducted from equity value?",
+    "How many central-IL independents above $0.8M revenue exist after excluding chain branches? Name them."
+   ],
+   "unable_to_verify": [
+    "Census EC/CBP pest counts (relied on analyst's A-grade extraction; not re-fetched)",
+    "Lender appetite for ~24-year-old Owner Buyout borrowers (Live Oak pest page 404; SBA FOIA data 404)",
+    "Pest-specific small-deal SDE multiples",
+    "Post-ownership-change customer attrition for small pest firms",
+    "Rollins per-deal multiples"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "launch_lag_months",
+  "owner_draw_start_month",
+  "new_cust_per_seller_month",
+  "max_new_cust_per_month"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F10",
+   "name": "Employee-to-owner acquisition of a central-Illinois pest-control route business, then tuck",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": -1800.0,
+   "sde_y3": -2380.4999999999995,
+   "sde_y5": -3148.2112499999994,
+   "sde_y10": 404793.78211462527,
+   "ebitda_after_wage_y5": -3148.2112499999994,
+   "ebitda_after_wage_y10": 316793.78211462527,
+   "cum_sde_10y": 978638.0367070399,
+   "min_cum_cash": -152073.66714546373,
+   "ev_y10": 1583968.9105731263,
+   "month_sde_5k": 76,
+   "month_sde_10k": 83,
+   "active_end": 12.947911072645194,
+   "pess_sde_y3": -2380.4999999999995,
+   "pess_min_cash": -239979.95894516943,
+   "opt_sde_y3": -2380.4999999999995,
+   "opt_sde_y10": 2246564.7855183096
+  },
+  {
+   "id": "F10",
+   "name": "Employee-to-owner acquisition of a central-Illinois pest-control route business, then tuck",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": -1800.0,
+   "sde_y3": -2380.4999999999995,
+   "sde_y5": -3148.2112499999994,
+   "sde_y10": 404793.78211462527,
+   "ebitda_after_wage_y5": -3148.2112499999994,
+   "ebitda_after_wage_y10": 316793.78211462527,
+   "cum_sde_10y": 978638.0367070399,
+   "min_cum_cash": -152073.66714546373,
+   "ev_y10": 1583968.9105731263,
+   "month_sde_5k": 76,
+   "month_sde_10k": 83,
+   "active_end": 12.947911072645194,
+   "pess_sde_y3": -2380.4999999999995,
+   "pess_min_cash": -239979.95894516943,
+   "opt_sde_y3": -2380.4999999999995,
+   "opt_sde_y10": 2246564.7855183096
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": -1800,
+  "sde_y3": -2380,
+  "sde_y5": 6524,
+  "sde_y10": 925827,
+  "min_cum_cash": -273352
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "C03",
+ "red_team_items": [
+  {
+   "red_team": "RT4",
+   "id": "C03",
+   "verdict": "FAILS (as primary)",
+   "rejection_as_primary_justified": "yes",
+   "steelman_case": "(1) The filter programme's base y3 SDE ($21k) beats three FINALISTS' own base cases (F02 $1.5k, F09 $9.3k, F10 -$2.4k) and its y10 collapse to $15k is the same whole-FTE driver artifact (per-account part-time driver: y10 ~$52-55k). (2) The stronger version is not delivery but labour-embedded change-out (analyst's own 'wrong if': +$4-6/filter, >$400/account/month), which turns a commodity drop-ship into a route service like F02 with switching costs. (3) The chemistry-fit version is B2B (not Amazon) calibration buffers/standards bundled with F07's calibration visits - cross-sell rather than a standalone brand. But: Champaign has 37+9 property-manager establishments (A), Filterbuy at $5.09 and Second Nature (2,500+ PM clients) cap price, GrowGeneration's -14.4% sales kills the hydroponics channel, and GMP labs need ISO 17034/NIST-traceable reference materials a student cannot certify. No version reaches finalist-level y10 or a $60M path.",
+   "most_damaging_finding": "Market ceiling, not margins: base plateaus at ~45-56 accounts with ~$105/month contribution each; a sales rep never pays back (analyst's own arithmetic), so capital cannot accelerate it.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "model mechanics (analyst too harsh at y10 only)",
+     "criticism": "Whole-FTE driver hire for ~5 accounts makes y10 SDE $15k; per-account part-time driver gives ~$52-55k. y3 unchanged.",
+     "evidence": "Recomputed",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Engine fix."
+    },
+    {
+     "rank": 2,
+     "category": "inconsistent bar",
+     "criticism": "Process rejects C03 while keeping F02/F09/F10, whose own base y3 is lower; finalists were kept for roll-up/acquisition optionality, which a filter route also has weakly.",
+     "evidence": "comparison_metrics base y3",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "State the selection criterion explicitly (y10/EV, not y3)."
+    },
+    {
+     "rank": 3,
+     "category": "commodity pricing (supports rejection)",
+     "criticism": "Filterbuy $5.09/filter retail and 'up to 40% below distributors' claims cap delivered price ~$6; contribution per account ~$105/month.",
+     "evidence": "C03-S029/S030",
+     "source_id": "RT4-S015",
+     "grade": "C",
+     "what_would_resolve_it": "Signed pilot orders at >=$6.50 or change-out labour fee."
+    }
+   ],
+   "validation_test_critique": "Good: tests signed standing orders and reorders with <$700 at risk; kill rules are concrete. It cannot test the account ceiling or churn beyond 90 days; add a change-out-labour price test (the only variant that changes the economics).",
+   "base_case_is_really_base": "yes for y3; no for y10 (artifact).",
+   "questions_for_analyst": [
+    "What happens to account value if change-out labour is sold at $5/filter?",
+    "Did you price B2B buffer/standard sales to F07 calibration customers?"
+   ],
+   "unable_to_verify": [
+    "Distributor filter costs (quote-only).",
+    "Amazon ACoS for pH/EC solutions."
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "customers_per_delivery_staff",
+  "delivery_staff_cost_month",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "C03",
+   "name": "Recurring HVAC-filter + turn-consumables delivery programme for property managers (Champai",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": -1030.0127676116022,
+   "sde_y3": 14966.628682703476,
+   "sde_y5": 26426.306387677523,
+   "sde_y10": 40110.81848675602,
+   "ebitda_after_wage_y5": 8876.475034259045,
+   "ebitda_after_wage_y10": 20960.60692127185,
+   "cum_sde_10y": 248874.0774038781,
+   "min_cum_cash": -3816.4623377924404,
+   "ev_y10": 62881.82076381555,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 33.91393432155287,
+   "pess_sde_y3": -3691.1696054765684,
+   "pess_min_cash": -93493.87230963698,
+   "opt_sde_y3": 115944.04604199111,
+   "opt_sde_y10": 659878.7432988251
+  },
+  {
+   "id": "C03",
+   "name": "Recurring HVAC-filter + turn-consumables delivery programme for property managers (Champai",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": -1030.0127676116022,
+   "sde_y3": 40244.397416118314,
+   "sde_y5": 64668.553047796755,
+   "sde_y10": 99949.92305304972,
+   "ebitda_after_wage_y5": 19668.55304779676,
+   "ebitda_after_wage_y10": 54949.923053049715,
+   "cum_sde_10y": 612401.6142461996,
+   "min_cum_cash": -5445.145829833687,
+   "ev_y10": 164849.76915914915,
+   "month_sde_5k": 49,
+   "month_sde_10k": null,
+   "active_end": 89.36219593239821,
+   "pess_sde_y3": -3691.1696054765684,
+   "pess_min_cash": -93493.87230963698,
+   "opt_sde_y3": 115944.04604199111,
+   "opt_sde_y10": 659878.7432988251
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": -396,
+  "sde_y3": 21104,
+  "sde_y5": 37225,
+  "sde_y10": 15048,
+  "min_cum_cash": -3875
+ }
+}

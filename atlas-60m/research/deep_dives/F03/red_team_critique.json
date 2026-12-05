@@ -1,0 +1,159 @@
+{
+ "id": "F03",
+ "red_team_items": [
+  {
+   "red_team": "RT3",
+   "id": "F03",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The model's base case is not a base case. It assumes he leaves medicine (0.6 FTE from year 2), sells at the survivor-producer rate, and wins $8.5k-premium accounts. Correcting just the founder's own failure discount and account size (Insureon micro-account medians) cuts base SDE to ~$16k in year 3, ~$34k in year 5 and ~$57k in year 10, against the analyst's $42k/$85k. The acquisition arithmetic also only works for small books. Book asset purchases fall under SBA 'Initial Acquisition': 10% equity that cannot be waived, DSC 1.25, no earnouts. Whole agencies only pencil at about 5x EBITDA or less, while the market average is 11.5x upfront.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "premed conflict / base case",
+     "criticism": "Every positive scenario needs him to quit the medical track by ~22. In the pessimistic case (he stays premed) the book stalls at ~50 accounts. The base hides a binary life choice inside a blended FTE of 0.6.",
+     "evidence": "Analyst's own model notes and pessimistic run (SDE y10 -$16k); RT3 re-run.",
+     "source_id": "RT3-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Present two explicit bases, 'stays premed' and 'commits full-time by 22', with a decision date. Weight the comparison by an explicit probability."
+    },
+    {
+     "rank": 2,
+     "category": "unrealistic earnings / survivorship",
+     "criticism": "Founder productivity uses the Reagan survivor rate (5 accounts/FTE-month), which is full-time hires at $23M agencies. Hired producers are discounted for ~50% failure, but the founder is not. He is also part-time, 19, and writes through an aggregator where the carrier's sales team may handle the prospect.",
+     "evidence": "Reagan: 1,025 young producers, roughly half unsuccessful; Smart Start text.",
+     "source_id": "RT3-S013",
+     "grade": "B",
+     "what_would_resolve_it": "Measure his own accounts per 10 selling hours over the first 120 days, and re-base the model on that number."
+    },
+    {
+     "rank": 3,
+     "category": "overestimated account size",
+     "criticism": "An $8.5k average premium is an assumption. The businesses a newcomer wins skew micro: BOP $83/month plus WC $54/month gives ~$160/yr of retained commission. At a $50/month base, the organic agency is a ~$90-140k revenue wage business by year 10.",
+     "evidence": "Insureon median premiums.",
+     "source_id": "F03-S024",
+     "grade": "C",
+     "what_would_resolve_it": "Record the premium of every quoted account in the $1k test. Continue only if the median retained commission is at least $600/yr."
+    },
+    {
+     "rank": 4,
+     "category": "acquisition arithmetic / SBA rules",
+     "criticism": "The analyst assumes book purchases can use Business Expansion (DSC 1.15, waivable equity). The SOP lists 'a small business acquiring another small business through an asset purchase' under Initial Acquisition: 10% equity that cannot be reduced, DSC 1.25, and QoE at $3M or more. Business Expansion requires buying 100% of the ownership interest. Earnouts are prohibited and the seller may only consult for up to 24 months, which removes the usual retention-earnout protection in book deals. Those deals must therefore be seller-financed outside SBA, or he bears the attrition risk.",
+     "evidence": "SOP 50 10 8.1 Appendix 15 text.",
+     "source_id": "RT3-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Get a written lender view (preferred SBA lender) on how a book asset purchase by his agency would be categorised. Model book deals as seller-note or retention deals outside SBA."
+    },
+    {
+     "rank": 5,
+     "category": "price competition",
+     "criticism": "For a $1.5M-revenue agency with 30% EBITDA after market comp, SBA DSCR is 1.30 at 5x, 1.08 at 6x and 0.93 at 7x. At MarshBerry's 11.5x upfront it is 0.57 and needs $518k of cash equity. He can only win off-market deals priced below process prices; Sica|Fletcher via Ad Astra says process deals clear ~25% higher. Small books at 1.5-1.75x commissions do pencil (DSCR 1.65-1.93 at a 50% incremental margin), but 2.5x is marginal (1.15).",
+     "evidence": "RT3 arithmetic table; MarshBerry; Ad Astra.",
+     "source_id": "RT3-S016",
+     "grade": "E",
+     "what_would_resolve_it": "Get 3+ real small-book or agency offering memoranda or closed-deal prices in central Illinois (listing sites were blocked)."
+    },
+    {
+     "rank": 6,
+     "category": "supply of orphaned books",
+     "criticism": "87% of agencies have a perpetuation tool or plan (on par with 85% in 2024). Tracked M&A is ~854 deals a year across ~37k agencies (~2.3%/yr), mostly to PE-backed buyers using earnouts. Orphaned supply is mainly tiny personal-lines books. That is enough to build a $0.3-1M EBITDA agency, but not a $5-8M platform without competing at PE prices.",
+     "evidence": "Big I 2026 page; MarshBerry.",
+     "source_id": "RT3-S004",
+     "grade": "B",
+     "what_would_resolve_it": "Count central-IL agencies whose principals are 60+ with no second licensed producer (IDOI/NIPR producer lookups by agency) and test 20 conversations about price expectations."
+    },
+    {
+     "rank": 7,
+     "category": "scaling / SBA ceiling",
+     "criticism": "SBA's aggregate guaranty cap of $3.75M per borrower and affiliates (~$5M of loans) limits an SBA-financed platform to roughly $0.8-1M EBITDA at 5x. Beyond that he needs senior/PE capital at platform multiples, with dilution. A $5-8M EBITDA agency is a ~$17-27M revenue firm, roughly a top-150 US agency.",
+     "evidence": "SOP loan limits.",
+     "source_id": "RT3-S002",
+     "grade": "A",
+     "what_would_resolve_it": "Lay out a capital stack showing how acquisitions beyond ~$5M of SBA debt are funded and what ownership he keeps."
+    },
+    {
+     "rank": 8,
+     "category": "platform dependence / credibility",
+     "criticism": "Carrier access depends on an aggregator. Renaissance requires P&C experience and SIAA says start-ups succeed with 2+ years. Smart Start's page says nothing on whether it accepts a 19-year-old principal.",
+     "evidence": "Smart Start page; F03-S021/S022.",
+     "source_id": "RT3-S007",
+     "grade": "C",
+     "what_would_resolve_it": "Read Smart Choice's Illinois agency agreement terms (public documents only) or get written acceptance terms after licensing."
+    }
+   ],
+   "validation_test_critique": "About $700 of the $1,000 buys the licence. The licence is a real option, but it is not a demand test. Bound policies and BOR letters are real demand, but 3 binds in 120 days carries almost no statistical weight. If he binds as an employee on the agency's carriers and leads, it proves the agency's demand, not his. The test checks nothing about the enterprise thesis: seller willingness at \u22641.75x, lender categorisation, or retention of a purchased book. Add: median retained commission per account \u2265$600; accounts per 10 selling hours; 10 conversations with agency principals aged 60+ recording asking-price expectations; one lender pre-screen conversation (no application).",
+   "base_case_is_really_base": "No. It is conditional on leaving premed, uses survivor-level productivity and an $8.5k average account, and hires producers whose payoff falls outside the window. Corrected base SDE: ~$16k (y3), ~$34k (y5), ~$57k (y10) without producer hires.",
+   "questions_for_analyst": [
+    "What share of accounts a 19-year-old actually wins are micro (<$300 commission)?",
+    "Under SOP 50 10 8.1, is an asset purchase of a book by his agency Initial Acquisition (non-waivable equity) or Business Expansion? Name the lender that told you otherwise.",
+    "How are retention protections handled in an SBA book deal when earnouts are prohibited and the seller can only consult for up to 24 months?",
+    "Why is the founder not discounted for the ~50% producer failure rate applied to hires?",
+    "How is growth past ~$5M of SBA debt financed, and what ownership does he keep?",
+    "What happens to the plan if he matriculates to medical school in 2029-30?"
+   ],
+   "unable_to_verify": [
+    "Live Illinois book/agency asking prices (listing sites 403 per analyst; not retried)",
+    "Smart Choice eligibility for a 19-year-old principal",
+    "Lender categorisation of book asset purchases in practice",
+    "Share of Big I's 87% whose plan is an internal successor vs sale to an outside buyer"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "new_cust_per_seller_month",
+  "recurring_rev_per_cust_month",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F03",
+   "name": "Illinois P&C producer -> own commercial-lines agency (aggregator) -> book acquisitions / a",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": -2809.1710190210165,
+   "sde_y3": 6514.529561688534,
+   "sde_y5": 13807.451299625325,
+   "sde_y10": 15695.404857273721,
+   "ebitda_after_wage_y5": -4090.816864924804,
+   "ebitda_after_wage_y10": -3397.690144672265,
+   "cum_sde_10y": 115080.60787317144,
+   "min_cum_cash": -56017.03842313803,
+   "ev_y10": 0.0,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 61.212970830222,
+   "pess_sde_y3": -6188.337575024407,
+   "pess_min_cash": -136590.55738845505,
+   "opt_sde_y3": 109179.6999967408,
+   "opt_sde_y10": 735045.7766483184
+  },
+  {
+   "id": "F03",
+   "name": "Illinois P&C producer -> own commercial-lines agency (aggregator) -> book acquisitions / a",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": -2809.1710190210165,
+   "sde_y3": 22277.21605501401,
+   "sde_y5": 48046.15961444644,
+   "sde_y10": 83397.98513119086,
+   "ebitda_after_wage_y5": -1055.8461813054469,
+   "ebitda_after_wage_y10": 30347.98513119086,
+   "cum_sde_10y": 474993.2469389312,
+   "min_cum_cash": -3305.116503580755,
+   "ev_y10": 151739.9256559543,
+   "month_sde_5k": 69,
+   "month_sde_10k": null,
+   "active_end": 160.9757136733099,
+   "pess_sde_y3": -6188.337575024407,
+   "pess_min_cash": -136590.55738845505,
+   "opt_sde_y3": 109179.6999967408,
+   "opt_sde_y10": 735045.7766483184
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": -1687,
+  "sde_y3": 41555,
+  "sde_y5": 84553,
+  "sde_y10": 24005,
+  "min_cum_cash": -2299
+ }
+}

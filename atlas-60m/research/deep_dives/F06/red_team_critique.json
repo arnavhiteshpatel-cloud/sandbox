@@ -1,0 +1,140 @@
+{
+ "id": "F06",
+ "red_team_items": [
+  {
+   "red_team": "RT2",
+   "id": "F06",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Supply, not demand or founder time, is the binding constraint, and the model ignores it. The State of Illinois surplus auction site (iBid) showed 'No items found' in Lab Equipment on 2026-12-05 and had no University of Illinois storefront. Viewing at the state warehouse is 'Virtual Only', so he cannot inspect before he buys. The analyst found 9 centrifuge lots nationally on Public Surplus. Yet the base demand ceiling of 40 units a month never binds. With a realistic 6 a month the base barely changes (it is founder-capped anyway), but the optimistic scale-up collapses: the 5 hired sourcers have nothing to source.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "supply constraint / scaling",
+     "criticism": "Accessible public lab-equipment supply is thin. iBid IL Lab Equipment had 0 lots, there was no UIUC storefront, and viewing is virtual only. Public Surplus had 9 centrifuge, 5 incubator and 4 microscope lots nationally (analyst). Professional repeat bidders already compete for these lots. Optimistic hiring of 1\u20135 sourcers is impossible without proprietary supply (consignment or lab cleanouts).",
+     "evidence": "iBid 2026-12-05",
+     "source_id": "RT2-S007",
+     "grade": "B",
+     "what_would_resolve_it": "Week-1 evidence of a recurring channel: written UIUC surplus access rules plus 8 or more qualifying lots a month within 250 miles, logged for 8 weeks."
+    },
+    {
+     "rank": 2,
+     "category": "unverifiable prices / overestimated margins",
+     "criticism": "The ASP of $1,100 and the 25% acquisition cost come from asking prices (LabX lots, Marshall recertified with a 6-month warranty). No sold price or hammer price was observed. The base mix includes low-value benchtop gear. At $900 ASP and a 6/month cap, base year-3 SDE is about $20k and EBITDA after wage about \u2212$2.5k.",
+     "evidence": "Analyst F06 summary; RT2 re-run",
+     "source_id": "RT2-S017",
+     "grade": "D/E",
+     "what_would_resolve_it": "A 100-comp eBay sold sheet built manually in a browser (bots are blocked), plus 10 completed buy-sell cycles."
+    },
+    {
+     "rank": 3,
+     "category": "weak earnings / wage not profit",
+     "criticism": "Base owner earnings of $20\u201326k for about 7\u20138 h per unit is a part-time wage (about $45\u201360/h before risk). It is not an asset: the exit is close to zero because it depends on the founder.",
+     "evidence": "comparison_metrics",
+     "source_id": "RT2-S018",
+     "grade": "E",
+     "what_would_resolve_it": "n/a"
+    },
+    {
+     "rank": 4,
+     "category": "platform dependence",
+     "criticism": "eBay takes 13.6%, and it plus LabX is the main sales channel. Returns and freight damage on heavy, fragile instruments, and buyer disputes, carry eBay's policy risk.",
+     "evidence": "F06-S001",
+     "source_id": "RT2-S018",
+     "grade": "A",
+     "what_would_resolve_it": "Measure the direct-buyer share by day 90."
+    },
+    {
+     "rank": 5,
+     "category": "regulatory/ethical",
+     "criticism": "There are real hazards (decontamination under OSHA 1910.1030, radioactive-source devices, refrigerants), and the analyst handles them sensibly. If the founder sells consigned equipment from UIUC labs he works in, that raises state-property and COI questions: university-owned equipment generally cannot be consigned by a PI to a private reseller.",
+     "evidence": "State surplus rules not fetched (ilga blocked)",
+     "source_id": "RT2-S020",
+     "grade": "U",
+     "what_would_resolve_it": "Get UIUC property-disposal rules in writing before any consignment pitch to UIUC labs."
+    },
+    {
+     "rank": 6,
+     "category": "founder fit",
+     "criticism": "The science background is genuinely useful here (valuing instruments, function testing, credibility with lab managers), but that advantage applies to a business with a low ceiling.",
+     "evidence": "n/a",
+     "source_id": "RT2-S017",
+     "grade": "E",
+     "what_would_resolve_it": "n/a"
+    }
+   ],
+   "validation_test_critique": "It is the most honest test of the three: real money, real sales, measured contribution and $/hour. But 6 units is too few for the contribution percentage to mean much. The 'buy at 30% or less of median sold comp' rule depends on sold data the analyst could not observe. The most important threshold, 8 or more qualified buying opportunities a month within 250 miles, should be the primary gate rather than one item in a list of conditions. Add: at least half the units must come from a repeatable source, not one-off luck.",
+   "base_case_is_really_base": "Partly. It is a modest part-time base and honestly labelled. But it is built on asking-price anchors (D), and its supply ceiling (40/month) is not evidenced. The optimistic case (y10 SDE $914k) depends on supply that does not appear to exist.",
+   "questions_for_analyst": [
+    "How does UIUC dispose of lab surplus, and can a student reseller buy it?",
+    "How many qualifying lots closed within 250 miles in the last 90 days, and at what hammer prices?",
+    "What is the realised eBay sold median for the 15 target models?",
+    "Can UIUC-owned equipment be consigned by a PI at all?"
+   ],
+   "unable_to_verify": [
+    "eBay sold prices (403)",
+    "GovDeals/EquipNet volumes",
+    "UIUC surplus channel (OBFS pages 404)",
+    "Illinois state-property statute (ilga blocked)"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "max_new_cust_per_month",
+  "one_time_rev_per_new_cust",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F06",
+   "name": "Used / refurbished lab equipment recommerce (consign-first, then buy-test-resell), Champai",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 6551.999999999997,
+   "sde_y3": 9249.569279999996,
+   "sde_y5": 7615.201333247996,
+   "sde_y10": -3158.2167501515864,
+   "ebitda_after_wage_y5": -8314.798666752004,
+   "ebitda_after_wage_y10": -19088.216750151587,
+   "cum_sde_10y": 52476.47828805843,
+   "min_cum_cash": -4659.000000000001,
+   "ev_y10": 0.0,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 3.5999999999999996,
+   "pess_sde_y3": -4712.4,
+   "pess_min_cash": -70447.22625595145,
+   "opt_sde_y3": 93088.48320000002,
+   "opt_sde_y10": -25382.075608606043
+  },
+  {
+   "id": "F06",
+   "name": "Used / refurbished lab equipment recommerce (consign-first, then buy-test-resell), Champai",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 6551.999999999997,
+   "sde_y3": 20023.9488,
+   "sde_y5": 19327.522222080002,
+   "sde_y10": 11247.60254281402,
+   "ebitda_after_wage_y5": -22072.477777919998,
+   "ebitda_after_wage_y10": -30152.39745718598,
+   "cum_sde_10y": 162960.57990516408,
+   "min_cum_cash": -4667.220000000003,
+   "ev_y10": 0.0,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 6.0,
+   "pess_sde_y3": -4712.4,
+   "pess_min_cash": -70447.22625595145,
+   "opt_sde_y3": 93088.48320000002,
+   "opt_sde_y10": -25382.075608606043
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 14881,
+  "sde_y3": 26410,
+  "sde_y5": 26234,
+  "sde_y10": 19651,
+  "min_cum_cash": -7848
+ }
+}

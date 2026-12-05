@@ -1,0 +1,142 @@
+{
+ "id": "F08",
+ "red_team_items": [
+  {
+   "red_team": "RT2",
+   "id": "F08",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The ICP the analyst can actually reach (newly enumerated Illinois organisations, about 70% counselors, social workers and NPs) is the population free platforms already serve. Grow, Headway and Alma credential them for free and bill payers for them ('Clients pay $21/session' with insurance). Therapy practices can also self-bill in SimplePractice at $1.79 a claim (about $320 a month for 180 claims, against $1,100 a month at 6%). Offshore billers publish 2.49\u20132.99% starting rates, and CareCloud says offshore labour costs 15\u201317% of US labour. With a blended $950 a month, $400 onboarding and a 0.5-FTE founder, base year-3 SDE goes from $34k to about \u2212$11k. The business works only if he pivots to complex-billing specialties (PT/OT/SLP, chiropractic, multi-provider groups) and grows by buying books on earn-out.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "insufficient differentiation / commoditisation",
+     "criticism": "The credentialing entry offer is free or $99\u2013149 (Grow, Headway, Alma; MedSole $99; SimplePractice $149, free on sign-up). The recurring billing is squeezed by DIY at $1.79/claim and offshore at 2.5\u20133%. A US-based student biller at 6% has a plausible but unproven niche: practices with high denial rates that want a local, accountable firm.",
+     "evidence": "SimplePractice pricing; MedSole blog",
+     "source_id": "RT2-S014",
+     "grade": "C",
+     "what_would_resolve_it": "Day-90 data: share of lost prospects citing free platforms or DIY, and the fee actually signed."
+    },
+    {
+     "rank": 2,
+     "category": "unverified demand / acquisition cost",
+     "criticism": "The close rate (1.4 billing clients per FTE-month) and churn (2%/month) have no benchmark, as the analyst admits. Billing switching takes 45\u201390 days, and trust in a 19-year-old handling PHI and cash flow is the biggest barrier. The base hires sellers in year 3 regardless of results.",
+     "evidence": "F08 funnel (E)",
+     "source_id": "RT2-S018",
+     "grade": "E",
+     "what_would_resolve_it": "Measured closes from the $1k test; tie seller hires to evidence in the model."
+    },
+    {
+     "rank": 3,
+     "category": "regulatory (Medicaid percentage rule omitted)",
+     "criticism": "The analyst cites Medicare's 42 CFR 424.73 but not Medicaid's 42 CFR 447.10(f). Where a billing agent receives payment, it bars any percentage fee. Counselors and social workers depend heavily on Illinois Medicaid MCOs, so every percentage contract must route payment to an account the practice controls. Illinois fee-splitting risk for non-physicians looks lower than feared: the Social Work Act 225 ILCS 20/19(1)(l) bans only compensation for services 'not actually rendered' and carves out bona fide independent-contractor arrangements.",
+     "evidence": "Cornell 447.10; FindLaw 225 ILCS 20/19",
+     "source_id": "RT2-S011",
+     "grade": "A",
+     "what_would_resolve_it": "Get a contract template reviewed by counsel covering 22.2(d), 447.10 and 424.73, with deposits going to a practice-controlled lockbox."
+    },
+    {
+     "rank": 4,
+     "category": "HIPAA burden understated",
+     "criticism": "Penalties are understated. The analyst cites the unadjusted $100\u2013$50k. The 2025 inflation-adjusted figures are $145\u2013$73,011 per violation, with an annual cap of $2.19M. As a business associate, the founder needs a Security Rule risk analysis, BAAs, MFA, encrypted devices and cyber cover from day one. Insurance medians quoted are for all industries; healthcare billing will cost more.",
+     "evidence": "45 CFR 102.3",
+     "source_id": "RT2-S012",
+     "grade": "A",
+     "what_would_resolve_it": "Get real quotes for cyber and E&O as a healthcare business associate (read-only online quote pages)."
+    },
+    {
+     "rank": 5,
+     "category": "model mechanics",
+     "criticism": "The base case sits on 0.6 founder FTE (other analysts use 0.5) and a 6% fee. The pessimistic case's \u2212$742k is an artefact of fixed opex growing 40% a year compounded with only 7 clients, so it is not informative. The optimistic SDE margin of about 59% (y3 $675k on $1.14M) is far above what scaled RCM firms earn.",
+     "evidence": "RT2 re-run",
+     "source_id": "RT2-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Cap fixed-opex growth to scale; benchmark optimistic margins."
+    },
+    {
+     "rank": 6,
+     "category": "founder fit",
+     "criticism": "The premed/science background adds almost nothing to payer enrollment, claims scrubbing and AR follow-up. These are process and administrative skills where offshore teams compete. The fit is mostly a story, apart from comfort with clinicians and medical vocabulary.",
+     "evidence": "n/a",
+     "source_id": "RT2-S015",
+     "grade": "E",
+     "what_would_resolve_it": "n/a"
+    }
+   ],
+   "validation_test_critique": "The 8 paid credentialing clients (about $3k) test the commoditised hook, not the business. The '2 signed billing agreements at 5% or more' gate is the right one, but n=2 is weak, and a signature is not a working account. Require at least 1 month of live claims, with measured founder hours per client and fee realised (the $500 contribution figure depends on 10 clients per biller). The kill trigger ('more than 40% say they'll use free credentialing') is meaningful and should apply to billing too: kill if more than 40% of qualified billing prospects say DIY/EHR or offshore at 3% or less is good enough.",
+   "base_case_is_really_base": "No. The 6% fee, the 1.4 closes per FTE-month, 0.6 founder FTE and $700 of onboarding revenue are all at the hopeful end. Corrected base: year-3 SDE about \u2212$11k, year-5 about $22k, year-10 about $350k, provided seller hires happen as scripted.",
+   "questions_for_analyst": [
+    "What share of the 117 new target orgs a month are already on Grow, Headway, Alma or Rula, or self-billing in an EHR?",
+    "What fee have real small PT/OT/SLP practices in Illinois signed recently?",
+    "Is the Medicaid 447.10(f) structure built into the contract?",
+    "What is the realistic number of claims per biller once denials, appeals, patient statements and calls are included?",
+    "Was the Medical Practice Act's repeal/sunset date extended?"
+   ],
+   "unable_to_verify": [
+    "Headway clinician billing terms (403)",
+    "RevNu acquisition note in CareCloud 10-K (not reached)",
+    "Medical Practice Act sunset (ilga blocked)",
+    "Funnel and churn benchmarks (none public)"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "one_time_rev_per_new_cust",
+  "founder_eff_y2p",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F08",
+   "name": "Illinois small-practice billing/RCM with credentialing entry offer",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 5007.566270911514,
+   "sde_y3": -7247.188019104981,
+   "sde_y5": 16659.500491187482,
+   "sde_y10": 306220.47781337425,
+   "ebitda_after_wage_y5": -10340.49950881252,
+   "ebitda_after_wage_y10": 279220.47781337425,
+   "cum_sde_10y": 941958.610617496,
+   "min_cum_cash": -45148.94834693609,
+   "ev_y10": 837661.4334401228,
+   "month_sde_5k": 62,
+   "month_sde_10k": 84,
+   "active_end": 124.44028133239887,
+   "pess_sde_y3": -4008.0779234408124,
+   "pess_min_cash": -520453.24957531365,
+   "opt_sde_y3": 619783.8805968363,
+   "opt_sde_y10": 4797383.206988836
+  },
+  {
+   "id": "F08",
+   "name": "Illinois small-practice billing/RCM with credentialing entry offer",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 5007.566270911514,
+   "sde_y3": 42898.14047961686,
+   "sde_y5": 116672.34888243175,
+   "sde_y10": 491899.41977930506,
+   "ebitda_after_wage_y5": 56672.34888243175,
+   "ebitda_after_wage_y10": 431899.41977930506,
+   "cum_sde_10y": 1962525.8774761076,
+   "min_cum_cash": -2296.4291375000003,
+   "ev_y10": 1295698.259337915,
+   "month_sde_5k": 19,
+   "month_sde_10k": 44,
+   "active_end": 155.49130783447208,
+   "pess_sde_y3": -4008.0779234408124,
+   "pess_min_cash": -520453.24957531365,
+   "opt_sde_y3": 619783.8805968363,
+   "opt_sde_y10": 4797383.206988836
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 9841,
+  "sde_y3": 34314,
+  "sde_y5": 131127,
+  "sde_y10": 640305,
+  "min_cum_cash": -2271
+ }
+}

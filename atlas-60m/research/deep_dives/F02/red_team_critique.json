@@ -1,0 +1,139 @@
+{
+ "id": "F02",
+ "red_team_items": [
+  {
+   "red_team": "RT3",
+   "id": "F02",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Neither leg produces enterprise value. Organically, by the analyst's own base, year-5 SDE is ~$12k, or ~$6.6k without a trip charge the main regional competitor does not levy. On acquisitions, once the owner-technician's labour is replaced, a micro route ($300k revenue, $75k SDE) has ~$25k of EBITDA. That gives DSCR 0.97 even at 2.0x SDE on a Prime+6% SBA loan. Only $1M+ firms pencil (DSCR 1.29 at 3x SDE), and those are what Pye-Barker (100+ deals in two years) and APi pay ~1.4x revenue for (DSCR 0.60).",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "acquisition arithmetic",
+     "criticism": "Micro routes are mostly the owner's job. After a $50k replacement wage they cover debt service only at \u2264~1.9x SDE, and small 7(a) loans carry up to Prime+6% (13%). A $1M firm at 3x SDE works (DSCR 1.29). At a Chubb-like 1.4x revenue it does not (0.60).",
+     "evidence": "RT3 arithmetic; SOP rate caps.",
+     "source_id": "RT3-S016",
+     "grade": "E",
+     "what_would_resolve_it": "Get financials of 2-3 downstate 1-3-technician firms from the OSFM list (public info only) to test real margins and owner wages."
+    },
+    {
+     "rank": 2,
+     "category": "consolidator competition",
+     "criticism": "Pye-Barker made 22 acquisitions in H1 2026 and 100+ in two years, and markets itself as the 'preferred partner' for exiting owners. It buys firms as young as 2016-founded. APi made 14 acquisitions in 2025.",
+     "evidence": "Pye-Barker PR; APi 10-K (analyst).",
+     "source_id": "RT3-S010",
+     "grade": "C",
+     "what_would_resolve_it": "Evidence of off-market downstate sales to individuals at \u22643x SDE."
+    },
+    {
+     "rank": 3,
+     "category": "organic economics",
+     "criticism": "Per-site revenue is unverified (U). The base assumes a $25-40 trip charge, but D I Fire (Ansul-authorised, serves Champaign County) advertises no trip charges. Correcting to $12/site/month gives base SDE of ~$6.6k (y5) and ~$18k (y10), a part-time wage.",
+     "evidence": "D I Fire page (analyst); RT3 re-run.",
+     "source_id": "F02-S022",
+     "grade": "C",
+     "what_would_resolve_it": "Collect 30+ real invoices in the $1k test, as the analyst proposes."
+    },
+    {
+     "rank": 4,
+     "category": "scaling / regulatory",
+     "criticism": "Reaching $5-8M EBITDA in fire and life safety requires sprinkler (inspector must be 21+, contractor licence $3,000) and alarm (experience requirement) capability, multi-state density, and competing head-on with APi, Pye-Barker and Cintas. An extinguisher-only firm at $5-8M EBITDA would need ~$35-50M of revenue.",
+     "evidence": "41 IAC 109.45; 68 IAC 1240.100 (analyst sources).",
+     "source_id": "F02-S036",
+     "grade": "A",
+     "what_would_resolve_it": "A credible multi-licence management plan; not achievable before ~25."
+    },
+    {
+     "rank": 5,
+     "category": "supply",
+     "criticism": "63 of 122 Illinois-addressed licensed distributors have \u22642 licensed employees, but 78 of the firms are in Chicago-metro ZIPs and only 43 are downstate. Supply exists, but buying them is mostly buying an owner's job.",
+     "evidence": "OSFM licensee list (analyst extraction).",
+     "source_id": "F02-S013",
+     "grade": "A",
+     "what_would_resolve_it": "Identify downstate firms with \u22653 technicians whose principals are near retirement."
+    },
+    {
+     "rank": 6,
+     "category": "premed conflict",
+     "criticism": "Field service needs daytime business hours, and the analyst's own base (0.3-0.5 FTE) yields a wage. Going full-time is the only route to the optimistic case.",
+     "evidence": "Analyst model.",
+     "source_id": "RT3-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Explicit career decision."
+    }
+   ],
+   "validation_test_critique": "Selling before licensure is illegal, so the test collects unpaid 'conditional agreements'. These cost the signer nothing and will overstate conversion. Price discovery (30 real invoices, tag-colour vendor census) is the valuable part. The 25-from-150 threshold is not meaningful without a deposit or a dated start obligation. Nothing tests the acquisition thesis. Add: a small refundable deposit, or a dated purchase order effective on licensure; and 3 conversations with downstate 1-3-technician owners about price.",
+   "base_case_is_really_base": "Broadly yes for the organic route (already weak), but its per-site price includes an unverified trip charge. Acquisitions, the only scaling path, are not modelled at all.",
+   "questions_for_analyst": [
+    "What do real Champaign invoices show per unit and per site?",
+    "What do downstate 1-3-technician firms earn after paying the owner a market technician wage?",
+    "What is a realistic insurance quote ($1M GL + workers' comp) for a 19-year-old sole operator?",
+    "Is there any evidence of Pye-Barker or APi paying \u22643x SDE for micro routes, i.e. room for an SBA buyer?"
+   ],
+   "unable_to_verify": [
+    "Private Illinois extinguisher service prices",
+    "Micro-route transaction multiples",
+    "Insurance cost for a new 19-year-old fire-equipment distributor",
+    "Pye-Barker deal prices (private)"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "recurring_rev_per_cust_month",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F02",
+   "name": "Portable fire-extinguisher inspection & service route (Champaign-Urbana, IL)",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": -10676.291178831485,
+   "sde_y3": -5966.080404622732,
+   "sde_y5": -2359.6536369419714,
+   "sde_y10": 523.2679872101044,
+   "ebitda_after_wage_y5": -18093.71199618237,
+   "ebitda_after_wage_y10": -16668.464201622497,
+   "cum_sde_10y": -31083.899607468047,
+   "min_cum_cash": -92873.58083227443,
+   "ev_y10": 0.0,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 224.05376795841207,
+   "pess_sde_y3": -21565.46024486766,
+   "pess_min_cash": -329562.40401661344,
+   "opt_sde_y3": 48681.93184212245,
+   "opt_sde_y10": 735685.749442328
+  },
+  {
+   "id": "F02",
+   "name": "Portable fire-extinguisher inspection & service route (Champaign-Urbana, IL)",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": -10676.291178831485,
+   "sde_y3": 4396.366930817527,
+   "sde_y5": 19394.22538033553,
+   "sde_y10": 31876.317718224254,
+   "ebitda_after_wage_y5": -24093.900615364044,
+   "ebitda_after_wage_y10": -13123.682281775744,
+   "cum_sde_10y": 165699.58791591355,
+   "min_cum_cash": -25221.65505187019,
+   "ev_y10": 0.0,
+   "month_sde_5k": null,
+   "month_sde_10k": null,
+   "active_end": 588.3099625908858,
+   "pess_sde_y3": -21565.46024486766,
+   "pess_min_cash": -329562.40401661344,
+   "opt_sde_y3": 48681.93184212245,
+   "opt_sde_y10": 735685.749442328
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": -10340,
+  "sde_y3": 1460,
+  "sde_y5": 12260,
+  "sde_y10": 29506,
+  "min_cum_cash": -29108
+ }
+}

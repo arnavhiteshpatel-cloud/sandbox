@@ -1,0 +1,139 @@
+{
+ "id": "F04",
+ "red_team_items": [
+  {
+   "red_team": "RT1",
+   "id": "F04",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Even on the analyst's own inputs, a hired account executive is value-destroying. Steady-state book is 0.7 x 1.5 / 8% churn = ~13 clients, contributing ~$5.0k/month after SDR delivery against ~$9.1k/month of AE cost and commission. With churn corrected to 10% (pilots cannot show closed instrument deals inside 30-90 days) the base case hits ~-$140k cumulative cash. And the core pricing unit, pay-per-held-meeting, has no named firm publishing it. Incumbents sell SDR seats, and SalesHive refuses per-meeting pricing because of disputes.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "unit economics / scaling",
+     "criticism": "The business only works as the founder's own labour. With SDR delivery at $4,500 per 2.5 clients, contribution is ~$384/client/month. A hired AE's steady-state book (~10-13 clients) covers less than half its cost. The base model's year-5 EBITDA after market wage is -$29k on the analyst's own inputs.",
+     "evidence": "simulate() and the closed-form steady state on F04 model_spec.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Only a price of $3,500+ with churn of 6% or lower changes this. Both would need to be measured on paying clients."
+    },
+    {
+     "rank": 2,
+     "category": "price evidence",
+     "criticism": "No named firm publishes per-meeting prices. The two blog ranges contradict each other (D). SalesHive explicitly refuses per-meeting pricing (C). The market sells seats ($4,249-$11,950/month). The $2,800 hybrid is an invention to be tested, not a market price.",
+     "evidence": "Analyst sources F04-S010..S015.",
+     "source_id": "F04-S010; F04-S013",
+     "grade": "C/D",
+     "what_would_resolve_it": "Collect 5+ signed pilots at the stated per-meeting price."
+    },
+    {
+     "rank": 3,
+     "category": "churn / sales cycle",
+     "criticism": "Instrument and LIMS deals take months, and academic demand is shocked (Bruker 10-K, A). Clients therefore judge pilots on 'meetings' they cannot convert inside 2-4 months. Month-to-month contracts are the norm, so 8%/month is optimistic.",
+     "evidence": "Analyst's own Bruker and contract-term evidence.",
+     "source_id": "F04-S010; F04-S012",
+     "grade": "A/C",
+     "what_would_resolve_it": "Track a 6-month logo retention on the first 3 clients; require client-confirmed opportunities, not held meetings."
+    },
+    {
+     "rank": 4,
+     "category": "founder edge / credibility",
+     "criticism": "The 'science fluency' edge is that of a chemistry undergraduate. The buyers are vendor sales VPs, and the prospects are PhD lab managers. There is no local advantage: Illinois has only 19 analytical-instrument establishments (A). Many small makers sell through distributors and independent reps, a substitute the analyst did not examine.",
+     "evidence": "F04-S001/S002 counts; distributor substitution is RT1 judgement (E).",
+     "source_id": "F04-S002",
+     "grade": "A/E",
+     "what_would_resolve_it": "In the test, record how many vendors already use distributors or independent reps, and why they would add an SDR agency."
+    },
+    {
+     "rank": 5,
+     "category": "AI / DIY compression",
+     "criticism": "The tool stack is $100-400/month (Apollo $49-99, Instantly $47-94, Clay $54+). AI-SDR products are marketed as agents. A vendor with even one inside rep can replicate a light programme. The AI-SDR price level could not be verified.",
+     "evidence": "F04-S017..S020; Apollo page ('Run agents that work in the background').",
+     "source_id": "RT1-S016; RT1-S015",
+     "grade": "C/U",
+     "what_would_resolve_it": "Ask every lost prospect what they use instead."
+    },
+    {
+     "rank": 6,
+     "category": "deliverability / regulatory",
+     "criticism": "Delivery means high-volume cold email into a narrow scientific audience under Gmail's <0.1% spam guidance and CAN-SPAM, which has no B2B exception and $53,088 per email penalties. One bad campaign can burn domains for all clients.",
+     "evidence": "F04-S004/S006 (A).",
+     "source_id": "F04-S004",
+     "grade": "A",
+     "what_would_resolve_it": "Hold the per-client send volume and complaint rate in the test, and include it in the kill criteria (the analyst has partly done this)."
+    }
+   ],
+   "validation_test_critique": "It tests whether vendors pay a $500 refundable setup fee and a per-meeting fee, which is real money. But the free 'proof meetings' contaminate the signal. 'Continue' (2 clients at $1,500+ by day 90) is ~4x the base trajectory (~0.5 clients). Show rate and the 20% opportunity rate are judged by the client after only a few meetings, so the sample is tiny. 6-12 month churn, the decisive variable, is unobservable. A pass would not show that an employee-delivered business is viable. Add an SDR-delivered pilot gate: one client delivered by a hired student SDR at >=25% contribution.",
+   "base_case_is_really_base": "Partly. Years 1-3 (~$16-51k SDE) are a plausible founder wage. The year-4+ hiring path is not a base case: it destroys value on the analyst's own inputs (year-5 SDE ~$1.6k, EBITDA after wage -$29k), and the optimistic $625k year-3 SDE is not credible.",
+   "questions_for_analyst": [
+    "Name one firm that sells pay-per-held-meeting to lab or instrument vendors, with a price.",
+    "What share of the 43 prospects sell through distributors or independent reps, and why would they add an outsourced SDR?",
+    "How will a client judge a meeting's value inside a 30-90 day pilot when cycles run months?",
+    "Why model hired AEs at all, when the steady-state book cannot cover AE cost?"
+   ],
+   "unable_to_verify": [
+    "AI-SDR prices (Artisan page rendered without prices)",
+    "Per-meeting price levels in any niche",
+    "Show-rate benchmarks",
+    "Illinois telephone statutes"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "monthly_churn",
+  "founder_eff_y1(cap)",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F04",
+   "name": "Specialist outbound appointment setting (pay-per-held-meeting hybrid) for lab / scientific",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 27927.909258696,
+   "sde_y3": 60072.290399167454,
+   "sde_y5": 59446.31965680748,
+   "sde_y10": -39009.07585612775,
+   "ebitda_after_wage_y5": 31618.31965680748,
+   "ebitda_after_wage_y10": -66837.07585612775,
+   "cum_sde_10y": 355662.96587115986,
+   "min_cum_cash": -755.4500000000002,
+   "ev_y10": 0.0,
+   "month_sde_5k": 30,
+   "month_sde_10k": null,
+   "active_end": 4.499976474428501,
+   "pess_sde_y3": 10930.16628217315,
+   "pess_min_cash": -62294.66108170911,
+   "opt_sde_y3": 606527.5254641039,
+   "opt_sde_y10": 2466172.5437443405
+  },
+  {
+   "id": "F04",
+   "name": "Specialist outbound appointment setting (pay-per-held-meeting hybrid) for lab / scientific",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "no hired sellers",
+   "sde_y1": 27927.909258696,
+   "sde_y3": 97854.04149044763,
+   "sde_y5": 116508.7456969548,
+   "sde_y10": 54634.83685309207,
+   "ebitda_after_wage_y5": 54668.7456969548,
+   "ebitda_after_wage_y10": -7205.163146907923,
+   "cum_sde_10y": 910415.2614973533,
+   "min_cum_cash": -755.4500000000002,
+   "ev_y10": 0.0,
+   "month_sde_5k": 15,
+   "month_sde_10k": null,
+   "active_end": 11.999890720843958,
+   "pess_sde_y3": 10930.16628217315,
+   "pess_min_cash": -62294.66108170911,
+   "opt_sde_y3": 606527.5254641039,
+   "opt_sde_y10": 2466172.5437443405
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 15897,
+  "sde_y3": 50520,
+  "sde_y5": 1623,
+  "sde_y10": 62951,
+  "min_cum_cash": -22215
+ }
+}

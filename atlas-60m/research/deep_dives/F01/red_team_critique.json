@@ -1,0 +1,154 @@
+{
+ "id": "F01",
+ "red_team_items": [
+  {
+   "red_team": "RT1",
+   "id": "F01",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The base case leaves out the founder's tax-season hours. He prepares every return himself (~6 h each by the analyst's own ops table), and the deadlines are statutory: W-2/1099 by Feb 1 2027 and 1120-S mid-March, both inside a semester that runs Jan 19-May 13. At the modelled ~30 clients that is ~180 h in Feb-Apr, his whole term-time budget, while the model assumes he is still selling at 0.5 FTE. Correcting this, plus Paychex-anchored churn (82-83% annual retention, A) and a realistic tax-attach price, roughly halves base year-3 SDE from $65k to ~$32k (EBITDA after market wage ~$8k).",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "founder time / seasonality",
+     "criticism": "Jan-Apr is both the peak selling window and the peak delivery window, and it sits inside the spring semester. The analyst's model spreads this across the year as a flat founder_eff, and founder tax-prep hours appear nowhere in the model (neither as cost nor as lost selling time). The EA exam cannot be taken in Mar-Apr, so the credential that is supposed to fix credibility arrives at the earliest in summer 2027.",
+     "evidence": "Spring 2027 instruction Jan 19-May 13; W-2 due Feb 1 2027; 1120-S due Mar 16 2026 (Mar 15 normally); no EA testing in Mar-Apr.",
+     "source_id": "RT1-S005; RT1-S004; RT1-S003; RT1-S006",
+     "grade": "A",
+     "what_would_resolve_it": "Re-model with a seasonal founder_eff (near zero selling Feb-Apr) and an explicit outsourced-prep cost per return, e.g. a contract EA at a quoted per-return fee. Alternatively drop tax returns until he is an EA and price bookkeeping and payroll alone."
+    },
+    {
+     "rank": 2,
+     "category": "trust / credibility",
+     "criticism": "To deliver, he needs QBO accountant access, a payroll admin role, bank feeds, employees' SSNs/W-4s and 7216 consent from a 5-30 person firm. The same owner would treat Google-account access (F05) far more casually. As a non-EA PTIN holder he has no representation rights. One unreasonable-position return costs at least $1,000 or 50% of the fee (IRC 6694), and a payroll miss creates employer penalties that fall on the client. Nothing in the evidence shows that trades owners hand this access to a 19-year-old. The analyst's mitigations (a contract EA reviewer and never holding funds) are sensible but untested.",
+     "evidence": "IRC 6694 penalties; IRS Pub 5708 Safeguards obligations (F01-S024); employer liability (F01-S022). No primary data on owner willingness; I tried a bookkeeper-fraud study and got HTTP 402.",
+     "source_id": "RT1-S013; RT1-S018",
+     "grade": "A/U",
+     "what_would_resolve_it": "Make the $1k test measure access, not just interest: the count of owners who sign an engagement letter AND grant QBO and payroll access within 14 days. Report the refusal reasons verbatim."
+    },
+    {
+     "rank": 3,
+     "category": "churn (graded E)",
+     "criticism": "1.5%/month is not conservative. Paychex, with ~800k clients, a 50-year brand and 30-day terms, retains 82-83% a year, which is ~1.6%/month. Construction establishments fail at ~44% within 5 years (BLS, F01-S028). Retention for a new firm should be at or below Paychex's, not above it.",
+     "evidence": "Payroll client retention 82-83% for FY2026 and FY2025.",
+     "source_id": "RT1-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Use 1.8% base and 2.5% pessimistic. Replace with measured 6- and 12-month logo retention before any backing."
+    },
+    {
+     "rank": 4,
+     "category": "price / AI compression",
+     "criticism": "AI pressure on this ICP is real but narrower than the analyst implies. Pilot's $99 tier is cash-basis with a standard chart of accounts and no payroll or tax, so it does not do job costing. The sharper threat is QuickBooks Live: 'expert' bookkeeping 'backed by Intuit's AI', sold inside the client's own ledger at an unpublished price. The $500 blend also assumes most clients buy returns from him, yet the analyst's own continue threshold accepts $350. At $350 the contribution after the half-time bookkeeper is ~$67/month, i.e. not a business.",
+     "evidence": "Pilot page; QB Live page; analyst unit economics ($227 delivery labour/client).",
+     "source_id": "RT1-S007; RT1-S008",
+     "grade": "C",
+     "what_would_resolve_it": "Price-test inside the $1k test at a $450 minimum average and record whether a CPA relationship already exists for returns (tax attach rate)."
+    },
+    {
+     "rank": 5,
+     "category": "validation thresholds",
+     "criticism": "The model's base funnel (0.3 FTE x 2.5/month after a 1-month lag) predicts ~1.5 clients by day 90, yet 'continue' needs 5. The base case therefore lands in 'pivot', so the test is a top-decile bar and the base case is unreconciled. The test cannot observe churn (expected <0.25 lost clients in 90 days). Its price floor ($350) is below break-even contribution.",
+     "evidence": "Recomputed with simulate(): base active clients month 3 = 1.5.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Raise the price floor to a $450 average. Add a 6-month retention gate (all 5 clients still paying at month 6, with at least one February deadline met) before any capital."
+    },
+    {
+     "rank": 6,
+     "category": "overlap with F05",
+     "criticism": "Same buyers. 8 of the ~47 named prospects appear in both F01's and F05's lists, and in Champaign County both draw on the same ~200 owner-operated trades firms. Running both would split ~15 h/week. On structural economics F01 dominates: a hired seller's steady-state book is ~97-117 clients for F01 vs ~21-25 for F05, because churn is 4x lower.",
+     "evidence": "Prospect overlap computation; hired-seller steady-state calculation.",
+     "source_id": "RT1-S021; RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Pick one. Use F05-style free Google audits only as a door-opener if they cost no delivery time."
+    },
+    {
+     "rank": 7,
+     "category": "scaling / ceiling",
+     "criticism": "The organic ceiling of $350-550k SDE needs a full-time founder. The $60M route depends on an untested buy-and-build or a later trades acquisition. Neither is evidenced beyond rules of thumb (Poe 1x revenue, C; PE multiples, D).",
+     "evidence": "Analyst's own sources F01-S026/S037.",
+     "source_id": "F01-S026; F01-S037",
+     "grade": "C/D",
+     "what_would_resolve_it": "Treat it as a capital-generation and deal-flow vehicle, not the $60M engine. Have it judged on SDE per founder-hour."
+    }
+   ],
+   "validation_test_critique": "It mostly tests real demand: deposits and signed retainers from strangers. Four flaws. (1) The continue bar of 5 retainers sits far above the model's base-case trajectory (~1.5 clients by day 90), so the base case falls in 'pivot'. (2) The $350 price floor yields near-zero contribution once a bookkeeper delivers, so a 'pass' at $350 is a fail economically. (3) Churn, the variable that drives value, cannot be observed in 90 days. (4) Starting in December puts the test through the Feb 1 and mid-March deadlines with an uncredentialed preparer. That is a good stress test, but it is also how a first-season error happens. Fixes: a $450 average-price floor, a 6-month retention gate, an explicit access-granted metric, and no tax returns in season 1 except under a contract EA who signs.",
+   "base_case_is_really_base": "No. It assumes ~0.5 FTE of selling from year 2 on top of delivery and unmodelled tax-prep hours, i.e. a founder averaging 20+ h/week while premed. It also assumes churn better than Paychex and a $500 blend that needs high tax attach. RT1-corrected base: year-3 SDE ~$32k (not $65k), year-5 ~$46k, EBITDA after market wage ~$8k in year 3. The analyst's base is roughly the 'leaves premed' case.",
+   "questions_for_analyst": [
+    "Where in the model are the founder's return-preparation hours (~6 h/return) charged, and what happens to selling FTE in Feb-Apr?",
+    "What share of ICP firms already have a CPA preparing their returns, i.e. what tax attach rate does the $500 blend assume?",
+    "Why is base churn (1.5%) better than Paychex's 82-83% annual retention?",
+    "Why does 'continue' accept $350 when contribution at $350 is ~$67/month after bookkeeper labour?",
+    "What are QuickBooks Live Full Service bookkeeping's actual prices? It sits inside every target client's software.",
+    "Will the contract EA/CPA sign as preparer or only review? Who carries 6694 exposure in season 1?"
+   ],
+   "unable_to_verify": [
+    "Illinois Public Accounting Act text (ilga.gov blocked; not retried)",
+    "Gusto pricing and accountant-partner terms (HTTP 403)",
+    "QuickBooks Live price (not published)",
+    "Owner willingness to grant payroll/bank access to a student (no data; Hiscox study HTTP 402)",
+    "2027 MCAT dates (AAMC 404)",
+    "Whether LocaliQ-style or Paychex-style churn applies to a micro-firm's first 2 years"
+   ]
+  }
+ ],
+ "input_corrections_applied": [
+  "monthly_churn",
+  "founder_eff_y1",
+  "founder_eff_y2p",
+  "recurring_rev_per_cust_month",
+  "founder_eff_y2p(cap)"
+ ],
+ "decision_table_rows": [
+  {
+   "id": "F01",
+   "name": "Trades-focused bookkeeping + payroll-admin + tax firm (Champaign-Urbana, founder becomes E",
+   "founder_case": "student (corrected base)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 11784.5757376953,
+   "sde_y3": 38683.595945107096,
+   "sde_y5": 45099.03176631286,
+   "sde_y10": 258426.8748566569,
+   "ebitda_after_wage_y5": 18099.031766312855,
+   "ebitda_after_wage_y10": 231426.8748566569,
+   "cum_sde_10y": 893937.3045156247,
+   "min_cum_cash": 550.0,
+   "ev_y10": 694280.6245699708,
+   "month_sde_5k": 60,
+   "month_sde_10k": 78,
+   "active_end": 154.03512673641038,
+   "pess_sde_y3": -8177.537570072878,
+   "pess_min_cash": -165432.58585709345,
+   "opt_sde_y3": 354476.37999934494,
+   "opt_sde_y10": 3707713.8581202105
+  },
+  {
+   "id": "F01",
+   "name": "Trades-focused bookkeeping + payroll-admin + tax firm (Champaign-Urbana, founder becomes E",
+   "founder_case": "full-time from year 2 (corrected)",
+   "hiring_policy": "analyst hire schedule",
+   "sde_y1": 11784.5757376953,
+   "sde_y3": 81474.4242557581,
+   "sde_y5": 128992.93497638722,
+   "sde_y10": 432286.22649924445,
+   "ebitda_after_wage_y5": 68992.93497638722,
+   "ebitda_after_wage_y10": 372286.22649924445,
+   "cum_sde_10y": 1799890.5242305156,
+   "min_cum_cash": 550.0,
+   "ev_y10": 1116858.6794977332,
+   "month_sde_5k": 24,
+   "month_sde_10k": 53,
+   "active_end": 213.7144375919771,
+   "pess_sde_y3": -8177.537570072878,
+   "pess_min_cash": -165432.58585709345,
+   "opt_sde_y3": 354476.37999934494,
+   "opt_sde_y10": 3707713.8581202105
+  }
+ ],
+ "analyst_base": {
+  "sde_y1": 4666,
+  "sde_y3": 65087,
+  "sde_y5": 125040,
+  "sde_y10": 527348,
+  "min_cum_cash": 550
+ }
+}
