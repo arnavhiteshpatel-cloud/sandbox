@@ -404,6 +404,18 @@ VALIDATION: dict[str, dict] = {
                     "n_admitted_fit": 48, "note": "all admitted passages not read in calibration; 3 of the 4 faults "
                                                   "were segmentation errors fixed afterwards, one is Vācaspati's text "
                                                   "filed as Vyāsa (a layer error the gate cannot see)"},
+    # acq-d (samples and judgments: logs/acq_d/<unit>.qg3-validation[.judgments].json, seed 20261209)
+    "pargiter-devi": {"gate": "qg3", "seed": 20261209, "precision": 0.817, "n_admitted_checked": 60,
+                      "n_admitted_fit": 49, "note": "60 of the 69 admitted passages; faults: '0 thou', 'Reverenoe', "
+                                                    "'A suras', 'month' for 'mouth', 'band' for 'hand', 'ait'"},
+    "pargiter-markandeya": {"gate": "qg3", "seed": 20261209, "precision": 0.733, "n_admitted_checked": 60,
+                            "n_admitted_fit": 44, "note": "real-word OCR substitutions the gate cannot see ('bad' "
+                                                          "for 'had', 'hit' for 'his', 'hound' for 'bound', 'Tama'), "
+                                                          "'1 am', 'Purina'"},
+    "buhler-dharmasutras": {"gate": "qg3", "seed": 20261209, "precision": 0.917, "n_admitted_checked": 60,
+                            "n_admitted_fit": 55, "note": "italic-transliteration debris ('(.Sudra', 'Grzhya-stitra', "
+                                                          "'Brahmarca') and one lost full stop; study scope for "
+                                                          "content in any case (STUDY_FOR_CONTENT)"},
     "woods-vacaspati": {"gate": "qg3", "precision": None,
                         "note": "23 of 303 pass (spaced full stops, « » marks, foot-notes interleaved); not validated"},
 }

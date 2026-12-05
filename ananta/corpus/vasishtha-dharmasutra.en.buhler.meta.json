@@ -1,0 +1,36 @@
+{
+ "edition_id": "vasishtha-dharmasutra.en.buhler",
+ "work_id": "vasishtha-dharmasutra",
+ "title": "Vasiṣṭha's Institutes of the Sacred Law (Vasiṣṭha Dharmasūtra) — tr. G. Bühler (Sacred Laws of the Āryas, SBE 14; American ed. 1898)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/details/sacredlawsofarya00buhliala",
+ "license": "Public domain: G. Bühler (1837–1898), The Sacred Laws of the Āryas, Sacred Books of the East vols. 2 (2nd ed., revised) and 14, American edition, New York: Christian Literature Company, 1898 (first published Oxford 1879/1882) — public domain in the US (published before 1931) and in India and life+70 countries (translator died 1898). Scan: Internet Archive sacredlawsofarya00buhliala (University of California Libraries), marked NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "G. Bühler (tr.), The Sacred Laws of the Āryas, SBE 14, American edition, New York 1898; OCR text: Internet Archive, https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.txt",
+ "ref_system": "adhyāya.sūtra (Bühler, SBE 14, chapters I–XXX)",
+ "author": "Georg Bühler (1837–1898)",
+ "year": "1898",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "1019 sūtras in 30 sections; DCS edition vasishtha-dharmasutra.sa.dcs has 1052 in 30. Sections whose highest Bühler sūtra number differs from the DCS count (found/DCS): 4: 37/39; 5: 9/11; 6: 44/45; 8: 17/18; 14: 48/47; 16: 36/38; 20: 47/48; 21: 33/34; 23: 47/50; 27: 21/22; 28: 22/23; 29: 21/22. Refs share the DCS shape but are Bühler's numbers; they are not claimed to align sūtra by sūtra. Verbatim check: 29/30 seeded random sūtras found word-for-word in the raw OCR text (failed: ['852']).",
+ "notes": "retrieval=study — dharmasūtra kept out of guidance for its content (as Manu, acq-b) and uncorrected OCR. | Context: the dharmasūtras are normative legal and ritual treatises of roughly the 3rd–1st centuries BCE. Their prescriptions on varṇa (caste), on women, on punishments graded by caste and on 'outcastes' are historically situated and were contested within the tradition and outside it; they are not guidance for anyone's life today. Quote them, if at all, as historical witnesses and say so. | Source and method: Internet Archive item sacredlawsofarya00buhliala (IA date 1898); title page read: SACRED LAWS OF THE ARYAS; GEORG BUHLER; 1898. Raw files: https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.txt (sha256 3cc39321ca1c895e941198e9151d25d192ad45622ae0e555e3b5d67674cd68d2), https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.xml (sha256 c82f557adfcaa3f038960e6ba0fc6b7a490e0bc809742aa9011bc49f88a836a3). Deterministic cleanup only: running heads removed, scan specks removed, sūtra numbers moved into the ref, section headings moved into the ref, end-of-line hyphenation joined, lines unwrapped; Bühler's foot-notes separated by type size and sequence and kept as kind 'note' passages '<ref>.n<k>'. Bühler's introductions and the index are not included. OCR errors, including the SBE italic transliteration artefacts, are left as printed by the OCR; the passage-level quality gate flags them. [quality gate qg3: 722/1508 passages pass the OCR-defect detector; edition stays study-only (no hand-checked validation sample)]",
+ "ingester": "ananta.ingest.buhler_dharmasutras",
+ "ingested_at": "2026-12-05T04:09:59+00:00",
+ "stats": {
+  "passages": 1508,
+  "chars": 205228,
+  "duplicate_refs": 0,
+  "quality_gate": {
+   "version": "qg3",
+   "passages": 1508,
+   "pass": 722,
+   "admitted_to_conversation": false,
+   "unit": "buhler-dharmasutras",
+   "validation": null
+  }
+ }
+}
