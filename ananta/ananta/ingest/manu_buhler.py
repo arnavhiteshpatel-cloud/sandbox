@@ -25,7 +25,6 @@ adhyāyas 1, 9 and 11, so this edition keeps its own ref_system (no automatic al
 from __future__ import annotations
 
 import gzip
-import itertools
 import json
 import re
 import sys
@@ -72,34 +71,9 @@ HAND_ALIGNMENT_CHECK = (
 
 # ------------------------------------------------------------------------------------------ numbers
 
-_OCR_DIGIT = {"I": "1", "l": "1", "i": "1", "|": "1", "!": "1", "T": "1", "t": "1", "J": "17", "j": "17", "L": "1",
-              "]": "17", "[": "1", "O": "0", "o": "0", "Q": "0", "D": "0", "S": "58", "s": "58", "B": "8",
-              "g": "9", "q": "9", "Z": "2", "z": "2", "G": "6", "b": "6", "A": "4", "n": "11", "H": "11",
-              "y": "7", "?": "7", "&": "8", "$": "8", "e": "6"}
-
 _NUM_HEAD = re.compile(r"^((?:'?[0-9IlLiTtJjSsOoQDBgqZzGbAnHy|!?&$\[\]e]'?){1,4}(?:\s[0-9IlTtio]{1,2}){0,2})"
                        r"(?:\s?[-–]\s?[0-9IlTtSsOoyj]{1,4})?\s?[.,·:]\s*")
 _JUNK_PREFIX = re.compile(r"^[^\w\s]{1,3}\s+|^[a-z]{1,2}[^\w\s]{0,2}\s+(?=\d)")
-
-
-def num_candidates(tok: str, limit: int = 256) -> set[int]:
-    """All integers an OCR'd number token can stand for (I/l/T→1, O/o→0, S→5|8, j→1|7, 'no'→110 …)."""
-    tok = tok.replace(" ", "").replace("'", "")
-    opts = []
-    for ch in tok:
-        if ch.isdigit():
-            opts.append([ch])
-        elif ch in _OCR_DIGIT:
-            v = _OCR_DIGIT[ch]
-            opts.append([v] if ch in "nH" else list(v))
-        else:
-            return set()
-    out = set()
-    for combo in itertools.islice(itertools.product(*opts), limit):
-        s = "".join(combo)
-        if s and len(s) <= 3:
-            out.add(int(s))
-    return out
 
 
 def leading_number(text: str) -> tuple[set[int], str, bool] | None:
@@ -114,7 +88,7 @@ def leading_number(text: str) -> tuple[set[int], str, bool] | None:
     tok = m.group(1)
     if not re.search(r"\d", tok) and not re.fullmatch(r"[IlTt|!ino]+", tok.replace(" ", "")):
         return None
-    cands = num_candidates(tok)
+    cands = c.num_candidates(tok)
     if not cands:
         return None
     after = m.group(0)[len(tok):].strip()

@@ -15,6 +15,7 @@ corrected.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import re
 import time
@@ -143,6 +144,33 @@ def pg_text(n: int, offline: bool = False) -> tuple[str, str, bytes]:
 
 
 # ------------------------------------------------------------------------------------------ OCR cleanup
+
+# characters an OCR engine commonly reads for a printed digit (values: the digits each may stand for)
+OCR_DIGIT = {"I": "1", "l": "1", "i": "1", "|": "1", "!": "1", "T": "1", "t": "1", "J": "17", "j": "17", "L": "1",
+             "]": "17", "[": "1", "O": "0", "o": "0", "Q": "0", "D": "0", "S": "58", "s": "58", "B": "8",
+             "g": "9", "q": "9", "Z": "2", "z": "2", "G": "6", "b": "6", "A": "4", "n": "11", "H": "11",
+             "y": "7", "?": "7", "&": "8", "$": "8", "e": "6"}
+
+
+def num_candidates(tok: str, limit: int = 256) -> set[int]:
+    """All integers an OCR'd number token can stand for (I/l/T→1, O/o→0, S→5|8, j→1|7, 'no'→110 …)."""
+    tok = tok.replace(" ", "").replace("'", "")
+    opts = []
+    for ch in tok:
+        if ch.isdigit():
+            opts.append([ch])
+        elif ch in OCR_DIGIT:
+            v = OCR_DIGIT[ch]
+            opts.append([v] if ch in "nH" else list(v))
+        else:
+            return set()
+    out = set()
+    for combo in itertools.islice(itertools.product(*opts), limit):
+        s = "".join(combo)
+        if s and len(s) <= 3:
+            out.add(int(s))
+    return out
+
 
 def nfc(s: str) -> str:
     return unicodedata.normalize("NFC", s)
