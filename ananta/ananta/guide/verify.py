@@ -119,7 +119,13 @@ _SUGGEST = re.compile(
     r"(?:keh|kah|bol|pooch|puch|samjha)\s*(?:sakte|sakti|sakta)\s+(?:hain|ho|hai|hoon)|"
     r"(?:kahiye|boliye|poochiye|puchiye|samjhaiye)|(?:ask|asking|tell|telling|write|writing|text|texting|message|messaging|call|"
     r"calling|reply|replying)\s+(?:him|her|them|your\s+\w+)|(?:say|saying)\s+to\s+(?:him|her|them|your\s+\w+)|"
-    r"try\s+(?:saying|asking|writing|telling)|(?:say|ask|write|tell\s+\w+)\s+something\s+like)\b")
+    r"try\s+(?:saying|asking|writing|telling)|(?:say|ask|write|tell\s+\w+)\s+something\s+like|"
+    # words offered for the person to say, introduced without a verb of speech right before them ("Open by listening,
+    # something like, '…'", "begin with something like …", "along the lines of …"): reference run 2026-12-05
+    r"something\s+like|along\s+the\s+lines\s+of|words\s+like|(?:open|begin|start)\s+(?:by|with)|"
+    r"say\s+(?:it|this|that)\b|ask\s+(?:him|her|them|whether|if)\b)\b|"
+    # Hindi / Gujarati imperatives of speech in their own script ("कहिए", "पूछिए", "કહો")
+    r"(?:कहिए|कहिये|कहें|पूछिए|पूछें|बोलिए|बताइए|કહો|કહેજો|પૂછો|પૂછજો)")
 _ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…|\[\s*(?:\.\.\.|…)\s*\])\s*")
 # the quoter's own words in square brackets ("wealth … [is] acquired"): up to three words with no negation count as
 # a gap, like an ellipsis. "[not]" or "[never]" stays part of the quotation and must match the source.

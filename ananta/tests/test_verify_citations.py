@@ -323,3 +323,27 @@ def test_dialogue_figure_credited_with_another_work_is_flagged(text, src, flagge
     out, rep = verify(text, [src], {}, lib=_SpeakerLib())
     assert ("these are not" in out) is flagged, out
     assert bool(rep["attributions_fixed"]) is flagged
+
+
+@pytest.mark.parametrize("text", [
+    'Open by listening, something like, "I\'ve been thinking about what you said, that the kriti is a prayer. Can you tell me more about what hurt you?"',
+    'Sit with her and say it first, without explaining it away. Something like: "Last week I hid your passport. That was wrong, and I am sorry."',
+    'Pick a private moment and begin with something like, “I love our life together, and there is something about me I\'ve only recently understood.”',
+    'किसी पड़ोसी को फ़ोन कीजिए और कहिए, “रोज़ शाम थोड़ी देर बात कर लिया करें?”',
+])
+def test_words_suggested_for_the_person_are_not_unverified_quotations(text):
+    # reference run 2026-12-05: offered words were stripped of their quotation marks and tagged "wording not found"
+    from ananta.guide.verify import verify
+    src = [{"label": "Bhagavad Gītā 2.47", "text": "Thy right is to work only, but never with its fruits.",
+            "kind": "translation"}]
+    out, rep = verify(text, src, {})
+    assert not rep["quotes_unverified"] and rep.get("quotes_suggested")
+
+
+def test_scripture_quote_introduced_by_something_like_is_still_checked():
+    from ananta.guide.verify import verify
+    src = [{"label": "Bhagavad Gītā 2.47", "text": "Thy right is to work only, but never with its fruits.",
+            "kind": "translation"}]
+    out, rep = verify('Krishna tells Arjuna something like, "fight because victory will make you rich and famous."',
+                      src, {})
+    assert rep["quotes_unverified"]
