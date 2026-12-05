@@ -6,7 +6,7 @@
 // at a pause, and stops speaking when the person starts talking (barge-in).
 // Replies start speaking before they are complete: plain sentences in Ananta's own words are spoken from the
 // streamed draft; anything quoting or citing scripture waits for the verified reply (see SpeechPlayer).
-import { h, button, iconButton, toast, fmtElapsed, escapeHtml, toggle, $ } from './ui.js';
+import { h, button, iconButton, toast, fmtElapsed, escapeHtml, $ } from './ui.js';
 import { icon, mark } from './icons.js';
 import { get, post } from './api.js';
 import { state, prefs, setPref, rememberPrivate } from './store.js';
@@ -14,7 +14,7 @@ import { go } from './router.js';
 import { Recorder, MicSession, BargeIn, transcribe, voiceAvailability, lowConfidenceWords, player, INSECURE_NOTE, micSupport, languageSelect } from './audio.js';
 import { startTurn, getTurn } from './turns.js';
 import { STAGES, STT_LANGUAGES, langName } from './names.js';
-import { renderText, wireCitations, crisisCard, plainText, sourcesList, explainError } from './render.js';
+import { renderText, wireCitations, crisisCard, sourcesList, explainError } from './render.js';
 
 export async function voiceView(ctx) {
   let cid = ctx.query.get('c') || null;
@@ -177,13 +177,12 @@ export async function voiceView(ctx) {
 
   // ---------------------------------------------------------------- hands-free conversation
   function handsFreeSwitch() {
-    const row = toggle('Hands-free', handsFree(), (on) => {
-      setPref('handsFree', on);
-      if (!on) endConversation();
+    const on = handsFree();
+    return button(on ? 'Hands-free: on' : 'Hands-free: off', () => {
+      setPref('handsFree', !on);
+      if (on) endConversation();
       if (mode === 'idle') set('idle');
-    }, { hint: '' });
-    row.classList.add('voice-handsfree');
-    return row;
+    }, { cls: 'btn btn-quiet btn-small', icon: 'wave', attrs: { 'aria-pressed': String(on), title: 'Hands-free conversation: Ananta listens again after each reply, and you can interrupt by speaking' } });
   }
   function endButton() {
     return button('End conversation', () => { endConversation(); p.stop(); if (rec) { rec.cancel(); rec = null; } set('idle', { after: true, note: 'The microphone is off.' }); },

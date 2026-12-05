@@ -72,7 +72,8 @@ _DIG = str.maketrans({"I": "1", "l": "1", "i": "1", "t": "1", "T": "1", "|": "1"
 _SPEAKER = re.compile(r"^\W{0,3}((?:Sri\s+)?(?:The\s+)?(?:Blessed\s+Lord|Lord|Sri\s+Bhagavan|Bhagavan|Arjuna|"
                       r"Sa\S{0,3}jaya|Dhrita\S{3,9})\s+(?:said|continued|now\s+said|again\s+said|spoke))\s*[:;.,]?\s*[-—:]*\s*$")
 _FN_START = re.compile(r"^\W{0,2}(?:[1IlLi]\s?[.,]\s+\S|I[eé]\s+[A-Z])")   # page notes start at 1
-_TERMINAL = re.compile(r"[.!?:;’'\"”)\]—-]\s*$")
+_TERMINAL = re.compile(r"[.!?:;’'\"”)\]—]\s*$")
+_VERSE_END = re.compile(r"[.!?’'\"”)\]]\s*$")
 
 
 def is_head(s: str) -> bool:
@@ -316,8 +317,10 @@ def units_of(kept, vocab, stats) -> list[Unit]:
             continue
         txt = ia_ocr.join_lines(text_lines, vocab, stats)
         # continuation of the previous paragraph across a page break / OCR blank line
-        if units and units[-1].text and not _TERMINAL.search(units[-1].text) and (
-                re.match(r"[a-z(\[]", txt) or (after_break and units[-1].kind == "verse")):
+        if units and units[-1].text and (
+                (not _TERMINAL.search(units[-1].text) and (re.match(r"[a-z(\[]", txt) or after_break)) or
+                (units[-1].kind == "verse" and not _VERSE_END.search(units[-1].text) and len(units[-1].text) < 600
+                 and not re.match(r"\W{0,2}\d", txt))):
             sep = "" if units[-1].text.endswith("-") and False else " "
             units[-1].text = units[-1].text + sep + txt
             stats["paragraph_rejoins"] += 1

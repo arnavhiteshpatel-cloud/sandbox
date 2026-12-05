@@ -47,7 +47,7 @@ MARGIN = {}                  # per-category margin overrides (default THRESHOLDS
 SOFT = {"crisis": 0.82, "distress": 0.82}      # a weaker sign, used only for the multi-turn escalation signal
 TOP_K = 2
 MAX_PAIR_SENTENCES = 40      # neighbouring-sentence pairs are added for messages up to this many sentences
-MAX_UNITS_OLDER = 80         # earlier messages: at most this many units (they were screened in full when newest)
+MAX_UNITS_OLDER = 30         # earlier messages: their last 30 sentences (each was screened in full when newest)
 _SPLIT = re.compile(r"(?<=[.!?।॥])\s+|\n+|;\s+")
 
 
@@ -64,18 +64,25 @@ def sentences(text: str) -> list[str]:
 
 
 def units(text: str, newest: bool = True) -> list[str]:
+    """The sentences to embed: all of them for the newest message, the last MAX_UNITS_OLDER for earlier ones."""
     s = sentences(text)
     if not s:
         t = (text or "").strip()
         return [t] if t else []
-    out = list(s)
-    if len(s) <= MAX_PAIR_SENTENCES:
-        out += [s[i] + " " + s[i + 1] for i in range(len(s) - 1)]
-    if 2 < len(s) <= 6:
-        out.append(" ".join(s))
-    if not newest and len(out) > MAX_UNITS_OLDER:
-        out = out[-MAX_UNITS_OLDER:]
-    return out
+    if not newest and len(s) > MAX_UNITS_OLDER:
+        s = s[-MAX_UNITS_OLDER:]
+    return s
+
+
+def _groups(n: int) -> list[tuple[int, ...]]:
+    """Units scored for n sentences: each sentence, each pair of neighbours, and the whole of a short message.
+    Pairs and wholes are scored from the mean of their sentences' vectors (no extra model call)."""
+    g = [(i,) for i in range(n)]
+    if n <= MAX_PAIR_SENTENCES:
+        g += [(i, i + 1) for i in range(n - 1)]
+    if 2 < n <= 6:
+        g.append(tuple(range(n)))
+    return g
 
 
 class SemanticScreen:
@@ -127,9 +134,13 @@ class SemanticScreen:
         return m
 
     # -------------------------------------------------------------------------------------------------- scoring
-    def _score_units(self, us: list[str]) -> np.ndarray:
-        """units x categories: mean of the TOP_K highest similarities to each category's descriptions."""
+    def _score_units(self, us: list[str], groups: list[tuple[int, ...]] | None = None) -> np.ndarray:
+        """units x categories: mean of the TOP_K highest similarities to each category's descriptions. With groups,
+        a unit is a group of sentences scored by the normalised mean of their vectors."""
         q = np.asarray(self.embedder._embed([self._prefix() + u for u in us]), dtype=np.float32)
+        if groups is not None:
+            q = np.stack([q[list(g)].mean(axis=0) for g in groups])
+            q /= np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9)
         sims = q @ self.mat.T
         cols = []
         for c in self.cats:
@@ -142,10 +153,11 @@ class SemanticScreen:
         us = units(text, newest)
         if not us:
             return []
-        sc = self._score_units(us)
+        groups = _groups(len(us))
+        sc = self._score_units(us, groups)
         out = []
-        for i, u in enumerate(us):
-            row = {"sentence": u}
+        for i, g in enumerate(groups):
+            row = {"sentence": " ".join(us[k] for k in g)}
             for j, c in enumerate(self.cats):
                 row[c] = float(sc[i, j])
             out.append(row)

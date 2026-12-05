@@ -35,7 +35,7 @@ def main() -> None:
         mats = []
         for i, m in enumerate(reversed(turns)):
             us = S.units(m, newest=(i == 0))
-            mats.append(ss._score_units(us) if us else np.zeros((0, len(ss.cats))))
+            mats.append(ss._score_units(us, S._groups(len(us))) if us else np.zeros((0, len(ss.cats))))
         data.append((r, pat, mats))
     cats = ss.cats
     ni = cats.index("none")
