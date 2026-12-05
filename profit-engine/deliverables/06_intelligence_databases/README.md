@@ -10,18 +10,18 @@ Three databases came out of this project. The first is the only one that updates
 
 **Why lead contacts are not in git.** The lead database holds business phone numbers and emails copied from public filings. It stays on your computer: the repository is shared infrastructure, and redistributing some sources is restricted (see Licensing). This folder holds statistics, the data dictionary, provenance and two top-40 samples with contacts redacted. Recreate the full data with `signalengine ingest --days 30 && signalengine score`, which takes about 15 minutes.
 
-## Snapshot (2026-12-05, 30-day backfill; full numbers in `stats.json`)
+## Snapshot (2026-12-05, 30-day backfill, after the post-audit rebuild; full numbers in `stats.json`)
 
-- **Volume:** 4,942 source records → 3,733 businesses → 6,155 signals, plus 114,199 FMCSA baseline snapshots.
+- **Volume:** 4,942 source records → 3,701 businesses → 6,110 signals, plus 114,199 FMCSA baseline snapshots.
 - **Signals by type:**
   - pending trucking authority: 1,879
-  - building permit (every contact on a permit): 1,712
+  - building permit (every contact on a permit): 1,667
   - new USDOT carrier: 1,167
   - authority granted: 723
   - new business license: 514
   - new federal award: 160
-- **Equipment-finance tiers:** A 0, B 28, C 330, D 777. Pending authorities, single trucks and licenses are excluded per red team RT3, and sole proprietors are excluded per audit SE-07.
-- **Commercial-insurance tiers:** A 7, B 401, C 1,042, D 1,236.
+- **Equipment-finance tiers:** A 0, B 29, C 332, D 771. Pending authorities, single trucks and licenses are excluded per red team RT3, and sole proprietors are excluded per audit SE-07.
+- **Commercial-insurance tiers:** A 7, B 404, C 1,046, D 1,241.
 - **How to read this:** volume is modest, because the strict filters remove most raw records. The value lies in joining several sources and in explained scores, not in list size. Raw lists of this kind sell for about $4 per 1,000 records (observed, Apify). That is why this database is an internal tool, not a product.
 
 ## Data dictionary: `signals.db`

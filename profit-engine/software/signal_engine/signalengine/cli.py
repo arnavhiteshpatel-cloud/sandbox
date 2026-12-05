@@ -96,6 +96,8 @@ def main(argv=None):
     p = sub.add_parser("reprocess", help="rebuild signals for table sources (permits, licenses) from stored raw records "
                                          "after a config or code change; no network")
     p.add_argument("--source", help="comma-separated source ids (default: all socrata/arcgis sources)")
+    p.add_argument("--rebuild", action="store_true", help="delete the source's signals first (after a filter change), "
+                   "then drop entities left with no signals and no lead status")
     sub.add_parser("renormalize", help="recompute normalised names and merge duplicate entities; no network")
     args = ap.parse_args(argv)
     sources, scoring, con = _cfg(args)
@@ -114,9 +116,20 @@ def main(argv=None):
         for src in sources["sources"]:
             if src["kind"] not in ("socrata", "arcgis") or (args.source and src["id"] not in args.source.split(",")):
                 continue
-            rows = (json.loads(r[0]) for r in con.execute("SELECT raw_json FROM records WHERE source_id=? ORDER BY id", (src["id"],)))
+            if args.rebuild:
+                con.execute("DELETE FROM signals WHERE source_id=?", (src["id"],))
+            rows = [json.loads(r[0]) for r in con.execute("SELECT raw_json FROM records WHERE source_id=? ORDER BY id", (src["id"],))]
             print(f"{src['id']}: {json.dumps(process_rows(con, src, rows))}")
             con.commit()
+        if args.rebuild:
+            gone = con.execute("SELECT id FROM entities e WHERE NOT EXISTS (SELECT 1 FROM signals s WHERE s.entity_id=e.id) "
+                               "AND NOT EXISTS (SELECT 1 FROM lead_status l WHERE l.entity_id=e.id)").fetchall()
+            for (eid,) in gone:
+                for t in ("scores", "entity_ids"):
+                    con.execute(f"DELETE FROM {t} WHERE entity_id=?", (eid,))
+                con.execute("DELETE FROM entities WHERE id=?", (eid,))
+            con.commit()
+            print(f"removed {len(gone)} entities left without signals")
         print("re-run `signalengine score` to update scores")
         return 0
     if args.cmd == "renormalize":
@@ -147,6 +160,7 @@ def main(argv=None):
         ok = cmd_ingest(ns, sources, con)
         score_all(con, scoring)
         ts = now_iso()
+        email_failed = False
         out_dir = _db_dir(con)                 # audit SE-12: outputs go next to the database in use (--db)
         for need in scoring["needs"]:
             rows = reports.query_leads(con, need=need, limit=5000)
@@ -157,11 +171,12 @@ def main(argv=None):
                 try:
                     reports.send_email(f"Signal digest {date.today()} ({need})", md, args.email_to)
                 except Exception as e:  # email is optional: never lose the run over it
-                    ok = False
+                    email_failed = True
                     print(f"[error] email not sent: {type(e).__name__}: {e}", file=sys.stderr)
         print(f"outputs in {out_dir}")
-        print("daily run complete" + ("" if ok else " (with source errors; see `signalengine status`)"))
-        return 0 if ok else 1
+        print("daily run complete" + ("" if ok else " (with source errors; see `signalengine status`)")
+              + (" (email not sent; see error above)" if email_failed else ""))
+        return 0 if ok and not email_failed else 1
     since = str(date.today() - timedelta(days=args.days)) if args.days else None
     rows = reports.query_leads(con, need=args.need, state=args.state, tier=args.tier, min_score=args.min_score,
                                signal_type=args.signal_type, category=args.category, since=since,

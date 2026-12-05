@@ -17,7 +17,7 @@ Only the 13 below cleared the bar of a plausible mechanism, real evidence of wil
 
 | # | ID | Opportunity | Cat | Score | Verdict | Base net (est.) | Owner time | Key uncertainty | Next experiment |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | ATLAS-CORE | Atlas brokerage, dealer-led, with Workbench + Signal Engine | B | **70** (RT3) | **BUILD AND LAUNCH** | ~$37k Y1 → ~$321k Y5 owner EBITDA | full-time | Funded deals per dealer and per rep (no public data) | 40-dealer outreach + funder panel + 300-lead signal test (08, 11) |
+| 1 | ATLAS-CORE | Atlas brokerage, dealer-led, with Workbench + Signal Engine | B | **70** (RT3) | **BUILD AND LAUNCH** | ~$37k Y1 → ~$336k Y5 owner EBITDA | full-time | Funded deals per dealer and per rep (no public data) | 40-dealer outreach + funder panel + 300-lead signal test (08, 11) |
 | 2 | E02 | Certified-payroll bridge (Gusto/QBO → WH-347 + CA eCPR V2 XML) | A | 55 (coord) | VALIDATE | ~$1,200/mo | 2–6 h/wk | Will small subs adopt a new tool in a crowded field ($49–400/mo incumbents)? | Publish the free converter (built), 60 days, ≥30 conversions + ≥10 waitlist |
 | 3 | E01 | AIM Act refrigerant leak-rate log for HVAC/R contractors | A | 51 (coord) | VALIDATE | ~$800/mo | ~4 h/wk | 2026 indie entrant has no traction; free state templates | Free leak-rate calculator page; ≥30 contractor sign-ups in 60 days |
 | 4 | A-01 | Paid replacement for Google Chat for Jira Cloud (official app 2.3★) | A | 51 (coord) | MORE EVIDENCE | ~$200/mo | ~1.5 h/wk | Paid rival needed ~34 months to reach 119 installs | Track installs of all 6 rivals weekly for 4 weeks via the public Marketplace API; no build |

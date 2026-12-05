@@ -129,6 +129,10 @@ def renormalize(con) -> dict:
     return stats
 
 
+_STATUS_RANK = {"new": 0, "contacted": 1, "replied": 2, "qualified": 3, "lost": 4, "won": 5, "ignore": 6,
+                "do_not_contact": 9}
+
+
 def _merge_into(con, target: int, victim: int, ids_victim: dict):
     t = json.loads(con.execute("SELECT ids_json FROM entities WHERE id=?", (target,)).fetchone()["ids_json"] or "{}")
     for k, v in ids_victim.items():
@@ -138,8 +142,17 @@ def _merge_into(con, target: int, victim: int, ids_victim: dict):
                 "first_seen=MIN(first_seen, ?), last_seen=MAX(last_seen, ?) WHERE id=?",
                 (json.dumps(t, sort_keys=True), v["email"], v["phone"], v["first_seen"], v["last_seen"], target))
     con.execute("UPDATE OR IGNORE signals SET entity_id=? WHERE entity_id=?", (target, victim))
-    con.execute("DELETE FROM signals WHERE entity_id=?", (victim,))           # exact duplicates of target's signals
-    con.execute("UPDATE OR IGNORE lead_status SET entity_id=? WHERE entity_id=?", (target, victim))
+    # what remains are signals for an event the survivor already has (same record + type): after the merge both
+    # names are one business, so one signal per event is correct; the survivor's copy keeps the evidence link
+    con.execute("DELETE FROM signals WHERE entity_id=?", (victim,))
+    # audit N-1: when both entities carry a status for the same need, keep the most restrictive / most advanced one,
+    # so an opt-out (do_not_contact) can never be lost by a merge
+    for ls in con.execute("SELECT * FROM lead_status WHERE entity_id=?", (victim,)).fetchall():
+        cur = con.execute("SELECT status, note FROM lead_status WHERE entity_id=? AND need=?", (target, ls["need"])).fetchone()
+        if cur is None or _STATUS_RANK.get(ls["status"], 0) > _STATUS_RANK.get(cur["status"], 0):
+            note = "; ".join(x for x in (ls["note"], cur["note"] if cur else "") if x)
+            con.execute("INSERT OR REPLACE INTO lead_status(entity_id, need, status, note, updated_at) VALUES (?,?,?,?,?)",
+                        (target, ls["need"], ls["status"], note, ls["updated_at"]))
     con.execute("DELETE FROM lead_status WHERE entity_id=?", (victim,))
     con.execute("DELETE FROM scores WHERE entity_id=?", (victim,))
     con.execute("UPDATE OR IGNORE entity_ids SET entity_id=? WHERE entity_id=?", (target, victim))
@@ -156,4 +169,8 @@ def add_signal(con, *, entity_id: int, record_id: int | None, source_id: str, si
         (entity_id, record_id, source_id, signal_type, signal_date[:10], clean(state).upper()[:2], clean(city).upper(),
          zip5(zip_code), amount, category, clean(title)[:300], json.dumps(details or {}, sort_keys=True),
          source_url, now_iso()))
+    if cur.rowcount == 0 and source_url:
+        # audit SE-06 follow-up: a re-processed record may carry a corrected link; keep the signal's evidence current
+        con.execute("UPDATE signals SET source_url=? WHERE source_id=? AND record_id IS ? AND signal_type=? AND entity_id=? "
+                    "AND IFNULL(source_url,'') != ?", (source_url, source_id, record_id, signal_type, entity_id, source_url))
     return cur.rowcount > 0

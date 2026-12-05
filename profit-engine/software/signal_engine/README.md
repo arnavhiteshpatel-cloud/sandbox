@@ -93,6 +93,8 @@ Then run `signalengine daily --email-to you@example.com`. If the email fails, th
 - **Contact:** +3 when a public business contact is on record.
 - **Flags:** penalties subtract points. Examples: `startup`, and `same_address_carrier` (a "new" fleet sharing an address with another active carrier, often a re-registration).
 
+- **Individuals score 0** (audit SE-07). A name with no business word ("LLC", "SERVICES", "TRUCKING", …) is treated as a person if it is written "LAST, FIRST", has a one-letter middle initial, or starts with a common given name (`adapters/given_names.py`). Permit owner fields are stricter: any two- or three-word name without a business word is treated as a person. The check is a heuristic: a few sole proprietors will slip through and a few oddly named businesses will be dropped, so look at each lead before contacting it. The FMCSA census has no business-form field today, so that source relies on the name check too.
+
 Tiers are A ≥ 70, B ≥ 50 and C ≥ 30. The dashboard's "score breakdown & sources" lists every part of a score.
 
 Red-team changes (RT3, 2026-12-05) for `equipment_finance`:
@@ -105,7 +107,7 @@ The strongest equipment leads are established businesses registering a 3+ truck 
 After editing the config:
 
 - Scoring changes: run `signalengine score`.
-- Permit or license source changes: run `signalengine reprocess`, then `score`.
+- Permit or license source changes: run `signalengine reprocess`, then `score`. Add `--rebuild --source <id>` to drop that source's old signals first (needed when the person filter or a URL template changes). Entities left without signals are removed unless they have a `lead_status`.
 - Name-normalisation code changes: run `signalengine renormalize`, then `score`.
 
 ## Outreach rules (read before contacting anyone)
@@ -129,7 +131,7 @@ After editing the config:
 | `signalengine/scoring.py` | Explainable rule scoring |
 | `signalengine/reports.py` | Lead queries, CSV/JSON export (formula-safe), digest, static dashboard |
 | `data/signals.db` | The database (git-ignored). Tables: records (raw source rows), entities, entity_ids, signals, snapshots, scores, lead_status, runs, meta. |
-| `tests/` | `python3 -m pytest -q tests` (22 tests; fixtures are real recorded samples with contacts redacted) |
+| `tests/` | `pip install pytest`, then `python3 -m pytest -q tests` (26 tests; fixtures are real recorded samples with contacts redacted) |
 
 The data dictionary and provenance are in `profit-engine/deliverables/06_intelligence_databases/`.
 

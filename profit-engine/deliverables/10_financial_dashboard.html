@@ -72,7 +72,8 @@ atlas: {
   title: "Atlas brokerage, 5 years (Category B)",
   blurb: "Owner income before tax (EBITDA) for a dealer-led equipment-finance brokerage that adds 1099 reps. Target band: $300–400k/yr. " +
          "Revenue per deal = points + spread paid by funders. Reps are hired at the start of a year, ramp for some months, then close a steady number of deals. " +
-         "A share of hires fail and cost their draw without producing.",
+         "A share of hires fail and cost their draw without producing. Rep counts are expected values (2 hires at 60% failure = 0.8 reps). " +
+         "A sales manager and processors are whole hires, so EBITDA can jump when the rep count crosses one of those steps.",
   horizon: "year",
   fields: [
     ["Deal economics", [["rev", "Net revenue per funded deal ($)"], ["payout", "Rep commission share (%)"]]],
@@ -88,24 +89,28 @@ atlas: {
     optimistic:   {rev: 3500, payout: 40, o1: 3.5, o2: 4.0, o3: 4.0, h2: 2, h3: 4, h4: 4, h5: 4, fail: 40, ramp: 5, rdeals: 5.0, draw: 9000, oh1: 35000, ohg: 8000, proc: 55000, procCap: 35, mgr: 110000, mgrAt: 6},
   },
   run(p) {
-    const rows = []; let survivors = [];   // survivors: list of hire year
+    // Expected-value cohorts (audit N-8): a hire class of 2 at 50% failure gives 1.0 expected productive reps,
+    // at 60% gives 0.8 (not a rounded 1), so the fail-rate input moves the result smoothly.
+    const rows = []; const cohorts = [];   // cohorts: {y: hire year, n: expected productive reps}
     for (let y = 1; y <= 5; y++) {
       const hires = y === 1 ? 0 : p["h" + y] || 0;
-      const ok = Math.round(hires * (1 - p.fail / 100)), failed = hires - ok;
-      for (let i = 0; i < ok; i++) survivors.push(y);
+      const ok = hires * (1 - p.fail / 100), failed = hires - ok;
+      if (ok > 0) cohorts.push({y, n: ok});
+      const reps = cohorts.reduce((a, c) => a + c.n, 0);
       const ownerDeals = 12 * (y === 1 ? p.o1 : y === 2 ? p.o2 : p.o3);
       let repDeals = 0;
-      for (const hy of survivors) repDeals += p.rdeals * (hy === y ? Math.max(0, 12 - p.ramp) : 12);
+      for (const c of cohorts) repDeals += c.n * p.rdeals * (c.y === y ? Math.max(0, 12 - p.ramp) : 12);
       const deals = ownerDeals + repDeals, revenue = deals * p.rev;
       const commissions = repDeals * p.rev * p.payout / 100;
       const processors = deals / 12 > 8 ? Math.max(0.5, Math.ceil(deals / 12 / p.procCap * 2) / 2) : 0;
-      const manager = survivors.length >= (p.mgrAt ?? 99) ? (p.mgr || 0) : 0;
-      const overhead = p.oh1 + p.ohg * survivors.length + processors * p.proc + failed * p.draw + manager;
-      rows.push({period: "Y" + y, deals, revenue, commissions, overhead, ebitda: revenue - commissions - overhead, reps: survivors.length});
+      // Manager and processors are step costs (whole hires), so EBITDA can rise when fewer reps avoid a step.
+      const manager = reps >= (p.mgrAt ?? 99) - 1e-9 ? (p.mgr || 0) : 0;
+      const overhead = p.oh1 + p.ohg * reps + processors * p.proc + failed * p.draw + manager;
+      rows.push({period: "Y" + y, deals, revenue, commissions, overhead, ebitda: revenue - commissions - overhead, reps});
     }
     return rows;
   },
-  cols: [["deals", "Funded deals", v => Math.round(v)], ["reps", "Productive reps", v => v], ["revenue", "Revenue", fmt], ["commissions", "Rep commissions", fmt], ["overhead", "Overhead + failed hires", fmt], ["ebitda", "Owner EBITDA", fmt]],
+  cols: [["deals", "Funded deals", v => Math.round(v)], ["reps", "Productive reps (expected)", v => Math.round(v * 10) / 10], ["revenue", "Revenue", fmt], ["commissions", "Rep commissions", fmt], ["overhead", "Overhead + failed hires", fmt], ["ebitda", "Owner EBITDA", fmt]],
   target: [300000, "Target $300k"],
   tiles(r) { const y5 = r.base.at(-1).ebitda, first = r.base.findIndex(x => x.ebitda >= 300000);
     return [["Base Y5 owner EBITDA", fmtK(y5)], ["Base: first year ≥ $300k", first < 0 ? "not reached" : "Y" + (first + 1)],

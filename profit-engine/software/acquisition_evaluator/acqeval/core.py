@@ -13,7 +13,6 @@ MAX_BID_MULTIPLE = 2.5   # buyer policy: never bid above 2.5x conservative SDE (
 #                          Documented deviation from valuation_factors.json (which caps at the type p75 only): the
 #                          effective cap is min(type p75, 2.5x). Every type p75 is >= 2.5x except YouTube/Agency (2.5),
 #                          so in practice the 2.5x policy is the binding cap and positive adjustments rarely matter.
-SMALL_DEAL_VALUE = 50_000  # below this buyer-side value, SaaS uses the EF <$50k band median (method step 3, SaaS only)
 UNVERIFIED_VERDICT = "UNVERIFIED — do not bid until read-only processor + bank access"
 
 
@@ -58,21 +57,22 @@ def restricted_categories(*texts: str) -> list[str]:
 
 # Bulk-screen business-type map. Applied to the main type (text outside parentheses) first; the parenthetical is a
 # description ("SaaS (AI KDP puzzle-book generator)" is SaaS, a tool for KDP authors, not a KDP catalogue).
-# First match wins. Nothing defaults to SaaS: an unmatched type returns None ("classify manually").
+# First match wins; specific types (KDP, SaaS, ...) come before the generic "store" rule (audit N-4).
+# Nothing defaults to SaaS: an unmatched type returns None ("classify manually").
 BUSINESS_TYPE_MAP = [
     (r"amazon kdp|\bkdp\b|kindle|e ?books?|low content books?|book catalogue|publishing", "kdp"),
     (r"amazon fba|\bfba\b", "fba"),
     (r"amazon associates", "amazon_associates"),
     (r"youtube channel|^youtube\b|tiktok account|instagram account", "youtube"),
     (r"drop ?shipping", "dropshipping"),
-    (r"e ?commerce|shopify store|online store|\bstore\b", "ecommerce"),
     (r"\bagency\b|done for you service", "agency"),
     (r"newsletter|membership|subscription box|paid community", "subscription"),
     (r"^content\b|content site|niche site|\bblog\b", "content"),
     (r"wordpress|\bwp\b", "wp_plugin"),
     (r"chrome extension|browser extension|firefox add ?on|\bextension\b", "extension"),
-    (r"plugin|add ?on|\bapi\b|ios app|android app|mobile app|\bapp\b|shopify app", "marketplace_app"),
     (r"micro ?saas|\bsaas\b|software as a service|web app|\bsoftware\b", "saas"),
+    (r"plugin|add ?on|\bapi\b|ios app|android app|mobile app|\bapp\b|shopify app", "marketplace_app"),
+    (r"e ?commerce|shopify store|online store|\bstore\b", "ecommerce"),
     (r"digital products?|templates?|courses?|printables?", "digital_product"),
     (r"affiliate site|affiliate blog", "affiliate"),
     (r"content|blog|niche site|website|directory|news site|display ads", "content"),
@@ -129,6 +129,9 @@ def validate(l: "Listing") -> tuple["Listing", list[str]]:
             continue
         if v < 0 or v > 100:
             raise ValueError(f"{f} must be a fraction 0-1 (or a percentage 0-100), got {v!r}")
+        if f == "monthly_churn" and 0.2 <= v <= 1:
+            warns.append(f"monthly_churn {v:g} read as {v:.0%} a month, which is very high. If you meant {v:g}%, "
+                         f"enter {v / 100:g}.")
         if v > 1:
             changes[f] = v / 100
             warns.append(f"{f} given as {v:g}: read as {v:g}% ({v / 100:g}). Enter shares as fractions (0.55 = 55%).")
@@ -142,16 +145,34 @@ def _seg(name):
     raise KeyError(name)
 
 
-def _band(price):
-    if price < 50_000:
-        return _seg("price <$50k")
-    if price < 100_000:
-        return _seg("price $50k-$100k")
-    if price < 250_000:
-        return _seg("price $100k-$250k")
-    if price < 1_000_000:
-        return _seg("price $250k-$1M")
-    return _seg("price $1M+")
+# Each price band's median is anchored at the band's midpoint and interpolated linearly in between, so a dollar of
+# SDE never moves the bid by a step (auditor finding N-3: a $50 SDE change used to move the max bid by 20%).
+_BAND_ANCHORS = [(25_000, "price <$50k"), (75_000, "price $50k-$100k"), (175_000, "price $100k-$250k"),
+                 (625_000, "price $250k-$1M"), (1_500_000, "price $1M+")]
+SMALL_SAAS_RAMP = (35_000, 65_000)  # SaaS band weight falls from 1.0 to the normal 0.5 across this value range
+
+
+def _band_median(value):
+    pts = [(x, _seg(n)["median"]) for x, n in _BAND_ANCHORS]
+    if value <= pts[0][0]:
+        return pts[0][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if value <= x1:
+            return y0 + (y1 - y0) * (value - x0) / (x1 - x0)
+    return pts[-1][1]
+
+
+def _band_weight(type_, value):
+    """Weight of the price-band median in the base multiple: 0.5 normally; small SaaS deals lean on the band
+    (1.0 at or below $35k of indicative value, falling linearly to 0.5 at $65k)."""
+    if type_ != "saas":
+        return 0.5
+    lo, hi = SMALL_SAAS_RAMP
+    if value <= lo:
+        return 1.0
+    if value >= hi:
+        return 0.5
+    return 1.0 - 0.5 * (value - lo) / (hi - lo)
 
 
 @dataclass
@@ -242,15 +263,16 @@ def evaluate(l: Listing) -> Result:
     # The price band is chosen from the BUYER's own indicative value (type median x conservative SDE), never from the
     # seller's asking price, so the max bid cannot be moved by where the seller sets the ask.
     band_value = max(r.sde_conservative, 0.0) * seg["median"]
-    band = _band(band_value)
-    if l.type == "saas" and band_value < SMALL_DEAL_VALUE:
-        r.base_multiple = band["median"]
-        r.adjustments.append(("base", 0, f"small SaaS deal (indicative value ${band_value:,.0f} < $50k): EF <$50k band "
-                                         f"median {band['median']}x (not SaaS-wide {seg['median']}x)"))
+    band_med = round(_band_median(band_value), 3)
+    w = _band_weight(l.type, band_value)
+    r.base_multiple = round(w * band_med + (1 - w) * seg["median"], 3)
+    if w == 1.0:
+        r.adjustments.append(("base", 0, f"small SaaS deal (indicative value ${band_value:,.0f} <= $35k): price-band "
+                                         f"median {band_med}x (not SaaS-wide {seg['median']}x)"))
     else:
-        r.base_multiple = round((seg["median"] + band["median"]) / 2, 3)
-        r.adjustments.append(("base", 0, f"50/50 blend of {TYPE_SEGMENT[l.type]} median {seg['median']}x and price-band "
-                                         f"median {band['median']}x (band from indicative value ${band_value:,.0f})"))
+        r.adjustments.append(("base", 0, f"{1 - w:.0%}/{w:.0%} blend of {TYPE_SEGMENT[l.type]} median {seg['median']}x "
+                                         f"and price-band median {band_med}x (interpolated at indicative value "
+                                         f"${band_value:,.0f})"))
     turns = 0.0
 
     def adj(aid, t, why):

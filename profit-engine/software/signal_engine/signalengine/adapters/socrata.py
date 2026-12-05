@@ -51,7 +51,8 @@ def _entity_slots(cfg, row):
                 if spec.get("type_regex") and not re.search(spec["type_regex"], typ):
                     continue
                 role = typ.lower()
-            if spec.get("skip_person_names", True) and looks_like_person(name, strict=spec.get("strict_person_filter", False)):
+            if spec.get("skip_person_names", True) and looks_like_person(name, strict=spec.get("strict_person_filter", False),
+                                                                      aggressive=spec.get("strict_person_filter", False)):
                 continue
             g = lambda k: row.get(f(k)) if spec.get(k) else None
             yield (name, role, g("city_field") or cfg.get("city", ""), g("state_field") or cfg.get("state", ""),
@@ -98,10 +99,16 @@ def process_rows(con, cfg, rows):
     # audit SE-08: a renamed column must fail loudly instead of silently producing nothing
     if stats["fetched"]:
         need = {cfg["id_field"], cfg["date_field"]}
-        names = {spec["name_field"].format(i=(spec.get("index_range") or [1])[0]) for spec in cfg.get("entities", [])
-                 if spec.get("name_field")}
+        names = set()
+        for spec in cfg.get("entities", []):
+            if spec.get("name_field"):
+                ir = spec.get("index_range")
+                idxs = range(ir[0], ir[1] + 1) if isinstance(ir, list) and len(ir) == 2 else [None]
+                names |= {spec["name_field"].format(i=i) if i is not None else spec["name_field"] for i in idxs}
         missing = sorted(k for k in need if k not in seen_keys)
-        if missing or (names and not names & seen_keys):
+        # Socrata omits null keys, so a small window may legitimately lack every name field: only judge names
+        # when there are enough rows for their total absence to mean a renamed column (audit N-2)
+        if missing or (names and stats["fetched"] >= 25 and not names & seen_keys):
             raise RuntimeError(f"{cfg['id']}: source fields missing from every row ({missing or sorted(names)}); "
                                "the dataset schema probably changed - update config/sources.json")
     return stats

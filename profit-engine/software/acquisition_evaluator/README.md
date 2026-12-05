@@ -26,8 +26,9 @@ The full method, with sources, is in `data/valuation_factors.json`. Multiples ar
 
 1. **Conservative SDE** = min(TTM, 4 × last 3 months) + documented add-backs − owner hours above 1 h/week at $40/h.
 2. **Base multiple** = blend of the type median and the price-band median. The band is picked from the **buyer's own
-   value** (type median × conservative SDE), never from the seller's ask (audit AE-01). The under-$50k band rule
-   applies to SaaS only.
+   value** (type median × conservative SDE), never from the seller's ask (audit AE-01). Band medians are interpolated
+   between band midpoints, so there is no step at a band edge (audit N-3). Small SaaS deals lean on the band median:
+   full weight at ≤ $35k of indicative value, sliding to the normal 50/50 blend by $65k. Other types always use 50/50.
 3. **Additive risk turns:**
    - Google organic ≥ 50% / > 70%
    - platform dependency

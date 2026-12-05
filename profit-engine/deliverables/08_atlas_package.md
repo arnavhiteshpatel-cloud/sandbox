@@ -42,15 +42,15 @@ Source: RT3 and the dashboard. All figures are estimates.
 
 - **Per deal:** $40–75k ticket; 4–6 points + spread; **about $3,000 net revenue per funded deal** (conservative $2,500, optimistic $3,500). No credit risk; minor clawback risk on early defaults.
 
-**Owner EBITDA by year**
+**Owner EBITDA by year** (dashboard 10 at its default inputs; reps counted as expected values)
 
 | Case | Y1 | Y2 | Y3 | Y4 | Y5 |
 |---|---|---|---|---|---|
-| Conservative | −$5k | $25k | $60k | $90k | $120k |
-| Base | $37k | $81k | $198k | $246k | $321k |
-| Optimistic | $90k | $180k | $350k | $550k | $800k |
+| Conservative | −$2k | $24k | $67k | $95k | $95k |
+| Base | $37k | $96k | $168k | $294k | $336k |
+| Optimistic | $112k | $204k | $390k | $536k | $791k |
 
-The dashboard's own base reproduces about $336k in Y5. On the owner's $300–400k income target:
+RT3's own hand estimates were close: base Y5 $321k, conservative $120k, optimistic $800k. The dashboard is the version to use, because its inputs can be changed. On the owner's $300–400k income target:
 - **Base case:** reached in Y5.
 - **Optimistic case:** reached in Y3.
 - **Conservative case:** never reached.
@@ -59,7 +59,7 @@ The dashboard's own base reproduces about $336k in Y5. On the owner's $300–400
 
 **Sensitivity**, the numbers that decide it:
 1. **Deals per productive rep.** 4 vs 2.5 per month moves Y5 from about $336k to about $142k on the dashboard.
-2. **Net revenue per deal.** ±$1k moves Y5 by about ±$190k.
+2. **Net revenue per deal.** ±$1k moves Y5 by about ±$209k ($128k at $2,000; $545k at $4,000).
 3. **Funded deals per active dealer.** Team L's 0.1–0.3 per month is unvalidated. This is what the 30-day plan measures first.
 
 **Hiring plan (RT3):**

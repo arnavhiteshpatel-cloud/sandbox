@@ -9,6 +9,8 @@ const p=F.payment(10000,6.0,12); console.log('impliedRate for a 600% APR payment
 console.log('sellRateForPoints needing >500% ->', F.sellRateForPoints(10000,0.30,3.0,6));
 // residual based on net financed amount
 const net=F.compareStructures({amount:85000-20000,rate:0.115,n:60,advance:1,fmvResidualPct:0.15});
-console.log('with $20k down on $85k: PUT residual', net[2].residual, 'FMV residual', net[3].residual);
+console.log('with $20k down on $85k (library default equipmentCost=amount): PUT residual', net[2].residual, 'FMV residual', net[3].residual);
+const net2=F.compareStructures({amount:85000-20000,equipmentCost:85000,rate:0.115,n:60,advance:1,fmvResidualPct:0.15});
+console.log('same, equipmentCost passed as app.html calc() does: PUT residual', net2[2].residual, 'FMV residual', net2[3].residual);
 console.log('negative points', F.sellRateForPoints(50000,0.10,-0.2,12));
 console.log('amortization with residual ends at', F.amortization(80000,0.15,48,8000,1).at(-1).balance.toFixed(2));

@@ -77,17 +77,53 @@ All reviewers worked separately from the people who did the research or wrote th
 | AE-04 | minor | Unknown verifiability said "proceed" | UNVERIFIED verdict; hurdle defined above $100k; input validation | yes |
 | DOC-01 | major | No READMEs | READMEs for all systems, plus 05 and 12 | — |
 
-**Test counts after the fixes:**
+**Test counts after all fixes (first pass and re-verification):**
 
 | System | Tests passing |
 |---|---|
-| Signal Engine | 22 |
+| Signal Engine | 26 |
 | Atlas Workbench | 33 |
-| Acquisition evaluator | 21 |
+| Acquisition evaluator | 24 |
 | eCPR converter | 40, including DIR XSD validation and a headless browser run |
 
 **Re-verification by the original auditor:** see `09_audit_reverification.md`. Its verdicts are summarised in the next section.
 
 ## C. Re-verification result
 
-_(Filled in from `09_audit_reverification.md` below.)_
+The original auditor re-checked every fix on copies of the live data (`09_audit_reverification.md`).
+
+**Result:** 20 of 22 findings FIXED, 2 PARTIAL (SE-06, SE-07), 0 NOT FIXED, and 8 new defects (N-1 to N-8; one latent major, the rest minor).
+
+**Auditor's verdicts at that point:**
+
+| System | Verdict |
+|---|---|
+| Signal Engine | Ready for supervised use, once SE-06, SE-07 and N-1 are fixed |
+| Atlas Workbench | Ready |
+| Acquisition evaluator | Ready, with human review of each listing |
+| eCPR converter | Ready. Do one real upload to DIR's portal before launch |
+| Dashboard | Usable. Fix N-8 and the 08 text |
+
+**Fixed after the re-verification** (by the coordinator; **not yet re-checked by the auditor**):
+
+| ID | Sev | Fix | Test |
+|---|---|---|---|
+| SE-06 | major | Re-ingest refreshes `source_url` on existing signals and records; `reprocess --rebuild` re-created all 18 Louisville signals with per-permit links (18 of 18 valid) | yes |
+| SE-07 | major | Person check now uses a given-names list and middle initials; business words always win; permit owner fields use a stricter rule. On the live data KENNETH DEAN TAYLOR and ROBERT JAMES BOYD now score 0, and NOYOLA INFRASTRUCTURE, MAYBERRY CONVEYANCE and DIAMOND STRUCTURES score again. The inert FMCSA org override is documented. Still a heuristic: see the engine README | yes |
+| N-1 | major | On merge, the most restrictive `lead_status` wins (`do_not_contact` > `ignore` > `won` > … > `new`). A duplicate signal for the same record and type is dropped by design, since both now belong to one entity | yes |
+| N-2 | minor | The field check counts a missing key as a schema change only on windows of 25+ rows | yes |
+| N-3 | minor | Price-band medians are interpolated between band midpoints, and the small-SaaS weight slides from $35k to $65k. A $50 SDE change now moves the bid by at most ~2.5% (rounding), down from 20% | yes |
+| N-4 | minor | Specific types (KDP, SaaS) are matched before the generic "store" rule | yes |
+| N-5 | minor | A monthly churn of 0.2–1 triggers a "did you mean %?" warning | yes |
+| N-6 | minor | When only email fails, `daily` says so and exits 1 | yes |
+| N-7 | minor | `build.py` stops with an error when no funders load (`--allow-empty` overrides) | manual |
+| N-8 | minor | Dashboard reps are expected values, not rounded. Conservative Y5 is now $95k and optimistic $791k; base is unchanged at $336k. 01, 03 and 08 now quote the dashboard, and 08's sensitivity reads ±$209k | headless check |
+| AW-04 note | — | The `equipmentCost` default is documented in `finance.js` | — |
+
+After these fixes the screened-listings CSV was regenerated; six indicative bids moved by $200–3,600 and no type or verdict changed. The live Signal Engine database was rebuilt for the two permit sources: 134 entities left without signals were removed, and equipment-finance tiers now read B 29, C 332, D 771.
+
+**What this means for you:**
+- Everything is usable in its stated scope.
+- A second independent re-check of the items above has not been done. If you want one, run `09_audit_repro/run_all.sh` and the four test suites (05).
+- Two bugs in the auditor's repro harness were fixed so it runs to the end: a comment on the `for` line of `run_all.sh` swallowed its `do`, and `se_repro.py` stopped at the first schema check that now (correctly) raises. `run_all.sh` also accepts `CHROME=/path/to/chromium`. On 2026-12-05 it ran clean, and every repro shows the fixed behaviour.
+- The Signal Engine stays a supervised, internal tool: check each lead's source link and business status before any contact.

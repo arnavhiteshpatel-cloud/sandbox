@@ -10,7 +10,7 @@ Started 2026-12-05. Home: sandbox/profit-engine (branch claude/quirky-lovelace-6
 - [x] P4 Red team on finalists
 - [x] P5 Builds
 - [x] P6 Independent audits
-- [ ] P7 Deliverables 01-12
+- [x] P7 Deliverables 01-12
 
 ## Checkpoint 1
 - Signal Engine v0.1 built (software/signal_engine): 4 live sources (FMCSA census, USAspending new awards, Chicago permits, Chicago new business licenses), entity resolution, explainable scoring for 3 needs, CLI, CSV/JSON export, digest, static dashboard. 30-day live ingest: 2,253 records, ~3,000 entities, 22 s.
@@ -31,3 +31,10 @@ Started 2026-12-05. Home: sandbox/profit-engine (branch claude/quirky-lovelace-6
 - Independent technical audit: 1 critical + 13 major. Signal Engine SE-01..12 fixed by coordinator (22 tests; live DB migrated, reprocessed: +1,321 permit-contact signals, 161 duplicate entities merged). AW-*/AE-* fixes delegated to a helper agent. Re-verification pending.
 - RT3 fixes: equipment scoring ignores pending authorities / single trucks / licenses; >$2M awards down-weighted; same-address re-registration flag (35 of 183 multi-truck new fleets flagged); acqeval 2.5x bid cap + Google >=50% penalty.
 - Deliverables written: 02, 03, 04, 06, 07, 08, 10, 11. Remaining: 01, 05, 09 (after re-audit), 12.
+
+## Checkpoint 4 (2026-12-05): final
+- Auditor re-verification (deliverables/09_audit_reverification.md): 20/22 FIXED, 2 PARTIAL (SE-06, SE-07), 8 new (N-1..N-8).
+- Coordinator fixed SE-06, SE-07, N-1..N-8 with tests (not yet independently re-checked; see 09 §C). Live DB rebuilt for permit sources.
+- Dashboard Atlas model uses expected-value reps: conservative Y5 $95k, base $336k, optimistic $791k; 01/03/08 aligned.
+- Tests: signal_engine 26, acquisition_evaluator 24, atlas_workbench 33, ecpr_converter 40, all passing. Audit repro suite runs clean.
+- [x] P7 Deliverables 01-12 complete.

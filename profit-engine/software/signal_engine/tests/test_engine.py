@@ -298,3 +298,35 @@ def test_cli_smoke(tmp_path):
     assert main(["--db", db, "renormalize"]) == 0
     assert main(["--db", db, "mark", "99999", "contacted"]) == 2
     assert main(["--db", db, "export", "--out", str(tmp_path / "x.csv")]) == 0
+
+
+def test_n1_merge_keeps_opt_out(con):
+    from signalengine.resolve import _merge_into
+    a = resolve(con, "Opt Out Paving LLC", state="IL")
+    b = con.execute("INSERT INTO entities(norm_name, display_name, state, first_seen, last_seen, ids_json) "
+                    "VALUES ('X','Opt-Out Paving','IL','t','t','{}')").lastrowid
+    con.execute("INSERT INTO lead_status VALUES (?, 'equipment_finance', 'new', '', 't')", (a,))
+    con.execute("INSERT INTO lead_status VALUES (?, 'equipment_finance', 'do_not_contact', 'asked us to stop', 't')", (b,))
+    _merge_into(con, a, b, {})
+    assert con.execute("SELECT status FROM lead_status WHERE entity_id=?", (a,)).fetchone()[0] == "do_not_contact"
+
+
+def test_se06_reprocess_refreshes_links(con, sources):
+    cfg = src(sources, "chi_permits")
+    row = load("chi_permits.json")[0]
+    socrata.process_rows(con, dict(cfg, url_template="", source_page="https://old.example/x y"), [row])
+    socrata.process_rows(con, cfg, [row])
+    urls = {r[0] for r in con.execute("SELECT source_url FROM signals")}
+    assert urls and all(u.startswith("https://data.cityofchicago.org/") for u in urls)
+
+
+def test_n2_small_window_without_contact_1_is_ok(con, sources):
+    cfg = src(sources, "chi_permits")
+    row = {k: v for k, v in load("chi_permits.json")[0].items() if not k.startswith("contact_1")}
+    socrata.process_rows(con, cfg, [row])          # must not raise "schema changed"
+
+
+def test_se07_people_vs_businesses():
+    from signalengine.adapters.common import looks_like_person as p
+    assert p("KENNETH DEAN TAYLOR", strict=True) and p("KAM YIU E WONG", strict=True)
+    assert not p("NOYOLA INFRASTRUCTURE", strict=True) and not p("DIAMOND STRUCTURES", strict=True)

@@ -3,7 +3,7 @@
 Date: 2026-12-05. Every claim below links back to labelled evidence (verified / observed / third_party / estimated / unknown) in the master database (02) and the team findings. This project spent no money and contacted no one: nothing was sent, published, bought, bid on or registered.
 
 ## The answer in five lines
-1. **Build: Atlas, dealer-led.** It is the only opportunity that survived an independent red team with a BUILD AND LAUNCH verdict (RT3, 70/100). Base-case owner income is about $37k in year 1 and about $321k in year 5 (estimates). The conservative case never reaches $300k.
+1. **Build: Atlas, dealer-led.** It is the only opportunity that survived an independent red team with a BUILD AND LAUNCH verdict (RT3, 70/100). Base-case owner income is about $37k in year 1 and about $336k in year 5 (estimates, dashboard 10). The conservative case never reaches $300k.
 2. **Category A (automated income): nothing qualifies to build and launch.** The best candidates are two cheap validation tests. The stronger is E02 certified payroll: the free converter is built and ready to publish on your approval. The weaker is E01 refrigerant logs. Neither has evidence yet that it reaches $200/mo at ≤5 h/week.
 3. **The data and lead businesses were rejected as products.** The obvious angles are already sold: trucking authority leads at $79–249/mo, permit alerts at $75–125/mo, DROP compliance tooling. The Signal Engine is still useful, but as Atlas's internal prospecting tool.
 4. **The procurement reseller and a $25–100k SaaS purchase were both rejected as Category B** (RT3). Procurement is margin- and capital-capped and carries CMMC and False Claims Act risk. A SaaS purchase cannot reach your income target, and Atlas earns more per dollar.
@@ -20,7 +20,7 @@ Date: 2026-12-05. Every claim below links back to labelled evidence (verified / 
   | RT3 | Atlas, procurement reseller, micro-SaaS purchase | Atlas built; the other two rejected |
 
 - **Verdicts:** 50 opportunities rejected; 23 survive in some form; 13 are ranked in 03.
-- **5 working systems** were built and tested (05). An independent technical audit found 1 critical and 13 major defects. All were fixed with regression tests and re-checked by the auditor (09).
+- **5 working systems** were built and tested (05). An independent technical audit found 1 critical and 13 major defects. The auditor's re-check confirmed 20 of 22 findings fixed and found 8 smaller new issues. Those and the 2 partial fixes were then fixed with tests, but have not been re-checked independently (09 §C).
 
 | System | Purpose |
 |---|---|
@@ -60,12 +60,12 @@ Date: 2026-12-05. Every claim below links back to labelled evidence (verified / 
 
   | Case | Y1 | Y3 | Y5 |
   |---|---|---|---|
-  | Base | $37k | $198k | $321k |
-  | Conservative | −$5k | $60k | $120k |
-  | Optimistic | $90k | $350k | $800k |
+  | Base | $37k | $168k | $336k |
+  | Conservative | −$2k | $67k | $95k |
+  | Optimistic | $112k | $390k | $791k |
 
 - **Assumptions:** reps are 1099, paid 40%, ramp for 6 months, and about half fail.
-- **What decides the outcome:** deals per rep (2.5 vs 4 a month moves Y5 by roughly $200k), net revenue per deal, and funded deals per active dealer. The last one is unmeasured and is what the 30-day plan tests first.
+- **What decides the outcome:** deals per rep (2.5 vs 4 a month moves Y5 from $336k to $142k), net revenue per deal (±$1k moves Y5 by ±$209k), and funded deals per active dealer. The last one is unmeasured and is what the 30-day plan tests first.
 - **Maximum realistic loss:** $40–75k out of pocket.
 
 ## Biggest uncertainties

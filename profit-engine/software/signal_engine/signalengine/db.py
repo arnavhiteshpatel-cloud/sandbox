@@ -94,6 +94,9 @@ def insert_record(con, source_id: str, source_record_id: str, record_date: str |
         if row["raw_json"] != raw_json:
             con.execute("UPDATE records SET raw_json=?, fetched_at=?, record_date=? WHERE id=?",
                         (raw_json, now_iso(), record_date, row["id"]))
+        if source_url:
+            con.execute("UPDATE records SET source_url=? WHERE id=? AND IFNULL(source_url,'') != ?",
+                        (source_url, row["id"], source_url))
         return row["id"], False
     cur = con.execute(
         "INSERT INTO records(source_id, source_record_id, fetched_at, record_date, source_url, raw_json) "

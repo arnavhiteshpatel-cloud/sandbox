@@ -65,8 +65,14 @@ print("hrefs the dashboard JS will emit:", rows[0]['evidence_urls'].split(' '))
 
 print("== SE-6 schema change: USAspending key renamed -> silent 0, status ok")
 con=fresh('f')
-st=usaspending.run(con, dict(src('usaspending_awards'),states=["KY"]), date(2026,11,1), date(2026,12,4), fetch=lambda *a,**k: {"data":[{"Award ID":"X"}]})
-print(st)
+try:  # after the SE-08 fix this is expected to raise
+    st=usaspending.run(con, dict(src('usaspending_awards'),states=["KY"]), date(2026,11,1), date(2026,12,4), fetch=lambda *a,**k: {"data":[{"Award ID":"X"}]})
+    print(st)
+except RuntimeError as e:
+    print("raised (fixed behaviour):", e)
 con=fresh('g')
-st=socrata.run(con, src('chi_business_licenses'), date(2026,11,1), date(2026,12,4), fetch=once([{"ID":"1","DATE_ISSUED":t,"LEGAL_NAME":"Renamed Cols LLC"}]))
-print("socrata with renamed columns:",st)
+try:
+    st=socrata.run(con, src('chi_business_licenses'), date(2026,11,1), date(2026,12,4), fetch=once([{"ID":"1","DATE_ISSUED":t,"LEGAL_NAME":"Renamed Cols LLC"}]))
+    print("socrata with renamed columns:",st)
+except RuntimeError as e:
+    print("socrata with renamed columns raised (fixed behaviour):", e)

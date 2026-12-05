@@ -20,7 +20,7 @@ The finance maths was independently re-derived to 1e-6 (audit 09). Funder data i
 python3 build.py          # embeds src/*.js and the funders CSV -> dist/atlas_workbench.html
 node --test tests/*.test.js
 ```
-`build.py` reads `data/funders.csv` if present, otherwise `../../research/L_atlas/funders.csv`. Write states as
+`build.py` reads `data/funders.csv` if present, otherwise `../../research/L_atlas/funders.csv`. It stops with an error if neither yields any funders (audit N-7). Write states as
 two-letter codes, or as "nationwide except XX, YY". Write `null` for unknown values.
 
 ## Files

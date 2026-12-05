@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from acqeval.core import Listing, evaluate, screen  # noqa: E402
+from acqeval.core import Listing, evaluate, screen, _band_median, _band_weight  # noqa: E402
 
 EX = json.loads((Path(__file__).resolve().parent.parent / "examples" / "saas_example.json").read_text())
 
@@ -12,8 +12,12 @@ def test_example_math():
     r = evaluate(Listing(**EX))
     assert r.sde_ttm == 26000 - 3 * 40 * 52                     # owner hours above 1/wk charged at $40/h
     assert r.sde_conservative == min(r.sde_ttm, (6000 - 3 * 40 * 52 / 4) * 4)
-    # +0.5 recurring, -0.5 Google 55%, then capped by the 2.5x buyer policy
-    assert r.multiple == round(min((2.92 + 2.33) / 2 + 0.5 - 0.5, 2.5), 2)
+    # base = blend of type median and interpolated band median; +0.5 recurring, -0.5 Google 55%; capped at 2.5x
+    v = r.sde_conservative * 2.92
+    w = _band_weight("saas", v)
+    base = round(w * round(_band_median(v), 3) + (1 - w) * 2.92, 3)
+    assert r.base_multiple == base
+    assert r.multiple == round(min(base + 0.5 - 0.5, 2.5), 2)
     assert r.max_bid == round(r.multiple * r.sde_conservative, -2)
     assert not r.fatal and "ABOVE MAX BID" in r.verdict
 
@@ -93,14 +97,32 @@ def test_ae01_band_follows_buyer_value():
     # same ask, larger SDE -> higher price band; the ask is irrelevant
     small = evaluate(Listing(name="x", type="content", asking_price=99_000, ttm_net_profit=10_000, financials_verifiable=True))
     big = evaluate(Listing(name="x", type="content", asking_price=99_000, ttm_net_profit=200_000, financials_verifiable=True))
-    assert "2.08x" in small.adjustments[0][2] and "2.92x" in big.adjustments[0][2]
+    assert small.base_multiple < big.base_multiple
+    assert "$29,200" in small.adjustments[0][2] and "$584,000" in big.adjustments[0][2]
+    other_ask = evaluate(Listing(name="x", type="content", asking_price=20_000, ttm_net_profit=10_000, financials_verifiable=True))
+    assert other_ask.max_bid == small.max_bid
+
+
+def test_n3_no_cliff_at_band_edges():
+    # a $50 change in SDE must never move the max bid by more than ~2.5% (it used to jump 20% at the $50k band
+    # edge); what remains is rounding of the multiple to 0.01x and of the bid to $100
+    for t in ("saas", "content", "subscription"):
+        prev = None
+        for sde in range(8_000, 420_000, 50):
+            bid = evaluate(Listing(name="x", type=t, asking_price=100_000, ttm_net_profit=sde, financials_verifiable=True)).max_bid
+            if prev:
+                assert abs(bid - prev) <= max(300, 0.025 * prev), (t, sde, prev, bid)
+            prev = bid
+    assert _band_median(25_000) == 2.08 and _band_median(10_000) == 2.08 and _band_median(5_000_000) == 3.38
+    assert 2.08 < _band_median(50_000) < 2.33
 
 
 def test_ae03_small_band_rule_is_saas_only():
-    sub = evaluate(Listing(name="s", type="subscription", asking_price=40_000, ttm_net_profit=12_000, financials_verifiable=True))
-    assert sub.base_multiple == round((3.17 + 2.08) / 2, 3)          # blend, not the SaaS <$50k rule
-    saas = evaluate(Listing(name="s", type="saas", asking_price=40_000, ttm_net_profit=12_000, financials_verifiable=True))
-    assert saas.base_multiple == 2.08
+    sub = evaluate(Listing(name="s", type="subscription", asking_price=40_000, ttm_net_profit=7_000, financials_verifiable=True))
+    assert sub.base_multiple == round((3.17 + 2.08) / 2, 3)          # 50/50 blend, not the small-SaaS rule
+    saas = evaluate(Listing(name="s", type="saas", asking_price=40_000, ttm_net_profit=8_000, financials_verifiable=True))
+    assert saas.base_multiple == 2.08                                # value 23.4k <= 35k: band median only
+    assert _band_weight("saas", 50_000) == 0.75 and _band_weight("content", 10_000) == 0.5
 
 
 def test_ae03_policy_cap_documented():
@@ -217,3 +239,19 @@ def test_ae02_committed_screen_is_current():
     for r in rows:
         if r["fatal"]:
             assert r["indicative_max_bid_if_verified"] == ""
+
+
+def test_n4_specific_types_beat_store():
+    from acqeval.core import classify_business_type as c
+    assert c("SaaS app store listing") == "saas"
+    assert c("Ebook store") == "kdp"
+    assert c("Shopify store") == "ecommerce" and c("Online store (pet supplies)") == "ecommerce"
+    assert c("Chrome extension") == "extension" and c("WordPress plugin") == "wp_plugin"
+
+
+def test_n5_ambiguous_churn_warns():
+    from acqeval.core import validate
+    _, w = validate(Listing(name="x", type="saas", asking_price=10_000, ttm_net_profit=5_000, monthly_churn=0.5))
+    assert any("monthly_churn" in m and "50%" in m for m in w)
+    _, w = validate(Listing(name="x", type="saas", asking_price=10_000, ttm_net_profit=5_000, monthly_churn=0.05))
+    assert not any("monthly_churn" in m for m in w)

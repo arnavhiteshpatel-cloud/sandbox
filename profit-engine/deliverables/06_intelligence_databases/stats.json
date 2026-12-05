@@ -3,28 +3,28 @@
  "window": "signals dated 2026-11-05 to 2026-12-04 (30-day backfill)",
  "tables": {
   "records": 4942,
-  "entities": 3733,
+  "entities": 3701,
   "entity_ids": 2640,
-  "signals": 6155,
+  "signals": 6110,
   "snapshots": 114199,
-  "scores": 5944
+  "scores": 5962
  },
  "signals_by_type": {
   "authority_pending": 1879,
-  "building_permit": 1712,
+  "building_permit": 1667,
   "new_motor_carrier": 1167,
   "authority_granted": 723,
   "business_license": 514,
   "federal_contract_award": 160
  },
  "signals_by_state": {
-  "IL": 3794,
-  "IN": 717,
+  "IL": 3751,
+  "IN": 716,
   "MO": 469,
   "KY": 457,
   "WI": 404,
   "IA": 272,
-  "FL": 6,
+  "FL": 5,
   "NJ": 4,
   "CA": 4,
   "VA": 3,
@@ -44,21 +44,21 @@
  },
  "tiers_by_need": {
   "equipment_finance": {
-   "B": 28,
-   "C": 330,
-   "D": 777
+   "B": 29,
+   "C": 332,
+   "D": 771
   },
   "commercial_insurance": {
    "A": 7,
-   "B": 401,
-   "C": 1042,
-   "D": 1236
+   "B": 404,
+   "C": 1046,
+   "D": 1241
   },
   "working_capital": {
    "A": 4,
    "B": 13,
-   "C": 345,
-   "D": 1761
+   "C": 347,
+   "D": 1768
   }
  },
  "records_by_source": {
@@ -67,5 +67,6 @@
   "fmcsa_census": 3769,
   "louisville_permits": 87,
   "usaspending_awards": 160
- }
+ },
+ "note": "Refreshed after the post-audit fixes (SE-06/SE-07 rebuild of the permit sources)."
 }
