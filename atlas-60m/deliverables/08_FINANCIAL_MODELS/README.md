@@ -22,7 +22,7 @@ Option IDs:
 | F06 | Used lab-equipment resale | C02 | UGC / AI-video creative studio (benchmark) |
 | | | C03 | E-commerce: filter delivery, calibration-solution brand, reseller (benchmark) |
 
-Re-entry options R01–R05 (added after the red team) have deep dives in `deliverables/DEEP_DIVES/`. Their models are listed in the decision table once built.
+Re-entry options R01–R05 (added after the red team) have deep dives in `deliverables/DEEP_DIVES/` and models `R0x_model(_CORRECTED).xlsx` here; they were built by fresh analysts already following the harmonised conventions.
 
 ## Workbook structure (every model)
 | Sheet | Contents |
@@ -71,6 +71,11 @@ The analysts were then shown the corrections and asked to accept or reject each 
 | F08 | Credentialing → billing | −$5k | $342k | $45k | $528k | ≈ −$35k |
 | F02 | Fire-extinguisher route | −$6k | $1k | $4k | $32k | ≈ −$93k |
 | F10 | Pest buyout (business only; he is an employee until ~month 66) | −$2k | $405k | −$2k | $405k | ≈ −$152k (template artefact; real closing cash ≈ $60–130k) |
+| R03 | Insurance-agency back office (re-entry) | $29k | $146k | $81k | $318k | ≈ −$1k |
+| R02 | Lab/QC recruiting (re-entry) | $33k | $35k | $99k | $114k | ≈ −$4k |
+| R04 | Orgo/MCAT tutoring (re-entry) | $32k | $53k | $52k | $68k | ≈ +$1k |
+| R01 | Legionella water management (re-entry) | $12k | $29k | $33k | $87k | ≈ −$4k |
+| R05 | Obsolete MRO-parts sourcing (re-entry) | $10k | $13k | $20k | $38k | ≈ −$4k |
 
 All values are model outputs on E-graded drivers. The year-3 gaps between neighbouring options are smaller than the swing from one plausible driver change (see sensitivity). Treat the ranking as tiers, not exact positions:
 - **Tier 1 for near-term cash:** F04, C02.
@@ -106,5 +111,5 @@ Steady-state arithmetic at the corrected base inputs: ~$7.6k of steady-state mon
 3. **No kill rule.** Pessimistic cases run 10 years of losses (e.g. F01 −$364k). In reality the pre-registered kill rule stops the test at day 90–120 with under $1,000 lost.
 4. **Minimum cash includes owner draws.** Tax has no loss carry-forward.
 5. **No management layer** is costed above ~100 clients. Optimistic year-10 figures above ~$1M SDE (F01, F08) are not planning cases (the F01 analyst agrees).
-6. **Verification checks mechanics, not truth.** "0 mismatches" means the spreadsheet formulas equal the Python mirror: 96 cells per workbook across 26 workbooks, recalculated in LibreOffice. It says nothing about whether the inputs are right.
+6. **Verification checks mechanics, not truth.** "0 mismatches" means the spreadsheet formulas equal the Python mirror: 96 cells per workbook across 36 workbooks, recalculated in LibreOffice. It says nothing about whether the inputs are right.
 7. **Year-10 figures assume he is not in medical school.** Under the stays-premed case they assume 0.30 FTE of selling continues through medical school, which is unrealistic (T25: residency and practice leave almost no time).

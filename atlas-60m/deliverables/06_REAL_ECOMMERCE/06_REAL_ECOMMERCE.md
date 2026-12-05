@@ -63,6 +63,25 @@ The best e-commerce option compared with a generic recurring B2B service (same e
 
 The service's pessimistic case loses money too, because it depends on a 19-year-old closing $1–3k retainers.
 
+### 3a. Correction after the red-team audit
+The C03 analyst accepted all of the following corrections:
+- founder selling capped at 0.25/0.30 FTE;
+- fractional delivery staff;
+- local maintenance-worker wages of $26.48/h (BLS, A);
+- the founder's time charged at market wage.
+
+Corrected filter-programme base:
+
+| Measure | Corrected value |
+|---|---|
+| Year-3 SDE | **~$15k** |
+| Year-5 SDE | ~$26k |
+| Year-10 SDE | ~$40k |
+| Year-10 EBITDA after his wage | ~$21k |
+| Year-10 value | ~$63k |
+
+The earlier "peaks at ~$37k in year 5" was a whole-FTE-hiring artefact and has been withdrawn. The analyst also withdrew the "5–10x" head-to-head claim. Re-run at plausible inputs, a recurring service wins by about 1.5–3x, and only if he can close retainers. **Verdict unchanged: rejected as a primary.**
+
 ## 4. Verdict by model
 - **Consumer DTC/Amazon brands:** not attractive. Fees plus ads consume the margin, new sellers have no financing, and documented roll-up failures (Thrasio) show the downside.
 - **Marketplace reseller / brand management:** not attractive for this founder. It needs capital, brands can terminate on 60 days' notice, and it depends on one platform.

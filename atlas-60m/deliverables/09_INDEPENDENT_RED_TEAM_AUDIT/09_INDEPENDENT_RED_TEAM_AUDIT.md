@@ -83,7 +83,18 @@ These are tiers, because the gaps inside a tier are smaller than the swing from 
 | **C: real options, not near-term businesses** | F03 P&C licence → producer job → book purchases at ≤1.75x · F10 pest buyout after graduation · F08 billing (only if full-time within 12–18 months) | Long-term ownership routes; organic numbers weak while premed |
 | **D: fail as primary** | F02 fire route · F06 lab resale · F07 BSC certification · C01 finance brokerage · C03 e-commerce | Corrected SDE ≤$15k y3 and/or capital before proof |
 
-The final ranking, including R01–R05, is in deliverable 01.
+### Re-entry deep dives ordered by the red team (R01–R05)
+All five were run by fresh analysts using the harmonised conventions. All five came out weaker than their teams had claimed. None displaces a pick.
+
+| ID | Record | Y3 SDE (student) | Verdict |
+|---|---|---|---|
+| R01 | T27-001 Legionella water management | ~$12k | Park. CMS requires that a plan exists, not that it is good; 75% of nearby homes are chains; treaters bundle the plan |
+| R02 | T07-001+003 lab/QC/plant-technical recruiting | ~$33k | Weakened. First fee around month 7; hiring only breaks even; Illinois DTLSA registration likely for contract work |
+| R03 | T17-001+T04-018 insurance-agency back office | ~$29k (y10 ~$146k) | Weakened. Price set by offshore VAs at about $1,000/month; deal flow to F03 mostly illusory; confirms the value of the P&C licence |
+| R04 | T27-009 orgo/MCAT tutoring | ~$32k | Park. Free substitutes; competes with GPA; ends at medical school |
+| R05 | T05-004 obsolete MRO-parts sourcing | ~$10k | Reject. ~18% realised margin; worse than equipment-finance brokerage |
+
+The final ranking and picks are in deliverable 01.
 
 
 ## A. Every option: red-team verdict, analyst response and corrected numbers

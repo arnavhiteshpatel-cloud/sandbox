@@ -1,6 +1,6 @@
 # 05 — UGC, Higgsfield and AI advertising: are they attractive enough?
 
-**Short answer:** UGC and AI ad production are fine as a part-time cash and skills business, realistically $2–5k a month while in school. They are **not attractive enough as the main vehicle** for this founder. "Higgsfield-based production" as a business identity is **not attractive at all**: Higgsfield resells other companies' video models, so it gives no edge. The rest of this document shows why, with sources.
+**Short answer:** UGC and AI ad production are fine as a part-time cash and skills business, realistically about $5k a month by year 3 while in school (corrected after the red-team audit; see section 3a). They are **not attractive enough as the main vehicle** for this founder. "Higgsfield-based production" as a business identity is **not attractive at all**: Higgsfield resells other companies' video models, so it gives no edge. The rest of this document shows why, with sources.
 
 Evidence trail:
 - Team T09 (UGC/creator economy, 19 records) and team T10 (AI video/advertising, 18 records): research/teams/T09_ugc_creator/ and T10_ai_video_advertising/.
@@ -81,6 +81,22 @@ C02 merges the best versions of T10-001 and T09-003: a compliance-first studio b
 Even with sales a third slower, the B2B service still reaches ~$70k in year 3. Capital subsidises the studio but is accretive in the B2B service. These are estimates built on graded inputs.
 
 **Why it plateaus: churn decides everything.** A studio adding half a client a month and losing 10% of its clients a month levels off at about 5 clients, however good the work is. A 90-day test cannot measure churn; only renewal data from month 6 onward can. That is the single biggest unknown, and it is why the $1,000 test below has a month-6 checkpoint.
+
+
+### 3a. Correction after the independent red-team audit (supersedes the table above)
+Red-team auditor RT4 found an engine artefact: the model hired a whole full-time strategist for about 1.2 clients. It also found that the benchmark had been modelled with less founder time than the finalists. The C02 analyst accepted both findings, plus churn of 8%/month instead of 10% and a founder delivery capacity of 2 clients (`research/deep_dives/C02/response_to_red_team.json`). Corrected base, using the same harmonised founder-time rules as every other option:
+
+| Metric | Stays premed | Full-time from year 2 |
+|---|---|---|
+| Year-3 SDE | **~$59–60k** (analyst's range $35–80k, E) | ~$128k |
+| Year-5 SDE | ~$62–64k | ~$149k |
+| Year-10 SDE | ~$48–60k (no growth: churn caps it) | ~$147k |
+| Profit after charging his own time at market wage | ~$28–31k | — |
+| Exit value | ~$0 (founder-dependent) | small |
+
+- **The analyst withdrew the "4x" head-to-head claim**, because the "generic B2B service" used untested inputs.
+- **Price is the biggest unknown.** At $2,000/month instead of $2,800, year 3 drops to about $33k.
+- **Placement in the final picks:** C02 is now **the alternative (fallback) cash engine** (deliverable 01). Its near-term cash is similar to the primary F04, but it does not compound and has no exit value. The verdict on Higgsfield is unchanged.
 
 ## 4. Higgsfield specifically
 
