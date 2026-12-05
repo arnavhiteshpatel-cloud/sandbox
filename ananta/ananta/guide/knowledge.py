@@ -47,13 +47,25 @@ def _load(name: str) -> list[dict]:
 
 
 def _load_doctrinal() -> list[dict]:
-    p = REPO_ROOT / "knowledge" / "doctrinal_map.json"
-    if not p.exists():
-        return []
-    try:
-        return json.loads(p.read_text(encoding="utf-8")).get("questions", [])
-    except Exception:
-        return []
+    """Doctrinal questions: the Phase I map plus the Phase II additions (same schema), the latter only when its file is
+    marked checked. A question id already present is not overridden."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for name, need_checked in (("doctrinal_map.json", False), ("doctrinal_map.phase2.json", True)):
+        p = REPO_ROOT / "knowledge" / name
+        if not p.exists():
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if need_checked and (d.get("meta") or {}).get("status") != "checked":
+            continue
+        for q in d.get("questions", []):
+            if q.get("question_id") and q["question_id"] not in seen:
+                seen.add(q["question_id"])
+                out.append(q)
+    return out
 
 
 class Knowledge:

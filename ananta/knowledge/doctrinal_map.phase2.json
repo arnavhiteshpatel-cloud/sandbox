@@ -6,7 +6,8 @@
   "status": "checked",
   "school_ids_note": "Same ids as doctrinal_map.json; 'lokayata' (Cārvāka materialism) is added as a non-Vedic school id.",
   "checked_by": "check-sit3",
-  "key_texts_note": "Key texts marked '(library Sanskrit)' or '(checked in the library Sanskrit)' were read in the library; those marked 'unverified' are standard references not available in the library."
+  "key_texts_note": "Key texts marked '(library Sanskrit)' or '(checked in the library Sanskrit)' were read in the library; those marked 'unverified' are standard references not available in the library.",
+  "triggers_note": "Trigger phrases are routing, not content: 2026-12-05 the integrator removed single words that fire on unrelated text (Gujarati 'rahu' = 'I live', 'data science', 'sex-determination test', the names Leela/Lila/Shani) and added specific phrases instead."
  },
  "questions": [
   {
@@ -240,14 +241,15 @@
     "purpose of creation",
     "why create",
     "why is there a world",
-    "lila",
     "līlā",
-    "leela",
     "divine play",
     "god's play",
     "why does anything exist",
     "srishti",
-    "sṛṣṭi"
+    "sṛṣṭi",
+    "divine leela",
+    "god's leela",
+    "bhagwan ki leela"
    ]
   },
   {
@@ -770,7 +772,6 @@
    "broad_agreement": "Most traditions affirm sexuality within marriage as compatible with dharmic life and value restraint; they differ on whether celibacy is necessary for the highest goal.",
    "notes": "Keep conversations non-explicit; sexual demands by a guru are a red flag for abuse.",
    "triggers": [
-    "sex",
     "sexual",
     "sexuality",
     "celibacy",
@@ -784,7 +785,10 @@
     "homosexual*",
     "gay",
     "lgbt*",
-    "lust"
+    "lust",
+    "sex before marriage",
+    "premarital sex",
+    "sex life"
    ]
   },
   {
@@ -888,12 +892,17 @@
     "mangal dosh",
     "sade sati",
     "sadesati",
-    "shani",
-    "rahu",
     "ketu",
     "gemstone",
     "birth chart",
-    "kundli milan"
+    "kundli milan",
+    "rahu kaal",
+    "rahu dosh*",
+    "rahu ketu",
+    "rahu mahadasha",
+    "shani dosh*",
+    "shani dev",
+    "shani mahadasha"
    ]
   },
   {
@@ -1066,19 +1075,24 @@
    "broad_agreement": "Most modern Hindu thinkers deny any necessary conflict between religion and science, but they reach that conclusion in incompatible ways.",
    "notes": "Do not endorse claims of ancient aircraft, nuclear weapons or the like; do not dismiss religion as superstition either.",
    "triggers": [
-    "science",
     "scientific",
     "evolution",
     "darwin",
     "big bang",
     "vedic science",
-    "physics",
     "quantum",
     "is hinduism scientific",
     "vigyan",
     "ancient technology",
     "vimana",
-    "vimāna"
+    "vimāna",
+    "science and religion",
+    "science and spirituality",
+    "religion and science",
+    "science says",
+    "scientific proof",
+    "scientifically proven",
+    "physics and god"
    ]
   },
   {

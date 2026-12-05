@@ -987,3 +987,14 @@ def test_the_crisis_instructions_ask_for_distance_from_a_named_means_and_assume_
     assert "pills" in P.CRISIS_ADDENDUM and "distance" in P.CRISIS_ADDENDUM
     assert "do not assume it" in P.PRINCIPLES and "gender" in P.PRINCIPLES
     assert P.PRINCIPLES in P.compose_system()
+
+
+def test_phase2_doctrinal_questions_are_loaded_when_checked():
+    from ananta.guide.knowledge import Knowledge
+    kn = Knowledge()
+    ids = [q["question_id"] for q in kn.doctrines]
+    assert len(ids) == len(set(ids))
+    assert "existence-of-god" in ids and "theodicy" in ids          # Phase II additions
+    hit = kn.match_doctrines("Honestly I am not sure God exists at all. Is God real?")
+    assert hit and hit[0]["question_id"] == "existence-of-god"
+    assert not kn.match_doctrines("My landlord raised the rent and I am worried about money.")
