@@ -603,7 +603,9 @@ def bench_turn(base: str = "http://127.0.0.1:8765", http=None) -> dict:
     """One standard guide turn through the running app, in a private conversation (never written to disk)."""
     import httpx
     base = _local_url(base)
-    http = http or httpx.Client(timeout=httpx.Timeout(1800, connect=5), follow_redirects=False)
+    from .owner import auth_headers          # the running app answers only its owner (PS1)
+    http = http or httpx.Client(timeout=httpx.Timeout(1800, connect=5), follow_redirects=False,
+                                headers=auth_headers())
     try:
         st = http.get(base + "/api/status").json()
     except Exception as ex:
@@ -681,7 +683,9 @@ def bench_voice(base: str = "http://127.0.0.1:8765", http=None) -> dict:
     """Speech synthesis of a fixed sentence, then recognition of that audio, through the running app."""
     import httpx
     base = _local_url(base)
-    http = http or httpx.Client(timeout=httpx.Timeout(600, connect=5), follow_redirects=False)
+    from .owner import auth_headers
+    http = http or httpx.Client(timeout=httpx.Timeout(600, connect=5), follow_redirects=False,
+                                headers=auth_headers())
     try:
         vs = http.get(base + "/api/voice/status").json()
     except Exception as ex:
@@ -861,6 +865,15 @@ def run_validation(model: str | None = None, quick: bool = False, turn: bool = T
                 "hw_profile": stored, "external_model_on": s.destination() is not None}
     tag = model or settings["llm_model"]
     llm_res: dict = {"skipped": "Ollama is not running"} if not hw.get("ollama_version") else {}
+    if not llm_res:
+        # never measure a model that Ollama runs on ollama.com (PS3): the test prompts would leave this Mac
+        from .llm.client import LLMError, is_cloud_model_name, ollama_remote_info
+        try:
+            remote = is_cloud_model_name(tag) or ollama_remote_info(ollama_url(), tag)["remote"]
+        except LLMError:
+            remote = False                   # not installed: bench_llm reports that itself
+        if remote:
+            llm_res = {"skipped": f"{tag} is an Ollama cloud model (runs on ollama.com, not on this Mac)"}
     sampler = MemorySampler(run=run)
     with sampler:
         if not llm_res:

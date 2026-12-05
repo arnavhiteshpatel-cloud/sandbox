@@ -3,6 +3,7 @@ background service runs `ananta serve`. It is here for maintenance and troublesh
 
     ananta setup [--model TAG] [--profile P] [--no-model]  one-shot install/upgrade of data + model
     ananta serve [--port 8765] [--lan] [--lan-port 8766]   run the app (LAN = HTTPS for iPhone, pairing required)
+    ananta open [--print]                                  sign this Mac's browser in and open Ananta
     ananta doctor                                          check everything and explain what is missing
     ananta build                                           rebuild library.db from the corpus
     ananta embed [--backend onnx|ollama] [--model …]       build the semantic-search index
@@ -146,6 +147,147 @@ def _write_private(path: Path, data: bytes) -> None:
     path.chmod(0o600)
 
 
+# ------------------------------------------------------------------------------------------------ local network
+# iPhone access listens on the Mac's own Wi-Fi/Ethernet addresses only (audit PS2), never on 0.0.0.0: not on a VPN
+# or Tailscale interface (unless the Tailscale option is on), not on virtual-machine bridges, and only addresses of
+# a private home/office network (RFC 1918). Requests are also accepted only from those interfaces' subnets.
+_VIRTUAL_IFACES = ("lo", "utun", "tun", "tap", "ppp", "ipsec", "wg", "tailscale", "zt", "gif", "stf", "awdl",
+                   "llw", "anpi", "ap", "bridge", "vmnet", "vboxnet", "docker", "veth", "br-", "virbr", "ifb",
+                   "dummy", "nordlynx", "proton", "gpd", "feth")
+_LAN_NETS = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+
+
+def parse_ifconfig(text: str) -> list[dict]:
+    """IPv4 addresses from `ifconfig` output (macOS: "inet 192.168.1.20 netmask 0xffffff00 …"; Linux net-tools:
+    "inet 192.168.1.20  netmask 255.255.255.0 …"): [{"name", "ip", "prefix", "up"}]."""
+    import ipaddress
+    out, name, up = [], None, False
+    for line in (text or "").splitlines():
+        m = re.match(r"^([A-Za-z0-9_.:-]+?):?\s+(?:flags=\S*<([^>]*)>|Link encap)", line)
+        if m and not line[:1].isspace():
+            name = m.group(1).rstrip(":")
+            up = "UP" in (m.group(2) or "UP").split(",")
+            continue
+        m = re.match(r"^\s+inet\s+(?:addr:)?(\d+\.\d+\.\d+\.\d+).*?(?:netmask|Mask:)\s*(0x[0-9a-fA-F]{8}|\d+\.\d+\.\d+\.\d+)",
+                     line)
+        if m and name:
+            mask = m.group(2)
+            if mask.startswith("0x"):
+                mask = str(ipaddress.IPv4Address(int(mask, 16)))
+            try:
+                prefix = ipaddress.IPv4Network(f"0.0.0.0/{mask}").prefixlen
+            except ValueError:
+                continue
+            out.append({"name": name, "ip": m.group(1), "prefix": prefix, "up": up})
+    return out
+
+
+def _ioctl_interfaces() -> list[dict] | None:
+    """Linux without ifconfig: the same through ioctl."""
+    try:
+        import fcntl
+        import struct
+    except ImportError:
+        return None
+    out = []
+    try:
+        names = [n for _, n in socket.if_nameindex()]
+    except OSError:
+        return None
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        for n in names:
+            req = struct.pack("256s", n.encode()[:15])
+            try:
+                ip = socket.inet_ntoa(fcntl.ioctl(s.fileno(), 0x8915, req)[20:24])        # SIOCGIFADDR
+                mask = socket.inet_ntoa(fcntl.ioctl(s.fileno(), 0x891B, req)[20:24])      # SIOCGIFNETMASK
+                flags = struct.unpack("H", fcntl.ioctl(s.fileno(), 0x8913, req)[16:18])[0]  # SIOCGIFFLAGS
+            except OSError:
+                continue
+            import ipaddress
+            out.append({"name": n, "ip": ip, "prefix": ipaddress.IPv4Network(f"0.0.0.0/{mask}").prefixlen,
+                        "up": bool(flags & 1)})
+    finally:
+        s.close()
+    return out
+
+
+def interface_addresses() -> list[dict] | None:
+    """Every IPv4 address of this computer with its interface; None when they cannot be listed."""
+    try:
+        r = subprocess.run(["ifconfig"], capture_output=True, text=True, timeout=5)
+        if r.returncode == 0 and r.stdout.strip():
+            return parse_ifconfig(r.stdout)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return _ioctl_interfaces()
+
+
+def is_lan_interface(entry: dict) -> bool:
+    """A Wi-Fi/Ethernet interface that is up, with an address of a private home/office network."""
+    import ipaddress
+    name = str(entry.get("name") or "").lower()
+    if not entry.get("up") or not name or name.startswith(_VIRTUAL_IFACES):
+        return False
+    try:
+        a = ipaddress.ip_address(entry["ip"])
+    except (KeyError, ValueError):
+        return False
+    return any(a in ipaddress.ip_network(n) for n in _LAN_NETS)
+
+
+def lan_interfaces(entries: list[dict] | None = None) -> list[dict]:
+    entries = interface_addresses() if entries is None else entries
+    seen, out = set(), []
+    for e in entries or []:
+        if is_lan_interface(e) and e["ip"] not in seen:
+            seen.add(e["ip"])
+            out.append(e)
+    return out
+
+
+def _default_route_ip() -> str | None:
+    """Fallback when interfaces cannot be listed: the address of the interface the default route uses, if it is a
+    private-network address (it may still be a VPN's; this is only used when nothing better is known)."""
+    import ipaddress
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("10.255.255.255", 1))      # no packet is sent; just picks the interface
+        ip = s.getsockname()[0]
+        s.close()
+        a = ipaddress.ip_address(ip)
+        return ip if any(a in ipaddress.ip_network(n) for n in _LAN_NETS) else None
+    except Exception:
+        return None
+
+
+def lan_plan(lan_port: int = 8766, ca_port: int = 8767) -> dict | None:
+    """Where iPhone access listens and whom it answers (PS2): the Mac's Wi-Fi/Ethernet addresses and their subnets,
+    plus this Mac's Tailscale address and Tailscale's range when that option is on. None when there is no such
+    network (then nothing but 127.0.0.1 is opened)."""
+    import ipaddress
+    entries = interface_addresses()
+    lans = lan_interfaces(entries) if entries is not None else []
+    if entries is None:
+        ip = _default_route_ip()
+        lans = [{"name": "?", "ip": ip, "prefix": 24, "up": True}] if ip else []
+    ts = tailscale_ips() if tailscale_opted_in() else []
+    binds = [e["ip"] for e in lans] + [t for t in ts if t not in [e["ip"] for e in lans]]
+    if not binds:
+        return None
+    names, ips = lan_names()
+    nets = [str(ipaddress.ip_network(f"{e['ip']}/{e['prefix']}", strict=False)) for e in lans]
+    if ts:
+        nets.append("100.64.0.0/10")
+    # with the optional Tailscale route on, links and QR codes use the Tailscale address (works at home too)
+    host = ts[0] if ts and ts[0] in ips else next((n for n in names if n.endswith(".local")), binds[0])
+    return {"host": host, "ips": ips[1:], "app_url": f"https://{host}:{lan_port}",
+            "ca_url": f"http://{host}:{ca_port}/ca", "binds": binds, "nets": nets,
+            "interfaces": [{"name": e["name"], "ip": e["ip"],
+                            "net": str(ipaddress.ip_network(f"{e['ip']}/{e['prefix']}", strict=False))} for e in lans]
+            + [{"name": "Tailscale", "ip": t, "net": "100.64.0.0/10"} for t in ts]}
+
+
 def lan_names() -> tuple[list[str], list[str]]:
     """(DNS names, IP addresses) under which this computer is reachable on the local network."""
     names, ips = ["localhost"], ["127.0.0.1"]
@@ -160,15 +302,13 @@ def lan_names() -> tuple[list[str], list[str]]:
             names.append(hn if "." in hn else hn + ".local")
     except Exception:
         pass
-    try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(("10.255.255.255", 1))      # no packet is sent; just picks the LAN interface
-        ip = s.getsockname()[0]
-        s.close()
-        if ip not in ips:
+    entries = interface_addresses()
+    if entries is not None:
+        ips += [e["ip"] for e in lan_interfaces(entries) if e["ip"] not in ips]
+    else:
+        ip = _default_route_ip()
+        if ip and ip not in ips:
             ips.append(ip)
-    except Exception:
-        pass
     if tailscale_opted_in():      # optional: the person installed Tailscale and asked for it (`ananta cert --tailscale on`)
         ips += [ip for ip in tailscale_ips() if ip not in ips]
     return names, ips
@@ -309,7 +449,9 @@ def make_cert(force: bool = False) -> tuple[Path, Path, Path]:
     now = datetime.datetime.now(datetime.timezone.utc)
     if force or not (ca_key_p.exists() and ca_crt_p.exists()):
         ca_key = ec.generate_private_key(ec.SECP256R1())
-        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, f"Ananta local CA ({socket.gethostname()})"),
+        # a neutral name: the certificate is served to anyone on the network, and the computer's name often
+        # carries its owner's first name (PS2)
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Ananta local CA"),
                           x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Ananta (this computer only)")])
         ca = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(ca_key.public_key())
               .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
@@ -422,6 +564,9 @@ def cmd_model(a) -> None:
         return
     if a.action == "pull":
         tag = a.tag or H.recommended_llm().get("ollama_tag")
+        from .llm.client import CLOUD_REFUSED, is_cloud_model_name
+        if is_cloud_model_name(tag):
+            sys.exit(CLOUD_REFUSED.format(model=tag))
         if not ollama_up():
             sys.exit("Ollama is not running. Start the Ollama app, then try again.")
         if not model_fits_or_explain(tag):
@@ -430,9 +575,26 @@ def cmd_model(a) -> None:
     if a.action == "use":
         if not a.tag:
             sys.exit("usage: ananta model use TAG")
+        refuse_remote_model(a.tag)
         model_fits_or_explain(tag=a.tag, download=False)
         UserData().set_settings({"llm_model": a.tag})
         _say(f"Ananta will now use {a.tag}. (Restart the app if it is running.)")
+
+
+def refuse_remote_model(tag: str) -> None:
+    """Stop if Ollama would run this model on ollama.com rather than on this Mac (PS3): by name, and by asking the
+    local Ollama when it is running (an alias of a cloud model has no "cloud" in its name)."""
+    from .llm.client import CLOUD_REFUSED, LLMError, is_cloud_model_name, ollama_remote_info
+    if is_cloud_model_name(tag):
+        sys.exit(CLOUD_REFUSED.format(model=tag))
+    if ollama_up():
+        try:
+            info = ollama_remote_info(ollama_host(), tag)
+        except LLMError as ex:
+            _say(f"Note: {ex}.")
+            return
+        if info["remote"]:
+            sys.exit(CLOUD_REFUSED.format(model=tag) + f" (Ollama runs it at {info['remote_host'] or 'ollama.com'}.)")
 
 
 def model_fits_or_explain(tag: str, num_ctx: int | None = None, download: bool = True) -> bool:
@@ -624,6 +786,11 @@ def cmd_doctor(_a=None) -> int:
     except Exception as e:
         line(None, "citation checker", f"unavailable ({type(e).__name__})")
     s = Settings.load(UserData().get_settings())
+    from .llm.client import is_cloud_model_name
+    if s.llm_provider == "ollama" and is_cloud_model_name(s.effective_model()):
+        line(False, "language model", f"{s.effective_model()} is an Ollama cloud model (runs on ollama.com); Ananta "
+             "refuses to use it" + (" — it comes from ANANTA_LLM_MODEL" if os.environ.get("ANANTA_LLM_MODEL") else
+                                    " — choose a local one: ananta model use <tag>"))
     if s.llm_provider == "ollama":
         up = ollama_up()
         line(up, "Ollama", ollama_host() if up else "not running — open the Ollama app")
@@ -891,35 +1058,134 @@ def cmd_serve(a) -> None:
     from .userdata import UserData
     os.umask(0o077)          # every file the server creates (logs, user data, certificates) is owner-only
     _secure_logs()
+    from .owner import load_secret
+    load_secret(create=True)  # the owner's sign-in secret (PS1), 0600, read by `ananta open`
     a.lan = a.lan or Settings.load(UserData().get_settings()).lan_enabled
-    lan_info = None
-    if a.lan:
-        names, ips = lan_names()
-        ts = tailscale_ips() if tailscale_opted_in() else []
-        # with the optional Tailscale route on, links and QR codes use the Tailscale address (works at home too)
-        host = ts[0] if ts and ts[0] in ips else next((n for n in names if n.endswith(".local")), ips[-1])
-        lan_info = {"host": host, "ips": ips[1:], "app_url": f"https://{host}:{a.lan_port}",
-                    "ca_url": f"http://{host}:{a.ca_port}/ca"}
-    app = create_app(lan=a.lan, lan_info=lan_info)
-    servers = [uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=a.port, log_level="warning",
-                                             timeout_keep_alive=30))]
-    if a.lan:
+    first = lan_plan(a.lan_port, a.ca_port) if a.lan else None
+    if a.lan and first is None:
+        _say("iPhone access is on, but this Mac has no Wi-Fi or Ethernet address on a private network right now, so "
+             "nothing but this Mac can reach Ananta. It opens by itself when the Mac joins one.")
+    # one dict, updated in place when the network changes (the app reads its URLs from it)
+    lan_info = dict(first) if first else {"nets": []}
+    app = create_app(lan=a.lan, lan_info=lan_info if a.lan else None)
+
+    class Server(uvicorn.Server):
+        """uvicorn's own signal handling stops only the last server started; Ctrl-C/SIGTERM are handled below."""
+        def capture_signals(self):
+            import contextlib
+            return contextlib.nullcontext()
+
+    def config(asgi, host, port, **kw):
+        # proxy_headers off: otherwise uvicorn believes X-Forwarded-For from 127.0.0.1, and a local program could
+        # claim any client address (PS1)
+        return uvicorn.Config(asgi, host=host, port=port, log_level="warning", proxy_headers=False,
+                              forwarded_allow_ips="", server_header=False, **kw)
+
+    main = Server(config(app, "127.0.0.1", a.port, timeout_keep_alive=30))
+    _say(f"Ananta is running at http://127.0.0.1:{a.port} (open it with: ananta open)")
+
+    def lan_servers(info: dict) -> list:
         ca, crt, key = make_cert()
-        servers.append(uvicorn.Server(uvicorn.Config(app, host="0.0.0.0", port=a.lan_port, log_level="warning",
-                                                     ssl_certfile=str(crt), ssl_keyfile=str(key))))
-        # the pairing link is not printed: this output goes to the server log. It is shown on the Mac only, in
-        # Settings › Use on iPhone (as a QR code).
-        _say(f"iPhone: first install the certificate from {lan_info['ca_url']} (fingerprint {ca_fingerprint(ca)}), "
-             "then scan the pairing code in Ananta's Settings › Use on iPhone on this Mac.")
-        # The certificate must be downloadable over plain http before the phone trusts our CA. Serve ONLY that
-        # public file (and its instruction page) on the LAN, from a tiny separate listener.
-        servers.append(uvicorn.Server(uvicorn.Config(_ca_app(ca), host="0.0.0.0", port=a.ca_port,
-                                                         log_level="warning")))
-    _say(f"Ananta is running at http://127.0.0.1:{a.port}")
+        out = []
+        for ip in info["binds"]:
+            out.append(Server(config(app, ip, a.lan_port, ssl_certfile=str(crt), ssl_keyfile=str(key))))
+            # The certificate must be downloadable over plain http before the phone trusts our CA. Serve ONLY that
+            # public file (and its instruction page), from a tiny separate listener, and only while the Mac shows
+            # its code in Settings › Use on iPhone (and 15 minutes after).
+            out.append(Server(config(_ca_app(ca, window=app.state.ananta.ca_window, nets=app.state.lan_nets),
+                                     ip, a.ca_port)))
+        # the pairing link is not printed: this output goes to the server log. It is shown on the Mac only.
+        _say(f"iPhone access on {', '.join(f'{i['name']} {i['ip']}' for i in info['interfaces'])} only "
+             f"(fingerprint {ca_fingerprint(ca)}): open Ananta's Settings › Use on iPhone on this Mac.")
+        return out
 
     async def run():
-        await asyncio.gather(*(s.serve() for s in servers))
+        import signal
+        loop = asyncio.get_running_loop()
+        current: list = []
+        tasks: list = []
+        stopping = asyncio.Event()
+
+        def stop(*_):
+            stopping.set()
+            main.should_exit = True
+            for s in current:
+                s.should_exit = True
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                loop.add_signal_handler(sig, stop)
+            except (NotImplementedError, RuntimeError):
+                pass
+        main_task = asyncio.create_task(main.serve())
+        info = first
+        if info:
+            current = lan_servers(info)
+            tasks = [asyncio.create_task(s.serve()) for s in current]
+        while not main_task.done():
+            await asyncio.wait([main_task], timeout=30)
+            if main_task.done() or stopping.is_set() or not a.lan:
+                continue
+            # the Mac changed network (another Wi-Fi, a VPN came up, the address changed): listen on the new
+            # addresses only, and answer only the new subnets
+            new = lan_plan(a.lan_port, a.ca_port)
+            if (new or {}).get("binds") == (info or {}).get("binds") and (new or {}).get("nets") == (info or {}).get("nets"):
+                continue
+            for s in current:
+                s.should_exit = True
+            if tasks:
+                await asyncio.gather(*tasks, return_exceptions=True)
+            current, tasks = [], []
+            app.state.lan_nets[:] = [__import__("ipaddress").ip_network(n) for n in (new or {}).get("nets", [])]
+            if new:
+                app.state.allowed_hosts.update(h.lower() for h in [new["host"], *new["ips"]])
+                lan_info.clear()
+                lan_info.update(new)
+                current = lan_servers(new)
+                tasks = [asyncio.create_task(s.serve()) for s in current]
+            else:
+                lan_info.clear()
+                lan_info["nets"] = []
+                _say("This Mac left its local network: iPhone access is closed until it joins one again.")
+            info = new
+        for s in current:
+            s.should_exit = True
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
     asyncio.run(run())
+
+
+def cmd_open(a) -> None:
+    """Open Ananta in this Mac's browser, signed in (PS1): a one-time link, valid for two minutes, signed with the
+    secret only this account can read. The link never appears on a command line (other accounts can list those):
+    on macOS it is handed to the browser through osascript's standard input."""
+    import httpx
+
+    from .owner import launch_url
+    if a.print:
+        print(launch_url(a.port))
+        return
+    base = f"http://127.0.0.1:{a.port}"
+    up = False
+    for _ in range(40):
+        try:
+            up = httpx.get(base + "/api/health", timeout=2).status_code == 200
+        except httpx.HTTPError:
+            up = False
+        if up:
+            break
+        time.sleep(0.5)
+    if not up:
+        sys.exit("Ananta is not running on this Mac. Start it with `ananta service install` (or `ananta serve`), "
+                 "then open it again.")
+    url = launch_url(a.port)
+    if platform.system() == "Darwin":
+        r = subprocess.run(["osascript", "-"], input=f'open location "{url}"', text=True, capture_output=True)
+        if r.returncode != 0:
+            sys.exit(f"Could not open the browser: {r.stderr.strip()}")
+        return
+    import webbrowser
+    if not webbrowser.open(url):
+        _say(f"Open this link in your browser within two minutes (it works once):\n{url}")
 
 
 def _secure_logs() -> None:
@@ -934,7 +1200,7 @@ def _secure_logs() -> None:
         pass
 
 
-def _ca_app(ca_path: Path):
+def _ca_app(ca_path: Path, window: dict | None = None, nets: list | None = None):
     """Minimal app that serves only the public CA certificate (and a short instruction page).
 
     This listener is plain http (the phone does not trust anything yet), so someone on the same network could swap
@@ -947,9 +1213,26 @@ def _ca_app(ca_path: Path):
     from fastapi.responses import HTMLResponse, Response
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
+    closed_page = ("""<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Ananta</title><body style="font:17px -apple-system,sans-serif;max-width:34em;margin:2em auto;padding:0 1em;line-height:1.5">
+<h2 style="font-weight:500">Open Ananta on your Mac first</h2>
+<p>On your Mac, open Ananta's <b>Settings › Use on iPhone</b>, then reload this page. The certificate is offered only
+while that page shows its code, and for 15 minutes after.</p></body>""")
+
     @app.middleware("http")
     async def headers(request, call_next):
-        resp = await call_next(request)
+        import ipaddress
+        ip = request.client.host if request.client else ""
+        try:
+            peer_ok = nets is None or any(ipaddress.ip_address(ip) in n for n in nets)
+        except ValueError:
+            peer_ok = False
+        if not peer_ok:
+            resp = HTMLResponse("forbidden", status_code=403)
+        elif window is not None and window.get("until", 0) < time.time():
+            resp = HTMLResponse(closed_page, status_code=403)
+        else:
+            resp = await call_next(request)
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
@@ -972,7 +1255,7 @@ def _ca_app(ca_path: Path):
 <b>More Details</b>) matches the one shown in Ananta on your Mac. It should be:</p>
 <p style="font:13px ui-monospace,monospace;word-break:break-all">""" + fp + """</p>
 <p style="color:#666">If they differ, do not trust it: someone on this network may have replaced it.</p>
-<p style="color:#666">This certificate only lets your phone recognise your own Mac on your home network. It is not sent anywhere.</p></body>""")
+<p style="color:#666">This certificate only lets your phone recognise your own Mac on its local network. It is not sent anywhere.</p></body>""")
 
     @app.get("/ca.crt")
     def crt():
@@ -1158,6 +1441,10 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--lan-port", type=int, default=8766)
     s.add_argument("--ca-port", type=int, default=8767)
     s.set_defaults(fn=cmd_serve)
+    s = sub.add_parser("open", help="open Ananta in this Mac's browser, signed in")
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--print", action="store_true", help="print the one-time link instead of opening it")
+    s.set_defaults(fn=cmd_open)
     sub.add_parser("doctor").set_defaults(fn=lambda a: sys.exit(cmd_doctor(a)))
     sub.add_parser("build").set_defaults(fn=cmd_build)
     s = sub.add_parser("embed")

@@ -205,9 +205,9 @@ function modelSection(s) {
         h('div', h('dt', 'Recommended'), h('dd', rec.ollama_tag ? [h('strong', rec.ollama_tag), rec.params ? ` · ${rec.params}` : '', rec.approx_ram_gb ? ` · about ${rec.approx_ram_gb} GB` : ''] : '—')),
         installed.length ? h('div', h('dt', 'Installed'), h('dd', installed.join(', '))) : null,
         st.library ? h('div', h('dt', 'Library'), h('dd', `${(st.library.works || 0).toLocaleString()} works · ${(st.library.passages || 0).toLocaleString()} passages${st.embeddings ? (st.embeddings.dense ? ' · meaning index ready' : ' · meaning index not built') : ''}`)) : null),
-      field('Use a different local model', h('div.row.nowrap.model-override', input, dl, button('Save', () => save({ llm_model: input.value.trim() }, 'Model saved — used from the next reply'), { cls: 'btn' })),
-        'Leave empty to use the recommendation for your Mac. Larger models reply more thoughtfully but more slowly.'),
-      s.llm_model ? button('Use the recommended model', async () => { input.value = ''; await save({ llm_model: '' }); }, { cls: 'btn btn-quiet btn-small' }) : null);
+      !ON_MAC ? h('p.small.muted', 'The model can be changed on the Mac itself.') : field('Use a different local model', h('div.row.nowrap.model-override', input, dl, button('Save', () => save({ llm_model: input.value.trim() }, 'Model saved — used from the next reply'), { cls: 'btn' })),
+        'Leave empty to use the recommendation for your Mac. Larger models reply more thoughtfully but more slowly. Ollama “cloud” models are refused: they run on ollama.com, not on your Mac.'),
+      s.llm_model && ON_MAC ? button('Use the recommended model', async () => { input.value = ''; await save({ llm_model: '' }); }, { cls: 'btn btn-quiet btn-small' }) : null);
   }).catch((e) => box.replaceChildren(h('p.muted', e.message)));
   const external = !!(s.external_destination && s.external_consent);
   return section('model', 'Model', external
@@ -223,10 +223,18 @@ function iphoneSection() {
   let expiryTimer = 0;
 
   // Paired devices: each has its own cookie; unpairing all of them takes effect at once.
+  const fmtDay = (t) => t ? new Date(t * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   function devicesBlock(n) {
     if (!ON_MAC || !n) return null;
-    return h('div.row.between',
-      h('span.small', `${n} paired device${n === 1 ? '' : 's'} can open Ananta over Wi-Fi.`),
+    const list = h('ul.device-list.small');
+    get('/api/devices').then((r) => list.replaceChildren(...(r.devices || []).map((d) => h('li.row.between',
+      h('span', `${d.label || 'Device'} · paired ${fmtDay(d.created)} · last used ${fmtDay(d.last_used || d.created)}`),
+      button('Unpair', async () => {
+        try { await del(`/api/devices/${encodeURIComponent(d.id)}`); toast('Unpaired'); } catch (e) { toast('Could not unpair: ' + e.message); }
+        draw();
+      }, { cls: 'btn btn-quiet btn-small' }))))).catch(() => {});
+    return h('div.form-stack', list, h('div.row.between',
+      h('span.small', `${n} paired device${n === 1 ? '' : 's'} can open Ananta over Wi-Fi. A device unused for 90 days is unpaired by itself.`),
       button('Unpair all devices', async () => {
         const ok = await confirmDialog('Unpair every device?', { confirmLabel: 'Unpair all', danger: true,
           detail: 'Phones and tablets paired with this Mac lose access at once. To use one again, pair it with a new link.' });
@@ -236,7 +244,7 @@ function iphoneSection() {
           toast(r.removed ? `Unpaired ${r.removed} device${r.removed === 1 ? '' : 's'}` : 'No devices were paired');
         } catch (e) { toast('Could not unpair: ' + e.message); }
         draw();
-      }, { cls: 'btn btn-danger btn-small', icon: 'trash' }));
+      }, { cls: 'btn btn-danger btn-small', icon: 'trash' })));
   }
 
   async function draw(force = true) {
@@ -246,7 +254,7 @@ function iphoneSection() {
     const parts = [];
     if (ON_MAC) {
       parts.push(toggle('Allow my iPhone on this Wi-Fi', !!st.lan, (on) => setLan(on), {
-        hint: 'Opens a secure (https) address on your home network. Each device must be paired once with a private link. Nothing goes over the internet.' }));
+        hint: 'Opens a secure (https) address on the Wi-Fi or Ethernet network this Mac is on — whichever network that is while this stays on, so turn it off before joining public or work Wi-Fi. Only devices on that network can reach it, and each must be paired once with a private link. Nothing goes over the internet; VPN and Tailscale connections are not opened (unless you turned on the Tailscale option).' }));
     } else {
       parts.push(h('p.row.tight', icon('check', { size: 16 }), h('span', 'This device is paired with your Mac.')));
     }
@@ -255,13 +263,18 @@ function iphoneSection() {
       box.replaceChildren(...parts.filter(Boolean));
       return;
     }
-    if (ON_MAC) {
+    if (ON_MAC && !lu) {
+      parts.push(h('p.small.muted', 'On, but this Mac is not connected to a Wi-Fi or Ethernet network right now, so no other device can reach it. It opens again by itself when the Mac joins one.'));
+    }
+    if (ON_MAC && lu) {
       const pair = lu ? lu.pair_url : null;
       const expires = (lu && lu.pair_expires) || st.pair_expires;
       const mins = expires ? Math.max(0, Math.round((expires * 1000 - Date.now()) / 60000)) : null;
-      parts.push(h('p.small.muted', 'Your Mac must be awake and on the same Wi-Fi network as your iPhone.'),
+      const ifs = (lu.interfaces || []).map((i) => `${i.name} (${i.ip})`).join(', ');
+      parts.push(h('p.small.muted', 'Your Mac must be awake and on the same Wi-Fi network as your iPhone.' + (ifs ? ` Listening only on: ${ifs}.` : '')),
+        st.failed_pairing_attempts ? h('p.small', h('strong', 'Note: '), `${st.failed_pairing_attempts} failed pairing attempt${st.failed_pairing_attempts === 1 ? '' : 's'} since Ananta started. If that was not you, keep the pairing link private and consider turning this off.`) : null,
         h('ol.steps',
-          lu && lu.ca_url ? h('li', h('strong', 'Trust this Mac (once). '), 'Scan this code with the iPhone camera (it opens in Safari), or type the address into Safari, then install the certificate profile:',
+          lu && lu.ca_url ? h('li', h('strong', 'Trust this Mac (once). '), 'Scan this code with the iPhone camera (it opens in Safari), or type the address into Safari, then install the certificate profile. The address works while this page is open, and for 15 minutes after:',
             h('div.pair-qr', h('img', { src: '/api/ca-qr.svg', alt: 'QR code for the certificate address', width: 176, height: 176, onerror: (e) => e.target.parentElement.remove() })),
             h('p.big-url.mono', lu.ca_url),
             lu.ca_fingerprint ? h('p.small', 'Before you turn on trust, tap the certificate on the iPhone, then More Details, and check that its SHA-256 fingerprint is exactly: ', h('code.mono', lu.ca_fingerprint), '. If it differs, do not trust it.') : null,
@@ -385,7 +398,8 @@ function externalSection(s) {
     const consent = h('input', { type: 'checkbox', id: 'ext-consent' });
     const enable = button('Turn on external model', async () => {
       // the consent is stored with the disclosure shown here (its digest); the server refuses consent without it
-      const values = { llm_provider: 'anthropic', external_consent: true, external_disclosure: disc.digest, external_model: model.value.trim() };
+      // … and with the one-time confirmation this page received with it: the digest alone is not enough
+      const values = { llm_provider: 'anthropic', external_consent: true, external_disclosure: disc.digest, external_confirmation: disc.confirmation, external_model: model.value.trim() };
       if (key.value.trim()) values.external_api_key = key.value.trim();
       await save(values, 'External model turned on');
       draw();

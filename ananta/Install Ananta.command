@@ -16,7 +16,9 @@
 #      Mac (chip, memory and free disk are checked first, and a model that would not fit is never downloaded;
 #      see config/model_tiers.json and docs/INSTALL.md), and the voice models (all stored in
 #      ~/Library/Application Support/Ananta)
-#   5. makes Ananta start automatically when you log in, adds "Ananta" to your Applications, and opens it
+#   5. makes Ananta start automatically when you log in, adds "Ananta" to your Applications, and opens it (the
+#      Ananta app signs your browser in with a secret only your account can read, so other accounts on this Mac
+#      cannot open your conversations)
 #   6. downloads the texts licensed for personal use only (GRETIL, DCS, Project Madurai) from their publishers
 #  Re-running it is safe: it only updates what changed. To update Ananta, run the installer of the new version
 #  (see docs/MAINTENANCE.md › Updating); your conversations and settings are kept.
@@ -162,19 +164,30 @@ bold "4/5  Scripture library, search index and language model…"
 bold "5/5  Making Ananta start automatically…"
 "$PY" -m ananta.cli service install || fail "could not register the background service"
 mkdir -p "$HOME/Applications"
-osacompile -o "$HOME/Applications/Ananta.app" -e 'open location "http://127.0.0.1:8765"' >/dev/null 2>&1 \
+# The app runs `ananta open`: it signs a one-time link with the owner secret (a 0600 file in the data folder) and
+# opens it in the browser, which then gets a private session cookie. Another account on this Mac cannot read the
+# secret, so it cannot open your conversations even though the server listens on 127.0.0.1 (audit PS1).
+AS_APP_DIR=$(printf '%s' "$APP_DIR" | sed 's/[\\"]/\\&/g')       # escaped for an AppleScript string
+rm -rf "$HOME/Applications/Ananta.app"
+osacompile -o "$HOME/Applications/Ananta.app" \
+  -e 'try' \
+  -e "do shell script \"cd \" & quoted form of \"$AS_APP_DIR\" & \" && ./.venv/bin/python -m ananta.cli open\"" \
+  -e 'on error errMsg' \
+  -e 'display dialog "Ananta could not be opened: " & errMsg buttons {"OK"} default button 1 with icon caution' \
+  -e 'end try' >/dev/null 2>&1 \
   && echo "Added Ananta to ~/Applications (find it with Spotlight: “Ananta”)."
 UP=""
-for _ in $(seq 1 60); do curl -s --max-time 2 http://127.0.0.1:8765/api/status >/dev/null && { UP=1; break; }; sleep 1; done
+for _ in $(seq 1 60); do curl -s --fail --max-time 2 http://127.0.0.1:8765/api/health >/dev/null && { UP=1; break; }; sleep 1; done
 "$PY" -m ananta.cli doctor || echo "Some checks reported problems (see above)."
 [ -n "$UP" ] || fail "Ananta's background service did not start. Its log is ~/Library/Application Support/Ananta/logs/server.log"
 bold "Ananta is ready."
 echo "It runs privately on this Mac at http://127.0.0.1:8765 — opening it now."
+echo "Always open it with the Ananta app (Applications, or Spotlight: “Ananta”): it signs your browser in."
 echo "The program now lives in $APP_DIR; you may delete or move the downloaded folder."
-echo "Tip: in Safari choose File › Add to Dock to use it like an app."
+echo "Tip: drag Ananta from Applications to the Dock to keep it at hand."
 echo "To measure how fast Ananta runs on this Mac (nothing is sent anywhere), run in Terminal:"
 echo "  bash \"$APP_DIR/scripts/validate_mac.sh\""
-open "http://127.0.0.1:8765"
+( cd "$APP_DIR" && "$PY" -m ananta.cli open ) || open "http://127.0.0.1:8765"
 
 # 6. Texts licensed for personal use only ─────────────────────────────────────────────────────────────────────
 # GRETIL, the Digital Corpus of Sanskrit, Project Madurai and parts of the Gītā dataset allow personal use but not public

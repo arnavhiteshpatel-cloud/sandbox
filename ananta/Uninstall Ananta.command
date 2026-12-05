@@ -32,6 +32,8 @@ if [ -d "$DATA" ]; then
   read -r ans
   if [ "$ans" = "DELETE" ]; then
     rm -rf "$DATA" && echo "Data folder deleted."
+    # the installer's own log (machine details and paths, no conversation text)
+    rm -f "$HOME/Library/Logs/Ananta-install.log" && echo "The installation log was removed."
     # the external model's API key, if one was saved, lives in the login keychain rather than the data folder
     security delete-generic-password -a ananta -s org.ananta.external-api-key >/dev/null 2>&1 \
       && echo "The saved API key was removed from your keychain."

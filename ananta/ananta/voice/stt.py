@@ -196,26 +196,48 @@ def _hf_snapshot(repo_id: str, allow_patterns: list[str] | None = None,
     except ImportError as e:  # pragma: no cover
         raise STTError("huggingface_hub is not installed (pip install huggingface_hub)") from e
     cache = str(hf_cache_dir())
+    rev = pinned_revision(repo_id)
     try:
         return snapshot_download(repo_id, cache_dir=cache, allow_patterns=allow_patterns,
-                                 local_files_only=True)
+                                 local_files_only=True, revision=rev)
     except Exception:
         if not download or _offline():
+            if rev:
+                # a copy downloaded before the pin (doctor reports it as "other revision"); never fetched here
+                try:
+                    return snapshot_download(repo_id, cache_dir=cache, allow_patterns=allow_patterns,
+                                             local_files_only=True)
+                except Exception:
+                    pass
             raise STTError(
                 f"Speech model {repo_id!r} is not downloaded yet and Ananta is offline. Run "
                 f"`python -m ananta.voice.stt --download` once while online.") from None
-    log.info("downloading speech model %s into %s", repo_id, cache)
+    log.info("downloading speech model %s (revision %s) into %s", repo_id, rev or "latest", cache)
     try:
-        return snapshot_download(repo_id, cache_dir=cache, allow_patterns=allow_patterns)
+        # the revision pinned in config/model_pins.json (audit PS8): what is fetched is what was checked
+        return snapshot_download(repo_id, cache_dir=cache, allow_patterns=allow_patterns, revision=rev)
     except Exception as e:
         raise STTError(f"Could not download speech model {repo_id!r}: {e}") from e
+
+
+def pinned_revision(repo_id: str) -> str | None:
+    """The commit config/model_pins.json pins for this Hugging Face repository (None when it is not pinned)."""
+    try:
+        from ..integrity import model_pins
+        return next((m.get("revision") for m in model_pins() if m.get("repo") == repo_id), None) or None
+    except Exception:
+        return None
 
 
 def _hf_cached(repo_id: str, allow_patterns: list[str] | None = None) -> bool:
     try:
         from huggingface_hub import snapshot_download
-        snapshot_download(repo_id, cache_dir=str(hf_cache_dir()), allow_patterns=allow_patterns,
-                          local_files_only=True)
+        try:
+            snapshot_download(repo_id, cache_dir=str(hf_cache_dir()), allow_patterns=allow_patterns,
+                              local_files_only=True, revision=pinned_revision(repo_id))
+        except Exception:
+            snapshot_download(repo_id, cache_dir=str(hf_cache_dir()), allow_patterns=allow_patterns,
+                              local_files_only=True)
         return True
     except Exception:
         return False

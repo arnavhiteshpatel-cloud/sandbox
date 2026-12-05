@@ -770,10 +770,14 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                      secure=request.url.scheme == "https")
         return r
 
+    def _lan_up() -> bool:
+        """iPhone access is on and listening on a local network now (lan_info is updated in place by `serve`)."""
+        return bool(lan and lan_info and lan_info.get("app_url"))
+
     def _pair_info() -> dict:
         p = st.pair_token()
         return {"pair_url_path": f"/pair?token={p['token']}",
-                "pair_url": f"{lan_info['app_url']}/pair?token={p['token']}" if lan_info else None,
+                "pair_url": f"{lan_info['app_url']}/pair?token={p['token']}" if _lan_up() else None,
                 "expires": p["expires"], "ttl": PAIR_TTL}
 
     @app.post("/api/pair/new")
@@ -819,8 +823,9 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         # the pairing link is shown only on this computer: a paired phone cannot mint links for other devices
         pi = _pair_info() if (lan and _loopback(request)) else None
         lan_urls = None
-        if lan and lan_info:
-            lan_urls = {**lan_info, **({"pair_url": pi["pair_url"], "pair_expires": pi["expires"]} if pi else {})}
+        if _lan_up():
+            lan_urls = {**{k: v for k, v in lan_info.items() if k not in ("binds", "nets")},
+                        **({"pair_url": pi["pair_url"], "pair_expires": pi["expires"]} if pi else {})}
             if _loopback(request):
                 # to compare with what the iPhone shows before trusting the certificate (it is fetched over http)
                 lan_urls["ca_fingerprint"] = _ca_fingerprint()
@@ -855,14 +860,14 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
     @app.get("/api/pair-qr.svg")
     def pair_qr(request: Request):
         """QR code of the current one-time pairing link, for the iPhone camera. Only shown on this computer."""
-        if not (lan and lan_info) or not _loopback(request):
+        if not _lan_up() or not _loopback(request):
             raise HTTPException(404)
         return _qr_svg(_pair_info()["pair_url"])
 
     @app.get("/api/ca-qr.svg")
     def ca_qr(request: Request):
         """QR code of the certificate download page (step 1 on the iPhone). Only shown on this computer itself."""
-        if not (lan and lan_info and lan_info.get("ca_url")) or not _loopback(request):
+        if not (_lan_up() and lan_info.get("ca_url")) or not _loopback(request):
             raise HTTPException(404)
         # the certificate listener answers only while this code is being shown on the Mac, and 15 minutes after
         st.ca_window["until"] = time.time() + CA_WINDOW

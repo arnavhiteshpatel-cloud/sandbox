@@ -7,6 +7,8 @@ import { state, saveSettings, forgetPrivate } from './store.js';
 import { go } from './router.js';
 import { understandingPanel, openUnderstanding } from './understanding.js';
 
+const ON_MAC = ['127.0.0.1', 'localhost', '[::1]', '::1'].includes(location.hostname);
+
 /** POST/PATCH a memory text; a sensitive item (crisis, or someone else's private details) needs a clear yes. */
 async function withSensitiveConfirm(send) {
   try { return await send(false); } catch (e) {
@@ -87,7 +89,8 @@ function itemsBlock() {
     h('h3.memory-sub', 'Summaries of earlier conversations'),
     h('p.small.muted', 'While memory is on, a short summary of each conversation helps later ones. Details of a crisis, and sensitive details about other people, are left out.'),
     sums,
-    h('div.row.tight.memory-tools',
+    // exporting or forgetting everything at once works on the Mac only, not from a paired phone (PS4)
+    !ON_MAC ? h('p.small.muted', 'Export and “forget everything” are available on the Mac itself. Here you can forget items one at a time.') : h('div.row.tight.memory-tools',
       h('a.btn.btn-small', { href: '/api/memory/export', download: 'ananta-memory.json' }, icon('download', { size: 16 }), h('span', 'Export what is remembered')),
       button('Forget everything remembered', async () => {
         const ok = await confirmDialog('Forget everything remembered across conversations?', { confirmLabel: 'Forget all', danger: true,

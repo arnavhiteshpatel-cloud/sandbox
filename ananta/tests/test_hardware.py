@@ -514,6 +514,8 @@ def fake_ollama_routes(calls: list):
             ("GET", "/api/ps"): lambda h, b: h._send(200, {"models": [{"name": "gemma4:26b-a4b-it-qat",
                                                                        "size": 17 * 2 ** 30, "size_vram": 17 * 2 ** 30,
                                                                        "context_length": 16384}]}),
+            # where the model runs (a local model has no remote_host: see llm/client.py ollama_remote_info)
+            ("POST", "/api/show"): lambda h, b: h._send(200, {"details": {"family": "gemma4"}}),
             ("POST", "/api/generate"): generate, ("POST", "/api/chat"): chat}
 
 

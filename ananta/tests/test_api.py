@@ -324,7 +324,11 @@ def test_consent_is_recorded_with_the_disclosure_for_that_destination(client):
     body = {"llm_provider": "openai", "llm_host": "https://llm.example.net", "external_consent": True}
     assert client.put("/api/settings", json=body).status_code == 400                     # no disclosure shown
     assert client.put("/api/settings", json={**body, "external_disclosure": "made-up"}).status_code == 400
-    s = client.put("/api/settings", json={**body, "external_disclosure": d["digest"]}).json()
+    # the digest alone is not enough: the one-time confirmation that came with the disclosure must come back (PS1)
+    assert client.put("/api/settings", json={**body, "external_disclosure": d["digest"]}).status_code == 400
+    d = _consent(client, "openai", "https://llm.example.net")
+    s = client.put("/api/settings", json={**body, "external_disclosure": d["digest"],
+                                          "external_confirmation": d["confirmation"]}).json()
     rec = s["external_consent_record"]
     assert s["external_consent"] is True and rec["host"] == "https://llm.example.net" and rec["provider"] == "openai"
     assert rec["digest"] == d["digest"] and rec["disclosure"] == d["items"] and rec["accepted_at"] > 0
@@ -352,7 +356,8 @@ def test_anthropic_needs_consent_and_key(client):
         st.llm()
     d = _consent(client)
     s = client.put("/api/settings", json={"llm_provider": "anthropic", "external_consent": True,
-                                          "external_disclosure": d["digest"]}).json()
+                                          "external_disclosure": d["digest"],
+                                          "external_confirmation": d["confirmation"]}).json()
     assert s["external_consent"] is True and s["external_api_key"] == "set"
     assert st.llm().cfg.provider == "anthropic"
     # the record cannot be forged through the settings endpoint

@@ -2,7 +2,7 @@
 // It NEVER caches /api responses — conversations and scripture always come live from the local server.
 // Strategy: network first (the server is local and fast, so updates show at once), cache as fallback.
 
-const CACHE = 'ananta-shell-v8';
+const CACHE = 'ananta-shell-v9';
 const SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname === '/pair') return;   // never cached
+  if (url.pathname.startsWith('/api/') || url.pathname === '/pair' || url.pathname === '/open') return;   // never cached
   const isPage = req.mode === 'navigate';
   const isShell = isPage || url.pathname.startsWith('/assets/') || url.pathname === '/manifest.webmanifest';
   if (!isShell) return;

@@ -45,7 +45,7 @@ if ! curl -s --max-time 2 http://127.0.0.1:11434/api/version >/dev/null 2>&1; th
   echo "Ollama is not running, so the language model cannot be measured. Open the Ollama app, then run this again."
   echo "(Continuing: search and speech are still measured.)"
 fi
-if ! curl -s --max-time 2 http://127.0.0.1:8765/api/status >/dev/null 2>&1; then
+if ! curl -s --fail --max-time 2 http://127.0.0.1:8765/api/health >/dev/null 2>&1; then
   echo "Ananta is not running, so the guide turn and speech cannot be timed. Start it with:"
   echo "  \"$PY\" -m ananta.cli service install"
   echo "(Continuing with what can be measured.)"

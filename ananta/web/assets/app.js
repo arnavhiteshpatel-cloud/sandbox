@@ -103,6 +103,17 @@ document.addEventListener('keydown', (e) => {
 // ------------------------------------------------------------------ problems
 let pairShown = false;
 onApiProblem((kind, msg) => {
+  if (kind === 'signin' && !pairShown) {
+    // On the Mac, Ananta answers only a browser signed in by its own app (so other accounts and programs on this
+    // Mac cannot read your conversations): open it from the Ananta icon, which signs this browser in.
+    pairShown = true;
+    viewRoot.replaceChildren(h('div.page.narrow', h('div.empty',
+      mark({ size: 40 }),
+      h('p.empty-title.serif', 'Open Ananta from its app'),
+      h('p.muted', 'For your privacy, Ananta only opens in a browser it has signed in. Open the Ananta icon in Applications (or Spotlight: “Ananta”). In Terminal you can also run: ananta open'))));
+    topbar.hidden = true;
+    return;
+  }
   if (kind === 'unpaired' && !pairShown) {
     pairShown = true;
     viewRoot.replaceChildren(h('div.page.narrow', h('div.empty',
@@ -121,6 +132,7 @@ async function boot() {
     applyTheme(state.settings.theme);
     applyTextSize(prefs().textSize);
   } catch (e) {
+    if (e.status === 401) return;          // the sign-in / pairing message is already shown
     viewRoot.replaceChildren(h('div.page.narrow', h('div.empty', mark({ size: 40 }),
       h('p.empty-title.serif', 'Ananta isn’t answering'),
       h('p.muted', 'The local server could not be reached. If you closed it, start Ananta again on your Mac, then reload this page.'),

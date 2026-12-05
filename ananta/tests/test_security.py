@@ -370,7 +370,7 @@ def test_server_marks_only_consented_destinations(home):
     assert st.llm().cfg.external_consented is False                     # local Ollama
     d = c.get("/api/external/disclosure", params={"provider": "anthropic"}).json()
     c.put("/api/settings", json={"llm_provider": "anthropic", "external_api_key": "sk-test", "external_consent": True,
-                                 "external_disclosure": d["digest"]})
+                                 "external_disclosure": d["digest"], "external_confirmation": d["confirmation"]})
     assert st.llm().cfg.external_consented is True
 
 

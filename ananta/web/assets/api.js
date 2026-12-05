@@ -40,7 +40,8 @@ async function failure(res) {
     const d = data.detail ?? data.error;
     if (d) msg = typeof d === 'string' ? d : JSON.stringify(d);
   } catch { /* not JSON */ }
-  if (res.status === 401) emit('unpaired', msg);
+  // 401 on this Mac: the browser is not signed in (open Ananta from its app); elsewhere: the device is not paired
+  if (res.status === 401) emit(data && data.code === 'owner_login' ? 'signin' : 'unpaired', msg);
   return new ApiError(res.status, msg, data);
 }
 

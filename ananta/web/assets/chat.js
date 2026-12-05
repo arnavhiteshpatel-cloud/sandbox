@@ -486,7 +486,8 @@ export async function chatView(ctx) {
   async function remove() {
     const ok = await confirmDialog(isPrivate ? 'End and forget this private conversation?' : 'Delete this conversation?', {
       confirmLabel: isPrivate ? 'Forget it' : 'Delete', danger: true,
-      detail: 'Its messages will be removed from your Mac. This cannot be undone.' });
+      detail: isPrivate ? 'Its messages will be forgotten. This cannot be undone.'
+        : 'Its messages will be removed from your Mac. This cannot be undone. Things you chose to remember from it stay in Memory until you delete them there.' });
     if (!ok) return;
     await del(`/api/conversations/${encodeURIComponent(cid)}`);
     forgetPrivate(cid);
