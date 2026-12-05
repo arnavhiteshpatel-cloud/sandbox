@@ -37,6 +37,7 @@ def run(pipeline_mod, words: int, turns_wanted, toks: dict, fam: str = "qwen") -
     full = conversation(words, max(turns_wanted))
     llm = RecordingLLM()
     g = pipeline_mod.Guide(StubLib(), NoRetriever(), llm, Knowledge())
+    g.retrieve = lambda analysis, history, opts: ([], {}, [])          # no sources: prompt sizes without them
     state, case, rows = None, None, []
     for t in range(1, max(turns_wanted) + 1):
         hist = full[: 2 * t - 1]

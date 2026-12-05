@@ -6,7 +6,7 @@ work offline once their models are downloaded.
 | Module | Class | What the server calls |
 |---|---|---|
 | `ananta/voice/stt.py` | `STT(backend="auto", model=None)` | `.available()`, `.transcribe(audio_bytes, mime=..., language=..., prompt=...)` |
-| `ananta/voice/tts.py` | `TTS(backend="auto")` | `.available()`, `.voices()`, `.synthesize(text, voice, speed)`; module-level `split_for_speech(text)` |
+| `ananta/voice/tts.py` | `TTS(backend="auto")` | `.available()`, `.voices()`, `.synthesize(text, voice, speed, style=None, pause_ms=None)`; module-level `plan_speech(text, partial=False)`, `resume_index(spoken, plan)`, `split_for_speech(text)` |
 
 Aliases: `STT.status()` and `TTS.status()` call `available()`, and `TTS.split()` calls
 `split_for_speech`. Both modules also expose `prefetch(progress=print) -> dict` for the
@@ -86,6 +86,8 @@ After the first download nothing touches the network. Set `ANANTA_OFFLINE=1` (or
 | `ANANTA_FFMPEG`, `ANANTA_WHISPER_CPP_BIN`, `ANANTA_PIPER_BIN` | PATH search | Explicit binary paths. Useful when launchd's PATH lacks `/opt/homebrew/bin` |
 | `ANANTA_TTS_BACKEND`, `ANANTA_TTS_VOICE` | auto, `af_heart` | Force a TTS backend or default voice |
 | `ANANTA_TTS_BASE_SPEED` | `0.92` | Kokoro pace that `speed=1.0` maps to (calm delivery) |
+| `ANANTA_TTS_VERSE_SPEED` | `0.9` | Quoted scripture (`style="verse"`) is read at this fraction of the normal pace |
+| `ANANTA_TTS_SANSKRIT_VIA_DEVA` | `1` | Quoted Sanskrit in IAST is converted to Devanagari and recited by the Hindi voice; `0` keeps the English voice and respelling |
 | `ANANTA_KOKORO_MODEL` | `fp32` | `int8` uses the 92 MB quantized model. It was slower on x86 here (§4.3) |
 
 ---
@@ -157,19 +159,70 @@ How text reaches the voice:
     are parallel. A Hindi voice then reads it, since Kokoro has no Gujarati voice. §4.6
     compares this route with espeak's own Gujarati G2P.
   * A short Devanagari phrase inside an English sentence is romanised for the English voice.
-* Pacing: `speed=1.0` maps to Kokoro speed 0.92. A 120 ms pause is appended to each chunk so
-  sentences played one after another don't run together.
+* Pacing: `speed=1.0` maps to Kokoro speed 0.92 (measured ~see §4.7 for words per minute). Pauses
+  between chunks come from the speech plan (below) and are added as silence at the end of each chunk's WAV,
+  so iPhone Safari plays one continuous stream of `<audio>` sources with no timers in between.
 
-**`split_for_speech(text)`** prepares a reply for streamed playback:
+**`plan_speech(text, partial=False)`** prepares a reply for streamed playback. It returns
+`[{"text", "kind", "pause_ms", "early_ok"}]`; `/api/tts/split` returns it as `plan` (and the texts as
+`chunks`, for older clients).
 * It strips markdown (headings, bold and italics, lists, tables, code, links, images, HTML),
   citation markers (`[3]`, `[N1]`, `[C2]`, `[3, 4]`, `[^1]`), URLs, emoji and verse numbers
   like `॥ ४७ ॥`.
 * It splits at sentence ends (`. ! ? । ॥`) while respecting abbreviations (Dr., St., e.g.,
-  i.e.).
-* It merges chunks under 24 characters and splits chunks over 220 characters at clause
-  boundaries.
+  i.e.) and never inside a quoted verse; soft-wrapped lines are joined again.
+* It merges chunks under 24 characters (within a paragraph) and splits chunks over 220 characters at clause
+  boundaries. **The first chunk is kept to ≤ 90 characters** (split at the first comma/semicolon/dash), because
+  nothing can play until it has been synthesised alone.
+* **Quoted scripture** becomes its own chunk with `kind="verse"`: a quotation of ≥ 4 words followed by a
+  citation marker, or introduced by a scriptural voice ("Krishna tells Arjuna, …", "the Gita says …"), or in
+  Sanskrit/Indic script, or a markdown blockquote. The person's own words quoted back ("… (these are your
+  words, not the scripture's)") stay `speech`. `synthesize(style="verse")` reads it at `VERSE_SPEED` (0.9×),
+  Settings can give it a second voice, and quoted **IAST Sanskrit** is transliterated to Devanagari and recited
+  by the Hindi voice (aspirates and retroflexes the English voice cannot make).
+* **Pauses** (`PAUSE_MS`): 160 ms between clauses of one sentence, 340 ms between sentences, 420 ms after a
+  question, 760 ms at a paragraph break, ≥ 520 ms before and ≥ 680 ms after a quoted verse, none at the end.
+* `early_ok` marks chunks that may be spoken from the *draft*, before VERIFY has run: plain sentences in
+  Ananta's own words, with no quotation mark, citation marker, digit, Indic/IAST text or scriptural name (the
+  things VERIFY can change). See §2.1.
+* `partial=True` plans a draft that is still streaming. The chunks of the last (possibly unfinished) sentence
+  are withheld, and a trailing chunk under 24 characters too. The result is **prefix-stable**: chunks already
+  returned never change as the draft grows, and equal the first chunks of the final plan (tested).
+* `resume_index(spoken, plan)`: how many leading chunks of the verified plan were already spoken (loose
+  comparison). If VERIFY changed a sentence already spoken, speech resumes at it, so the verified wording is
+  heard (a repeat is preferred to leaving the unverified version standing).
 * It does *not* apply the pronunciation lexicon, so the chunks stay displayable.
-  `synthesize()` applies the lexicon to its own copy.
+  `synthesize()` applies the lexicon to its own copy. `split_for_speech(text)` returns just the texts.
+
+### 2.1 Streaming, conversation mode and barge-in (PWA, `web/assets/voice.js` + `audio.js`)
+
+* **Speech starts while the reply is still being written.** The guide streams COMPOSE as `delta` events
+  and only then runs VERIFY. The voice view sends the growing draft to `/api/tts/split` (`partial: true`, at
+  most one request per 300 ms) and the player queues every new `early_ok` chunk. The first chunk that is
+  not `early_ok` closes the gate for that reply; in a crisis (safety level `crisis`) the gate never opens.
+  When the verified reply arrives, `/api/tts/split` gets it with `spoken: [...]` and the player continues at
+  `resume_at`. Nothing quoting, citing or attributing scripture is ever spoken before verification. The guide
+  pipeline itself is unchanged.
+* **Hands-free conversation** (voice mode, "Hands-free" button; preference `handsFree`): the first tap opens
+  the microphone (and the AudioContext, inside the tap, as iOS requires) and keeps it open, with a
+  "Microphone on · hands-free" pill, until "End conversation", leaving voice mode, the page being hidden, or
+  45 s with nobody speaking. Ananta ends the person's turn after `silenceSec` of quiet (default 2.5 s; at
+  least 300 ms of speech must have been heard), skips the transcript review, and listens again 0.7 s after it
+  finishes speaking. Tap-to-talk (default) is unchanged and still releases the microphone after each turn.
+* **Barge-in** (preference `bargeIn`, default on, in Settings › Voice): while Ananta speaks in a hands-free
+  conversation, speech from the person that lasts 350 ms stops playback and becomes their next turn. Recording
+  starts at the first loud frame so the first words are kept; a shorter burst (a cough) is discarded. The
+  loudness bar is doubled while Ananta speaks, so echo left after the browser's echo cancellation is not
+  mistaken for the person. If Ananta was still composing, the reply is still shown when it arrives but not
+  spoken.
+* Detection is energy-based (`VoiceActivity`, `EndOfSpeech`, `BargeIn` in `audio.js`, unit-tested in Node);
+  no model runs in the browser.
+* **Untested on a real iPhone** (no device here): whether iOS Safari keeps `<audio>` output at full volume on
+  the loudspeaker while the microphone is open (older WebKit routed it to the receiver), how well its echo
+  cancellation removes Ananta's voice during barge-in, and whether `MediaRecorder` restarts cleanly on the same
+  open stream across many turns. The code follows the rules known to matter (gesture-created AudioContext,
+  one reused unlocked `<audio>` element, no `getUserMedia` outside a tap). If barge-in misfires on the
+  loudspeaker, turn "Let me interrupt by speaking" off or use headphones.
 
 ### Pronunciation lexicon (speech copy only; never applied to displayed text)
 
@@ -193,7 +246,17 @@ How text reaches the voice:
    * Devi, Vedanta, Mahabharata, Duryodhana, and others
 
    For example, "Upanishad" becomes `ʊpˈʌnɪʃəd`. To add a word, add it to both dictionaries
-   (tier 1 only if it has an IAST form).
+   (tier 1 only if it has an IAST form). A test checks every IPA symbol against Kokoro's vocabulary.
+4. **Generic IAST respelling:** a word with IAST diacritics that is in neither dictionary is folded to ASCII
+   *and* its aspirates are simplified (`ph`→p, `th`→t, `dh`→d, `bh`→b, `kh`→k, `gh`→g), because English
+   letter-to-sound rules read "phaleṣu" as *f*aleshu and "th" as in *thin*. Only words that carried
+   diacritics are respelled, so English words ("adhesive", "though") are never touched.
+5. **Compounds** ending in dharma, karma, yoga, jnana/gyana or bhakti are split before the last member
+   ("rājadharma" → "raja dharma", "karmayoga" → "karma yoga") so the member's pronunciation is used.
+6. **Parentheses and stray brackets** become commas (a light aside), and bare references are spoken as words:
+   "(see 2.47)" → "see chapter two, verse forty-seven"; "18:66", "Kaṭha Upaniṣad 1.2.20" (chapter, section,
+   verse) and "verse 2.47" likewise. A bare `N.M` counts as a reference only after "(", "in", "see", "at",
+   "from" or "cf." and never before a unit ("2.5 hours", "3.5%").
 
 ---
 
@@ -213,6 +276,15 @@ How text reaches the voice:
 | Piper (`piper1-gpl`) | GPL-3.0 code; licence varies per voice | Optional and out of process. **Excluded:** hi_IN pratham and priyamvada (CC BY-NC-SA) |
 | Not used: XTTS-v2, F5-TTS, Fish S1, Voxtral-TTS, rumik | Non-commercial | Also, Ananta exposes **no voice cloning** |
 | Optional upgrades (not implemented) | | **Indic Parler-TTS** (Apache-2.0, gated; Hindi, Gujarati and Sanskrit voices): needs about 0.9B parameters on PyTorch/MPS, latency unmeasured. **IndicConformer-600M** (MIT, gated) for Hindi and Gujarati STT. **Indic-Transcribe** (custom licence that needs review). See `docs/research/MODELS_AND_VOICE.md` |
+| **December 2026 survey** (web research only; nothing below was downloaded or measured here) | | |
+| Kokoro-82M | Apache-2.0 | Still at v1.0 (Jan 2025) on `hexgrad/Kokoro-82M`; no newer checkpoint found. Kept as default. Apple-Silicon ports of the same weights exist (`mlx-audio`, MIT; `kokoro-mlx`; a Core ML port claims ~2× MLX speed) and are the obvious latency upgrade on a Mac. Unmeasured |
+| MeloTTS (MyShell) | MIT | Has an `EN_INDIA` speaker: the only small, permissively licensed *native* Indian-English voice found. Pulls in torch and a BERT model. Not tested |
+| Indic Parler-TTS (AI4Bharat) | Apache-2.0 on most listings (one government listing says MIT); gated | ~0.9B; 20 Indic languages including **Gujarati**, plus English with Indian voices. The only credible natural Gujarati voice found; too large to test on this box |
+| Chatterbox / Turbo (Resemble) | MIT | Turbo is English only; the multilingual model was reported retired (Aug 2026; single source). Voice cloning; not adopted |
+| Qwen3-TTS, Pocket TTS, Supertonic 3 | Apache-2.0 / CC BY 4.0 / OpenRAIL-M | No Hindi or Gujarati listed |
+| OmniVoice, ChatTTS, Spark-TTS, XTTS-v2, F5-TTS, Fish S2 | Non-commercial or custom | Excluded |
+| STT: Parakeet-TDT 0.6B v3 (`parakeet-mlx`) | CC BY 4.0 | Very fast on Apple Silicon but 25 European languages: no Hindi/Gujarati. Possible English-only fast path |
+| STT: Voxtral Mini / Voxtral Realtime (Mistral) | Apache-2.0 | Hindi among supported languages; 3–4B parameters, so heavier than turbo. Unmeasured; worth a Mac benchmark for Hindi |
 | FLEURS test audio (eval only) | CC BY 4.0 | Conneau et al. 2022. Stored outside the repo |
 
 ---

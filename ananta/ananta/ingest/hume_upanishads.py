@@ -68,11 +68,12 @@ ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "
 _DIGIT = str.maketrans({"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "5", "s": "5", "B": "8"})
 _NC = r"[0-9IlioOaSsB]"
 _NUM = re.compile(rf"^(?:[\^,.•*'’]\s)?(?:[0-9IlioOaSsB%]{{1,2}}(?:\s?\d)?\s?\((?P<k>{_NC}{{1,2}})\)[.,]?\s+"
-                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}(?:\s+|(?=[A-Z\[]))|['’\"^*]{{0,2}}\s+))"
+                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}(?:\s+|(?=[A-Z\[]))"
+                  rf"|(?<=\d)['’\"^*]{{0,2}}\s+))"
                   rf"(?=\S)")
 # Kena numbers its verses "16 (3)." (running number, number within the khanda): the khanda number is used.
 # A number without its period ("10 He sought", "3^ If he") is accepted only when it is exactly the next number.
-_PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Za-z]\s?\d?)?$")
+_PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Za-z]{1,2}\s?\d?)?[.,]?$")
 _UPAN = re.compile(r"(?i)u\W?[pf]an[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
 _REF_HEAD = re.compile(r"^\W{0,2}[\dIilo]{1,2}\W?\s?[.,]\s?[\dIilo«a;]{1,2}[^A-Za-z]{0,12}\]|\[\s?-\s?[\dIilo]")
 _ONE_MARK = re.compile(r"^(?:[\^>•»■«]|1(?=\s))")
@@ -93,27 +94,31 @@ def _ordinal(word: str) -> int | None:
 
 
 def heading(line: str, l1: str | None, l2: str | None) -> tuple[int, int] | None:
-    """(level, number) if the line is a division heading of this Upanishad, else None."""
-    s = line.strip("() *^'.")
+    """(level, number) if the line is a division heading of this Upanishad, else None. Up to three short
+    tokens of OCR debris may precede the ordinal ('\\ » h/V First Khanda')."""
+    s = re.sub(r"^\W+|\W+$", "", line)
     toks = s.split()
-    if not 2 <= len(toks) <= 4 or len(s) > 40:
+    if not 2 <= len(toks) <= 7 or len(s) > 48:
         return None
-    word = re.sub(r"[^a-z]", "", "".join(toks[1:]).lower())
-    num = _ordinal(toks[0])
-    if num is None:
-        return None
-    for level, kind in ((1, l1), (2, l2)):
-        if kind and difflib.SequenceMatcher(None, word, kind).ratio() >= 0.7:
-            if level == 1 and l2 and not toks[0].isupper() and kind == l2:
-                continue
-            return level, num
+    for p in range(0, min(4, len(toks) - 1)):
+        if any(len(t) > 3 or re.fullmatch(r"[a-z]{3}", t) for t in toks[:p]) or len(toks) - p > 4:
+            continue
+        word = re.sub(r"[^a-z]", "", "".join(toks[p + 1:]).lower())
+        num = _ordinal(toks[p])
+        if num is None:
+            continue
+        for level, kind in ((1, l1), (2, l2)):
+            if kind and difflib.SequenceMatcher(None, word, kind).ratio() >= 0.7:
+                if level == 1 and l2 and not toks[p].isupper() and kind == l2:
+                    continue
+                return level, num
     return None
 
 
 def is_head(line: str) -> bool:
     """Running head (Upanishad name in a short standalone line, possibly with a ref) — or a bare ref head."""
     return len(line) < 70 and (bool(_UPAN.search(line)) and len(line.split()) <= 7 or bool(_REF_HEAD.search(line))
-                               and len(line) < 30)
+                               and (len(line) < 30 or len(re.findall(r"\b[a-z]{3,}\b", line)) <= 2))
 
 
 def find_spans(L: list[str], start: int = 0) -> list[tuple[int, int]]:
@@ -230,145 +235,300 @@ def _is_topic(block: list[tuple[int, str]], nxt: list[tuple[int, str]] | None, l
     return bool(_NUM.match(f) or f.startswith("[") or heading(f, l1, l2))
 
 
-def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str] | None = None) -> dict:
-    """Units of one Upanishad (index k in UPANISHADS)."""
-    work, _, _, l1, l2, _ = UPANISHADS[k]
-    L = L or _lines(text)
-    a, b = span
-    units: list[Unit] = []
-    issues: list[str] = []
-    sec = [0, 0]
-    if l1 is None:
-        sec = [0, 0]
-    cur: Unit | None = None
-    pending_topic: list[str] = []
-    page_list = pages(L, a, b, stats)
-    prev_open = False   # last paragraph of the previous page did not end a sentence
+def _strict_num(line: str) -> tuple[re.Match | None, set[int]]:
+    """A printed paragraph number at the start of a line (with its period / Kena parenthesis)."""
+    m = _NUM.match(line)
+    if not m or _IE.match(line):
+        return None, set()
+    vals = num_values(m.group("k") or m.group("a"))
+    return m, vals
 
-    def new_unit(n: int, line: int, printed: str = "", implicit: bool = False) -> Unit:
-        nonlocal cur, pending_topic
-        cur = Unit(tuple(sec), n, line, printed=printed, implicit=implicit)
-        if pending_topic:
-            cur.topic = pending_topic
-            pending_topic = []
-        units.append(cur)
-        return cur
 
-    for body, notes in page_list:
+@dataclass
+class Item:
+    kind: str                  # block | topic | speaker
+    line: int
+    lines: list
+    vals: set = field(default_factory=set)
+    strict: bool = False       # number printed with its period
+    m: re.Match | None = None
+    cont: bool = False         # continues the previous block across a page break
+    notes: list = field(default_factory=list)
+    n: int | None = None       # assigned number
+    how: str = ""
+
+
+def events(L: list[str], k: int, span: tuple[int, int], stats: Counter) -> list[tuple]:
+    """Phase 1: the Upanishad as a flat list of ('heading', level, num) / Item events."""
+    _, _, _, l1, l2, _ = UPANISHADS[k]
+    out: list = []
+    prev_open = False
+    for body, notes in pages(L, span[0], span[1], stats):
         body = list(body)
         bi = -1
         while bi + 1 < len(body):
             bi += 1
             block = body[bi]
-            # headings may open a block, with a topic line below them
             j = 0
             while j < len(block):
                 h = heading(block[j][1], l1, l2)
                 if not h:
                     break
-                level, num = h
-                if level == 1:
-                    sec[0], sec[1] = num, 0
-                else:
-                    sec[1] = num
+                out.append(("heading",) + h)
                 stats["headings"] += 1
-                cur = None
                 prev_open = False
                 j += 1
             block = block[j:]
+            if j:
+                # Hume's subtitle / topic lines printed right under a heading, run into the same OCR block
+                t = 0
+                while t < min(2, len(block) - 1):
+                    ln = block[t][1]
+                    if ln.startswith("(") and ln.endswith(")") or (
+                            12 <= len(ln) <= 62 and not _ends_sentence(ln) and not _NUM.match(ln)
+                            and re.match(r"\W{0,2}[A-Z0-9]", block[t + 1][1])):
+                        t += 1
+                    else:
+                        break
+                if t and t < len(block):
+                    out.append(Item("topic", block[0][0], [" ".join(x for _, x in block[:t])]))
+                    stats["topic_headings"] += 1
+                    block = block[t:]
             if not block:
                 continue
+            # a heading or a numbered verse can start inside an OCR block (no blank line before it)
+            hk = next((k2 for k2 in range(1, len(block)) if heading(block[k2][1], l1, l2)), None)
+            if hk is not None:
+                body.insert(bi + 1, block[hk:])
+                block = block[:hk]
+            for k2 in range(1, len(block)):
+                m2, v2 = _strict_num(block[k2][1])
+                if m2 and v2 and (m2.group("p") or m2.group("k")) and \
+                        re.match(r"\W{0,2}[A-Z]", block[k2][1][m2.end():]) and _ends_sentence(block[k2 - 1][1]):
+                    body.insert(bi + 1, block[k2:])
+                    block = block[:k2]
+                    stats["internal_number_splits"] += 1
+                    break
             nxt = body[bi + 1] if bi + 1 < len(body) else None
-            if j and not _NUM.match(block[0][1]) and len(block) <= 3 and not block[0][1].startswith("[") \
-                    and not _ends_sentence(block[-1][1], " ".join(s for _, s in block)):
-                pending_topic.append(" ".join(s for _, s in block))
+            text_ = " ".join(s for _, s in block)
+            m, vals = _strict_num(block[0][1])
+            if not m and j and len(block) <= 3 and not block[0][1].startswith("[") \
+                    and not _ends_sentence(block[-1][1], text_):
+                out.append(Item("topic", block[0][0], [text_]))
                 stats["topic_headings"] += 1
                 continue
             if _is_topic(block, nxt, l1, l2) and not (prev_open and bi == 0):
-                pending_topic.append(" ".join(s for _, s in block))
+                out.append(Item("topic", block[0][0], [text_]))
                 stats["topic_headings"] += 1
                 continue
-            if block[0][1].startswith("[") and nxt is not None and _NUM.match(nxt[0][1]) \
-                    and block[-1][1].rstrip().endswith("]"):
-                # speaker cue: belongs to the next numbered verse
-                pending_topic.append("\x00" + "\n".join(s for _, s in block))
-                stats["speaker_cues"] += 1
+            if block[0][1].startswith("[") and block[-1][1].rstrip().endswith("]") and len(block) <= 4:
+                out.append(Item("speaker", block[0][0], [s for _, s in block]))
                 continue
-            m = _NUM.match(block[0][1])
-            expected = (cur.n + 1) if cur is not None else 1
-            vals = num_values(m.group("k") or m.group("a")) if m else set()
-            if m and not (m.group("p") or m.group("k")):
-                vals &= {expected}          # no period: only the exact next number
-            printed = m.group(0).strip() if m else ""
-            started = False
-            if vals:
-                if cur is not None and 1 in vals and cur.n >= 1 and not cur.implicit and expected not in vals \
-                        and m.group("p") and re.match(r"[\W]{0,2}[A-Z]", block[0][1][m.end():]):
-                    # restart without a recognised heading -> next section
-                    if l2:
-                        sec[1] += 1
-                    elif l1:
-                        sec[0] += 1
-                    stats["inferred_headings"] += 1
-                    issues.append(f"{work}: section heading inferred before line {block[0][0] + 1}")
-                    new_unit(1, block[0][0], printed)
-                    started = True
-                elif cur is not None and cur.implicit and 1 in vals:
-                    cur.n, cur.implicit = 0, False
-                    new_unit(1, block[0][0], printed)
-                    started = True
-                elif expected in vals or (cur is not None and expected + 1 in vals):
-                    val = expected if expected in vals else expected + 1
-                    if val != expected:
-                        issues.append(f"{work} {'.'.join(str(x) for x in sec if x)}: number {expected} not found "
-                                      f"(line {block[0][0] + 1})")
-                        stats["numbers_skipped"] += 1
-                    new_unit(val, block[0][0], printed)
-                    started = True
-                elif m.group("p") or m.group("k"):
-                    stats["numbers_out_of_sequence"] += 1
-                    issues.append(f"{work}: number {printed!r} out of sequence (expected {expected}) at line "
-                                  f"{block[0][0] + 1}")
-            lines = [s for _, s in block]
-            if started:
-                lines[0] = lines[0][m.end():]
-                if pending_topic:
-                    pass
-            elif cur is None:
-                new_unit(1, block[0][0], implicit=True)
-            # a numbered verse can start inside an OCR block (no blank line before it)
-            nexp = cur.n + 1
-            for k2 in range(1, len(block)):
-                m2 = _NUM.match(block[k2][1])
-                if m2 and (m2.group("p") or m2.group("k")) and not _IE.match(block[k2][1]) and \
-                        num_values(m2.group("k") or m2.group("a")) & {nexp, nexp + 1}:
-                    body.insert(bi + 1, block[k2:])
-                    block, lines = block[:k2], lines[:k2]
-                    stats["internal_number_splits"] += 1
-                    break
-            if pending_topic and cur is not None and not started:
-                # a topic heading that was not followed by a number: keep it as Hume's heading
-                cur.topic.extend(pending_topic)
-                pending_topic = []
-            speak = [t[1:] for t in cur.topic if t.startswith("\x00")]
-            if speak and started:
-                cur.topic = [t for t in cur.topic if not t.startswith("\x00")]
-                lines = speak[0].split("\n") + lines
-            if bi == 0 and prev_open and not started and cur.paras:
-                cur.paras[-1].extend(lines)
-                stats["paragraph_rejoins"] += 1
+            strict = bool(m and (m.group("p") or m.group("k")))
+            it = Item("block", block[0][0], [s for _, s in block], vals if m else set(), strict, m,
+                      cont=(bi == 0 and prev_open and not m))
+            out.append(it)
+            prev_open = not _TERMINAL.search(block[-1][1])
+        if notes:
+            last = next((x for x in reversed(out) if isinstance(x, Item) and x.kind == "block"), None)
+            if last is not None:
+                last.notes.extend(" ".join(s for _, s in bl) for bl in notes)
             else:
-                cur.paras.append(lines)
-            prev_open = not _TERMINAL.search(lines[-1])
-        if notes and cur is not None:
-            cur.footnotes.extend(" ".join(s for _, s in bl) for bl in notes)
-        elif notes:
-            stats["footnotes_unattached"] += len(notes)
+                stats["footnotes_unattached"] += len(notes)
+    return out
+
+
+def assign(items: list[Item], stats: Counter, issues: list[str], label: str) -> None:
+    """Phase 3, one section: choose the printed numbers that form the best increasing chain (each accepted number
+    +1, each number skipped -0.6; a number without its period only when it is exactly the next one), then give
+    unreadable numbers that exactly fill a gap their place in the sequence."""
+    cands = [it for it in items if it.vals]
+    best: list[tuple[float, int, int]] = []       # per (cand, value): (score, prev index, value)
+    # a strict number may also stand for a value that differs from its reading in exactly one digit
+    # ('30.' for 20, '17,.' for 12): such an option scores less than a clean reading
+    alt: dict = {}
+    for ci, it in enumerate(cands):
+        if it.strict:
+            for v in list(it.vals):
+                sv = str(v)
+                for pos in range(len(sv)):
+                    for d in "0123456789":
+                        w = sv[:pos] + d + sv[pos + 1:]
+                        if w != sv and not w.startswith("0") and int(w) not in it.vals:
+                            alt.setdefault((ci, int(w)), True)
+    opts = sorted({(ci, v) for ci, it in enumerate(cands) for v in it.vals if v <= 120} |
+                  {k for k in alt if k[1] <= 120})
+    score: dict = {}
+    back: dict = {}
+    for ci, v in opts:
+        it = cands[ci]
+        gain = 0.2 if (ci, v) in alt else 1.0
+        s0 = gain - 0.6 * (v - 1) if (it.strict or v == 1) and (ci, v) not in alt else None
+        sc, bk = (s0, None) if s0 is not None else (float("-inf"), None)
+        for (cj, w), s in score.items():
+            if cj < ci and w < v:
+                if not it.strict and v != w + 1 or ((ci, v) in alt or (cj, w) in alt) and v != w + 1:
+                    continue
+                cand = s + gain - 0.6 * (v - w - 1)
+                if cand > sc:
+                    sc, bk = cand, (cj, w)
+        score[(ci, v)], back[(ci, v)] = sc, bk
+    end = max((k for k in score if k not in alt), key=lambda x: (score[x], -x[0]), default=None)
+    if end is not None:
+        if score[end] > float("-inf"):
+            node = end
+            while node is not None:
+                cands[node[0]].n = node[1]
+                cands[node[0]].how = "misread digit" if node in alt else "printed"
+                node = back[node]
+    acc = [it for it in items if it.n is not None]
+    for it in acc:
+        if it.how == "misread digit":
+            stats["numbers_misread_digit"] += 1
+            issues.append(f"{label}: printed {it.m.group(0).strip()!r} read as {it.n} (one digit misread; "
+                          f"sequence) at line {it.line + 1}")
+    # fill gaps exactly matched by unread / misread numbered blocks
+    blocks = [it for it in items if it.kind == "block"]
+    bounds = [(None, 0)] + [(it, it.n) for it in acc]
+    for (a, va), (b, vb) in zip(bounds, bounds[1:] + [(None, None)]):
+        ia = blocks.index(a) + 1 if a is not None else 0
+        ib = blocks.index(b) if b is not None else len(blocks)
+        between = [it for it in blocks[ia:ib] if it.vals or _LOOSE_NUM.match(it.lines[0])]
+        if vb is not None and between and len(between) == vb - va - 1:
+            for x, it in enumerate(between, start=va + 1):
+                it.n, it.how = x, "by sequence"
+                stats["numbers_assigned_by_sequence"] += 1
+                issues.append(f"{label}: printed {it.m.group(0).strip() if it.m else it.lines[0][:6]!r} "
+                              f"read as {x} by sequence (line {it.line + 1})")
+        elif vb is not None and vb - va > 1:
+            stats["numbers_missing"] += vb - va - 1
+            issues.append(f"{label}: number(s) {', '.join(str(x) for x in range(va + 1, vb))} not found "
+                          f"before line {b.line + 1}")
+    rej = [it for it in blocks if it.strict and it.n is None and it.vals]
+    for it in rej:
+        stats["numbers_rejected"] += 1
+        issues.append(f"{label}: printed {it.m.group(0).strip()!r} at line {it.line + 1} out of sequence "
+                      "(kept as text of the preceding paragraph)")
+
+
+def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str] | None = None) -> dict:
+    """Units of one Upanishad (index k in UPANISHADS)."""
+    work, _, _, l1, l2, _ = UPANISHADS[k]
+    L = L or _lines(text)
+    ev = events(L, k, span, stats)
+    issues: list[str] = []
+    # Phase 2: sections (headings; a strict '1.' after higher numbers without a recognised heading starts the next)
+    sections: list[tuple[list, list]] = []
+    sec = [0, 0]
+    cur_items: list = []
+    seen_num = False
+
+    def close():
+        if cur_items:
+            sections.append((list(sec), list(cur_items)))
+        cur_items.clear()
+
+    inferred: list | None = None      # the section number we inferred, until a real heading confirms it
+    for e in ev:
+        if isinstance(e, tuple):
+            new = [e[2], 0] if e[1] == 1 else [sec[0], e[2]]
+            if inferred is not None and new == inferred and sections:
+                # the heading we inferred is printed right after: the '1.' was a misread number of the
+                # previous section -> undo the inference
+                prev_sec, prev_items = sections.pop()
+                cur_items[:0] = prev_items
+                sec[:] = prev_sec
+                stats["inferred_headings"] -= 1
+                issues.pop(next(i for i in range(len(issues) - 1, -1, -1) if "heading inferred" in issues[i]))
+                close()
+            else:
+                close()
+            inferred = None
+            seen_num = False
+            sec[:] = new
+            continue
+        if e.kind == "block" and e.strict and e.vals == {1} and seen_num and \
+                re.match(r"\W{0,2}[A-Z'‘\[]", e.lines[0][e.m.end():]):
+            close()
+            if l2 and sec[1]:
+                sec[1] += 1
+            elif l1:
+                sec[0] += 1
+            inferred = list(sec)
+            stats["inferred_headings"] += 1
+            issues.append(f"{work}: section heading inferred before line {e.line + 1}")
+        if e.kind == "block" and e.vals and (e.strict or e.vals & {1, 2}):
+            seen_num = seen_num or any(v > 1 for v in e.vals) or e.strict
+        cur_items.append(e)
+    close()
+    units: list[Unit] = []
+    for secv, items in sections:
+        label = f"{work} {'.'.join(str(x) for x in secv if x)}"
+        assign(items, stats, issues, label)
+        cur: Unit | None = None
+        pend_topic: list[str] = []
+        pend_speaker: list[str] = []
+        for it in items:
+            if it.kind == "topic":
+                pend_topic.extend(it.lines)
+                continue
+            if it.kind == "speaker":
+                pend_speaker.extend(it.lines)
+                continue
+            lines = list(it.lines)
+            if it.n is not None:
+                if it.m is not None:
+                    lines[0] = lines[0][it.m.end():]
+                elif it.how == "by sequence":
+                    lm = _LOOSE_NUM.match(lines[0])
+                    lines[0] = lines[0][lm.end():] if lm else lines[0]
+                if cur is not None and cur.implicit and it.n == 1:
+                    cur.n, cur.implicit = 0, False
+                cur = Unit(tuple(secv), it.n, it.line,
+                           printed=(it.m.group(0).strip() if it.m else lines[0][:0]) +
+                           ("" if it.how == "printed" else f" (read as {it.n}: {it.how})"))
+                units.append(cur)
+                cur.paras.append(pend_speaker + lines)
+                pend_speaker = []
+                cur.topic, pend_topic = pend_topic, []
+            else:
+                if cur is None:
+                    first = next((x.n for x in items if x.n is not None), None)
+                    cur = Unit(tuple(secv), 1 if first in (None, 2) else 0, it.line, implicit=first is None)
+                    if first == 2:
+                        cur.printed = "(unnumbered; 1 by sequence)"
+                    units.append(cur)
+                    cur.topic, pend_topic = pend_topic, []
+                elif pend_topic:
+                    cur.topic.extend(pend_topic)
+                    pend_topic = []
+                if it.cont and cur.paras and not pend_speaker:
+                    cur.paras[-1].extend(lines)
+                    stats["paragraph_rejoins"] += 1
+                else:
+                    cur.paras.append(pend_speaker + lines)
+                pend_speaker = []
+            cur.footnotes.extend(it.notes)
+        if cur is not None and (pend_speaker or pend_topic):
+            if pend_speaker:
+                cur.paras.append(pend_speaker)
+            cur.topic.extend(pend_topic)
     return {"units": units, "issues": issues}
 
 
-_LOOSE_NUM = re.compile(r"^(?:[^\w\s]{1,2}\s){0,2}(?:[0-9IlioOaSsBJ%]{1,2}(?:\s?[0-9IlioOaSsBJ])?[.,«]{1,2}['’]?\s*"
+_LOOSE_NUM = re.compile(r"^(?:[^\w\s]{1,2}\s){0,2}(?:[0-9IlioOaSsBJTD%]{1,2}(?:\s?[0-9IlioOaSsBJTD])?\s?[.,«]{1,2}['’]?\s*"
                         r"|(?:\S{1,2}\s){0,2}\(\d{1,2}\)[.,'’]{0,2}\s+)(?=\S)")
+
+
+_OCR_OF = {"1": "Il", "2": "a", "0": "Oo", "5": "S", "8": "B"}
+
+
+def _ocr_forms(n: int) -> str:
+    """Regex for the OCR letter forms of n ('[a]' = [2])."""
+    sv = str(n)
+    if not any(c in _OCR_OF for c in sv):
+        return "(?!)"
+    return "".join(f"[{_OCR_OF.get(c, '')}]" if c in _OCR_OF else c for c in sv)
 
 
 def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = None) -> list[Unit]:
@@ -384,20 +544,22 @@ def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = N
         nxt_n = u.n + 1
         while (u.sec, nxt_n) not in have:
             later = [x.n for x in units[idx + 1:] if x.sec == u.sec]
-            if not later or min(later) <= nxt_n:
+            if later and min(later) <= nxt_n:
                 break
+            # letter forms ('[a]' = [2]) only inside a gap the later numbers prove; digits also at a section end
+            letter = rf"\[{_ocr_forms(nxt_n)}\]\s*|" if later else ""
             last = out[-1]
             hit = None
             for pi, para in enumerate(last.paras):
                 for li, ln in enumerate(para):
-                    m = re.search(rf"\[{nxt_n}\]\s*|(?:(?<=\s)|^)[^\s(]{{1,2}}(?:\s[^\s(]{{1,2}})?\s?\({nxt_n}\)[.,']?\s+",
+                    m = re.search(rf"{letter}\[{nxt_n}\]\s*|(?:(?<=\s)|^)[^\s(]{{1,2}}(?:\s[^\s(]{{1,2}})?\s?\({nxt_n}\)[.,']?\s+",
                                   ln)
                     if m:
                         hit = (pi, li, m, "inline marker")
                         break
                 if hit:
                     break
-            if not hit and min(later) == nxt_n + 1:
+            if not hit and later and min(later) == nxt_n + 1:
                 cands = [(pi, li, m) for pi, para in enumerate(last.paras) for li, ln in enumerate(para)
                          if (pi or li) and (m := _LOOSE_NUM.match(ln)) and not _IE.match(ln)
                          and (li == 0 or _ends_sentence(para[li - 1]))]
@@ -420,10 +582,19 @@ def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = N
             out.append(new)
             have.add((u.sec, nxt_n))
             stats["inline_number_splits" if how == "inline marker" else "numbers_assigned_by_sequence"] += 1
-            if issues is not None:
-                tag = f" {'.'.join(str(x) for x in u.sec if x)}: number {nxt_n} not found"
-                issues[:] = [x for x in issues if tag not in x]
             nxt_n += 1
+    return out
+
+
+def missing_numbers(units: list[Unit], work: str) -> list[str]:
+    by: dict = {}
+    for u in units:
+        by.setdefault(u.sec, set()).add(u.n)
+    out = []
+    for sec, ns in by.items():
+        gap = [x for x in range(1, max(ns) + 1) if x not in ns]
+        if gap:
+            out.append(f"{work} {'.'.join(str(x) for x in sec if x)}: number(s) {', '.join(map(str, gap))} not found")
     return out
 
 
@@ -449,26 +620,48 @@ def render(paras: list[list[str]], vocab: ia_ocr.Vocab, stats: Counter, measure:
     return "\n".join(out_paras)
 
 
-def sanskrit_counts(edition_id: str | None, directory: Path | None = None) -> dict | None:
-    """{section prefix: number of numbered units} from a Sanskrit edition in the corpus (None if absent)."""
+def sanskrit_refs(edition_id: str | None, directory: Path | None = None) -> list[str] | None:
+    """Numeric refs of a Sanskrit edition in the corpus (None if absent)."""
     if not edition_id:
         return None
     p = (directory or corpus_dir()) / f"{edition_id}.jsonl.gz"
     if not p.exists():
         return None
-    out: Counter = Counter()
-    for r in iter_passages(p):
-        ref = r["ref"]
-        if not re.fullmatch(r"\d+(?:\.\d+)*", ref):
-            continue
-        parts = ref.split(".")
-        out[".".join(parts[:-1])] += 1
-    return dict(out)
+    return [r["ref"] for r in iter_passages(p) if re.fullmatch(r"\d+(?:\.\d+)*", r["ref"])]
+
+
+def _section(ref: str) -> str:
+    return ref.rsplit(".", 1)[0] if "." in ref else ""
+
+
+def compare_counts(hume_refs: list[str], sk_refs: list[str]) -> list[str]:
+    """Per-section counts of Hume's numbered units vs the Sanskrit edition's. A Sanskrit ref deeper than Hume's
+    (BAU 3.9.28.1-7; Taitt. 3.1.1 where Hume numbers the Bhṛgu-vallī anuvākas 3.1-3.10) is counted at Hume's
+    depth, so only real differences in numbering are reported."""
+    H = set(hume_refs)
+    mapped = []
+    for r in sk_refs:
+        parts = r.split(".")
+        hit = r
+        if r not in H:
+            for d in range(len(parts) - 1, 0, -1):
+                if ".".join(parts[:d]) in H:
+                    hit = ".".join(parts[:d])
+                    break
+        mapped.append(hit)
+    sk = Counter(_section(x) for x in dict.fromkeys(mapped))
+    hc = Counter(_section(x) for x in hume_refs)
+    out = []
+    for key in sorted(set(sk) | set(hc), key=lambda x: [int(t) for t in x.split(".") if t]):
+        if sk.get(key, 0) != hc.get(key, 0):
+            out.append(f"{key or '(whole)'}: Hume {hc.get(key, 0)} / Sanskrit {sk.get(key, 0)}")
+    return out
 
 
 # Aitareya: Hume numbers the khaṇḍas continuously (4 = Adhyāya 2, 5 = Adhyāya 3); the standard refs (and the
 # GRETIL Sanskrit edition) are adhyāya.mantra for Adhyāyas 2 and 3.
 FLAT_L1 = {"aitareya-upanishad": {2, 3}}
+# Taittirīya Bhṛgu-vallī: no anuvāka headings; Hume's paragraphs [1]-[10] are the anuvākas -> refs 3.1-3.10.
 
 
 def ref_of(work_levels: tuple, u: Unit, flat: set = frozenset()) -> str:
@@ -496,16 +689,12 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
             continue
         stats: Counter = Counter()
         P = parse(text, k, span, stats, L)
-        units = split_inline(P["units"], stats, P["issues"])
+        units = split_inline(P["units"], stats)
+        P["issues"] = [x for x in P["issues"] if "not found" not in x] + missing_numbers(units, work)
         refs = [ref_of((l1, l2), u, FLAT_L1.get(work, set())) for u in units]
-        counts: Counter = Counter(r.rsplit(".", 1)[0] if "." in r else "" for r, u in zip(refs, units) if u.n)
-        sk = sanskrit_counts(sa, sanskrit_dir)
-        mism = []
-        comparable = sa is not None and sk is not None and not sa.endswith(".dcs") or work == "katha-upanishad"
-        if sk and comparable:
-            for key in sorted(set(sk) | set(counts), key=lambda x: [int(t) for t in x.split(".") if t]):
-                if sk.get(key, 0) != counts.get(key, 0):
-                    mism.append(f"{key or '(whole)'}: Hume {counts.get(key, 0)} / Sanskrit {sk.get(key, 0)}")
+        sk = sanskrit_refs(sa, sanskrit_dir)
+        comparable = bool(sk) and (not sa.endswith(".dcs") or work == "katha-upanishad")
+        mism = compare_counts([r for r, u in zip(refs, units) if u.n], sk) if comparable else []
         eid = f"{work}.en.hume"
         n_out = 0
         ref_system = ".".join([LEVEL_LABEL[x] for x in (l1, l2) if x] + ["paragraph/verse"]) + \

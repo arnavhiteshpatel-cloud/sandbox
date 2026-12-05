@@ -365,8 +365,8 @@ class KB:
     # matching parameters (measured in docs/phase2/changes/kb-runtime.md; tune only with eval-match)
     K1, B = 1.2, 0.75
     PHRASE_WEIGHT = 0.5            # weight of the best single phrasing/question/title match
-    MIN_SCORE = 2.6                # below this nothing matches ("no good match")
-    MIN_SHARED = 2                 # a match must share at least this many distinct terms with the situation
+    MIN_SCORE = 6.5                # below this nothing matches ("no good match")
+    MIN_SHARED = 1                 # a match must share at least this many distinct words (class tags not counted)
     DENSE_WEIGHT = 6.0             # weight of the dense similarity above DENSE_FLOOR when vectors exist
     DENSE_FLOOR = 0.80
 
@@ -546,7 +546,7 @@ class KB:
             score = s + (self.DENSE_WEIGHT * max(0.0, d - self.DENSE_FLOOR) / (1 - self.DENSE_FLOOR) if d is not None
                          else 0.0)
             strong_dense = d is not None and d >= self.DENSE_FLOOR + 0.06
-            if score < floor or (len(shared) < self.MIN_SHARED and not strong_dense):
+            if score < floor or (_n_words(shared) < self.MIN_SHARED and not strong_dense):
                 continue
             sit = self.situations[si]
             out.append({"situation_id": sit["situation_id"], "score": round(score, 3), "lexical": round(s, 3),
@@ -691,6 +691,10 @@ class KB:
         return {"situations": sits, "notes": notes, "relations": rels}
 
 
+def _n_words(shared: list[str]) -> int:
+    return sum(1 for t in shared if not t.startswith("~"))
+
+
 def _span_key(n: dict) -> tuple:
     lo, hi = ref_key(n.get("ref")), ref_key(n.get("ref_end") or n.get("ref"))
     width = 0
@@ -804,45 +808,60 @@ def _application_line(a: dict) -> str:
 
 @dataclass
 class _Block:
+    kind: str           # "situation" | "note"
     header: str
     core: list[str]
     extras: list[list[str]] = field(default_factory=list)   # tiers; each tier is a list of lines
+    tail: list[str] = field(default_factory=list)           # always kept, shown last (misreadings, cautions)
 
     def words(self, upto: list[int]) -> int:
-        return _words(self.header) + sum(map(_words, self.core)) + sum(
-            _words(x) for t, n in zip(self.extras, upto) for x in t[:n])
+        """Words as rendered: each line is a bullet ("- "), counted as one word."""
+        return _words(self.header) + sum(_words(x) + 1 for x in self.core + self.tail) + sum(
+            _words(x) + 1 for t, n in zip(self.extras, upto) for x in t[:n])
 
 
-def _situation_block(m: dict) -> _Block:
+_SUGGESTION = "Application (Ananta's suggestion, not scripture):"
+
+
+def _locus_line(lo: dict) -> str:
+    line = (f"Passage ({lo.get('use', 'supporting')}): "
+            f"{locus_label(lo.get('work_id', ''), str(lo.get('ref')), lo.get('ref_end'))} — {lo.get('why', '')}")
+    return line + (f" CAUTION: {lo['caution']}" if lo.get("caution") else "")
+
+
+def _situation_block(m: dict, shown: list[tuple] = ()) -> _Block:
+    """Core: tensions, the first two practical suggestions, pitfalls, safety, and the situation's notes on any of its
+    passages that are among the sources shown (with their cautions). Tier 1: the questions beneath it, two more
+    suggestions, the primary passages. Tier 2: the rest."""
     s = m.get("situation", m)
     core = []
     if s.get("tensions"):
         core.append("Tensions: " + "; ".join(_as_list(s["tensions"])))
     pw = _as_list(s.get("practical_wisdom"))
-    core += [f"Application (Ananta's suggestion, not scripture): {x}" for x in pw[:2]]
+    core += [f"{_SUGGESTION} {x}" for x in pw[:2]]
+    loci = [lo for lo in s.get("loci") or [] if isinstance(lo, dict)]
+    on_show = [lo for lo in loci if any(w == lo.get("work_id") and ranges_overlap(
+        r, None, str(lo.get("ref")), lo.get("ref_end")) for w, _, r in shown)]
+    core += [_locus_line(lo) for lo in on_show]
+    tail = []
     if s.get("pitfalls"):
-        core.append("Pitfalls to avoid: " + "; ".join(_as_list(s["pitfalls"])))
+        tail.append("Pitfalls to avoid: " + "; ".join(_as_list(s["pitfalls"])))
     if s.get("safety"):
-        core.append("Safety: " + "; ".join(_as_list(s["safety"])))
-    cautions = [f"{locus_label(lo.get('work_id', ''), str(lo.get('ref')), lo.get('ref_end'))}: {lo['caution']}"
-                for lo in s.get("loci") or [] if lo.get("caution")]
-    if cautions:
-        core.append("Cautions on passages: " + "; ".join(cautions))
-    tier1 = [f"Application (Ananta's suggestion, not scripture): {x}" for x in pw[2:]]
+        tail.append("Safety: " + "; ".join(_as_list(s["safety"])))
+    rest = [lo for lo in loci if lo not in on_show]
     uq = _as_list(s.get("underlying_questions"))
-    tier1 = ([f"Questions beneath it: {'; '.join(uq)}"] if uq else []) + tier1
-    loci_lines = []
-    for use in LOCUS_USES:
-        for lo in s.get("loci") or []:
-            if lo.get("use", "supporting") == use:
-                loci_lines.append(f"Passage ({use}): {locus_label(lo.get('work_id', ''), str(lo.get('ref')), lo.get('ref_end'))}"
-                                  f" — {lo.get('why', '')}")
+    tier1 = ([f"Questions beneath it: {'; '.join(uq)}"] if uq else []) + [f"{_SUGGESTION} {x}" for x in pw[2:4]] + \
+        [_locus_line(lo) for lo in rest if lo.get("use") == "primary"]
     qa = _as_list(s.get("questions_worth_asking"))
-    tier2 = ([f"Questions worth asking: {'; '.join(qa)}"] if qa else []) + loci_lines
-    return _Block(f"SITUATION: {s.get('title', s.get('situation_id'))}", core, [tier1, tier2])
+    tier2 = [f"{_SUGGESTION} {x}" for x in pw[4:]] + ([f"Questions worth asking: {'; '.join(qa)}"] if qa else []) + \
+        [_locus_line(lo) for lo in rest if lo.get("use") != "primary"]
+    return _Block("situation", f"SITUATION: {s.get('title', s.get('situation_id'))}", core, [tier1, tier2], tail)
 
 
 def _note_block(n: dict) -> _Block:
+    """Core: the plain sense and what the text says; misreadings and cautions (always, shown last). Tier 1: up to
+    three other readings (contested first, then commentators checked in the library) and the first application.
+    Tier 2: the rest, context and key terms."""
     head = f"PASSAGE NOTE: {locus_label(n.get('work_id', ''), str(n.get('ref')), n.get('ref_end'))}"
     if n.get("edition_hint"):
         head += f" [{n['edition_hint']} numbering]"
@@ -853,13 +872,13 @@ def _note_block(n: dict) -> _Block:
         core.append(f"Text (plain sense): {n['plain']}")
     readings = [r for r in n.get("readings") or [] if isinstance(r, dict) and r.get("reading")]
     core += [f"{reading_label(r)} {r['reading']}" for r in readings if r.get("claim_type") == "text_says"]
+    tail = []
     mis = _as_list(n.get("misreadings"))
     if mis:
-        core.append("Misreadings to avoid: " + "; ".join(mis))
+        tail.append("Misreadings to avoid: " + "; ".join(mis))
     cau = _as_list(n.get("cautions"))
     if cau:
-        core.append("Cautions: " + "; ".join(cau))
-    # tier 1: commentators (verified in the library first), contested readings, the first application
+        tail.append("Cautions: " + "; ".join(cau))
     others = [r for r in readings if r.get("claim_type") != "text_says"]
     order = {"contested": 0, "commentator": 1, "tradition": 2, "application": 3}
     others.sort(key=lambda r: (order.get(r.get("claim_type"), 9), not r.get("verified_in_library")))
@@ -871,8 +890,7 @@ def _note_block(n: dict) -> _Block:
     kt = [f"{t.get('term')} ({t.get('gloss')})" for t in n.get("key_terms") or [] if isinstance(t, dict)]
     if kt:
         tier2.append("Key terms: " + "; ".join(kt))
-    # core lines must appear in this order: text, misreadings, cautions; extras are spliced after the text lines
-    return _Block(head, core, [tier1, tier2])
+    return _Block("note", head, core, [tier1, tier2], tail)
 
 
 def _relation_line(e: dict, concept_names: dict | None = None) -> str:
@@ -889,55 +907,65 @@ def _relation_line(e: dict, concept_names: dict | None = None) -> str:
 
 
 def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relations=(),
-                      concept_names: dict | None = None, header: bool = True) -> str:
+                      concept_names: dict | None = None, header: bool = True, shown_passages=()) -> str:
     """Compact text for the model: situations, then passage notes, then concept links, every claim labelled with
-    its type and attribution. Truncation is deterministic, by priority: first the core of each situation and each
-    note in the order given (callers put primary loci first; KB.gather does) — an entry whose core does not fit is
-    left out whole, never shown without its cautions and misreadings — then the first tier of extras (more
-    applications, commentators, contested readings) entry by entry, then the second tier, then concept links.
-    Returns "" when nothing fits or there is nothing to say."""
-    blocks = [_situation_block(m) for m in situations or ()] + [_note_block(n) for n in notes or ()]
-    head_words = _words(PROMPT_HEADER) if header else 0
-    left = budget_words - head_words
-    chosen: list[tuple[_Block, list[int]]] = []
-    for b in blocks:
+    its type and attribution ("Text:", "Śaṅkara (Advaita):", "Tradition — Śrīvaiṣṇava:", "Application (Ananta's
+    suggestion; limits: …)", "Contested (…):").
+
+    `situations`: match dicts from KB.match_situations (or situation dicts), best first. `notes`: locus notes in
+    priority order (KB.gather puts the matched situations' primary loci first, then the retrieved passages').
+    `shown_passages`: the source cards the model sees; a situation's remarks on those passages (with cautions) are
+    then always kept.
+
+    Truncation is deterministic. Entries are taken in priority order S1, N1, N2, S2, N3, N4, S3, N5, … — the core
+    of each (with its misreadings, cautions, pitfalls and safety notes, which are never dropped from an entry that
+    is shown) while it fits; an entry whose core does not fit is left out whole. Then the first tier of extras
+    (more suggestions, other readings, the first application) entry by entry in the same order, then the second
+    tier, then concept links. Returns "" when nothing fits."""
+    shown = [x for p in shown_passages or () for x in _passage_refs(p)]
+    sblocks = [_situation_block(m, shown) for m in situations or ()]
+    nblocks = [_note_block(n) for n in notes or ()]
+    order: list[_Block] = []
+    ni = 0
+    for i, sb in enumerate(sblocks):
+        order.append(sb)
+        order += nblocks[ni:ni + 2]
+        ni += 2
+    order += nblocks[ni:]
+    left = budget_words - (_words(PROMPT_HEADER) if header else 0)
+    upto: dict[int, list[int]] = {}
+    for b in order:
         w = b.words([0] * len(b.extras))
         if w <= left:
-            chosen.append((b, [0] * len(b.extras)))
+            upto[id(b)] = [0] * len(b.extras)
             left -= w
-    if not chosen:
+    if not upto:
         return ""
+    chosen = [b for b in order if id(b) in upto]
     for tier in range(2):
-        for b, upto in chosen:
+        for b in chosen:
             if tier >= len(b.extras):
                 continue
             for line in b.extras[tier]:
-                w = _words(line)
+                w = _words(line) + 1
                 if w > left:
                     break
-                upto[tier] += 1
+                upto[id(b)][tier] += 1
                 left -= w
     rel_lines = []
     for e in relations or ():
         line = _relation_line(e, concept_names)
-        if _words(line) > left - 3:
+        if _words(line) + 1 + (0 if rel_lines else 2) > left:
             break
+        left -= _words(line) + 1 + (0 if rel_lines else 2)
         rel_lines.append(line)
-        left -= _words(line)
     out = [PROMPT_HEADER] if header else []
-    for b, upto in chosen:
-        lines = [b.header]
-        extras = [x for t, n in zip(b.extras, upto) for x in t[:n]]
-        if b.header.startswith("PASSAGE NOTE"):
-            # keep cautions and misreadings last, where they are read as the final word on the passage
-            tail = [x for x in b.core if x.startswith(("Misreadings to avoid:", "Cautions:"))]
-            body = [x for x in b.core if x not in tail]
-            lines += body + extras + tail
-        else:
-            lines += b.core + extras
-        out.append("\n".join("- " + x if i else x for i, x in enumerate(lines)))
+    for b in [b for b in sblocks if id(b) in upto] + [b for b in nblocks if id(b) in upto]:
+        extras = [x for t, n in zip(b.extras, upto[id(b)]) for x in t[:n]]
+        lines = b.core + extras + b.tail
+        out.append(b.header + "".join("\n- " + x for x in lines))
     if rel_lines:
-        out.append("CONCEPT LINKS\n" + "\n".join("- " + x for x in rel_lines))
+        out.append("CONCEPT LINKS" + "".join("\n- " + x for x in rel_lines))
     return "\n\n".join(out)
 
 
@@ -1174,7 +1202,7 @@ def leave_one_out(kb: KB, use_dense: bool = False, k: int = 3) -> dict:
                     d = ds[j] if ds is not None else None
                     tot = sc + (kb.DENSE_WEIGHT * max(0.0, d - kb.DENSE_FLOOR) / (1 - kb.DENSE_FLOOR)
                                 if d is not None else 0.0)
-                    ok = tot >= kb.MIN_SCORE and (len(shared) >= kb.MIN_SHARED or
+                    ok = tot >= kb.MIN_SCORE and (_n_words(shared) >= kb.MIN_SHARED or
                                                   (d is not None and d >= kb.DENSE_FLOOR + 0.06))
                     rows.append((tot, j, ok))
                 rows.sort(key=lambda r: (-r[0], kb.situations[r[1]]["situation_id"]))
@@ -1244,10 +1272,13 @@ def _main(argv: list[str] | None = None) -> int:
     e.add_argument("--include-drafts", action="store_true")
     e.add_argument("--dense", action="store_true", help="also use the app's embedder (builds the vector cache)")
     e.add_argument("--misses", action="store_true")
+    for sp in (v, m, e):
+        sp.add_argument("--root", help="knowledge directory (default: the repository's knowledge/)")
     a = ap.parse_args(argv)
+    root = Path(a.root) if a.root else None
 
     if a.cmd == "validate":
-        kb, probs = validate(check_refs=not a.no_refs, include_drafts=not a.checked_only, only_file=a.file)
+        kb, probs = validate(root, check_refs=not a.no_refs, include_drafts=not a.checked_only, only_file=a.file)
         print("Entries by file and status:")
         for f, c in sorted(kb.counts().items()):
             if a.file and not f.endswith(a.file.split("knowledge/", 1)[-1]):
@@ -1271,7 +1302,7 @@ def _main(argv: list[str] | None = None) -> int:
         return 1 if errs else 0
 
     if a.cmd == "match":
-        kb = KB(include_drafts=a.include_drafts)
+        kb = KB(root, include_drafts=a.include_drafts)
         ms = kb.match_situations(a.text, k=a.k)
         for mm in ms:
             print(f"{mm['score']:7.2f}  {mm['situation_id']:40} terms={mm['terms']}")
@@ -1284,7 +1315,7 @@ def _main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "eval-match":
-        kb = KB(include_drafts=a.include_drafts)
+        kb = KB(root, include_drafts=a.include_drafts)
         if a.dense:
             from ..search.embed import EmbedConfig, Embedder
             print("dense:", kb.attach_embedder(Embedder(EmbedConfig()), build=True))

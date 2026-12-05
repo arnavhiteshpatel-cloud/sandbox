@@ -674,9 +674,14 @@ def plan_speech(text: str, partial: bool = False) -> list[dict]:
     # pieces: (raw_text, kind, sentence_id, paragraph_id, piece_index_in_sentence)
     pieces: list[list] = []
     sid = 0
+    scripts = [dominant_script(p) for p in paras]
+    latin_reply = scripts.count("latin") > len(scripts) - scripts.count("latin")
     for pi, para in enumerate(paras):
         lines = [ln for ln in para.split("\n") if ln.strip()]
         is_block = lines and all(ln.lstrip().startswith(">") for ln in lines)
+        # a paragraph in Devanagari/Gujarati inside an English reply is a quoted verse
+        is_block = is_block or (latin_reply and dominant_script(para) in ("deva", "gujr")
+                                and _VQ_OPEN not in para and len(para.split()) >= 2)
         if is_block:
             body = " ".join(re.sub(r"^\s*>\s?", "", ln) for ln in lines)
             marked = _mark_quotes(body)

@@ -4,8 +4,8 @@ Archive scan `rmyanaoftuls00tulauoft` (University of Toronto). See docs/ingest/G
 
     ramcharitmanas.en.growse    one passage per dohā group: the caupāīs / chands / sorathās that lead up to a
                                 dohā together with that dohā, ref "<book>.<dohā number>" in Growse's numbering
-                                ("<book>.0" = the opening invocation and sorathās; "<book>.<n>+" = the closing
-                                colophon). A dohā printed as a range ("Dohá 34-36") is one passage under its
+                                ("<book>.0" = the opening invocation and sorathās; "<book>.<n>+" = verses after
+                                the book's last dohā; "<book>.colophon" = the closing colophon). A dohā printed as a range ("Dohá 34-36") is one passage under its
                                 first number with extra.covers.
 
 Growse's dohā numbering differs from the Gītā Press numbering used by `ramcharitmanas.awa.wikisource-belvedere`
@@ -38,7 +38,7 @@ EDITION_ID = "ramcharitmanas.en.growse"
 WORK = "ramcharitmanas"
 AWADHI = "ramcharitmanas.awa.wikisource-belvedere"
 REF_SYSTEM = ("<book 1–7>.<dohā number in Growse's numbering> — each passage groups the caupāīs (and chands, "
-              "sorathās) with the dohā that closes them; <book>.0 = opening invocation; '<n>+' = closing colophon "
+              "sorathās) with the dohā that closes them; <book>.0 = opening invocation; '<n>+' = verses after the last dohā; <book>.colophon = colophon "
               "(Growse, 6th ed. 1914)")
 BOOKS = ["Childhood (Bāla-kāṇḍa)", "Ayodhyā (Ayodhyā-kāṇḍa)", "The Forest (Araṇya-kāṇḍa)",
          "Kishkindhā (Kiṣkindhā-kāṇḍa)", "The Beautiful (Sundara-kāṇḍa)", "Laṅkā (Laṅkā-kāṇḍa)",

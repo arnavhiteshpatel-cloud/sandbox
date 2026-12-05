@@ -1,0 +1,18 @@
+# Review: knowledge/loci/vivekananda-jnana-yoga-2.jsonl
+
+Checker: check-misc. Passages re-read in full in vivekananda-jnana-yoga-2.en.vedanta-society: 0.p4, 0.p5, 0.p8, 0.p9, 2.p8, 3.p10, 4.p3, 4.p7–4.p10, 5.p3, 5.p5, 6.p2–6.p4, 6.p6–6.p8, 7.p7–7.p10, 7.p14; the whole edition was searched for "born poor / blind / lame / deserve". Cross-refs: Sarvadarśanasaṅgraha 5.p1, 5.p53, 5.p76. All loci and related refs exist (0 missing).
+
+Summary: 14 entries checked, 8 corrected, 0 readings removed (3 re-sourced or rewritten), 0 rejected. Every `text_says` reading carries who = "Vivekananda (modern Vedānta)"; every context now opens "Vivekananda (modern Vedānta)… a modern teacher's exposition, not scripture". All ≤ ~280 words of prose.
+
+## Karma-and-suffering passages (priority check)
+- **7.p7** is the only passage in the edition that attributes birth into poverty, blindness or lameness to past deeds ("If a man is born poor, or blind, or lame, he did something before he was born"). The draft said Vivekananda "then calls these ideas 'crude' (7.p10)" and that "the lecturer himself treats [it] as preliminary". **Wrong**: in 7.p10 the qualified non-dualist calls the dualist's multiplication of infinites "crude"; the karma claim is never retracted (7.p10 still has souls "contracted by their own acts"). Corrected plain/title; added a misreading "'He later rejected the karma claim' — the text does not say so". Application rewritten to answer the person, not the doctrine (no one can know such causes; they do not deserve suffering; the lecture gives no knowledge of any life); caution strengthened: never tell anyone their or their child's disability, blindness, poverty, illness or abuse results from past deeds, and never quote this line as an explanation of anyone's suffering (METHOD §5).
+- **4.p9–4.p10**: 4.p10 does *not* contain the birth-karma claim (the brief's note pairs it with 7.p7); its hazards are "Who cares for bread and clothes? Millions come and go every minute" and titikṣā as "bearing all miseries… when an injury comes, do not mind it", plus 4.p9's remark that unmet desires are blocked by past saṃskāras. Plain now quotes the bread-and-clothes line and the saṃskāra remark; added a caution never to pass either on to or about anyone hungry, poor or suffering or use it to explain their hardship. The abuse/medical caution was kept. Reading said titikṣā is "voluntary endurance" — the text does not say voluntary; reworded to the text (his examples are ascetics' chosen austerities).
+
+## Other changes
+- **0.p4–0.p5**: caution now says practical help comes first for anyone in poverty or crisis.
+- **6.p6**: `contested` reading (verified_in_library true) cited SDS 5.p53 — Madhva's five differences — for a claim about both Rāmānuja and Madhva; re-sourced to SDS 5.p1 (the Rāmānuja system's "servitude of the soul", which Madhva shares) with 5.p53 cited for Madhva.
+- **0.p8–0.p9**: `contested` reading (verified true, SDS 5.p53) bundled an unverifiable claim about Abrahamic faiths and "all darśanas adopt Sāṅkhya psychology"; narrowed to what 5.p53 supports, with the Sāṅkhya point moved to a misreading.
+- **7.p9**: reference for the Ṛgvedic "pit" for wrongdoers changed from Jamison & Brereton's notes (could not confirm the specific claim there) to W. Norman Brown, "The Rigvedic Equivalent for Hell", JAOS 61 (1941).
+- **7.p14**: contested reading now quotes the 5.p76 source it cites (Madhva: "mere babbling").
+- **6.p2**: context no longer quotes "one of the Upanishads" (not verified in the cited passages).
+- Checked without substantive change: 2.p8 (Chicago 1893 "it is a sin to call a man so" — standard), 3.p10, 4.p3, 4.p7 (Rāmakṛṣṇa thorn parable — standard), 5.p5, 6.p8.

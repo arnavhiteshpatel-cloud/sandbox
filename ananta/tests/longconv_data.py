@@ -209,9 +209,13 @@ class NoRetriever:
 
 
 def make_guide(llm, lib=None):
+    """A Guide on the fake model and stub library. Retrieval is not under test here and needs a real library, so it
+    returns no sources (its own tests cover it)."""
     from ananta.guide.knowledge import Knowledge
     from ananta.guide.pipeline import Guide
-    return Guide(lib or StubLib(), NoRetriever(), llm, Knowledge())
+    g = Guide(lib or StubLib(), NoRetriever(), llm, Knowledge())
+    g.retrieve = lambda analysis, history, opts: ([], {}, [])
+    return g
 
 
 def run_turn(guide, history, state, case, opts=None):

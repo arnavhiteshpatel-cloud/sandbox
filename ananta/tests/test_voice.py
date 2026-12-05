@@ -281,3 +281,11 @@ def test_tts_endpoint_passes_style_and_pause(client):
     client.post("/api/tts", json={"text": "Hello.", "style": "verse", "pause_ms": 520})
     client.post("/api/tts", json={"text": "Hello.", "style": "shout", "pause_ms": "x"})
     assert seen == [{}, {"style": "verse", "pause_ms": 520}, {}]
+
+
+def test_a_devanagari_verse_in_an_english_reply_is_a_quotation_but_a_hindi_reply_is_not():
+    plan = T.plan_speech("Hear this.\n\nकर्मण्येवाधिकारस्ते मा फलेषु कदाचन ॥ ४७ ॥\n\nRest now, and breathe.")
+    assert [c["kind"] for c in plan] == ["speech", "verse", "speech"]
+    assert "४७" not in plan[1]["text"]                                         # verse number dropped
+    hindi = T.plan_speech("मैं समझता हूँ। यह कठिन है।\n\nकर्म करो।")
+    assert all(c["kind"] == "speech" for c in hindi)
