@@ -171,7 +171,8 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                 continue
             if p.cls == "body" and not page_notes:
                 lead = leading_number(first)
-                if lead and lead[2] and cur is not None and max(lead[0]) < cur["v"] and cur["ch"] == ch:
+                if (lead and lead[2] and cur is not None and max(lead[0]) < cur["v"] and cur["ch"] == ch
+                        and c.type_vote(p, body_pitch, body_h) != "body"):
                     page_notes = True     # a lower clean number after the verses: the page's notes begin
             if p.cls == "body" and not page_notes:
                 v = None
@@ -179,7 +180,7 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                     cands, rest, clean = lead
                     if expect in cands:
                         v = expect
-                    elif clean and min(cands) > expect and min(cands) - expect <= 3 and min(cands) <= CANON[ch - 1]:
+                    elif clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1]):
                         v = min(cands)
                         out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
                 if v is not None:

@@ -221,6 +221,34 @@ class KnowledgeIndex:
                         if float(best[i]) >= top - margin]
         return out
 
+    _W = re.compile(r"[a-z]{4,}")
+    _STOP = set("that this with from have they them their what when which would could should there these those into "
+                "about does said says your more also than then only such very been were will shall just like feel "
+                "want know dont really even still much because".split())
+
+    def match_lexical(self, texts: list[str], k_situations: int = 2, k_notes: int = 8, min_shared: int = 3) -> dict:
+        """Fallback without vectors (no embedder, or the index not built yet): situations and notes sharing the most
+        content words (6-letter stems) with the case. Coarse; kept strict (min_shared) so it rarely misfires."""
+        stem = lambda t: {w[:6] for w in self._W.findall(str(t).lower()) if w not in self._STOP}   # noqa: E731
+        want = set().union(*[stem(t) for t in texts]) if texts else set()
+        out = {"situations": [], "notes": [], "concepts": []}
+        if not want:
+            return out
+        best: dict[tuple[str, int], int] = {}
+        for kind, i, doc in self._docs:
+            if kind == "C":
+                continue
+            n = len(want & stem(doc))
+            if n > best.get((kind, i), 0):
+                best[(kind, i)] = n
+        for kind, items, k, key in (("S", self.situations, k_situations, "situations"),
+                                    ("L", self.notes, k_notes, "notes")):
+            sc = sorted(((n, i) for (kd, i), n in best.items() if kd == kind and n >= min_shared), reverse=True)[:k]
+            if sc:
+                top = sc[0][0]
+                out[key] = [(items[i], 0.0, (n - top) / 100.0) for n, i in sc]
+        return out
+
     def note_for(self, work_id: str, ref: str, ref_end: str | None = None) -> dict | None:
         """The reading note for this locus: exact start ref, else a note whose range contains it."""
         r = _norm_ref(ref)
