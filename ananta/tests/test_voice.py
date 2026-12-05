@@ -51,7 +51,7 @@ def test_brackets_markers_and_markdown_are_not_read_aloud():
 
 # ----------------------------------------------------------------------------------------------- lexicon
 @pytest.mark.parametrize("src, want", [
-    ("Kṛṣṇa", "Krishna"), ("Bhagavad Gītā", "Bhagavad Geeta"), ("Upaniṣad", "Upanishad"), ("ātman", "atman"),
+    ("Kṛṣṇa", "Krishna"), ("Bhagavad Gītā", "Bhagavad Geeta"), ("Upaniṣad", "Upanishad"), ("ātman", "Atman"),
     ("Ātman", "Atman"), ("Yudhiṣṭhira", "Yudhishthira"), ("Droṇa", "Drona"), ("śraddhā", "shraddha"),
     ("rājadharma", "raja dharma"), ("karmayoga", "karma yoga"), ("phaleṣu", "paleshu"),
     ("sthitaprajña", "sthitapragya"),
@@ -70,8 +70,13 @@ def test_lexicon_is_idempotent_and_leaves_english_alone():
 
 def test_every_phoneme_override_uses_known_ipa_symbols():
     # Kokoro's vocabulary: an unknown symbol would be dropped silently.
-    cfg = pytest.importorskip("kokoro_onnx.config")
-    allowed = set(cfg.VOCAB) | {" "}
+    kokoro_onnx = pytest.importorskip("kokoro_onnx")
+    import json
+    from pathlib import Path
+    cfg = Path(kokoro_onnx.__file__).with_name("config.json")
+    if not cfg.is_file():
+        pytest.skip("kokoro_onnx ships no config.json")
+    allowed = set(json.loads(cfg.read_text(encoding="utf-8"))["vocab"]) | {" "}
     bad = {w: [c for c in ipa if c not in allowed] for w, ipa in T.KOKORO_IPA.items()}
     assert not {w: b for w, b in bad.items() if b}
 

@@ -366,36 +366,59 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
     return {"units": units, "issues": issues}
 
 
-def split_inline(units: list[Unit], stats: Counter) -> list[Unit]:
-    """Split at inline '[n]' (or Kena-style '10 (2).') paragraph markers where n is the next number in the
-    section and that number has no paragraph of its own."""
+_LOOSE_NUM = re.compile(r"^(?:[^\w\s]{1,2}\s){0,2}(?:[0-9IlioOaSsBJ%]{1,2}(?:\s?[0-9IlioOaSsBJ])?[.,«]{1,2}['’]?\s*"
+                        r"|(?:\S{1,2}\s){0,2}\(\d{1,2}\)[.,'’]{0,2}\s+)(?=\S)")
+
+
+def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = None) -> list[Unit]:
+    """Fill single gaps in a section's numbering:
+
+    * an inline '[n]' (or Kena-style '10 (2).') marker where n is the missing number splits the paragraph;
+    * otherwise, when exactly one paragraph of the unit before the gap starts with a damaged number
+      ('31.' for 21, 'I J.' for 11), that paragraph becomes the missing number (recorded as 'by sequence')."""
+    have = {(u.sec, u.n) for u in units}
     out = []
-    for u in units:
+    for idx, u in enumerate(units):
         out.append(u)
         nxt_n = u.n + 1
-        while True:
+        while (u.sec, nxt_n) not in have:
+            later = [x.n for x in units[idx + 1:] if x.sec == u.sec]
+            if not later or min(later) <= nxt_n:
+                break
             last = out[-1]
             hit = None
             for pi, para in enumerate(last.paras):
                 for li, ln in enumerate(para):
-                    m = re.search(rf"\[{nxt_n}\]\s*|(?:(?<=\s)|^)[^\s(]{{1,2}}(?:\s[^\s(]{{1,2}})?\s?\({nxt_n}\)[.,']?\s+", ln)
+                    m = re.search(rf"\[{nxt_n}\]\s*|(?:(?<=\s)|^)[^\s(]{{1,2}}(?:\s[^\s(]{{1,2}})?\s?\({nxt_n}\)[.,']?\s+",
+                                  ln)
                     if m:
-                        hit = (pi, li, m)
+                        hit = (pi, li, m, "inline marker")
                         break
                 if hit:
                     break
-            if not hit or (any(x.sec == u.sec and x.n == nxt_n for x in units)):
+            if not hit and min(later) == nxt_n + 1:
+                cands = [(pi, m) for pi, para in enumerate(last.paras) if pi > 0 and (m := _LOOSE_NUM.match(para[0]))
+                         and not _IE.match(para[0])]
+                if len(cands) == 1:
+                    pi, m = cands[0]
+                    hit = (pi, 0, m, "by sequence")
+            if not hit:
                 break
-            pi, li, m = hit
+            pi, li, m, how = hit
             para = last.paras[pi]
             before = para[:li] + ([para[li][:m.start()].rstrip()] if para[li][:m.start()].strip() else [])
             after = [para[li][m.end():]] + para[li + 1:]
-            new = Unit(u.sec, nxt_n, last.line, printed=m.group(0).strip())
+            new = Unit(u.sec, nxt_n, last.line, printed=m.group(0).strip() + ("" if how == "inline marker"
+                                                                               else f" (read as {nxt_n} by sequence)"))
             new.paras = [after] + last.paras[pi + 1:]
             last.paras = last.paras[:pi] + ([before] if before else [])
             new.footnotes, last.footnotes = last.footnotes, []
             out.append(new)
-            stats["inline_number_splits"] += 1
+            have.add((u.sec, nxt_n))
+            stats["inline_number_splits" if how == "inline marker" else "numbers_assigned_by_sequence"] += 1
+            if issues is not None:
+                issues[:] = [x for x in issues if f": number {nxt_n} not found" not in x or
+                             not x.startswith(f"{u.sec}")]
             nxt_n += 1
     return out
 
