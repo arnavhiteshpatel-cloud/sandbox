@@ -19,7 +19,7 @@
   },
   {
    "name": "Student-housing and apartment property managers",
-   "firmographics": "NAICS 5313; Champaign County 58 real-estate management/agent establishments (5313) and 234 real-estate establishments overall; firms like Bankier, JSM, Royse+Brinkmeyer, Ramshaw, Green Street, MHM manage dozens of buildings near UIUC; one buyer controls 20-200 extinguishers",
+   "firmographics": "NAICS 5313; Champaign County has 46 property-manager establishments (531311 residential: 37; 531312 nonresidential: 9) and 234 real-estate establishments overall (CBP 2023). Firms such as Bankier, JSM, Royse+Brinkmeyer, Ramshaw, Green Street and MHM manage many buildings near UIUC, so one buyer controls 20-200 extinguishers (E).",
    "pain": "Hallway/common-area extinguishers get discharged/stolen; must be tagged for city rental inspections and insurers; summer turnover window; want consolidated invoices and digital records per building",
    "budget_evidence": "Recurring annual line item across portfolio; multi-site accounts lower CAC per unit (E). No price data verified",
    "source_ids": [
@@ -204,6 +204,240 @@
     "grade": "A"
    }
   ],
-  "notes": "Market estimate logic (E): about 2,500-3,400 Champaign County sites need annual extinguisher service (60-80% of employer establishments, plus public and nonprofit sites not counted in CBP). At $150-300 per site per year plus about 260 hood systems at $400-600 a year, the county is worth about $0.5-1.5M a year. A second cross-check gives a similar answer: about 15-20k extinguishers in the county at about $25 per unit per year all-in. Capturing 10-20% of the county is about $50-300k of revenue. Several sources of demand are captive: UIUC, the County (Champaign County Physical Plant holds its own Class A licence) and large chains on national contracts. Supply is ample. Within roughly 40 miles there are about 13 licensed techs on the OSFM list for Urbana/Champaign firms plus Paxton and Danville, and DI Fire, Getz, Cintas and Koorsen all serve the area."
- }
+  "notes": "Market estimate logic (E): about 2,500-3,400 Champaign County sites need annual extinguisher service (60-80% of employer establishments, plus public and nonprofit sites not counted in CBP). At $150-300 per site per year plus about 260 hood systems at $400-600 a year, the county is worth about $0.5-1.5M a year. A second cross-check gives a similar answer: about 15-20k extinguishers in the county at about $25 per unit per year all-in. Capturing 10-20% of the county is about $50-300k of revenue. Several sources of demand are captive: UIUC, the County (Champaign County Physical Plant holds its own Class A licence) and large chains on national contracts. Supply is ample. Firms addressed in Urbana, Champaign and Paxton hold about 13 licensed employee licences (including the County's in-house tech), plus 5 at D I Fire's Danville licence, and DI Fire, Getz, Cintas and Koorsen all serve the area."
+ },
+ "competitors": [
+  {
+   "name": "Illini Fire Equipment Co. (Urbana)",
+   "pricing": "Not published (U)",
+   "positioning": "Local incumbent; OSFM Class A/B; 7 licensed employees (largest C-U-based extinguisher firm on list)",
+   "weakness": "No website found by this analyst (weak digital presence, E); reviews not accessible (U)",
+   "source_id": "F02-S013"
+  },
+  {
+   "name": "D I Fire & Safety (Danville; Bloomington; Kankakee) - affiliated with Depke Gases & Welding Supplies",
+   "pricing": "'No hidden fees (trip charges)'; no list prices",
+   "positioning": "Since 1989; Ansul Authorized Distributor; extinguishers, kitchen systems, exit/emergency lighting, training; service area explicitly includes Champaign County",
+   "weakness": "Based ~35 miles away; small-account responsiveness unknown (U)",
+   "source_id": "F02-S022"
+  },
+  {
+   "name": "Getz Fire Equipment Co. (Peoria HQ; Champaign branch on Hundman)",
+   "pricing": "Not published; 2%/month late interest in 2026 T&Cs",
+   "positioning": "Since 1957; full-service (extinguishers, restaurant systems, alarm, sprinkler, special hazards, hood cleaning); 16 licensed employees on OSFM list",
+   "weakness": "Broad portfolio may underweight tiny accounts (E); T&Cs heavily disclaim liability",
+   "source_id": "F02-S023"
+  },
+  {
+   "name": "Cintas Fire Protection (licences in Lombard, Carbondale, Cape Girardeau MO, Hazelwood MO)",
+   "pricing": "Not published",
+   "positioning": "Bundled with uniform/first-aid routes; >95% of Cintas revenue is route servicing; fire-heavy 'All Other' segment op margin 15.3%",
+   "weakness": "National account processes; bundling sales push (E); review data inaccessible (U)",
+   "source_id": "F02-S032"
+  },
+  {
+   "name": "Twin Lakes Fire Service (Urbana)",
+   "pricing": "Not published",
+   "positioning": "Union sprinkler/fire-protection installer & inspector; A/B licence, 2 employees",
+   "weakness": "Sprinkler focus - potential referral partner rather than extinguisher rival",
+   "source_id": "F02-S025"
+  },
+  {
+   "name": "Shambaugh & Son (Champaign branch)",
+   "pricing": "Not published",
+   "positioning": "Mechanical/fire-protection contractor with A/B/C licence, 2 licensed employees in Champaign",
+   "weakness": "Project/engineered-system focus (E)",
+   "source_id": "F02-S013"
+  },
+  {
+   "name": "Koorsen Fire & Security (Indianapolis licence; nearest branches Lafayette/Terre Haute IN)",
+   "pricing": "Not published",
+   "positioning": "Large Midwest family-owned fire & security firm; 11 licensed employees on IL list",
+   "weakness": "No Illinois branch - travel time to C-U (E)",
+   "source_id": "F02-S033"
+  },
+  {
+   "name": "Pye-Barker Fire & Safety (PE-backed consolidator)",
+   "pricing": "Not published",
+   "positioning": "~248 locations, 9,000+ staff, 22 acquisitions in H1 2026; IL branches only Frankfort & Monee",
+   "weakness": "No central-IL branch today - but it is the likely buyer of local routes (exit) and could enter by acquiring Illini/DI/Getz",
+   "source_id": "F02-S028"
+  },
+  {
+   "name": "APi Group / Johnson Controls (East Peoria licences)",
+   "pricing": "Not published",
+   "positioning": "Inspection-first strategy; large/national accounts",
+   "weakness": "Not focused on 3-extinguisher sites (E)",
+   "source_id": "F02-S030"
+  },
+  {
+   "name": "Champaign County Physical Plant (in-house Class A licence)",
+   "pricing": "n/a",
+   "positioning": "Public owner self-performs",
+   "weakness": "Removes County buildings from the addressable market",
+   "source_id": "F02-S013"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "Walk-in canvass of clustered streets (downtown Champaign, Campustown, downtown Urbana, N Prospect, Savoy), reading tag colour/month and vendor in public areas, 5-question discovery, leave a one-page 'free compliance check' sheet",
+    "why": "Incumbents' tags show exactly when service is due; small owners decide on the spot; costs only time",
+    "cost_per_month": 60,
+    "expected_conversion": "5-8% of doors to signed account within 60 days (E); 20-30% agree to show last invoice (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Property-manager outreach (email + visit to leasing office) for portfolio accounts",
+    "why": "One decision-maker = 20-200 units; summer turnover fits student calendar",
+    "cost_per_month": 20,
+    "expected_conversion": "1 in 8 managers agrees to a pilot building within 90 days (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referral partners: hood cleaners, HVAC/kitchen-equipment techs, insurance agents, sprinkler firms (Twin Lakes) needing an extinguisher sub",
+    "why": "Insurance and fire-inspection deficiency lists drive urgent work; partners see needs first",
+    "cost_per_month": 0,
+    "expected_conversion": "1-3 referred sites/month after 6 months (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Public quotes (park districts, Village of Savoy, forest preserve) - small-purchase quotes",
+    "why": "Price discovery + credibility reference; public bids are transparent",
+    "cost_per_month": 0,
+    "expected_conversion": "Low early (<10%); bid tabs reveal incumbent prices (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Google Business Profile + simple website + 'tag due this month' postcards",
+    "why": "Inbound for 'fire extinguisher inspection Champaign' searches; cheap",
+    "cost_per_month": 40,
+    "expected_conversion": "1-2 leads/month after 6 months (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Chamber of Commerce membership/events",
+    "why": "Local trust signal for a 19-year-old",
+    "cost_per_month": 40,
+    "expected_conversion": "Unknown (U)",
+    "grade": "U"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": "25-40 door visits in term (7 h); 80-120 in summer",
+   "reply_or_connect_rate": "60-70% of doors reach someone; 30-40% reach the decision-maker (E)",
+   "meeting_rate": "15-25% of decision-maker contacts give a 5-minute discovery incl. tag/vendor/price (E)",
+   "close_rate": "25-35% of discoveries when tag is due within 60 days and price beats invoice (E)",
+   "cycle_days": "0-30 for small sites (due-month driven); 30-120 for property managers/public",
+   "grade": "E",
+   "notes": "No local conversion data exists in public sources. Incumbents acquire customers through walk-in/route sales, quote requests, bundling (Cintas), inspection-first cross-sell (APi), and buying routes (Pye-Barker: >100 acquisitions in 2 years). Canvassing 100 doors in the $1k test calibrates every number above."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Fire equipment distributor licence (Class A) - required for any person/business that services, inspects, recharges, installs or tags extinguishers; separate licence per business location; no advertising as a distributor before licensed",
+   "authority_or_statute": "225 ILCS 217 (Fire Equipment Distributor and Employee Regulation Act of 2011); 41 Ill. Adm. Code 251.220",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 900,
+   "source_id": "F02-S002"
+  },
+  {
+   "requirement": "Fire equipment employee licence (Class 1), age >=18, application filed by the distributor, photo, ID card carried on the job",
+   "authority_or_statute": "41 Ill. Adm. Code 251.230; OSFM employee application",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 300,
+   "source_id": "F02-S003"
+  },
+  {
+   "requirement": "ICC/NAFED Certified Portable Fire Extinguisher Technician (FE) certificate: open-book, 100 Q, 2 h, online proctored; renew every 3 yrs with 100 EECs",
+   "authority_or_statute": "41 Ill. Adm. Code 251.230(f)(3)(D); NAFED/ICC",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 250,
+   "source_id": "F02-S015"
+  },
+  {
+   "requirement": "$1,000,000 financial responsibility (general liability incl. completed operations recommended)",
+   "authority_or_statute": "41 Ill. Adm. Code 251.220(e)(1)(D)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 4000,
+   "source_id": "F02-S002"
+  },
+  {
+   "requirement": "Evidence of compliance with Illinois Workers' Compensation Act (how a no-employee sole proprietor satisfies OSFM is unverified - U)",
+   "authority_or_statute": "820 ILCS 305; 41 Ill. Adm. Code 251.220(e)(1)(E)",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 800,
+   "source_id": "F02-S011"
+  },
+  {
+   "requirement": "USDOT PHMSA Requalifier Identification Number (RIN) for hydrostatic testing/visual cylinder requalification, OR affirmative statement from a RIN holder who will do it for you",
+   "authority_or_statute": "41 Ill. Adm. Code 251.220(e)(1)(F); 49 CFR Part 180",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 0,
+   "source_id": "F02-S002"
+  },
+  {
+   "requirement": "Tagging rules: state-specified tag size, wording, punched month/year, annual colour (2027 = Blue), licensed employee only; trainees cannot tag",
+   "authority_or_statute": "41 Ill. Adm. Code 251.40, 251.50, 251.30",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 150,
+   "source_id": "F02-S006"
+  },
+  {
+   "requirement": "Service per NFPA 10 (2022 edition incorporated; 2026 edition on exam): annual maintenance, 6-year maintenance (stored-pressure dry chem), 12-year hydro (dry chem), 5-year hydro (CO2, water, wet chemical); OSHA monthly visual by employer",
+   "authority_or_statute": "41 Ill. Adm. Code 251.25, 251.90; 29 CFR 1910.157",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F02-S017"
+  },
+  {
+   "requirement": "Kitchen (pre-engineered) suppression: Class B distributor + Class 2K employee + ICC/NAFED FK cert; manufacturer training/authorisation probably needed for parts and manuals (unverified)",
+   "authority_or_statute": "41 Ill. Adm. Code 251.100, 251.210, 251.250",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1800,
+   "source_id": "F02-S007"
+  },
+  {
+   "requirement": "Fire sprinkler inspection/testing: licensed sprinkler contractor ($3,000) employing a licensed inspector ($500) aged >=21",
+   "authority_or_statute": "225 ILCS 317; 41 Ill. Adm. Code 109.40, 109.45, 109.150",
+   "founder_can_do_at_19": "no",
+   "cost_usd": 3500,
+   "source_id": "F02-S036"
+  },
+  {
+   "requirement": "Fire/security alarm contracting: IDFPR private alarm contractor licence requires prior qualifying experience, exam, $1M GL",
+   "authority_or_statute": "225 ILCS 447; 68 Ill. Adm. Code 1240.100",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": null,
+   "source_id": "F02-S037"
+  },
+  {
+   "requirement": "Sales/service occupation tax registration for extinguisher and parts sales",
+   "authority_or_statute": "35 ILCS 120, 35 ILCS 115 (IDOR)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F02-S038"
+  },
+  {
+   "requirement": "Business registration: Illinois LLC or assumed-name certificate (County Clerk) - OSFM accepts either",
+   "authority_or_statute": "805 ILCS 405; 41 Ill. Adm. Code 251.220(e)(1)(B)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 150,
+   "source_id": "F02-S011"
+  },
+  {
+   "requirement": "Hazmat transport of charged cylinders in a personal vehicle (materials-of-trade exception likely; not verified)",
+   "authority_or_statute": "49 CFR 173.6 (not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F02-S015"
+  },
+  {
+   "requirement": "Penalties: up to $100 per technical, $500 per administrative, $1,000 per safety violation (e.g., unlicensed work, expired insurance)",
+   "authority_or_statute": "41 Ill. Adm. Code 251.300-251.310",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F02-S009"
+  }
+ ]
 }
