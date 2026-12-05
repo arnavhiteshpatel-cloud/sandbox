@@ -50,5 +50,29 @@ def main():
     print("misses with a sufficient situation already in top5:", len(miss_in5), miss_in5)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not (len(sys.argv) > 1 and sys.argv[1] == "depth"):
     main()
+
+
+def depth():
+    """Hit at deeper cut-offs of the same ranking (is the relevant passage in the candidate pool at all?)."""
+    lab = Lab()
+    cfg = variant("full")
+    ranked, infos, _ = lab.run(cfg, lab.qids("A"), keep_info=True, k=60)
+    for K in (8, 12, 16, 24, 40, 60):
+        r = lab.scorer.score({q: v[:K] for q, v in ranked.items()}, k=K)["summary"]
+        print(f"k={K} hit={r['hit']:.3f} R={r['recall']:.3f} unj={r['unjudged_frac']:.3f}", flush=True)
+    rows = []
+    for qid, info in infos.items():
+        for i, it in enumerate(info["items"]):
+            at = lab.scorer.atoms(it["pids"])
+            m = [lab.scorer.qrels.match(qid, x, it["pids"][0].partition(":")[0]) for x in at]
+            gs = [int(x["grade"]) for x in m if x]
+            g = (-1 if -1 in gs else max(gs)) if gs else None
+            rows.append({"qid": qid, "rank": i + 1, "grade": g, "via": it["via"], "work": it["work_id"],
+                         "pids": it["pids"][:2], "score": it["score"], "hazards": it["hazards"]})
+    Path(sys.argv[2]).write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "depth":
+    depth()
