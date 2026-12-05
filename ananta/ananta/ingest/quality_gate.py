@@ -92,6 +92,40 @@ class RefVocab:
     def known(self, w: str) -> bool:
         return self.freq.get(w, 0) >= self.min_count
 
+    def known_morph(self, w: str, depth: int = 2) -> bool:
+        """known(), or a regular derivation of a known word (suffix/prefix stripping): 'eliminating' from
+        'eliminate', 'imperishability' from 'imperishable', 'unwandering' from 'wander'. OCR damage rarely yields a
+        regular derivation of a real word, so this widens recall without admitting garbles."""
+        if self.known(w):
+            return True
+        if depth <= 0 or len(w) < 5:
+            return False
+        for suf, repl in _SUFFIXES:
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                stem = w[:-len(suf)]
+                for cand in [stem + r for r in repl]:
+                    if self.known(cand) or self.known_morph(cand, depth - 1):
+                        return True
+                if len(stem) > 3 and stem[-1] == stem[-2] and self.known(stem[:-1]):       # 'travelled'
+                    return True
+        for pre in _PREFIXES:
+            if w.startswith(pre) and len(w) - len(pre) >= 4 and self.known_morph(w[len(pre):], depth - 1):
+                return True
+        return False
+
+
+_SUFFIXES = [("abilities", ("able",)), ("ability", ("able",)), ("ibility", ("ible",)), ("nesses", ("",)),
+             ("ness", ("",)), ("ments", ("",)), ("ment", ("",)), ("ities", ("", "e", "ity")), ("ity", ("", "e")),
+             ("ings", ("", "e")), ("ing", ("", "e")), ("ings", ("",)), ("ied", ("y",)), ("ies", ("y",)),
+             ("ily", ("y",)), ("ed", ("", "e")), ("es", ("", "e")), ("s", ("",)), ("ly", ("", "le")),
+             ("er", ("", "e")), ("ers", ("", "e")), ("est", ("", "e")), ("ism", ("", "e")), ("ist", ("", "e")),
+             ("ists", ("", "e")), ("al", ("", "e")), ("ally", ("", "al")), ("ful", ("",)), ("less", ("",)),
+             ("ship", ("",)), ("able", ("", "e")), ("ion", ("", "e")), ("ions", ("", "e")), ("ive", ("", "e")),
+             ("hood", ("",)), ("like", ("",)), ("wise", ("",)), ("ward", ("",)), ("wards", ("",)),
+             ("ize", ("", "e")), ("ise", ("", "e")), ("ized", ("", "e")), ("ised", ("", "e")), ("y", ("", "e"))]
+_PREFIXES = ("un", "in", "im", "il", "ir", "non", "re", "dis", "pre", "over", "under", "self", "mis", "out",
+             "fore", "super", "inter", "counter", "sub", "co", "anti", "semi", "all", "ever", "well", "ill", "god")
+
 
 # Characters a printed English page of this period does not produce. '&' is handled separately ('&c.').
 _ODD = re.compile(r"[\^|\\{}<>~_=+@#$%*■□●♦•¥§¢£©®°±¬¦«»¤¨¯´¸·¹²³¼½¾¿×÷†‡※✓€™�]")
@@ -101,6 +135,10 @@ _STRIP = ".,;:!?()[]\"'“”‘’—–-"
 _ORDINAL = re.compile(r"\d+(?:st|nd|rd|th|d)$")
 _ROMAN = re.compile(r"(?i)^[ivxlcdm]+$")
 _OK_SINGLE = {"a", "A", "I", "O", "o"}
+_ABBREV = {"viz", "cf", "ibid", "ib", "etc", "vol", "pp", "ch", "chap", "sec", "ver", "vv", "comm", "Comm",
+           "Skt", "Skr", "Sansk", "lit", "Lit", "Mr", "Dr", "St", "Bk", "Up", "Upan", "Bhag", "Brih", "Chand",
+           "Mund", "Svet", "Taitt", "Kath", "Ved", "Sat", "Br", "MS", "MSS", "ed", "eds", "tr", "trans", "Bh", "Gi",
+           "Gita", "BG", "Vol", "Ch", "Chap", "No", "Nos", "Sutra", "Sutras", "Adhy", "Prof", "Ait", "Kaush", "Maitr"}
 _PUNCT_RUN = re.compile(r"(?:,\s*,|;\s*[.,;:]|:\s*[;,]|,\s*[;:]|\.\s+[,;]|\.\.(?!\.)|\.\s*\.(?!\s*\.))")
 _CAPS_RUN = re.compile(r"\b[A-Z]{2,}(?:[\s,.\-]+[A-Z]{2,})+\b")
 # a bare number in running prose: not a list or cross-reference ("verse 3", "II, 3", "(4)", "p. 12", "1.2.3")
@@ -130,7 +168,8 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None) -> dict:
     names = names or Counter()
     reasons: list[str] = []
     flagged = 0
-    toks = text.split()
+    # analysis copy only (the passage text itself is never changed): 'i. e.' / 'e. g.' set as one token
+    toks = [t for t in re.split(r"\s+|—|--", re.sub(r"\b([ie])\.\s+([eg])\.", r"\1.\2.", text)) if t]
 
     def flag(kind: str, tok: str) -> None:
         nonlocal flagged
@@ -168,8 +207,11 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None) -> dict:
         if _ODD.search(core) or _ODD.search(tok):
             flag("odd_char", tok)
             continue
-        if "&" in tok and not re.fullmatch(r"\(?&c[.,;:)]*", tok):
-            flag("odd_char", tok)
+        if "&" in tok:
+            if not re.fullmatch(r"[(\[]?&c[.,;:)\]]*", tok):
+                flag("odd_char", tok)
+            continue
+        if re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]", core) or core in _ABBREV:
             continue
         if re.search(rf"[{_LETTER}][\"“”][{_LETTER}]", core) or re.search(rf"[{_LETTER}]/|/[{_LETTER}]", core):
             flag("odd_char", tok)
@@ -194,7 +236,7 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None) -> dict:
             p = re.sub(r"'s$|'$", "", p)
             ws = [w for w in re.split(r"'", p) if w]
             for w in ws:
-                if len(w) < 2 or vocab.known(w):
+                if len(w) < 2 or vocab.known_morph(w):
                     continue
                 if (cap or part[:1].isupper()) and names.get(w, 0) >= NAME_MIN:
                     continue
