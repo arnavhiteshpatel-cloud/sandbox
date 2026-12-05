@@ -1,0 +1,24 @@
+{
+ "closed_episodes_by_cause": {
+  "retail_rose": 705,
+  "ck_buy_fell": 857,
+  "small_moves": 77,
+  "both": 139
+ },
+ "median_duration_by_cause": {
+  "retail_rose": 4,
+  "ck_buy_fell": 5,
+  "small_moves": 4,
+  "both": 3
+ },
+ "median_ck_drop_when_fell": 0.167,
+ "ck_buy_spikes_30pct": {
+  "n": 14162,
+  "not_reverted": 5576
+ },
+ "spike_days_to_revert_below_90pct": {
+  "median": 7.0,
+  "share_le_3d": 0.304,
+  "share_le_7d": 0.563
+ }
+}

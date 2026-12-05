@@ -46,10 +46,9 @@ def _data_dir(cfg):
 
 def cmd_scan(a, cfg):
     if a.offline:
-        ck_doc = json.loads(Path(a.offline[0]).read_text())
-        mp_doc = json.loads(Path(a.offline[1]).read_text())
-        ck_rows, mp_rows = ck_doc["data"], mp_doc["data"]
-        meta = {"ck_created": (ck_doc.get("meta") or {}).get("created_at"), "mp_as_of": (mp_doc.get("meta") or {}).get("as_of")}
+        ck_rows, ck_created = fetch.load_ck(Path(a.offline[0]).read_text(encoding="utf-8"), min_rows=1)
+        mp_rows, mp_as_of = fetch.load_mp(Path(a.offline[1]).read_text(encoding="utf-8"), min_rows=1)
+        meta = {"ck_created": ck_created, "mp_as_of": mp_as_of}
     else:
         ck_rows, mp_rows, meta = fetch.fetch_all()
     costs, rules = core.Costs(**cfg["costs"]), core.Rules(**cfg["rules"])
@@ -115,7 +114,7 @@ def main(argv=None):
     ap.add_argument("--config", default=str(HOME / "config.json"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("scan")
-    s.add_argument("--offline", nargs=2, metavar=("CK_JSON", "MP_JSON"))
+    s.add_argument("--offline", nargs=2, metavar=("CK_PRICELIST_JSON", "MP_VARIANTS_JSON"))
     s.add_argument("--date", help="override scan date (YYYY-MM-DD), for tests/backfills")
     sub.add_parser("stats")
     t = sub.add_parser("trade-add")

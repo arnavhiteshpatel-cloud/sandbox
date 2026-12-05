@@ -1,0 +1,150 @@
+W2: BINDING-BUYER SPREADS BEYOND THE CARD KINGDOM / MANA POOL MTG LEAD
+Second-wave team W2, 2026-12-05. Read-only: no accounts, no purchases, no messages.
+
+Mechanism tested: a buyer publishes binding buy prices, and a marketplace publishes buyable asks through a public or allowed feed. Both sides must be machine-readable within site terms.
+
+Bottom line (plain): nothing beyond MTG singles passes. Card Kingdom is the only large buyer found that publishes its buy prices as a documented machine-readable feed (OBSERVED). Mana Pool is the only allowed public ask feed found, and it covers MTG only (OBSERVED). No other buyer we checked publishes a feed we may use, whether in MTG, other card games, LEGO, sneakers, books or video games. Two useful by-products for the MTG lead are in sections 2 and 3: a sealed-product check (negative) and a language correction (about 28% lower value).
+
+Files in this folder:
+- scripts/sealed_join.py, data sealed_join.csv: Card Kingdom sealed buylist vs Mana Pool sealed asks.
+- scripts/lang_check.py, data ck_vs_mp_lang_correct.csv: C2's join re-run with language-correct near-mint asks.
+- scripts/providers.py: lists the price providers in MTGJSON AllPrices.
+- opportunities.jsonl: 20 records, of which 19 are REJECT.
+
+----------------------------------------------------------------------
+1. SURVEY AND FAST KILLS
+----------------------------------------------------------------------
+A. Other MTG sell outlets (these would only raise the volume of the existing lead)
+
+- Star City Games buylist (sellyourcards.starcitygames.com).
+  - [OBSERVED] robots.txt is "Disallow:" (allows everything). The page is a JavaScript app that queries a Meilisearch index ("sell_list_products_v2") with a search key embedded in the front-end JavaScript.
+  - [OBSERVED] SCG has no published price feed or API. The JavaScript also has indexes for Flesh and Blood and Lorcana, so SCG buys those games too.
+  - Our one attempt to call that search index directly was blocked by this session's permission system as unauthorised access. We did not retry. Using an undocumented front-end key is not "within terms".
+  - Manual use only: the owner can look up cards in a browser, or use SCG's CSV-upload quote tool (needs an account).
+  - Verdict: REJECT as an automated outlet.
+- ABU Games buylist.
+  - [OBSERVED] abugames.com/buylist is a JavaScript single-page app. Its HTML holds no data and we found no published feed.
+  - robots.txt only disallows account and checkout paths.
+  - We did not probe internal endpoints.
+  - Verdict: REJECT as an automated outlet; manual use is possible.
+- CoolStuffInc buylist.
+  - [OBSERVED] www.coolstuffinc.com currently serves a "Website Outage FAQ". It says that "a failure involving one of our major servers" took the site down and gives no estimate for its return.
+  - Cards are being sold through coolstuffinc.tcgplayerpro.com, and buying happens in its physical stores only.
+  - Verdict: REJECT.
+- Cardsphere (peer offers).
+  - [OBSERVED] The homepage shows example offers at 80% of its index. The /offers page needs a login.
+  - Fees and package minimums: UNKNOWN.
+  - Verdict: REJECT for automation. It is a possible manual outlet once the owner has an account.
+- TCGplayer buylist.
+  - [THIRD-PARTY: TCGplayer help-centre article "TRADE-IN/BUYLIST UPDATE (JULY 17, 2024)", seen through a search summary] The programme was sunset on 2024-07-17.
+  - [OBSERVED] MTGJSON AllPrices no longer carries a TCGplayer buylist. Its only paper buylist provider is cardkingdom; the providers are cardkingdom, cardmarket, manapool, tcgplayer (retail only) and cardhoarder (MTGO).
+  - Verdict: REJECT.
+- Channel Fireball buylist: not checked (budget). We know of no published feed.
+- Do extra outlets raise volume? Mostly no.
+  - [OBSERVED, C2 candidate file] On C2's 120 candidates, Card Kingdom's qty_buying cap has a median of 8 copies per printing, against the 2 copies per printing the plan assumes.
+  - So Card Kingdom's caps do not limit the base plan. Extra outlets would only add new gaps where SCG or ABU pay more than Card Kingdom, and we could not measure those within terms (UNKNOWN).
+- Competition.
+  - [OBSERVED, mtgprice.com/proTraderSignup.jsp] MTGPrice ProTrader costs $7.99/month. Its "Best Deals" tool "lets you instantly find every card on sale by a vendor that is below the buylist price at another store".
+  - [OBSERVED] MTGBAN (mtgban.com) says it compares prices across major retailers with "a wide offer of trading tools" behind a login.
+  - [THIRD-PARTY, search summary] MTGStocks Premium has arbitrage filters, including Card Kingdom buylist tracking.
+  - So the mechanism is already sold to retail subscribers for about $8/month. That C2's gaps still last a median 4 days despite these tools means one of two things. Either few people act on them, or real frictions (shipping, condition, grading) make many of them unprofitable. The red team should weigh this.
+
+B. MTG sealed product: measured. See section 2. Verdict: REJECT.
+
+C. Other card games
+- Pokémon.
+  - Buy side:
+    - [OBSERVED] Card Kingdom has no Pokémon section: /pokemon redirects (302) to the homepage, and its sealed list is 100% "mtg-sealed" (2,227 SKUs).
+    - TCGplayer's buylist is gone (above).
+    - [OBSERVED] Troll and Toad returns a Cloudflare "verify your connection" page (HTTP 403) even for robots.txt.
+    - [OBSERVED] CoolStuffInc is down.
+    - [OBSERVED] GameNerdz runs a buylist for Pokémon, MTG and Flesh and Blood: NM only, cards below NM valued at 50% or refused, 8 copies per card per week, payment 2–4 business days, store credit about 20% more. Its buylist site is a JavaScript app with no published feed (robots allows all).
+  - Sell side:
+    - [OBSERVED, docs.tcgplayer.com via search] TCGplayer is "no longer granting new API access".
+    - [OBSERVED, tcgcsv.com/faq] tcgcsv.com republishes TCGplayer data daily for all games. Its own FAQ says lowPrice is only "the closest approximation TCGplayer offers for the lowest price listing", and condition is not stated. So it is not a buyable near-mint ask.
+  - Verdict: REJECT. There is no machine-readable binding buyer.
+- Yu-Gi-Oh!: same buy-side gap (no Card Kingdom, TCGplayer or CoolStuffInc feed; Troll and Toad blocked). YGOPRODeck (not fetched) aggregates sell prices only. Verdict: REJECT.
+- Lorcana, One Piece and Flesh and Blood.
+  - [OBSERVED] Mana Pool's OpenAPI spec (v0.73.0) knows only the product types mtg_single, mtg_sealed and unique_single, so there are no asks for these games.
+  - SCG and GameNerdz buy Flesh and Blood and/or Lorcana but publish no feed.
+  - Verdict: REJECT.
+- Japanese shops (Yuyu-tei, Hareruya).
+  - [THIRD-PARTY, Apify actor listing] They publish sell and buy-back prices.
+  - Their buy-back serves a domestic Japanese seller. Cross-border shipping and Japanese dealer ID rules apply (details UNKNOWN).
+  - Verdict: REJECT.
+- Cardmarket (EU) asks sold to Card Kingdom.
+  - MTGJSON's Cardmarket figure is a EUR retail figure, not a near-mint lowest ask.
+  - Whether a US resident may buy on Cardmarket, Cardmarket API access, and EU-to-US shipping and duty were not verified (UNKNOWN). These frictions are large for $1–2 margins.
+  - Verdict: REJECT.
+- MTGO bots (Cardhoarder, GoatBots).
+  - [OBSERVED] MTGJSON carries Cardhoarder MTGO retail prices.
+  - Bots arbitrage each other around the clock, and cash-out has friction. Not measured.
+  - Verdict: REJECT.
+
+D. Beyond cards
+- LEGO (BrickLink).
+  - [OBSERVED] bricklink.com/v3/api.page returns a CAPTCHA "Human Verification" page.
+  - [OBSERVED] robots.txt disallows /catalogPG.asp (the price-guide page).
+  - The API needs a BrickLink member account and registered keys (not verified in this session).
+  - No buyer publishes binding prices. Bulk-by-weight buyers exist, but no feed was found.
+  - Verdict: REJECT.
+- Sneakers (StockX, GOAT).
+  - [THIRD-PARTY, conductatlas.com excerpts of the StockX Terms of Use] The terms bar automated access or scraping without written permission and bar commercial use of platform data without consent.
+  - [THIRD-PARTY] The official API needs developer approval aimed at high-volume sellers.
+  - Bids on StockX are binding, but you cannot read them within the terms without approval.
+  - Verdict: REJECT.
+- Used books (non-textbook).
+  - Prior team C covered this (C-02): the BookScouter API is "coming soon", and its Pro "Hot Flip Deals" are broadcast to every subscriber.
+  - No new evidence. Verdict: REJECT.
+- Video games (GameStop, DKOldies and similar trade-in quotes).
+  - No published buy feed was found. PriceCharting's API and CSV are paid and show market prices, not binding buyers (THIRD-PARTY, search summary).
+  - Not measured. Verdict: REJECT.
+- Funko and comics: no buyer was found that publishes binding buy prices. Not measured. Verdict: REJECT.
+
+----------------------------------------------------------------------
+2. MEASURED: CARD KINGDOM SEALED BUYLIST VS MANA POOL SEALED ASKS
+----------------------------------------------------------------------
+Data access:
+- Card Kingdom publishes api.cardkingdom.com/api/sealed_pricelist next to the singles price list (robots: "Disallow:" with nothing listed). [OBSERVED] Created 2026-12-04 21:11; 2,227 MTG sealed SKUs, of which 1,344 have price_buy > 0 and qty_buying > 0.
+- Mana Pool publishes manapool.com/api/v1/prices/sealed, which is public and needs no authentication. [OBSERVED] As of 2026-12-05 05:31 UTC: 2,284 in-stock products. Per its spec, low_price is the lowest listed price and "Sealed products carry no buyer fee".
+
+Join (scripts/sealed_join.py): by normalised product name.
+- 772 matched, of which 496 matched exactly (only exact matches are trusted). Fuzzy matches produced false pairs: foil vs non-foil Secret Lairs, and 2010 vs 2015 Fat Packs.
+- [VERIFIED, our computation on both published feeds] The median ratio of Card Kingdom buy to Mana Pool lowest ask is 0.62.
+- Exact matches where Card Kingdom's buy price is at least the ask: 7. After 7% sales tax, the best is Duel Decks: Sorin vs. Tibalt at +$2.04, then the Oko planeswalker deck at +$0.92. Every other match is negative, for example Saviors of Kamigawa Fat Pack, $325 buy vs $316.98 ask, comes to −$14.17.
+- These figures are before Mana Pool seller shipping and insured shipping to Card Kingdom, which typically cost several dollars per box (ESTIMATED).
+- Result: zero net-positive sealed spreads in today's snapshot.
+- Verdict: REJECT. This is a single snapshot; MTGJSON has no sealed price history for a backtest.
+
+----------------------------------------------------------------------
+3. FINDING FOR THE MTG LEAD: LANGUAGE CORRECTION (hand to coordinator / red team)
+----------------------------------------------------------------------
+- [OBSERVED, Mana Pool OpenAPI spec] The /prices/singles export that C2 used does not state language. Its fields price_cents_nm and price_cents_nm_foil are described only as "Price in Cents for Near Mint". They include the 4.2% singles buyer fee, so C2 did not miss the fee.
+- The public /prices/variants export (594,157 rows) gives language_id, condition_id and finish_id. Its low_price excludes the 4.2% fee.
+- Re-run (scripts/lang_check.py): same cost model as C2, NM only, matching finish. We required English, or Japanese for Card Kingdom's "JPN" printings, and added the 4.2% fee. [VERIFIED, our computation on both published feeds]
+  - Of C2's 120 printings netting ≥ $1, 109 still qualify (median net $1.41). 11 drop out and no new ones appear.
+  - The 11 dropped are among the highest-value rows: 6 Strixhaven Mystical Archive JPN foils, plus Ranger-Captain of Eos retro foil, Misty Rainforest MH2 variant and others. For example, Ephemerate JPN foil has a $20.82 singles NM price, but the cheapest Japanese NM copy costs $52.09. The cheap copies were probably in other languages.
+  - Snapshot value at 2 copies per printing, excluding the raised-foil Nissa ID artefact, falls from $547 (C2 method) to $393 (language-correct), about 28% lower.
+  - Two more special-foil rows (Aggravated Assault Anime Confetti Foil, Bigger on the Inside Surge Foil) remain and may be ID-sharing artefacts like Nissa. They should be checked by hand.
+- Implication: C2's base case ($110–225/month) should be scaled down by about a quarter to $80–170/month (ESTIMATED: assumes the 28% value cut applies proportionally). Any production script should use /prices/variants with language and condition filters, not /prices/singles.
+- Terms note for the MTG lead:
+  - [OBSERVED, OpenAPI] Mana Pool's /buyer/optimizer (authenticated) says: "It is not intended to be used for arbitrage or price comparisons at scale". Higher limits are "granted at our discretion".
+  - Using it to build the owner's own purchase carts is fine, but it must not be used to scan.
+  - The optimizer supports a model "gathered_shipping_only" and a "Gather & Verify" fee field. This is a Mana Pool consolidation service relevant to C2's open per-seller-shipping question. Its price is UNKNOWN; only the field exists in the spec.
+
+----------------------------------------------------------------------
+4. RANKED CONCLUSION
+----------------------------------------------------------------------
+1. No new instance survives.
+   - For automation, Card Kingdom (buy side) plus Mana Pool (ask side) is the only pair we found where both sides are published machine-readable feeds within terms.
+   - Every other buyer is either browser-only (SCG, ABU, GameNerdz), login-gated (Cardsphere), bot-walled (Troll and Toad, BrickLink), offline (CoolStuffInc) or discontinued (TCGplayer buylist).
+2. The MTG lead itself:
+   - Use language-correct asks: about 109 printings and about $393 snapshot value at 2 copies each.
+   - Sealed product adds nothing.
+   - Extra outlets would add little volume, because Card Kingdom's caps don't bind at the planned scale.
+   - Optional manual extension: an $8/month MTGPrice ProTrader subscription (owner's own account) could surface SCG and ABU buylist gaps within terms. Those gaps are broadcast to every subscriber, so the edge is unproven (UNKNOWN). Low priority.
+3. Rejected: 19 of 20 records. The one non-reject (W2-01) is a refinement of C2, not a new idea.
+
+Owner hours: no new stream, so 0 h/week added. The MTG lead's labour estimate (C2: about 4–5 h/month at 150 cards) is unchanged.
+
+Web and fetch budget used: 7 web searches, 4 WebFetch calls and about 30 direct HTTP fetches (robots.txt files, feeds, pages).

@@ -1,0 +1,275 @@
+# RT2 red-team report: procurement data (H-01, H-03, D-01, D-02)
+Red team RT2, 2026-12-05. Read-only throughout. Raw pulls are in ./raw/ (USAC SoQL results; USAspending R603 FY2025/26/27 search results plus FY2026 award details).
+
+Mandate: reject weak opportunities. **All four are rejected.**
+
+| ID | Verdict | Score | Decisive reason |
+|---|---|---|---|
+| H-01 | REJECT | 35 | The only acquisition channel is mass-emailing provider contacts pulled from USAC Open Data, which USAC's own policy names as an unauthorized use. The "intelligence" is already free: USAC trains providers to use it, a free FFL/Connected Nation tool exists, and FFL sells daily 470 alerts. |
+| H-03 | REJECT | 18 | Category 2 spending is one-time equipment, so the expiring-contract logic does not apply. The team's FRN counts are double-counted about 2x. It is contingent on H-01, which fails. |
+| D-01 | REJECT | 36 | The eligible pipeline is about 3–5 open, non-court, non-medical, non-set-aside RFQs a year, below the team's own pass bar of 12. Most of the dollars flow through IDIQ/GSA orders and sole-source purchases from incumbents. Review takes about 1.5–2.5 owner-hours per audio hour, and the work carries security, background-check and CUI duties. |
+| D-02 | REJECT | 38 | About 0.3 qualifying posts a week across about 14 different software pairs. Buyers explicitly ask for accountants, CPAs or ProAdvisors, so this is skilled bookkeeping, and the scriptable part is already sold by MMC Convert for A$99–549. |
+
+---
+
+## H-01: E-rate "expiring contract + price-to-beat" brief
+
+### 1. Re-verification (USAC Open Data, run by RT2 on 2026-12-05)
+| # | Claim | Result | Evidence |
+|---|---|---|---|
+| 1 | 5,265 FRNs, $162.9M pre-discount, 4,199 applicants, 892 incumbents expiring by 2027-06-30 with no extensions | **CONFIRMED** (exact: 5,265 / $162,853,941.87 / 4,199 / 892) | https://opendata.usac.org/resource/qdmp-ygft.json with the team's WHERE clause |
+| 2 | 3,044 of 4,199 applicants have not yet posted a FY2027 Category 1 Form 470 | **CONFIRMED** (1,155 have posted, 3,044 have not; 2,495 distinct BENs have FY2027 C1 470s) | https://opendata.usac.org/resource/jt8s-3q52.json |
+| 3 | Seasonality: Dec 4,077 / Jan 5,864 / Feb 6,145; FY2027 so far Oct 1,328 / Nov 2,512 | **CONFIRMED** (Dec 2026 to date: 445) | same |
+| 4 | About 1,700 small/mid providers, about 1,600 with emails | **CONFIRMED with drift** (1,935 providers; 1,340 hold 1–5 FRNs and 368 hold 6–20; 1,632 of 1,708 match an active SP record with an email) | qdmp-ygft and https://opendata.usac.org/resource/xcy2-bdid.json |
+| 5 | Bid counts 13,177 at one bid / 17,144 at two / 14,351 at three; "65,434 internet FRNs" | **CONTRADICTED.** These figures count both the Original and Current versions of each form. Current-only: 30,483 internet FRNs, of which 6,192 got 1 bid, 8,344 got 2 and 6,897 got 3. | same; grouped by form_version |
+
+**What the team missed (new evidence)**
+- **Most small providers are not challengers.**
+  - About 293 of the 1,632 "small" providers with emails belong to corporate families that share one email domain (tdstelecom.com 28, brightspeed.com 23, ftr.com 23, charter.com 10, lumen.com 8, verizon.com 7, ...).
+  - 710 of 1,708 small/mid provider names match ILEC, co-op or large-carrier patterns. Rural ILECs serve their own exchange and already know the districts in it.
+  - The general contact email is often a compliance or billing inbox (e.g. erateupdates@, eratebillingsupport@, erateanalyst@), not a sales decision-maker. 69 obvious cases matched.
+- **Consultants control the bid process.** 3,314 of the 4,199 applicants with expiring contracts (79%) have an E-rate consultant on file (`crn_data`, VERIFIED). A 2026 Senate Commerce staff report says consultants are associated with about 82% of E-Rate funding by dollar value (THIRD-PARTY, https://www.commerce.senate.gov/wp-content/uploads/2026/10/CST-Report_The-Cost-of-Connection.pdf, seen via search listing only). The pre-470 window in which a provider can "introduce itself" is therefore narrower than the pitch implies.
+- **Only 1,355 of the 5,265 expiring FRNs are held by the small/mid providers themselves.** That is fine for a challenger pitch, but it means the buyers are mostly challengers, and those are the ISPs with the least E-rate tooling.
+
+### 2. What is already free or cheap (the core question)
+**Answer: yes. "Which contracts expire, who holds them, at what price" is already readily available to the target buyers.**
+- **USAC teaches providers to do exactly this.** USAC's 2026 Service Provider webinar slides say:
+  - "Use the E-Rate FCC Form 470 Download Tool to find entities with needs in your service areas and their points of contact".
+  - "...discover potential unidentified service opportunities in areas that may often receive low quantities of bid responses".
+  - "The FRN Status... dataset in USAC's Open Data gives insight into the number of bids received in previous funding years".
+  - OBSERVED; the PDF text was extracted by RT2. https://www.usac.org/wp-content/uploads/e-rate/documents/Webinars/2026/Service-Provider-Webinar-2026.pdf
+- **Connect K-12** (https://connectk12.org, formerly compareandconnectk12.org) is a **free** tool built by EducationSuperHighway and now run by Funds For Learning and Connected Nation.
+  - Its JS bundle shows district-level service provider, total monthly cost, cost per Mbps, "Contract End Date" and a "Contract Expiring" filter. A built-in testimonial reads "track school districts with upcoming internet contract expirations".
+  - The bundle's data year is 2023, so it may be stale (OBSERVED from the site's JS, 2026-12-05). It is still a free version of the same idea from the incumbent.
+  - The EducationSuperHighway page (2019) describes it as "our free school broadband tool" with bi-weekly Form 470 emails per state (https://educationsuperhighway.org/?p=7776).
+- **Funds For Learning E-rate Manager** sells 470 alerts filtered by category, keyword, geography and size, plus "monitor your E-rate related business and that of your competitors" with multi-state, multi-year funding data (OBSERVED, https://www.fundsforlearning.com/service-providers/). The Enterprise tier includes "Daily Form 470 notifications" (THE Journal, 2023-09-28). Price not published (UNKNOWN).
+- **E-Rate Central**: a free weekly newsletter, a state funding tool and a funding history search (OBSERVED, https://www.e-ratecentral.com/). No 470 lists for providers were seen.
+- **State coordinators**: the North Dakota service-provider page offers no lists or alerts (OBSERVED). Other states were not checked.
+- **Kellogg & Sovereign**: not found in the one search run. UNVERIFIABLE.
+
+The residual value is a convenience join (expiring + incumbent $ + 470-posted flag, filtered to a state). The incumbent analytics vendor already publishes that free, and USAC already trains providers to build it themselves.
+
+### 3. Legal, terms and etiquette
+- **USAC privacy policy (OBSERVED, https://www.usac.org/about/privacy-policies/, 2026-12-05):** "Email harvesting, or the process of obtaining a large number of email addresses for use in bulk mailing or for spamming, is not an authorized use for USAC's open data and search tools. This conduct may also violate ... (CAN-SPAM Act)."
+  - H-01's plan (pull about 1,600 provider emails from xcy2-bdid and email 40, then 300) is exactly that pattern.
+  - This contradicts the team's statement that portal terms were "UNKNOWN" and that the email channel is "evidenced". Note that xcy2-bdid itself carries no licence field; only qdmp-ygft is marked Public Domain.
+- **CAN-SPAM (OBSERVED, FTC guide, https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business):**
+  - There is no B2B exemption.
+  - Each email needs accurate headers, an honest subject, an ad disclosure, a postal address and a working opt-out honoured within 10 business days.
+  - Penalties run up to $53,088 per email.
+  - Harvesting addresses is listed as an aggravated violation. Under the statute it applies to harvesting from sites that give notice that addresses are not to be transferred, combined with a non-compliant message. USAC's notice is close to that.
+  - Low-volume, compliant, individually written emails are probably lawful. But they breach USAC's stated authorized use, and that cannot be described as a clean channel.
+- **FCC 26-30** (Report and Order adopted 2026-04-30; Federal Register public-inspection document 2026-10011, OBSERVED):
+  - From FY2028, bids must go through a USAC-managed competitive-bidding portal and applicants must upload contracts there.
+  - The bidding workflow changes from the cycle that starts July 2027. That creates durability risk for a 470-alert product after one season, though 471 pricing data stays public.
+
+### 4. Will small ISPs pay? Can 40–80 emails produce 2 customers?
+- There is no transaction evidence for this product. The Upwork VA post is for compliance help, not intelligence.
+- The realistic buyer pool is smaller than claimed. Of about 1,300–1,400 real small entities, roughly half are ILECs, co-ops or municipal utilities with fixed territories, so only a few hundred challenger ISPs and MSPs a year are plausible buyers.
+- Their inboxes are often compliance or role addresses.
+- Assume cold B2B email to role inboxes converts to a $199 payment-link purchase at about 0.3–1% (ESTIMATED; no primary data). Then the expected number of buyers from 80 emails is about 0.25–0.8, and the chance of at least 2 is about 3–19%.
+- The pass threshold of 2 paid from 80 emails is therefore unlikely even if the product were good. Scaling to 300+ emails is exactly what USAC forbids.
+
+### 5. Unit economics (recalculated)
+- **Revenue:** $199 season pass, minus Stripe 2.9% + $0.30 = $192.93 net. $79/month nets $76.41.
+- **Costs:** domain $12/yr, plus a sending domain and warm-up. Transactional email is free to $15/mo; a cold-email tool would cost more.
+- **Labour:** 15–20 h build, 4–6 h for the first 80 emails, about 1.5–2 h/week in season. Accuracy fixes for name-matching, consortium cases and multi-year contracts are not costed by the team.
+- **Profit:** to clear $250/mo net in season needs 4 monthly subscribers, or about 16 season passes spread over 4 months. Off-season revenue is about $0.
+- **12-month average:** even at 4 subscribers in season, about $100–130/mo.
+
+### 6. Hidden operating burden
+- Weekly SoQL refreshes and schema drift. USAC changes datasets, and the FY2028 portal is coming.
+- Every provider match needs manual QA (name-matching is approximate).
+- Answering "is this right?" questions from bidders who will act on prices.
+- Opt-out management, and deliverability of cold sends from a new domain.
+
+### 7. Score and verdict
+Score: demand 5 + acquisition 6 + profit 3 + hours 10 + capital & risk 7 + time to revenue 3 + durability 1 = **35/100. REJECT.**
+
+Reason: the sole acquisition channel is harvesting provider emails from USAC Open Data, which USAC explicitly says is not an authorized use. The underlying intelligence is free: USAC trains providers to use it, Connect K-12 offers a free contract-expiring view, and FFL sells daily 470 alerts. The best case is seasonal and below $250 a month on a 12-month average.
+
+### 8. Financial model (monthly net $, conservative / base / optimistic)
+- **Monthly net by day:**
+
+  | Day | Conservative | Base | Optimistic |
+  |---|---|---|---|
+  | d30 | 0 | 0 | 150 |
+  | d60 | 0 | 0 | 200 |
+  | d90 | 0 | 40 | 250 |
+  | d180 | 0 | 0 | 80 (off-season) |
+  | d365 | 0 | 0 | 150 (a new season under FY2028 portal rules) |
+
+- **Probabilities (SUBJECTIVE):** $250/mo within 12 months 6%, $500 2%, $1,000 under 1%. Permanent failure 88%.
+- **Cash before first revenue:** about $15–30.
+- **Break-even:** 1 pass covers cash costs. $250/mo net needs about 4 monthly subscribers.
+- **Effective rate:** base case about $0/h. Optimistic: about $1,000 season revenue ÷ about 40 h = about $25/h.
+- **Maximum capital loss:** about $50, plus 25–30 owner hours.
+
+---
+
+## H-03: Category 2 (Wi-Fi/LAN) variant
+- **The team's claim of "34,354 Internal Connections FRNs and 7,397 MIBS" is CONTRADICTED.** Those totals are Original plus Current versions (16,342 + 18,012; 3,528 + 3,869). The current-version FY2026 counts are 16,342 IC (1,637 providers), 3,528 MIBS and 1,514 BMIC (RT2 query, qdmp-ygft).
+- **The product logic does not transfer.** Internal Connections is overwhelmingly one-time equipment purchasing (FY2026 IC one-time costs $1.77B, OBSERVED), so there is no "contract expiring" event and no incumbent monthly "price to beat". The relevant signal is remaining C2 budget per district, which USAC already publishes as a free tool and dataset (C2 Budget Tool, 6brt-5pbv, OBSERVED). FFL and E-Rate Central also publish C2 budget calculators.
+- The integrator market is larger and more crowded (1,637 IC providers). The variant inherits all of H-01's acquisition and terms problems.
+- **Score:** demand 3 + acquisition 4 + profit 2 + hours 3 + capital & risk 4 + time to revenue 1 + durability 1 = **18. REJECT.**
+- **Model:** 0 at every horizon in conservative and base; optimistic $30–100/mo. p250 2%, p500 under 1%, p1000 under 1%, permanent failure 95%.
+
+---
+
+## D-01: Federal transcription (PSC R603) via local ASR plus owner QA
+
+### 1. Re-verification (USAspending API, run by RT2 on 2026-12-05)
+| # | Claim | Result | Evidence |
+|---|---|---|---|
+| 1 | FY2026: 276 awards, $124.0M, median $33k, 116 awards ≤ $25k | **CONFIRMED** (276 / $123,982,195 / median $33,179; RT2 counts 126 awards ≤ $25k) | POST https://api.usaspending.gov/api/v2/search/spending_by_award/ psc_codes=[R603]. Only 111 of these started in FY2026; the rest are actions on older awards. |
+| 1b | FY2025 (not in the team's file) | 399 awards, $101.0M, median $17,850, 222 ≤ $25k | same |
+| 1c | FY2027 to date (10/1–12/5) | 42 awards, $19.6M | same |
+| 2 | "Small awards draw 1–5 offers, so the field is thin" | **CONTRADICTED as an access signal.** Figures from 256 FY2026 award detail records, https://api.usaspending.gov/api/v2/awards/{id}/: | |
+| | — offers | 143 of 200 records with a known offer count show 1 offer | |
+| | — how the awards were made | 100 are orders under multiple-award IDIQs, BPAs or GSA schedules (fair opportunity, closed to non-holders). 85 are NOT COMPETED / NOT COMPETED UNDER SAP / NOT AVAILABLE FOR COMPETITION. Only 32 are standalone competed awards. | |
+| | — where the work was open and ASR-friendly | Forest Service "SRS research work unit – interview audio transcription", $5,800: **20 offers** | |
+| | — the team's "1 offer" examples | Several are sole-source purchases of transcripts from the court reporter who recorded the hearing (e.g. NSWC Dahlgren N0017826Q6833, sole source to T. Jones & Associates for an MSPB hearing transcript) | |
+| 3 | Sole proprietors win | **PARTLY CONTRADICTED.** Jannice L Roy's award is an order under GSA schedule GS03F004BA (Navy, $98,800 base and all options, 2 offers), not an open SAP buy. Angela Y Sharpe won a Coast Guard court-martial transcript (US v. YN2 Richard): 190 audio hours for $38,400, i.e. **about $202 per audio hour**, competed under SAP with 1 offer. That is legal verbatim work. | award detail endpoint |
+| 4 | Eligible RFQ count (the team's own experiment: pass if ≥ 12 a year) | **FAILS.** See the breakdown below. | https://sam.gov/api/prod/sgs/v1/search/ (public search API used by the SAM.gov site), title search for "transcription", 2025-12-01 to 2026-12-05 |
+
+**How claim 4 was tested.** RT2 found 31 notices on SAM.gov with "transcription" in the title from 2025-12-01 to 2026-12-05, of all types. They break down as follows:
+- **Out of scope.** Braille (4), mRNA, and recording devices.
+- **Medical or pathology (VA).** 4 notices.
+- **Court reporting or SDVOSB-only.** VISN16 (several notices), the AOUSC RFI and the IRS court-reporting RFI.
+- **Law enforcement or internal affairs.** USMS A45 and BIA-OJS.
+- **Plausibly open to a new small business:**
+  - CMS "FACA Verbatim Transcription", which includes meeting reports.
+  - NSWC Carderock captioning and transcription, set aside for small business. The NAICS is 512191 captioning, and it runs a base year plus 4 option years.
+  - DCAA transcription (SP4704-27-Q-0021), small-business set-aside. Only 1 is open now, and its response date was 2026-11-27.
+  - BIA RACA transcription.
+
+That is **about 3–5 a year**, against the team's pass bar of 12 or more. Notices under the posting threshold and GSA eBuy-only buys are invisible to the public, which is a further barrier, not a hidden opportunity.
+
+### 2. What is actually transcribed, and the requirements
+Keyword classification of the 276 FY2026 descriptions (RT2):
+
+| Category | Count |
+|---|---|
+| Court, hearing or reporting | 72 |
+| Medical | 24 |
+| Translation | 10 |
+| Investigative or law enforcement | 10 |
+| Captioning | 4 |
+| Meetings | 2 |
+| Generic "transcription services" | 154 |
+
+The generic group is dominated by EOIR immigration-court orders (10 or more EOIR records worth $0.2–3.0M each, to Diaz Data, Free State, Heritage, CRC and others) and VA/SSA hearing work.
+
+**Example requirements (USMS A45, 15M10226QA4700011, Q&A OBSERVED):**
+- About 10 internal-affairs interviews a month, each 45–60 minutes.
+- Turnaround of 7–10 days for 95% of work and 1–3 days for 5%.
+- A flat price regardless of audio difficulty.
+- Occasional Spanish translation.
+- A contractor-provided secure FTP, which may need DOJ security approval.
+- A HACI background investigation for personnel.
+
+**Why this does not fit a home setup:**
+- Investigative, IG and DoD audio is typically CUI. DoD work then brings DFARS 252.204-7012 / NIST SP 800-171, with CMMC phasing in (THIRD-PARTY background knowledge, not re-verified this session). A home Mac running Whisper is not an approved environment without significant compliance work.
+- Accuracy expectations for verbatim legal and IG transcripts are effectively near-100%, with speaker identification and certification.
+
+### 3. Owner hours and economics (ESTIMATED)
+**Review time.**
+- Local Whisper-class ASR on clean conference-room or Teams audio drafts well. Producing a certified verbatim transcript still needs a full listen-through: speaker labels, overlaps, inaudibles, formatting and certification.
+- Realistic review is **1.5–2.5 owner-hours per audio hour**, not the team's 1–1.25 (untested on either side).
+
+**One USMS-size contract.**
+- About 100–120 audio hours a year at an assumed $120–200 per audio hour gives $12k–24k a year, or $1,000–2,000 a month gross.
+- Review costs 150–300 owner-hours a year, which is **3–6 h/week**, at or over the 5 h cap.
+- The effective rate is about $50–80/h before tax and any liability insurance.
+
+**Getting to the first award.**
+- SAM.gov registration is free. Expect 4–8 h of owner effort and 2–6 weeks of processing (THIRD-PARTY general knowledge; UNVERIFIABLE this session).
+- Each quote needs a technical approach, security answers and past performance: about 3–5 h (ESTIMATED).
+- At about 3–5 eligible RFQs a year, a no-past-performance bidder winning maybe 10–20% of them gives an expected **0.3–1 award a year**.
+- The first award would likely come 4–12 months after registration. Payment is net 30 under the Prompt Payment Act, after invoicing through PIEE/WAWF or IPP.
+
+### 4. Score and verdict
+Score: demand 12 + acquisition 4 + profit 5 + hours 5 + capital & risk 6 + time to revenue 1 + durability 3 = **36. REJECT.**
+
+Reason: the real dollars are court, medical, immigration-court and law-enforcement work, sold through IDIQs, GSA schedules or sole source to incumbents. The openly competed, ASR-suitable residue is about 3–5 RFQs a year; it draws up to 20 offers where it is easy work, and comes with background-investigation and CUI duties a home ASR setup cannot meet. Delivery runs 1.5–2.5 h per audio hour.
+
+### 5. Financial model
+- **Monthly net by day (conservative / base / optimistic):**
+
+  | Day | Conservative | Base | Optimistic |
+  |---|---|---|---|
+  | d30 | 0 | 0 | 0 |
+  | d60 | 0 | 0 | 0 |
+  | d90 | 0 | 0 | 0 |
+  | d180 | 0 | 0 | 400 |
+  | d365 | 0 | 0 | 1,000 |
+
+- **Probabilities (SUBJECTIVE):** $250 a month within 12 months 8%, $500 6%, $1,000 3%. Permanent failure 88%.
+- **Cash before first revenue:** about $0–100 (a domain and email; any secure FTP or compliance tooling is extra).
+- **Break-even:** one award of about $3k or more covers cash costs.
+- **Effective rate if won:** about $50–80/h, but hours reach 3–6 h/week.
+- **Maximum capital loss:** about $100, plus 30–60 hours of registration and quotes.
+
+---
+
+## D-02: Accounting-data migrations around software shutdowns
+
+### 1. Re-verification (Upwork connector, read-only search, 2026-12-05)
+| Claim | Result |
+|---|---|
+| About 3 migration posts a week | **CONFIRMED, about 2.5 a week.** Title "migration" in the Accounting & Consulting category returns 16 posts from 2026-10-20 to 2026-12-04, about 6.5 weeks. |
+| Repeatable volume | **CONTRADICTED.** Only **2 of the 16** meet the team's own bar (fixed ≥ $300 and ≤ 15 proposals): Lloyds BFA → FreeAgent at $800 (10 already interviewed) and Wave → ChMeetings at $500 (15–20 proposals). That is about 0.3 a week. The 16 posts span about 14 distinct software pairs. |
+| One-off budgets $250–800 | CONFIRMED but not representative. The rest are hourly at $8–50/h, including QBO → Sage 50 at $8–12/h, Tally → Zoho at $10–15/h, and a QBO → Xero expert at $20–40/h with 20–50 proposals. |
+
+### 2. Is this skilled bookkeeping in disguise?
+**Yes.** The posts ask for:
+- "experienced bookkeeper/accountant" (Lloyds)
+- "church/nonprofit accountant ... Chart of Accounts design" (Wave)
+- "CPA" (S4 Solutions; Tally job)
+- "QuickBooks Enterprise ProAdvisor"
+
+One post (QBO Migration Cleanup) states the automated migration was already done but "transferred balances do not match Desktop". The paid problem is reconciliation judgement, not data movement.
+
+The scriptable part is already productized. **MMC Convert** sells fixed-price conversions (OBSERVED, https://www.mmcconvert.com/):
+
+| Package | Applies to | Basic | Full transactional |
+|---|---|---|---|
+| Exclusive | MYOB, QBO, Reckon, Xero sources | A$99 | A$189 |
+| Standard | other software | A$399 | A$549 |
+
+Extra years cost A$85–150 each. Targets include Xero, QBO, MYOB, FreeAgent, Zoho Books and Odoo, from many sources including QuickBooks Desktop, Sage 50, Kashflow and "any other software". Intuit, Xero and FreeAgent also run native importers.
+
+### 3. Economics (ESTIMATED)
+- **Per job:** a $400 average less Upwork's 10–15% fee and about $30 of Connects per win gives about $310 net.
+- **Hours per job:** 3–6 h including proposals and Upwork chat; reconciliation errors can blow this up.
+- **Volume:** at about 0.3 qualifying posts a week (about 1.3 a month) and a 10–20% new-profile win rate, expect about 0.15–0.25 wins a month, i.e. about **$50–80 a month**.
+- **Prerequisite:** the owner needs bookkeeping competence (UNKNOWN) and professional liability for errors in client books.
+
+### 4. Score and verdict
+Score: demand 10 + acquisition 6 + profit 4 + hours 5 + capital & risk 8 + time to revenue 3 + durability 2 = **38. REJECT.**
+
+Reason: qualifying demand is about 0.3 posts a week across about 14 software pairs, so no single converter gets reuse. The paid part is accountant judgement, and the automatable part is sold for A$99–549 by an established converter.
+
+### 5. Financial model
+- **Monthly net by day (conservative / base / optimistic):**
+
+  | Day | Conservative | Base | Optimistic |
+  |---|---|---|---|
+  | d30 | 0 | 0 | 300 |
+  | d60 | 0 | 0 | 300 |
+  | d90 | 0 | 60 | 350 |
+  | d180 | 0 | 80 | 400 |
+  | d365 | 0 | 80 | 450 |
+
+- **Probabilities (SUBJECTIVE):** $250 a month within 12 months 10%, $500 3%, $1,000 under 1%. Permanent failure 80%.
+- **Cash before first revenue:** about $30–60 in Connects.
+- **Break-even:** 1 job.
+- **Effective rate:** about $50–80 per job-hour if won. Including unsuccessful proposals, about $10–20/h.
+- **Maximum capital loss:** about $60, plus 15 h of setup.
+
+---
+
+## Method notes and limits
+- **Unchecked sources.** Upwork and Freelancer budgets other than those noted were not re-pulled. Kellogg & Sovereign and the price of FFL's provider tier remain UNVERIFIABLE.
+- **Web searches used:** 5 of the shared budget. Everything else was direct fetches or API calls.
+- **Reproduction.** The SoQL WHERE clause for H-01 is as stated in the H findings. The provider counts and the consultant share (crn_data IS NOT NULL) can be reproduced from raw/exp.json and raw/prov.json.

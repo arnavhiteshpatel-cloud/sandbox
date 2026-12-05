@@ -1,0 +1,166 @@
+[
+ {
+  "id": "H-01",
+  "verdict": "REJECT",
+  "score": 35,
+  "reason": "Sole acquisition channel is harvesting provider emails from USAC Open Data, which USAC's privacy policy calls an unauthorized use; the intelligence itself is free (USAC trains providers to use it, free Connect K-12 contract-expiring tool, FFL daily 470 alerts); seasonal and <$250/mo averaged.",
+  "experiment": null,
+  "model": {
+   "d30": [
+    0,
+    0,
+    150
+   ],
+   "d60": [
+    0,
+    0,
+    200
+   ],
+   "d90": [
+    0,
+    40,
+    250
+   ],
+   "d180": [
+    0,
+    0,
+    80
+   ],
+   "d365": [
+    0,
+    0,
+    150
+   ]
+  },
+  "p250": 0.06,
+  "p500": 0.02,
+  "p1000": 0.005,
+  "p_fail": 0.88,
+  "hours_week": 2,
+  "cash_before_revenue": 30,
+  "max_loss": 50
+ },
+ {
+  "id": "H-03",
+  "verdict": "REJECT",
+  "score": 18,
+  "reason": "Category 2 is one-time equipment purchasing so there is no expiring contract or price-to-beat; team's FRN counts double-count Original+Current versions (~2x); C2 budgets are already a free USAC tool; contingent on H-01, which fails.",
+  "experiment": null,
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    30
+   ],
+   "d180": [
+    0,
+    0,
+    60
+   ],
+   "d365": [
+    0,
+    0,
+    100
+   ]
+  },
+  "p250": 0.02,
+  "p500": 0.005,
+  "p1000": 0.002,
+  "p_fail": 0.95,
+  "hours_week": 0.5,
+  "cash_before_revenue": 0,
+  "max_loss": 20
+ },
+ {
+  "id": "D-01",
+  "verdict": "REJECT",
+  "score": 36,
+  "reason": "Only ~3-5 openly competed, non-court/non-medical/non-SDVOSB R603 RFQs per year on SAM.gov (team's own pass bar is 12); most dollars flow via IDIQ/GSA orders or sole source to incumbents; ASR-friendly open jobs draw up to 20 offers; HACI/CUI security duties and 1.5-2.5 owner-h per audio hour.",
+  "experiment": null,
+  "model": {
+   "d30": [
+    0,
+    0,
+    0
+   ],
+   "d60": [
+    0,
+    0,
+    0
+   ],
+   "d90": [
+    0,
+    0,
+    0
+   ],
+   "d180": [
+    0,
+    0,
+    400
+   ],
+   "d365": [
+    0,
+    0,
+    1000
+   ]
+  },
+  "p250": 0.08,
+  "p500": 0.06,
+  "p1000": 0.03,
+  "p_fail": 0.88,
+  "hours_week": 4,
+  "cash_before_revenue": 100,
+  "max_loss": 100
+ },
+ {
+  "id": "D-02",
+  "verdict": "REJECT",
+  "score": 38,
+  "reason": "Only ~0.3 qualifying posts/week (2 of 16 migration posts in 6.5 weeks meet >=$300 fixed and <=15 proposals) across ~14 software pairs; buyers explicitly hire accountants/CPAs/ProAdvisors for reconciliation judgement; scripted conversion already sold by MMC Convert at A$99-549.",
+  "experiment": null,
+  "model": {
+   "d30": [
+    0,
+    0,
+    300
+   ],
+   "d60": [
+    0,
+    0,
+    300
+   ],
+   "d90": [
+    0,
+    60,
+    350
+   ],
+   "d180": [
+    0,
+    80,
+    400
+   ],
+   "d365": [
+    0,
+    80,
+    450
+   ]
+  },
+  "p250": 0.1,
+  "p500": 0.03,
+  "p1000": 0.005,
+  "p_fail": 0.8,
+  "hours_week": 2,
+  "cash_before_revenue": 60,
+  "max_loss": 60
+ }
+]

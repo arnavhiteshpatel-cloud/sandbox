@@ -1,5 +1,10 @@
 # C2: Deep dive on the Card Kingdom buylist spread (coordinator, 2026-12-05)
 
+> **Correction (2026-12-05, after W2).** The `/prices/singles` export used below does not say which language its NM price is for. Re-joined on language-correct NM asks from `/prices/variants`, plus Mana Pool's 4.2% buyer fee:
+> - W2's method: 109 of the 120 printings still net ≥ $1. The 2-copy snapshot value falls from about $547 to $393, roughly 28% lower.
+> - The production scanner, with stricter ambiguity and margin rules: 73 qualifying printings, median net $1.39, $147 basket with expected net $116.84.
+> - Scale the base case below down by about a quarter. See `research/W2_binding_buyer_spreads/findings.txt` and `software/buylist_scanner/`.
+
 Follow-up to Team C's lead C-03 (`../C_marketplace_inefficiencies/findings.txt`, section 3). Its two decisive unknowns were:
 - whether the gaps persist;
 - whether the retail price used is a buyable near-mint price.

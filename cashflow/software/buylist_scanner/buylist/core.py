@@ -20,7 +20,7 @@ AMBIGUOUS_NAME_RX = re.compile(r"raised|galaxy|surge|textured|serial|confetti|ha
 class Costs:
     sales_tax_rate: float = 0.07          # tax charged on marketplace purchases
     buy_ship_per_card: float = 0.30       # inbound shipping share per card (depends on seller consolidation)
-    buy_fee_rate: float = 0.0             # marketplace buyer fee, if any
+    buy_fee_rate: float = 0.042           # Mana Pool singles buyer fee (its low_price excludes it)
     sell_ship_per_card: float = 0.20      # postage + packaging share per card to Card Kingdom
     downgrade_share: float = 0.20         # share of cards CK grades below NM
     downgrade_factor: float = 0.85        # payout multiplier for a downgraded card (EX)
@@ -49,19 +49,20 @@ class Rules:
 
 @dataclass
 class Opportunity:
-    key: str                # stable id: scryfall_id|finish
+    key: str                # stable id: scryfall_id|finish|language
     name: str
     edition: str
     variation: str
     finish: str             # normal | foil | etched
     ck_buy: float
     ck_qty: int
-    ask_nm: float
+    ask_nm: float           # lowest NM ask in the same language and finish, before buyer fee
     ask_qty: int
     net: float
     margin: float
     ck_url: str
     mp_url: str
+    language: str = "EN"
 
     def as_dict(self):
         return asdict(self)
@@ -80,10 +81,29 @@ def finish_of(ck_row: dict) -> str:
     return "foil" if str(ck_row.get("is_foil")).lower() == "true" else "normal"
 
 
-def nm_ask(mp_row: dict, finish: str):
-    field = {"normal": "price_cents_nm", "foil": "price_cents_nm_foil", "etched": "price_cents_nm_etched"}[finish]
-    v = mp_row.get(field)
-    return None if v in (None, 0) else v / 100.0
+FINISH_CODE = {"normal": "NF", "foil": "FO", "etched": "EF"}
+# Card Kingdom marks non-English printings in the edition or variation text. Anything unmarked is English.
+CK_LANG = [(re.compile(r"\bJPN\b|japanese", re.I), "JA"), (re.compile(r"phyrexian", re.I), "PH"),
+           (re.compile(r"italian", re.I), "IT"), (re.compile(r"german", re.I), "DE"), (re.compile(r"french", re.I), "FR"),
+           (re.compile(r"portuguese", re.I), "PT"), (re.compile(r"spanish", re.I), "ES"), (re.compile(r"korean", re.I), "KO"),
+           (re.compile(r"russian", re.I), "RU"), (re.compile(r"chinese", re.I), None)]   # Chinese: simplified or traditional? skip
+VARIANT_FIELDS = ("product_id", "name", "scryfall_id", "scryfall_ids", "language_id", "finish_id", "low_price",
+                  "available_quantity", "url", "promo_types", "is_oversized")
+
+
+def ck_language(ck_row: dict):
+    """Mana Pool language code for a Card Kingdom row, or None if it cannot be told reliably."""
+    text = f"{ck_row.get('edition', '')} {ck_row.get('variation', '')}"
+    for rx, code in CK_LANG:
+        if rx.search(text):
+            return code
+    return "EN"
+
+
+def nm_ask(variant: dict):
+    """Lowest near-mint price in dollars, before Mana Pool's buyer fee (low_price excludes it)."""
+    v = variant.get("low_price")
+    return None if not v else v / 100.0
 
 
 def ambiguous(ck_row: dict, mp_row: dict, finish: str) -> bool:
@@ -101,20 +121,46 @@ def ambiguous(ck_row: dict, mp_row: dict, finish: str) -> bool:
     return False
 
 
-def index_mana_pool(rows):
-    idx = {}
-    for m in rows:
-        ids = m.get("scryfall_ids") or ([m["scryfall_id"]] if m.get("scryfall_id") else [])
+class VariantIndex:
+    """Near-mint Mana Pool singles keyed by (scryfall_id, finish code, language code).
+
+    Built one row at a time so the 300 MB export never has to be held as Python objects. Rows for other conditions
+    are counted and their Scryfall ids remembered (so 'matched' means Mana Pool lists the printing at all), then
+    dropped. A key claimed by two different Mana Pool rows is marked None and skipped."""
+
+    def __init__(self):
+        self.idx, self.sids, self.rows, self.sample, self.nm_rows = {}, set(), 0, [], 0
+
+    def add(self, r: dict):
+        self.rows += 1
+        if len(self.sample) < 200:
+            self.sample.append(r)
+        if r.get("product_type", "mtg_single") != "mtg_single":
+            return
+        ids = r.get("scryfall_ids") or ([r["scryfall_id"]] if r.get("scryfall_id") else [])
+        self.sids.update(ids)
+        if r.get("condition_id") != "NM" or not r.get("low_price"):
+            return
+        self.nm_rows += 1
+        slim = {k: r.get(k) for k in VARIANT_FIELDS}
         for sid in ids:
-            # a Scryfall id that maps to two different Mana Pool cards is ambiguous: mark and skip
-            idx[sid] = None if sid in idx and idx[sid] is not m else m
-    return idx
+            key = (sid, r.get("finish_id"), r.get("language_id"))
+            # Mana Pool has one row per product+language+condition+finish, so a second row for the same key is a
+            # different card sharing that Scryfall id (tokens, double-faced combos): ambiguous, never compare.
+            self.idx[key] = slim if key not in self.idx else None
+
+    @classmethod
+    def build(cls, rows):
+        v = cls()
+        for r in rows:
+            v.add(r)
+        return v
 
 
-def find_opportunities(ck_rows, mp_rows, costs: Costs = Costs(), rules: Rules = Rules()):
-    """Return (opportunities sorted by net desc, stats dict)."""
-    idx = index_mana_pool(mp_rows)
-    stats = {"ck_rows": len(ck_rows), "mp_rows": len(mp_rows), "ck_buying": 0, "matched": 0, "ambiguous": 0,
+def find_opportunities(ck_rows, mp, costs: Costs = Costs(), rules: Rules = Rules()):
+    """mp: a VariantIndex, or an iterable of Mana Pool /prices/variants rows. Returns (opportunities, stats)."""
+    vx = mp if isinstance(mp, VariantIndex) else VariantIndex.build(mp)
+    stats = {"ck_rows": len(ck_rows), "mp_rows": vx.rows, "ck_buying": 0, "matched": 0, "ambiguous": 0,
              "no_nm_ask": 0, "qualifying": 0}
     out = []
     for c in ck_rows:
@@ -123,31 +169,37 @@ def find_opportunities(ck_rows, mp_rows, costs: Costs = Costs(), rules: Rules = 
         if qty < rules.min_ck_qty or not (rules.min_ck_buy <= buy < rules.max_ck_buy):
             continue
         stats["ck_buying"] += 1
-        m = idx.get(c.get("scryfall_id"))
-        if m is None:
+        sid = c.get("scryfall_id")
+        if sid not in vx.sids:
             continue
         stats["matched"] += 1
-        fin = finish_of(c)
+        fin, lang = finish_of(c), ck_language(c)
+        key = (sid, FINISH_CODE[fin], lang)
+        m = vx.idx.get(key, False) if lang else None
+        if m is None:
+            stats["ambiguous"] += 1
+            continue
+        if m is False:
+            stats["no_nm_ask"] += 1
+            continue
         if ambiguous(c, m, fin):
             stats["ambiguous"] += 1
             continue
-        ask = nm_ask(m, fin)
-        if ask is None:
-            stats["no_nm_ask"] += 1
-            continue
+        ask = nm_ask(m)
         ask_qty = int(m.get("available_quantity") or 0)
-        if ask_qty < rules.min_ask_qty:
+        if ask is None or ask_qty < rules.min_ask_qty:
+            stats["no_nm_ask"] += 1
             continue
         net = costs.net(buy, ask)
         landed = costs.landed_cost(ask)
         margin = net / landed if landed > 0 else 0.0
         if net < rules.min_net or margin < rules.min_margin:
             continue
-        out.append(Opportunity(key=f"{c.get('scryfall_id')}|{fin}", name=c.get("name", ""), edition=c.get("edition", ""),
+        out.append(Opportunity(key=f"{sid}|{fin}|{lang}", name=c.get("name", ""), edition=c.get("edition", ""),
                                variation=c.get("variation", ""), finish=fin, ck_buy=round(buy, 2), ck_qty=qty,
                                ask_nm=round(ask, 2), ask_qty=ask_qty, net=round(net, 2), margin=round(margin, 3),
                                ck_url="https://www.cardkingdom.com/" + str(c.get("url", "")).lstrip("/"),
-                               mp_url=str(m.get("url") or "")))
+                               mp_url=str(m.get("url") or ""), language=lang))
     out.sort(key=lambda o: (-o.net, o.key))
     stats["qualifying"] = len(out)
     return out, stats

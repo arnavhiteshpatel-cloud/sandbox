@@ -13,7 +13,7 @@ echo "Using $PY ($("$PY" --version))"
 [ -f config.json ] || cp config.example.json config.json
 mkdir -p data
 if "$PY" -c 'import pytest' 2>/dev/null; then "$PY" -m pytest -q tests; else echo "(pytest not installed; skipping tests)"; fi
-echo "First scan (downloads about 140 MB, takes a minute or two)..."
+echo "First scan (downloads about 380 MB, takes a minute or two)..."
 "$PY" -m buylist scan
 PLIST="$HOME/Library/LaunchAgents/com.buylist.scanner.plist"
 mkdir -p "$HOME/Library/LaunchAgents"
