@@ -110,6 +110,40 @@ STUDY_EDITIONS = {"bhagavad-gita.en.swarupananda", "bhagavad-gita.en.mahadeva-sa
                   "rigveda-shakala.en.griffith"}
 
 
+# Passage-level gating (docs/ingest/QUALITY_GATE.md). An OCR edition whose meta notes carry "retrieval=passage-gated"
+# is in conversation scope passage by passage: only passages whose extra.quality.gate.pass is true go into retrieval
+# chunks, and a chunk never spans a rejected passage. Every passage stays readable and searchable in the library.
+# The note is written by ananta/ingest/quality_gate.py only for editions whose admitted passages were hand-checked
+# at >= 97 % precision; re-running an edition's ingester drops the note and the gate, so the edition falls back to
+# study scope until the gate is applied again (safe by default).
+PASSAGE_GATED_NOTE = "retrieval=passage-gated"
+
+
+def passage_gated(meta: dict) -> bool:
+    return PASSAGE_GATED_NOTE in (meta.get("notes") or "")
+
+
+def passage_admitted(passage: dict) -> bool:
+    """False only for a passage the quality gate rejected (extra.quality.gate.pass is false); `extra` may be the
+    parsed dict or the JSON text stored in library.db."""
+    extra = passage.get("extra")
+    if isinstance(extra, str):
+        try:
+            extra = json.loads(extra)
+        except json.JSONDecodeError:
+            extra = None
+    q = (extra or {}).get("quality") if isinstance(extra, dict) else None
+    gate = q.get("gate") if isinstance(q, dict) else None
+    return not (isinstance(gate, dict) and gate.get("pass") is False)
+
+
+def passage_in_conversation(edition: dict | None, passage: dict) -> bool:
+    """Whether a library passage may be quoted in guidance: its edition is in conversation scope and, for a
+    passage-gated edition, the passage itself passed the quality gate. For consumers that pick passages by ref
+    rather than through chunks (see QUALITY_GATE.md, 'For the retrieval team')."""
+    return (edition or {}).get("retrieval") == "conversation" and passage_admitted(passage)
+
+
 def _retrieval_scope(meta: dict, work: dict | None = None) -> str:
     """'conversation' editions feed guidance retrieval; 'study' editions are library/search only."""
     notes = meta.get("notes") or ""
@@ -212,7 +246,18 @@ def build(out: Path | None = None, verbose: bool = True) -> Path:
                     key += " " + " ".join(fold_nospace(x) for x in lem.split())
                 db.execute("INSERT INTO fts_indic(rowid, key) VALUES(?,?)", (rid, key))
         if meta.get("lang") in CHUNK_LANGS and meta.get("kind") not in ("word-meanings",):
-            for grp in _chunks_for(rows):
+            runs = [rows]
+            if passage_gated(meta):      # chunks only from runs of consecutive passages that passed the gate
+                runs, run = [], []
+                for r in rows:
+                    if passage_admitted(r):
+                        run.append(r)
+                    elif run:
+                        runs.append(run)
+                        run = []
+                if run:
+                    runs.append(run)
+            for grp in (g for run in runs for g in _chunks_for(run)):
                 text = "\n".join(g["text"] for g in grp)
                 db.execute("INSERT INTO chunks(edition_id,work_id,first_seq,last_seq,pids,text,words,lang)"
                            " VALUES(?,?,?,?,?,?,?,?)",

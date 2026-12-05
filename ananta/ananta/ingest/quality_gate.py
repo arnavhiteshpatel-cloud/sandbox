@@ -438,11 +438,12 @@ def decision(edition_id: str) -> tuple[bool, str]:
         return False, "no hand-checked validation sample"
     if edition_id in STUDY_FOR_CONTENT:
         return False, STUDY_FOR_CONTENT[edition_id]
-    if v.get("gate") != GATE_VERSION:
-        return False, f"validated only for gate {v.get('gate')}, precision {v.get('precision')}"
     p = v.get("precision")
     if p is None or p < TARGET_PRECISION:
-        return False, f"precision of admitted passages {p} below target {TARGET_PRECISION}"
+        return False, (f"hand-checked precision of admitted passages {p} (gate {v.get('gate')}, "
+                       f"n={v.get('n_admitted_checked')}) below target {TARGET_PRECISION}")
+    if v.get("gate") != GATE_VERSION:
+        return False, f"validated only for gate {v.get('gate')}"
     return True, f"precision {p} (n={v.get('n_admitted_checked')}) >= {TARGET_PRECISION}"
 
 
@@ -485,7 +486,7 @@ def apply(edition_ids: list[str], corpus_dirs: list[Path], vocab: RefVocab, writ
                                      "validation": VALIDATION.get(unit_of(eid) or "")}
             meta["stats"] = stats
             tmp = d / f"{eid}.jsonl.gz.tmp"
-            with gzip.open(tmp, "wb", mtime=0) as fh:
+            with gzip.GzipFile(tmp, "wb", mtime=0) as fh:
                 fh.write(payload)
             tmp.replace(d / f"{eid}.jsonl.gz")
             meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
