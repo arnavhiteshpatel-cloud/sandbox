@@ -1,0 +1,53 @@
+{
+ "retrieved": "2026-12-05",
+ "api": "https://api.usaspending.gov/api/v2/ (no key)",
+ "period": "FY2026 (2025-10-01..2026-09-30)",
+ "notes": "award_amounts filter applies to award-level amount; DLA counts include delivery orders under prime-vendor contracts",
+ "results": [
+  {
+   "query": "contracts, recipient in IL/WI/IN/IA/MO/KY, NAICS 42 (wholesale), award <= $250k",
+   "endpoint": "search/spending_by_award_count",
+   "contracts": 305688,
+   "top_recipients_file": "usaspending_top_recipients_midwest_naics42_lt250k.json",
+   "top_awarding_subagency": "Defense Logistics Agency $685,092,094"
+  },
+  {
+   "query": "DLA awards, recipient in 6 Midwest states, award <= $25k",
+   "endpoint": "search/spending_by_award_count",
+   "contracts": 491518,
+   "top_recipients_file": "usaspending_dla_lt25k_midwest_recipients.json"
+  },
+  {
+   "query": "DLA awards nationwide, award $0-$15k",
+   "contracts": 2970608,
+   "obligated_usd": 3987987110
+  },
+  {
+   "query": "DLA awards nationwide, award $15k-$350k",
+   "contracts": 272859,
+   "obligated_usd": 13968615724
+  },
+  {
+   "query": "GovParts LLC (IN) DLA awards FY2026",
+   "contracts": 1451
+  },
+  {
+   "query": "Hoosier Industrial Supply (IN) DLA awards FY2026",
+   "contracts": 1051
+  },
+  {
+   "query": "GLA Global Company (IL) DLA awards FY2026",
+   "contracts": 540
+  },
+  {
+   "query": "GovParts LLC DLA obligations FY2026 (spending_by_category/recipient)",
+   "obligated_usd": 19084333,
+   "implied_avg_per_action_usd": 13153
+  },
+  {
+   "query": "Hoosier Industrial Supply DLA obligations FY2026",
+   "obligated_usd": 17998190,
+   "implied_avg_per_action_usd": 17125
+  }
+ ]
+}

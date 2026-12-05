@@ -1,0 +1,168 @@
+import json
+from datetime import date
+
+from conftest import load, src
+from signalengine import reports
+from signalengine.adapters import fmcsa, socrata, usaspending
+from signalengine.normalize import norm_name, zip5
+from signalengine.resolve import resolve
+from signalengine.scoring import score_all, tier_of
+
+
+def paged(rows):
+    """Fake Socrata fetch: serves rows once, then empty."""
+    calls = {"n": 0}
+
+    def f(url, params=None, body=None, min_interval=0):
+        calls["n"] += 1
+        return rows if calls["n"] == 1 else []
+    return f
+
+
+# ---- normalisation / resolution -------------------------------------------------
+def test_norm_name():
+    assert norm_name("The O'Hare Plaza, L.L.C.") == "OHARE PLAZA"
+    assert norm_name("Kalish Electric Co.") == "KALISH ELECTRIC"
+    assert norm_name("ACME Services") == "ACME"
+    assert norm_name("Services") == "SERVICES"          # never strips to nothing
+    assert norm_name("Joe's Tacos DBA Taco King") == "JOES TACOS"
+    assert zip5("60601-1234") == "60601" and zip5(None) == ""
+
+
+def test_resolve_merges(con):
+    a = resolve(con, "Kalish Electric Co.", state="IL", zip_code="60601")
+    b = resolve(con, "KALISH ELECTRIC COMPANY", state="IL", zip_code="60622")
+    c = resolve(con, "Kalish Electric", state="WI")
+    assert a == b and a != c
+    d = resolve(con, "Some Trucking LLC", state="IN", ids={"usdot": "123"})
+    e = resolve(con, "Some Trucking Incorporated (renamed)", state="IN", ids={"usdot": "123"})
+    assert d == e
+    f = resolve(con, "Midwest Concrete Pumping", state="IL", zip_code="60007")
+    g = resolve(con, "Midwest Concrete Pumpng", state="IL", zip_code="60007")   # typo, same zip -> fuzzy
+    assert f == g
+
+
+# ---- adapters ------------------------------------------------------------------
+def test_socrata_permits(con, sources):
+    rows = load("chi_permits.json")
+    st = socrata.run(con, src(sources, "chi_permits"), date(2026, 11, 1), date(2026, 12, 4), fetch=paged(rows))
+    assert st["fetched"] == len(rows) and st["new_records"] == len(rows)
+    # idempotent: second run adds nothing
+    st2 = socrata.run(con, src(sources, "chi_permits"), date(2026, 11, 1), date(2026, 12, 4), fetch=paged(rows))
+    assert st2["new_records"] == 0 and st2["signals"] == 0
+    names = [r[0] for r in con.execute("SELECT display_name FROM entities")]
+    from signalengine.adapters.common import looks_like_person
+    assert names and not [n for n in names if looks_like_person(n, strict=True)], names
+    for s in con.execute("SELECT * FROM signals"):
+        assert s["source_url"].startswith("https://data.cityofchicago.org/")
+        assert json.loads(s["details_json"])["role"]
+
+
+def test_socrata_licenses(con, sources):
+    rows = load("chi_licenses.json")
+    st = socrata.run(con, src(sources, "chi_business_licenses"), date(2026, 11, 1), date(2026, 12, 4), fetch=paged(rows))
+    assert st["signals"] == len(rows)
+    cats = {r[0] for r in con.execute("SELECT category FROM signals")}
+    assert cats <= {"food_service", "auto_service", "medical", "industrial", "fitness", "general"}
+
+
+def test_usaspending(con, sources):
+    resp = load("usaspending_ky.json")
+    cfg = dict(src(sources, "usaspending_awards"), states=["KY"])
+    st = usaspending.run(con, cfg, date(2026, 11, 15), date(2026, 12, 3), fetch=lambda *a, **k: resp)
+    assert st["signals"] == len(resp["results"]) > 0
+    s = con.execute("SELECT * FROM signals LIMIT 1").fetchone()
+    assert s["amount"] > 0 and s["source_url"].startswith("https://www.usaspending.gov/award/")
+    assert json.loads(s["details_json"])["naics"]
+
+
+def test_fmcsa_new_and_growth(con, sources):
+    cfg = src(sources, "fmcsa_census")
+    rows = load("fmcsa_new_wi.json")
+
+    def fetch(url, params=None, **k):
+        if params.get("$offset", 0):
+            return []
+        return rows if "add_date" in params["$where"] else []
+    st = fmcsa.run(con, cfg, date(2026, 11, 25), date(2026, 12, 3), fetch=fetch)
+    assert st["signals"] == len(rows)
+    # simulate a later MCS-150 filing by the first carrier with 3 more power units
+    r0 = dict(rows[0], mcs150_date="20270115", power_units=str(int(rows[0].get("power_units") or 0) + 3))
+
+    def fetch2(url, params=None, **k):
+        if params.get("$offset", 0):
+            return []
+        return [r0] if "mcs150_date" in params["$where"] else []
+    st2 = fmcsa.run(con, cfg, date(2027, 1, 10), date(2027, 1, 20), fetch=fetch2)
+    assert st2["fleet_growth"] == 1
+    g = con.execute("SELECT * FROM signals WHERE signal_type='fleet_growth'").fetchone()
+    assert g["amount"] == 3
+    # same filing seen again -> no duplicate signal
+    st3 = fmcsa.run(con, cfg, date(2027, 1, 10), date(2027, 1, 20), fetch=fetch2)
+    assert st3["fleet_growth"] == 0
+
+
+def test_fmcsa_no_growth_without_baseline(con, sources):
+    cfg = src(sources, "fmcsa_census")
+    r = dict(load("fmcsa_new_wi.json")[0], mcs150_date="20270115", power_units="9")
+    st = fmcsa.run(con, cfg, date(2027, 1, 10), date(2027, 1, 20),
+                   fetch=lambda url, params=None, **k: [r] if "mcs150" in params["$where"] and not params["$offset"] else [])
+    assert st["fleet_growth"] == 0                       # no false growth on first sight
+
+
+# ---- scoring / reports ---------------------------------------------------------
+def _seed(con, sources):
+    socrata.run(con, src(sources, "chi_permits"), date(2026, 11, 1), date(2026, 12, 4), fetch=paged(load("chi_permits.json")))
+    socrata.run(con, src(sources, "chi_business_licenses"), date(2026, 11, 1), date(2026, 12, 4), fetch=paged(load("chi_licenses.json")))
+    resp = load("usaspending_ky.json")
+    usaspending.run(con, dict(src(sources, "usaspending_awards"), states=["KY"]), date(2026, 11, 1), date(2026, 12, 4),
+                    fetch=lambda *a, **k: resp)
+
+
+def test_scores_are_explained(con, sources, scoring):
+    _seed(con, sources)
+    out = score_all(con, scoring)
+    assert out["equipment_finance"] > 0
+    for row in con.execute("SELECT * FROM scores"):
+        exp = json.loads(row["explanation_json"])
+        assert 0 < row["score"] <= 100 and row["tier"] == tier_of(row["score"])
+        total = sum(p["points"] for p in exp["parts"])
+        assert abs(max(0, min(100, total)) - row["score"]) < 0.6     # score == sum of explained parts
+        assert all(p.get("url") for p in exp["parts"] if p["type"] not in ("bonus", "penalty"))
+
+
+def test_ignored_rules_score_zero(con, sources, scoring):
+    eid = resolve(con, "Plain Office Co", state="IL")
+    con.execute("INSERT INTO signals(entity_id, source_id, signal_type, signal_date, category, title, details_json, created_at)"
+                " VALUES (?,?,?,?,?,?,?,?)", (eid, "x", "building_permit", date.today().isoformat(), "office", "t",
+                                              json.dumps({"role": "contractor-general"}), "now"))
+    score_all(con, scoring, ["equipment_finance"])
+    assert con.execute("SELECT COUNT(*) FROM scores WHERE entity_id=?", (eid,)).fetchone()[0] == 0
+
+
+def test_reports(con, sources, scoring, tmp_path):
+    _seed(con, sources)
+    score_all(con, scoring)
+    rows = reports.query_leads(con, need="equipment_finance")
+    assert rows and rows == sorted(rows, key=lambda r: -r["score"])
+    p = reports.export(rows, str(tmp_path / "x.csv"))
+    head = open(p).readline().strip().split(",")
+    assert head == reports.EXPORT_COLS
+    rows[0]["display_name"] = "</script><script>alert(1)</script>"
+    html = open(reports.dashboard(rows, "equipment_finance", str(tmp_path / "d.html"), "now")).read()
+    assert "</script><script>alert(1)" not in html
+    md = reports.digest_markdown(rows, "equipment_finance", 7)
+    assert "Evidence:" in md
+    # outcome tracking hides closed leads
+    con.execute("INSERT INTO lead_status VALUES (?,?,?,?,?)", (rows[1]["entity_id"], "equipment_finance", "ignore", "", "now"))
+    assert rows[1]["entity_id"] not in [r["entity_id"] for r in reports.query_leads(con, need="equipment_finance")]
+
+
+def test_blank_names_skipped(con, sources):
+    cfg = dict(src(sources, "chi_business_licenses"))
+    rows = [{"id": "x1", "date_issued": "2026-11-20T00:00:00", "legal_name": "   ", "license_description": "Retail Food"},
+            {"id": "x2", "date_issued": "2026-11-20T00:00:00", "legal_name": "N/A"},
+            {"id": "x3", "date_issued": "2026-11-20T00:00:00", "legal_name": "Real Diner LLC", "state": "IL"}]
+    st = socrata.run(con, cfg, date(2026, 11, 1), date(2026, 12, 4), fetch=paged(rows))
+    assert st["signals"] == 1
+    assert [r[0] for r in con.execute("SELECT display_name FROM entities")] == ["Real Diner LLC"]

@@ -32,6 +32,8 @@ def resolve(con, name: str, state: str = "", city: str = "", zip_code: str = "",
             ids: dict | None = None, email: str = "", phone: str = "", website: str = "") -> int:
     ids = {k: str(v) for k, v in (ids or {}).items() if v}
     nn = norm_name(name)
+    if not nn and not ids:
+        raise ValueError("refusing to create an entity with no name and no identifier")
     state = clean(state).upper()[:2]
     z = zip5(zip_code)
     eid = _find_by_ids(con, ids) if ids else None

@@ -177,6 +177,79 @@
       ],
       "url_template": "https://data.cityofchicago.org/resource/r5kz-chrr.json?id={id}",
       "license": "City of Chicago Data Portal Terms of Use (see chi_permits)."
+    },
+    {
+      "id": "louisville_permits",
+      "kind": "arcgis",
+      "enabled": true,
+      "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/active_construction_permits/FeatureServer/0",
+      "state": "KY",
+      "city": "LOUISVILLE",
+      "date_field": "ISSUE_DATE",
+      "id_field": "PERMIT_NUMBER",
+      "signal_type": "building_permit",
+      "where": "PROJECT_COSTS >= 50000 AND PERMIT_TYPE NOT LIKE '%Residential%'",
+      "amount_field": "PROJECT_COSTS",
+      "title_fields": [
+        "PERMIT_TYPE",
+        "CATEGORY_NAME",
+        "WORK_TYPE",
+        "ADDRESS"
+      ],
+      "detail_fields": [
+        "PERMIT_NUMBER",
+        "PERMIT_TYPE",
+        "PERMIT_STATUS",
+        "ADDRESS",
+        "ZIPCODE",
+        "SQFT",
+        "PROJECT_COSTS",
+        "ZONING"
+      ],
+      "entities": [
+        {
+          "name_field": "CONTRACTOR",
+          "role": "contractor",
+          "zip_field": "ZIPCODE",
+          "strict_person_filter": true
+        }
+      ],
+      "category_rules": [
+        {
+          "regex": "RESTAURANT|KITCHEN|COOKING|\\bHOOD\\b|BAKERY|CAFE|COFFEE|BREWERY|TAVERN|FOOD SERVICE|PIZZ",
+          "category": "food_service"
+        },
+        {
+          "regex": "MEDICAL|DENTAL|CLINIC|PHYSICIAN|VETERINAR|IMAGING|DIALYSIS|SURGERY|SURGICAL|OPTOMETR|URGENT CARE|LABORATORY",
+          "category": "medical"
+        },
+        {
+          "regex": "SINGLE FAMILY|DWELLING UNIT|RESIDENTIAL|APARTMENT|CONDO|TOWNHOUSE|COACH HOUSE",
+          "category": "residential"
+        },
+        {
+          "regex": "WAREHOUSE|MANUFACTUR|INDUSTRIAL|FACTORY|DISTRIBUTION|COLD STORAGE|LOADING DOCK|DATA CENTER",
+          "category": "industrial"
+        },
+        {
+          "regex": "AUTO REPAIR|CAR WASH|AUTO BODY|TIRE SHOP|COLLISION|AUTOMOTIVE",
+          "category": "auto_service"
+        },
+        {
+          "regex": "FITNESS|\\bGYM\\b|HEALTH CLUB|YOGA|PILATES",
+          "category": "fitness"
+        },
+        {
+          "regex": "RETAIL|STORE|SALON|SPA\\b",
+          "category": "retail_services"
+        },
+        {
+          "regex": "OFFICE",
+          "category": "office"
+        }
+      ],
+      "source_page": "https://data.louisvilleky.gov/ (Active Construction Permits)",
+      "license": "Louisville Metro Open Data; license text not retrieved (verify before redistribution)."
     }
   ]
 }

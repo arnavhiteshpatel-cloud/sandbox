@@ -20,7 +20,8 @@ NAICS_SECTOR = {"11": "agriculture", "21": "mining", "22": "utilities", "23": "c
                 "56": "facilities_services", "62": "healthcare", "72": "food_service", "81": "repair_maintenance"}
 
 
-def run(con, cfg, since, until, fetch=request_json):
+def run(con, cfg, since, until, fetch=None):
+    fetch = fetch or request_json
     stats = {"fetched": 0, "new_records": 0, "signals": 0}
     for state in cfg["states"]:
         filters = {

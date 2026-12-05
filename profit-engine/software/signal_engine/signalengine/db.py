@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS snapshots (
 CREATE TABLE IF NOT EXISTS scores (
   entity_id INTEGER NOT NULL, need TEXT NOT NULL, score REAL NOT NULL, tier TEXT NOT NULL,
   explanation_json TEXT NOT NULL, computed_at TEXT NOT NULL, PRIMARY KEY(entity_id, need));
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS lead_status (
   entity_id INTEGER NOT NULL, need TEXT NOT NULL, status TEXT NOT NULL, note TEXT, updated_at TEXT NOT NULL,
   PRIMARY KEY(entity_id, need));
@@ -45,7 +46,7 @@ def now_iso() -> str:
 
 def connect(path: str | Path) -> sqlite3.Connection:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(str(path))
+    con = sqlite3.connect(str(path), timeout=120)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     return con

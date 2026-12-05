@@ -83,18 +83,31 @@ def score_entity(con, entity, need_name: str, need: dict, today: date | None = N
         val = pts * decay * repeat
         if rule.get("flag") and rule["flag"] not in flags:
             flags.append(rule["flag"])
-        parts.append({"signal_id": s["id"], "type": s["signal_type"], "date": s["signal_date"], "rule": rule["id"],
+        parts.append({"signal_id": s["id"], "type": s["signal_type"], "source": s["source_id"], "group": rule.get("group"), "date": s["signal_date"], "rule": rule["id"],
                       "points": round(val, 1), "why": f"{rule.get('label', rule['id'])}: {why}; "
                       f"recency x{decay:.2f}" + (f"; repeat x{repeat:.2f}" if n else ""),
                       "title": s["title"], "url": s["source_url"]})
     if not parts:
         return 0.0, [], []
+    # rules sharing a `group` describe ONE real-world event (e.g. a carrier's USDOT record and its authority
+    # filings): only the strongest counts, the rest are shown with 0 points
+    best = {}
+    for p in parts:
+        g = p.get("group")
+        if g and (g not in best or p["points"] > best[g]["points"]):
+            best[g] = p
+    for p in parts:
+        g = p.get("group")
+        if g and best[g] is not p:
+            p["why"] += " [same event as a stronger signal: not added]"
+            p["points"] = 0.0
     total = sum(p["points"] for p in parts)
-    distinct = {p["type"].split(":")[0] for p in parts}
+    # corroboration only counts INDEPENDENT sources (two FMCSA records about one filing are one event)
+    distinct = {p["source"] for p in parts}
     if len(distinct) >= 2:
         b = need.get("corroboration_bonus", 10)
         total += b
-        parts.append({"type": "bonus", "points": b, "why": f"corroborated by {len(distinct)} independent signal types"})
+        parts.append({"type": "bonus", "points": b, "why": f"corroborated by {len(distinct)} independent sources ({', '.join(sorted(distinct))})"})
     if entity["email"] or entity["phone"]:
         b = need.get("contactable_bonus", 0)
         if b:

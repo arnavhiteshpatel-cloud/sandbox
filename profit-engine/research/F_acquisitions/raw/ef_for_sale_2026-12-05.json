@@ -1,0 +1,2924 @@
+{
+"source": "https://api.empireflippers.com/api/v1/listings/list?listing_status=For%20Sale",
+"retrieved": "2026-12-05",
+"label": "observed (listing data); financials third_party",
+"rows": [
+{
+"listing_number": 98140,
+"listing_price": 2060793,
+"average_monthly_net_profit": 71555,
+"average_monthly_gross_revenue": 477973,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2022-03-09",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": 163,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 0,
+"public_title": "$478.0K Per Month eCommerce Business in the Children Niche",
+"monetizations": [
+"eCommerce",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/98140/"
+},
+{
+"listing_number": 97859,
+"listing_price": 985375,
+"average_monthly_net_profit": 43218,
+"average_monthly_gross_revenue": 46481,
+"annual_listing_multiple": "1.9",
+"first_made_money_at": "2024-03-27",
+"hours_worked_per_week": 9,
+"net_profit_trend_percent": 90,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 2,
+"public_title": "$46.5K Per Month YouTube Channel in the Entertainment Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/97859/"
+},
+{
+"listing_number": 94955,
+"listing_price": 210158,
+"average_monthly_net_profit": 6736,
+"average_monthly_gross_revenue": 25673,
+"annual_listing_multiple": "2.6",
+"first_made_money_at": "2014-03-01",
+"hours_worked_per_week": 25,
+"net_profit_trend_percent": -33,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 1,
+"public_title": "$25.7K Per Month Amazon FBA Business in the Travel Niche",
+"monetizations": [
+"Amazon FBA",
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/94955/"
+},
+{
+"listing_number": 98632,
+"listing_price": 139711,
+"average_monthly_net_profit": 4851,
+"average_monthly_gross_revenue": 5803,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2024-08-01",
+"hours_worked_per_week": 25,
+"net_profit_trend_percent": -23,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 2,
+"public_title": "$5.8K Per Month Service Business in the Beauty Niche",
+"monetizations": [
+"Service",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/98632/"
+},
+{
+"listing_number": 98915,
+"listing_price": 43099,
+"average_monthly_net_profit": 1497,
+"average_monthly_gross_revenue": 8207,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2024-04-08",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": 365,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 1,
+"public_title": "$8.2K Per Month Amazon FBA Business in the Children Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/98915/"
+},
+{
+"listing_number": 97241,
+"listing_price": 8700000,
+"average_monthly_net_profit": 179617,
+"average_monthly_gross_revenue": 924978,
+"annual_listing_multiple": "4.04",
+"first_made_money_at": "2022-01-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 112,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 91,
+"public_title": "$925.0K Per Month Amazon FBA Business in the Cleaning Products Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97241/"
+},
+{
+"listing_number": 96497,
+"listing_price": 6475007,
+"average_monthly_net_profit": 149884,
+"average_monthly_gross_revenue": 275441,
+"annual_listing_multiple": "3.6",
+"first_made_money_at": "2023-10-01",
+"hours_worked_per_week": 16,
+"net_profit_trend_percent": 127,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 8,
+"public_title": "$275.4K Per Month Agency Business in the Technology Niche",
+"monetizations": [
+"Agency",
+"Display Advertising",
+"Service",
+"Other",
+"SaaS"
+],
+"url": "https://empireflippers.com/listing/96497/"
+},
+{
+"listing_number": 83512,
+"listing_price": 4853418,
+"average_monthly_net_profit": 124447,
+"average_monthly_gross_revenue": 505509,
+"annual_listing_multiple": "3.25",
+"first_made_money_at": "2019-03-04",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": 11,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 556,
+"public_title": "$505.5K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA",
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/83512/"
+},
+{
+"listing_number": 96091,
+"listing_price": 3537552,
+"average_monthly_net_profit": 73699,
+"average_monthly_gross_revenue": 278233,
+"annual_listing_multiple": "4.0",
+"first_made_money_at": "2014-01-01",
+"hours_worked_per_week": 50,
+"net_profit_trend_percent": 362,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 102,
+"public_title": "$278.2K Per Month Amazon FBM Business in the Food & Beverages Niche",
+"monetizations": [
+"Amazon FBM",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/96091/"
+},
+{
+"listing_number": 93458,
+"listing_price": 2990075,
+"average_monthly_net_profit": 71192,
+"average_monthly_gross_revenue": 280864,
+"annual_listing_multiple": "3.5",
+"first_made_money_at": "2023-03-22",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 124,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 231,
+"public_title": "$280.9K Per Month Amazon FBA Business in the Bed & Bath Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93458/"
+},
+{
+"listing_number": 92501,
+"listing_price": 2877532,
+"average_monthly_net_profit": 77353,
+"average_monthly_gross_revenue": 388092,
+"annual_listing_multiple": "3.1",
+"first_made_money_at": "2012-04-24",
+"hours_worked_per_week": 28,
+"net_profit_trend_percent": -12,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 171,
+"public_title": "$388.1K Per Month Amazon FBM Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBM",
+"Amazon FBA",
+"Amazon Merch",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/92501/"
+},
+{
+"listing_number": 93773,
+"listing_price": 2755008,
+"average_monthly_net_profit": 71745,
+"average_monthly_gross_revenue": 230026,
+"annual_listing_multiple": "3.2",
+"first_made_money_at": "2010-03-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 61,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 185,
+"public_title": "$230.0K Per Month Amazon FBA Business in the Entertainment Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93773/"
+},
+{
+"listing_number": 97326,
+"listing_price": 2514193,
+"average_monthly_net_profit": 58199,
+"average_monthly_gross_revenue": 87057,
+"annual_listing_multiple": "3.6",
+"first_made_money_at": "2020-01-01",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": 15,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 63,
+"public_title": "$92.3K Per Month Amazon Associates Site in the Technology Niche",
+"monetizations": [
+"Amazon Associates",
+"Display Advertising",
+"Affiliate"
+],
+"url": "https://empireflippers.com/listing/97326/"
+},
+{
+"listing_number": 91594,
+"listing_price": 2193854,
+"average_monthly_net_profit": 68059,
+"average_monthly_gross_revenue": 569890,
+"annual_listing_multiple": "2.69",
+"first_made_money_at": "2006-01-01",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": -7,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 310,
+"public_title": "$569.9K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/91594/"
+},
+{
+"listing_number": 88988,
+"listing_price": 2170969,
+"average_monthly_net_profit": 62384,
+"average_monthly_gross_revenue": 316963,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2017-10-10",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 34,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 325,
+"public_title": "$317.8K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/88988/"
+},
+{
+"listing_number": 89146,
+"listing_price": 2134286,
+"average_monthly_net_profit": 63520,
+"average_monthly_gross_revenue": 353979,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2023-12-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 110,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 361,
+"public_title": "$354.0K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/89146/"
+},
+{
+"listing_number": 98677,
+"listing_price": 2104739,
+"average_monthly_net_profit": 51587,
+"average_monthly_gross_revenue": 285297,
+"annual_listing_multiple": "3.4",
+"first_made_money_at": "2019-11-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -26,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 9,
+"public_title": "$285.3K Per Month Amazon FBA Business in the Health & Fitness Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/98677/"
+},
+{
+"listing_number": 97010,
+"listing_price": 2017104,
+"average_monthly_net_profit": 67237,
+"average_monthly_gross_revenue": 282488,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2023-05-25",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 160,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 88,
+"public_title": "$275.3K Per Month eCommerce Business in the Personal Care Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97010/"
+},
+{
+"listing_number": 98253,
+"listing_price": 2016212,
+"average_monthly_net_profit": 60006,
+"average_monthly_gross_revenue": 406759,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2022-07-19",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": 1267,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 10,
+"public_title": "$406.8K Per Month Amazon FBA Business in the Beauty Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/98253/"
+},
+{
+"listing_number": 97710,
+"listing_price": 1882113,
+"average_monthly_net_profit": 54084,
+"average_monthly_gross_revenue": 207008,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2024-12-20",
+"hours_worked_per_week": 60,
+"net_profit_trend_percent": 200,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 25,
+"public_title": "$207.0K Per Month Amazon FBA Business in the Personal Care Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97710/"
+},
+{
+"listing_number": 87338,
+"listing_price": 1863149,
+"average_monthly_net_profit": 77631,
+"average_monthly_gross_revenue": 373016,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2024-03-15",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 43,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 371,
+"public_title": "$373.0K Per Month Amazon FBA Business in the Children Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/87338/"
+},
+{
+"listing_number": 84919,
+"listing_price": 1804265,
+"average_monthly_net_profit": 60142,
+"average_monthly_gross_revenue": 146437,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2021-09-24",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": -24,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 505,
+"public_title": "$149.0K Per Month eCommerce Business in the Hobbies Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/84919/"
+},
+{
+"listing_number": 89701,
+"listing_price": 1611971,
+"average_monthly_net_profit": 46321,
+"average_monthly_gross_revenue": 61223,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2023-04-01",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": -1,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 366,
+"public_title": "$61.2K Per Month SaaS Business in the SEO Niche",
+"monetizations": [
+"SaaS"
+],
+"url": "https://empireflippers.com/listing/89701/"
+},
+{
+"listing_number": 95513,
+"listing_price": 1514419,
+"average_monthly_net_profit": 48539,
+"average_monthly_gross_revenue": 359244,
+"annual_listing_multiple": "2.6",
+"first_made_money_at": "2008-05-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -21,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 65,
+"public_title": "$359.2K Per Month Amazon FBA Business in the Automotive Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/95513/"
+},
+{
+"listing_number": 78155,
+"listing_price": 1463007,
+"average_monthly_net_profit": 50799,
+"average_monthly_gross_revenue": 556657,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2015-01-01",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": -8,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 850,
+"public_title": "$556.7K Per Month Amazon FBA Business in the Outdoors Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/78155/"
+},
+{
+"listing_number": 94960,
+"listing_price": 1429251,
+"average_monthly_net_profit": 39701,
+"average_monthly_gross_revenue": 283791,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2009-12-02",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": -20,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 83,
+"public_title": "$283.8K Per Month Amazon FBA Business in the Children Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/94960/"
+},
+{
+"listing_number": 92938,
+"listing_price": 1325928,
+"average_monthly_net_profit": 27624,
+"average_monthly_gross_revenue": 41528,
+"annual_listing_multiple": "4.0",
+"first_made_money_at": "2019-06-01",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 0,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 245,
+"public_title": "$41.5K Per Month eCommerce Business in the Apparel & Accessories Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/92938/"
+},
+{
+"listing_number": 93774,
+"listing_price": 1157550,
+"average_monthly_net_profit": 31285,
+"average_monthly_gross_revenue": 260454,
+"annual_listing_multiple": "3.08",
+"first_made_money_at": "2023-01-31",
+"hours_worked_per_week": 3,
+"net_profit_trend_percent": 134,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 224,
+"public_title": "$260.5K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93774/"
+},
+{
+"listing_number": 98343,
+"listing_price": 1115733,
+"average_monthly_net_profit": 28175,
+"average_monthly_gross_revenue": 199015,
+"annual_listing_multiple": "3.3",
+"first_made_money_at": "2020-01-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -9,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 30,
+"public_title": "$199.0K Per Month Amazon FBA Business in the Bed & Bath Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/98343/"
+},
+{
+"listing_number": 97984,
+"listing_price": 1076662,
+"average_monthly_net_profit": 28038,
+"average_monthly_gross_revenue": 144070,
+"annual_listing_multiple": "3.2",
+"first_made_money_at": "2021-10-09",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 42,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 9,
+"public_title": "$144.1K Per Month Amazon FBA Business in the Bed & Bath Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97984/"
+},
+{
+"listing_number": 97290,
+"listing_price": 1045798,
+"average_monthly_net_profit": 23554,
+"average_monthly_gross_revenue": 30003,
+"annual_listing_multiple": "3.7",
+"first_made_money_at": "2023-12-01",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": 113,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 45,
+"public_title": "$30.0K Per Month Application Business in the News & Education Niche",
+"monetizations": [
+"Application",
+"Subscription"
+],
+"url": "https://empireflippers.com/listing/97290/"
+},
+{
+"listing_number": 97973,
+"listing_price": 1040165,
+"average_monthly_net_profit": 29890,
+"average_monthly_gross_revenue": 35228,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2024-09-02",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 3323,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 49,
+"public_title": "$35.2K Per Month Amazon KDP Business in the Romance Niche",
+"monetizations": [
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/97973/"
+},
+{
+"listing_number": 87554,
+"listing_price": 1006145,
+"average_monthly_net_profit": 28912,
+"average_monthly_gross_revenue": 160124,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2019-04-01",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": -7,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 433,
+"public_title": "$160.1K Per Month Amazon FBA Business in the Supplements Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce",
+"Amazon FBM"
+],
+"url": "https://empireflippers.com/listing/87554/"
+},
+{
+"listing_number": 95744,
+"listing_price": 982267,
+"average_monthly_net_profit": 26405,
+"average_monthly_gross_revenue": 31125,
+"annual_listing_multiple": "3.1",
+"first_made_money_at": "2015-04-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 18,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 109,
+"public_title": "$31.1K Per Month eCommerce Business in the Home Niche",
+"monetizations": [
+"eCommerce",
+"Other"
+],
+"url": "https://empireflippers.com/listing/95744/"
+},
+{
+"listing_number": 88319,
+"listing_price": 967530,
+"average_monthly_net_profit": 26876,
+"average_monthly_gross_revenue": 134983,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2022-05-01",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": -35,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 290,
+"public_title": "$135.0K Per Month Amazon FBA Business in the Supplements Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/88319/"
+},
+{
+"listing_number": 95869,
+"listing_price": 910816,
+"average_monthly_net_profit": 34501,
+"average_monthly_gross_revenue": 132131,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2023-04-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 161,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 140,
+"public_title": "$132.1K Per Month DropShipping Site in the Home Niche",
+"monetizations": [
+"DropShipping"
+],
+"url": "https://empireflippers.com/listing/95869/"
+},
+{
+"listing_number": 98096,
+"listing_price": 884994,
+"average_monthly_net_profit": 30729,
+"average_monthly_gross_revenue": 35971,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2021-07-17",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -35,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 35,
+"public_title": "$36.0K Per Month Info Product Business in the Travel Niche",
+"monetizations": [
+"Info Product",
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/98096/"
+},
+{
+"listing_number": 94287,
+"listing_price": 884372,
+"average_monthly_net_profit": 24566,
+"average_monthly_gross_revenue": 51104,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2017-08-11",
+"hours_worked_per_week": 60,
+"net_profit_trend_percent": 29,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 125,
+"public_title": "$51.1K Per Month Digital Product Business in the Business Niche",
+"monetizations": [
+"Digital Product",
+"Service",
+"Subscription"
+],
+"url": "https://empireflippers.com/listing/94287/"
+},
+{
+"listing_number": 96740,
+"listing_price": 873182,
+"average_monthly_net_profit": 22739,
+"average_monthly_gross_revenue": 77737,
+"annual_listing_multiple": "3.2",
+"first_made_money_at": "2023-03-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 47,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 113,
+"public_title": "$77.7K Per Month Amazon FBA Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/96740/"
+},
+{
+"listing_number": 95323,
+"listing_price": 871628,
+"average_monthly_net_profit": 24212,
+"average_monthly_gross_revenue": 75071,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2020-10-24",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 29,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 146,
+"public_title": "$76.2K Per Month Amazon FBA Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/95323/"
+},
+{
+"listing_number": 94296,
+"listing_price": 863488,
+"average_monthly_net_profit": 35979,
+"average_monthly_gross_revenue": 108878,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2021-06-10",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 93,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 195,
+"public_title": "$108.7K Per Month eCommerce Business in the Sports Niche",
+"monetizations": [
+"eCommerce",
+"Service",
+"Digital Product"
+],
+"url": "https://empireflippers.com/listing/94296/"
+},
+{
+"listing_number": 90752,
+"listing_price": 840540,
+"average_monthly_net_profit": 41203,
+"average_monthly_gross_revenue": 338896,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2024-10-01",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 95,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 118,
+"public_title": "$338.9K Per Month eCommerce Business in the Apparel & Accessories Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/90752/"
+},
+{
+"listing_number": 88534,
+"listing_price": 750000,
+"average_monthly_net_profit": 16424,
+"average_monthly_gross_revenue": 398667,
+"annual_listing_multiple": "3.81",
+"first_made_money_at": "2021-05-31",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": -54,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 210,
+"public_title": "$398.7K Per Month Amazon FBM Business in the Food & Beverages Niche",
+"monetizations": [
+"Amazon FBM",
+"Amazon FBA",
+"Other"
+],
+"url": "https://empireflippers.com/listing/88534/"
+},
+{
+"listing_number": 97628,
+"listing_price": 707400,
+"average_monthly_net_profit": 23580,
+"average_monthly_gross_revenue": 43655,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2019-06-01",
+"hours_worked_per_week": 25,
+"net_profit_trend_percent": -39,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 49,
+"public_title": "$43.7K Per Month Subscription Business in the Health & Fitness Niche",
+"monetizations": [
+"Subscription",
+"eCommerce",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97628/"
+},
+{
+"listing_number": 98478,
+"listing_price": 671287,
+"average_monthly_net_profit": 20719,
+"average_monthly_gross_revenue": 101331,
+"annual_listing_multiple": "2.7",
+"first_made_money_at": "2018-01-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -2,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 9,
+"public_title": "$101.3K Per Month Amazon FBA Business in the Personal Care Niche",
+"monetizations": [
+"Amazon FBA",
+"Amazon FBM"
+],
+"url": "https://empireflippers.com/listing/98478/"
+},
+{
+"listing_number": 90201,
+"listing_price": 657338,
+"average_monthly_net_profit": 15216,
+"average_monthly_gross_revenue": 68678,
+"annual_listing_multiple": "3.6",
+"first_made_money_at": "2020-01-20",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 3,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 13,
+"public_title": "$68.7K Per Month Amazon FBA Business in the Sports Niche",
+"monetizations": [
+"Amazon FBA",
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/90201/"
+},
+{
+"listing_number": 98801,
+"listing_price": 650723,
+"average_monthly_net_profit": 18699,
+"average_monthly_gross_revenue": 40580,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2024-10-01",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": -39,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 10,
+"public_title": "$43.9K Per Month eCommerce Business in the Pet Care Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/98801/"
+},
+{
+"listing_number": 94125,
+"listing_price": 596012,
+"average_monthly_net_profit": 22576,
+"average_monthly_gross_revenue": 82064,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2017-10-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -18,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 155,
+"public_title": "$82.1K Per Month Amazon FBA Business in the Supplements Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/94125/"
+},
+{
+"listing_number": 95276,
+"listing_price": 578683,
+"average_monthly_net_profit": 19289,
+"average_monthly_gross_revenue": 115160,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2013-06-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -11,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 91,
+"public_title": "$115.2K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA",
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/95276/"
+},
+{
+"listing_number": 96714,
+"listing_price": 575270,
+"average_monthly_net_profit": 19176,
+"average_monthly_gross_revenue": 131325,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2019-01-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 0,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 90,
+"public_title": "$128.7K Per Month Amazon FBA Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/96714/"
+},
+{
+"listing_number": 95729,
+"listing_price": 574327,
+"average_monthly_net_profit": 21755,
+"average_monthly_gross_revenue": 30466,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2018-06-27",
+"hours_worked_per_week": 25,
+"net_profit_trend_percent": 0,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 140,
+"public_title": "$30.5K Per Month Other Business in the Digital Media Niche",
+"monetizations": [
+"Other",
+"Subscription",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/95729/"
+},
+{
+"listing_number": 94486,
+"listing_price": 567417,
+"average_monthly_net_profit": 21493,
+"average_monthly_gross_revenue": 45896,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2024-04-01",
+"hours_worked_per_week": 6,
+"net_profit_trend_percent": 26,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 175,
+"public_title": "$45.9K Per Month Amazon FBM Business in the Supplements Niche",
+"monetizations": [
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/94486/"
+},
+{
+"listing_number": 97847,
+"listing_price": 542588,
+"average_monthly_net_profit": 16148,
+"average_monthly_gross_revenue": 125381,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2025-06-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 139,
+"net_profit_trend_percent_months": 8,
+"days_on_marketplace": 43,
+"public_title": "$125.4K Per Month eCommerce Business in the Health & Fitness Niche",
+"monetizations": [
+"eCommerce",
+"DropShipping"
+],
+"url": "https://empireflippers.com/listing/97847/"
+},
+{
+"listing_number": 91895,
+"listing_price": 531519,
+"average_monthly_net_profit": 19258,
+"average_monthly_gross_revenue": 246307,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "1999-05-15",
+"hours_worked_per_week": 40,
+"net_profit_trend_percent": 38,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 104,
+"public_title": "$246.3K Per Month Amazon FBM Business in the Business Niche",
+"monetizations": [
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/91895/"
+},
+{
+"listing_number": 95146,
+"listing_price": 521124,
+"average_monthly_net_profit": 25545,
+"average_monthly_gross_revenue": 84670,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2024-01-01",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 49,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 157,
+"public_title": "$84.7K Per Month Amazon FBA Business in the Beauty Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/95146/"
+},
+{
+"listing_number": 94515,
+"listing_price": 511814,
+"average_monthly_net_profit": 28434,
+"average_monthly_gross_revenue": 101090,
+"annual_listing_multiple": "1.5",
+"first_made_money_at": "2023-10-11",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 153,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 178,
+"public_title": "$101.1K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/94515/"
+},
+{
+"listing_number": 96414,
+"listing_price": 509166,
+"average_monthly_net_profit": 14975,
+"average_monthly_gross_revenue": 55237,
+"annual_listing_multiple": "2.83",
+"first_made_money_at": "1997-05-14",
+"hours_worked_per_week": 33,
+"net_profit_trend_percent": -19,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 117,
+"public_title": "$55.2K Per Month eCommerce Business in the Apparel & Accessories Niche",
+"monetizations": [
+"eCommerce",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/96414/"
+},
+{
+"listing_number": 90437,
+"listing_price": 506562,
+"average_monthly_net_profit": 14071,
+"average_monthly_gross_revenue": 67401,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2021-01-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 19,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 290,
+"public_title": "$67.4K Per Month Amazon FBA Business in the Kitchenware Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/90437/"
+},
+{
+"listing_number": 97751,
+"listing_price": 498052,
+"average_monthly_net_profit": 17293,
+"average_monthly_gross_revenue": 56042,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2025-01-08",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": -7,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 56,
+"public_title": "$56.0K Per Month Amazon FBA Business in the Hobbies Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97751/"
+},
+{
+"listing_number": 87858,
+"listing_price": 494974,
+"average_monthly_net_profit": 12499,
+"average_monthly_gross_revenue": 35136,
+"annual_listing_multiple": "3.3",
+"first_made_money_at": "2020-07-30",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 32,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 440,
+"public_title": "$35.1K Per Month Application Business in the News & Education Niche",
+"monetizations": [
+"Application",
+"Service",
+"Subscription"
+],
+"url": "https://empireflippers.com/listing/87858/"
+},
+{
+"listing_number": 97839,
+"listing_price": 456746,
+"average_monthly_net_profit": 11894,
+"average_monthly_gross_revenue": 24358,
+"annual_listing_multiple": "3.2",
+"first_made_money_at": "2024-09-02",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": 186,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 34,
+"public_title": "$24.4K Per Month Amazon FBA Business in the Hobbies Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97839/"
+},
+{
+"listing_number": 97292,
+"listing_price": 405592,
+"average_monthly_net_profit": 11655,
+"average_monthly_gross_revenue": 24368,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2018-05-22",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -12,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 65,
+"public_title": "$24.4K Per Month eCommerce Business in the Children Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97292/"
+},
+{
+"listing_number": 90968,
+"listing_price": 399500,
+"average_monthly_net_profit": 12330,
+"average_monthly_gross_revenue": 14094,
+"annual_listing_multiple": "2.7",
+"first_made_money_at": "2016-01-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 5,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 85,
+"public_title": "$14.3K Per Month Affiliate Site in the Outdoors Niche",
+"monetizations": [
+"Affiliate",
+"Amazon Associates",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/90968/"
+},
+{
+"listing_number": 92491,
+"listing_price": 386317,
+"average_monthly_net_profit": 16097,
+"average_monthly_gross_revenue": 245941,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2024-10-01",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": 486,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 242,
+"public_title": "$245.9K Per Month Amazon FBM Business in the Home Niche",
+"monetizations": [
+"Amazon FBM"
+],
+"url": "https://empireflippers.com/listing/92491/"
+},
+{
+"listing_number": 96575,
+"listing_price": 381552,
+"average_monthly_net_profit": 15141,
+"average_monthly_gross_revenue": 37764,
+"annual_listing_multiple": "2.1",
+"first_made_money_at": "2025-07-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 48,
+"net_profit_trend_percent_months": 7,
+"days_on_marketplace": 115,
+"public_title": "$37.8K Per Month DropShipping Site in the Medical Niche",
+"monetizations": [
+"DropShipping",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/96575/"
+},
+{
+"listing_number": 97955,
+"listing_price": 361361,
+"average_monthly_net_profit": 11153,
+"average_monthly_gross_revenue": 23776,
+"annual_listing_multiple": "2.7",
+"first_made_money_at": "2024-01-10",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 18,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 22,
+"public_title": "$23.8K Per Month Agency Business in the Business Niche",
+"monetizations": [
+"Agency",
+"Service"
+],
+"url": "https://empireflippers.com/listing/97955/"
+},
+{
+"listing_number": 98551,
+"listing_price": 349588,
+"average_monthly_net_profit": 13242,
+"average_monthly_gross_revenue": 14854,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2024-07-18",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 246,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 23,
+"public_title": "$14.9K Per Month YouTube Channel in the Technology Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/98551/"
+},
+{
+"listing_number": 92207,
+"listing_price": 348592,
+"average_monthly_net_profit": 11620,
+"average_monthly_gross_revenue": 23047,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2023-05-01",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": 55,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 274,
+"public_title": "$23.8K Per Month Amazon KDP Business in the Books Niche",
+"monetizations": [
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/92207/"
+},
+{
+"listing_number": 88223,
+"listing_price": 329596,
+"average_monthly_net_profit": 18311,
+"average_monthly_gross_revenue": 21101,
+"annual_listing_multiple": "1.5",
+"first_made_money_at": "2024-10-10",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -48,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 441,
+"public_title": "$23.1K Per Month YouTube Channel in the Automotive Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/88223/"
+},
+{
+"listing_number": 97269,
+"listing_price": 328901,
+"average_monthly_net_profit": 18272,
+"average_monthly_gross_revenue": 18782,
+"annual_listing_multiple": "1.5",
+"first_made_money_at": "2025-12-06",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": 509,
+"net_profit_trend_percent_months": 7,
+"days_on_marketplace": 83,
+"public_title": "$18.8K Per Month YouTube Channel in the Sports Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/97269/"
+},
+{
+"listing_number": 95747,
+"listing_price": 323673,
+"average_monthly_net_profit": 13486,
+"average_monthly_gross_revenue": 63754,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2021-03-15",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 155,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 24,
+"public_title": "$63.8K Per Month eCommerce Business in the Supplements Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/95747/"
+},
+{
+"listing_number": 91097,
+"listing_price": 323614,
+"average_monthly_net_profit": 12258,
+"average_monthly_gross_revenue": 40627,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2024-09-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -11,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 296,
+"public_title": "$44.9K Per Month Amazon KDP Business in the Health & Fitness Niche",
+"monetizations": [
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/91097/"
+},
+{
+"listing_number": 91028,
+"listing_price": 321103,
+"average_monthly_net_profit": 9227,
+"average_monthly_gross_revenue": 26251,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2019-11-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 46,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 163,
+"public_title": "$26.3K Per Month Amazon FBA Business in the Hobbies Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/91028/"
+},
+{
+"listing_number": 98296,
+"listing_price": 314314,
+"average_monthly_net_profit": 14552,
+"average_monthly_gross_revenue": 17867,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2021-06-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -58,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 25,
+"public_title": "$17.9K Per Month Agency Business in the Business Niche",
+"monetizations": [
+"Agency",
+"Digital Product"
+],
+"url": "https://empireflippers.com/listing/98296/"
+},
+{
+"listing_number": 96416,
+"listing_price": 310328,
+"average_monthly_net_profit": 12930,
+"average_monthly_gross_revenue": 23321,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2025-06-01",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": -14,
+"net_profit_trend_percent_months": 8,
+"days_on_marketplace": 93,
+"public_title": "$23.3K Per Month Application Business in the Personal Care Niche",
+"monetizations": [
+"Application",
+"Subscription"
+],
+"url": "https://empireflippers.com/listing/96416/"
+},
+{
+"listing_number": 91033,
+"listing_price": 304000,
+"average_monthly_net_profit": 10131,
+"average_monthly_gross_revenue": 49356,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2016-06-01",
+"hours_worked_per_week": 12,
+"net_profit_trend_percent": -1,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 57,
+"public_title": "$49.4K Per Month Amazon FBA Business in the Outdoors Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/91033/"
+},
+{
+"listing_number": 89157,
+"listing_price": 303115,
+"average_monthly_net_profit": 8420,
+"average_monthly_gross_revenue": 10657,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2018-02-12",
+"hours_worked_per_week": 6,
+"net_profit_trend_percent": -14,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 405,
+"public_title": "$11.9K Per Month Amazon Merch Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon Merch",
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/89157/"
+},
+{
+"listing_number": 95128,
+"listing_price": 300000,
+"average_monthly_net_profit": 10139,
+"average_monthly_gross_revenue": 57403,
+"annual_listing_multiple": "2.47",
+"first_made_money_at": "2024-07-10",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 1855,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 84,
+"public_title": "$57.4K Per Month DropShipping Site in the Home Niche",
+"monetizations": [
+"DropShipping"
+],
+"url": "https://empireflippers.com/listing/95128/"
+},
+{
+"listing_number": 97447,
+"listing_price": 299943,
+"average_monthly_net_profit": 9258,
+"average_monthly_gross_revenue": 70313,
+"annual_listing_multiple": "2.7",
+"first_made_money_at": "2014-01-01",
+"hours_worked_per_week": 3,
+"net_profit_trend_percent": 3,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 67,
+"public_title": "$70.3K Per Month Amazon FBA Business in the Personal Care Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97447/"
+},
+{
+"listing_number": 97871,
+"listing_price": 284654,
+"average_monthly_net_profit": 9124,
+"average_monthly_gross_revenue": 93416,
+"annual_listing_multiple": "2.6",
+"first_made_money_at": "2018-01-15",
+"hours_worked_per_week": 45,
+"net_profit_trend_percent": 33,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 15,
+"public_title": "$93.4K Per Month Amazon FBA Business in the Equipment Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce",
+"Amazon Merch"
+],
+"url": "https://empireflippers.com/listing/97871/"
+},
+{
+"listing_number": 92823,
+"listing_price": 276250,
+"average_monthly_net_profit": 9208,
+"average_monthly_gross_revenue": 43078,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2024-03-14",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": 50,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 83,
+"public_title": "$43.1K Per Month Amazon FBA Business in the Occasions & Gifts Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/92823/"
+},
+{
+"listing_number": 93521,
+"listing_price": 276202,
+"average_monthly_net_profit": 10007,
+"average_monthly_gross_revenue": 14899,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "2023-12-23",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 273,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 57,
+"public_title": "$14.9K Per Month Amazon KDP Business in the Personal Care Niche",
+"monetizations": [
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/93521/"
+},
+{
+"listing_number": 95477,
+"listing_price": 272901,
+"average_monthly_net_profit": 9097,
+"average_monthly_gross_revenue": 62911,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2019-01-01",
+"hours_worked_per_week": 6,
+"net_profit_trend_percent": 34,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 161,
+"public_title": "$62.7K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/95477/"
+},
+{
+"listing_number": 95859,
+"listing_price": 254373,
+"average_monthly_net_profit": 7571,
+"average_monthly_gross_revenue": 76295,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2023-06-27",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -46,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 122,
+"public_title": "$80.1K Per Month Amazon FBM Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBM"
+],
+"url": "https://empireflippers.com/listing/95859/"
+},
+{
+"listing_number": 93496,
+"listing_price": 244358,
+"average_monthly_net_profit": 7542,
+"average_monthly_gross_revenue": 7650,
+"annual_listing_multiple": "2.7",
+"first_made_money_at": "2020-03-03",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 414,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 235,
+"public_title": "$7.7K Per Month Amazon Associates Site in the Beauty Niche",
+"monetizations": [
+"Amazon Associates",
+"Display Advertising",
+"Other"
+],
+"url": "https://empireflippers.com/listing/93496/"
+},
+{
+"listing_number": 97635,
+"listing_price": 241871,
+"average_monthly_net_profit": 7199,
+"average_monthly_gross_revenue": 54117,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2021-06-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 81,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 57,
+"public_title": "$54.1K Per Month Application Business in the Culinary Niche",
+"monetizations": [
+"Application"
+],
+"url": "https://empireflippers.com/listing/97635/"
+},
+{
+"listing_number": 91315,
+"listing_price": 241658,
+"average_monthly_net_profit": 9154,
+"average_monthly_gross_revenue": 9654,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2024-04-17",
+"hours_worked_per_week": 60,
+"net_profit_trend_percent": -2,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 251,
+"public_title": "$9.7K Per Month YouTube Channel in the Information Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/91315/"
+},
+{
+"listing_number": 88253,
+"listing_price": 234953,
+"average_monthly_net_profit": 5933,
+"average_monthly_gross_revenue": 6124,
+"annual_listing_multiple": "3.3",
+"first_made_money_at": "2018-06-06",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 5,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 424,
+"public_title": "$6.2K Per Month SaaS Business in the News & Education Niche",
+"monetizations": [
+"SaaS"
+],
+"url": "https://empireflippers.com/listing/88253/"
+},
+{
+"listing_number": 91885,
+"listing_price": 228600,
+"average_monthly_net_profit": 8283,
+"average_monthly_gross_revenue": 33997,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "2024-08-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 100,
+"net_profit_trend_percent_months": 8,
+"days_on_marketplace": 288,
+"public_title": "$31.1K Per Month Amazon FBA Business in the Medical Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/91885/"
+},
+{
+"listing_number": 88486,
+"listing_price": 225105,
+"average_monthly_net_profit": 8156,
+"average_monthly_gross_revenue": 23573,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "2022-01-10",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -11,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 429,
+"public_title": "$23.6K Per Month Amazon FBA Business in the Equipment Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/88486/"
+},
+{
+"listing_number": 97317,
+"listing_price": 223062,
+"average_monthly_net_profit": 8852,
+"average_monthly_gross_revenue": 27389,
+"annual_listing_multiple": "2.1",
+"first_made_money_at": "2014-06-13",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -8,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 74,
+"public_title": "$27.7K Per Month eCommerce Business in the Art Niche",
+"monetizations": [
+"eCommerce",
+"Amazon FBM"
+],
+"url": "https://empireflippers.com/listing/97317/"
+},
+{
+"listing_number": 94607,
+"listing_price": 221110,
+"average_monthly_net_profit": 14174,
+"average_monthly_gross_revenue": 16588,
+"annual_listing_multiple": "1.3",
+"first_made_money_at": "2020-06-30",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": 22,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 188,
+"public_title": "$16.6K Per Month Display Advertising Site in the Business Niche",
+"monetizations": [
+"Display Advertising",
+"Digital Product",
+"Other"
+],
+"url": "https://empireflippers.com/listing/94607/"
+},
+{
+"listing_number": 96499,
+"listing_price": 218794,
+"average_monthly_net_profit": 7013,
+"average_monthly_gross_revenue": 11571,
+"annual_listing_multiple": "2.6",
+"first_made_money_at": "2016-06-30",
+"hours_worked_per_week": 18,
+"net_profit_trend_percent": -27,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 105,
+"public_title": "$12.0K Per Month Amazon Merch Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon Merch"
+],
+"url": "https://empireflippers.com/listing/96499/"
+},
+{
+"listing_number": 97964,
+"listing_price": 208944,
+"average_monthly_net_profit": 7255,
+"average_monthly_gross_revenue": 9356,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2018-01-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 22,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 36,
+"public_title": "$9.4K Per Month Affiliate Site in the Health & Fitness Niche",
+"monetizations": [
+"Affiliate",
+"Amazon Associates"
+],
+"url": "https://empireflippers.com/listing/97964/"
+},
+{
+"listing_number": 94810,
+"listing_price": 206019,
+"average_monthly_net_profit": 6132,
+"average_monthly_gross_revenue": 37281,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2021-03-01",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": -31,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 155,
+"public_title": "$37.3K Per Month Amazon FBA Business in the Sports Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/94810/"
+},
+{
+"listing_number": 98251,
+"listing_price": 195863,
+"average_monthly_net_profit": 6801,
+"average_monthly_gross_revenue": 9874,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2025-04-30",
+"hours_worked_per_week": 14,
+"net_profit_trend_percent": 915,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 30,
+"public_title": "$9.9K Per Month Display Advertising Site in the Lifestyle Niche",
+"monetizations": [
+"Display Advertising",
+"Affiliate",
+"Newsletter"
+],
+"url": "https://empireflippers.com/listing/98251/"
+},
+{
+"listing_number": 97415,
+"listing_price": 195054,
+"average_monthly_net_profit": 12504,
+"average_monthly_gross_revenue": 16322,
+"annual_listing_multiple": "1.3",
+"first_made_money_at": "2020-11-16",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -47,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 35,
+"public_title": "$16.3K Per Month Affiliate Site in the Information Niche",
+"monetizations": [
+"Affiliate",
+"Digital Product",
+"YouTube",
+"Info Product",
+"Newsletter"
+],
+"url": "https://empireflippers.com/listing/97415/"
+},
+{
+"listing_number": 93666,
+"listing_price": 184787,
+"average_monthly_net_profit": 5500,
+"average_monthly_gross_revenue": 39893,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2024-09-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 29,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 223,
+"public_title": "$39.9K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93666/"
+},
+{
+"listing_number": 97575,
+"listing_price": 177962,
+"average_monthly_net_profit": 5932,
+"average_monthly_gross_revenue": 36017,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2020-09-18",
+"hours_worked_per_week": 25,
+"net_profit_trend_percent": -20,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 39,
+"public_title": "$36.0K Per Month Amazon FBA Business in the Kitchenware Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97575/"
+},
+{
+"listing_number": 82544,
+"listing_price": 174676,
+"average_monthly_net_profit": 5019,
+"average_monthly_gross_revenue": 5577,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2019-01-01",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": -28,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 637,
+"public_title": "$6.3K Per Month Amazon Merch Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon Merch",
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/82544/"
+},
+{
+"listing_number": 86696,
+"listing_price": 170387,
+"average_monthly_net_profit": 5916,
+"average_monthly_gross_revenue": 5970,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2018-11-01",
+"hours_worked_per_week": 6,
+"net_profit_trend_percent": -24,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 507,
+"public_title": "$6.0K Per Month Amazon Associates Site in the Outdoors Niche",
+"monetizations": [
+"Amazon Associates",
+"Affiliate",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/86696/"
+},
+{
+"listing_number": 97135,
+"listing_price": 169851,
+"average_monthly_net_profit": 5662,
+"average_monthly_gross_revenue": 18028,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2017-12-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 11,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 77,
+"public_title": "$18.0K Per Month Amazon FBM Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBM",
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97135/"
+},
+{
+"listing_number": 97550,
+"listing_price": 169411,
+"average_monthly_net_profit": 10860,
+"average_monthly_gross_revenue": 23147,
+"annual_listing_multiple": "1.3",
+"first_made_money_at": "2024-09-01",
+"hours_worked_per_week": 12,
+"net_profit_trend_percent": 10,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 49,
+"public_title": "$23.1K Per Month eCommerce Business in the Business Niche",
+"monetizations": [
+"eCommerce",
+"DropShipping"
+],
+"url": "https://empireflippers.com/listing/97550/"
+},
+{
+"listing_number": 96846,
+"listing_price": 168465,
+"average_monthly_net_profit": 4680,
+"average_monthly_gross_revenue": 5809,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2020-04-04",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": 93,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 83,
+"public_title": "$5.8K Per Month eCommerce Business in the Gaming Niche",
+"monetizations": [
+"eCommerce",
+"Digital Product"
+],
+"url": "https://empireflippers.com/listing/96846/"
+},
+{
+"listing_number": 90550,
+"listing_price": 164054,
+"average_monthly_net_profit": 5696,
+"average_monthly_gross_revenue": 18724,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2006-01-02",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -26,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 221,
+"public_title": "$18.7K Per Month Amazon FBA Business in the Business Niche",
+"monetizations": [
+"Amazon FBA",
+"Amazon FBM",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/90550/"
+},
+{
+"listing_number": 97662,
+"listing_price": 164026,
+"average_monthly_net_profit": 4882,
+"average_monthly_gross_revenue": 21238,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2022-01-22",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 6,
+"net_profit_trend_percent_months": 6,
+"days_on_marketplace": 56,
+"public_title": "$21.2K Per Month DropShipping Site in the Home Niche",
+"monetizations": [
+"DropShipping",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97662/"
+},
+{
+"listing_number": 90393,
+"listing_price": 162928,
+"average_monthly_net_profit": 4682,
+"average_monthly_gross_revenue": 28916,
+"annual_listing_multiple": "2.9",
+"first_made_money_at": "2021-01-11",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 9,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 308,
+"public_title": "$29.1K Per Month Amazon FBA Business in the Art Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/90393/"
+},
+{
+"listing_number": 97834,
+"listing_price": 154980,
+"average_monthly_net_profit": 4305,
+"average_monthly_gross_revenue": 22077,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2021-06-12",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 143,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 14,
+"public_title": "$22.1K Per Month eCommerce Business in the Beauty Niche",
+"monetizations": [
+"eCommerce",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97834/"
+},
+{
+"listing_number": 92221,
+"listing_price": 154302,
+"average_monthly_net_profit": 5143,
+"average_monthly_gross_revenue": 51465,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2021-07-05",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": -30,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 272,
+"public_title": "$53.5K Per Month Amazon FBA Business in the Children Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/92221/"
+},
+{
+"listing_number": 86936,
+"listing_price": 152972,
+"average_monthly_net_profit": 5311,
+"average_monthly_gross_revenue": 6324,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2024-05-15",
+"hours_worked_per_week": 12,
+"net_profit_trend_percent": -19,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 497,
+"public_title": "$6.8K Per Month Newsletter Business in the News & Education Niche",
+"monetizations": [
+"Newsletter",
+"Display Advertising",
+"Affiliate"
+],
+"url": "https://empireflippers.com/listing/86936/"
+},
+{
+"listing_number": 91852,
+"listing_price": 148937,
+"average_monthly_net_profit": 4137,
+"average_monthly_gross_revenue": 16865,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2020-09-11",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -63,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 200,
+"public_title": "$16.9K Per Month Subscription Business in the Business Niche",
+"monetizations": [
+"Subscription",
+"SaaS"
+],
+"url": "https://empireflippers.com/listing/91852/"
+},
+{
+"listing_number": 98059,
+"listing_price": 146512,
+"average_monthly_net_profit": 5087,
+"average_monthly_gross_revenue": 20464,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2023-11-11",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": 36,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 49,
+"public_title": "$21.3K Per Month Amazon FBA Business in the Automotive Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/98059/"
+},
+{
+"listing_number": 95287,
+"listing_price": 143562,
+"average_monthly_net_profit": 5127,
+"average_monthly_gross_revenue": 22965,
+"annual_listing_multiple": "2.33",
+"first_made_money_at": "2023-11-01",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 136,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 144,
+"public_title": "$23.0K Per Month eCommerce Business in the Personal Care Niche",
+"monetizations": [
+"eCommerce",
+"DropShipping",
+"Subscription"
+],
+"url": "https://empireflippers.com/listing/95287/"
+},
+{
+"listing_number": 83260,
+"listing_price": 141236,
+"average_monthly_net_profit": 3923,
+"average_monthly_gross_revenue": 6882,
+"annual_listing_multiple": "3.0",
+"first_made_money_at": "2019-06-19",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -7,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 629,
+"public_title": "$6.9K Per Month Amazon Merch Business in the Occasions & Gifts Niche",
+"monetizations": [
+"Amazon Merch",
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/83260/"
+},
+{
+"listing_number": 88466,
+"listing_price": 139725,
+"average_monthly_net_profit": 4658,
+"average_monthly_gross_revenue": 9575,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2012-02-16",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -8,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 405,
+"public_title": "$9.7K Per Month eCommerce Business in the Automotive Niche",
+"monetizations": [
+"eCommerce",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/88466/"
+},
+{
+"listing_number": 97493,
+"listing_price": 138956,
+"average_monthly_net_profit": 5261,
+"average_monthly_gross_revenue": 18824,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2024-05-22",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -14,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 35,
+"public_title": "$18.8K Per Month Amazon FBA Business in the Supplements Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97493/"
+},
+{
+"listing_number": 83099,
+"listing_price": 133080,
+"average_monthly_net_profit": 4436,
+"average_monthly_gross_revenue": 26831,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2020-02-21",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": 5,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 517,
+"public_title": "$26.8K Per Month Amazon FBA Business in the Kitchenware Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/83099/"
+},
+{
+"listing_number": 96177,
+"listing_price": 132937,
+"average_monthly_net_profit": 5539,
+"average_monthly_gross_revenue": 5608,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2025-04-07",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 2,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 128,
+"public_title": "$5.6K Per Month Amazon Associates Site in the Home Niche",
+"monetizations": [
+"Amazon Associates"
+],
+"url": "https://empireflippers.com/listing/96177/"
+},
+{
+"listing_number": 91175,
+"listing_price": 132844,
+"average_monthly_net_profit": 4813,
+"average_monthly_gross_revenue": 13715,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "2024-05-08",
+"hours_worked_per_week": 3,
+"net_profit_trend_percent": 9,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 286,
+"public_title": "$15.1K Per Month Amazon FBA Business in the Health & Fitness Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/91175/"
+},
+{
+"listing_number": 95901,
+"listing_price": 132136,
+"average_monthly_net_profit": 4588,
+"average_monthly_gross_revenue": 19883,
+"annual_listing_multiple": "2.4",
+"first_made_money_at": "2023-10-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -15,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 136,
+"public_title": "$19.9K Per Month Amazon FBA Business in the Automotive Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/95901/"
+},
+{
+"listing_number": 98065,
+"listing_price": 131139,
+"average_monthly_net_profit": 5204,
+"average_monthly_gross_revenue": 43643,
+"annual_listing_multiple": "2.1",
+"first_made_money_at": "2019-12-01",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": 56,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 43,
+"public_title": "$43.6K Per Month Amazon FBA Business in the Outdoors Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/98065/"
+},
+{
+"listing_number": 86681,
+"listing_price": 129089,
+"average_monthly_net_profit": 4965,
+"average_monthly_gross_revenue": 66411,
+"annual_listing_multiple": "2.17",
+"first_made_money_at": "2018-05-31",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -28,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 272,
+"public_title": "$66.4K Per Month Amazon FBA Business in the Kitchenware Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/86681/"
+},
+{
+"listing_number": 97703,
+"listing_price": 129036,
+"average_monthly_net_profit": 4136,
+"average_monthly_gross_revenue": 44089,
+"annual_listing_multiple": "2.6",
+"first_made_money_at": "2018-12-15",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -25,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 62,
+"public_title": "$44.0K Per Month Amazon FBA Business in the Hobbies Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97703/"
+},
+{
+"listing_number": 97637,
+"listing_price": 128848,
+"average_monthly_net_profit": 5113,
+"average_monthly_gross_revenue": 44590,
+"annual_listing_multiple": "2.1",
+"first_made_money_at": "2021-01-01",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": -28,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 69,
+"public_title": "$44.6K Per Month Amazon FBA Business in the Apparel & Accessories Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce",
+"Amazon FBM",
+"Other"
+],
+"url": "https://empireflippers.com/listing/97637/"
+},
+{
+"listing_number": 92793,
+"listing_price": 127227,
+"average_monthly_net_profit": 5301,
+"average_monthly_gross_revenue": 23681,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2023-11-13",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -36,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 118,
+"public_title": "$23.7K Per Month Digital Product Business in the Art Niche",
+"monetizations": [
+"Digital Product",
+"Subscription",
+"Info Product"
+],
+"url": "https://empireflippers.com/listing/92793/"
+},
+{
+"listing_number": 95833,
+"listing_price": 123307,
+"average_monthly_net_profit": 6422,
+"average_monthly_gross_revenue": 7126,
+"annual_listing_multiple": "1.6",
+"first_made_money_at": "2025-04-29",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": -7,
+"net_profit_trend_percent_months": 9,
+"days_on_marketplace": 155,
+"public_title": "$7.4K Per Month YouTube Channel in the Entertainment Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/95833/"
+},
+{
+"listing_number": 97790,
+"listing_price": 121679,
+"average_monthly_net_profit": 5633,
+"average_monthly_gross_revenue": 13802,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2013-10-12",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": -17,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 53,
+"public_title": "$13.8K Per Month Info Product Business in the Hobbies Niche",
+"monetizations": [
+"Info Product",
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/97790/"
+},
+{
+"listing_number": 92659,
+"listing_price": 120061,
+"average_monthly_net_profit": 4350,
+"average_monthly_gross_revenue": 7677,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "2024-05-02",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -20,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 254,
+"public_title": "$7.7K Per Month Agency Business in the Business Niche",
+"monetizations": [
+"Agency"
+],
+"url": "https://empireflippers.com/listing/92659/"
+},
+{
+"listing_number": 96411,
+"listing_price": 109895,
+"average_monthly_net_profit": 4579,
+"average_monthly_gross_revenue": 5816,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2025-06-22",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 30,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 128,
+"public_title": "$5.8K Per Month YouTube Channel in the Automotive Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/96411/"
+},
+{
+"listing_number": 96756,
+"listing_price": 108508,
+"average_monthly_net_profit": 3229,
+"average_monthly_gross_revenue": 4835,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2018-08-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -37,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 78,
+"public_title": "$4.8K Per Month SaaS Business in the Business Niche",
+"monetizations": [
+"SaaS"
+],
+"url": "https://empireflippers.com/listing/96756/"
+},
+{
+"listing_number": 97559,
+"listing_price": 107727,
+"average_monthly_net_profit": 3206,
+"average_monthly_gross_revenue": 24723,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2018-07-20",
+"hours_worked_per_week": 8,
+"net_profit_trend_percent": 63,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 73,
+"public_title": "$24.8K Per Month Amazon FBA Business in the Office Supply Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/97559/"
+},
+{
+"listing_number": 93726,
+"listing_price": 107270,
+"average_monthly_net_profit": 3193,
+"average_monthly_gross_revenue": 14333,
+"annual_listing_multiple": "2.8",
+"first_made_money_at": "2022-11-30",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": 28,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 219,
+"public_title": "$14.3K Per Month eCommerce Business in the Supplements Niche",
+"monetizations": [
+"eCommerce",
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93726/"
+},
+{
+"listing_number": 98435,
+"listing_price": 103757,
+"average_monthly_net_profit": 3326,
+"average_monthly_gross_revenue": 12957,
+"annual_listing_multiple": "2.6",
+"first_made_money_at": "2018-04-07",
+"hours_worked_per_week": 6,
+"net_profit_trend_percent": -44,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 21,
+"public_title": "$13.0K Per Month Amazon FBM Business in the Art Niche",
+"monetizations": [
+"Amazon FBM",
+"eCommerce",
+"DropShipping"
+],
+"url": "https://empireflippers.com/listing/98435/"
+},
+{
+"listing_number": 98236,
+"listing_price": 103099,
+"average_monthly_net_profit": 5054,
+"average_monthly_gross_revenue": 90769,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2025-02-11",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 11,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 28,
+"public_title": "$93.8K Per Month DropShipping Site in the Cleaning Products Niche",
+"monetizations": [
+"DropShipping",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/98236/"
+},
+{
+"listing_number": 90572,
+"listing_price": 102905,
+"average_monthly_net_profit": 4084,
+"average_monthly_gross_revenue": 40778,
+"annual_listing_multiple": "2.1",
+"first_made_money_at": "2022-04-24",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -17,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 328,
+"public_title": "$40.8K Per Month Amazon FBA Business in the Outdoors Niche",
+"monetizations": [
+"Amazon FBA",
+"Other"
+],
+"url": "https://empireflippers.com/listing/90572/"
+},
+{
+"listing_number": 95495,
+"listing_price": 99400,
+"average_monthly_net_profit": 4873,
+"average_monthly_gross_revenue": 5541,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2022-01-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 51,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 164,
+"public_title": "$5.7K Per Month YouTube Channel in the Automotive Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/95495/"
+},
+{
+"listing_number": 98358,
+"listing_price": 99000,
+"average_monthly_net_profit": 4755,
+"average_monthly_gross_revenue": 4810,
+"annual_listing_multiple": "1.74",
+"first_made_money_at": "2025-02-24",
+"hours_worked_per_week": 25,
+"net_profit_trend_percent": 18,
+"net_profit_trend_percent_months": 10,
+"days_on_marketplace": 35,
+"public_title": "$4.8K Per Month YouTube Channel in the Entertainment Niche",
+"monetizations": [
+"YouTube",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/98358/"
+},
+{
+"listing_number": 96993,
+"listing_price": 98755,
+"average_monthly_net_profit": 9682,
+"average_monthly_gross_revenue": 9894,
+"annual_listing_multiple": "0.85",
+"first_made_money_at": "2025-11-17",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -45,
+"net_profit_trend_percent_months": 7,
+"days_on_marketplace": 90,
+"public_title": "$9.9K Per Month YouTube Channel in the Automotive Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/96993/"
+},
+{
+"listing_number": 96333,
+"listing_price": 97061,
+"average_monthly_net_profit": 4494,
+"average_monthly_gross_revenue": 4512,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2022-08-20",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": 210,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 118,
+"public_title": "$4.5K Per Month YouTube Channel in the Personal Care Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/96333/"
+},
+{
+"listing_number": 94055,
+"listing_price": 95804,
+"average_monthly_net_profit": 2521,
+"average_monthly_gross_revenue": 11283,
+"annual_listing_multiple": "3.17",
+"first_made_money_at": "2024-08-03",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": -7,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 171,
+"public_title": "$11.3K Per Month Amazon FBA Business in the Pet Care Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/94055/"
+},
+{
+"listing_number": 94880,
+"listing_price": 95620,
+"average_monthly_net_profit": 3794,
+"average_monthly_gross_revenue": 5105,
+"annual_listing_multiple": "2.1",
+"first_made_money_at": "2023-09-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 153,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 147,
+"public_title": "$5.1K Per Month Digital Product Business in the Religion & Spirituality Niche",
+"monetizations": [
+"Digital Product",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/94880/"
+},
+{
+"listing_number": 97462,
+"listing_price": 91039,
+"average_monthly_net_profit": 3793,
+"average_monthly_gross_revenue": 21017,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2025-08-01",
+"hours_worked_per_week": 7,
+"net_profit_trend_percent": -29,
+"net_profit_trend_percent_months": 6,
+"days_on_marketplace": 44,
+"public_title": "$21.0K Per Month eCommerce Business in the Apparel & Accessories Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97462/"
+},
+{
+"listing_number": 97194,
+"listing_price": 89947,
+"average_monthly_net_profit": 4164,
+"average_monthly_gross_revenue": 5915,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2024-03-01",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": -21,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 89,
+"public_title": "$5.9K Per Month YouTube Channel in the Sports Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/97194/"
+},
+{
+"listing_number": 94619,
+"listing_price": 88922,
+"average_monthly_net_profit": 4117,
+"average_monthly_gross_revenue": 43166,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2024-04-30",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": 51,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 193,
+"public_title": "$43.2K Per Month Amazon FBA Business in the Pet Care Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/94619/"
+},
+{
+"listing_number": 92246,
+"listing_price": 87511,
+"average_monthly_net_profit": 3838,
+"average_monthly_gross_revenue": 4244,
+"annual_listing_multiple": "1.9",
+"first_made_money_at": "2024-08-18",
+"hours_worked_per_week": 6,
+"net_profit_trend_percent": 26,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 285,
+"public_title": "$4.2K Per Month YouTube Channel in the Sports Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/92246/"
+},
+{
+"listing_number": 96995,
+"listing_price": 86793,
+"average_monthly_net_profit": 2893,
+"average_monthly_gross_revenue": 5982,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2023-01-24",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -52,
+"net_profit_trend_percent_months": 11,
+"days_on_marketplace": 88,
+"public_title": "$6.0K Per Month Service Business in the Automotive Niche",
+"monetizations": [
+"Service",
+"Lead Gen"
+],
+"url": "https://empireflippers.com/listing/96995/"
+},
+{
+"listing_number": 93446,
+"listing_price": 86710,
+"average_monthly_net_profit": 2890,
+"average_monthly_gross_revenue": 15066,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2022-12-31",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": 98,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 15,
+"public_title": "$15.1K Per Month Amazon FBA Business in the Sports Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93446/"
+},
+{
+"listing_number": 86851,
+"listing_price": 86084,
+"average_monthly_net_profit": 4782,
+"average_monthly_gross_revenue": 9374,
+"annual_listing_multiple": "1.5",
+"first_made_money_at": "2022-09-12",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -12,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 483,
+"public_title": "$9.4K Per Month eCommerce Business in the Supplements Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/86851/"
+},
+{
+"listing_number": 98418,
+"listing_price": 85486,
+"average_monthly_net_profit": 3562,
+"average_monthly_gross_revenue": 25436,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2023-11-01",
+"hours_worked_per_week": 1,
+"net_profit_trend_percent": -38,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 22,
+"public_title": "$25.4K Per Month eCommerce Business in the Apparel & Accessories Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/98418/"
+},
+{
+"listing_number": 84353,
+"listing_price": 83647,
+"average_monthly_net_profit": 3873,
+"average_monthly_gross_revenue": 4247,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2017-03-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -36,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 578,
+"public_title": "$4.2K Per Month Digital Product Business in the Technology Niche",
+"monetizations": [
+"Digital Product",
+"Display Advertising"
+],
+"url": "https://empireflippers.com/listing/84353/"
+},
+{
+"listing_number": 80114,
+"listing_price": 78110,
+"average_monthly_net_profit": 2604,
+"average_monthly_gross_revenue": 20809,
+"annual_listing_multiple": "2.5",
+"first_made_money_at": "2017-09-01",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -57,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 671,
+"public_title": "$22.9K Per Month Amazon FBA Business in the Travel Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/80114/"
+},
+{
+"listing_number": 98062,
+"listing_price": 73827,
+"average_monthly_net_profit": 2797,
+"average_monthly_gross_revenue": 26957,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2019-01-01",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": -54,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 16,
+"public_title": "$27.0K Per Month Amazon FBA Business in the Occasions & Gifts Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/98062/"
+},
+{
+"listing_number": 91280,
+"listing_price": 71548,
+"average_monthly_net_profit": 3507,
+"average_monthly_gross_revenue": 12454,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2025-01-01",
+"hours_worked_per_week": 20,
+"net_profit_trend_percent": 88,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 84,
+"public_title": "$12.5K Per Month eCommerce Business in the Children Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/91280/"
+},
+{
+"listing_number": 92956,
+"listing_price": 69852,
+"average_monthly_net_profit": 2156,
+"average_monthly_gross_revenue": 13831,
+"annual_listing_multiple": "2.7",
+"first_made_money_at": "2021-03-01",
+"hours_worked_per_week": 3,
+"net_profit_trend_percent": -20,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 246,
+"public_title": "$13.8K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/92956/"
+},
+{
+"listing_number": 95453,
+"listing_price": 69787,
+"average_monthly_net_profit": 3231,
+"average_monthly_gross_revenue": 13321,
+"annual_listing_multiple": "1.8",
+"first_made_money_at": "2014-10-31",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -23,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 158,
+"public_title": "$13.3K Per Month Amazon FBA Business in the Home Niche",
+"monetizations": [
+"Amazon FBA",
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/95453/"
+},
+{
+"listing_number": 97467,
+"listing_price": 69031,
+"average_monthly_net_profit": 4109,
+"average_monthly_gross_revenue": 9445,
+"annual_listing_multiple": "1.4",
+"first_made_money_at": "2021-09-27",
+"hours_worked_per_week": 30,
+"net_profit_trend_percent": -9,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 79,
+"public_title": "$9.4K Per Month eCommerce Business in the Apparel & Accessories Niche",
+"monetizations": [
+"eCommerce",
+"DropShipping"
+],
+"url": "https://empireflippers.com/listing/97467/"
+},
+{
+"listing_number": 98172,
+"listing_price": 67889,
+"average_monthly_net_profit": 3772,
+"average_monthly_gross_revenue": 11474,
+"annual_listing_multiple": "1.5",
+"first_made_money_at": "2025-07-17",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": 1872,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 41,
+"public_title": "$11.5K Per Month Amazon FBA Business in the Hobbies Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/98172/"
+},
+{
+"listing_number": 91990,
+"listing_price": 67447,
+"average_monthly_net_profit": 2810,
+"average_monthly_gross_revenue": 24957,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2023-03-23",
+"hours_worked_per_week": 15,
+"net_profit_trend_percent": -56,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 263,
+"public_title": "$25.0K Per Month Amazon FBA Business in the Lifestyle Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/91990/"
+},
+{
+"listing_number": 88948,
+"listing_price": 66630,
+"average_monthly_net_profit": 2776,
+"average_monthly_gross_revenue": 32222,
+"annual_listing_multiple": "2.0",
+"first_made_money_at": "2020-01-31",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -20,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 379,
+"public_title": "$32.2K Per Month Amazon FBA Business in the Automotive Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/88948/"
+},
+{
+"listing_number": 81294,
+"listing_price": 63726,
+"average_monthly_net_profit": 2414,
+"average_monthly_gross_revenue": 33183,
+"annual_listing_multiple": "2.2",
+"first_made_money_at": "2022-10-10",
+"hours_worked_per_week": 5,
+"net_profit_trend_percent": -33,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 682,
+"public_title": "$33.8K Per Month Amazon FBA Business in the Medical Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/81294/"
+},
+{
+"listing_number": 97492,
+"listing_price": 63661,
+"average_monthly_net_profit": 3121,
+"average_monthly_gross_revenue": 3478,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2025-07-28",
+"hours_worked_per_week": 4,
+"net_profit_trend_percent": -30,
+"net_profit_trend_percent_months": 8,
+"days_on_marketplace": 64,
+"public_title": "$3.6K Per Month YouTube Channel in the Automotive Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/97492/"
+},
+{
+"listing_number": 98280,
+"listing_price": 56294,
+"average_monthly_net_profit": 2760,
+"average_monthly_gross_revenue": 5855,
+"annual_listing_multiple": "1.7",
+"first_made_money_at": "2023-02-05",
+"hours_worked_per_week": 2,
+"net_profit_trend_percent": 39,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 31,
+"public_title": "$5.9K Per Month Amazon KDP Business in the Children Niche",
+"monetizations": [
+"Amazon KDP"
+],
+"url": "https://empireflippers.com/listing/98280/"
+},
+{
+"listing_number": 97641,
+"listing_price": 55711,
+"average_monthly_net_profit": 2444,
+"average_monthly_gross_revenue": 5855,
+"annual_listing_multiple": "1.9",
+"first_made_money_at": "2022-09-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -54,
+"net_profit_trend_percent_months": 7,
+"days_on_marketplace": 15,
+"public_title": "$5.9K Per Month eCommerce Business in the Hobbies Niche",
+"monetizations": [
+"eCommerce"
+],
+"url": "https://empireflippers.com/listing/97641/"
+},
+{
+"listing_number": 98234,
+"listing_price": 55000,
+"average_monthly_net_profit": 3846,
+"average_monthly_gross_revenue": 4404,
+"annual_listing_multiple": "1.19",
+"first_made_money_at": "2025-11-10",
+"hours_worked_per_week": 14,
+"net_profit_trend_percent": 37,
+"net_profit_trend_percent_months": 6,
+"days_on_marketplace": 42,
+"public_title": "$4.4K Per Month YouTube Channel in the Entertainment Niche",
+"monetizations": [
+"YouTube"
+],
+"url": "https://empireflippers.com/listing/98234/"
+},
+{
+"listing_number": 93598,
+"listing_price": 48474,
+"average_monthly_net_profit": 1756,
+"average_monthly_gross_revenue": 9145,
+"annual_listing_multiple": "2.3",
+"first_made_money_at": "2023-06-01",
+"hours_worked_per_week": 10,
+"net_profit_trend_percent": -20,
+"net_profit_trend_percent_months": 12,
+"days_on_marketplace": 13,
+"public_title": "$9.1K Per Month Amazon FBA Business in the Baby Care Niche",
+"monetizations": [
+"Amazon FBA"
+],
+"url": "https://empireflippers.com/listing/93598/"
+}
+]
+}

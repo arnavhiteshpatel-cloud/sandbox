@@ -13,7 +13,8 @@ from .common import categorize, looks_like_person, to_float
 PAGE = 1000
 
 
-def soql_fetch(cfg, since, until, fetch=request_json):
+def soql_fetch(cfg, since, until, fetch=None):
+    fetch = fetch or request_json
     base = f"https://{cfg['domain']}/resource/{cfg['dataset']}.json"
     df = cfg["date_field"]
     where = f"{df} >= '{since.isoformat()}' AND {df} < '{until.isoformat()}T23:59:59'"
@@ -40,8 +41,8 @@ def _entity_slots(cfg, row):
             idxs = range(idxs[0], idxs[1] + 1)
         for i in idxs:
             f = (lambda k: spec[k].format(i=i)) if i is not None else (lambda k: spec[k])
-            name = row.get(f("name_field")) if spec.get("name_field") else None
-            if not name:
+            name = str(row.get(f("name_field")) or "").strip() if spec.get("name_field") else ""
+            if not name or name.upper() in {"N/A", "NA", "NONE", "UNKNOWN", "OWNER", "SELF", "HOMEOWNER"}:
                 continue
             role = spec.get("role", "")
             if spec.get("type_field"):
@@ -56,16 +57,22 @@ def _entity_slots(cfg, row):
                    g("zip_field") or "")
 
 
-def run(con, cfg, since, until, fetch=request_json):
+def run(con, cfg, since, until, fetch=None):
+    fetch = fetch or request_json
+    return process_rows(con, cfg, soql_fetch(cfg, since, until, fetch))
+
+
+def process_rows(con, cfg, rows):
+    """Shared by every tabular adapter (Socrata, ArcGIS): one record per row, one signal per configured entity."""
     stats = {"fetched": 0, "new_records": 0, "signals": 0}
-    for row in soql_fetch(cfg, since, until, fetch):
+    for row in rows:
         stats["fetched"] += 1
         rid = str(row.get(cfg["id_field"]) or "")
         if not rid:
             continue
         date = (row.get(cfg["date_field"]) or "")[:10]
-        url = cfg.get("url_template", "").format(**{k: v for k, v in row.items() if isinstance(v, str)}) \
-            if cfg.get("url_template") else f"https://{cfg['domain']}/d/{cfg['dataset']}"
+        url = cfg.get("url_template", "").format(**{k: v for k, v in row.items() if isinstance(v, (str, int))}) \
+            if cfg.get("url_template") else cfg.get("source_page", "")
         record_id, is_new = insert_record(con, cfg["id"], rid, date, url, row)
         stats["new_records"] += int(is_new)
         title = " | ".join(str(row.get(f, "")) for f in cfg.get("title_fields", []) if row.get(f))

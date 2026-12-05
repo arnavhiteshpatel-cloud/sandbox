@@ -1,0 +1,506 @@
+{
+ "retrieved": "2026-12-05",
+ "query": "DLA awards <=$15k Apr-Sep 2026 to GovParts LLC and Hoosier Industrial Supply (page 2 by amount desc); offers from award detail endpoint",
+ "rows": [
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7M126P5657",
+   "amount": 12569.8,
+   "desc": "8512025394!CARTRIDGE,PURIFICAT",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M126P5657_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A726PA228",
+   "amount": 12242.88,
+   "desc": "8512069515!CONTAINER ASSEMBLY,",
+   "offers": "5",
+   "set_aside": "SMALL BUSINESS SET ASIDE - TOTAL",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A726PA228_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L026F2682",
+   "amount": 12197.5,
+   "desc": "8512032243!SHAFT,AXLE,AUTOMOTI",
+   "offers": null,
+   "set_aside": null,
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L026F2682_9700_SPE7L426D61LJ_9700"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE8E626V1442",
+   "amount": 11850.0,
+   "desc": "8512127373!SET TOOL",
+   "offers": "5",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8E626V1442_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A726P9850",
+   "amount": 11800.0,
+   "desc": "8512049412!PLUG,ANODE RETAININ",
+   "offers": "1",
+   "set_aside": "SMALL BUSINESS SET ASIDE - TOTAL",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A726P9850_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L326V2700",
+   "amount": 11776.0,
+   "desc": "8512016898!COOLING KIT,GUN BAR",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L326V2700_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7MC26V2212",
+   "amount": 11560.56,
+   "desc": "8512045957!VALVE,REGULATING,FL",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7MC26V2212_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L326P2734",
+   "amount": 11464.08,
+   "desc": "8511963272!FILTER ELEMENT,INTA",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L326P2734_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7M426V5231",
+   "amount": 11445.66,
+   "desc": "8512312967!CHARGING AND TESTIN",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M426V5231_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A626V237G",
+   "amount": 11352.11,
+   "desc": "8512211360!BUSHING,SLEEVE",
+   "offers": "5",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626V237G_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A626V304H",
+   "amount": 11297.24,
+   "desc": "8512298289!BEARING,PLAIN,ROD END",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626V304H_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A626V238Y",
+   "amount": 11248.0,
+   "desc": "8512211658!JUNCTION BOX",
+   "offers": "7",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626V238Y_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L026F6840",
+   "amount": 11220.0,
+   "desc": "8512332066!PARTS KIT,SEAL REPLACEMENT,ME",
+   "offers": null,
+   "set_aside": null,
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L026F6840_9700_SPE7L126D62BD_9700"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L126V033Q",
+   "amount": 11028.15,
+   "desc": "8512153224!RUNNER",
+   "offers": "6",
+   "set_aside": "WOMEN OWNED SMALL BUSINESS",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126V033Q_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A726P9618",
+   "amount": 10947.69,
+   "desc": "8512041229!PLUG,PROTECTIVE,DUS",
+   "offers": "5",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A726P9618_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L026F6345",
+   "amount": 10910.79,
+   "desc": "8512288035!RUNNER",
+   "offers": null,
+   "set_aside": null,
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L026F6345_9700_SPE7L126D62WQ_9700"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L126V138G",
+   "amount": 10725.0,
+   "desc": "8512270986!RETAINER ASSEMBLY,QUICK RELEA",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126V138G_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L126F9524",
+   "amount": 10560.0,
+   "desc": "8512161451!STRIKE,CATCH",
+   "offers": null,
+   "set_aside": null,
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126F9524_9700_SPE7L126D62PL_9700"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A626V118H",
+   "amount": 10446.0,
+   "desc": "8512105427!MAINTENANCE KIT,AIR",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626V118H_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE8E626V1483",
+   "amount": 10350.0,
+   "desc": "8512139882!SET TOOL",
+   "offers": "8",
+   "set_aside": "SMALL BUSINESS SET ASIDE - TOTAL",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8E626V1483_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7M426V2660",
+   "amount": 9990.0,
+   "desc": "8511985850!CHARGING AND TESTIN",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M426V2660_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7MC26V2965",
+   "amount": 9880.0,
+   "desc": "8512147868!VALVE,GATE",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7MC26V2965_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A726V4351",
+   "amount": 9833.0,
+   "desc": "8512259755!BUSHING,SLEEVE",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A726V4351_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE7L126V7435",
+   "amount": 9765.0,
+   "desc": "8512017115!MAGNET,PERMANENT",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126V7435_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "GOVPARTS LLC",
+   "award_id": "SPE4A626V9280",
+   "amount": 9588.0,
+   "desc": "8511950084!BEARING,PLAIN,ROD E",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626V9280_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE4A626PW354",
+   "amount": 10827.81,
+   "desc": "8512209340!BEARING,SLEEVE",
+   "offers": "2",
+   "set_aside": "SMALL BUSINESS SET ASIDE - TOTAL",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626PW354_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7L126V7526",
+   "amount": 10795.2,
+   "desc": "8512021471!SPACER,RING",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126V7526_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M126V7223",
+   "amount": 10636.92,
+   "desc": "8511985907!PARTS KIT,COMPRESSO",
+   "offers": "1",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M126V7223_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE8E626V1840",
+   "amount": 10379.4,
+   "desc": "8512253560!NOZZLE,FIRE EXTINGU",
+   "offers": "18",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8E626V1840_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M126V2919",
+   "amount": 10330.24,
+   "desc": "8511778985!RAM,HYDRAULIC",
+   "offers": "5",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M126V2919_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7L526P2263",
+   "amount": 10257.43,
+   "desc": "8512216459!CYLINDER,ENGINE STA",
+   "offers": "4",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L526P2263_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE8E726P0851",
+   "amount": 10249.2,
+   "desc": "8512132250!FAN,VANEAXIAL",
+   "offers": "1",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8E726P0851_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7L126V7459",
+   "amount": 10238.8,
+   "desc": "8512019206!PIN,STRAIGHT,HEADED",
+   "offers": "4",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126V7459_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7MC26V0187",
+   "amount": 10097.64,
+   "desc": "8511706477!VALVE,TEE",
+   "offers": "4",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7MC26V0187_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M226P0886",
+   "amount": 9974.92,
+   "desc": "8511795949!TERMINAL JUNCTION B",
+   "offers": "7",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M226P0886_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7L126P6480",
+   "amount": 9952.2,
+   "desc": "8512072224!SEAL,ANTIPILFERAGE",
+   "offers": "5",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126P6480_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M226V3618",
+   "amount": 9891.75,
+   "desc": "8512130243!PACKING,PREFORMED",
+   "offers": "7",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M226V3618_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE4A626PM145",
+   "amount": 9803.43,
+   "desc": "8512028319!BEARING,SLEEVE",
+   "offers": "7",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626PM145_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE4A726P9907",
+   "amount": 9782.2,
+   "desc": "8512053216!BALANCE WEIGHT,AILE",
+   "offers": "6",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A726P9907_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7L526P2441",
+   "amount": 9346.46,
+   "desc": "8512253308!SPR ING,HELICAL,EXTE",
+   "offers": "2",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L526P2441_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE8E626V1964",
+   "amount": 9215.7,
+   "desc": "8512298174!HOSE ASSY,OXYGEN",
+   "offers": "4",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8E626V1964_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE8EE26V0857",
+   "amount": 8954.0,
+   "desc": "8512289479!WINCH,DRUM,POWER OP",
+   "offers": "14",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8EE26V0857_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE4A726V4323",
+   "amount": 8787.6,
+   "desc": "8512256532!CABLE ASSEMBLY,CONTROL",
+   "offers": "4",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A726V4323_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7MC26V4187",
+   "amount": 8778.0,
+   "desc": "8512333572!DISK,RUPTURABLE",
+   "offers": "8",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7MC26V4187_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M126V7625",
+   "amount": 8726.77,
+   "desc": "8512017000!PARTS KIT,PRESSURE",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M126V7625_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7L126V118Z",
+   "amount": 8600.0,
+   "desc": "8512245648!SPRING,HELICAL,TORS",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7L126V118Z_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7MC26V3355",
+   "amount": 8541.0,
+   "desc": "8512203033!REPAIR KIT,VALVE",
+   "offers": "6",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7MC26V3355_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M426P1773",
+   "amount": 8460.0,
+   "desc": "8511860895!GASKET",
+   "offers": "3",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M426P1773_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE4A626V227F",
+   "amount": 8140.0,
+   "desc": "8512200090!KEY,MACHINE",
+   "offers": "5",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE4A626V227F_9700_-NONE-_-NONE-"
+  },
+  {
+   "recipient": "HOOSIER INDUSTRIAL SUPPLY",
+   "award_id": "SPE7M526V4327",
+   "amount": 8006.6,
+   "desc": "8512080351!COIL ASSEMBLY,ELECT",
+   "offers": "1",
+   "set_aside": "NO SET ASIDE USED.",
+   "proc": "SIMPLIFIED ACQUISITION",
+   "url": "https://www.usaspending.gov/award/CONT_AWD_SPE7M526V4327_9700_-NONE-_-NONE-"
+  }
+ ]
+}

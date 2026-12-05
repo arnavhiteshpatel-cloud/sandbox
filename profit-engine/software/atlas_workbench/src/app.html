@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Workbench — equipment finance toolkit</title>
+<style>
+:root{--fg:#1c2330;--mut:#5d6778;--line:#e2e5ea;--bg:#fff;--panel:#f6f7f9;--acc:#1f5fa8;--ok:#0d7a4f;--bad:#b23b3b;--warn:#8a6412}
+@media(prefers-color-scheme:dark){:root{--fg:#e7eaf0;--mut:#9aa4b5;--line:#2b323d;--bg:#13161b;--panel:#1a1e25;--acc:#6ea8ff;--ok:#41c48c;--bad:#ff7b7b;--warn:#e0b04a}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--fg);background:var(--bg)}
+header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header small{color:var(--mut)}
+nav{display:flex;gap:4px;padding:8px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{font:inherit;border:0;background:none;padding:7px 12px;border-radius:6px;color:var(--mut);cursor:pointer}
+nav button.on{background:var(--panel);color:var(--fg);font-weight:600}
+main{padding:18px 22px;max-width:1150px}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:3px;color:var(--mut);font-size:12px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border-radius:8px;padding:12px 14px;margin:10px 0}
+.kpi{display:flex;gap:26px;flex-wrap:wrap}.kpi div b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.kpi div span{color:var(--mut);font-size:12px}
+.note{color:var(--mut);font-size:12px}.warn{color:var(--warn)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+button.p{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+button.s{font:inherit;background:none;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:4px 14px}.chk label{flex-direction:row;align-items:center;gap:6px;color:var(--fg);font-size:13px}
+.banner{border-left:3px solid var(--warn);padding:6px 10px;background:var(--panel);margin-bottom:12px;font-size:13px}
+</style></head><body>
+<header><h1>Atlas Workbench</h1><small>Equipment-finance brokerage toolkit · works offline · data stays in this browser</small></header>
+<nav id="tabs"></nav><main>
+
+<section id="calc" data-title="Payment & structures">
+<div class="grid">
+<label>Equipment cost ($)<input id="c_amt" type="number" value="85000"></label>
+<label>Down payment ($)<input id="c_down" type="number" value="0"></label>
+<label>Customer rate (APR %)<input id="c_rate" type="number" step="0.01" value="11.5"></label>
+<label>Term (months)<input id="c_n" type="number" value="60"></label>
+<label>Advance payments<select id="c_adv"><option>0</option><option selected>1</option><option>2</option></select></label>
+<label>FMV residual assumption (%)<input id="c_res" type="number" value="15"></label>
+<label>Documentation fee ($)<input id="c_doc" type="number" value="350"></label>
+</div>
+<div class="card kpi" id="c_kpi"></div>
+<table id="c_tbl"></table>
+<p class="note">FMV residuals and FMV lease rates are set by the funder; the value here is your assumption. Payments are estimates for discussion, not quotes. Tax treatment (e.g. Section 179) depends on the customer's situation: refer them to their tax adviser.</p>
+</section>
+
+<section id="comm" data-title="Commission">
+<div class="grid">
+<label>Amount financed ($)<input id="m_amt" type="number" value="85000"></label>
+<label>Funder buy rate (APR %)<input id="m_buy" type="number" step="0.01" value="9.5"></label>
+<label>Customer sell rate (APR %)<input id="m_sell" type="number" step="0.01" value="11.5"></label>
+<label>Term (months)<input id="m_n" type="number" value="60"></label>
+<label>Advance payments<select id="m_adv"><option>0</option><option selected>1</option><option>2</option></select></label>
+<label>Doc fee you keep ($)<input id="m_doc" type="number" value="0"></label>
+<label>Rep split (% of gross)<input id="m_rep" type="number" value="0"></label>
+<label>Clawback reserve (% of gross)<input id="m_claw" type="number" value="5"></label>
+</div>
+<div class="card kpi" id="m_kpi"></div>
+<div class="grid"><label>Target commission (points)<input id="m_pts" type="number" step="0.25" value="5"></label></div>
+<div class="card" id="m_inv"></div>
+<p class="note">Assumes the funder pays the broker the present value of the rate spread at the buy rate (a common program design). Some funders cap points, pay flat fees, or claw back commission on early payoff/default: use each funder's actual broker agreement.</p>
+</section>
+
+<section id="fund" data-title="Funder match">
+<div class="banner" id="f_src"></div>
+<div class="grid">
+<label>Deal amount ($)<input id="f_amt" type="number" value="85000"></label>
+<label>Guarantor FICO<input id="f_fico" type="number" value="680"></label>
+<label>Years in business<input id="f_tib" type="number" step="0.5" value="3"></label>
+<label>Equipment keyword<input id="f_eq" placeholder="truck, medical, construction…"></label>
+<label>State<input id="f_st" maxlength="2" placeholder="IL"></label>
+</div>
+<table id="f_tbl"></table>
+<p class="note">Green = meets every criterion the funder publishes. Grey "?" = the funder does not publish that criterion: confirm with the funder's rep. Never submit a deal to a funder you have not signed a broker agreement with.</p>
+</section>
+
+<section id="sim" data-title="Training simulator">
+<div class="banner"><b>Synthetic training cases.</b> Businesses, people and numbers are fictitious. The credit tiers, document thresholds, rate/point bands and term limits are a simplified teaching model, not any funder's credit policy, and grades are not predictions of real approvals. Replace the rules with your funders' actual guidelines as you sign them.</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+<button class="p" id="s_new">New case</button><label style="flex-direction:row;align-items:center;gap:6px">Case #<input id="s_seed" type="number" style="width:90px"></label><button class="s" id="s_load">Load</button>
+<span class="note" id="s_hist"></span></div>
+<div class="card" id="s_case"></div>
+<h3>Your assessment</h3>
+<div class="grid">
+<label>Credit tier / program<select id="s_dec"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>Startup</option><option value="decline-likely">Decline likely / fix first</option></select></label>
+<label>Funder category<select id="s_fun"></select></label>
+<label>Proposed term (months, 0 if none)<input id="s_term" type="number"></label>
+<label>Estimated commission ($)<input id="s_comm" type="number"></label>
+</div>
+<b>Missing documents you would request</b><div class="chk" id="s_docs"></div>
+<b>Red flags & compliance issues</b><div class="chk" id="s_flags"></div>
+<p><button class="p" id="s_grade">Grade my answer</button></p>
+<div id="s_result"></div>
+</section>
+
+<section id="obj" data-title="Dealer objections">
+<p class="note">Write your answer first, then reveal the model response. Practise out loud.</p><div id="o_list"></div>
+</section>
+
+<section id="pipe" data-title="Pipeline & commissions">
+<div class="grid">
+<label>Customer / deal<input id="p_name"></label><label>Dealer / source<input id="p_src"></label>
+<label>Amount ($)<input id="p_amt" type="number"></label><label>Funder<input id="p_fun"></label>
+<label>Stage<select id="p_stage"><option>Lead</option><option>Application</option><option>Submitted</option><option>Approved</option><option>Docs out</option><option>Funded</option><option>Declined</option><option>Lost</option></select></label>
+<label>Expected commission ($)<input id="p_comm" type="number"></label>
+</div>
+<button class="p" id="p_add">Add / update deal</button> <button class="s" id="p_csv">Export CSV</button> <button class="s" id="p_imp">Import CSV</button><input type="file" id="p_file" accept=".csv" hidden>
+<div class="card kpi" id="p_kpi"></div><table id="p_tbl"></table>
+<p class="note">Stored only in this browser's local storage. Export regularly as a backup. Stage probabilities for the weighted pipeline: Lead 5%, Application 15%, Submitted 30%, Approved 60%, Docs out 80%, Funded 100%.</p>
+</section>
+</main>
+<script>/*FINANCE*/</script>
+<script>/*SIMULATOR*/</script>
+<script>const FUNDERS = /*FUNDERS*/; const FUNDERS_META = /*FUNDERS_META*/;</script>
+<script>
+'use strict';
+const F = AtlasFinance, S = AtlasSim, $ = id => document.getElementById(id);
+const usd = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString();
+const usd2 = x => '$' + x.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = x => (x * 100).toFixed(2) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = id => parseFloat($(id).value) || 0;
+
+// tabs
+document.querySelectorAll('section').forEach((s, i) => {
+  const b = document.createElement('button'); b.textContent = s.dataset.title;
+  b.onclick = () => { document.querySelectorAll('section,nav button').forEach(x => x.classList.remove('on')); s.classList.add('on'); b.classList.add('on'); location.hash = s.id; };
+  $('tabs').appendChild(b); if ((location.hash.slice(1) || 'calc') === s.id) { s.classList.add('on'); b.classList.add('on'); }
+});
+
+// calculator
+function calc() {
+  const amt = num('c_amt') - num('c_down'), r = num('c_rate') / 100, n = num('c_n'), adv = +$('c_adv').value;
+  if (amt <= 0 || n <= adv) { $('c_kpi').innerHTML = '<span class="bad">Check amount and term.</span>'; return; }
+  const rows = F.compareStructures({amount: amt, rate: r, n, advance: adv, fmvResidualPct: num('c_res') / 100, docFee: num('c_doc')});
+  const efa = rows[0];
+  $('c_kpi').innerHTML = `<div><b>${usd2(efa.payment)}</b><span>monthly (EFA)</span></div><div><b>${efa.rateFactor.toFixed(4)}</b><span>rate factor</span></div>
+    <div><b>${usd(adv * efa.payment + num('c_down') + num('c_doc'))}</b><span>due at signing</span></div><div><b>${usd(efa.costOfFinancing)}</b><span>total finance cost</span></div>`;
+  $('c_tbl').innerHTML = '<tr><th>Structure</th><th class="n">Payment</th><th class="n">Rate factor</th><th class="n">Residual</th><th class="n">Total paid</th><th class="n">Cost of financing</th><th>Note</th></tr>' +
+    rows.map(x => `<tr><td>${x.name}</td><td class="n">${usd2(x.payment)}</td><td class="n">${x.rateFactor.toFixed(4)}</td><td class="n">${usd(x.residual)}</td><td class="n">${usd(x.totalPaid)}</td><td class="n">${usd(x.costOfFinancing)}</td><td class="note">${x.note}</td></tr>`).join('');
+}
+['c_amt','c_down','c_rate','c_n','c_adv','c_res','c_doc'].forEach(i => $(i).addEventListener('input', calc)); calc();
+
+// commission
+function comm() {
+  const a = num('m_amt'), buy = num('m_buy') / 100, sell = num('m_sell') / 100, n = num('m_n'), adv = +$('m_adv').value;
+  if (a <= 0 || n <= adv) return;
+  const sc = F.spreadCommission(a, buy, sell, n, 0, adv);
+  const d = F.brokerDeal({amount: a, spreadCommissionUsd: sc.commission, docFeeRetained: num('m_doc'), repSplit: num('m_rep') / 100, clawbackReservePct: num('m_claw') / 100});
+  $('m_kpi').innerHTML = `<div><b>${usd2(sc.payment)}</b><span>customer payment</span></div><div><b>${usd(sc.commission)}</b><span>spread commission (${(sc.points * 100).toFixed(2)} pts)</span></div>
+    <div><b>${usd(d.gross)}</b><span>gross incl. doc fee</span></div><div><b>${usd(d.net)}</b><span>net after rep & reserve</span></div>`;
+  const target = num('m_pts') / 100, sr = F.sellRateForPoints(a, buy, target, n, 0, adv);
+  $('m_inv').innerHTML = `To earn <b>${(target * 100).toFixed(2)} points (${usd(a * target)})</b> at a ${pct(buy)} buy rate, the customer rate must be <b>${pct(sr)}</b>
+    (payment ${usd2(F.payment(a, sr, n, 0, adv))}/mo). Check that rate against what the customer can get elsewhere before quoting it.`;
+}
+['m_amt','m_buy','m_sell','m_n','m_adv','m_doc','m_rep','m_claw','m_pts'].forEach(i => $(i).addEventListener('input', comm)); comm();
+
+// funder match
+$('f_src').innerHTML = FUNDERS.length ? `${FUNDERS.length} funders from public broker-program pages (${esc(FUNDERS_META.source)}, retrieved ${esc(FUNDERS_META.retrieved)}). Criteria are only what each funder publishes; verify before submitting.`
+  : 'No funder list embedded. Put a funders.csv next to build.py (see README) and rebuild.';
+function fund() {
+  const a = num('f_amt'), fico = num('f_fico'), tib = num('f_tib'), eq = $('f_eq').value.trim().toLowerCase(), st = $('f_st').value.trim().toUpperCase();
+  const chk = (v, ok) => v === null || v === undefined || v === '' ? '?' : ok ? '✓' : '✗';
+  const rows = FUNDERS.map(f => {
+    const c = {
+      fico: chk(f.min_fico, fico >= +f.min_fico), tib: chk(f.min_tib_years, tib >= +f.min_tib_years),
+      amt: chk(f.max_deal_usd, a <= +f.max_deal_usd), app: chk(f.app_only_max_usd, a <= +f.app_only_max_usd),
+      su: tib < 2 ? chk(f.startups_ok, String(f.startups_ok).toLowerCase().startsWith('y')) : '–',
+      eq: eq ? chk(f.equipment_focus, String(f.equipment_focus).toLowerCase().includes(eq) || /general|all/i.test(f.equipment_focus)) : '–',
+      st: st ? chk(f.states, /all|nation|usa/i.test(f.states) || String(f.states).toUpperCase().includes(st)) : '–',
+    };
+    const vals = Object.values(c), fails = vals.filter(v => v === '✗').length, unk = vals.filter(v => v === '?').length;
+    return {f, c, fails, unk};
+  }).sort((x, y) => x.fails - y.fails || x.unk - y.unk);
+  const cell = v => `<td class="n ${v === '✓' ? 'ok' : v === '✗' ? 'bad' : 'note'}">${v}</td>`;
+  $('f_tbl').innerHTML = '<tr><th>Funder</th><th class="n">FICO</th><th class="n">TIB</th><th class="n">Max deal</th><th class="n">App-only</th><th class="n">Start-up</th><th class="n">Equip.</th><th class="n">State</th><th>Published criteria / notes</th></tr>' +
+    rows.map(({f, c, fails}) => `<tr style="${fails ? 'opacity:.55' : ''}"><td><a href="${esc(f.broker_program_url || f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a></td>${['fico','tib','amt','app','su','eq','st'].map(k => cell(c[k])).join('')}
+    <td class="note">${esc([f.min_fico && 'FICO ≥' + f.min_fico, f.min_tib_years && 'TIB ≥' + f.min_tib_years + 'y', f.app_only_max_usd && 'app-only ≤ $' + (+f.app_only_max_usd).toLocaleString(), f.equipment_focus, f.notes].filter(Boolean).join(' · '))}</td></tr>`).join('');
+}
+['f_amt','f_fico','f_tib','f_eq','f_st'].forEach(i => $(i).addEventListener('input', fund)); fund();
+
+// simulator
+let cur = null;
+for (const [k, v] of Object.entries(S.FUNDER_CATS)) $('s_fun').add(new Option(v, k));
+$('s_fun').insertBefore(new Option('—', ''), $('s_fun').firstChild); $('s_fun').value = '';
+$('s_docs').innerHTML = Object.entries(S.DOCS).map(([k, v]) => `<label><input type="checkbox" value="${k}">${esc(v)}</label>`).join('');
+$('s_flags').innerHTML = Object.entries(S.RED_FLAGS).map(([k, v]) => `<label><input type="checkbox" value="${k}">${esc(v)}</label>`).join('');
+function showCase(seed) {
+  cur = S.generateCase(seed); $('s_seed').value = seed; const c = cur, b = c.business, g = c.guarantor, e = c.equipment, q = c.request;
+  $('s_case').innerHTML = `<b>${esc(b.name)}</b> — ${esc(b.industry)}, ${esc(b.entity)}, ${b.tibYears} years in business, ${b.state}<br>
+  Revenue ${usd(b.annualRevenue)}/yr · avg daily balance ${usd(b.avgDailyBalance)} · NSFs last 3 months: ${b.nsf3mo} · paid-as-agreed equipment loans: ${b.paidAsAgreedEquipmentLoans}<br>
+  Guarantor: FICO ${g.fico}, owns ${g.ownershipPct}% · open tax lien: ${g.openTaxLien ? 'yes' : 'no'} · judgment: ${g.judgment ? 'yes' : 'no'} · bankruptcy: ${g.bankruptcy ? (g.bankruptcy.discharged ? 'discharged ' : 'OPEN, filed ') + g.bankruptcy.yearsAgo + ' yrs ago' : 'none'} · inquiries last 90 days: ${g.inquiries90d}<br>
+  Equipment: ${e.condition} ${esc(e.type)}${e.ageYears ? ', ' + e.ageYears + ' years old' : ''}${e.titled ? ' (titled)' : ''} from ${esc(e.vendorType)} · invoice ${usd(e.price)} · market-value guide ${usd(e.marketValue)} ${e.vendorNote ? '<br><i>' + esc(e.vendorNote) + '</i>' : ''}<br>
+  Request: finance ${usd(q.amount)}${q.downPayment ? ' after ' + usd(q.downPayment) + ' down' : ''} over ${q.termMonths} months<br>
+  Documents received: ${c.provided.map(d => esc(S.DOCS[d])).join('; ')}`;
+  $('s_result').innerHTML = ''; document.querySelectorAll('#s_docs input,#s_flags input').forEach(x => x.checked = false);
+  ['s_dec','s_fun','s_term','s_comm'].forEach(i => $(i).value = '');
+}
+$('s_new').onclick = () => showCase(1 + Math.floor(Math.random() * 1e6));
+$('s_load').onclick = () => showCase(+$('s_seed').value || 1);
+$('s_grade').onclick = () => {
+  const ans = {decision: $('s_dec').value, funder: $('s_fun').value, term: num('s_term'), commission: num('s_comm'),
+    missing: [...document.querySelectorAll('#s_docs input:checked')].map(x => x.value), flags: [...document.querySelectorAll('#s_flags input:checked')].map(x => x.value)};
+  const g = S.grade(cur, ans), ref = g.reference;
+  const hist = JSON.parse(localStorage.getItem('atlas_sim_hist') || '[]'); hist.push({seed: cur.seed, score: g.score, at: new Date().toISOString()}); localStorage.setItem('atlas_sim_hist', JSON.stringify(hist.slice(-500)));
+  $('s_hist').textContent = `${hist.length} graded · last 10 avg ${Math.round(hist.slice(-10).reduce((s, h) => s + h.score, 0) / Math.min(10, hist.length))}`;
+  $('s_result').innerHTML = `<div class="card"><b style="font-size:18px">${g.score}/100</b><table>${g.items.map(i => `<tr><td class="${i.ok ? 'ok' : i.partial > 0 ? 'warn' : 'bad'}">${i.ok ? '✓' : i.partial > 0 ? '~' : '✗'}</td><td>${esc(i.label)}</td><td class="note">${esc(i.explain)}</td></tr>`).join('')}</table>
+  ${ref.rateBand ? `<div class="note">Teaching-model rate band for this program: ${pct(ref.rateBand[0])}–${pct(ref.rateBand[1])}.</div>` : ''}${ref.notes.map(n => `<div class="note">• ${esc(n)}</div>`).join('')}</div>`;
+};
+showCase(1 + Math.floor(Math.random() * 1e6));
+
+// objections
+$('o_list').innerHTML = S.OBJECTIONS.map((o, i) => `<div class="card"><b>“${esc(o.q)}”</b><textarea rows="2" style="width:100%;margin:6px 0" placeholder="Your answer…"></textarea>
+<details><summary>Model response</summary><p>${esc(o.a)}</p><p class="note">Key points: ${o.keys.map(esc).join(' · ')}</p></details></div>`).join('');
+
+// pipeline
+const PROB = {Lead: .05, Application: .15, Submitted: .3, Approved: .6, 'Docs out': .8, Funded: 1, Declined: 0, Lost: 0};
+const P = () => JSON.parse(localStorage.getItem('atlas_pipeline') || '[]'), save = d => localStorage.setItem('atlas_pipeline', JSON.stringify(d));
+function pipe() {
+  const d = P(), funded = d.filter(x => x.stage === 'Funded'), open = d.filter(x => !['Funded', 'Declined', 'Lost'].includes(x.stage));
+  const closed = d.filter(x => ['Funded', 'Declined', 'Lost'].includes(x.stage));
+  $('p_kpi').innerHTML = `<div><b>${usd(funded.reduce((s, x) => s + x.comm, 0))}</b><span>commission funded</span></div>
+  <div><b>${usd(open.reduce((s, x) => s + x.comm * PROB[x.stage], 0))}</b><span>weighted open pipeline</span></div>
+  <div><b>${usd(funded.reduce((s, x) => s + x.amt, 0))}</b><span>volume funded</span></div><div><b>${closed.length ? Math.round(100 * funded.length / closed.length) + '%' : '–'}</b><span>closed-won rate</span></div>`;
+  $('p_tbl').innerHTML = '<tr><th>Deal</th><th>Source</th><th class="n">Amount</th><th>Funder</th><th>Stage</th><th class="n">Commission</th><th>Updated</th><th></th></tr>' +
+    d.map((x, i) => `<tr><td>${esc(x.name)}</td><td>${esc(x.src)}</td><td class="n">${usd(x.amt)}</td><td>${esc(x.fun)}</td><td>${esc(x.stage)}</td><td class="n">${usd(x.comm)}</td><td class="note">${esc(x.at.slice(0, 10))}</td>
+    <td><button class="s" data-e="${i}">edit</button> <button class="s" data-d="${i}">×</button></td></tr>`).join('');
+}
+$('p_add').onclick = () => {
+  const name = $('p_name').value.trim(); if (!name) return;
+  const d = P(), row = {name, src: $('p_src').value, amt: num('p_amt'), fun: $('p_fun').value, stage: $('p_stage').value, comm: num('p_comm'), at: new Date().toISOString()};
+  const i = d.findIndex(x => x.name === name); if (i >= 0) d[i] = row; else d.push(row); save(d); pipe();
+};
+$('p_tbl').onclick = e => {
+  const d = P();
+  if (e.target.dataset.d !== undefined && confirm('Delete this deal?')) { d.splice(+e.target.dataset.d, 1); save(d); pipe(); }
+  if (e.target.dataset.e !== undefined) { const x = d[+e.target.dataset.e]; $('p_name').value = x.name; $('p_src').value = x.src; $('p_amt').value = x.amt; $('p_fun').value = x.fun; $('p_stage').value = x.stage; $('p_comm').value = x.comm; }
+};
+const COLS = ['name', 'src', 'amt', 'fun', 'stage', 'comm', 'at'];
+$('p_csv').onclick = () => {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = [COLS.join(','), ...P().map(x => COLS.map(k => q(x[k])).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'atlas_pipeline.csv'; a.click();
+};
+$('p_imp').onclick = () => $('p_file').click();
+$('p_file').onchange = async e => {
+  const text = await e.target.files[0].text(), lines = text.trim().split(/\r?\n/).slice(1);
+  const parse = l => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
+  const rows = lines.map(l => { const v = parse(l); const o = Object.fromEntries(COLS.map((k, i) => [k, v[i] ?? ''])); o.amt = +o.amt || 0; o.comm = +o.comm || 0; return o; });
+  if (confirm(`Replace current pipeline with ${rows.length} imported deals?`)) { save(rows); pipe(); }
+};
+pipe();
+</script></body></html>

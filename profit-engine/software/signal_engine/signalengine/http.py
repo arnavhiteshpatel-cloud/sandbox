@@ -1,6 +1,7 @@
 """Small HTTP client: retries with backoff, polite rate limit, identifiable user agent. Standard library only."""
 from __future__ import annotations
 
+import http.client
 import json
 import time
 import urllib.error
@@ -47,7 +48,7 @@ def request_json(url: str, *, params: dict | None = None, body: dict | None = No
             if e.code not in (429, 500, 502, 503, 504):
                 detail = e.read()[:300].decode("utf-8", "replace")
                 raise FetchError(f"HTTP {e.code} for {url}: {detail}") from e
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, OSError, json.JSONDecodeError) as e:
             last_err = e
         time.sleep(min(60, 2 ** attempt * 2))
     raise FetchError(f"giving up on {url}: {last_err}")
