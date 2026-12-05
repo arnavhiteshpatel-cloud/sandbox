@@ -48,6 +48,8 @@ Scores are out of 100: demand 25, acquisition 25, net profit 15, hours 15, capit
 | J-06 | RT4 | REJECT | 14 | $0 / $0 / $150 | 0.02 | 0.93 | 3.0 | $50 | $50 | No acquisition route for a non-credentialed seller against certified safety consultants; ~40 h setup tracking proprietary ISN/Avetta protocols; refund and liability risk if RAVS review fails |
 | C-05 | RT1 | REJECT | 12 | $0 / $0 / $0 | 0.01 | 0.97 | 0 | $0 | $0 | No permitted machine-readable buylist + ask feed pair exists outside MTG: TCGplayer buylist closed 2024-07-17, Card Kingdom has no Pokemon buylist (collections by email approval only), Mana Pool is MTG-only; remaining store buylists are capped JS apps requiri… |
 
+*C-03 note:* its reason cites seller depth ("1-4 copies per seller", "13-19 sellers" per basket). Those figures came from the card-page fetches that breached Mana Pool's Terms (see the end of this file) and are not used for decisions. The $1.35 per-seller package fee is from Mana Pool's published terms and stands. The C-03 decision rests on the scanner's Stage A test and, only if that passes, a real test basket.
+
 ## Survivors in full: reason and the cheapest test
 
 ### N-01 (RT3): VALIDATE WITH A LOW-COST EXPERIMENT, score 74

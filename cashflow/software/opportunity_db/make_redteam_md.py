@@ -87,7 +87,11 @@ def main():
         L.append(f"| {v['id']} | {v['team']} | {v['verdict']} | {v.get('score', '?')} | {money(c)} / {money(b)} / "
                  f"{money(o)} | {v.get('p250', '?')} | {v.get('p_fail', '?')} | {v.get('hours_week', '?')} | "
                  f"{money(v.get('cash_before_revenue'))} | {money(v.get('max_loss'))} | {cell(v['reason'])} |")
-    L += ["", "## Survivors in full: reason and the cheapest test", ""]
+    L += ["", "*C-03 note:* its reason cites seller depth (\"1-4 copies per seller\", \"13-19 sellers\" per basket). Those figures "
+          "came from the card-page fetches that breached Mana Pool's Terms (see the end of this file) and are not used for decisions. "
+          "The $1.35 per-seller package fee is from Mana Pool's published terms and stands. The C-03 decision rests on the "
+          "scanner's Stage A test and, only if that passes, a real test basket.",
+          "", "## Survivors in full: reason and the cheapest test", ""]
     for v in rows:
         if v["verdict"] == "REJECT":
             continue
