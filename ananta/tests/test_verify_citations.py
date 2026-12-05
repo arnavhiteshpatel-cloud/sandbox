@@ -282,3 +282,44 @@ def test_nli_checker_on_probe_set():
         flagged[r["category"]] += v.label == "contradicts"
     assert flagged["faithful"] == 0
     assert flagged["reversal"] >= 15                 # measured 16 of 23 (docs/phase2/changes/citations.md)
+
+
+class _GitaSpeakers:
+    """The Gītā speaker aliases, as in knowledge/speakers.json, without the library."""
+    _alias = {"krishna": "krishna", "krsna": "krishna", "the lord": "krishna", "lord": "krishna", "arjuna": "arjuna"}
+
+    def works(self):
+        return {"bhagavad-gita"}
+
+    def resolve_alias(self, surface, wid):
+        from ananta.textutil import fold
+        if wid != "bhagavad-gita":
+            return None
+        return {fold(k): v for k, v in self._alias.items()}.get(fold(surface))
+
+
+class _SpeakerLib:
+    speakers = _GitaSpeakers()
+
+    def find_references(self, text):
+        return []
+
+
+def _ys_card(wid="yoga-sutra", title="Yoga Sūtra", kind="translation"):
+    return {"n": 1, "work_id": wid, "work_title": title, "kind": kind, "label": f"{title} 1.2", "ref": "1.2",
+            "text": "Yoga is the restriction of the fluctuations of mind-stuff."}
+
+
+@pytest.mark.parametrize("text,src,flagged", [
+    ("Krishna says that yoga is the stilling of the mind [1].", _ys_card(), True),                     # issue V1
+    ("According to Krishna, the mind must be stilled [1].", _ys_card("katha-upanishad", "Kaṭha Upaniṣad"), True),
+    ("Patañjali says that yoga is the stilling of the mind [1].", _ys_card(), False),
+    ("The Lord says that yoga is the stilling of the mind [1].", _ys_card(), False),                  # generic title
+    ("Krishna tells Yudhishthira to be patient [1].", _ys_card("mahabharata", "Mahābhārata"), False),
+    ("Krishna says it to Uddhava [1].", _ys_card("bhagavata-purana", "Bhāgavata Purāṇa"), False),
+    ("Krishna says this, and the commentator agrees [1].", _ys_card(kind="commentary"), False),
+])
+def test_dialogue_figure_credited_with_another_work_is_flagged(text, src, flagged):
+    out, rep = verify(text, [src], {}, lib=_SpeakerLib())
+    assert ("these are not" in out) is flagged, out
+    assert bool(rep["attributions_fixed"]) is flagged

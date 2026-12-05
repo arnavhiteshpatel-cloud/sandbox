@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import re
 
-from ..textutil import fold_nospace, quote_key, quote_words
+from ..textutil import fold, fold_nospace, quote_key, quote_words
 
 _MARK = re.compile(r"\[(N|C|D)?(\d{1,2})\]")
 _SPEECH = re.compile(r"\b(?:says|said|say|tells|told|teaches|taught|declares|declared|replies|replied|asks|asked|"
@@ -716,6 +716,10 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             any(c.get("speakers") or c.get("verse_speakers") for c in sources):
         text = _check_attributions(text, sources, lib.speakers, report)
 
+    # 3b. a dialogue figure credited with a work he never speaks in ("Krishna says [3]" on a Yoga Sūtra card)
+    if lib is not None and getattr(lib, "speakers", None) is not None:
+        text = _check_foreign_voice(text, sources, lib.speakers, report)
+
     # 4. prose references
     if lib is not None:
         cited_refs = {(s.get("work_id"), s.get("ref")) for s in sources}
@@ -921,6 +925,66 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
             continue
         text = text[:a] + r + text[b:]
         last_start = a
+    return text
+
+
+# Works in which the figures of the speaker data (Kṛṣṇa, Arjuna, Sañjaya, …) can speak: the epic, the Gītās and the
+# Purāṇas. A card from any other work (a sūtra, an Upaniṣad, a saint's poem, a treatise) is not their speech.
+_DIALOGUE_WORKS = re.compile(r"(?:^|-)(?:bhagavad-gita|mahabharata|harivamsa|harivamsha|[a-z]*-?gita|[a-z-]*purana|"
+                             r"bhagavata[a-z-]*)(?:$|-|\.)")
+# names that can address God in any tradition ("the Lord", "Bhagavān") are not taken as Kṛṣṇa's
+_GENERIC_TITLES = {fold(t) for t in ("the Lord", "Lord", "Bhagavān", "Bhagavan", "the Blessed Lord", "Blessed Lord",
+                                       "Śrī Bhagavān", "Sri Bhagavan")}
+
+
+def _check_foreign_voice(text: str, sources: list[dict], speakers, report: dict) -> str:
+    """Issue V1: the speaker check above runs only for cards that carry speaker data, so "Krishna says [3]" with a
+    Yoga Sūtra card went unflagged. A name of a known dialogue figure, used as the speaker of a cited translation or
+    original from a work outside the epic, the Gītās and the Purāṇas, gets a short clarification. Commentary cards are
+    left alone (a commentator may quote the Gītā)."""
+    known = sorted(speakers.works()) if hasattr(speakers, "works") else []
+    appends: list[tuple[int, str]] = []
+    for sa, sb in _sentences(text):
+        sent = text[sa:sb]
+        marks = [(mm.start(), int(mm.group(2))) for mm in _MARK.finditer(sent)
+                 if mm.group(1) is None and 1 <= int(mm.group(2)) <= len(sources)]
+        if not marks:
+            continue
+        found = [(m.start(), m.end(), "verb") for m in _SPEECH.finditer(sent)]
+        found += [(m.start(), m.end(), "lead") for m in _LEAD.finditer(sent)]
+        found += [(t.end(), t.end(), "poss") for t in _TOKEN.finditer(sent)
+                  if re.search(r"['’]s$", t.group(0)) and _POSS_NOUN.match(sent[t.end():])]
+        for vstart, vend, how in sorted(found):
+            nxt = [n for p, n in marks if p >= vend]
+            prv = [n for p, n in marks if p < vstart]
+            pick = (nxt[:1] or prv[-1:])
+            if not pick:
+                continue
+            n = pick[0]
+            c = sources[n - 1]
+            wid = str(c.get("work_id") or "")
+            if not wid or _is_commentary(c) or c.get("speakers") or _DIALOGUE_WORKS.search(wid):
+                continue
+            hit = None
+            for kw in known:
+                hit = _name_before(sent[:vstart], speakers, kw) if how != "lead" else None
+                if not hit:
+                    m2 = re.match(r"\s+((?:(?:Śrī|Sri|Shri|Lord)\s+)?[^\W\d_]+)", sent[vend:])
+                    if m2 and speakers.resolve_alias(m2.group(1), kw):
+                        hit = (0, 0, m2.group(1), speakers.resolve_alias(m2.group(1), kw))
+                if hit:
+                    break
+            if not hit or fold(hit[2]) in _GENERIC_TITLES:
+                continue
+            title = c.get("work_title") or wid
+            note = f" (Source [{n}] is from the {title}; these are not {hit[2]}'s words.)"
+            report["attributions_checked"] += 1
+            report["attributions_fixed"].append({"said": hit[2], "speaker": None, "source": c.get("label"),
+                                                 "action": "not this figure's work"})
+            appends.append((sb, note))
+            break
+    for p, note in sorted(set(appends), key=lambda x: -x[0]):
+        text = text[:p] + note + text[p:]
     return text
 
 
