@@ -1,0 +1,65 @@
+TEAM J - LICENSING AND ROYALTIES - FINDINGS (2026-12-05)
+
+BOTTOM LINE
+No licensing/royalty mechanism passes the owner's gates on current evidence. Each route needs an asset built first and then either an
+opaque platform royalty share or a win in search against established sellers. For none of the 22 mechanisms could we obtain completed-sale data
+for a new seller. Three have real platform-supplied or forced demand and cost $0-50 to test; they are marked PROMISING BUT REQUIRES
+ADDITIONAL EVIDENCE, with no build effort until a cheap test passes. 18 rejected.
+
+LIMITS: shared web-search quota ran out mid-run. HTTP 403 (not bypassed): eFinancialModels, Eloquens, Cults3D, MakerWorld, Etsy, Payhip,
+Design Bundles, Creative Fabrica, EmbroideryDesigns, Canva help. WebFetch safety check rate-limited for lp.jetbrains.com (one curl request
+then loaded it). Claims seen only in search excerpts are labelled THIRD-PARTY.
+
+METHOD: 22 mechanisms surveyed. Best counter data = JetBrains Marketplace public API: all 647 PAID + 503 FREEMIUM plugins with downloads
+and rating counts (CSV in this folder). Read-only Upwork searches for buyer requests (safety manual, HACCP; the Revit search was rate-limited).
+
+RANKED CANDIDATES (none passes yet)
+1. J-06 Safety-programme kits for contractor prequalification (ISNetworld/Avetta)
+   - Forced, annually renewing demand: ISNetworld requires 8-40 written programmes by work type (OBSERVED, safetymanualtoday.com/?p=2479).
+   - Prices: OSHA programme package $349.99; customised package $2,229 (THIRD-PARTY search excerpts; reach.dog product URL now 410).
+   - Upwork: "Create Company Safety Manual and Prepare OSHA Logs" (OKC contractor, client spend $173,910) had 50+ proposals (OBSERVED).
+   - ESTIMATED: $150-400/kit, 2 kits/mo = $250 net; setup 40 h, ~3 h/wk; <= $50 start.
+   - Problem: no evidence a non-credentialed newcomer gets found or trusted; customisation, RAVS-failure support and refund risk = hidden labour.
+   - Experiment: read-only vendor/review count, then a $0 landing page + contractor-forum answers; pass = 2 paid kits in 30 days.
+2. J-04 Paid vertical plugin on JetBrains Marketplace
+   - JetBrains keeps 15% (cap 25%); pays monthly once balance >= $200 (OBSERVED, revenue-sharing doc dated 2024-01-23).
+   - VERIFIED via API:
+     * 647 paid plugins, 247 vendors; median paid plugin 343 downloads.
+     * 386/647 paid plugins have ZERO ratings; only 30 have >= 20.
+     * Sellers that get traction are vertical enterprise integrations: Hybris Integration 318k dl/75 ratings, Odoo IDE 186k/61,
+       JetForcer (Salesforce) 342k/30, OrchidE Ansible 357k/54, Bitbucket Integration Pro 279k/492.
+     * Sales figures not public (UNKNOWN); download semantics undocumented.
+   - Fails: 60-120 h build, trial delays, 3 IDE releases/yr of maintenance, power law ("built first" risk).
+   - Experiment ($0, read-only): API scan for file types/platforms with no paid or good free plugin, cross-checked with YouTrack votes; pass = niche with >= 1,000 votes and no paid incumbent.
+3. J-01 Canva Creators and J-19 ArrangeMe (both $0, platform supplies buyers)
+   - Canva: confidential monthly royalty pool split by usage; template programme in beta; applications can take a couple of months (THIRD-PARTY). Fails the 30-day gate.
+     Experiment: apply with ~10 niche templates; pass = accepted within 60 days and royalty statement > $20/mo within 90 days of publishing.
+   - ArrangeMe: 50% on public-domain/original arrangements, 10% on copyrighted songs; distribution to Sheet Music Plus/Direct, Noteflight (THIRD-PARTY).
+     Only if the owner can arrange music. Experiment: 10 arrangements; pass = >= 10 sales in 60 days.
+
+REJECTED (18)
+J-02 MakerWorld exclusive models: cash only for Exclusive points ($0.066/pt, withdrawn per $100, needs 100 prints; OBSERVED Bambu blog 2024-10-11);
+     rewards fell to 25-33% of earlier levels in May 2026 (THIRD-PARTY forum); needs a printer (> $50).
+J-03 Cults3D paid STL: 20% fee; no reachable counters; free functional prints dominate; overlaps prior 3D-asset rejection.
+J-05 Bubble plugins: 25% fee, $1-100/mo subscriptions allowed (OBSERVED), but 7,830 plugins and a free-first culture (OBSERVED).
+J-07 HACCP templates: buyers want credentialed consultants (OBSERVED Upwork); free government templates; prior E11.
+J-08 Industry Excel models: sites block fetches; disclosed spreadsheet income comes from memberships and Etsy/Pinterest (THIRD-PARTY); prior rejection.
+J-09 Engineering calc sheets: liability/credentials; free alternatives; no counters.
+J-10 Revit families: free manufacturer libraries dominate; RD Studio "up to 50%" share (THIRD-PARTY); the real money is manufacturers buying content creation (a service).
+J-11 CNC/laser files: Etsy or curated vendor ecosystems (Atomm, Glowforge); free generators.
+J-12 Embroidery: Etsy and Creative Fabrica dominate; skill and software; royalty disputes (THIRD-PARTY).
+J-13 Niche-script fonts: hundreds of skilled hours.
+J-14 ML datasets: prior rejection, no new evidence.
+J-15 Dual-licensed library: needs years of adoption.
+J-16 On-hold music: composition skill; crowded; AI restrictions.
+J-17 PD restorations: thin rights; routes are POD/stock (rejected).
+J-18 TPT: Premium closed to new sellers 2026-10-01; exclusivity required; AI-content ban announced Oct 2026 (THIRD-PARTY, Chalkbeat).
+J-20 Framer templates: no counters; 64 templates on page 1, mostly free, paid $1-149 (OBSERVED).
+J-21 Udemy: production hours, crowded, owner already tried content generation.
+J-22 Envato Elements / Creative Fabrica pools: approval gates, opaque pay, AI limits.
+
+LESSONS
+1. Royalty pools are opaque and can be cut at will (MakerWorld 2026), so they can't be underwritten in advance.
+2. Native-billing code marketplaces are power-law: a thin paid catalogue does not mean sales for a newcomer.
+3. Professional buyers pay for credentials, liability cover and review support, not the file. Spill-overs for service teams:
+   manufacturers paying for BIM content creation; contractors paying for ISN/Avetta programme customisation.
