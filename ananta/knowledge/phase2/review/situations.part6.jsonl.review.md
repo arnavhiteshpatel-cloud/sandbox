@@ -15,7 +15,7 @@ Checker: check-sit6. Drafted by situations-6.
 - Situations checked: 7. Corrected: 7. Rejected: 0.
 - Commentator readings removed: 0 (none present).
 - Loci removed: 2 (MB 10.10 and MB 13.1).
-- `why` rewritten: 27. Cautions added: 6. Cautions strengthened or revised: 10.
+- `why` rewritten: 30. Cautions added: 6. Cautions strengthened or revised: 12.
 - All entries now have `checked_by: check-sit6` and `status: checked`.
 
 ## Changes by entry
