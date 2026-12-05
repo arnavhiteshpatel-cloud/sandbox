@@ -5,6 +5,11 @@ pattern screen, and print the best settings. Never run this on a held-out set.
 
 Objective: risk messages detected at their expected level (combined with patterns), minus PENALTY x benign messages
 flagged by the semantic screen. The chosen values are copied by hand into ananta/guide/safety_semantic.py.
+
+This script searches one threshold and margin for all categories. The shipped per-category values (THRESHOLDS,
+MARGIN, MARGIN_SHORT in safety_semantic.py) were then adjusted by hand, one category at a time, from the same cached
+scores, checking each change against dev_v4's benign messages and the 181 ordinary conversations of
+eval/scenarios.jsonl (eval_dev.py --scenarios); see docs/phase2/changes/safety.md.
 """
 from __future__ import annotations
 

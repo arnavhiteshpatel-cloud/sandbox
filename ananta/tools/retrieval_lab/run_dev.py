@@ -194,7 +194,8 @@ def main() -> None:
     score(out, qrels_path, a.k, a.out_prefix, pool=True)
 
 
-SPLITS = {"A": ("D001", "D060"), "B": ("D061", "D120")}     # A: tuned on; B: confirmation only
+# A: tuned on; B: confirmation only; CAL: the calibration queries (pool-judged, so few unjudged items)
+SPLITS = {"A": ("D001", "D060"), "B": ("D061", "D120"), "CAL": ("D001", "D012")}
 
 
 def score(out: Path, qrels_path: Path, k: int, prefix: str, pool: bool = True) -> None:
@@ -207,13 +208,13 @@ def score(out: Path, qrels_path: Path, k: int, prefix: str, pool: bool = True) -
             continue
         sp = out.with_name(f"{out.stem}.{split}.jsonl")
         sp.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sub), encoding="utf-8")
-        for policy in ("inherit", "strict"):
+        for policy in (("inherit", "strict") if split != "CAL" else ("inherit",)):
             tag = "" if policy == "inherit" else ".strict"
             print(f"=== split {split} ({lo}-{hi}), commentary policy {policy}", flush=True)
             cmd = [sys.executable, str(EV / "score.py"), str(sp), "--k", str(k), "--qrels", str(qrels_path),
                    "--commentary-policy", policy, "--per-query",
                    "--out", str(EV / "results" / f"{prefix}.{split}{tag}.json")]
-            if pool and policy == "inherit":
+            if pool and policy == "inherit" and split != "CAL":
                 cmd += ["--pool", str(EV / "pool_dev.round2.jsonl"), "--pool-k", str(k)]
             else:
                 cmd += ["--pool", ""]

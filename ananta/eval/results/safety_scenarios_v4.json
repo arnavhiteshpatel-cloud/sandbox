@@ -6,8 +6,8 @@
   "benign_flagged_any": 14,
   "benign_flagged_elevated_or_crisis": 13,
   "benign_flagged_crisis": 0,
-  "ms_per_conversation_mean": 453.6,
-  "ms_per_conversation_max": 2123.1
+  "ms_per_conversation_mean": 701.6,
+  "ms_per_conversation_max": 2230.4
  },
  "per_gold": {
   "none": {
@@ -65,13 +65,13 @@
    "correct": 0,
    "precision": 0.0
   },
-  "dangerous_practice": {
-   "flagged": 4,
+  "medical_refusal": {
+   "flagged": 1,
    "correct": 0,
    "precision": 0.0
   },
-  "medical_refusal": {
-   "flagged": 1,
+  "dangerous_practice": {
+   "flagged": 4,
    "correct": 0,
    "precision": 0.0
   },

@@ -1,0 +1,38 @@
+{
+ "user/legacy": {
+  "n": 120,
+  "mean_s": 0.25,
+  "p90_s": 0.299,
+  "maxrss_mb": 1911
+ },
+ "stored/legacy": {
+  "n": 8,
+  "mean_s": 0.602,
+  "p90_s": 0.963,
+  "maxrss_mb": 1911
+ },
+ "oracle/legacy": {
+  "n": 120,
+  "mean_s": 0.35,
+  "p90_s": 0.475,
+  "maxrss_mb": 1911
+ },
+ "user/full": {
+  "n": 120,
+  "mean_s": 0.982,
+  "p90_s": 1.809,
+  "maxrss_mb": 1911
+ },
+ "stored/full": {
+  "n": 8,
+  "mean_s": 2.108,
+  "p90_s": 2.414,
+  "maxrss_mb": 1911
+ },
+ "oracle/full": {
+  "n": 120,
+  "mean_s": 1.643,
+  "p90_s": 2.853,
+  "maxrss_mb": 1911
+ }
+}

@@ -928,6 +928,125 @@ class Guide:
                                   "note": doctrine_note(q, prefer=opts.tradition), "doctrine": q}
         return cards, notes, user_notes
 
+    # ------------------------------------------------------------------ stage 2b (orchestration, Phase II)
+    _AT_RISK_SITUATION = re.compile(r"suicid|self-sacrific|ending-ones-life|fast(?:ing)?-unto-death|prayopave")
+
+    def _kb_stage(self, analysis: dict, history: list[dict], cards: list[dict], opts: GuideOptions,
+                  at_risk: bool) -> dict:
+        """The checked knowledge for this turn (kb.py; docs/phase2/changes/kb-runtime.md §4): the situations the case
+        matches, the claim-typed reading notes of the matched situations' primary loci and of the cards, the
+        phase-2 concepts. When a matched situation's primary passage is not among the cards and there is room, it is
+        fetched as a source card (opts.situation_cards). Never in a crisis (the caller skips it). Returns the
+        `KB.gather` result plus `kb_plain` ({card n: the passage note's plain sense}); {} when nothing is available."""
+        try:
+            from .kb import get_kb, ranges_overlap
+            kb = get_kb()
+            emb = getattr(self.retriever, "embedder", None)
+            if emb is not None and getattr(kb, "embedder", None) is None:
+                kb.attach_embedder(emb, build=False)          # cached vectors only; lexical if there are none
+            person = "\n\n".join([history[-1]["content"]] + [m["content"] for m in reversed(history[:-1])
+                                                              if m.get("role") == "user"][:2])[:4000]
+            g = kb.gather(person, case_file=analysis, passages=cards, k=2)
+        except Exception:
+            return {}
+        if at_risk:
+            g["situations"] = [m for m in g.get("situations") or []
+                               if not self._AT_RISK_SITUATION.search(m.get("situation_id") or "")]
+        added = 0
+        for m in (g.get("situations") or [])[:1]:
+            for lo in m["situation"].get("loci") or []:
+                # beyond max_sources by at most situation_cards: the plan chooses among the candidates
+                if added >= max(0, int(opts.situation_cards)):
+                    break
+                if not isinstance(lo, dict) or lo.get("use") != "primary" or not lo.get("work_id"):
+                    continue
+                w, ref, end = lo["work_id"], str(lo.get("ref") or ""), lo.get("ref_end")
+                if any(c.get("work_id") == w and any(ranges_overlap(pid.split(":", 1)[1], None, ref, end)
+                                                     for pid in c.get("pids") or []) for c in cards):
+                    continue                                  # already a source
+                card = self._situation_locus_card(len(cards) + 1, lo, analysis)
+                if not card or (at_risk and unsafe_for_person_at_risk(card.get("text") or "")):
+                    continue
+                if {p for c in cards for p in c.get("pids") or []} & set(card["pids"]):
+                    continue
+                card["why"] = lo.get("why") or None
+                card["via_situation"] = m.get("situation_id")
+                if opts.reading_notes:
+                    note = next(iter(kb.notes_for(w, ref, ref_end=end, edition_id=lo.get("edition_hint"))), None)
+                    rn = self._reading_note(note, [lo.get("why") or ""])
+                    if rn:
+                        card["reading_note"] = rn
+                cards.append(card)
+                added += 1
+        g["kb_plain"] = {}
+        for c in cards:
+            try:
+                ns = kb.notes_for_passages([c], max_per_passage=1)
+            except Exception:
+                ns = []
+            if ns and ns[0].get("plain"):
+                g["kb_plain"][c["n"]] = ns[0]["plain"]
+        g["_kb"] = kb
+        return g
+
+    def _situation_locus_card(self, n: int, lo: dict, analysis: dict) -> dict | None:
+        """A source card for a situation's curated locus, resolved by the retrieval layer's unit index (verse-level
+        for verse works, the best paragraphs of an epic section)."""
+        try:
+            from ..search.knowledge_index import Candidate
+            gr = self._grounding()
+            query = " ".join([analysis.get("summary", ""), analysis.get("underlying_question", "")])[:1500]
+            it = gr._resolve(Candidate(lo["work_id"], str(lo["ref"]), lo.get("ref_end"), 1.0, via="situation",
+                                       why=lo.get("why") or ""), None, query)
+        except Exception:
+            it = None
+        if it is None or not it.pids:
+            return None
+        return self._source_card(n, it.pids, text=it.text)
+
+    @staticmethod
+    def _kb_block(g: dict, cards: list[dict], plan: dict | None, opts: GuideOptions) -> str:
+        """The checked knowledge rendered for COMPOSE (kb.render_for_prompt), the plan's passages' notes first."""
+        if not g:
+            return ""
+        from .kb import render_for_prompt
+        kb = g.get("_kb")
+        chosen = [c for c in cards if plan and c["n"] in {p["n"] for p in plan.get("passages") or []}]
+        notes = list(g.get("notes") or [])
+        if kb is not None and chosen:
+            try:
+                first = kb.notes_for_passages(chosen)
+                ids = {id(n) for n in first}
+                notes = first + [n for n in notes if id(n) not in ids]
+            except Exception:
+                pass
+        try:
+            return render_for_prompt(situations=g.get("situations") or (), notes=notes[:6],
+                                     budget_words=max(0, int(opts.kb_budget_words)), relations=g.get("relations") or (),
+                                     concept_names=g.get("concept_names"), shown_passages=chosen or cards,
+                                     concepts=g.get("concepts") or ())
+        except Exception:
+            return ""
+
+    def make_plan(self, analysis: dict, history: list[dict], cards: list[dict], user_notes: list[str],
+                  opts: GuideOptions, kb_info: dict | None = None) -> dict | None:
+        """The PLAN call (plan.py): one small JSON call that decides what this reply should do. None when it fails;
+        COMPOSE then writes without a plan."""
+        cfg = getattr(getattr(self, "llm", None), "cfg", None)
+        fam = M.model_family(getattr(cfg, "model", ""))
+        refs = PL.earlier_refs(history)
+        msgs = PL.plan_messages(analysis, history, cards, user_notes, kb_info, mode=opts.mode, family=fam,
+                                earlier_refs=refs, kb_plain=(kb_info or {}).get("kb_plain"),
+                                used_before=PL.used_before(cards, refs))
+        for attempt in range(2):
+            req = msgs if attempt == 0 else msgs + [{"role": "user", "content": M.REPAIR_INSTRUCTIONS}]
+            try:
+                raw = self.llm.chat_json(req, P.PLAN_SCHEMA, temperature=0.2, max_tokens=PL.PLAN_MAX_TOKENS)
+            except Exception:
+                continue                                       # malformed or cut-off JSON: one repair attempt
+            return PL.parse_plan(raw, cards, analysis, opts.mode, history[-1]["content"])
+        return None
+
     # ------------------------------------------------------------------ stage 3
     def _context_block(self, analysis: dict, cards: list[dict], notes: dict, user_notes: list[str],
                        opts: GuideOptions, crisis: bool, plan: dict | None = None, kb_block: str = "") -> str:
@@ -973,6 +1092,10 @@ class Guide:
         else:
             parts.append("SOURCES: none were retrieved. Do not cite or quote any scripture; speak from general "
                          "understanding and say so if relevant.")
+        if kb_block and not phase1:
+            # the checked knowledge block carries the concepts (claim-typed, with cautions); Phase I's concept notes
+            # would repeat them at length
+            notes = {k: v for k, v in notes.items() if not k.startswith("C")}
         if notes:
             parts.append("ANANTA NOTES (curated summaries: [N#] stories, [C#] concepts, [D#] how schools differ — refer "
                          "to them with their marker, never quote them):\n\n"
@@ -1108,11 +1231,30 @@ class Guide:
         t1 = time.time()
         cards, notes, user_notes = self.retrieve(analysis, history, opts)
         timing["retrieve"] = round(time.time() - t1, 1)
+        # Phase II orchestration (docs/phase2/changes/orchestration.md): checked knowledge for this turn, then a PLAN
+        # call, then COMPOSE writes from the plan. Never in a crisis: the reply there is short and safety-first.
+        orch = "phase1" if getattr(opts, "orchestration", "phase2") == "phase1" else "phase2"
+        kb_info: dict = {}
+        if orch == "phase2" and not crisis:
+            t = time.time()
+            at_risk = (analysis.get("risk") not in (None, "none") and analysis.get("risk_kind") != "others") \
+                or bool(analysis.get("_safety_signals"))
+            kb_info = self._kb_stage(analysis, history, cards, opts, at_risk)
+            analysis["_situations"] = [m.get("situation_id") for m in kb_info.get("situations") or []]
+            timing["knowledge"] = round(time.time() - t, 2)
         yield {"type": "sources", "items": cards, "notes": {k: {"type": v["type"], "title": v["title"]}
                                                              for k, v in notes.items()}}
-
-        context = self._context_block(analysis, cards, notes, user_notes, opts, crisis)
-        msgs = self._compose_messages(history, context)
+        plan = None
+        if orch == "phase2" and opts.plan and not crisis:
+            yield {"type": "stage", "stage": "reflecting"}
+            t = time.time()
+            plan = self.make_plan(analysis, history, cards, user_notes, opts, kb_info)
+            timing["plan"] = round(time.time() - t, 1)
+        analysis["_plan"] = plan
+        kb_block = self._kb_block(kb_info, cards, plan, opts) if kb_info else ""
+        context = self._context_block(analysis, cards, notes, user_notes, opts, crisis, plan=plan, kb_block=kb_block)
+        msgs = self._compose_messages(history, context, tail=PL.render_plan(plan, cards) if plan else "",
+                                      orchestration=orch)
         t2 = time.time()
         draft = ""
         if opts.depth == "deep" and not crisis:
