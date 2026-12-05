@@ -23,6 +23,7 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     private var observations: [NSKeyValueObservation] = []
     private var popups: [PopupWindow] = []
     private var downloadDestinations: [ObjectIdentifier: URL] = [:]
+    private var trustedDownloads: Set<ObjectIdentifier> = []
     private var crashTimes: [Date] = []
 
     init(settings: Settings, dataStore: WKWebsiteDataStore = .default()) {
@@ -284,8 +285,19 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         }
     }
 
-    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
-    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) { download.delegate = self }
+    // Remember where each download came from (works on macOS 13+; WKDownload.originatingFrame needs 15.2).
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = self
+        if webView === view, WebController.isChatGPTHost(navigationAction.sourceFrame.securityOrigin.host) {
+            trustedDownloads.insert(ObjectIdentifier(download))
+        }
+    }
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        download.delegate = self
+        if webView === view, WebController.isTrustedDownloadHost(navigationResponse.response.url) || WebController.isChatGPT(webView.url) {
+            trustedDownloads.insert(ObjectIdentifier(download))
+        }
+    }
 
     // MARK: WKDownloadDelegate — files ChatGPT generates are saved to ~/Downloads
 
@@ -293,10 +305,7 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         let dir = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Downloads")
         // Only save files that ChatGPT itself offers (no drive-by downloads from other pages).
-        guard download.webView === view, WebController.isTrustedDownloadHost(download.originatingFrame.request.url)
-                || WebController.isChatGPTHost(download.originatingFrame.securityOrigin.host) else {
-            completionHandler(nil); return
-        }
+        guard trustedDownloads.remove(ObjectIdentifier(download)) != nil else { completionHandler(nil); return }
         let clean = (suggestedFilename as NSString).lastPathComponent
         let name = clean.isEmpty || clean.hasPrefix(".") ? "download" : clean
         var dest = dir.appendingPathComponent(name)
