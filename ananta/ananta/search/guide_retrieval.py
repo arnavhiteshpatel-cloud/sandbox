@@ -33,6 +33,13 @@ from .knowledge_index import Candidate, KnowledgeIndex
 from .units import GITA_VERSE_EDITION, GANGULI, PARA_GITA, UnitIndex, is_apparatus
 
 
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name, "") or default)
+    except ValueError:
+        return default
+
+
 def _env_int(name: str, default: int) -> int:
     try:
         return int(os.environ.get(name, "") or default)
@@ -85,8 +92,11 @@ class RetrievalConfig:
     # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
     # retrieval-3 (docs/phase2/changes/retrieval-3.md): weight of BM25 over the situations' own words (title,
     # phrasings, underlying questions, tensions) fused with the e5 match on z-scores; 0 = e5 alone (before retrieval-3)
-    situation_lexical: float = 0.0
-    situation_order: str = "curated"    # retrieval-3: "why" ranks a matched situation's loci by their `why` vs the case
+    # (env ANANTA_SITUATION_LEXICAL; opt-in: on split A hit .433 -> .450 with 28% of the top 8 still unjudged)
+    situation_lexical: float = field(default_factory=lambda: _env_float("ANANTA_SITUATION_LEXICAL", 0.0))
+    # retrieval-3: "why" ranks a matched situation's loci by how close their `why` is to the case (env
+    # ANANTA_SITUATION_ORDER; opt-in: split A hit unchanged, 18% unjudged); needs the `why` vectors (`ananta embed`)
+    situation_order: str = field(default_factory=lambda: os.environ.get("ANANTA_SITUATION_ORDER") or "curated")
     hazards_r3: bool = True             # retrieval-3 hazard contexts/cautions (hazards.R3_*); False = retrieval-2 set
     picked_situations: str = "prepend"
     k_picked: int = 3
