@@ -72,7 +72,7 @@
    "o": 0,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y2": {
    "p": 0,
@@ -80,7 +80,7 @@
    "o": 0,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y3": {
    "p": 0,
@@ -88,63 +88,63 @@
    "o": 1,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y4": {
    "p": 0,
-   "b": 1,
+   "b": 0,
    "o": 1,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y5": {
-   "p": 1,
-   "b": 1,
+   "p": 0,
+   "b": 0,
    "o": 2,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y6": {
-   "p": 1,
-   "b": 1,
+   "p": 0,
+   "b": 0,
    "o": 2,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y7": {
-   "p": 1,
-   "b": 2,
+   "p": 0,
+   "b": 0,
    "o": 3,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y8": {
-   "p": 1,
-   "b": 2,
+   "p": 0,
+   "b": 0,
    "o": 4,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y9": {
-   "p": 1,
-   "b": 2,
+   "p": 0,
+   "b": 0,
    "o": 5,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "reps_y10": {
-   "p": 1,
-   "b": 2,
+   "p": 0,
+   "b": 0,
    "o": 6,
    "unit": "headcount",
    "grade": "E",
-   "source": "Hire sellers only after a route proves >=10 net new sites/month from founder canvassing; organic-only route business."
+   "source": "Base/pessimistic: no hired sellers - a seller costing ~$4.5k/mo who adds ~7 sites/mo worth ~$180/yr each does not pay back within the model horizon. Optimistic assumes multi-site property-manager accounts make a route-sales hire viable from year 3."
   },
   "recurring_rev_per_cust_month": {
    "p": 10,
@@ -243,12 +243,12 @@
    "source": "$1M GL + workers' comp evidence required (F02-S002) ~ $3-8k/yr (U, no quote); OSFM licences $1,200/3 yrs (F02-S004); vehicle allowance, phone, routing/inspection software (~$50-150/mo), tags."
   },
   "fixed_opex_growth_per_year": {
-   "p": 0.35,
-   "b": 0.25,
-   "o": 0.15,
+   "p": 0.15,
+   "b": 0.1,
+   "o": 0.1,
    "unit": "fraction/yr",
    "grade": "E",
-   "source": "Shop/recharge station, second vehicle, bookkeeping as route grows."
+   "source": "Shop/storage, second vehicle, bookkeeping as route grows; kept low because a founder-run route needs little overhead."
   },
   "admin_overhead_pct": {
    "p": 0.08,

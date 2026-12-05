@@ -262,5 +262,286 @@
    "weakness": "Not a present local force in C-U on available evidence. The team overstated them.",
    "source_id": "F09-S029"
   }
- ]
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "In-person visits to owner-run clinics/offices in clusters (S Neil St, Village Office Pl/Galen Dr, Windsor Rd, Philo Rd, downtown Urbana): leave a one-page scope + sample checklist and ask for a 15-minute walkthrough appointment",
+    "why": "Decision-makers are on site; the trust gap of a 19-year-old shrinks face to face; incumbents historically sell this way (team T06-001). Clear with the City Clerk whether the commercial-solicitor licence applies (F09-S009).",
+    "cost_per_month": 60,
+    "expected_conversion": "~1 walkthrough per 15-25 visits; 25-35% of walkthroughs close (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Phone calls to main business lines (office manager) to book walkthroughs, then a follow-up email with the checklist",
+    "why": "Zero cost and avoids the solicitor-licence question; 37 verified prospects in prospects.csv to start.",
+    "cost_per_month": 0,
+    "expected_conversion": "20-30% reach a decision-maker; ~10% of those book a walkthrough (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Property managers / office landlords (RDI Properties, CU Property Management, etc.)",
+    "why": "One relationship gives several common areas, vacant-suite turns and tenant referrals.",
+    "cost_per_month": 0,
+    "expected_conversion": "slow, 1-3 months; trial jobs first (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Federal small-site work: subcontracting to out-of-state primes that win Champaign RFQs, later direct bids via SAM.gov",
+    "why": "Public award data prove recurring demand and price (Urbana recruiting station $988/month, 14 offers; winner in Miami FL needs a local crew).",
+    "cost_per_month": 0,
+    "expected_conversion": "Low per bid (1/14 baseline); subcontract approaches to primes better (E)",
+    "grade": "A"
+   },
+   {
+    "channel": "Google Business Profile + reviews from first clients; referral credit (one month free cleaning of one visit)",
+    "why": "Inbound over 6-12 months; cheap.",
+    "cost_per_month": 0,
+    "expected_conversion": "0-1 lead/month in year 1 (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Storefront glass/pressure-wash add-on route (T06-003) as a door-opener to retail and restaurant managers",
+    "why": "Same-day decisions, low ticket; builds relationships to sell janitorial.",
+    "cost_per_month": 50,
+    "expected_conversion": "10-20% of storefront managers take a $25-60 trial (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Lead marketplaces (Thumbtack/Angi)",
+    "why": "Mostly one-off and residential jobs; paid leads.",
+    "cost_per_month": 0,
+    "expected_conversion": "low for recurring commercial (E)",
+    "grade": "D"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 60,
+   "reply_or_connect_rate": 0.25,
+   "meeting_rate": 0.1,
+   "close_rate": 0.3,
+   "cycle_days": 21,
+   "grade": "E",
+   "notes": "Per term week: 60 touches (40 calls + 20 walk-ins), ~15 decision-maker conversations, ~1.5 walkthroughs, ~0.45 signed accounts. That is ~1.5-2 accounts/month during focused outreach and ~0.75/month as a year-1 average once supervision eats time. No verified close-rate benchmark exists for small janitorial; replace these numbers with his own data after 4 weeks."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "General business licence - City of Champaign",
+   "authority_or_statute": "City of Champaign Business Portal: 'does NOT require a business license for most business types'",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F09-S008"
+  },
+  {
+   "requirement": "Commercial solicitor licence if canvassing door-to-door/building-to-building without invitation (applicability to B2B walk-ins ambiguous: ask the City Clerk in writing, or buy it)",
+   "authority_or_statute": "City of Champaign Commercial Solicitor License ($25 application + $200/yr per solicitor + $1,000 bond)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 300,
+   "source_id": "F09-S009"
+  },
+  {
+   "requirement": "City of Urbana licensing",
+   "authority_or_statute": "City of Urbana (site moved to urbanail.gov; not readable)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": "F09-S039"
+  },
+  {
+   "requirement": "Assumed business name filing (if operating under a trade name as sole proprietor) or LLC formation",
+   "authority_or_statute": "Champaign County Clerk (Assumed Business Name Act) / Illinois Secretary of State (LLC Act); fees not verified this session",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": null,
+   "source_id": "F09-S039"
+  },
+  {
+   "requirement": "Register with IDES as employer (REG-UI-1) and pay UI contributions: 3.45% new-employer rate (admin support & waste mgmt) on first $14,250 per employee in 2026",
+   "authority_or_statute": "Illinois Unemployment Insurance Act (820 ILCS 405); IDES rate chart",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 492,
+   "source_id": "F09-S005"
+  },
+  {
+   "requirement": "Worker classification: IL ABC test - individuals are employees unless free from control, outside usual course/places of business, AND independently established. Subcontract only to genuine multi-client cleaning businesses with own insurance; otherwise W-2. Penalties: 24% interest on unpaid contributions; uninsured WC can be a Class 4 felony",
+   "authority_or_statute": "820 ILCS 405/212 via IDES Employee Misclassification page; FLSA economic-reality test 29 CFR 795.105",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F09-S004"
+  },
+  {
+   "requirement": "Workers' compensation insurance before first employee",
+   "authority_or_statute": "Illinois Workers' Compensation Act (820 ILCS 305), summarised on IDES misclassification page; premium median $114/month for small cleaning firms (Insureon), scales with payroll",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 1364,
+   "source_id": "F09-S012"
+  },
+  {
+   "requirement": "Minimum wage $15/h (18+), overtime after 40 h",
+   "authority_or_statute": "Illinois Minimum Wage Law (IDOL)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F09-S006"
+  },
+  {
+   "requirement": "Paid leave: 1 h per 40 h worked up to 40 h/yr, usable after 90 days, includes part-timers",
+   "authority_or_statute": "Paid Leave for All Workers Act (IDOL), effective 2024-01-01",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F09-S007"
+  },
+  {
+   "requirement": "OSHA Bloodborne Pathogens for cleaners with occupational exposure (dental/medical/vet sharps, regulated waste): exposure control plan, training, offer hepatitis B vaccine series; better to exclude sharps/regulated-waste handling in the scope",
+   "authority_or_statute": "29 CFR 1910.1030",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 150,
+   "source_id": "F09-S011"
+  },
+  {
+   "requirement": "HIPAA: confidentiality of incidental PHI in medical/dental offices (whether a BAA is needed is unverified; HHS FAQ unreachable)",
+   "authority_or_statute": "45 CFR Parts 160/164 (not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F09-S039"
+  },
+  {
+   "requirement": "General liability ($1M/$2M) + janitorial (fidelity) bond - contractual requirement of most clients, not statutory",
+   "authority_or_statute": "Client contracts; Insureon medians GL $59/month, bond $9/month",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 816,
+   "source_id": "F09-S012"
+  },
+  {
+   "requirement": "Federal/IL payroll registration (EIN, FICA/FUTA, IL withholding) via payroll provider",
+   "authority_or_statute": "IRS / Illinois Department of Revenue (not re-verified this session)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": null
+  },
+  {
+   "requirement": "Pressure washing (T06-003): no wash water with detergent/grease to storm drains; recover or divert to sanitary with permission",
+   "authority_or_statute": "City of Champaign MS4 / IEPA NPDES Phase II stormwater permit and ordinance (ordinance text not read)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 400,
+   "source_id": "F09-S037"
+  },
+  {
+   "requirement": "SAM.gov registration for federal bids/subcontracts (free)",
+   "authority_or_statute": "FAR Part 4 (not fetched); evidence of local federal awards",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F09-S038"
+  },
+  {
+   "requirement": "Non-solicit clause in any subcontract (protect accounts); employee non-compete/non-solicit limits under the Illinois Freedom to Work Act for low-wage staff (not verified)",
+   "authority_or_statute": "820 ILCS 90 (not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": null
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Prospect list, call/visit, book walkthrough",
+    "who": "Founder",
+    "hours_per_unit": "~8-10 h per won account (E)",
+    "tools": "prospects.csv, Google Sheets CRM, phone"
+   },
+   {
+    "step": "Walkthrough: measure sq ft, count restrooms/operatories, note floor types, agree on frequency, photo baseline",
+    "who": "Founder",
+    "hours_per_unit": "0.75 h",
+    "tools": "laser measure (~$30), checklist template"
+   },
+   {
+    "step": "Estimate hours (sq ft / production rate 1,500-2,500 sq ft/h; restrooms +10 min each), price at $38-42/labour-hour, send 1-page proposal + scope checklist + COI within 24 h",
+    "who": "Founder",
+    "hours_per_unit": "1 h",
+    "tools": "Google Sheets estimator, Google Docs"
+   },
+   {
+    "step": "Sign 30-day-cancellable service agreement; set ACH/card autopay; collect key/alarm codes with key log",
+    "who": "Founder",
+    "hours_per_unit": "0.5 h",
+    "tools": "PDF e-sign (free tier), Stripe/Square invoicing (~2.9% card or ~0.8% ACH, prices not verified)"
+   },
+   {
+    "step": "Staffing: recruit part-time W-2 cleaner(s) at $16-17.50/h; background check; train on checklist, chemicals (SDS), BBP boundaries; I-9/W-4 via payroll provider",
+    "who": "Founder",
+    "hours_per_unit": "3-4 h per hire",
+    "tools": "Indeed/Handshake postings (not priced), Gusto-type payroll (price not verified), WC policy"
+   },
+   {
+    "step": "Deliver visits (1.5-3 h each, evenings); photo log on completion",
+    "who": "W-2 cleaner (founder for account #1)",
+    "hours_per_unit": "~1.5 h/visit for 2,500 sq ft clinic; ~19.5 h/month at 3x/week",
+    "tools": "backpack HEPA vacuum, microfiber, colour-coded cloths, EPA-registered disinfectant, caddy; supplies from CDC Paper & Janitor Supply"
+   },
+   {
+    "step": "Weekly inspection with scored checklist; monthly client check-in; fix complaints within 24 h",
+    "who": "Founder, later ops lead",
+    "hours_per_unit": "0.5 h/account/week",
+    "tools": "phone checklist app (free tier) or Google Forms"
+   },
+   {
+    "step": "Invoice monthly in advance; payroll bi-weekly; quarterly IDES filing",
+    "who": "Founder",
+    "hours_per_unit": "2 h/month total early",
+    "tools": "accounting software (price not verified), payroll provider"
+   },
+   {
+    "step": "Upsell: quarterly carpet/floor work (subcontract to an insured specialist), storefront glass, pressure washing",
+    "who": "Founder sells; specialist or W-2 tech delivers",
+    "hours_per_unit": "varies",
+    "tools": "squeegee/pole kit, rented pressure washer with water recovery"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "General liability $1M/$2M + janitorial bond",
+    "price": "~$59 + $9 per month (Insureon medians, C)",
+    "purpose": "COI for clients; theft coverage"
+   },
+   {
+    "tool": "Workers' compensation",
+    "price": "~$114/month median at small payroll (C); scales with payroll",
+    "purpose": "Statutory before first employee"
+   },
+   {
+    "tool": "Backpack vacuum + starter chemicals/microfiber kit",
+    "price": "~$400-600 (E)",
+    "purpose": "Delivery"
+   },
+   {
+    "tool": "Payroll service",
+    "price": "not verified (E ~$50-80/month)",
+    "purpose": "Withholding, IDES, W-2s"
+   },
+   {
+    "tool": "Google Workspace or free Gmail + Sheets",
+    "price": "$0-$7/month (E)",
+    "purpose": "CRM, estimator, logs"
+   },
+   {
+    "tool": "Invoicing/ACH (Stripe/Square/QuickBooks)",
+    "price": "transaction fees; not verified (E)",
+    "purpose": "Autopay collections"
+   },
+   {
+    "tool": "Laser distance measure",
+    "price": "~$30 (E)",
+    "purpose": "Walkthrough sq ft"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$750/month for a 2,500 sq ft clinic cleaned 3x/week (~19.5 labour h/month); portfolio average ~$700/month (E)",
+  "variable_cost_per_unit": "W-2: labour 19.5 h x $16.50 = $322 + ~17% burden (FICA 7.65%, IL SUI 3.45% on first $14,250, FUTA, PLAWA ~2.5%, WC est. 3-5%) = ~$377; paid travel ~$38; supplies ~$30; admin/payment fees ~$26 -> ~$470 (63%). Subcontracted: ~$546 to a firm at ~$28/h -> ~$575 (77%).",
+  "gross_margin_pct": "~40% W-2 before supervision (base model uses 40% after supplies/travel); ~25-27% subcontracted; ABM large-account benchmark 12.3% (A)",
+  "cac": "Cash ~$200 per account (printing, mileage, licence amortisation) + ~8-10 founder hours (E)",
+  "ltv": "At 2.5%/month churn (~40-month life) x ~$280 contribution/month = ~$11,000 contribution per account (E; churn unverified)",
+  "payback_months": "<1 month on cash CAC; ~2-3 months if founder time is charged at $25/h (E)",
+  "grade": "E",
+  "notes": "Monthly owner profit vs accounts (W-2 model, $700 average, ~$255 contribution after admin): $1k/month ~ 5-6 accounts; $5k ~ 38-40 (one salaried ops lead); $10k ~ 60-65; $25k ~ 140 (more than the realistic C-U small-account share); $50k ~ 270 (multi-city). Working capital: the client pays monthly in advance or net-30 while cleaners are paid bi-weekly, so float is ~0.5-1 month of payroll (~$300-400 per account)."
+ }
 }
