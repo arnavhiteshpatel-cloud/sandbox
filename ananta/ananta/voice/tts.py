@@ -508,6 +508,7 @@ def speech_text(text: str, latin_only: bool = True) -> str:
     """The full speech-copy pipeline for an English voice."""
     t = strip_markup(text)
     t = expand_references(t)
+    t = soften_brackets(t)
     t = apply_lexicon(t)
     if latin_only and _script_counts(t)["deva"] + _script_counts(t)["gujr"]:
         t = re.sub(r"[ऀ-ॿ઀-૿][ऀ-ॿ઀-૿\s।॥०-९]*",
@@ -516,60 +517,233 @@ def speech_text(text: str, latin_only: bool = True) -> str:
     return re.sub(r" +([,.;:!?])", r"\1", t).strip()
 
 
-# ---- splitting for streamed playback --------------------------------------------------------
+# ---- planning speech: chunks, pauses, quoted scripture ---------------------------------------
 _ABBREV = {"e.g", "i.e", "etc", "vs", "dr", "mr", "mrs", "ms", "st", "sri", "shri", "ch", "v",
            "vv", "cf", "no", "vol", "pp", "p", "ca", "approx", "fig", "lit", "skt", "trans"}
 _MIN_CHUNK = 24
 _MAX_CHUNK = 220
+# The first chunk of a reply is kept short so the voice starts sooner (it is synthesised alone, before
+# anything else can play).
+_FIRST_CHUNK_MAX = 90
+
+# Silence after a chunk, in milliseconds.  Calm and unhurried, but not slow: a breath between clauses, a
+# fuller pause between sentences, a longer one at a paragraph break, and space around quoted scripture so it is
+# heard as a quotation rather than as Ananta's own words.
+PAUSE_MS = {"clause": 160, "sentence": 340, "question": 420, "paragraph": 760,
+            "before_verse": 520, "after_verse": 680, "end": 0}
+# Quoted scripture is read a little slower than Ananta's own words (multiplies the speed).
+VERSE_SPEED = float(os.environ.get("ANANTA_TTS_VERSE_SPEED", "0.9"))
+
+_MARK, _VQ_OPEN, _VQ_CLOSE = "", "", ""   # private-use sentinels, never in real text
+_QUOTE_SPAN_RE = re.compile(r'“([^“”\n]{2,800}?)”|"([^"\n]{2,800}?)"|«\s*([^«»\n]{2,800}?)\s*»|„([^„“”\n]{2,800}?)[“”]')
+_INDIC_OR_IAST_RE = re.compile("[ऀ-ॿ઀-૿]|[" + "āīūṛṝḷṅñṭḍṇśṣḥṃṁĀĪŪṚṢŚ" + "]")
+_USER_WORDS_RE = re.compile(r"^[\s,.;:" + _MARK + r"]*\(?\s*these are your words", re.I)
+# Words that tie a quotation to scripture (a compact copy of the guide's own check, so the voice module stays
+# importable on its own).
+_SCRIPTURE_VOICE_RE = re.compile(
+    r"(?i)\b(?:k[rṛ]i?[sṣ]h?[nṇ]a|arjuna|the\s+lord|bhagavan|bhagwan|god|g[iī]t[aā]|upani[sṣ]h?ads?|scriptures?|"
+    r"vedas?|r[aā]ma|[sś]iva|shiva|vy[aā]sa|sanjaya|the\s+(?:verse|text|sloka|shloka|sutra|teaching)|"
+    r"mah[aā]bh[aā]rata|r[aā]m[aā]ya[nṇ]a|the\s+epics?|bh[iī][sṣ]h?ma|vidura|yudhi[sṣ][tṭ]h?ira|v[aā]lm[iī]ki|"
+    r"pata[nñ]jali|bh[aā]gavata(?:m|\s+pur[aā][nṇ]a)?|[sś]h?a[nṅ]kara(?:c[aā]rya)?|r[aā]m[aā]nuja|kabir|"
+    r"tulsidas|m[iī]r[aā])\b")
+_OPEN_QUOTE_RE = re.compile(r"[\"“«„]|(?:^|\s)[‘']")
+_SENT_END_RE = re.compile(r"[.!?।॥…]+[\"'”’)\]" + _VQ_CLOSE + _MARK + r"]*(?=\s|$)")
+
+
+def _mark_quotes(para: str) -> str:
+    """Wrap quoted scripture in sentinels; keep a trace (_MARK) of each citation marker."""
+    t = _CITATION_RE.sub(_MARK, _FOOTNOTE_RE.sub("", para))
+
+    def q(m: re.Match) -> str:
+        body = next(g for g in m.groups() if g is not None)
+        after = t[m.end():m.end() + 80]
+        if _USER_WORDS_RE.match(after):                      # the person's own words, quoted back
+            return m.group(0)
+        lead = re.split(r"[.!?]\s", t[max(0, m.start() - 200):m.start()])[-1]
+        words = len(re.findall(r"\w+", body))
+        cited = bool(re.match(r"[\s,.;:!?]*" + _MARK, after)) or body.rstrip(" .,;").endswith(_MARK)
+        indic = bool(_INDIC_OR_IAST_RE.search(body))
+        if (words >= 4 and (cited or indic or _SCRIPTURE_VOICE_RE.search(lead))) or (indic and words >= 2):
+            return _VQ_OPEN + body.strip() + _VQ_CLOSE
+        return m.group(0)
+    return _QUOTE_SPAN_RE.sub(q, t)
+
+
+def _sentences(para: str) -> list[str]:
+    """Split a paragraph at sentence ends, respecting abbreviations, initials and quoted verses."""
+    out: list[str] = []
+    pos = 0
+    for m in _SENT_END_RE.finditer(para):
+        if m.group(0).startswith(".") and not m.group(0).startswith(".."):
+            word = re.search(r"(\S+)$", para[pos:m.start()])
+            w = word.group(1).lower().strip("(") if word else ""
+            if w in _ABBREV or re.fullmatch(r"[A-Za-z]", w):
+                continue
+        before = para[:m.start()]
+        if before.count(_VQ_OPEN) > before.count(_VQ_CLOSE) and _VQ_CLOSE not in m.group(0):
+            continue                                          # inside a quoted verse: keep it whole
+        s = para[pos:m.end()].strip()
+        if s:
+            out.append(s)
+        pos = m.end()
+    rest = para[pos:].strip()
+    if rest:
+        out.append(rest)
+    return out
+
+
+def _early_ok(raw: str) -> bool:
+    """May this piece of a *draft* be spoken before the reply has been verified?
+
+    Only plain sentences in Ananta's own voice: no quotation, citation marker, number or verse reference,
+    Sanskrit/Indic text, or naming of scripture or its speakers.  Verification can change exactly those things
+    (it removes unverifiable quotation marks, corrects speaker attributions, drops unknown markers, flags
+    non-existent references), so they always wait for the verified text."""
+    return not (_MARK in raw or _VQ_OPEN in raw or _OPEN_QUOTE_RE.search(raw) or re.search(r"\d", raw)
+                or _INDIC_OR_IAST_RE.search(raw) or _SCRIPTURE_VOICE_RE.search(raw))
+
+
+def _clean_piece(s: str) -> str:
+    s = s.replace(_MARK, "").replace(_VQ_OPEN, "").replace(_VQ_CLOSE, "")
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r" +([,.;:!?])", r"\1", s).strip()
+    return s.strip(" ,;") if not re.search(r"\w", s[-1:] or "") else s
+
+
+def plan_speech(text: str, partial: bool = False) -> list[dict]:
+    """Plan a reply for streamed speech: a list of ``{"text", "kind", "pause_ms", "early_ok"}``.
+
+    * ``text`` is display-ready (markdown and citation markers removed; the pronunciation lexicon is applied
+      later, by ``synthesize``).
+    * ``kind`` is ``"verse"`` for quoted scripture (a quotation followed by a citation marker, or introduced by
+      a scriptural voice, or in Sanskrit/Indic script, or a blockquote), else ``"speech"``.
+    * ``pause_ms`` is the silence to leave after the chunk.
+    * ``early_ok`` marks chunks that may be spoken from the streamed draft before verification (``_early_ok``).
+
+    ``partial=True`` is for a draft that is still streaming: chunks of the last (possibly unfinished) sentence
+    are withheld, and so is a trailing short chunk that could still merge with what follows.  The plan of a
+    growing draft is therefore prefix-stable: chunks once returned keep their text as more text arrives.
+    """
+    if not text or not text.strip():
+        return []
+    raw = text.replace("\r\n", "\n")
+    raw = re.sub(r"```.*?```", " ", raw, flags=re.S)
+    paras = [p for p in re.split(r"\n\s*\n", raw) if p.strip()]
+    # pieces: (raw_text, kind, sentence_id, paragraph_id, piece_index_in_sentence)
+    pieces: list[list] = []
+    sid = 0
+    for pi, para in enumerate(paras):
+        lines = [ln for ln in para.split("\n") if ln.strip()]
+        is_block = lines and all(ln.lstrip().startswith(">") for ln in lines)
+        if is_block:
+            body = " ".join(re.sub(r"^\s*>\s?", "", ln) for ln in lines)
+            marked = _mark_quotes(body)
+            if len(re.findall(r"\w+", body)) >= 4 and _VQ_OPEN not in marked:
+                marked = _VQ_OPEN + marked.strip() + _VQ_CLOSE
+            para_lines = [marked]
+        else:
+            # every markdown line (heading, bullet, table row) ends a sentence of its own; soft-wrapped prose
+            # lines are joined again
+            joined: list[str] = []
+            for ln in lines:
+                structural = re.match(r"\s*(?:#{1,6}\s|[-*+•]\s|\d{1,3}[.)]\s|\||>)", ln)
+                if joined and not structural and not joined[-1].startswith("\0"):
+                    joined[-1] += " " + ln.strip()
+                else:
+                    joined.append(("\0" if structural else "") + ln)
+            para_lines = [_mark_quotes(ln.lstrip("\0")) for ln in joined]
+        for ln in para_lines:
+            t = strip_markup(ln)
+            t = _strip_verse_numbers(t)
+            if not t:
+                continue
+            for sent in _sentences(t):
+                segs = [s for s in re.split("(" + _VQ_OPEN + ".*?" + _VQ_CLOSE + ")", sent) if s.strip()]
+                k = 0
+                for seg in segs:
+                    kind = "verse" if seg.startswith(_VQ_OPEN) else "speech"
+                    clean = _clean_piece(seg)
+                    if not re.search(r"\w", clean):
+                        continue                                      # stray punctuation after a quotation
+                    parts = _split_long(clean) if len(clean) > _MAX_CHUNK else [clean]
+                    early = kind == "speech" and _early_ok(seg)
+                    for part in parts:
+                        pieces.append([part, kind, sid, pi, k, early])
+                        k += 1
+                sid += 1
+    if partial and pieces:
+        last = pieces[-1][2]
+        pieces = [p for p in pieces if p[2] != last]
+    # merge short speech chunks forward, within a paragraph
+    merged: list[list] = []
+    for p in pieces:
+        prev = merged[-1] if merged else None
+        if prev and prev[1] == p[1] == "speech" and prev[3] == p[3] and len(prev[0]) < _MIN_CHUNK \
+                and len(prev[0]) + len(p[0]) + 1 <= _MAX_CHUNK and dominant_script(prev[0]) == dominant_script(p[0]):
+            prev[0] = prev[0] + " " + p[0]
+            prev[2], prev[4], prev[5] = p[2], p[4], prev[5] and p[5]
+        else:
+            merged.append(list(p))
+    if partial and merged and len(merged[-1][0]) < _MIN_CHUNK:
+        merged.pop()
+    # a short first chunk: speech begins after one clause, not one long sentence
+    if merged and merged[0][1] == "speech" and len(merged[0][0]) > _FIRST_CHUNK_MAX:
+        first = merged[0][0]
+        cut = None
+        for m in re.finditer(r"[,;:—–]\s+", first):
+            if 20 <= m.start() <= _FIRST_CHUNK_MAX and len(first) - m.end() >= 12:
+                cut = m
+                break
+        if cut:
+            a, b = first[:cut.end()].strip(), first[cut.end():].strip()
+            merged[0:1] = [[a, "speech", merged[0][2], merged[0][3], -1, merged[0][5]],
+                           [b] + merged[0][1:]]
+    out: list[dict] = []
+    for i, (t, kind, s_id, p_id, _k, early) in enumerate(merged):
+        nxt = merged[i + 1] if i + 1 < len(merged) else None
+        if nxt is None:
+            pause = PAUSE_MS["end"] if not partial else PAUSE_MS["sentence"]
+        elif nxt[3] != p_id:
+            pause = PAUSE_MS["paragraph"]
+        elif nxt[2] != s_id:
+            pause = PAUSE_MS["question"] if t.rstrip("\"'”’) ").endswith("?") else PAUSE_MS["sentence"]
+        else:
+            pause = PAUSE_MS["clause"]
+        if nxt is not None and nxt[1] == "verse" and kind != "verse":
+            pause = max(pause, PAUSE_MS["before_verse"])
+        if kind == "verse" and (nxt is None or nxt[1] != "verse"):
+            pause = max(pause, PAUSE_MS["after_verse"] if nxt is not None else 0)
+        if re.search(r"\w", t):
+            out.append({"text": t, "kind": kind, "pause_ms": pause, "early_ok": bool(early)})
+    return out
+
+
+def _norm_for_match(s: str) -> str:
+    return re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", s).lower()).strip()
+
+
+def resume_index(spoken: list[str], plan: list[dict]) -> int:
+    """How many leading chunks of the verified ``plan`` were already spoken from the draft.
+
+    The longest common prefix, compared loosely (case, punctuation).  If verification changed a sentence that
+    was already spoken, speech resumes at that sentence, so the verified wording is heard."""
+    n = 0
+    for said, c in zip(spoken or [], plan):
+        if _norm_for_match(said) != _norm_for_match(c["text"]):
+            break
+        n += 1
+    return n
 
 
 def split_for_speech(text: str) -> list[str]:
-    """Split a reply into sentence/phrase chunks for streaming TTS.
+    """Split a reply into sentence/phrase chunks for streaming TTS (the texts of ``plan_speech``).
 
     Markdown, citation markers ([3], [N1], [C2]) and URLs are removed.  Very short sentences are
     merged with the next one and very long ones are split at clause boundaries, so each chunk
     is ~1-15 s of speech.  The pronunciation lexicon is *not* applied here (``synthesize``
     applies it), so chunks remain readable if the UI displays them.
     """
-    if not text or not text.strip():
-        return []
-    t = strip_markup(text)
-    t = _strip_verse_numbers(t)
-    parts: list[str] = []
-    for para in re.split(r"\n\s*\n|\n", t):
-        para = para.strip()
-        if not para:
-            continue
-        tokens = re.split(r"(?<=[.!?।॥…])(?:[\"'”’)\]]*)\s+", para)
-        # re-join false splits after abbreviations / initials / verse numbers
-        merged: list[str] = []
-        for tok in tokens:
-            if merged:
-                prev = merged[-1]
-                last = re.search(r"(\S+)\.$", prev)
-                if last and (last.group(1).lower().strip("(") in _ABBREV
-                             or re.fullmatch(r"[A-Z]", last.group(1))):
-                    merged[-1] = prev + " " + tok
-                    continue
-            merged.append(tok)
-        for sent in merged:
-            sent = sent.strip()
-            if not sent:
-                continue
-            if len(sent) > _MAX_CHUNK:
-                for piece in _split_long(sent):
-                    parts.append(piece)
-                continue
-            parts.append(sent)
-    # merge short chunks forward
-    out: list[str] = []
-    for p in parts:
-        if out and (len(out[-1]) < _MIN_CHUNK) and len(out[-1]) + len(p) + 1 <= _MAX_CHUNK \
-                and dominant_script(out[-1]) == dominant_script(p):
-            out[-1] = out[-1] + " " + p
-        else:
-            out.append(p)
-    return [o for o in out if re.search(r"\w", o)]
+    return [c["text"] for c in plan_speech(text)]
 
 
 def _split_long(sent: str) -> list[str]:
@@ -607,6 +781,26 @@ def _wav_bytes(samples, sr: int) -> bytes:
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes(pcm.tobytes())
+    return buf.getvalue()
+
+
+def append_silence(wav: bytes, ms: int) -> bytes:
+    """Append ``ms`` milliseconds of silence to a PCM WAV (any rate / width / channel count)."""
+    if ms <= 0:
+        return wav
+    try:
+        with wave.open(io.BytesIO(wav), "rb") as r:
+            params = r.getparams()
+            frames = r.readframes(r.getnframes())
+    except (wave.Error, EOFError):
+        return wav
+    pad = b"\x00" * (int(params.framerate * ms / 1000) * params.sampwidth * params.nchannels)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(params.nchannels)
+        w.setsampwidth(params.sampwidth)
+        w.setframerate(params.framerate)
+        w.writeframes(frames + pad)
     return buf.getvalue()
 
 
@@ -764,7 +958,7 @@ class _Kokoro(_Backend):
         ph = re.sub(r"\s+([,.;:!?])", r"\1", ph)
         return re.sub(r"\s+", " ", ph).strip()
 
-    def synth(self, text: str, voice: str | None, speed: float) -> tuple[bytes, str]:
+    def synth(self, text: str, voice: str | None, speed: float, tail_s: float = TAIL_PAUSE_S) -> tuple[bytes, str]:
         import numpy as np
         k = self._get()
         voice = voice or self.default_voice()
@@ -790,7 +984,7 @@ class _Kokoro(_Backend):
                 lang = "en-us"  # Hindi voice asked to read English: use English phonemes
             ph = self.english_phonemes(t, lang)
             samples, sr = k.create(ph, voice=voice, speed=speed, is_phonemes=True)
-        samples = np.concatenate([samples, np.zeros(int(sr * TAIL_PAUSE_S), dtype=np.float32)])
+        samples = np.concatenate([samples, np.zeros(int(sr * max(0.0, tail_s)), dtype=np.float32)])
         return _wav_bytes(samples, sr), "audio/wav"
 
 
@@ -968,6 +1162,7 @@ class TTS:
 
     split_for_speech = staticmethod(split_for_speech)
     split = staticmethod(split_for_speech)
+    plan = staticmethod(plan_speech)
 
     def __init__(self, backend: str = "auto"):
         backend = (backend or "auto").strip().lower()
@@ -1011,8 +1206,12 @@ class TTS:
             log.warning("listing voices failed: %s", e)
             return []
 
-    def synthesize(self, text: str, voice: str | None = None, speed: float = 1.0) -> tuple[bytes, str]:
-        """Return (audio bytes, mime).  Raises TTSError with a readable message on failure."""
+    def synthesize(self, text: str, voice: str | None = None, speed: float = 1.0, style: str | None = None,
+                   pause_ms: int | None = None) -> tuple[bytes, str]:
+        """Return (audio bytes, mime).  Raises TTSError with a readable message on failure.
+
+        ``style="verse"`` reads quoted scripture a little slower (``VERSE_SPEED``).  ``pause_ms`` sets the
+        silence after the speech (from ``plan_speech``); without it a short default tail is added."""
         if self._impl is None:
             raise TTSError(f"unknown TTS backend {self.backend!r}")
         err = self._impl.check()
@@ -1024,9 +1223,18 @@ class TTS:
             speed = float(speed or 1.0)
         except (TypeError, ValueError):
             speed = 1.0
+        if style == "verse":
+            speed *= VERSE_SPEED
         with self._lock:
             try:
-                return self._impl.synth(text, voice, speed)
+                if pause_ms is None:
+                    return self._impl.synth(text, voice, speed)
+                pause_ms = max(0, min(3000, int(pause_ms)))
+                if isinstance(self._impl, _Kokoro):
+                    audio, mime = self._impl.synth(text, voice, speed, tail_s=0.0)
+                else:
+                    audio, mime = self._impl.synth(text, voice, speed)
+                return (append_silence(audio, pause_ms) if mime == "audio/wav" else audio), mime
             except TTSError:
                 raise
             except Exception as e:

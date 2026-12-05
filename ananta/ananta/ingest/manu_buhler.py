@@ -160,112 +160,110 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
     page_notes = False
     last_leaf = 0
 
-    def next_starts(i: int, n: int) -> bool:
-        """Does a later body paragraph (within a few) open with verse number n?"""
-        seen = 0
+    def next_number(i: int) -> set[int]:
+        """Candidate numbers of the next body paragraph that opens with a number (before a chapter heading)."""
         for q in flat[i + 1:i + 40]:
             if q.cls != "body":
                 continue
-            seen += 1
-            ld = leading_number(q.lines[0].strip())
-            if ld and n in ld[0]:
-                return True
-            if seen >= 4:
-                return False
-        return False
+            t = q.lines[0].strip()
+            if _CHAPTER.match(t):
+                return {0}
+            ld = leading_number(t)
+            if ld:
+                return ld[0]
+        return {0}
 
     for i, p in enumerate(flat):
         if ch == 12 and expect > CANON[11] and p.page != last_leaf:
             break
         if p.page != last_leaf:
             last_leaf, ppage, page_notes = p.page, None, False
-        if True:
-            if p.cls == "head":
-                ppage = printed_page(p.lines[0])
-                st["running_heads_removed"] += 1
-                continue
-            first = p.lines[0].strip()
-            m = _CHAPTER.match(first) if p.cls == "body" and len(p.lines) == 1 else None
-            if m:
-                if ch < 12:
-                    ch += 1
-                    expect = 1
-                    cur = None
-                    started = True
-                    st["chapter_headings"] += 1
-                continue
-            if not started:
-                continue
-            if p.cls == "junk":
-                st["specks_removed"] += 1
-                continue
-            if p.cls == "body" and not page_notes:
-                lead = leading_number(first)
-                if (lead and lead[2] and cur is not None and max(lead[0]) < cur["v"] and cur["ch"] == ch
-                        and c.type_vote(p, body_pitch, body_h) != "body"):
-                    page_notes = True     # a lower clean number after the verses: the page's notes begin
-            if p.cls == "body" and not page_notes:
-                v = None
-                if lead:
-                    cands, rest, clean = lead
-                    if expect in cands:
-                        v = expect
-                    elif clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1]):
-                        v = min(cands)
-                        out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
-                if v is None and cur is not None and _NUMISH.match(first) and next_starts(i, expect + 1):
-                    v, rest = expect, _NUMISH.sub("", first, count=1)
-                    st["verse_numbers_inferred_from_sequence"] += 1
-                    out.issues.append(f"{ch}.{v}: printed number unreadable ({first[:8]!r}); assigned from sequence")
-                if v is not None:
-                    cur = {"ch": ch, "v": v, "lines": [rest] + p.lines[1:], "notes": [], "confs": list(p.confs),
-                           "leaf": p.page, "page": ppage}
-                    out.verses[(ch, v)] = cur
-                    out.order.append((ch, v))
-                    expect = v + 1
-                    st["verse_paragraphs"] += 1
-                elif cur is not None:
-                    cur["lines"].extend(p.lines)
-                    cur["confs"].extend(p.confs)
-                    st["verse_continuations"] += 1
-                    if lead:
-                        out.issues.append(f"{ch}.{cur['v']}: body paragraph opening with an unexpected number "
-                                          f"{first[:12]!r} kept as continuation")
-                continue
-            # note paragraph
-            page_notes = True
-            text = first
-            mch = re.match(r"^\W{0,2}([IVXL]{1,5})\.\s+(?=\S)", text)
-            if mch and mch.group(1) in ROMAN and ROMAN.index(mch.group(1)) + 1 in (note_ch + 1, ch):
-                note_ch, last_note_v = ROMAN.index(mch.group(1)) + 1, 0
-                text = text[mch.end():]
-            lead = leading_number(text)
-            target = None
+        if p.cls == "head":
+            ppage = printed_page(p.lines[0])
+            st["running_heads_removed"] += 1
+            continue
+        first = p.lines[0].strip()
+        m = _CHAPTER.match(first) if p.cls == "body" and len(p.lines) == 1 else None
+        if m:
+            if ch < 12:
+                ch += 1
+                expect = 1
+                cur = None
+                started = True
+                st["chapter_headings"] += 1
+            continue
+        if not started:
+            continue
+        if p.cls == "junk":
+            st["specks_removed"] += 1
+            continue
+        if p.cls == "body" and not page_notes:
+            lead = leading_number(first)
+            if (lead and lead[2] and cur is not None and max(lead[0]) < cur["v"] and cur["ch"] == ch
+                    and c.type_vote(p, body_pitch, body_h) != "body"):
+                page_notes = True     # a lower clean number after the verses: the page's notes begin
+        if p.cls == "body" and not page_notes:
+            v = None
             if lead:
-                cands = lead[0]
-                for cch in [note_ch] + ([ch] if ch != note_ch else []):
-                    if cch < 1:
-                        continue
-                    lo = last_note_v if cch == note_ch else 0
-                    hi = expect - 1 if cch == ch else CANON[cch - 1]
-                    ok = sorted(n for n in cands if lo <= n <= hi and (cch, n) in out.verses)
-                    if ok:
-                        target = ok[0]
-                        if cch != note_ch:
-                            note_ch = cch
-                        rest = lead[1]
-                        break
-            if target is not None:
-                cur_note = [rest] + p.lines[1:]
-                out.verses[(note_ch, target)]["notes"].append(cur_note)
-                last_note_v = target
-                st["note_paragraphs"] += 1
-            elif cur_note is not None:
-                cur_note.append("\n")
-                cur_note.extend(p.lines)
-                st["note_continuations"] += 1
-            else:
-                st["notes_unattached"] += 1
+                cands, rest, clean = lead
+                if expect in cands:
+                    v = expect
+                elif clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1]):
+                    v = min(cands)
+                    out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
+            if v is None and cur is not None and _NUMISH.match(first) and next_starts(i, expect + 1):
+                v, rest = expect, _NUMISH.sub("", first, count=1)
+                st["verse_numbers_inferred_from_sequence"] += 1
+                out.issues.append(f"{ch}.{v}: printed number unreadable ({first[:8]!r}); assigned from sequence")
+            if v is not None:
+                cur = {"ch": ch, "v": v, "lines": [rest] + p.lines[1:], "notes": [], "confs": list(p.confs),
+                       "leaf": p.page, "page": ppage}
+                out.verses[(ch, v)] = cur
+                out.order.append((ch, v))
+                expect = v + 1
+                st["verse_paragraphs"] += 1
+            elif cur is not None:
+                cur["lines"].extend(p.lines)
+                cur["confs"].extend(p.confs)
+                st["verse_continuations"] += 1
+                if lead:
+                    out.issues.append(f"{ch}.{cur['v']}: body paragraph opening with an unexpected number "
+                                      f"{first[:12]!r} kept as continuation")
+            continue
+        # note paragraph
+        page_notes = True
+        text = first
+        mch = re.match(r"^\W{0,2}([IVXL]{1,5})\.\s+(?=\S)", text)
+        if mch and mch.group(1) in ROMAN and ROMAN.index(mch.group(1)) + 1 in (note_ch + 1, ch):
+            note_ch, last_note_v = ROMAN.index(mch.group(1)) + 1, 0
+            text = text[mch.end():]
+        lead = leading_number(text)
+        target = None
+        if lead:
+            cands = lead[0]
+            for cch in [note_ch] + ([ch] if ch != note_ch else []):
+                if cch < 1:
+                    continue
+                lo = last_note_v if cch == note_ch else 0
+                hi = expect - 1 if cch == ch else CANON[cch - 1]
+                ok = sorted(n for n in cands if lo <= n <= hi and (cch, n) in out.verses)
+                if ok:
+                    target = ok[0]
+                    if cch != note_ch:
+                        note_ch = cch
+                    rest = lead[1]
+                    break
+        if target is not None:
+            cur_note = [rest] + p.lines[1:]
+            out.verses[(note_ch, target)]["notes"].append(cur_note)
+            last_note_v = target
+            st["note_paragraphs"] += 1
+        elif cur_note is not None:
+            cur_note.append("\n")
+            cur_note.extend(p.lines)
+            st["note_continuations"] += 1
+        else:
+            st["notes_unattached"] += 1
     return out
 
 

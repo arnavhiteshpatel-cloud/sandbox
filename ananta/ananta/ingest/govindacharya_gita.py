@@ -63,7 +63,7 @@ ATTRIBUTION = ("A. Govindacharya (tr.), Sri Bhagavad-Gita with Sri Ramanujachary
 # ------------------------------------------------------------------------------------------ line classes
 
 _EVEN_HEAD = re.compile(r"G\s?[IÍ1lF]\s?[TFE]\s?[AÁK].{0,8}WI\s?TH|COMMENTARY.{0,4}[\[\(\{|]\s*L\s?e\s?c", re.I)
-_PRATIKA_TAIL = re.compile(r"(?:^|\s)[a-zA-Z]?(?:&\s?[A-Za-z]?[ceo]{0,2}|S[ce])[.,;:]?[’'\"”?]?\s*$")
+_PRATIKA_TAIL = re.compile(r"(?:^|\s)[a-zA-Z]?(?:&\s?[A-Za-z]?[ceo]{0,2}|S[ce]|K[ce])[.,;:]?[’'\"”?]?\s*$")
 _NUM = re.compile(r"^\W{0,3}([0-9IlitTSOogQBJ|]{1,3})(?:\s*[-–—]\s*([0-9IlitTSOogQBJ|]{1,3}))?\s*([.,:;])\s*(.*)$")
 _NUM_ALONE = re.compile(r"^\W{0,2}([0-9IlitTSOogQBJ|]{1,3})(?:\s*[-–—]\s*([0-9IlitTSOogQBJ|]{1,3}))?\s*[.,:;]?\s*\W{0,2}$")
 _DIG = str.maketrans({"I": "1", "l": "1", "i": "1", "t": "1", "T": "1", "|": "1", "J": "1", "S": "5", "O": "0",
@@ -78,6 +78,8 @@ def is_head(s: str) -> bool:
     s = s.strip()
     if not s or len(s) > 110:
         return False
+    if re.fullmatch(r"(?:Proem[;,.]?\s*)?[\dIlSO][\dIlSO\-–—,. ]{0,9}[\]\)\}]\s*", s):   # odd-page verse range alone
+        return True
     if _EVEN_HEAD.search(s) and len(s) < 95:
         return True
     up = sum(c.isupper() for c in s)
@@ -271,8 +273,8 @@ def units_of(kept, vocab, stats) -> list[Unit]:
         m = _NUM.match(first)
         vals = num_values(m.group(1)) if m else []
         starts_verse = bool(vals) and (pending_anchor or pending_num is not None) or (
-            bool(vals) and m.group(3) == "." and bool(re.match(r"\W{0,2}[A-Z‘'\"“(]", m.group(4) or "")) and
-            not after_break and units and units[-1].kind != "verse" and _looks_like_next(units, vals[0]))
+            bool(vals) and vals[0] <= 78 and m.group(3) in ".," and
+            bool(re.match(r"\W{0,2}[A-Z‘'\"“(]", m.group(4) or "")))
         if pending_anchor and not vals and pending_num is None:
             # anchor whose number was lost in OCR
             units.append(Unit("verse", ia_ocr.join_lines(text_lines, vocab, stats), at, [], True, pending_speaker))
@@ -289,7 +291,8 @@ def units_of(kept, vocab, stats) -> list[Unit]:
             continue
         txt = ia_ocr.join_lines(text_lines, vocab, stats)
         # continuation of the previous paragraph across a page break / OCR blank line
-        if units and units[-1].text and not _TERMINAL.search(units[-1].text) and re.match(r"[a-z(\[]", txt):
+        if units and units[-1].text and not _TERMINAL.search(units[-1].text) and (
+                re.match(r"[a-z(\[]", txt) or (after_break and units[-1].kind == "verse")):
             sep = "" if units[-1].text.endswith("-") and False else " "
             units[-1].text = units[-1].text + sep + txt
             stats["paragraph_rejoins"] += 1

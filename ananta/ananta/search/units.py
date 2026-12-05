@@ -58,8 +58,8 @@ EDITION_PREFERENCE = {
     "brahma-sutra": ["brahma-sutra.en.thibaut-shankara", "brahma-sutra.en.thibaut-ramanuja"],
 }
 _APPARATUS = re.compile(r"(?:^|\.)(?:n\d+|colophon|c\d+|e\d+|h\d+)$")
-_MID_SENTENCE = re.compile(r"^\s*(?:[a-z]|(?:and|but|for|or|nor|so|yet|then|therefore|thus|hence|because|as|who|"
-                           r"which|whose|whom|that)\b)", re.I)
+_MID_SENTENCE = re.compile(r"^\s*[\"'“‘(]?[a-z]")              # starts in lower case: continues the verse before
+_OPEN_END = re.compile(r"[,;:\-–—]\s*[\"'”’)]?\s*$")            # ends without closing its sentence
 
 
 def is_apparatus(ref: str) -> bool:
@@ -504,21 +504,31 @@ class UnitIndex:
                 "refs": [p.partition(":")[2] for p in pids]}
 
     def _expand_context(self, cand: dict) -> dict:
-        """A verse that starts mid-sentence ("and he who …", "therefore …") gets the verse before it."""
+        """Context for a verse that is mid-sentence: when the first verse starts in lower case or the verse before it
+        ends on a comma/semicolon, the verse before is added; when the last verse ends that way, the next one (same
+        chapter only; at most one verse each side)."""
         first = self.lib.passage(cand["pids"][0])
-        if not first or not _MID_SENTENCE.match(first.get("text") or ""):
+        last = self.lib.passage(cand["pids"][-1])
+        if not first or not last:
             return cand
-        prev = self.db.execute("SELECT pid, ref FROM passages WHERE edition_id=? AND seq=?",
-                               (first["edition_id"], first["seq"] - 1)).fetchone()
-        if not prev or is_apparatus(prev[1]):
-            return cand
-        # same chapter only
-        if prev[1].rsplit(".", 1)[0] != first["ref"].rsplit(".", 1)[0]:
-            return cand
-        out = dict(cand)
-        out["pids"] = [prev[0]] + list(cand["pids"])
-        out["refs"] = [prev[1]] + list(cand["refs"])
-        out["context_expanded"] = True
+
+        def neighbour(p: dict, step: int):
+            r = self.db.execute("SELECT pid, ref, text FROM passages WHERE edition_id=? AND seq=?",
+                                (p["edition_id"], p["seq"] + step)).fetchone()
+            if not r or is_apparatus(r[1]) or r[1].rsplit(".", 1)[0] != p["ref"].rsplit(".", 1)[0]:
+                return None
+            return r
+        out = dict(cand, pids=list(cand["pids"]), refs=list(cand["refs"]))
+        prev = neighbour(first, -1)
+        if prev and (_MID_SENTENCE.match(first.get("text") or "") or _OPEN_END.search(prev[2] or "")):
+            out["pids"].insert(0, prev[0])
+            out["refs"].insert(0, prev[1])
+            out["context_expanded"] = True
+        nxt = neighbour(last, +1)
+        if nxt and (_OPEN_END.search(last.get("text") or "") or _MID_SENTENCE.match(nxt[2] or "")):
+            out["pids"].append(nxt[0])
+            out["refs"].append(nxt[1])
+            out["context_expanded"] = True
         return out
 
     def narrow_gita_chunk(self, pids: list[str], qvec, query: str = "", max_verses: int = 3) -> dict | None:

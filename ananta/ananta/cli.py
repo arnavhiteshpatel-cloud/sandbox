@@ -364,22 +364,48 @@ def embed_knowledge(emb) -> None:
 
 
 def cmd_model(a) -> None:
-    from .config import recommended_llm, ram_gb
+    from . import hardware as H
     from .userdata import UserData
     if a.action == "recommend":
-        r = recommended_llm()
-        _say(f"RAM {ram_gb():.0f} GB → recommended: {r.get('ollama_tag')}  (alternates: {', '.join(r.get('alternates', []))})")
+        hw = H.detect()
+        _say(f"{hw.get('chip') or '?'}, {hw.get('ram_gb') or 0:.0f} GB memory")
+        for prof in H.PROFILES:
+            p = H.plan(hw, prof)
+            _say(f"  {prof:9} {p['model'] or 'nothing fits'}" + (f"  (context {p['num_ctx']}, depth {p['depth']})"
+                                                                  if p["model"] else ""))
+        r = H.recommended_llm(hw.get("ram_gb"))
+        _say(f"Tier default: {r.get('ollama_tag')}  (fallbacks: {', '.join(r.get('alternates', [])) or 'none'})")
         return
     if a.action == "pull":
-        tag = a.tag or recommended_llm().get("ollama_tag")
+        tag = a.tag or H.recommended_llm().get("ollama_tag")
         if not ollama_up():
             sys.exit("Ollama is not running. Start the Ollama app, then try again.")
+        if not model_fits_or_explain(tag):
+            sys.exit(2)
         sys.exit(0 if ollama_pull(tag) else 1)
     if a.action == "use":
         if not a.tag:
             sys.exit("usage: ananta model use TAG")
+        model_fits_or_explain(tag=a.tag, download=False)
         UserData().set_settings({"llm_model": a.tag})
         _say(f"Ananta will now use {a.tag}. (Restart the app if it is running.)")
+
+
+def model_fits_or_explain(tag: str, num_ctx: int | None = None, download: bool = True) -> bool:
+    """Check a model against this Mac before downloading it (D: hardware fit). Prints why when it does not fit."""
+    from . import hardware as H
+    from .config import Settings
+    from .userdata import UserData
+    hw = H.detect(ollama=lambda: None)
+    ctx = int(num_ctx or Settings.load(UserData().get_settings()).llm_num_ctx or 16384)
+    have = ollama_models() if download else []
+    fit = H.check_fit(tag, ctx, hw, H.tiers_config(), need_download=download and tag not in have)
+    if fit["level"] == "no":
+        _say(f"Not downloading {tag}: {fit['reason']}.\nChoose a smaller model (see `ananta model recommend`).")
+        return False
+    if fit["level"] in ("tight", "unknown"):
+        _say(f"Note: {fit['reason']}.")
+    return True
 
 
 def cmd_cert(a) -> None:
@@ -395,7 +421,6 @@ def ram_gb_() -> float:
 
 
 def cmd_setup(a) -> None:
-    from .config import recommended_llm
     t0 = time.time()
     _say(f"Ananta data folder: {ananta_home()}")
     n = install_corpus(force=a.force)
@@ -420,37 +445,74 @@ def cmd_setup(a) -> None:
         else:
             cmd_embed(argparse.Namespace(backend="onnx", model=None))
     if not a.no_model:
-        from .userdata import UserData
-        rec = recommended_llm()
-        # MLX-format tags (nvfp4/mxfp8) need Apple Silicon and a recent Ollama; fall back through the tier's
-        # alternates, then a GGUF model that runs anywhere.
-        chain = [a.model] if a.model else [rec.get("ollama_tag")] + rec.get("alternates", [])
-        if platform.machine() != "arm64":
-            chain = [t for t in chain if t and not re.search(r"nvfp4|mxfp8|mxfp4", t)] + ["qwen3.5:4b-q4_K_M"]
-        chain += ["gemma4:12b-it-qat" if ram_gb_() >= 14 else "qwen3.5:4b-q4_K_M"]
-        chain = [t for i, t in enumerate(chain) if t and t not in chain[:i]]
-        if not ollama_up():
-            _say("Ollama is not running, so the language model was not downloaded yet. Start Ollama and run setup "
-                 "again (the installer does this for you).")
-        else:
-            have = ollama_models()
-            chosen = next((t for t in chain if t in have), None)
-            if chosen:
-                _say(f"Language model {chosen} is already installed.")
-            else:
-                for t in chain:
-                    if ollama_pull(t):
-                        chosen = t
-                        break
-                    _say(f"  {t} is not available here; trying the next option…")
-            if chosen:
-                cur = UserData().get_settings().get("llm_model")
-                if a.model or not cur or cur not in ollama_models():
-                    UserData().set_settings({"llm_model": chosen})
-                _say(f"Ananta will use {chosen}.")
-            else:
-                _say("No language model could be downloaded. Check the internet connection and run setup again.")
+        choose_model(model=a.model, profile=getattr(a, "profile", None))
     _say(f"Setup finished in {time.time() - t0:.0f}s.")
+
+
+def choose_model(model: str | None = None, profile: str | None = None, pull: bool = True) -> dict | None:
+    """Pick the model for this Mac (config/model_tiers.json via hardware.plan), download it if needed, and save
+    the profile's settings. Models that would not fit (memory or disk) are skipped with the reason, never pulled.
+
+    Order: the profile's model, then the tier default, then its fallback chain; the first one that is installed or
+    downloads successfully is used. An explicit `model` or `profile` always updates the settings. Otherwise (a
+    plain `ananta setup`) a model the person chose themselves (a tag that is not in the catalog) is kept, and depth
+    is set only the first time (when no profile has been saved yet)."""
+    from . import hardware as H
+    from .userdata import UserData
+    ud = UserData()
+    cur = ud.get_settings()
+    hw = H.detect()
+    cfg = H.tiers_config()
+    up = hw.get("ollama_version") is not None
+    have = ollama_models() if up else []
+    p = H.plan(hw, profile=profile or cur.get("hw_profile"), cfg=cfg, model=model, installed=have)
+    _say(f"This Mac: {hw.get('chip') or '?'}, {hw.get('ram_gb') or 0:.0f} GB memory → tier {p['tier']}, "
+         f"profile {p['profile']}.")
+    for r in p["rejected"]:
+        _say(f"  skipped {r['tag']}: {r['reason']}")
+    for w in p["warnings"]:
+        _say(f"  note: {w}")
+    if not p["chain"]:
+        _say("No language model fits this Mac (see above), so none was downloaded.")
+        return None
+    if not up:
+        _say("Ollama is not running, so the language model was not downloaded yet. Start Ollama and run setup "
+             "again (the installer does this for you).")
+        return None
+    need = H.min_ollama_version(cfg)
+    if not H.version_at_least(hw["ollama_version"], need):
+        _say(f"Ollama {hw['ollama_version']} is older than {need}, which Ananta's models need. Update Ollama (its "
+             "menu-bar icon › Check for Updates, or run Install Ananta.command again), then run setup again.")
+        return None
+    chosen = None
+    for c in p["chain"]:
+        if c["tag"] in have:
+            chosen = c
+            _say(f"Language model {c['tag']} is already installed.")
+            break
+        if pull and ollama_pull(c["tag"]):
+            chosen = c
+            break
+        _say(f"  {c['tag']} could not be downloaded; trying the next option…")
+    if not chosen:
+        _say("No language model could be downloaded. Check the internet connection and run setup again.")
+        return None
+    final = dict(p, model=chosen["tag"], num_ctx=chosen["num_ctx"])
+    cur_model = str(cur.get("llm_model") or "")
+    own_choice = bool(cur_model) and cur_model not in (cfg.get("models") or {}) and cur_model in have
+    if model or profile:
+        ud.set_settings(H.profile_settings(final))
+    elif own_choice:
+        _say(f"Keeping the model you chose, {cur_model} (the recommendation for this Mac is {chosen['tag']}; "
+             f"switch with `ananta profile {p['profile']}`).")
+        return final
+    else:
+        upd = H.profile_settings(final)
+        if cur.get("hw_profile") or "depth" in cur:
+            upd.pop("depth")        # depth can be changed in Settings; setup never overrides a stored choice
+        ud.set_settings(upd)
+    _say(f"Ananta will use {chosen['tag']} with a {chosen['num_ctx']}-token context ({p['profile']} profile).")
+    return final
 
 
 def cmd_doctor(_a=None) -> int:
