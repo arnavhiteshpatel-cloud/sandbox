@@ -4,5 +4,10 @@
  "code_root": "/home/user/sandbox/ananta",
  "model": "gemma4:12b-it-qat",
  "num_ctx": 12288,
- "unload_after_scenario": true
+ "unload_after_scenario": true,
+ "llm": {
+  "runner_options": {
+   "use_mmap": true
+  }
+ }
 }

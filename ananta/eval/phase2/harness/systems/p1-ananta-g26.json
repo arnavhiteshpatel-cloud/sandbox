@@ -4,5 +4,8 @@
  "code_root": "/home/user/ananta-bench/ananta",
  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
  "num_ctx": 12288,
- "unload_after_scenario": true
+ "unload_after_scenario": true,
+ "env": {
+  "ANANTA_OLLAMA_OPTIONS": "{\"use_mmap\": true}"
+ }
 }

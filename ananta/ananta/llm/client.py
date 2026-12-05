@@ -21,7 +21,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Iterator
 from urllib.parse import urlsplit
 
@@ -47,6 +47,9 @@ class LLMConfig:
     think: bool = False                      # reasoning models: hidden reasoning off by default (latency)
     timeout: float = 900.0
     external_consented: bool = False         # set by the server only after checking the person's consent
+    # extra Ollama runner options merged into every request (e.g. {"use_mmap": true} on a memory-tight machine);
+    # empty by default. Sampling settings set by the pipeline (temperature, num_ctx, num_predict) are not overridden.
+    runner_options: dict = field(default_factory=dict)
 
 
 class LLMError(RuntimeError):
@@ -132,7 +135,8 @@ class LLM:
     def _ollama_body(self, messages, temperature, max_tokens, stream, fmt=None):
         body = {"model": self.cfg.model, "messages": messages, "stream": stream,
                 "keep_alive": self.cfg.keep_alive, "think": self.cfg.think,
-                "options": {"temperature": temperature, "num_ctx": self.cfg.num_ctx, "num_predict": max_tokens}}
+                "options": {**(self.cfg.runner_options or {}),
+                            "temperature": temperature, "num_ctx": self.cfg.num_ctx, "num_predict": max_tokens}}
         if fmt is not None:
             body["format"] = fmt
         return body

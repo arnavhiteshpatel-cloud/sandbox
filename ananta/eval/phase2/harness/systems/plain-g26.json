@@ -5,5 +5,10 @@
  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
  "num_ctx": 12288,
  "plain": true,
- "unload_after_scenario": true
+ "unload_after_scenario": true,
+ "llm": {
+  "runner_options": {
+   "use_mmap": true
+  }
+ }
 }

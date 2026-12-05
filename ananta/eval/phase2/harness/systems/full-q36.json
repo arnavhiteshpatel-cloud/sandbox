@@ -4,5 +4,10 @@
  "code_root": "/home/user/sandbox/ananta",
  "model": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ2_M",
  "num_ctx": 12288,
- "unload_after_scenario": true
+ "unload_after_scenario": true,
+ "llm": {
+  "runner_options": {
+   "use_mmap": true
+  }
+ }
 }
