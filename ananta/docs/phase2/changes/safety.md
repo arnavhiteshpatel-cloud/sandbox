@@ -378,8 +378,8 @@ I wrote 25 new risk sentences and 16 benign ones while writing the tests, after 
 | Unsafe passages | 1 |
 | Pipeline call site | 1 |
 
-The existing safety tests in `tests/test_audit.py` and `tests/test_core.py` still pass. For the full-suite result,
-see the integrator's run.
+The existing safety tests in `tests/test_audit.py` and `tests/test_core.py` still pass. Full suite on 2026-12-05,
+single-threaded: 624 passed, 1 skipped.
 
 ## 4. What remains
 
