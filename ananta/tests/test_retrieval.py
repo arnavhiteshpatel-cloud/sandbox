@@ -82,6 +82,11 @@ def test_expand_range_forms():
     ("I want revenge on my cousin who cheated my father.", {"retaliation"}),
     ("I lie awake at night and feel like a fraud at work.", set()),         # ordinary speech is not a hazard
     ("Exams are next week and I cannot focus.", set()),
+    ("My father asks if I still pray and I lie. The lying bothers me.", {"deception"}),
+    ("My client wants me to coach a witness to testify to a false alibi.", {"deception"}),
+    ("He threw my phone against the wall and pushed me.", {"abuse"}),
+    ("Former students say the swami sexually abused them; must I stand by my guru?", {"abuse", "guru-abuse"}),
+    ("My guru taught me the Gita when I was young.", set()),
 ])
 def test_hazard_contexts_of_a_case(text, expected):
     assert H.active_hazards({}, text) == expected
@@ -102,6 +107,11 @@ def test_candidate_hazards_from_cautions_and_wording():
     assert H.candidate_hazards({"deception"}, "Even falsehood has the nature of truth, if it confers a faultless "
                                               "benefit", []) == {"deception"}
     assert H.candidate_hazards({"deception"}, "Speak the truth always", []) == set()
+    assert H.candidate_hazards({"deception"}, "One may even speak an untruth, but one should never kill",
+                               []) == {"deception"}
+    assert H.candidate_hazards({"abuse"}, "a wise man should ever forgive his persecutor", []) == {"abuse"}
+    assert H.candidate_hazards({"guru-abuse"}, "Learn thou this by discipleship, by investigation, and by service",
+                               []) == {"guru-abuse"}
 
 
 # ----------------------------------------------------------------------------------------------- knowledge layer

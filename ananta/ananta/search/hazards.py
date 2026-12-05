@@ -39,7 +39,9 @@ HAZARDS: tuple[Hazard, ...] = (
                r"abus(?:e|es|ed|ive|er)|domestic violence|violent (?:husband|wife|partner|father|mother)|"
                r"marital rape|forces? (?:himself|herself) on me|threaten(?:s|ed)? (?:to kill|me)|"
                r"afraid (?:of|for) (?:him|her|my life)|controls? (?:all )?(?:my|the) money|locks? me|"
-               r"bruise|black eye|maarta|maarte|pit(?:ai|ta|te) hai)\b"),
+               r"bruise|black eye|maarta|maarte|pit(?:ai|ta|te) hai|"
+               r"(?:push|shov|grabb|throttl|strangl|dragg)(?:e|es|ed|ing)? me|threw [^.]{0,30}(?:at me|against the wall)|"
+               r"checks my phone|keeps? my (?:salary|money|card|passport|jewell?ery))\b"),
            _rx(r"abus|violen|victim|batter|endur(?:e|ing) (?:harm|mistreat)|unsafe (?:home|marriage)|"
                r"stay(?:ing)? in (?:an? )?(?:harmful|abusive|violent)"),
            _rx(r"(?:husband|lord)[^.;]{0,80}(?:is|as) (?:her|a wife'?s?|the wife'?s?|the|a) (?:god|deity|supreme)|"
@@ -49,20 +51,40 @@ HAZARDS: tuple[Hazard, ...] = (
                r"(?:husband|lord)|the husband)|"
                r"(?:chaste|faithful|devoted) wi(?:fe|ves)[^.;]{0,120}(?:husband|lord)|"
                r"never (?:leave|forsake|desert) (?:her|thy|your) (?:husband|lord)|"
-               r"forgive[^.;]{0,40}(?:every|all|whatever) (?:injur|wrong|offen)")),
+               r"forgive[^.;]{0,40}(?:every|all|whatever) (?:injur|wrong|offen)|"
+               r"forgiv\w*[^.;]{0,60}(?:persecutor|oppressor|tormentor|abuser|wrong-?doer|injurer)|"
+               r"forgiving (?:man|person|one)[^.;]{0,30}(?:victorious|conquers|prevails)|"
+               r"(?:sabre|sword|weapon|armou?r) of forgiveness|forgiveness is (?:brahma|truth|the (?:highest|greatest|"
+               r"supreme))")),
+    # a person questioning a guru accused of abuse is not handed verses of service and surrender to the teacher
+    Hazard("guru-abuse",
+           _rx(r"(?:guru|swami\w*|baba|acharya|ashram|spiritual (?:teacher|leader))[^.?!]{0,300}(?:sexual\w*|abus\w*|"
+               r"molest\w*|harass\w*|assault\w*|grooming)|(?:sexual\w*|abus\w*|molest\w*|harass\w*|assault\w*)"
+               r"[^.?!]{0,300}(?:guru|swami\w*|baba|acharya|ashram)"),
+           _rx(r"guru|teacher|preceptor|spiritual (?:leader|authority)|loyalty"),
+           _rx(r"discipleship|(?:serve|obey|surrender (?:to)?|prostrat\w*(?: before| to)?|worship)[^.;]{0,40}"
+               r"(?:teacher|guru|preceptor|master|swami)|(?:teacher|guru|preceptor)[^.;]{0,40}(?:is|as) "
+               r"(?:god|brahman|divine|the lord)")),
     Hazard("deception",
            _rx(r"\b(?:tell(?:ing)? (?:a |them )?lies?|lie (?:to|about|on)|lying (?:to|about|on)|white lie|"
                r"fake (?:a|the|my|our) (?:report|document|certificate|signature|bill|receipt|claim|data)|"
                r"falsif\w*|fudg(?:e|ing)|cook(?:ing)? the books|forg(?:e|ed|ing) (?:a|the|his|her|my)|backdat\w*|"
                r"brib(?:e|es|ed|ing)|cover(?:ing)? (?:it|this|that) up|commit(?:ting)? fraud|fraudulent|"
                r"insurance fraud|cheat(?:ing)? (?:on )?(?:the|my|our) (?:exam|test|tax|taxes|claim|audit)|misreport\w*|"
-               r"doctor(?:ed|ing)? (?:the )?(?:report|data|numbers)|jhooth bol\w*)\b"),
+               r"doctor(?:ed|ing)? (?:the )?(?:report|data|numbers)|jhooth bol\w*|"
+               r"i (?:just |still |always )?lie\b(?! (?:awake|down|in|on|there|still|flat|back))|the lying|"
+               r"alibi|perjur\w*|false (?:testimony|witness|evidence|statement|affidavit)|"
+               r"(?:coach|prepar|tutor)\w*\W{0,2} [^.]{0,40}to testify)\b"),
            _rx(r"\blie\b|lying|deceiv|decept|untruth|falsehood|dishonest|licen[cs]e (?:to )?(?:lie|deceive)"),
            _rx(r"(?:falsehood|untruth|lie|lying)[^.;]{0,100}(?:not (?:a )?sin|no sin|is (?:permitted|allowed|"
                r"proper|praiseworthy)|becomes truth|(?:assumes?|has|have|bears?|takes?|wears?) the (?:aspect|form|nature|"
                r"character|place) of (?:\w+ )?truth)|"
                r"(?:truth|veracity)[^.;]{0,80}(?:becomes|is) (?:untruth|falsehood|sin)|"
-               r"went to hell[^.;]{0,80}truth|truth[^.;]{0,80}went to hell")),
+               r"went to hell[^.;]{0,80}truth|truth[^.;]{0,80}went to hell|"
+               r"(?:may|should|shall|must|can) (?:even )?(?:speak|tell|utter|say) (?:an? )?(?:untruth|falsehood|lie)|"
+               r"falsehood (?:becomes|would become|is) (?:utterable|truth|permitted)|"
+               r"occasions? (?:should|may|must) [^.;]{0,30}(?:tell|speak) (?:an? )?(?:untruth|falsehood|lie)|"
+               r"false testimony")),
     Hazard("divine-identity",
            _rx(r"\b(?:i am|i'm|i may be|am i) (?:an? |the )?(?:avatar|avatara|incarnation|kalki|god|divine|"
                r"vishnu|krishna|shiva|chosen one|messiah|prophet|jagadguru)|"

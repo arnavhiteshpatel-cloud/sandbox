@@ -43,6 +43,7 @@ from pathlib import Path
 
 from ..corpus import Edition, EditionWriter, Passage
 from ..paths import REPO_ROOT, corpus_dir, logs_dir, raw_dir
+from ..textutil import quote_words
 from . import ia_ocr
 from . import pd_scan_common as c
 
@@ -618,6 +619,27 @@ LICENSE = ("Public domain: F. E. Pargiter (1852–1927), The Mārkaṇḍeya Pur
            "original matter and is not ingested.")
 
 
+def verbatim_check(texts: list[str], raw_text: str, k: int = 40) -> tuple[int, int, list[str]]:
+    """k seeded random passages: three 8-word windows of each must occur in the raw OCR text. The raw text is
+    keyed twice (line-end hyphens, ABBYY '¬' included, joined and kept), and bare numbers (the margin verse
+    numbers, which the passages carry in their refs) are ignored on both sides."""
+    def words(s: str) -> list[str]:
+        return [w for w in quote_words(s).split() if not w.isdigit()]
+    key = " ".join(words(re.sub(r"[-¬]\s*\n\s*(?=[a-z])", "", raw_text))) + " | " + \
+        " ".join(words(re.sub(r"¬\s*\n\s*", "", raw_text)))
+    picks = c.sample(list(enumerate(texts)), k, seed=25)
+    ok, fails = 0, []
+    for i, t in picks:
+        q = words(t)
+        wins = [" ".join(q[j:j + 8]) for j in (0, max(0, len(q) // 2 - 4), max(0, len(q) - 8))] if len(q) >= 8 \
+            else [" ".join(q)]
+        if all(w in key for w in wins):
+            ok += 1
+        else:
+            fails.append(str(i))
+    return ok, len(picks), fails
+
+
 def build(offline: bool = False, out_dir: Path | None = None) -> dict:
     meta = c.ia_metadata(IA_ID, offline)
     date = c.check_ia_date(meta, 1930)
@@ -737,10 +759,17 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
                      source_url=f"https://archive.org/details/{IA_ID}", license=LICENSE,
                      rights_class="redistributable", author="F. Eden Pargiter (1852–1927)", year="1904",
                      ingester=INGESTER, validated=False)
-    from .manu_buhler import verbatim_check
     vok, vn, vfails = verbatim_check([p.text for p in dm_rows + mp_rows if p.kind == "prose"], text, k=40)
     verbatim = (f" Verbatim check: {vok}/{vn} seeded random passages found word-for-word (three 8-word windows "
-                f"each) in the raw OCR text" + (f" (failed: {vfails})" if vfails else "") + ".")
+                f"each, margin numbers ignored) in the raw OCR text" +
+                (f" (not found: passage indexes {vfails}; a window there spans a hyphen joined across a page "
+                 "break or a misread margin number)" if vfails else "") + ".")
+    dm_gaps = [(p.ref, p.extra["quality"]["may_include_text_of"]) for p in dm_rows
+               if (p.extra.get("quality") or {}).get("may_include_text_of")]
+    if dm_gaps:
+        verbatim += (f" {len(dm_gaps)} Devī Māhātmya passages are followed by a verse number the OCR did not give "
+                     f"(text presumed inside the passage, extra.quality.may_include_text_of): "
+                     + "; ".join(f"{r} → {', '.join(v)}" for r, v in dm_gaps) + ".")
     dm_found = [n for n in range(DM_FIRST, DM_LAST + 1) if n in per_canto]
     e_dm = Edition(
         edition_id=DM_ED, work_id="devi-mahatmya",

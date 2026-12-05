@@ -145,7 +145,8 @@ def _bias_factory(page):
     for p in page:
         if len(p.lines) <= 2 and (_PRASNA.match(p.lines[0].strip()) or _CHAPTER.match(p.lines[0].strip())):
             out[id(p)] = 2.0            # a section heading is set in body type; the numbering restarts after it
-            hi = 0
+            ld2 = leading_number(p.lines[1].strip()) if len(p.lines) > 1 else None
+            hi = min(ld2[0]) if ld2 else 0    # heading and sūtra 1 run together by the OCR
             continue
         ld = leading_number(p.lines[0].strip())
         if not ld:
