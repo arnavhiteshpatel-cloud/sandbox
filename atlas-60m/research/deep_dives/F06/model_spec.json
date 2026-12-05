@@ -1,0 +1,418 @@
+{
+ "id": "F06",
+ "name": "Used / refurbished lab equipment recommerce (consign-first, then buy-test-resell), Champaign-Urbana",
+ "summary": "Source benchtop lab instruments (centrifuges, microscopes, balances, incubators, shakers, small freezers) from public-university/agency surplus auctions, lab close-outs and consignors; clean, decontaminate, function-test, photograph with test evidence, and resell with a 30-90 day warranty via eBay, LabX and direct quotes to small labs and teaching labs. Margin comes from the spread between untested as-is surplus (often $20-$300) and tested resale (~$700-$2,500), less fees, freight, returns and labour. It is a founder-labour-bound trading business; scale requires moving up-market (analytical instruments) and hiring technicians.",
+ "model_notes": [
+  "A 'customer' = ONE UNIT SOLD. monthly_churn = 1.0 so 'active customers' equals units sold that month; recurring revenue is 0 (no service contracts assumed in base).",
+  "one_time_rev_per_new_cust = average selling price per unit (ASP), anchored between untested used asking prices on LabX (~$1,000-$1,250 per centrifuge in lots) and Marshall Scientific recertified prices ($975-$7,715); benchtop mix, not HPLC.",
+  "Hired 'sellers' (reps_y*) = sourcing/sales associates who find, buy and list inventory; new_cust_per_seller_month = units one full-time person can source+sell per month.",
+  "Delivery staff = refurbishment/test technicians: founder tests up to founder_delivery_capacity units/month himself; above that one tech per customers_per_delivery_staff units.",
+  "variable_cost_pct bundles acquisition cost (~25% of ASP base), eBay/LabX/payment fees (blended ~9%), outbound freight not recovered (~6%), inbound pickup travel (~4%), parts/consumables (~4%), packaging (~2%), warranty/returns reserve (~5%), dead-stock/disposal (~1%).",
+  "inventory_days applies to variable cost and stands in for slow-moving stock; founder_market_wage_year is per FTE."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 3,
+   "b": 1,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "REG-1 registration takes 1-2 business days (F06-S020); first surplus buys need 2-6 weeks incl. pickup and testing; pessimistic if UIUC/local supply is closed to resellers (F06-S035)"
+  },
+  "founder_eff_y1": {
+   "p": 0.25,
+   "b": 0.35,
+   "o": 0.45,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "15 h/week in term = ~0.35 FTE; exams/MCAT prep reduce it"
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.5,
+   "o": 0.9,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "premed track implies part-time through college; optimistic = goes full-time"
+  },
+  "new_cust_per_seller_month": {
+   "p": 8,
+   "b": 12,
+   "o": 20,
+   "unit": "units sold per FTE-month",
+   "grade": "E",
+   "source": "~6-10 h per unit all-in (sourcing trip share, test, decon, photos, listing, buyer Q&A, packing) at 160 h/FTE-month; supply availability (F06-S036) is the real limiter"
+  },
+  "max_new_cust_per_month": {
+   "p": 15,
+   "b": 40,
+   "o": 100,
+   "unit": "units/month",
+   "grade": "E",
+   "source": "Supply ceiling within ~250 miles: Public Surplus shows only 9 centrifuge/5 incubator/4 microscope lots nationally (F06-S036); GovDeals, UW SWAP, IU, OSU, lab close-outs add more (volume U)"
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "time to learn instrument valuation and testing"
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.65,
+   "o": 0.8,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "hired sourcer without founder's lab background"
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "student year"
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "only after 12+ months of sell-through data"
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 1,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 2,
+   "o": 5,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 2,
+   "o": 5,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/unit/month",
+   "grade": "E",
+   "source": "no service contracts assumed"
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 700,
+   "b": 1100,
+   "o": 1600,
+   "unit": "$ ASP per unit",
+   "grade": "D",
+   "source": "LabX used asking (F06-S003..S009) and Marshall recertified asking (F06-S021, S022): tested-not-recertified benchtop units priced ~40-65% of Marshall; sold prices U (eBay blocked, F06-S002)"
+  },
+  "monthly_churn": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "mapping device: one-time unit sales"
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.04,
+   "o": 0.06,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "mix shift toward higher-value instruments as skills grow (E); pessimistic stays benchtop"
+  },
+  "variable_cost_pct": {
+   "p": 0.7,
+   "b": 0.56,
+   "o": 0.46,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "eBay FVF 13.6% (A, F06-S001), LabX $30/listing (C, F06-S027); acquisition 18-35% of ASP (E; hammer prices U); returns 3-8% (E; Marshall charges 35% restocking, F06-S023)"
+  },
+  "cac_per_new_cust": {
+   "p": 60,
+   "b": 25,
+   "o": 10,
+   "unit": "$/unit",
+   "grade": "E",
+   "source": "promoted listings / LabX wanted-ad leads ($200 per high-value lead, F06-S027) amortised"
+  },
+  "rep_cost_month": {
+   "p": 4500,
+   "b": 4000,
+   "o": 3600,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "$20-24/h fully loaded associate, Champaign"
+  },
+  "rep_commission_pct": {
+   "p": 0.03,
+   "b": 0.03,
+   "o": 0.03,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "small sourcing bonus"
+  },
+  "founder_delivery_capacity": {
+   "p": 6,
+   "b": 10,
+   "o": 15,
+   "unit": "units/month",
+   "grade": "E",
+   "source": "bench testing ~2-4 h/unit"
+  },
+  "customers_per_delivery_staff": {
+   "p": 20,
+   "b": 30,
+   "o": 40,
+   "unit": "units/month per tech",
+   "grade": "E",
+   "source": "~4-6 h test/clean/pack per unit for a trained tech"
+  },
+  "delivery_staff_cost_month": {
+   "p": 4500,
+   "b": 4000,
+   "o": 3600,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "bench technician, part-time to full-time"
+  },
+  "fixed_opex_month_y1": {
+   "p": 600,
+   "b": 400,
+   "o": 300,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "storage unit ~$150 (E), LabX Ad Plan 10 $85 (C, F06-S027), GL/product insurance ~$80 (E), software/phone ~$60, misc"
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.25,
+   "b": 0.2,
+   "o": 0.2,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "storage unit -> small warehouse bay by year 3-5; modest growth thereafter"
+  },
+  "admin_overhead_pct": {
+   "p": 0.04,
+   "b": 0.03,
+   "o": 0.02,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "bookkeeping, tax filings"
+  },
+  "founder_market_wage_year": {
+   "p": 50000,
+   "b": 45000,
+   "o": 40000,
+   "unit": "$/FTE-year",
+   "grade": "E",
+   "source": "wage to replace an equipment sourcing/refurb generalist"
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "student; profits reinvested into inventory"
+  },
+  "owner_draw_start_month": {
+   "p": 25,
+   "b": 25,
+   "o": 25,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.25,
+   "b": 0.25,
+   "o": 0.27,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "low-bracket pass-through + SE tax + IL 4.95%"
+  },
+  "ar_days": {
+   "p": 20,
+   "b": 8,
+   "o": 3,
+   "unit": "days",
+   "grade": "E",
+   "source": "eBay/LabX card payments settle in days; university POs net 30"
+  },
+  "inventory_days": {
+   "p": 150,
+   "b": 90,
+   "o": 50,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "slow movers; LabX listings run 90 days (F06-S027)"
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "auctions require payment before pickup (F06-S037)"
+  },
+  "startup_capex": {
+   "p": 800,
+   "b": 450,
+   "o": 300,
+   "unit": "$",
+   "grade": "E",
+   "source": "tachometer, thermocouple logger, multimeter, check weights, cleaning/PPE"
+  },
+  "capex_pct_revenue": {
+   "p": 0.02,
+   "b": 0.01,
+   "o": 0.01,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "tools, shelving"
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "brief"
+  },
+  "ev_multiple": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 3.5,
+   "unit": "x EBITDA after market wage",
+   "grade": "E",
+   "source": "small owner-operated resellers trade ~2-3.5x SDE (team estimates, Empire Flippers 2.2-3.2x net profit D, T11-S021); no lab-reseller transaction found"
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "A",
+   "source": "bootstrapped"
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Inventory float for ~30-40 benchtop units bought at $150-$300 as-is, plus calibrated test tools (check weights, tachometer, temp loggers) and a box trailer rental budget",
+   "mechanism": "Removes the cash constraint on buying when good lots appear; turns at ~4x/yr",
+   "incremental_annual_ebitda": 8000,
+   "classification": "accelerates",
+   "precondition": ">=20 units sold with realised contribution >=40% and median days-to-sell <=60"
+  },
+  {
+   "amount": 50000,
+   "buys": "Small warehouse/flex bay (~1,000-1,500 sq ft) 12 months, used cargo van, $20k inventory incl. whole lab-closure lots, part-time technician",
+   "mechanism": "Lets the business take whole lab cleanouts (higher margin per trip) and process 15-25 units/month",
+   "incremental_annual_ebitda": 25000,
+   "classification": "accelerates",
+   "precondition": "Demonstrated supply of >=20 qualified units/month and founder at >=0.5 FTE"
+  },
+  {
+   "amount": 100000,
+   "buys": "Above plus full-time technician and a sourcing associate; $40k inventory",
+   "mechanism": "Labour substitution for the founder; volume to ~35 units/month",
+   "incremental_annual_ebitda": 35000,
+   "classification": "subsidises",
+   "precondition": "Only if per-unit contribution after labour stays >$250; otherwise it just pays wages"
+  },
+  {
+   "amount": 500000,
+   "buys": "Analytical-instrument refurbishment line (HPLC/GC/UV-Vis) with an experienced service engineer, parts stock, 6-month warranties",
+   "mechanism": "Higher ASP ($5k-$20k, F06-S008, S025) and service revenue",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Requires a proven benchtop business, a hired engineer with OEM experience, and evidence of analytical-instrument demand from his buyer list"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Acquisition of an existing small used-lab-equipment dealer",
+   "mechanism": "Buy cash flow at ~2.5-3.5x SDE (E)",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "No suitable listed target found; founder needs 2+ years operating record"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Regional asset-recovery platform (lab decommissioning + auctions)",
+   "mechanism": "Competes with EquipNet/BioSurplus/Federal Equipment for asset-management contracts",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Contracts with universities/biotechs and a decommissioning team; nothing in evidence supports this today"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~3 units/month at ~$500 contribution each net of fixed costs; achievable in term time if any local supply is open to him.",
+  "5000": "~13-15 units/month at $1,100 ASP and ~44% contribution, or ~6 units/month of $2,500 items; needs reliable multi-source supply and the founder at ~0.5-0.7 FTE or a part-time tech.",
+  "10000": "~25-30 units/month or a mix shift to $2-3k items; requires warehouse space, a technician and the founder close to full-time.",
+  "25000": "~$100k revenue/month: analytical instruments plus benchtop, 3-5 staff, warranty/service capability; the founder is a full-time operator - incompatible with medical school.",
+  "50000": "~$2.5-3M revenue/yr with asset-recovery/consignment contracts; comparable to an established Inc-5000-type dealer (Marshall). Not credible within ~5 years from this start.",
+  "83333": "$1M/yr owner earnings needs a ~$5-8M-revenue specialist refurbisher/asset-recovery firm; no evidence this is reachable organically.",
+  "250000": "$3M EBITDA = national asset-recovery platform scale (EquipNet/Federal Equipment class); only via acquisitions and institutional contracts - outside this opportunity's evidence."
+ }
+}

@@ -1,0 +1,419 @@
+{
+ "id": "C02",
+ "name": "Compliance-first hybrid UGC + AI creative-testing studio for DTC brands (best version of T10-001 / T09-003; T09-006 TikTok Shop affiliate management as an add-on, not a standalone)",
+ "summary": "Monthly creative retainer ($2.5-4.5k) delivering 8-16 ad concepts x 3 hooks per month to Shopify/DTC brands spending $20-300k/mo on Meta/TikTok, built from a few real-creator UGC clips plus disclosed AI B-roll/variants and a testing readout; sold by founder outbound with paid $950 pilots. The economics are a part-time founder wage, not an asset: base year-3 owner earnings ~$30k (SDE, before charging his own labour) because ~10%/month client churn caps steady-state clients at roughly (new clients per month)/churn.",
+ "model_notes": [
+  "Customer = one active monthly retainer client. one_time_rev_per_new_cust = revenue from paid pilots (non-converting pilots allocated to each converting client).",
+  "variable_cost_pct covers contract editors, real-creator clip fees ($89-259/clip public rates), AI generation credits, QA and per-client tools. Delivery staff = creative strategists/account managers once the founder exceeds founder_delivery_capacity.",
+  "Founder selling FTE stays low (0.3-0.35) in base because he remains a premed student; optimistic assumes he goes ~0.6 FTE from year 2.",
+  "Monthly churn is the decisive driver: steady-state clients ~= new clients per month / churn. At 10%/mo churn and ~0.5 new/month, the studio plateaus at ~5 clients; at 1%/mo (generic recurring B2B service) the same sales effort compounds.",
+  "Price growth is 0 in base because AI tools and $89-99 human-UGC price floors (soona, Billo) deflate production prices; only strategy is priced up.",
+  "Whole-unit delivery hires make SDE lumpy (e.g., year 4 dips when the second strategist is hired). Base EBITDA after a $70k market wage is ~0: the business is essentially a job."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 4,
+   "b": 3,
+   "o": 2,
+   "unit": "months",
+   "grade": "E",
+   "source": "Week1-4 spec ads+outbound; first paid pilot ~month 2-3, first retainer month 3-4 (team est 1.5-2 mo; we add slack for student schedule)"
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "15 h/week in term, of which ~half goes to delivery/strategy; summers higher"
+  },
+  "founder_eff_y2p": {
+   "p": 0.25,
+   "b": 0.35,
+   "o": 0.5,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Base assumes he stays premed through year 3-4 (part-time); optimistic = goes full-time"
+  },
+  "new_cust_per_seller_month": {
+   "p": 0.8,
+   "b": 1.5,
+   "o": 1.8,
+   "unit": "retainer clients per FTE-month",
+   "grade": "E",
+   "source": "Outbound DTC benchmark unknown (U); team funnel 400-600 touches->12-15 calls->1-2 pilots->~50% convert; at FTE pace ~2,000 touches/mo"
+  },
+  "max_new_cust_per_month": {
+   "p": 3,
+   "b": 5,
+   "o": 8,
+   "unit": "per month",
+   "grade": "E",
+   "source": "Not binding: 85,147 Shopify Plus domains (C08 StoreLeads) and 39k US ad agencies; ceiling is sales capacity"
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "SDR/AE selling to DTC founders"
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.6,
+   "o": 0.8,
+   "unit": "fraction of founder",
+   "grade": "E",
+   "source": "Hired closers for small agencies typically underperform founder"
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "No hire before proof"
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hire only if close rate >=20% and month-3 retention >=75%"
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 2000,
+   "b": 2800,
+   "o": 4000,
+   "unit": "$/client/month",
+   "grade": "C/E",
+   "source": "Market anchors: Icon $1,000/6 human ads; Billo managed $2k+videos; Insense $3,500/8 videos; Superside Teams $6k; Creative Milkshake $7k+; Adcrate $10k+ (C, 2026-12-05). Blend of $2.5k Test and $4.5k Scale tiers"
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 300,
+   "b": 450,
+   "o": 700,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "$950 pilot credited to month 1 for converters; non-converting pilots (~1 per convert) add ~$475 per new retainer"
+  },
+  "monthly_churn": {
+   "p": 0.15,
+   "b": 0.1,
+   "o": 0.07,
+   "unit": "fraction/month",
+   "grade": "C/E",
+   "source": "Adcrate claims 12-month avg tenure for $10k+ clients (C, marketing claim); Icon/Superside month-to-month; T09 assumed 5-month life. Generic agencies: 62% of clients stay 2+ yrs (AgencyAnalytics 2026, B) but survey skews SEO/PPC"
+  },
+  "price_growth_per_year": {
+   "p": -0.05,
+   "b": 0.0,
+   "o": 0.03,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Deflation from AI tools and $89-99 human UGC floors (soona, Billo) vs value of strategy"
+  },
+  "variable_cost_pct": {
+   "p": 0.52,
+   "b": 0.42,
+   "o": 0.35,
+   "unit": "fraction of revenue",
+   "grade": "E/C",
+   "source": "Editors (offshore, rate unverified after Upwork withdrawal), real-creator clips at $89-259 (soona) / $99+ (Billo) / $100+ (Insense), generation credits ($0.10-0.80/s), tools"
+  },
+  "cac_per_new_cust": {
+   "p": 800,
+   "b": 400,
+   "o": 250,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Email infra, data, Loom, spec ads amortised; no paid ads"
+  },
+  "rep_cost_month": {
+   "p": 6000,
+   "b": 5000,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "E/A",
+   "source": "BLS advertising sales agents median $64,820/yr (A) -> ~$5.4k/mo loaded base; mostly commission-heavy"
+  },
+  "rep_commission_pct": {
+   "p": 0.1,
+   "b": 0.08,
+   "o": 0.06,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "founder_delivery_capacity": {
+   "p": 2,
+   "b": 4,
+   "o": 5,
+   "unit": "active clients",
+   "grade": "E",
+   "source": "Strategy ~1.2 h/concept x 8-16 concepts/client/month = 10-19 h/client/month; 15 h/week minus selling supports ~3"
+  },
+  "customers_per_delivery_staff": {
+   "p": 5,
+   "b": 6,
+   "o": 7,
+   "unit": "clients/strategist",
+   "grade": "E",
+   "source": "Team estimate 6-7 clients per strategist"
+  },
+  "delivery_staff_cost_month": {
+   "p": 5500,
+   "b": 4500,
+   "o": 4000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Creative strategist (contract/remote); senior DTC strategists quoted $5-9k/mo (Upwork, withdrawn, D)"
+  },
+  "fixed_opex_month_y1": {
+   "p": 400,
+   "b": 250,
+   "o": 180,
+   "unit": "$/month",
+   "grade": "C/E",
+   "source": "Tools: CapCut/ElevenLabs/Loom/email infra/insurance; generation credits in variable cost"
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.15,
+   "b": 0.25,
+   "o": 0.3,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "admin_overhead_pct": {
+   "p": 0.05,
+   "b": 0.03,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Accounting, payment fees (~3% card), legal templates"
+  },
+  "founder_market_wage_year": {
+   "p": 75000,
+   "b": 70000,
+   "o": 60000,
+   "unit": "$/yr",
+   "grade": "E/A",
+   "source": "Creative strategist/account lead; BLS film/video editor median $75,420 (A)"
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; reinvests"
+  },
+  "owner_draw_start_month": {
+   "p": 13,
+   "b": 13,
+   "o": 13,
+   "unit": "month",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "tax_rate": {
+   "p": 0.3,
+   "b": 0.28,
+   "o": 0.28,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "ar_days": {
+   "p": 30,
+   "b": 15,
+   "o": 5,
+   "unit": "days",
+   "grade": "E",
+   "source": "Retainers billed in advance typically (Icon, Superside charge upfront)"
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "Service"
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 7,
+   "o": 14,
+   "unit": "days",
+   "grade": "E",
+   "source": "Contractors paid on delivery"
+  },
+  "startup_capex": {
+   "p": 700,
+   "b": 600,
+   "o": 500,
+   "unit": "$",
+   "grade": "E",
+   "source": "Spec ads, credits, domain, outbound tooling from $1k budget"
+  },
+  "capex_pct_revenue": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "E: assumption"
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief"
+  },
+  "ev_multiple": {
+   "p": 1.0,
+   "b": 2.5,
+   "o": 4.0,
+   "unit": "x EBITDA after market wage",
+   "grade": "D/E",
+   "source": "Empire Flippers agency listing 3.6x annual profit asking (D); small founder-dependent creative shops often unsellable; T09 2.5-4x SDE (D)"
+  },
+  "founder_ownership": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "E: assumption"
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "3-4 months of a part-time contract creative strategist/editor bench + E&O insurance + a 12-ad spec library across 3 niches",
+   "mechanism": "Frees ~8 founder hours/week from delivery for outbound; lets founder hold 5-6 clients instead of 3-4",
+   "incremental_annual_ebitda": 10000,
+   "classification": "accelerates",
+   "precondition": ">=3 retainers live, >=2 of first 3 retained past month 3, gross margin >=50% on delivered work"
+  },
+  {
+   "amount": 50000,
+   "buys": "One commission-heavy closer/SDR for ~9 months (US, $5k/mo loaded) plus data/tools",
+   "mechanism": "Adds ~0.6-0.9 new clients/month after ramp",
+   "incremental_annual_ebitda": 0,
+   "classification": "subsidises",
+   "precondition": "Only accelerates if observed monthly churn <=5% (avg client life >=20 months) and founder close rate >=20% on qualified calls; in base (10% churn) the model shows -$23k in year 2, +$26-33k in years 4-5"
+  },
+  {
+   "amount": 100000,
+   "buys": "2 sellers + 2 strategists ahead of demand",
+   "mechanism": "Volume push",
+   "incremental_annual_ebitda": -45000,
+   "classification": "not useful yet",
+   "precondition": "Requires demonstrated <=5% monthly churn across >=15 clients and a repeatable referral/partner channel; base simulation shows ~-$45k/yr"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of a small existing creative/UGC agency (~$150-250k SDE at 2-3x)",
+   "mechanism": "Buys clients and staff instead of building",
+   "incremental_annual_ebitda": 100000,
+   "classification": "not useful yet",
+   "precondition": "Founder full-time with 2+ years operating record; targets are founder-dependent with month-to-month clients, so earn-out structure essential; E estimate"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Roll-up of 3-4 small studios",
+   "mechanism": "Consolidation",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "No evidence small creative studios retain clients through ownership change; U"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Software/productised creative-testing platform",
+   "mechanism": "Would compete with Meta's free generative tools, Superside, Icon ($30M+ raised), Higgsfield ($5.4B valuation)",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Proprietary performance dataset across >=50 brands; none exists"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "One retainer at >=$2.5k/mo with ~45% contribution after editors/creators/credits/tools, or 2 pilots/month. Achievable within 3-5 months in base.",
+  "5000": "~4 retainers at $2.8k delivered largely by founder (gross ~57%) minus tools; needs ~0.5 new clients/month at 10% churn - at the edge of 15 h/week capacity (strategy ~13 h/client/month).",
+  "10000": "~8 active clients + 1 contract strategist; requires ~0.8-1 new client/month sustained at 10% churn. Not compatible with a premed course load; needs founder near full-time or churn <=6%.",
+  "25000": "~25-30 active clients, 4-5 strategists, 1-2 sellers, churn <=6%/mo; ~$1M revenue. Optimistic scenario only (reached in year 3 in the optimistic case).",
+  "50000": "~55-60 active clients (~$2M revenue at ~30% margin) - Adcrate-like scale; requires a sales team and proven retention.",
+  "100000": "~$4M+ revenue agency with ~110 clients or upmarket $10k+ retainers; no organic path visible in base.",
+  "83333": "$1M/yr owner earnings ~= $3.5M revenue at ~29% margin; only the optimistic scenario approaches it around year 5.",
+  "250000": "$3M EBITDA = ~$10M+ revenue creative agency; would require acquisitions; not credible from this starting point."
+ }
+}

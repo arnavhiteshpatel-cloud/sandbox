@@ -1,0 +1,887 @@
+{
+ "id": "F08",
+ "name": "Credentialing entry offer -> Illinois small-practice billing/RCM (behavioral health, PT/OT/SLP)",
+ "verdict_vs_team": "weakened",
+ "verdict_reason": "Legal structure verified (225 ILCS 60/22.2(d), 42 CFR 424.73) and lead data is better than the team thought (~127 new IL organisation NPIs/month in target taxonomies). But the credentialing wedge is commoditised: Grow, Headway and Alma credential therapists free under group contracts (Grow: 5–7 days), SimplePractice sells credentialing at $149/application via Medallion and gives it free on sign-up, Carepatron bundles 5 payers, offshore $99. Billing price floors fell to 2.49–2.99% (offshore) while US full-service stays 4–10%. With honest delivery labour (~10 small clients per biller) contribution is ~$500/client/month after staff, so base year-3 owner earnings (SDE) are ~$35k, below team's $80–110k and below blind $40–50k. Still a cheap, legal, skill-building capital-generation path whose upside is mainly acquisitions of retiring billers' books at ~0.4–0.7x revenue (CareCloud/RevNu, audited).",
+ "business_model": "Pull the weekly CMS NPPES file every Monday, filter newly enumerated Illinois organisation and individual NPIs in counselor/LCSW/MFT/psychologist/PT/OT/SLP taxonomies, and contact them (business line, letter, email) offering a flat-fee 'Insurance Launch' package: CAQH ProView setup, Medicare PECOS (where eligible, including LCPCs/MFTs since 2024), Illinois Medicaid IMPACT and MCO, and 3–5 commercial payer applications at $149 per application (never a percentage, because 22.2(f)(iv) bars percentage pay for negotiating payer terms), with weekly status tracking until effective dates are confirmed. Every credentialing client and every established 2–6 clinician practice in central Illinois is then offered a free 90-day denial/aged-AR review and a full-cycle billing service working inside the practice's own EHR/PM system (SimplePractice, TherapyNotes, WebPT etc.) at 6% of collections (minimum $350/month), structured so the practice sets its fees and all payer and patient money flows directly into the practice's own bank account (22.2(d), 42 CFR 424.73/424.80), with a signed HIPAA BAA, 12-month term and 60-day out. The founder sells and does the first 4 clients' billing himself; each further ~10 clients is served by a US-based biller (~$4.8k/month loaded). Growth beyond organic selling comes from buying retiring local billers' books on earn-outs.",
+ "icps": [
+  {
+   "name": "ICP-A: newly formed Illinois behavioral-health group practice or solo PLLC wanting its own payer contracts",
+   "firmographics": "1–4 licensed clinicians (LCPC/LCSW/LMFT/psychologist/PMHNP), organisation NPI enumerated in last 0–6 months; IL statewide ~79 new behavioral org NPIs per 4 weeks, ~2.4/month in Champaign-Urbana-Savoy-Mahomet; often leaving group practices or Headway/Alma",
+   "pain": "Cannot bill insurers until enrolled; commercial enrollment commonly 60–180 days (C); platforms like Headway/Alma credential under their group NPI so clinicians don't own contracts and must re-credential when leaving",
+   "budget_evidence": "Market price exists and is paid: SimplePractice $149/application; TheraThink $120 commercial / $260 Medicare or Medicaid; MedSole $99",
+   "source_ids": [
+    "F08-S001",
+    "F08-S020",
+    "F08-S009",
+    "F08-S012",
+    "F08-S011",
+    "F08-S015"
+   ]
+  },
+  {
+   "name": "ICP-B: established small outpatient therapy practice (PT/OT/SLP or multi-clinician counseling group) with in-house or owner-done billing",
+   "firmographics": "2–10 staff, $10k–80k monthly collections, central IL (Champaign County: 21 PT/OT/SLP and 33 non-physician mental-health employer establishments; IL: 2,509 and 2,487)",
+   "pain": "Denials (KFF: 20% of in-network Marketplace claims denied; Experian: 40% of providers see >=10% denials), aged AR, owner time, biller turnover; in-house billing clerk ~$69.7k/yr loaded (C)",
+   "budget_evidence": "Industry quotes 4–10% of collections, most 5–7% (C); TheraThink 6.5–8% of allowed; Carepatron 3.9% + $99/provider/month",
+   "source_ids": [
+    "F08-S002",
+    "F08-S018",
+    "F08-S031",
+    "F08-S011",
+    "F08-S016",
+    "F08-S012"
+   ]
+  },
+  {
+   "name": "ICP-C: newly formed IL chiropractic / PT / SLP clinic (organisation NPI) needing payer enrollment + billing from day one",
+   "firmographics": "New org NPIs Nov 2026 in IL: chiro 9, PT 3, SLP 3, OT 1 in 4 weeks; often multi-location operators (e.g., several new chiropractic PLLCs from one group)",
+   "pain": "Need enrollment and a billing workflow before opening; rehab billing has modifiers/plan-of-care/visit-limit rules",
+   "budget_evidence": "WebPT and other EHRs sell RCM services (quote-only); chiropractors fall under the Medical Practice Act so 22.2(d) applies directly",
+   "source_ids": [
+    "F08-S001",
+    "F08-S032",
+    "F08-S003"
+   ]
+  }
+ ],
+ "offer": "(1) Insurance Launch: CAQH + up to 4 payer applications (Medicare/IMPACT/commercial), status tracking to effective date, $149 per application, $595 for 4; written 5-business-day submission SLA; no outcome guarantee (payers decide). (2) Credentialing maintenance: CAQH re-attestation, revalidation calendar, roster updates — $35/provider/month. (3) Billing/RCM: claims, ERA posting, denial follow-up, patient statements in the practice's name, monthly KPI report — 6% of collections, $350/month minimum, credentialing of up to 3 payers included for 12-month agreements. (4) Free 90-day denial/aged-AR review as the door-opener for ICP-B.",
+ "pricing": {
+  "our_price": "$149 per payer application (flat); $595 for 4; maintenance $35/provider/month; billing 6% of collections (min $350/month)",
+  "rationale": "$149 matches SimplePractice/Medallion's in-EHR price so it is credible, but we compete on hands-on status chasing, Illinois Medicaid/MCO familiarity and owning contracts under the clinician's NPI; free platforms (Grow/Headway/Alma) win clinicians who want referrals and don't care about owning contracts. Billing at 6% sits mid-market (US full-service 4–10%), above offshore 2.49–2.99% which often excludes denial work. Flat fees for credentialing are legally required (22.2(f)(iv)).",
+  "competitor_prices": [
+   {
+    "competitor": "SimplePractice (credentialing fulfilled by Medallion)",
+    "price": "$149/application; free credentialing promo on sign-up; claims $1.79/claim",
+    "source_id": "F08-S009",
+    "grade": "C"
+   },
+   {
+    "competitor": "TheraThink",
+    "price": "Billing 6.5–8% of allowed amount; credentialing $120 commercial, $260 Medicare, $260 Medicaid",
+    "source_id": "F08-S012",
+    "grade": "C"
+   },
+   {
+    "competitor": "MedSole RCM (offshore-priced)",
+    "price": "Billing from 2.99% of collections; credentialing $99/payer application",
+    "source_id": "F08-S011",
+    "grade": "C"
+   },
+   {
+    "competitor": "Unnamed billing vendors cited by MedSole",
+    "price": "Published starting rates 2.69% and 2.49% (Sep–Oct 2026)",
+    "source_id": "F08-S011",
+    "grade": "C"
+   },
+   {
+    "competitor": "Carepatron managed billing",
+    "price": "$99/provider/month ($79 annual) + 3.9% of collections + $0.25/claim; credentialing up to 5 payers included",
+    "source_id": "F08-S016",
+    "grade": "C"
+   },
+   {
+    "competitor": "Grow Therapy",
+    "price": "Free credentialing + enrollment (group contracts), 5–7 days average",
+    "source_id": "F08-S013",
+    "grade": "C"
+   },
+   {
+    "competitor": "Alma",
+    "price": "Monthly membership fee (amount not shown); credentialing <45 days; negotiates rates",
+    "source_id": "F08-S014",
+    "grade": "C"
+   },
+   {
+    "competitor": "Headway",
+    "price": "No fee to join; $9.99 per session on marketplace-sourced clients being added (per Carepatron)",
+    "source_id": "F08-S015",
+    "grade": "C"
+   },
+   {
+    "competitor": "Medallion / WebPT RCM",
+    "price": "Quote-only",
+    "source_id": "F08-S017",
+    "grade": "C"
+   },
+   {
+    "competitor": "Industry range (Carepatron, Medical Economics)",
+    "price": "4–10% of collections, most 5–7%; quotes of 4/5/7%",
+    "source_id": "F08-S043",
+    "grade": "C"
+   }
+  ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Illinois",
+    "metric": "New active NPIs enumerated 2026-11-02..11-29 (4 weeks), all taxonomies",
+    "value": "838 individuals; 387 organisations",
+    "source_id": "F08-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "New organisation NPIs in target taxonomies, 4 weeks",
+    "value": "117 (counselor 46, social worker 26, NP 14, chiro 9, behavior 8, MFT 5, SLP 3, PT 3, psych 2, OT 1) ≈127/month",
+    "source_id": "F08-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "New individual NPIs in target taxonomies, 4 weeks",
+    "value": "518 incl. 131 behavior techs; 387 excluding techs (counselor 117, NP 85, social worker 81, PT 44, OT 30, SLP 18) ≈420/month",
+    "source_id": "F08-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Midwest-8 (IL,IN,WI,MI,OH,MN,IA,MO)",
+    "metric": "New org NPIs in target taxonomies, 4 weeks",
+    "value": "379 (~410/month)",
+    "source_id": "F08-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "US",
+    "metric": "New org NPIs in target taxonomies, 4 weeks",
+    "value": "2,482 (~2,700/month)",
+    "source_id": "F08-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign-Urbana-Savoy-Mahomet",
+    "metric": "Behavioral-health organisation NPIs / enumerated since 2025-01",
+    "value": "~220 / ~58 (≈2.4 new per month)",
+    "source_id": "F08-S020",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County",
+    "metric": "Employer establishments 2023: PT/OT/SLP offices (621340); non-physician mental health (621330); chiropractors (621310)",
+    "value": "21 (142 emp); 33 (216 emp); 22",
+    "source_id": "F08-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Employer establishments 2023: 621340; 621330; 621310; 621111",
+    "value": "2,509; 2,487; 1,749; 6,757",
+    "source_id": "F08-S002",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois",
+    "metric": "Employer establishments 2023 NAICS 541219 (other accounting services, incl. billing firms — competitors/acquisition targets)",
+    "value": "1,703 (Champaign County 18)",
+    "source_id": "F08-S002",
+    "grade": "A"
+   }
+  ],
+  "notes": "Local Champaign market is too small for a billing business on its own (~2–3 new behavioral practices/month; ~55 small target employer establishments); the plan is statewide remote with in-person visits along I-74/I-57/I-55 (Bloomington, Decatur, Danville, Springfield, Peoria). CBP excludes non-employer solo practices, which are numerous among therapists. A new NPI is not proof of a new independent practice; organisation NPIs are the better signal. Thanksgiving week depressed the 4-week totals."
+ },
+ "competitors": [
+  {
+   "name": "Grow Therapy",
+   "pricing": "Free to clinicians; credentialing free (5–7 days avg)",
+   "positioning": "Network/marketplace; contracts under Grow; supplies referrals",
+   "weakness": "Clinician does not own contracts; per-session rates set by platform; insured patients tied to network",
+   "source_id": "F08-S013"
+  },
+  {
+   "name": "Headway",
+   "pricing": "No join fee; $9.99/session on marketplace-sourced clients (rolling out)",
+   "positioning": "Network, group-NPI credentialing",
+   "weakness": "Contracts belong to Headway; spread between payer rate and clinician rate not shown; mental-health only",
+   "source_id": "F08-S015"
+  },
+  {
+   "name": "Alma",
+   "pricing": "Monthly membership (amount not public)",
+   "positioning": "Membership network, <45-day credentialing, negotiates rates",
+   "weakness": "Group contracts; membership cost",
+   "source_id": "F08-S014"
+  },
+  {
+   "name": "SimplePractice (with Medallion)",
+   "pricing": "$149/application; promo free credentialing; EHR $49–99/month",
+   "positioning": "In-EHR self-serve credentialing for its large therapist base",
+   "weakness": "Self-serve, no local/Medicaid MCO hand-holding; limited to SimplePractice users",
+   "source_id": "F08-S009"
+  },
+  {
+   "name": "TheraThink",
+   "pricing": "6.5–8% of allowed; credentialing $120/$260",
+   "positioning": "US mental-health billing specialist",
+   "weakness": "Credentialing pricing page dated 2019; national, not IL-specific",
+   "source_id": "F08-S012"
+  },
+  {
+   "name": "MedSole RCM and other offshore-priced firms",
+   "pricing": "2.99% (others 2.49–2.69%); $99/payer credentialing",
+   "positioning": "Low price",
+   "weakness": "Scope exclusions; communication/time zone; HIPAA subcontractor chains; 'rate under 4% often signals basic/offshore' (Carepatron)",
+   "source_id": "F08-S011"
+  },
+  {
+   "name": "Carepatron managed billing",
+   "pricing": "$99/provider/month + 3.9% + per-transaction fees",
+   "positioning": "Software + managed billing bundle; own-NPI contracts",
+   "weakness": "Requires moving to Carepatron software",
+   "source_id": "F08-S016"
+  },
+  {
+   "name": "WebPT RCM (PT clinics)",
+   "pricing": "Quote-only",
+   "positioning": "EHR-integrated RCM for rehab",
+   "weakness": "Tied to WebPT; enterprise-style",
+   "source_id": "F08-S032"
+  },
+  {
+   "name": "CareCloud (public RCM, offshore Pakistan workforce)",
+   "pricing": "Not published",
+   "positioning": "Tech-enabled RCM; acquirer of small billing books",
+   "weakness": "Targets larger practices; is the likely exit buyer rather than direct competitor",
+   "source_id": "F08-S019"
+  },
+  {
+   "name": "Medallion, Verisys, ProviderTrust, CertifyOS (B2B credentialing/CVO)",
+   "pricing": "Quote-only",
+   "positioning": "Enterprise/payer/health-system credentialing",
+   "weakness": "Not aimed at 1–5 clinician practices (they sell via EHR partners instead)",
+   "source_id": "F08-S017"
+  },
+  {
+   "name": "~1,703 small IL 'other accounting/billing' firms (NAICS 541219)",
+   "pricing": "Typically % of collections (U per firm)",
+   "positioning": "Local relationships",
+   "weakness": "Owner-operators retiring; fragmented — also acquisition targets",
+   "source_id": "F08-S002"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "NPPES weekly new-organisation list → business-line call + mailed one-page letter + email (IL statewide)",
+    "why": "Only channel that reaches practices at the exact moment they need enrollment; free FOIA data, no opt-out (F08-S021)",
+    "cost_per_month": "$60–120 (postage/printing, phone)",
+    "expected_conversion": "~127 new IL target orgs/month; reach 60%; 8–12% take a call; 25–35% of calls buy at least one application => ~2–4 credentialing clients/month (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Free 90-day denial/AR review for established central-IL small practices (walk-in visits + letters)",
+    "why": "Proof-based; creates a quantified $ case for switching billers",
+    "cost_per_month": "$100–200 travel",
+    "expected_conversion": "20 practices visited → 4 reviews → 1 contract per month at best (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referral partners: accountants, practice attorneys, group-practice owners hiring associates, clinical supervisors of new LCPCs",
+    "why": "Trusted intermediaries; no fee-splitting if no % of practice fees is paid (flat referral fees to non-licensees still need AKS/22.2 review — prefer no referral fees)",
+    "cost_per_month": "$0–50",
+    "expected_conversion": "Slow; 0–1 client/month in year 1 (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "State associations / CE events for counselors, social workers, PT/SLP (exhibitor or attendee)",
+    "why": "Concentrated ICP; credibility",
+    "cost_per_month": "$0 until validated; exhibitor fees U",
+    "expected_conversion": "U",
+    "grade": "U"
+   },
+   {
+    "channel": "SEO content (Illinois Medicaid IMPACT / BCBSIL / MCO credentialing how-tos)",
+    "why": "Incumbents (MedSole, Carepatron) acquire this way",
+    "cost_per_month": "$0 (founder time)",
+    "expected_conversion": "6–12 month lag (E)",
+    "grade": "E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": 60,
+   "reply_or_connect_rate": "10–15% of touches reach a decision-maker (E)",
+   "meeting_rate": "~4–6% of touches become a scoped call/review (E)",
+   "close_rate": "Credentialing 30% of scoped calls; billing 20–30% of completed AR reviews (E)",
+   "cycle_days": "Credentialing 7–21; billing 45–90 (notice to old vendor, BAA, system access)",
+   "grade": "E",
+   "notes": "No public conversion benchmarks for this niche were found; all funnel rates are estimates to be replaced by the $1k test's measured numbers. Solo practitioners often list cell phones in NPPES: call manually only, no autodialer/prerecorded messages or texts (TCPA), CAN-SPAM opt-out + postal address on emails."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "Percentage billing fees only if practice controls fees and all collections go to practice-controlled account; no percentage for marketing/management/network participation/negotiating payer terms",
+   "authority_or_statute": "225 ILCS 60/22.2(d),(f) (MD/DO/DC licensees)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0 (attorney review of template ~$300–1,000 E)",
+   "source_id": "F08-S003"
+  },
+  {
+   "requirement": "Non-physician licensees (PT, LCPC, LCSW, SLP) have no explicit billing safe harbor; their Acts bar compensation 'for services not actually rendered' — apply the 22.2(d) structure to all clients anyway",
+   "authority_or_statute": "225 ILCS 90/17(L); 225 ILCS 107/80(a)(12) (and analogous Acts — U)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F08-S006"
+  },
+  {
+   "requirement": "Medicare: billing agent paid by percentage only if Medicare payments go to provider-named account; agent compensation otherwise unrelated to amounts",
+   "authority_or_statute": "42 CFR 424.73, 424.80",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F08-S007"
+  },
+  {
+   "requirement": "Anti-kickback: no paying/receiving remuneration for referrals of federal-program business; OIG skeptical of percentage arrangements bundling marketing",
+   "authority_or_statute": "42 U.S.C. 1320a-7b(b); OIG AO 98-4",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F08-S037"
+  },
+  {
+   "requirement": "HIPAA business associate agreement with every billing client; subcontractor BAAs with any vendor touching PHI (Google Workspace, clearinghouse, offshore staff)",
+   "authority_or_statute": "45 CFR 164.504(e), 164.502(e)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0 (template) + Workspace plan with BAA ~$15–25/user/month (E)",
+   "source_id": "F08-S038"
+  },
+  {
+   "requirement": "HIPAA Security Rule: written risk analysis, safeguards, breach notification; BAs directly liable; penalties $100–$50,000 per violation base tiers; stricter Security Rule NPRM (Jan 2025) pending, not final as of 2026-12-05",
+   "authority_or_statute": "45 CFR 164.308; 160.404; NPRM 2024-30983",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "$300–1,500/yr tooling (encrypted laptop, password manager, MDM) (E)",
+   "source_id": "F08-S025"
+  },
+  {
+   "requirement": "Collection Agency Act: do not collect delinquent debts in own name or into own account; patient statements only in practice's name; refer bad debt to a licensed agency",
+   "authority_or_statute": "205 ILCS 740/2.03",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F08-S028"
+  },
+  {
+   "requirement": "Cyber liability + professional liability (E&O) insurance (contractual expectation of practices, not a statute)",
+   "authority_or_statute": "Market practice",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "~$1,552 + ~$1,051 per year (all-industry medians; healthcare billing likely higher)",
+   "source_id": "F08-S029"
+  },
+  {
+   "requirement": "Business entity (LLC) and Illinois/IRS registrations",
+   "authority_or_statute": "Illinois LLC Act; IRS EIN",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "~$150 IL LLC filing (E: not re-verified)",
+   "source_id": "none (E)"
+  },
+  {
+   "requirement": "Outreach rules: TCPA (no autodialed/prerecorded calls or texts to cell phones without consent), CAN-SPAM for email; Illinois telemarketing rules (U)",
+   "authority_or_statute": "47 U.S.C. 227; 15 U.S.C. 7701 et seq.",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F08-S021"
+  },
+  {
+   "requirement": "No licence or certification required to bill or credential; CPC/CPB optional (CPC-A apprentice if <2 yrs experience). A certified coder (CPC) is advisable only if serving physician/NP E/M coding or auditing code selection; therapists select their own CPT codes",
+   "authority_or_statute": "No statute; AAPC credential",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "$425+ exam (optional)",
+   "source_id": "F08-S035"
+  },
+  {
+   "requirement": "Provider PII (SSNs, DOB, licence numbers) handled during credentialing: Illinois Personal Information Protection Act breach duties likely apply (not re-verified)",
+   "authority_or_statute": "815 ILCS 530 (U — not fetched)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "none (U)"
+  },
+  {
+   "requirement": "Program-integrity changes to provider enrollment proposed (CRUSH NPRM, comments close 2027-01-19) — may add paperwork (demand) and risk",
+   "authority_or_statute": "CMS proposed rule 2026-23461",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": "0",
+   "source_id": "F08-S027"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Monday: download NPPES weekly zip, filter IL new org/individual NPIs by taxonomy, dedupe, load to CRM",
+    "who": "Founder (script)",
+    "hours_per_unit": "1 h/week",
+    "tools": "Python, Google Sheets/CRM"
+   },
+   {
+    "step": "Outreach: call business line, send letter/email with $149/application offer",
+    "who": "Founder",
+    "hours_per_unit": "4–6 h/week for ~60 touches",
+    "tools": "Phone (Google Voice/Dialpad-type), Workspace"
+   },
+   {
+    "step": "Credentialing intake: provider data form, documents (licence, malpractice, CV, W-9), CAQH profile build/attest",
+    "who": "Founder",
+    "hours_per_unit": "2–3 h per provider (E)",
+    "tools": "CAQH ProView (free to providers), encrypted storage"
+   },
+   {
+    "step": "Payer applications: PECOS, IMPACT, MCO and commercial portals; track and chase weekly until effective date and contract countersigned",
+    "who": "Founder",
+    "hours_per_unit": "1.5–4 h per application over 1–4 months (E; team assumed 3–5)",
+    "tools": "Payer portals, tracker"
+   },
+   {
+    "step": "Billing onboarding: BAA, agreement (22.2(d) clauses), EHR/PM user access, clearinghouse enrollment, ERA/EFT to practice account, fee schedule load",
+    "who": "Founder",
+    "hours_per_unit": "6–10 h per client (E)",
+    "tools": "Client EHR (SimplePractice/TherapyNotes/WebPT), clearinghouse (Office Ally/Availity-type)"
+   },
+   {
+    "step": "Weekly production: eligibility checks, claim scrub/submit, ERA posting, denial work, patient statements in practice name",
+    "who": "Founder → hired biller",
+    "hours_per_unit": "6–8 h per small client per month (E)",
+    "tools": "Client EHR, clearinghouse"
+   },
+   {
+    "step": "Monthly KPI report: charges, collections, denial rate, AR>90, net collection rate; invoice 6% of prior month collections",
+    "who": "Founder",
+    "hours_per_unit": "0.5 h per client",
+    "tools": "Sheets/Looker Studio"
+   },
+   {
+    "step": "Compliance: annual risk analysis, access reviews, BAA register, incident log",
+    "who": "Founder",
+    "hours_per_unit": "2 h/month",
+    "tools": "Policy templates"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "Google Workspace (plan covered by Google BAA)",
+    "price": "~$14–22/user/month (E; price page not readable)",
+    "purpose": "Email, Drive with BAA"
+   },
+   {
+    "tool": "CAQH ProView",
+    "price": "Free to providers (E)",
+    "purpose": "Provider data repository used by commercial payers"
+   },
+   {
+    "tool": "Clearinghouse (Office Ally/Availity-type)",
+    "price": "Often $0–35/month per TIN+NPI (TheraThink passes $35 Office Ally fee)",
+    "purpose": "Claims/ERA"
+   },
+   {
+    "tool": "Cyber + E&O insurance",
+    "price": "~$2,600/yr combined medians",
+    "purpose": "Contract requirement/risk transfer"
+   },
+   {
+    "tool": "Business phone + e-fax",
+    "price": "$20–40/month (E)",
+    "purpose": "Payer follow-up; many payers still fax"
+   },
+   {
+    "tool": "Password manager / device encryption / MDM",
+    "price": "$5–20/month (E)",
+    "purpose": "Security Rule safeguards"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "Billing client: ~$1,100/month (6% of ~$18k collections); credentialing application: $149",
+  "variable_cost_per_unit": "Billing: ~$77 tools/fees (7%) + ~$44 G&A + ~$480 biller time (1/10 of $4.8k) ≈ $600/month; credentialing: ~2.5 h founder time (~$60 at $24/h) + ~$5 postage/fax",
+  "gross_margin_pct": "Billing ~45% when staff-delivered (~89% founder-delivered, but that is his wage); credentialing ~60% after valued labour",
+  "cac": "~$400 cash (letters, travel) + ~10–15 founder hours per billing client (E)",
+  "ltv": "Billing: ~$500 contribution × ~50 months (2% churn) ≈ $25k gross-profit LTV (E)",
+  "payback_months": "<1 month on cash CAC; ~4–6 months including founder time valued at $25/h",
+  "grade": "E",
+  "notes": "Contribution per staff-delivered client (~$500/month) is the key number; team assumed ~$1,900 by using a $60k/month PT clinic as the typical client — the central-IL ICP is smaller. Credentialing alone yields ~$90 contribution per application, so $5k/month owner profit would need ~55 applications/month — not realistic part-time."
+ },
+ "answers_28": {
+  "q01": "What is sold: flat-fee payer credentialing/enrollment (CAQH, PECOS, IMPACT/MCOs, commercial) and full-cycle billing/RCM for small outpatient practices at ~6% of collections.",
+  "q02": "Who pays: practice owners — newly independent LCPC/LCSW/LMFT/psychologist/PMHNP practices and small PT/OT/SLP/chiro clinics in Illinois.",
+  "q03": "Why: no insurance revenue until enrolled; denials/aged AR leak revenue (KFF 20% in-network Marketplace denial rate, B; 40% of providers report >=10% denials, C); in-house biller ~$69.7k/yr loaded (C).",
+  "q04": "Problem solved: time-to-first-insurance-payment and cash-flow leakage; owner time on admin; owning payer contracts under own NPI instead of a platform's group NPI.",
+  "q05": "Frequency: credentialing one-off per payer + maintenance/revalidation (Medicare every 5 yrs, A); billing monthly, ongoing (12-month terms typical, E).",
+  "q06": "Competitors: Grow/Headway/Alma (free/group-contract credentialing), SimplePractice+Medallion ($149/app), TheraThink, Carepatron, MedSole and offshore firms (2.49–2.99%), WebPT RCM, CareCloud, ~1,703 small IL billing/accounting firms.",
+  "q07": "Incumbents acquire via EHR bundling (SimplePractice→Medallion; Carepatron), network marketplaces offering free credentialing + referrals, SEO content, and referrals; small billers via relationships and book purchases.",
+  "q08": "Prices: credentialing $99 (offshore) / $120–149 (US commercial) / $260 (Medicare/Medicaid at TheraThink) per application or free with platforms; billing 2.49–10% of collections, most 5–7%; per-claim $1.79 (SimplePractice software) to $3–12 (services).",
+  "q09": "Margins: staff-delivered billing ~45% gross, owner-operator EBITDA after market wage ~0–25% early, 25–35% at scale (E); credentialing ~60% gross but tiny dollars.",
+  "q10": "Sales cycle: credentialing 1–3 weeks; billing 6–12 weeks incl. notice to prior vendor.",
+  "q11": "Licences/insurance: none required; BAAs, HIPAA Security Rule program, cyber (~$1.55k/yr median) + E&O (~$1.05k/yr median); a 19-year-old can obtain all (insurer underwriting of a new firm U).",
+  "q12": "Credibility: moderate-hard for billing (handing over revenue to a 19-year-old student); easier for flat-fee credentialing with a 5-day SLA; mitigate with free AR review, references from first clients, CPB/CPC later.",
+  "q13": "Initial capital: ~$600–1,000 (insurance can wait until first PHI-touching client).",
+  "q14": "Capital to scale: ~$50–100k organic to ~25 clients (billers ahead of revenue); $0.5–1M for acquisitions-based roll-up.",
+  "q15": "$1,000 validates: willingness to pay $149/application from new IL practices, founder hours per application, and whether >=2 practices sign 6% billing agreements after a free review.",
+  "q16": "Invalidates: <3 paid credentialing clients after ~400 qualified touches; >40% of prospects choosing free platforms; >5 h per application; 0 billing contracts after 8 reviews.",
+  "q17": "Founder hours: ~15/week in term (≈6 selling, 7 delivery, 2 admin); full-time needed to pass ~10 clients.",
+  "q18": "Employees: yes — billing and credentialing are trainable clerical-technical work (BLS median $23–25/h); founder must keep compliance and client relationships.",
+  "q19": "Recurring: billing yes; credentialing partially (maintenance, revalidation, new hires).",
+  "q20": "Replication barriers: low; switching costs (system access, AR handover), local relationships, Illinois Medicaid/MCO know-how and service quality are the only moats.",
+  "q21": "Operational risks: claim errors and missed timely-filing deadlines (liability), HIPAA breach, key-person dependence on one biller, clients' EHR changes.",
+  "q22": "Bottleneck: founder selling time as a student and trust; then biller hiring/training quality.",
+  "q23": "Extra capital unlocks: billers ahead of demand (accelerates only after demand proven) and especially book acquisitions on earn-outs at ~0.4–0.7x revenue.",
+  "q24": "Recession: defensive — insured outpatient volumes fairly stable; risks from Medicaid coverage changes and practice closures (E).",
+  "q25": "Failure modes: can't win billing trust; credentialing commoditised by free platforms; underpricing small clients; churn when owners adopt EHR-bundled billing; compliance incident.",
+  "q26": "Exit: sell the book to CareCloud-type or regional RCM firms; observed RevNu deal ≈0.4–0.5x annual revenue via 42-month 20% earn-out (A data, E calc); small-firm market multiples otherwise U.",
+  "q27": "Skills even if it fails: payer enrollment, claims/denial mechanics, HIPAA compliance, healthcare B2B selling, managing remote clerical staff — directly useful for a future physician-owner or MSO founder.",
+  "q28": "Capital for larger venture: modest — base case ~$35k SDE in year 3, ~$130k in year 5; a credible platform for a billing roll-up or behavioral-health MSO only if acquisitions work."
+ },
+ "verified_numbers": [
+  {
+   "claim": "Credentialing market price",
+   "team_value": "$99/payer offshore; US boutique $150–300/payer (E); $1,200 package of 6 payers at $200",
+   "verified_value": "$149/application (SimplePractice/Medallion), $120 commercial & $260 Medicare/Medicaid (TheraThink), $99 (MedSole); FREE via Grow/Headway/Alma and SimplePractice promo; Carepatron bundles 5 payers",
+   "changed": true,
+   "source_id": "F08-S009",
+   "grade": "C"
+  },
+  {
+   "claim": "Billing fee level",
+   "team_value": "4–10%, most 5–7%; offshore 2.99%",
+   "verified_value": "Still 4–10% / 5–7% claimed; offshore published floor now 2.49–2.69% (Oct 2026); TheraThink 6.5–8% of allowed; Carepatron 3.9% + $99/provider/month",
+   "changed": true,
+   "source_id": "F08-S011",
+   "grade": "C"
+  },
+  {
+   "claim": "Illinois new-provider lead flow",
+   "team_value": "238 IL new NPIs in one (Thanksgiving) week; ~30–60/week in target individual taxonomies",
+   "verified_value": "4 weeks Nov 2026: 838 IL individuals, 387 IL orgs; target-taxonomy orgs 117 (~127/month), individuals ex-techs 387 (~420/month); Champaign-area ~2.4 new behavioral orgs/month",
+   "changed": true,
+   "source_id": "F08-S001",
+   "grade": "A"
+  },
+  {
+   "claim": "Illinois % billing legal under 22.2(d)",
+   "team_value": "Legal if practice controls fees and collections go to practice account; (f) bans % for marketing/management/negotiating",
+   "verified_value": "Confirmed text (current as of 2025-01-01); applies to MD/DO/DC only — PT/LCPC Acts have only a generic 'services not actually rendered' clause (no explicit safe harbor); credentialing/contract negotiation must be flat-fee",
+   "changed": false,
+   "source_id": "F08-S003",
+   "grade": "A"
+  },
+  {
+   "claim": "Medicare billing-agent rule",
+   "team_value": "Comp must be unrelated to amounts unless deposits go to provider account",
+   "verified_value": "Confirmed 42 CFR 424.73(b)(ii)-(iii)",
+   "changed": false,
+   "source_id": "F08-S007",
+   "grade": "A"
+  },
+  {
+   "claim": "Payer enrollment timelines",
+   "team_value": "60–120+ days",
+   "verified_value": "Medicare PECOS: 95% processed within 15 days, 100% within 50 (no site visit) per CMS PIM; commercial 60–180 days (C, citing Verisys); Alma <45 days; Grow 5–7 days (group contracts)",
+   "changed": true,
+   "source_id": "F08-S023",
+   "grade": "A"
+  },
+  {
+   "claim": "Typical client economics",
+   "team_value": "$60k/month PT clinic × 6% = $3,600; ~$1,900 contribution; blended $1,200",
+   "verified_value": "Central-IL ICP mostly 1–4 clinician behavioral practices: ~$18k/month collections × 6% ≈ $1,100; ~$500 contribution after a biller serving ~10 clients (E)",
+   "changed": true,
+   "source_id": "F08-S002",
+   "grade": "E"
+  },
+  {
+   "claim": "Small RCM business sale multiples",
+   "team_value": "U (not verified)",
+   "verified_value": "CareCloud bought RevNu (audiology billing) for 20% of acquired revenue for 42 months, FV $565k vs ~$882k revenue in 9 months => ~0.4–0.5x annual revenue (A data, E calc)",
+   "changed": true,
+   "source_id": "F08-S019",
+   "grade": "A"
+  },
+  {
+   "claim": "Insurance cost",
+   "team_value": "$1–2.5k/yr E&O + cyber (E); billing $2–5k",
+   "verified_value": "Medians: cyber $1,552/yr, professional liability $1,051/yr (all-industry; healthcare billing likely higher)",
+   "changed": true,
+   "source_id": "F08-S029",
+   "grade": "C"
+  },
+  {
+   "claim": "Offshore cost advantage",
+   "team_value": "Offshore entry at 2.99%",
+   "verified_value": "CareCloud: ~3,300 offshore staff at ~17% of comparable US labour cost",
+   "changed": true,
+   "source_id": "F08-S019",
+   "grade": "A"
+  },
+  {
+   "claim": "NPPES usable as lead source",
+   "team_value": "Public weekly files with practice phone",
+   "verified_value": "FOIA-disclosable, free, no opt-out, no marketing restriction stated; TCPA/CAN-SPAM still apply",
+   "changed": false,
+   "source_id": "F08-S021",
+   "grade": "A"
+  }
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "Printed one-page letters + postage to ~250 newly enumerated IL practices over 10 weeks",
+    "usd": 200,
+    "why": "Second touch that lands with practices whose phones go to voicemail"
+   },
+   {
+    "item": "Business phone/e-fax number (3 months)",
+    "usd": 75,
+    "why": "Separate business line; payers fax"
+   },
+   {
+    "item": "Domain + Google Workspace on a BAA-eligible plan (3 months)",
+    "usd": 75,
+    "why": "Professional email; BAA before any PHI"
+   },
+   {
+    "item": "Travel: two day-trips (Bloomington-Normal/Decatur/Danville) for 15–20 in-person drop-ins",
+    "usd": 100,
+    "why": "Tests in-person conversion for ICP-B"
+   },
+   {
+    "item": "Flat-fee attorney review of credentialing + billing agreement/BAA templates (if a quote <=$300 can be found; otherwise defer)",
+    "usd": 300,
+    "why": "22.2(d)/(f) compliance before signing first billing contract"
+   },
+   {
+    "item": "First month of cyber + E&O premiums — ONLY when a billing client signs",
+    "usd": 220,
+    "why": "Contract requirement before touching PHI"
+   },
+   {
+    "item": "Unspent reserve",
+    "usd": 30,
+    "why": "Do not spend because budget exists"
+   }
+  ],
+  "day1": [
+   "Write/finish NPPES weekly-file filter script (IL, Type-2 and Type-1, taxonomies 101Y/1041/106H/103T/363L-PMH/2251/225X/235Z/111N); produce list of ~120 orgs enumerated in last 4 weeks",
+   "Draft one-page offer: $149/application, 5-business-day submission SLA, status tracking, no outcome guarantee",
+   "Draft intake checklist and price sheet; read CAQH, PECOS, IMPACT enrollment guides"
+  ],
+  "week1": [
+   "60 touches (calls to business lines + emails) to new orgs; log reach/response/objections in CRM",
+   "Send 50 letters",
+   "Call 10 established central-IL PT/SLP/counseling groups offering free 90-day denial review",
+   "Request E&O/cyber quotes (online quote pages, no purchase)"
+  ],
+  "month1": [
+   "~250 touches; target >=3 paid credentialing clients (>= $900 collected) and >=2 AR reviews started",
+   "Time every application step; target <=4 h per application",
+   "Ask every client: who does your billing, what do you pay, would you switch for X?"
+  ],
+  "day90": [
+   ">=8 paid credentialing clients / >=$3,000 collected",
+   ">=2 signed billing agreements at >=5% (or >=$350 minimum) with practice-controlled deposit accounts and BAAs",
+   ">=1 client paid for maintenance; measured close rates replace all E funnel inputs in model_spec"
+  ],
+  "continue_if": ">=8 paid credentialing clients AND >=2 signed billing agreements by day 90, average <=4 founder hours per application, and <=30% of lost prospects citing free platforms",
+  "pivot_if": "Credentialing sells (>=6 clients) but 0 billing contracts after >=8 reviews → run as credentialing + maintenance boutique and test PT/SLP/chiro organisations only; OR billing interest strong but credentialing not → drop credentialing, go audits-first to established practices",
+  "kill_if": "<3 paid clients after ~400 qualified touches by day 75, OR >40% of reached prospects say they will use Grow/Headway/Alma/SimplePractice free credentialing, OR average >6 h per application",
+  "why_this_tests_real_demand": "Success requires money collected for credentialing applications and signed billing agreements with a price and a BAA — not a website or LLC. It also measures the two numbers the business hinges on: founder hours per unit and conversion from credentialing to recurring billing."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12–15 months of operation with >=15 paying billing clients (>= $15k MRR), monthly churn <=2% over 6 months, client net-collection rates >=95% with denial rate trending down in monthly reports, one hired biller serving >=8 clients at labour <=50% of fee revenue, zero HIPAA incidents, and the founder closing >=1 billing client per selling-FTE-month. Then a $100k earn-out acquisition of one retiring biller's book with >=85% 12-month retention proves capital converts to EBITDA.",
+  "accelerate_vs_subsidise": "Capital accelerates only (a) hiring billers when signed demand exceeds delivery capacity and (b) buying books of business on earn-outs at ~0.4–0.7x revenue. Funding sellers or marketing before the close rate is measured, or buying software, would subsidise; $1M+ is not useful until two acquisitions are integrated."
+ },
+ "recession_behaviour": "Defensive but not immune: insured outpatient visits and mental-health demand are relatively stable; percentage fees track collections so revenue dips with patient volume and self-pay. Risks: Medicaid coverage contraction and payer fee cuts squeeze Medicaid-heavy behavioral clients; practice closures raise churn; price competition from offshore vendors intensifies when practices cut costs (E).",
+ "failure_modes": [
+  "Credentialing wedge fails because clinicians pick free network credentialing (Grow/Headway/Alma) or EHR self-serve ($149) — the team did not price this in",
+  "Billing trust gap: practices won't hand AR to a student; long sales cycle drains term-time hours",
+  "Underpricing tiny solo clients (<$8k/month collections) whose fees don't cover biller time",
+  "Compliance incident: PHI breach, missed timely filing, or code changes without clinician sign-off creating FCA/upcoding exposure",
+  "Key-person risk with first biller; quality slips during exams",
+  "Founder's premed path (MCAT, medical school) caps selling capacity — the base model assumes only 0.3→0.6 FTE",
+  "Offshore price compression (2.49%) forcing price cuts below US-labour break-even"
+ ],
+ "exit": {
+  "path": "Sell the client book (asset sale) to a regional or public RCM firm (e.g., CareCloud, which buys small books on earn-outs) or to a local billing firm; or merge into a behavioral-health MSO. Expect earn-out structures that pay only on retained revenue.",
+  "comps": [
+   {
+    "deal_or_benchmark": "CareCloud acquisition of RevNu Medical Management (audiology billing), Apr 2025",
+    "multiple": "~0.4–0.5x annual revenue (20% of acquired revenue for 42 months; FV $565k vs ~$1.2M annualised revenue)",
+    "source_id": "F08-S019",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "CareCloud acquisition of Medsphere (HIT software + services), Aug 2025",
+    "multiple": "$16.5M; ~$10.5M revenue in ~4 months post-close (≈0.5x annualised revenue, E)",
+    "source_id": "F08-S019",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "R1 RCM take-private (TowerBrook/CD&R), Nov 2024",
+    "multiple": "~$8.9B on ~$2.1B revenue ≈4x revenue (enterprise scale, not comparable)",
+    "source_id": "F08-S041",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Small billing businesses on broker sites",
+    "multiple": "U — BizBuySell not accessible this session",
+    "source_id": "F08-S034",
+    "grade": "U"
+   }
+  ]
+ },
+ "realistic_ceiling": "Owner-operated organically: ~100–150 small-practice clients, $1.5–2.2M revenue, $0.4–0.65M SDE by year 8–10 in the base case (E). $1–3M EBITDA only via a roll-up of small billing books plus offshore/automation production (E). Not a credible $10M+ EBITDA path on its own.",
+ "pathway_c": "Three routes, all conditional: (1) Billing-book roll-up across IL/Midwest using earn-outs (capital converts to EBITDA if retention holds) — the only route that benefits from uncle-scale capital; (2) Behavioral-health MSO offering billing + credentialing + HR to group practices (watch 22.2(f) — management fees cannot be percentage-based for MD/DO/DC clients; non-physician practice ownership rules U); (3) Data/denial analytics software built from the billing book. The skills and payer data directly support a later clinic/MSO venture if he becomes a physician.",
+ "wrong_if": [
+  "Measured close rates are >=2x the E assumptions (e.g., >=2 billing clients per FTE-month) — then the base case understates income",
+  "Free platforms' group-NPI model loses favour (e.g., Headway's new per-session fee pushes clinicians to own contracts), enlarging the paid-credentialing market",
+  "Typical clients are larger than assumed (>$40k/month collections), lifting contribution toward the team's ~$1,900",
+  "Illinois statute or courts treat percentage billing for non-physician licensees as fee splitting (would force flat/per-claim pricing)",
+  "AI automation (payer APIs required from 2027 under CMS-0057-F) collapses production labour so one biller serves 25+ clients (upside) or lets EHRs absorb billing entirely (downside)",
+  "Founder leaves premed track and goes full-time early, doubling selling capacity"
+ ],
+ "launch_kit": {
+  "cold_call_script": "Hi, is this [Practice name]? My name is [Name], I run a small Illinois credentialing and billing service. I saw your practice recently registered its organisation NPI — congratulations. Are you planning to take insurance, and are you getting credentialed under your own NPI or through a platform? [Listen.] We do the CAQH profile and payer applications — Medicare, Illinois Medicaid and the MCOs, Blue Cross and others — for a flat $149 per application, submitted within five business days of getting your documents, and we chase each one weekly until you have an effective date. Payers decide approval, so we never guarantee outcomes, but we do guarantee the submission timeline. Would it help if I emailed a one-page checklist and price sheet, and we set 15 minutes to scope which payers make sense for your caseload?",
+  "cold_emails": [
+   "Subject: Insurance credentialing for [Practice] — flat $149/payer\n\nHi [Practice] team,\nYour organisation NPI was issued recently, so you may be setting up insurance. We build your CAQH profile and submit Medicare, IL Medicaid/MCO and commercial applications for $149 each (5-business-day submission, weekly follow-up until effective). Contracts stay under your own NPI and Tax ID. Want our checklist?\n[Name], [Business], [postal address] — reply 'no thanks' and we won't email again.",
+   "Subject: Re: credentialing checklist\n\nQuick follow-up — the most common delay we see is an incomplete CAQH attestation or a mismatch between NPPES and IMPACT addresses. Happy to send our free 1-page checklist even if you do it yourself. [Name] [address] — reply 'stop' to opt out.",
+   "Subject: Last note — billing review\n\nIf you're already credentialed, we also offer a free review of your last 90 days of denials and unpaid claims, with a written list of recoverable dollars. No obligation. [Name] [address] — reply 'stop' to opt out."
+  ],
+  "linkedin_message": "Hi [Name] — congrats on opening [Practice]. I help new Illinois practices get credentialed under their own NPI (flat $149 per payer) and run billing for small therapy practices. If useful, I can send a free CAQH/payer checklist. No pitch beyond that.",
+  "voicemail": "Hi, this is [Name] with [Business], an Illinois credentialing and billing service, calling [Practice] about insurance setup. We submit payer applications for a flat $149 each within five business days. I'll send a short email with a checklist; you can reach me at [business number]. Thanks.",
+  "discovery_questions": [
+   "Which payers do your clients ask for most (BCBSIL, Aetna, UHC/Optum, Cigna/Evernorth, Medicare, IL Medicaid MCOs)?",
+   "Are you credentialed now through Headway/Alma/Grow or a former employer's group NPI?",
+   "Do you have CAQH set up and attested? Malpractice policy, IL licence, NPI type 1 and 2, EIN?",
+   "What EHR do you use, and who submits claims today?",
+   "Monthly collections, claims volume, and % insurance vs self-pay?",
+   "Current denial rate and AR over 90 days (if known)?",
+   "What would make you switch billing providers, and what notice does your current contract require?"
+  ],
+  "objections": [
+   {
+    "objection": "Grow/Headway will credential me for free.",
+    "response": "True, and it suits some clinicians. Those platforms contract under their group NPI, so the contracts and rates are theirs; if you leave you re-credential from scratch. We set you up under your own NPI and Tax ID so you keep the contracts."
+   },
+   {
+    "objection": "SimplePractice offers credentialing for $149.",
+    "response": "Same price — the difference is a named person who chases each payer weekly and knows IL Medicaid/MCO enrollment; you can still use SimplePractice for billing."
+   },
+   {
+    "objection": "You're a student — why trust you with my revenue?",
+    "response": "Start with a flat-fee credentialing job or the free 90-day review; judge the work. Billing runs inside your own EHR, money goes straight to your bank account, you set your fees, and our contract has a 60-day out and a signed BAA."
+   },
+   {
+    "objection": "Offshore billers charge 2.99%.",
+    "response": "Check what is included — many low rates exclude denials, appeals and patient statements. We price at 6% including denial work and send a monthly report showing collections and denial rate so you can measure it."
+   },
+   {
+    "objection": "Can you guarantee approval in 30 days?",
+    "response": "No one honestly can — payers control that. Medicare processes most online applications within weeks; commercial panels can take months or be closed. We guarantee submission speed and weekly follow-up."
+   }
+  ],
+  "proposal_outline": "1) Practice snapshot (providers, payers, EHR, volumes). 2) Scope: credentialing list with per-application price OR billing services list (claims, ERA posting, denials, statements in practice name, reporting). 3) Fee: $149/application flat; billing 6% of collections received in the prior month, $350 minimum. 4) Compliance clauses: practice sets all fees and controls collections; all payer/patient payments deposit directly to practice-named account (225 ILCS 60/22.2(d); 42 CFR 424.73); no marketing/management/negotiation for a percentage; BAA attached. 5) KPIs reported monthly. 6) Term 12 months, 60-day termination, AR handover procedure. 7) Insurance certificates (cyber/E&O).",
+  "suppliers_or_partners": [
+   {
+    "name": "CAQH ProView",
+    "role": "Provider data repository used by commercial payers",
+    "source_id": "none (E: free-to-provider status not re-verified)"
+   },
+   {
+    "name": "CMS PECOS / MAC (Illinois: J6)",
+    "role": "Medicare enrollment",
+    "source_id": "F08-S023"
+   },
+   {
+    "name": "Illinois HFS IMPACT",
+    "role": "Illinois Medicaid provider enrollment",
+    "source_id": "F08-S045"
+   },
+   {
+    "name": "Clearinghouse (e.g., Office Ally)",
+    "role": "Claims/ERA transport",
+    "source_id": "F08-S012"
+   },
+   {
+    "name": "Cyber/E&O insurer via broker",
+    "role": "Risk transfer",
+    "source_id": "F08-S029"
+   },
+   {
+    "name": "CMS NPPES weekly files",
+    "role": "Lead source",
+    "source_id": "F08-S001"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Python + NPPES weekly files",
+    "price": "$0",
+    "purpose": "Lead generation"
+   },
+   {
+    "tool": "Google Workspace (BAA)",
+    "price": "~$14–22/user/month (E)",
+    "purpose": "Email/Drive"
+   },
+   {
+    "tool": "Google Sheets or free CRM tier",
+    "price": "$0",
+    "purpose": "Pipeline + application tracker"
+   },
+   {
+    "tool": "Client's EHR/PM",
+    "price": "Paid by client",
+    "purpose": "Billing work"
+   },
+   {
+    "tool": "Password manager + full-disk encryption",
+    "price": "$3–10/month",
+    "purpose": "Security"
+   },
+   {
+    "tool": "Business phone/e-fax",
+    "price": "$20–40/month (E)",
+    "purpose": "Calls/faxes"
+   }
+  ],
+  "student_weekly_schedule": "15 h in term: Mon 1 h NPPES pull + list build; Mon/Wed/Fri 3×1.5 h outreach blocks (~60 touches) between classes; Tue/Thu 2×2 h credentialing submissions and payer follow-up calls (payer hours 8–5); Sat 3 h billing production/reviews; Sun 1 h metrics, invoicing, compliance log. Exam weeks: pause outreach, keep follow-ups. Summer: 35–40 h with in-person clinic visits.",
+  "weekly_metrics": [
+   {
+    "metric": "Touches (calls+emails+letters)",
+    "target": "60"
+   },
+   {
+    "metric": "Decision-maker conversations",
+    "target": "6–8"
+   },
+   {
+    "metric": "Scoped calls / AR reviews started",
+    "target": "2–3"
+   },
+   {
+    "metric": "Paid credentialing applications",
+    "target": "3+"
+   },
+   {
+    "metric": "Founder hours per application",
+    "target": "<=4"
+   },
+   {
+    "metric": "Billing proposals sent",
+    "target": "1"
+   },
+   {
+    "metric": "Billing clients signed (cumulative)",
+    "target": "2 by day 90"
+   },
+   {
+    "metric": "Prospects citing free platforms",
+    "target": "<30% of losses"
+   }
+  ],
+  "first_10_actions": [
+   "Build the NPPES weekly filter (taxonomy list in validation plan) and produce the first 120-name list",
+   "Read CAQH, PECOS, IMPACT and two IL commercial payer enrollment guides end-to-end; write a step checklist",
+   "Draft one-page offer + price sheet ($149/application; 5-day SLA; no outcome guarantee)",
+   "Draft credentialing engagement letter and billing agreement with 22.2(d) deposit/fee-control clauses and BAA template",
+   "Set up business phone/e-fax and Workspace with BAA; no PHI until BAA signed",
+   "Make 60 touches; log every objection verbatim",
+   "Visit/phone 10 established central-IL practices offering free 90-day denial review",
+   "Get online E&O/cyber quotes (no purchase until first billing client)",
+   "Track hours per application for the first 5 applications",
+   "Day-30 review against continue/pivot/kill numbers; update model_spec funnel inputs with measured rates"
+  ]
+ }
+}

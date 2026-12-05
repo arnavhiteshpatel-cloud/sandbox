@@ -1,0 +1,419 @@
+{
+ "id": "F03",
+ "name": "Illinois P&C producer -> own commercial-lines agency (aggregator) -> book acquisitions / agency roll-up",
+ "summary": "Founder gets an Illinois P&C producer licence (~$700, age 18+), produces small-commercial accounts in a niche (contractors first, healthcare practices second) first inside a local agency or via an aggregator (Smart Choice Smart Start: 70% of commission, no volume minimum), owns the renewal book, then buys retiring agents' books with seller notes and, after 2 years of agency operating history, SBA 7(a) Business-Expansion loans. Revenue = carrier commissions (~10-20% of premium) renewing annually at ~85-90% retention.",
+ "model_notes": [
+  "A 'customer' is one small-commercial account (BOP/GL + WC + auto etc.) owned by the founder's agency; revenue is the agency's retained commission (after the aggregator's 30% share) spread monthly.",
+  "The driver model covers the organic book only. Book/agency acquisitions are NOT in the driver model; they are in the capital ladder, because they are financed (seller notes, SBA 7(a)) and their economics depend on purchase multiple and retention.",
+  "Founder selling FTE is low (0.25) in year 1 because he is a premed student with ~15 h/week; the base case assumes he goes (near) full-time after graduation (blended 0.6 over years 2-10). If he stays on the medical path, use the pessimistic column.",
+  "'Sellers' are new-unvalidated producers (NUPPs) on salary; rep_productivity embeds the ~50% failure rate found by Reagan Consulting.",
+  "Delivery staff are CSRs/account managers (~250 small accounts each).",
+  "If the founder instead stays an employee-producer, his income is his split (~29-39% of commissions) and the book is not his; that path is a wage, not an enterprise, and is treated as a 6-12 month apprenticeship step in deep_dive.json, not modelled here."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 8,
+   "b": 5,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Licence: 40 h prelicensing (20 Fire+20 Casualty, 7.5 h each live/webinar; F03-S001/S002) + Pearson VUE exams ($92 per General+State pair, F03-S004) + 5-day wait + NIPR (F03-S003) ~6-8 weeks part-time; then producer/aggregator onboarding and first bind. First renewal-bearing commercial accounts typically bind on X-dates, so 3-8 months."
+  },
+  "founder_eff_y1": {
+   "p": 0.15,
+   "b": 0.25,
+   "o": 0.35,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "~15 h/week in term (of which ~8-10 h selling) and more in summer; 0.25 of a 40-50 h/week producer."
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.6,
+   "o": 0.85,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Years 2-3 still a student (0.3-0.4), years 4+ full-time minus servicing/management time; blended average over years 2-10. Pessimistic assumes he stays premed and keeps it part-time."
+  },
+  "new_cust_per_seller_month": {
+   "p": 3,
+   "b": 5,
+   "o": 8,
+   "unit": "new commercial accounts per FTE-month",
+   "grade": "E/B",
+   "source": "Reagan Young Producer Study (F03-S010, B): successful young producers grew book $81k->$192k->$334k (yr1-3) and wrote $174k new commission in yr5; at ~$900 agency-retained commission per small account a mature FTE writes ~8-15/month; base 5 reflects ~50% producer failure rate (F03-S010) and micro-account mix."
+  },
+  "max_new_cust_per_month": {
+   "p": 15,
+   "b": 30,
+   "o": 50,
+   "unit": "accounts/month",
+   "grade": "E",
+   "source": "Demand ceiling from reachable market: 9-county central-IL area has 18,483 employer establishments incl. 390 insurance agencies competing (Census CBP 2022, F03-S011); 30/month = ~2% of local employer firms per year."
+  },
+  "rep_ramp_months": {
+   "p": 24,
+   "b": 18,
+   "o": 12,
+   "unit": "months",
+   "grade": "B/E",
+   "source": "Reagan: successful young producers validated in avg 22 months; industry expectation 30-40 months (F03-S010)."
+  },
+  "rep_productivity": {
+   "p": 0.4,
+   "b": 0.55,
+   "o": 0.75,
+   "unit": "fraction of FTE",
+   "grade": "B/E",
+   "source": "~50-55% of producer hires succeed (F03-S010); expected productivity of a hire = success rate x successful productivity."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "No hires while a student."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no salaried producer until year 6 (own book must first exceed ~$150k and the founder must have validated himself); pessimistic hires one anyway in year 5 and it fails to pay; Best Practices NUPP investment 1.5-2.0% of revenue is 'healthy' (F03-S016)."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Organic producer hiring is a slow, ~50%-failure investment (F03-S010); in this micro-account mapping a NUPP roughly breaks even only after 3-4 years."
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 1,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 2,
+   "o": 5,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 2,
+   "o": 6,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 50,
+   "b": 75,
+   "o": 110,
+   "unit": "$ agency commission per account per month",
+   "grade": "C/E",
+   "source": "Account premium p $5k / b $8.5k / o $10k x commission ~14% (Goosehead 2025 avg 14% new/12% renewal; 10-20% range, F03-S006 A) x 70% agency share under Smart Choice Smart Start (F03-S008 C) or ~100% once directly appointed (o). Insureon median BOP $83/mo, WC $54/mo ($179 contractors) show micro accounts are far smaller (F03-S024/S025 C)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$",
+   "grade": "E",
+   "source": "New and renewal commission rates are similar (14% vs 12%, F03-S006); treated as recurring only."
+  },
+  "monthly_churn": {
+   "p": 0.0184,
+   "b": 0.0135,
+   "o": 0.0087,
+   "unit": "fraction/month",
+   "grade": "A/C",
+   "source": "Annual account retention 80/85/90%: Goosehead 85% client / 90% premium retention 2025 (F03-S006 A); Brown & Brown amortises purchased accounts over ~15 yrs (F03-S007 A); new small accounts churn more than seasoned books (E)."
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.03,
+   "o": 0.05,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Premium/exposure inflation; 2026 soft-market commentary: organic growth slowing to 5.9% median, commercial 6.2% (Reagan GPS Q1 2026, F03-S043 B)."
+  },
+  "variable_cost_pct": {
+   "p": 0.08,
+   "b": 0.05,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Per-policy servicing tools, carrier/network fees, payment costs; network split is already netted out of revenue."
+  },
+  "cac_per_new_cust": {
+   "p": 100,
+   "b": 50,
+   "o": 30,
+   "unit": "$/new account",
+   "grade": "E",
+   "source": "Mileage, printing, list data; founder time not costed here."
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "B/E",
+   "source": "Reagan: successful young producer yr-1 payroll $43.5k (2009) vs $77.5k industry new-producer cost (F03-S010); inflated + payroll taxes ~$55-65k/yr in Champaign (E)."
+  },
+  "rep_commission_pct": {
+   "p": 0.35,
+   "b": 0.3,
+   "o": 0.25,
+   "unit": "fraction of revenue",
+   "grade": "B",
+   "source": "Validated commercial P&C producer splits avg 39.1% new / 29.0% renewal (Reagan, F03-S010 B)."
+  },
+  "founder_delivery_capacity": {
+   "p": 80,
+   "b": 150,
+   "o": 200,
+   "unit": "active accounts",
+   "grade": "E",
+   "source": "Founder services own small accounts (certificates, endorsements, renewals) before hiring a CSR; carrier direct-bill service centres and aggregator service desks reduce servicing load (E). ~150 accounts is roughly half of a CSR load (F03-S016)."
+  },
+  "customers_per_delivery_staff": {
+   "p": 200,
+   "b": 250,
+   "o": 350,
+   "unit": "active accounts per CSR",
+   "grade": "B/E",
+   "source": "Best Practices revenue per employee $228k (F03-S016 B) / ~$900 per account = ~250 accounts per employee."
+  },
+  "delivery_staff_cost_month": {
+   "p": 4500,
+   "b": 4000,
+   "o": 3800,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Champaign CSR/account manager ~$40-48k loaded (E; BLS Champaign MSA insurance sales agent median $53,050 for comparison, F03-S013 A)."
+  },
+  "fixed_opex_month_y1": {
+   "p": 450,
+   "b": 300,
+   "o": 200,
+   "unit": "$/month",
+   "grade": "C/E",
+   "source": "E&O (Insureon avg $65/mo for insurance agencies, F03-S026 C; realistic $1-3k/yr for commercial lines E), agency management/rater software, phone, CE, entity licence."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.25,
+   "b": 0.25,
+   "o": 0.3,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Office from year 3-4, higher E&O limits, systems."
+  },
+  "admin_overhead_pct": {
+   "p": 0.05,
+   "b": 0.03,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": ""
+  },
+  "founder_market_wage_year": {
+   "p": 53050,
+   "b": 53050,
+   "o": 53050,
+   "unit": "$/yr",
+   "grade": "A",
+   "source": "BLS OEWS May 2025: insurance sales agents median annual wage, Champaign-Urbana MSA $53,050 (F03-S013)."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 1500,
+   "o": 3000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student lives off other means; modest draw after graduation."
+  },
+  "owner_draw_start_month": {
+   "p": 37,
+   "b": 30,
+   "o": 25,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.28,
+   "b": 0.25,
+   "o": 0.25,
+   "unit": "fraction",
+   "grade": "E",
+   "source": ""
+  },
+  "ar_days": {
+   "p": 45,
+   "b": 30,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": "Carrier/network commission statements paid monthly or semi-monthly (Smart Start pays 1st and 15th, F03-S008)."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "Service business."
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": ""
+  },
+  "startup_capex": {
+   "p": 900,
+   "b": 780,
+   "o": 720,
+   "unit": "$",
+   "grade": "A/C",
+   "source": "Prelicensing $279-349 (Kaplan IL P&C, F03-S005 C) + exams 2 lines x $92 (F03-S004 A) + licence $215 (F03-S003 A) + NIPR fee (U, small)."
+  },
+  "capex_pct_revenue": {
+   "p": 0.01,
+   "b": 0.005,
+   "o": 0.005,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": ""
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 3.5,
+   "b": 5,
+   "o": 7,
+   "unit": "x EBITDA",
+   "grade": "C",
+   "source": "Small agencies $2-10M EV trade 5-8x EBITDA; book fold-ins <$1M revenue 1.0-2.5x commissions (Ad Astra 2026, F03-S015 C); MarshBerry Q4 2025 all-firm average 11.5x is for larger firms (F03-S014 B)."
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Own agency via aggregator keeps 100% book ownership (Smart Choice FAQ, F03-S009 C)."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Licence(s) incl. L&H, E&O ($1-3k), agency management/rating software for 12 months, entity licence, mileage and printing for door-to-door niche prospecting",
+   "mechanism": "Removes small frictions; does not create demand",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Only after the founder has bound >=10 accounts himself; before that, money substitutes for nothing that is scarce (his selling time is the constraint)."
+  },
+  {
+   "amount": 50000,
+   "buys": "A micro book of ~$25-40k annual commissions bought from a retiring agent at ~1.25-2.0x commissions, typically 25-50% down with a seller note/retention earn-out (non-SBA)",
+   "mechanism": "Converts cash into renewal commissions; servicing absorbed by founder/CSR; ~85-90% retention if seller introduces clients",
+   "incremental_annual_ebitda": 15000,
+   "classification": "accelerates",
+   "precondition": "Own agency licensed with direct or aggregator access to the book's carriers (book transfer requires the buyer to be appointed with those carriers), 12+ months servicing experience, >=60 accounts of own book, retention earn-out in the contract."
+  },
+  {
+   "amount": 100000,
+   "buys": "Either a ~$60-80k commission book (1.25-1.75x with seller note) or one CSR + one NUPP for 12 months",
+   "mechanism": "Book purchase: immediate renewal cash flow; NUPP: ~50% success, 22+ months to validate",
+   "incremental_annual_ebitda": 30000,
+   "classification": "accelerates",
+   "precondition": "Book purchase only with carrier access confirmed and >=85% retention history; a NUPP hire only after the founder has validated himself (book >= ~$150k)."
+  },
+  {
+   "amount": 500000,
+   "buys": "10% equity injection (+working capital) for an SBA 7(a) acquisition of a whole small agency at ~$2-3M price (5-6x EBITDA, ~$1-1.3M commissions, ~$400-500k EBITDA)",
+   "mechanism": "SBA 7(a): 10-yr amortisation on intangibles, DSC 1.25 Initial Acquisition / 1.15 Business Expansion if founder's agency has 2 full fiscal years under current ownership in NAICS 5242; equity waivable for Business Expansion (SOP 50 10 8.1, F03-S017)",
+   "incremental_annual_ebitda": 400000,
+   "classification": "accelerates",
+   "precondition": "Founder full-time, own agency >= 2 fiscal years, >= $250k own commissions, a proven integration of at least one smaller book with >=88% retention; personal guarantee by every >=20% owner; uncle money only as gift/equity, never to cover losses. EBITDA shown before ~$280-330k/yr debt service."
+  },
+  {
+   "amount": 1000000,
+   "buys": "Equity for 2-3 agency acquisitions (~$4-6M of purchase price) with SBA and seller paper, consolidated onto one management system and carrier panel",
+   "mechanism": "Multiple arbitrage: buy small agencies at 5-7x EBITDA / 1.5-2.5x revenue, lift margins via consolidation, platform values 11-14x (MarshBerry, F03-S014)",
+   "incremental_annual_ebitda": 800000,
+   "classification": "accelerates",
+   "precondition": "Track record of >=2 integrated deals with documented retention; a #2 manager; QoE required on any purchase >= $3M."
+  },
+  {
+   "amount": 5000000,
+   "buys": "Equity for a regional platform: $15-25M of acquisitions with senior (non-SBA) debt at 2-4x leverage",
+   "mechanism": "Roll-up of central-Illinois/Midwest commercial agencies; exit or recap to PE platform at 9-12x if >=$3M EBITDA",
+   "incremental_annual_ebitda": 2500000,
+   "classification": "accelerates",
+   "precondition": "$1M+ EBITDA platform already built, audited financials, institutional-grade integration team; competes with PE-backed buyers (854 US deals in 2025)."
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~16 accounts at $75/mo agency commission (or ~$13k of annual commissions): reachable within year 1-2 part-time if he binds ~1-2 accounts/month.",
+  "5000": "~$60k annual commissions (~70-80 small accounts) = roughly the Reagan year-1 successful-young-producer book; base case reaches it around month 30-36.",
+  "10000": "~$120k commissions + no staff; founder must be (near) full-time; ~140-160 accounts or fewer larger healthcare/contractor accounts.",
+  "25000": "~$400-450k commissions with 1-2 CSRs; organic alone takes ~7-9 years; realistic only with a first book purchase.",
+  "50000": "~$900k-1M commissions; requires acquisitions plus 2-3 producers.",
+  "100000": "~$2M commissions at ~50-60% owner margin pre-debt; requires an SBA-financed agency acquisition and consolidation.",
+  "83333": "$1M/yr owner earnings: ~$2.5-3M commissions at 35-40% margin; agency roll-up of 4-8 small agencies, 10+ years.",
+  "250000": "$3M EBITDA: ~$9-10M commissions at ~30% margin; a regional platform built by acquisition with PE-style debt; 12-20 years, plausible only if every earlier step worked."
+ }
+}

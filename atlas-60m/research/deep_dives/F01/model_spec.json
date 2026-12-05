@@ -1,0 +1,419 @@
+{
+ "id": "F01",
+ "name": "Trades-focused bookkeeping + payroll-admin + tax firm (Champaign-Urbana, founder becomes EA)",
+ "summary": "A non-CPA firm sells fixed-fee monthly bookkeeping with job costing, payroll administration on the client's own Gusto/QuickBooks Payroll account, and annual business/owner tax returns to owner-operated HVAC, plumbing, electrical, roofing, landscaping and cleaning firms with 3-40 employees in East-Central Illinois. Delivery is by half-time bookkeepers; returns are prepared by the founder (PTIN, later Enrolled Agent) and reviewed by a contract EA/CPA. It is a durable, recurring, low-capital service business whose year-3 owner earnings are mostly the founder's own wage.",
+ "model_notes": [
+  "Customer = one active monthly retainer client (a trades business). Recurring revenue blends bookkeeping+payroll fee with the annual tax return fee spread over 12 months.",
+  "one_time_rev_per_new_cust = catch-up/onboarding project billed at sign-up.",
+  "Delivery staff unit = a HALF-TIME bookkeeper (80 h/month) because the model hires in whole units; 11 clients per unit = ~7 h/client-month incl. review and payroll.",
+  "Founder delivers his first ~4 clients himself; his time is otherwise counted as selling FTE (founder_eff) and charged at founder_market_wage_year in EBITDA-after-market-wage.",
+  "Hired sellers are unusual in this industry; base hires one seller only in year 4 after he graduates. Most growth in reality comes from referrals and acquisitions of retiring practices, which this generic model does not capture.",
+  "Tax-season (Jan-Apr) seasonality, exam weeks and summer full-time bursts are averaged into founder_eff."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 3,
+   "b": 1,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "PTIN in 15 min (F01-S006); first paid catch-up/retainer needs ~20-40 conversations; pessimistic allows a slow first term"
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "15 h/week in term, ~60% on prospecting = ~9 h/wk = ~0.25-0.3 FTE; exam/tax-season weeks lower"
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.5,
+   "o": 0.8,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Still a premed undergraduate in years 2-3; base = more hours + full-time summers; optimistic = goes full-time after graduation/drops premed"
+  },
+  "new_cust_per_seller_month": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 4,
+   "unit": "new retainer clients per FTE-month",
+   "grade": "E",
+   "source": "Funnel: ~60 owner conversations/FTE-week x 4 = ~240/mo -> ~5% meeting->signed at 19 yrs old with no track record; referral share grows after year 1"
+  },
+  "max_new_cust_per_month": {
+   "p": 3,
+   "b": 6,
+   "o": 12,
+   "unit": "per month",
+   "grade": "E",
+   "source": "~212 employer trades/home-service firms with 5-49 employees in Champaign County and ~700 in 10-county region (F01-S001, S003); remote vertical selling raises optimistic cap"
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Bookkeeping sales to trades is relationship/referral-led; a hired seller needs a season of networking"
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.7,
+   "o": 0.8,
+   "unit": "fraction of founder",
+   "grade": "E",
+   "source": "Generic; outbound SDR for a small firm is weaker than founder-led referrals"
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 1,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 2,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Hired sellers only after >=60 clients, churn <1.5%/mo and documented delivery SOPs; pessimistic never hires (referral-only firm)"
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 350,
+   "b": 500,
+   "o": 650,
+   "unit": "$/client/month",
+   "grade": "C/E",
+   "source": "Blended monthly bookkeeping + payroll admin + tax return amortised. Market: Bench $399-$999 (F01-S008), Bookkeeper360 from $400 + payroll from $200 (S014), 1-800Accountant $469 bundle (S015), contractor bookkeeping $400-$1,500 (D, S017); discounted for a 19-year-old unknown local firm"
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 300,
+   "b": 800,
+   "o": 1500,
+   "unit": "$/new client",
+   "grade": "C/E",
+   "source": "Catch-up/onboarding project; Bookkeeper360 catch-up from $1,000 (S014); Bench gives free catch-up on annual plans (S008) which caps pricing"
+  },
+  "monthly_churn": {
+   "p": 0.025,
+   "b": 0.015,
+   "o": 0.01,
+   "unit": "fraction/month",
+   "grade": "E/A",
+   "source": "Construction 5-yr establishment survival ~56% (BLS BED, S028) implies ~10%/yr client failure for young firms, plus switching/price churn; established 5-49 employee clients lower"
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.03,
+   "o": 0.05,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Price pressure from AI bookkeeping ($99/mo Pilot Essentials, S013) vs CPA capacity shortage"
+  },
+  "variable_cost_pct": {
+   "p": 0.14,
+   "b": 0.1,
+   "o": 0.07,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Per-client apps (receipt capture, practice mgmt seats), ACH fees ~1%, contract EA/CPA review of business returns until founder is EA (~$150-250/return); clients pay their own QBO ($38-$140/mo, S021) and payroll software"
+  },
+  "cac_per_new_cust": {
+   "p": 600,
+   "b": 250,
+   "o": 100,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Mailers, supply-house sponsorships, chamber/association dues, meals, referral thank-yous; excludes founder time"
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Junior B2B seller in Champaign, loaded"
+  },
+  "rep_commission_pct": {
+   "p": 0.08,
+   "b": 0.05,
+   "o": 0.05,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Typical first-year-revenue commission approximated as share of attributable revenue"
+  },
+  "founder_delivery_capacity": {
+   "p": 2,
+   "b": 4,
+   "o": 8,
+   "unit": "active clients",
+   "grade": "E",
+   "source": "After selling hours, ~4 h/wk left for delivery at ~5-6 h per client-month"
+  },
+  "customers_per_delivery_staff": {
+   "p": 8,
+   "b": 11,
+   "o": 12,
+   "unit": "active clients per 0.5-FTE bookkeeper",
+   "grade": "E/A",
+   "source": "Delivery unit = half-time (80 h/mo) bookkeeper. 5-7 h/client-month for 5-30 employee trades firm with job costing + biweekly payroll (E); AI tooling at the optimistic end"
+  },
+  "delivery_staff_cost_month": {
+   "p": 2800,
+   "b": 2500,
+   "o": 2500,
+   "unit": "$/month per 0.5-FTE",
+   "grade": "A/E",
+   "source": "BLS median bookkeeper $24.36/h (S029, not re-fetched) x 80 h x ~1.2 load = ~$2,340; pessimistic assumes experienced construction bookkeeper premium"
+  },
+  "fixed_opex_month_y1": {
+   "p": 450,
+   "b": 300,
+   "o": 250,
+   "unit": "$/month",
+   "grade": "C/E",
+   "source": "E&O ~$83/mo Illinois average (S025); workspace/phone/website ~$50; practice management ~$50; secure portal/WISP tools; CE/EA prep amortised"
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.15,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Adds office space, EA/CPA reviewer retainer, cyber insurance as client count grows"
+  },
+  "admin_overhead_pct": {
+   "p": 0.08,
+   "b": 0.06,
+   "o": 0.08,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Billing, own books, legal, plus a lead-bookkeeper/manager stipend as staff count grows (E)"
+  },
+  "founder_market_wage_year": {
+   "p": 65000,
+   "b": 60000,
+   "o": 55000,
+   "unit": "$/yr",
+   "grade": "A/E",
+   "source": "Replacement owner-manager of a small bookkeeping firm; BLS bookkeeper median $50,670 (S029) plus management/sales premium"
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 1000,
+   "o": 2000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; reinvests; small draw from month 19"
+  },
+  "owner_draw_start_month": {
+   "p": 25,
+   "b": 19,
+   "o": 13,
+   "unit": "month",
+   "grade": "E",
+   "source": "After positive monthly SDE"
+  },
+  "tax_rate": {
+   "p": 0.28,
+   "b": 0.25,
+   "o": 0.22,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Pass-through federal + IL 4.95% + SE tax, low bracket while a student"
+  },
+  "ar_days": {
+   "p": 20,
+   "b": 5,
+   "o": 0,
+   "unit": "days of revenue",
+   "grade": "E",
+   "source": "Monthly fee charged in advance by ACH; pessimistic allows invoices paid late"
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "Service business"
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 10,
+   "o": 15,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Software billed monthly"
+  },
+  "startup_capex": {
+   "p": 300,
+   "b": 150,
+   "o": 0,
+   "unit": "$",
+   "grade": "E",
+   "source": "Founder already owns a laptop; second monitor/scanner"
+  },
+  "capex_pct_revenue": {
+   "p": 0.015,
+   "b": 0.01,
+   "o": 0.005,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Laptops for staff"
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief"
+  },
+  "ev_multiple": {
+   "p": 2.0,
+   "b": 3.0,
+   "o": 4.5,
+   "unit": "x EBITDA after market wage",
+   "grade": "C/D/E",
+   "source": "Small practices: ~1x annual gross revenue rule of thumb (Poe Group, S026) = ~2.5-4x SDE at 25-40% margins; PE platforms 3-5x EBITDA for <$5M revenue firms (D, S037)"
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "A",
+   "source": "Non-CPA firm can be 100% founder-owned (225 ILCS 450/8.05; S030); only a CPA firm doing attest needs CPA majority"
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Half-time bookkeeper hired 2-3 months ahead of demand + EA exam fees/prep (~$1,300) + E&O/cyber policy + tax software seat",
+   "mechanism": "Frees ~8 founder hours/week from delivery for selling; EA credential improves close rate and allows return prep/representation in-house",
+   "incremental_annual_ebitda": 12000,
+   "classification": "accelerates",
+   "precondition": ">=10 paying retainers, measured <=6 h/client-month, churn <2%/month for 6 months"
+  },
+  {
+   "amount": 50000,
+   "buys": "Purchase of a small retiring bookkeeping/tax book ($40-60k revenue) at ~1x revenue with seller note, or 1 FTE bookkeeper + local marketing for a year",
+   "mechanism": "Acquired recurring clients at ~1x revenue (Poe rule of thumb, S026) cross-sold bookkeeping+payroll; or capacity ahead of demand",
+   "incremental_annual_ebitda": 18000,
+   "classification": "accelerates",
+   "precondition": ">=30 clients, founder EA, documented SOPs, retention of acquired clients modelled at 80-85%"
+  },
+  {
+   "amount": 100000,
+   "buys": "Acquisition of a $100-150k revenue local tax/bookkeeping practice (SBA/seller-financed, 10-25% down per APS S027) plus transition staff",
+   "mechanism": "Roll retiring owner's clients onto the firm's systems; raise bookkeeping attach rate",
+   "incremental_annual_ebitda": 35000,
+   "classification": "accelerates",
+   "precondition": "Founder full-time or a full-time EA manager in place; >=50 clients; 12 months of clean financials"
+  },
+  {
+   "amount": 500000,
+   "buys": "2-4 practice acquisitions ($0.5-1M revenue) with leverage, plus a manager EA/CPA",
+   "mechanism": "Buy-and-build in central Illinois at ~1x revenue; margin uplift via standardised delivery",
+   "incremental_annual_ebitda": 150000,
+   "classification": "not useful yet",
+   "precondition": "Founder full-time for >=2 years, >=150 clients, proven integration of one acquisition, retention >85%"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Regional platform roll-up of 5-8 practices",
+   "mechanism": "Multiple arbitrage (1x revenue small practices vs 3-5x+ EBITDA for larger platforms, D-grade S037)",
+   "incremental_annual_ebitda": 250000,
+   "classification": "not useful yet",
+   "precondition": "Management team, $1M+ revenue, demonstrated integration playbook"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Multi-state roll-up / PE-style platform",
+   "mechanism": "Acquisitions at 1x revenue, exit to PE platform",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Would need CPA partners for attest work, a professional management team and years of operating evidence"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~4-5 retainers at $500 delivered by the founder himself (achievable within ~6 months)",
+  "5000": "~25-30 retainers with 1-2 half-time bookkeepers; contribution ~$210/client after delivery and tools",
+  "10000": "~55-65 retainers, 4-5 half-time bookkeeper units, founder mostly selling/reviewing; probably needs founder full-time or a lead bookkeeper",
+  "25000": "~140-160 retainers, a manager/EA reviewer; essentially a full-time career; ~year 6-8 in base",
+  "50000": "~300 retainers or acquisitions; needs managers and acquisitions of retiring practices",
+  "100000": "~600+ clients; only via acquisitions and a management layer",
+  "83333": "$1M/yr owner earnings needs ~500-600 clients at ~$140/client/month net or acquisitions; not reachable organically in a decade in base case",
+  "250000": "$3M EBITDA needs ~1,800-2,000 clients or ~$10M revenue; only as a PE-style acquisition platform"
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "id": "C03",
+ "name": "Recurring HVAC-filter + turn-consumables delivery programme for property managers (Champaign-Urbana, then central IL)",
+ "summary": "Benchmark C03 compared three e-commerce models for the founder: own-made pH/EC calibration solutions (T12-001), an authorised Amazon/Walmart reseller ('mini-Pattern', T11-002) and a recurring HVAC-filter + turn-consumables delivery programme for property managers (T11-003). The filter programme is modelled because it has the highest credible year-3 owner income ($21k base SDE vs ~$14k and ~$9k on the same engine), needs no inventory financing, and is sold by local cold calling. It is a modest owner-operated route business (base ceiling ~45-50 accounts, ~$37k peak SDE), not a $60M vehicle.",
+ "model_notes": [
+  "Customer = one property-management company / facility account on a standing filter (and turn-consumable) order, invoiced net-30.",
+  "recurring_rev_per_cust_month = annual filters x price / 12 + consumables; one_time_rev = initial sizing audit + stock-up order.",
+  "variable_cost_pct bundles filter COGS (~50% of filter price), MRO goods COGS, mileage, payment fees and breakage; founder labour is NOT in variable cost (it is in SDE).",
+  "Delivery staff = part-time/full-time driver-installer once the founder exceeds ~40 accounts; this step-cost is why base SDE dips in the year the first one is hired.",
+  "No hired sellers in base: at ~$105/account/month contribution a $4.2k/month rep does not pay back within 24 months.",
+  "founder_eff_y2p stays at 0.4 because the founder remains a premed student through ~year 3-4; the optimistic case proxies a post-graduation full-time switch plus one rep.",
+  "Pessimistic case is genuinely loss-making (never passes ~13 accounts); the 90-day kill criteria are designed to stop it before losses exceed ~$1k.",
+  "Comparable runs on the same engine (scratch specs, not delivered): T12-001 pH/EC brand base year-3 SDE ~$14k; T11-002 mini-Pattern base year-3 SDE ~$9k with a ~$40k cash trough that the founder cannot fund (inventory lenders need $100k-400k TTM)."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 3,
+   "b": 2,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "Supplier account + first quarterly order cycle; PMs order around turnover/quarter starts"
+  },
+  "founder_eff_y1": {
+   "p": 0.25,
+   "b": 0.3,
+   "o": 0.4,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "~15 h/week in term, of which ~5-7 h selling; rest kitting/delivery/admin"
+  },
+  "founder_eff_y2p": {
+   "p": 0.3,
+   "b": 0.4,
+   "o": 0.6,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Still a premed student through ~year 3-4; part of time goes to delivery management. Model cannot step up at graduation; optimistic case proxies a full-time switch"
+  },
+  "new_cust_per_seller_month": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 3.5,
+   "unit": "accounts per FTE-month",
+   "grade": "E",
+   "source": "Local B2B cold call/visit: team T11 assumed 3 pilots/60 contacts; full-time seller ~120-200 touches/month at 1.5-2% close"
+  },
+  "max_new_cust_per_month": {
+   "p": 2,
+   "b": 4,
+   "o": 6,
+   "unit": "accounts/month",
+   "grade": "E/A",
+   "source": "Champaign Co. has 37 residential + 9 nonresidential PM establishments (C03-S028, A) plus small landlords/HOAs/offices/schools; ~300-500 reachable accounts within 60 miles incl. Bloomington, Decatur, Danville (E)"
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "E",
+   "source": "Local route-sales ramp"
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.7,
+   "o": 0.8,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Hired reps less effective than owner"
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "No hired sellers: rep cost ~$4.2k/mo exceeds contribution a rep adds within 24 months at ~$105/account/month contribution"
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: owner-sold only; optimistic adds 1 rep from year 4 after founder graduates and density is proven"
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 150,
+   "b": 250,
+   "o": 400,
+   "unit": "$/account/month",
+   "grade": "E/C",
+   "source": "~120 doors x 2.5 filter changes/yr x $6.50 delivered (vs Filterbuy 12-pack $5.09 retail, C03-S029; AIRx $7.50, C03-S031) = $162/mo, + optional change-out labour (+$4-6/filter) and turn consumables (bulbs, batteries, smoke-alarm batteries) $50-100/mo"
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 150,
+   "o": 300,
+   "unit": "$/new account",
+   "grade": "E",
+   "source": "Initial filter-size audit + stock-up order for maintenance shop"
+  },
+  "monthly_churn": {
+   "p": 0.035,
+   "b": 0.02,
+   "o": 0.012,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "Commodity product with Filterbuy/Amazon Business/Second Nature alternatives: ~22%/yr base (vs 5-15%/yr for embedded B2B services)"
+  },
+  "price_growth_per_year": {
+   "p": 0.02,
+   "b": 0.03,
+   "o": 0.04,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Pass-through of filter price inflation"
+  },
+  "variable_cost_pct": {
+   "p": 0.62,
+   "b": 0.55,
+   "o": 0.48,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Filter landed cost ~$2.80-3.50 (U: distributor quotes not public; Filterbuy claims 'up to 40% below distributors', C03-S030) ~50% of price; MRO items ~70% COGS; mileage/fuel 3-4%; payment fees 1%; damage 1%"
+  },
+  "cac_per_new_cust": {
+   "p": 150,
+   "b": 100,
+   "o": 60,
+   "unit": "$/new account",
+   "grade": "E",
+   "source": "Mileage, samples, printed sizing sheets, lunch-and-learn for maintenance staff"
+  },
+  "rep_cost_month": {
+   "p": 4500,
+   "b": 4200,
+   "o": 4000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Champaign outside-sales base + payroll tax"
+  },
+  "rep_commission_pct": {
+   "p": 0.05,
+   "b": 0.05,
+   "o": 0.05,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Standard distribution commission on gross"
+  },
+  "founder_delivery_capacity": {
+   "p": 25,
+   "b": 40,
+   "o": 50,
+   "unit": "active accounts",
+   "grade": "E",
+   "source": "Founder kits/delivers ~230 filters/week for 40 accounts (~5-8 h/week incl. driving)"
+  },
+  "customers_per_delivery_staff": {
+   "p": 50,
+   "b": 70,
+   "o": 90,
+   "unit": "accounts/FTE",
+   "grade": "E",
+   "source": "Driver-installer handles ~300-450 filters/day delivered to maintenance shops; change-outs much slower"
+  },
+  "delivery_staff_cost_month": {
+   "p": 3800,
+   "b": 3600,
+   "o": 3400,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "$18-19/h + payroll taxes, Champaign"
+  },
+  "fixed_opex_month_y1": {
+   "p": 450,
+   "b": 350,
+   "o": 300,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "GL insurance ~$80, 10x10 storage unit ~$120, QuickBooks/portal ~$60, phone ~$40, misc"
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.2,
+   "b": 0.15,
+   "o": 0.25,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Storage grows to a small warehouse bay; van lease when delivery staff hired (optimistic grows faster because it scales)"
+  },
+  "admin_overhead_pct": {
+   "p": 0.04,
+   "b": 0.03,
+   "o": 0.025,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Bookkeeping, sales-tax filing, bad debt"
+  },
+  "founder_market_wage_year": {
+   "p": 45000,
+   "b": 45000,
+   "o": 45000,
+   "unit": "$/yr",
+   "grade": "E",
+   "source": "Route sales/ops role in Champaign"
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student reinvests"
+  },
+  "owner_draw_start_month": {
+   "p": 13,
+   "b": 13,
+   "o": 13,
+   "unit": "month",
+   "grade": "E",
+   "source": "n/a"
+  },
+  "tax_rate": {
+   "p": 0.25,
+   "b": 0.25,
+   "o": 0.25,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Federal+IL 4.95%+SE tax at low income"
+  },
+  "ar_days": {
+   "p": 50,
+   "b": 35,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": "Net-30 B2B, PMs pay slow"
+  },
+  "inventory_days": {
+   "p": 60,
+   "b": 45,
+   "o": 30,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Must stock many sizes"
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 15,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": "No supplier terms at start"
+  },
+  "startup_capex": {
+   "p": 800,
+   "b": 600,
+   "o": 400,
+   "unit": "$",
+   "grade": "E",
+   "source": "Hand truck, label printer, shelving"
+  },
+  "capex_pct_revenue": {
+   "p": 0.02,
+   "b": 0.015,
+   "o": 0.01,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Vehicle/racking"
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Founder budget"
+  },
+  "ev_multiple": {
+   "p": 2,
+   "b": 3,
+   "o": 4,
+   "unit": "x EBITDA",
+   "grade": "E/D",
+   "source": "Small distribution/route businesses ~2-4x SDE (E); Empire Flippers e-com 2.2-3.2x (C03-S022, D)"
+  },
+  "founder_ownership": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "fraction",
+   "grade": "A",
+   "source": "No outside equity"
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Pallet-quantity stock of the ~20 most common filter sizes, racking, label printer, sizing-audit tablet",
+   "mechanism": "Lower landed filter cost (pallet vs case pricing, est. 5-10 pts gross margin) and same-week fulfilment",
+   "incremental_annual_ebitda": 4000,
+   "classification": "accelerates",
+   "precondition": "\u226515 paying accounts with \u22652 reorder cycles and monthly churn \u22642.5%"
+  },
+  {
+   "amount": 50000,
+   "buys": "Used cargo van (~$25k), small warehouse bay for 12 months, part-time driver-installer for 6 months",
+   "mechanism": "Frees founder hours for selling; enables Bloomington-Normal/Decatur route",
+   "incremental_annual_ebitda": 12000,
+   "classification": "subsidises",
+   "precondition": "Only accelerates once Champaign accounts \u226535 and a second-city waiting list of \u22655 signed LOIs exists; before that it pays for idle capacity"
+  },
+  {
+   "amount": 100000,
+   "buys": "One outside sales rep for 12-18 months plus van and inventory",
+   "mechanism": "More new accounts per month",
+   "incremental_annual_ebitda": -10000,
+   "classification": "subsidises",
+   "precondition": "Would need ARPU \u2265$400/account/month (filters + change-out labour + MRO) before a rep pays back"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of a local janitorial/MRO or HVAC-supply distributor at ~3-4x SDE, folding the filter programme into its routes",
+   "mechanism": "Bought EBITDA plus cross-sell of standing-order programme",
+   "incremental_annual_ebitda": 120000,
+   "classification": "not useful yet",
+   "precondition": "Founder full-time, 2+ years running the programme profitably, SBA 7(a)-eligible, an identified target with verified financials"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Two-three tuck-in acquisitions of facility-supply routes in central Illinois",
+   "mechanism": "Roll-up of route density",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Proven integration of the first acquisition"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Regional facility-supply platform",
+   "mechanism": "Buy-and-build",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Track record; this is a different business (distribution roll-up) from the one being validated"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~13 active accounts at ~$250/month (contribution ~$105/account after COGS+G&A, less ~$350 fixed). Base case reaches this in year 2.",
+  "5000": "~85-90 accounts (needs one driver-installer, ~$3.6k/month). Exceeds the base churn equilibrium (~50 accounts) - requires higher ARPU (change-out labour, MRO kits) or second city. Optimistic case only (year 3).",
+  "10000": "~170 accounts across 2-3 central-Illinois cities with 2 delivery staff; optimistic case year 4. Champaign County alone has 37+9 PM establishments (CBP 2023), so this needs small landlords, HOAs, schools, offices and other cities.",
+  "25000": "~420 accounts - beyond reach of an owner-operated filter route in central Illinois; only via broad MRO distribution or acquisition.",
+  "50000": "Requires a distribution company (~$5-7M revenue at Grainger-Zoro-like ~9.5% operating margin); not reachable organically.",
+  "100000": "Requires ~$12M+ revenue facility-supply distributor; acquisition-led only.",
+  "83333": "$1M/yr owner earnings \u2248 $10M+ revenue distribution platform; acquisition-led (Pathway C), not this programme.",
+  "250000": "$3M EBITDA \u2248 $30M+ revenue regional MRO distributor; out of scope for this business."
+ }
+}
