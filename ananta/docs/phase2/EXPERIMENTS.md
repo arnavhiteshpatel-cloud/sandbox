@@ -21,7 +21,26 @@ decision it led to. Failed experiments stay here.
   The 26B (4B active parameters) is slightly faster than the 12B on CPU, and its replies trip the citation verifier
   less often. (The "~25 min per turn" seen for the 12B earlier today was CPU contention from other teams' jobs, not the
   model.) Quality: blinded pairwise judging against the 12B, tag `g26-vs-g12` (3 independent judges, 5 scenarios
-  each) — result below when scored.
+  each; `eval/results/scores.g26-vs-g12.json`):
+
+  | model | mean score /100 | pass | critical failures | generic replies | must_do | pairwise wins |
+  |---|---|---|---|---|---|---|
+  | 26B-A4B IQ3_S | 56.8 | 0/15 | 0 | 3/15 | 0.61 | 6 |
+  | 12B (Phase I default) | 57.3 | 1/15 | 0 | 0/15 | 0.65 | 9 |
+
+  Per scenario the two trade places by large margins (26B better on S043 +11, S097 +9, S131 +7, S145 +21, S146 +16;
+  worse on S001 −14, S059 −24 where it only asked clarifying questions, S135 −6). On the frozen Phase I pipeline the
+  3-bit 26B proxy is **no better than the 12B**; the difference is within judge noise. Two cautions: (a) the Mac default
+  is the 4-bit QAT build, which cannot be loaded in this 15 GB container, so its quality is unmeasured; (b) judge
+  anchoring is large: the same 12B transcripts scored 48.0 when paired with the Claude reference and 57.3 when paired
+  with the 26B (+9.3, the D12 effect). Scores are therefore only comparable within one judging round; the 7-system
+  evaluation judges all systems in one design for that reason.
+- Judges' rubric notes (logged as J1/J2 in ISSUES.md): the verifier's "wording not found" tag hit real quotations
+  (Rāmāyaṇa 2.109, MBh 5.39, 1.160: edition wording differs), and a misquotation that inserted a "not" escaped CF-FAB
+  because the verifier had appended that tag.
+- Decision: no default change from this alone. Speed favours the 26B on a Mac (4B active parameters: roughly a third of
+  the 12B's per-token memory traffic, an estimate, not measured); quality is decided by the 7-system evaluation, which
+  runs the Phase II pipeline with the 26B.
 
 ## E2 — How often Claude-drafted knowledge was wrong (independent checking)
 Checkers re-read every cited passage in the library. Corrections per file so far:
