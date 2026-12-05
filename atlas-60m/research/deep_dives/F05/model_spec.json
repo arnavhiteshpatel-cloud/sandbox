@@ -1,0 +1,418 @@
+{
+ "id": "F05",
+ "name": "Flat-fee Google Local Services Ads + Google Ads management for home-service contractors (Midwest mid-size metros)",
+ "summary": "Founder sells month-to-month flat-fee management of Google Local Services Ads (pay-per-lead) and Google Search ads, plus Google Business Profile hygiene and booked-job reporting, to owner-operated HVAC/plumbing/electrical/roofing firms in Champaign-Urbana, Bloomington, Peoria, Springfield, Danville and Decatur. Clients pay Google directly; agency earns $400-1,000/month per client. Fast to first revenue and cheap to test, but low defensibility, Google-dependent, and capped by local market size and ~5%/month SMB churn.",
+ "model_notes": [
+  "A 'customer' = one contractor client account paying a monthly management fee; ad spend is pass-through paid by the client directly to Google and is NOT revenue",
+  "one_time_rev = optional setup fee (many competitors charge $0)",
+  "Delivery staff = account managers; founder delivers the first ~9 clients himself",
+  "Sellers = commissioned local reps hired only after founder proves close rate and churn",
+  "SDE in the model includes the founder's own labour; compare against founder_market_wage_year before calling it profit"
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 3,
+   "b": 1.5,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "LSA verification averages 3-4 weeks (F05-S009); first pilot signed in month 1-2; pessimistic includes slow first close"
+  },
+  "founder_eff_y1": {
+   "p": 0.25,
+   "b": 0.35,
+   "o": 0.45,
+   "unit": "FTE selling",
+   "grade": "E",
+   "source": "15 h/week in term split ~60% selling / 40% delivery; summers higher"
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.5,
+   "o": 0.9,
+   "unit": "FTE selling",
+   "grade": "E",
+   "source": "Base assumes still premed part-time with heavier summers; optimistic = goes full-time"
+  },
+  "new_cust_per_seller_month": {
+   "p": 1.0,
+   "b": 2.0,
+   "o": 3.5,
+   "unit": "new clients per full-time seller per month",
+   "grade": "E",
+   "source": "Agencies cite acquisition as #1 barrier and outbound as minority source (F05-S019); local owner-direct sale, 1-4 week cycle; no verified close-rate data for 19-year-old sellers"
+  },
+  "max_new_cust_per_month": {
+   "p": 3,
+   "b": 5,
+   "o": 10,
+   "unit": "clients/month",
+   "grade": "E",
+   "source": "Reachable pool ~520 employer trade establishments in 5 central-IL counties (F05-S001), perhaps 300 residential-facing; remote selling to other Midwest metros lifts cap"
+  },
+  "rep_ramp_months": {
+   "p": 4,
+   "b": 3,
+   "o": 2,
+   "unit": "months",
+   "grade": "E",
+   "source": "Local SMB agency sales"
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.7,
+   "o": 0.9,
+   "unit": "fraction of founder-level productivity",
+   "grade": "E",
+   "source": "Hired rep without founder's story/hustle"
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "sellers",
+   "grade": "E",
+   "source": "none in year 1"
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 1,
+   "o": 2,
+   "unit": "sellers",
+   "grade": "E",
+   "source": "hire only if founder close rate and churn proven"
+  },
+  "reps_y4": {
+   "p": 1,
+   "b": 1,
+   "o": 3,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y5": {
+   "p": 1,
+   "b": 2,
+   "o": 4,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y6": {
+   "p": 1,
+   "b": 2,
+   "o": 5,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y7": {
+   "p": 1,
+   "b": 3,
+   "o": 6,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 1,
+   "b": 3,
+   "o": 7,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y9": {
+   "p": 1,
+   "b": 3,
+   "o": 8,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 1,
+   "b": 3,
+   "o": 8,
+   "unit": "sellers",
+   "grade": "E",
+   "source": ""
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 550,
+   "b": 750,
+   "o": 1000,
+   "unit": "USD/client/month (management fee only; ad spend paid by client to Google)",
+   "grade": "C/E",
+   "source": "Market: WebFX $750 floor, $975 or 15% (F05-S013); Hook from $2,000 (F05-S012); SearchKings flat fee undisclosed (F05-S014). New entrant must price below Hook; blended LSA-only ($400) and LSA+Search ($900) tiers"
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 100,
+   "o": 400,
+   "unit": "USD setup",
+   "grade": "E",
+   "source": "SearchKings and many competitors charge no setup (F05-S014); WebFX first-month fees up to $5,800 (F05-S013)"
+  },
+  "monthly_churn": {
+   "p": 0.08,
+   "b": 0.055,
+   "o": 0.035,
+   "unit": "fraction of clients lost per month",
+   "grade": "B/E",
+   "source": "LocaliQ 'budget retention ~95%' (\u22485%/mo, F05-S017) and its customer count fell 7% in 2025; agency survey lifetimes skew 2-5 yrs for survivors (F05-S019); new, unproven agency churns faster"
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.03,
+   "o": 0.05,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "AI-driven fee pressure: 30% of agencies say clients expect lower fees (F05-S019)"
+  },
+  "variable_cost_pct": {
+   "p": 0.14,
+   "b": 0.1,
+   "o": 0.07,
+   "unit": "fraction of revenue",
+   "grade": "C/E",
+   "source": "Call tracking $40-100/client (F05-S033), reporting tool, payment fees ~3%"
+  },
+  "cac_per_new_cust": {
+   "p": 450,
+   "b": 250,
+   "o": 120,
+   "unit": "USD cash per new client (excl. founder time)",
+   "grade": "E",
+   "source": "Mileage to Bloomington/Peoria/Danville, lists, leave-behinds, occasional association/trade event fees"
+  },
+  "rep_cost_month": {
+   "p": 5500,
+   "b": 4800,
+   "o": 4200,
+   "unit": "USD/month loaded",
+   "grade": "E",
+   "source": "~$45-55k base + payroll taxes, central IL; BLS fetch failed (403/API limit) so unverified"
+  },
+  "rep_commission_pct": {
+   "p": 0.15,
+   "b": 0.1,
+   "o": 0.08,
+   "unit": "fraction of revenue from rep-sourced clients (first year)",
+   "grade": "E",
+   "source": "common agency practice; unverified"
+  },
+  "founder_delivery_capacity": {
+   "p": 6,
+   "b": 9,
+   "o": 12,
+   "unit": "clients the founder can service alongside selling",
+   "grade": "E",
+   "source": "Setup 8-12 h, ongoing 4-6 h/client/month; ~25 h/month available for delivery in term"
+  },
+  "customers_per_delivery_staff": {
+   "p": 15,
+   "b": 20,
+   "o": 28,
+   "unit": "clients per account manager",
+   "grade": "E",
+   "source": "LSA+Search SMB accounts at 6-8 h/month each incl. client calls; no verified benchmark"
+  },
+  "delivery_staff_cost_month": {
+   "p": 5500,
+   "b": 5000,
+   "o": 4500,
+   "unit": "USD/month loaded per AM",
+   "grade": "E",
+   "source": "$45-55k salary + taxes/benefits; Champaign labor market incl. UIUC graduates"
+  },
+  "fixed_opex_month_y1": {
+   "p": 300,
+   "b": 180,
+   "o": 120,
+   "unit": "USD/month",
+   "grade": "C/E",
+   "source": "Google Workspace, VoIP line, domain/site, reporting tool, insurance once clients exist"
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.3,
+   "b": 0.2,
+   "o": 0.15,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "adds office/software as team grows"
+  },
+  "admin_overhead_pct": {
+   "p": 0.05,
+   "b": 0.03,
+   "o": 0.02,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "bookkeeping, legal templates, insurance"
+  },
+  "founder_market_wage_year": {
+   "p": 60000,
+   "b": 50000,
+   "o": 40000,
+   "unit": "USD/year",
+   "grade": "E",
+   "source": "Opportunity cost of full-time equivalent sales/marketing work for a UIUC grad; during school the true cost is study time (not modelled)"
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 1000,
+   "o": 2500,
+   "unit": "USD/month",
+   "grade": "E",
+   "source": "reinvest early"
+  },
+  "owner_draw_start_month": {
+   "p": 24,
+   "b": 13,
+   "o": 10,
+   "unit": "month index",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.3,
+   "b": 0.25,
+   "o": 0.22,
+   "unit": "fraction of taxable profit",
+   "grade": "E",
+   "source": "federal+IL+SE tax blended, pass-through"
+  },
+  "ar_days": {
+   "p": 20,
+   "b": 7,
+   "o": 3,
+   "unit": "days",
+   "grade": "E",
+   "source": "bill monthly in advance by card/ACH autopay"
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "service business"
+  },
+  "ap_days": {
+   "p": 15,
+   "b": 15,
+   "o": 20,
+   "unit": "days",
+   "grade": "E",
+   "source": ""
+  },
+  "startup_capex": {
+   "p": 800,
+   "b": 300,
+   "o": 100,
+   "unit": "USD",
+   "grade": "E",
+   "source": "laptop already owned; no equipment"
+  },
+  "capex_pct_revenue": {
+   "p": 0.01,
+   "b": 0.005,
+   "o": 0.003,
+   "unit": "fraction",
+   "grade": "E",
+   "source": ""
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "USD",
+   "grade": "A",
+   "source": "brief"
+  },
+  "ev_multiple": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 3.5,
+   "unit": "x SDE (owner-run) / x EBITDA once managed",
+   "grade": "C",
+   "source": "FE International: <$500k EBITDA 2.5-4x, usually 2.5-3.5x SDE; SDE 2-4x (F05-S020); micro books lower"
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "bootstrapped"
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "6 months of a 10-15 h/week student appointment-setter/coordinator plus mileage and call-tracking for pilots",
+   "mechanism": "Moves founder hours from list-building/admin into audits and closes",
+   "incremental_annual_ebitda": 15000,
+   "classification": "accelerates",
+   "precondition": ">=8 paying clients, audit-to-close >=15%, churn <=6%/month for 3 months"
+  },
+  {
+   "amount": 50000,
+   "buys": "First full-time account manager hired 6-9 months ahead of the revenue that covers them",
+   "mechanism": "Lifts founder delivery cap (~9 clients) so founder can sell; AM carries ~20 clients",
+   "incremental_annual_ebitda": 45000,
+   "classification": "accelerates",
+   "precondition": ">=12 clients, documented delivery SOP, 2+ quarters of booked-job reporting showing client ROI"
+  },
+  {
+   "amount": 100000,
+   "buys": "AM + commissioned seller opening a second metro cluster (Springfield/Decatur or Peoria/Bloomington)",
+   "mechanism": "Adds a second seller; tests whether sales can work without founder",
+   "incremental_annual_ebitda": 80000,
+   "classification": "accelerates",
+   "precondition": "Founder-sold book >=25 clients; a written sales playbook with measured funnel; rep test sells >=2/month by month 4"
+  },
+  {
+   "amount": 500000,
+   "buys": "Acquisition of 1-2 small local agency books (~$100-200k SDE) at 2.5-3.5x SDE with seller note/earn-out",
+   "mechanism": "Buys clients rather than earning them; cross-sells LSA/booked-job reporting",
+   "incremental_annual_ebitda": 150000,
+   "classification": "accelerates",
+   "precondition": "Own book >=60 clients with <5% monthly churn and a second-layer manager; diligence on acquired-client retention"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Several small-agency acquisitions plus integration staff",
+   "mechanism": "Roll-up of home-services marketing books in the Midwest",
+   "incremental_annual_ebitda": 250000,
+   "classification": "subsidises",
+   "precondition": "Proven integration of one acquisition with >=80% client retention after 12 months; otherwise capital mostly buys churn-prone revenue"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Not useful yet",
+   "mechanism": "Platform-dependent agencies sell at 2.5-8x; a $5M roll-up needs a management team and competes with PE-backed home-services agencies",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": ">$1M EBITDA with management team and diversified channel (not only Google)"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~2 clients at $750 founder-delivered (contribution ~$650 each after tools)",
+  "5000": "~8-9 clients founder-delivered; at the founder's in-term delivery capacity limit",
+  "10000": "~18-20 clients with 1 AM; founder selling ~2 clients/month net of churn",
+  "25000": "~50 clients, 3 AMs, 1 rep, multiple central-IL metros; churn must be <=5%/month",
+  "50000": "~100 clients across 6-10 Midwest metros; 5 AMs, 2-3 reps, a manager; founder full-time",
+  "100000": "~200 clients; equivalent to a mid-size national home-services agency; requires remote sales team and/or acquisitions",
+  "83333": "$1M/yr owner earnings needs ~170-200 clients at ~$500/month contribution after delivery staff; not reachable organically while a student",
+  "250000": "$3M EBITDA needs ~600 clients or acquisitions; realistically only via a roll-up with management; very unlikely from this starting point"
+ }
+}

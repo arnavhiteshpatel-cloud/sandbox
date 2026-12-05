@@ -46,7 +46,7 @@
   "max_new_cust_per_month": {
    "p": 6,
    "b": 10,
-   "o": 15,
+   "o": 12,
    "unit": "per month",
    "grade": "D",
    "source": "Champaign County 2023: 1,910 establishments with 5-49 employees; ~600-900 office/clinic types (CBP F09-S001). 10/month = ~1.3% of target universe per month."
@@ -150,7 +150,7 @@
   "recurring_rev_per_cust_month": {
    "p": 500,
    "b": 700,
-   "o": 950,
+   "o": 850,
    "unit": "$/account/month",
    "grade": "D",
    "source": "Local federal awards: USDA Champaign County office $650/mo (2015-16, F09-S018); Army recruiting station Urbana $988/mo (2025-26, 14 bids, F09-S016) and ~$1,209/mo (2021-25, F09-S017); Thumbtack Champaign office clean avg $200/visit, <=1,000 sq ft $120/visit (F09-S014). Mix of 1x/week offices ($250-400) and 3-5x/week clinics ($900-1,800) (E)."
@@ -166,7 +166,7 @@
   "monthly_churn": {
    "p": 0.04,
    "b": 0.025,
-   "o": 0.015,
+   "o": 0.018,
    "unit": "fraction/month",
    "grade": "E",
    "source": "No verified small-janitorial churn statistic found. ABM: contracts cancellable on 30-90 days notice but 'high rate of client retention' (F09-S021). 2.5%/mo = ~26%/yr loss, assumption for small accounts on 30-day terms."
@@ -182,7 +182,7 @@
   "variable_cost_pct": {
    "p": 0.72,
    "b": 0.6,
-   "o": 0.55,
+   "o": 0.58,
    "unit": "fraction of revenue",
    "grade": "E",
    "source": "Base: cleaner $16.50/h + ~17% burden (FICA 7.65%, IL SUI 3.45% on $14,250 F09-S005, FUTA, PLAWA 1h/40h = 2.5% F09-S007, WC est. 3-5%) = ~$19.3/h loaded vs $38-42 billed per labour-hour, + paid travel time 10% + supplies 4%. Pessimistic = mostly subcontracted at 70-75% of price. ABM large-account gross margin 12.3% (F09-S021) is the floor for commoditised bids."
@@ -222,7 +222,7 @@
   "customers_per_delivery_staff": {
    "p": 35,
    "b": 50,
-   "o": 60,
+   "o": 45,
    "unit": "accounts per supervisor",
    "grade": "E",
    "source": "One salaried operations/field manager per ~$350-500k of revenue (35-60 small sites); hourly lead cleaners are inside variable_cost_pct. Calibrated so mature SDE margin lands at 15-25%, consistent with small cleaning-firm listings (cash flow/revenue 23-43%, BusinessBroker.net F09-S032, grade D) and above ABM's 12.3% gross margin (F09-S021)."

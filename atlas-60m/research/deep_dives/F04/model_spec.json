@@ -1,0 +1,419 @@
+{
+ "id": "F04",
+ "name": "Specialist outbound appointment setting (pay-per-held-meeting hybrid) for lab / scientific-instrument and lab-software vendors",
+ "summary": "Founder-run outbound (cold email from separate authenticated domains, manual phone, LinkedIn) that books qualified first meetings between small/mid lab-instrument, lab-software and lab-service vendors and industrial/biopharma lab buyers. Sold as a paid pilot (setup fee + per held meeting), then a hybrid retainer (~$1,500/mo + $250-300 per held meeting). Delivered by the founder, then by part-time UIUC student SDRs under his scripts and QA. Base case: ~$60-80k/yr owner earnings by years 2-4, mostly a wage; scaling with hired SDRs and closers adds revenue but little profit.",
+ "model_notes": [
+  "A 'customer' is one retained vendor client account; recurring revenue = blended retainer + held-meeting fees per month.",
+  "Founder delivers up to founder_delivery_capacity clients himself; beyond that each delivery-staff FTE (SDR; blended part-time students) serves customers_per_delivery_staff clients.",
+  "Hired 'sellers' are account executives who sign new vendor clients; they do not book meetings.",
+  "Pessimistic never hires and stalls at ~2 clients (a side income that decays as fixed costs rise); base adds a closer only from year 5; optimistic assumes the founder goes full-time after year 1 and hires closers from year 2 (top-decile outcome; its 30-40% SDE margins exceed agency benchmarks of ~13% average, ~30% for narrowed specialists).",
+  "Founder market wage in 'EBITDA after market wage' is the Champaign-Urbana median for sales representatives of services ($61,840, BLS OEWS 2025), pro-rated by selling FTE only; his delivery hours are NOT charged, so SDE overstates economic profit in years 1-4.",
+  "Base-case simulate(): SDE yr1 ~$34k, yr2 ~$59k, yr3 ~$78k, yr4 ~$78k, then ~$20-120k as AEs and SDRs are added; owner earnings first exceed $5k/month around month 9 but do not sustain $10k/month until ~month 116."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 3,
+   "b": 2,
+   "o": 1,
+   "unit": "months",
+   "grade": "E",
+   "source": "Pilot sale needs ~4-6 weeks: 2-3 weeks domain warm-up (Google/Yahoo sender rules F04-S004/S005) plus 2-4 week sales cycle (T14-001 '1-3 weeks'; T13-004 '3-8 weeks')."
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.3,
+   "o": 0.35,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "15 h/week in term, about half on selling vs delivery; summers higher."
+  },
+  "founder_eff_y2p": {
+   "p": 0.3,
+   "b": 0.5,
+   "o": 0.8,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Base assumes still a student through year 4 (premed) with summers full-time; optimistic = leaves premed track / full-time after graduation."
+  },
+  "new_cust_per_seller_month": {
+   "p": 0.8,
+   "b": 1.5,
+   "o": 2.0,
+   "unit": "new client accounts per FTE-month",
+   "grade": "E",
+   "source": "Funnel: ~400 targeted vendor contacts/week -> ~2-4% positive reply -> 8-10 discovery calls -> 15-20% close (E; agencies report cold outreach is a weak channel: 18% report negative ROI, F04-S041)."
+  },
+  "max_new_cust_per_month": {
+   "p": 2,
+   "b": 5,
+   "o": 6,
+   "unit": "per month",
+   "grade": "E",
+   "source": "Demand ceiling for a lab-market specialist; US has 652 analytical-instrument establishments (NAICS 334516) + 2,392 other professional-equipment wholesalers (423490) + life-science R&D/testing service vendors (F04-S001)."
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 4,
+   "o": 3,
+   "unit": "months",
+   "grade": "C",
+   "source": "SDR/AE ramp 3-6 months (SalesRoads citing Martal, F04-S016)."
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.7,
+   "o": 0.9,
+   "unit": "fraction of founder",
+   "grade": "E",
+   "source": "Hired AE without the founder's science fluency."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "No hired sellers while validating."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hired closer until year 5 (founder-led sales while a student); see capital ladder."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 1,
+   "o": 3,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 2,
+   "o": 4,
+   "unit": "headcount",
+   "grade": "E",
+   "source": ""
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 1800,
+   "b": 2800,
+   "o": 3500,
+   "unit": "$/client/month",
+   "grade": "C/E",
+   "source": "Hybrid $1,500 retainer + ~5 held meetings x $250-300 after pilot. Benchmarks: CIENCE 1 offshore SDR all-in $4,249/mo, 1 US SDR $5,999/mo (F04-S010); SalesRoads 1 dedicated SDR $11,950 per 4 weeks (F04-S013); Leadium budget floor $2,500/mo (F04-S012); Sopro from ~GBP3k/mo (F04-S015)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 0,
+   "b": 500,
+   "o": 1500,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Setup/list-build fee; pessimistic gives it away to win pilots."
+  },
+  "monthly_churn": {
+   "p": 0.12,
+   "b": 0.08,
+   "o": 0.06,
+   "unit": "fraction/month",
+   "grade": "E/C",
+   "source": "Month-to-month contracts are the norm (CIENCE, Leadium, SalesRoads: F04-S010/S012/S013); Martal sells 3-4 month pilots then monthly (F04-S014). 8%/mo = ~12-month average client life (E). Agency survey: 14% of marketing agencies report client lifetimes <1 yr; top churn reasons budget cuts 42% / lack of perceived value 32% (F04-S040, B); appointment setting for long-cycle lab buyers assumed worse than average agency work (E)."
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.03,
+   "o": 0.06,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "AI-SDR tools and offshore SDR shops cap price increases."
+  },
+  "variable_cost_pct": {
+   "p": 0.18,
+   "b": 0.12,
+   "o": 0.1,
+   "unit": "fraction of revenue",
+   "grade": "C/E",
+   "source": "Per-client data + sending stack ~$250-400/mo: Apollo $49-99/user (F04-S017), Instantly $47-94 (F04-S018), Smartlead $39-94 (F04-S019), Clay $54-205 entry (F04-S020), 2-3 extra domains + inboxes; plus ~3% card fees."
+  },
+  "cac_per_new_cust": {
+   "p": 1200,
+   "b": 600,
+   "o": 300,
+   "unit": "$/new client",
+   "grade": "E",
+   "source": "Data credits, a conference/visit trip share, free pilot meetings given away."
+  },
+  "rep_cost_month": {
+   "p": 7500,
+   "b": 6500,
+   "o": 5500,
+   "unit": "$/month",
+   "grade": "A/E",
+   "source": "AE base+load; Champaign-Urbana sales reps of services median $61,840/yr (BLS OEWS 2025 via O*NET, F04-S022) x ~1.25 load."
+  },
+  "rep_commission_pct": {
+   "p": 0.08,
+   "b": 0.07,
+   "o": 0.06,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Commission on revenue attributed to hired sellers."
+  },
+  "founder_delivery_capacity": {
+   "p": 2,
+   "b": 3,
+   "o": 4,
+   "unit": "active clients",
+   "grade": "E",
+   "source": "Each client ~5-6 h/week of research, sequencing, calls, QA while in term."
+  },
+  "customers_per_delivery_staff": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 2.5,
+   "unit": "active clients per SDR FTE",
+   "grade": "C/E",
+   "source": "Martal's per-campaign monthly funnel = 3-5k prospects, 9-12k emails, 250-450 calls -> 5-15 flipped leads (F04-S014): roughly one SDR-equivalent per 1-3 clients."
+  },
+  "delivery_staff_cost_month": {
+   "p": 5500,
+   "b": 4500,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "A/E",
+   "source": "Full-time US SDR loaded: IL telemarketer median $15.00/h (= IL minimum wage, F04-S023/S024); Champaign sales reps of services median $61,840 (F04-S022). Base $4,500 = blended part-time UIUC student SDRs (~$17-20/h, 20 h/wk, ~$1,700/mo each incl. employer taxes, E) and one full-time lead SDR. Pessimistic = full-time US SDR at ~$44k base x 1.25 + tools seat (E)."
+  },
+  "fixed_opex_month_y1": {
+   "p": 450,
+   "b": 300,
+   "o": 200,
+   "unit": "$/month",
+   "grade": "C/E",
+   "source": "Google Workspace inboxes, domains, CRM, phone ($15-33/user Quo, F04-S021), bookkeeping, GL/E&O insurance from year 2."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.3,
+   "b": 0.5,
+   "o": 0.7,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Adds SDR manager/QA lead and accounting as team grows."
+  },
+  "admin_overhead_pct": {
+   "p": 0.12,
+   "b": 0.1,
+   "o": 0.08,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Management/QA of SDRs: SDR managers spend 12-15% on coaching; 1 ops per 5-7 SDRs (F04-S016)."
+  },
+  "founder_market_wage_year": {
+   "p": 61840,
+   "b": 61840,
+   "o": 61840,
+   "unit": "$/yr",
+   "grade": "A",
+   "source": "Champaign-Urbana median for Sales Representatives of Services, BLS OEWS 2025 via O*NET (F04-S022)."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 1000,
+   "o": 2000,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student living costs mostly covered elsewhere (assumption)."
+  },
+  "owner_draw_start_month": {
+   "p": 24,
+   "b": 12,
+   "o": 9,
+   "unit": "month",
+   "grade": "E",
+   "source": ""
+  },
+  "tax_rate": {
+   "p": 0.3,
+   "b": 0.25,
+   "o": 0.22,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Pass-through; SE tax 15.3% + low federal/IL 4.95% brackets."
+  },
+  "ar_days": {
+   "p": 45,
+   "b": 30,
+   "o": 10,
+   "unit": "days",
+   "grade": "E",
+   "source": "Bill retainers in advance and meetings weekly by card; pessimistic = net-30 invoices paid late."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "A",
+   "source": "Service business."
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 15,
+   "o": 30,
+   "unit": "days",
+   "grade": "E",
+   "source": "Tool subscriptions are prepaid; small float."
+  },
+  "startup_capex": {
+   "p": 500,
+   "b": 300,
+   "o": 150,
+   "unit": "$",
+   "grade": "E",
+   "source": "Domains, workspace inboxes, 1 month of data before first client."
+  },
+  "capex_pct_revenue": {
+   "p": 0.01,
+   "b": 0.005,
+   "o": 0.003,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Laptops/headsets for SDRs."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 1.5,
+   "b": 2.5,
+   "o": 3.5,
+   "unit": "x SDE/EBITDA",
+   "grade": "C",
+   "source": "FE International Oct 2026: agencies <$500k EBITDA 2.5-4x (usually 2.5-3.5x SDE); founder-run sales -> SDE pricing, longer earn-outs; only 21% of earn-out dollars paid (F04-S026). Month-to-month lead-gen contracts justify the low end (E)."
+  },
+  "founder_ownership": {
+   "p": 1.0,
+   "b": 1.0,
+   "o": 1.0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "No outside equity assumed."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "2-3 months of two part-time UIUC student SDRs (~20 h/wk each at ~$17-20/h) plus data/sending seats for 3-4 extra clients",
+   "mechanism": "Lifts delivery capacity above the founder's ~3 clients so already-signed demand is not turned away",
+   "incremental_annual_ebitda": 12000,
+   "classification": "accelerates",
+   "precondition": "3+ clients retained 3+ months, show rate >=75%, client-reported meeting-to-opportunity rate >=20%, and signed pilots/waitlist exceeding founder capacity"
+  },
+  {
+   "amount": 50000,
+   "buys": "A full-time lead SDR/QA lead (~$4.5-5.5k/mo loaded) plus 3-4 part-time SDRs and 2 months working capital",
+   "mechanism": "Capacity for ~8-10 more client accounts with QA so quality holds as volume grows",
+   "incremental_annual_ebitda": 30000,
+   "classification": "accelerates",
+   "precondition": "8+ retained clients, monthly churn <=6% over two quarters, founder-sourced new clients >=1.5/month; otherwise it subsidises idle SDRs"
+  },
+  {
+   "amount": 100000,
+   "buys": "A hired account executive (~$6.5k/mo loaded + commission, 4-month ramp) plus SDR capacity for the clients they sign",
+   "mechanism": "Removes the founder as the only closer",
+   "incremental_annual_ebitda": 15000,
+   "classification": "subsidises",
+   "precondition": "Becomes 'accelerates' only if retained client life >=15 months and blended price >=$3,500/month; at base ($2,800, 8% churn) the model shows an AE hire lowers SDE in the hiring year"
+  },
+  {
+   "amount": 500000,
+   "buys": "Either a 15-20 SDR floor ahead of demand, or acquiring a small lead-gen/appointment-setting agency at ~2.5-3.5x SDE",
+   "mechanism": "Headcount or a bought client book",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "No evidence that capacity rather than demand is the constraint; agency books are month-to-month and founder-dependent (FE International: only 21% of potential earn-out dollars paid)"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Nothing productive at this stage",
+   "mechanism": "n/a",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Would require a proven acquisition engine (>=6 new clients/month at <$1,000 CAC) and churn <5%/month"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Nothing productive in this business; relevant only if pivoting to owning a product/distribution business in the lab market",
+   "mechanism": "n/a",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "A different business (e.g., acquiring a small lab-instrument distributor or maker) with its own diligence"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "One retained client on hybrid ($1,500 + meetings), founder-delivered; tools ~$300/mo. Base case ~month 4.",
+  "5000": "About 3 retained clients at ~$2,800/mo delivered by the founder (his ~15 h/week ceiling). Base ~month 9; this is the realistic student-phase plateau.",
+  "10000": "~7-9 retained clients with 2-3 part-time student SDRs and founder QA; needs founder near full-time or a strong lead SDR. Base reaches it only fleetingly (sustained ~month 116); optimistic ~month 7.",
+  "25000": "~20-30 clients, 8-12 SDR FTE, a manager, one AE; churn <=6%/month and price >=$3,500 required. Not reached in base; optimistic ~month 20.",
+  "50000": "~45-60 clients, ~20 SDRs, management layer. Optimistic only (~month 30).",
+  "83333": "$1M/yr owner earnings needs ~75+ clients at ~$3.5k and 30+ SDRs at ~30% SDE margin: a top-decile specialist agency. Optimistic only (~month 37).",
+  "100000": "~90+ clients; optimistic only (~month 46). No evidence found of small vertical appointment setters at this level.",
+  "250000": "$3M EBITDA would need ~250 clients / ~100 SDRs; not reached in any scenario. Plausible only via acquisitions or a pivot into a product/distribution business."
+ }
+}
