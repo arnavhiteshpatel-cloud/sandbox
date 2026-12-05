@@ -393,10 +393,14 @@ def apply_lexicon(text: str) -> str:
         w = re.sub(r"c(?!h)", "ch", w)          # IAST c = "ch" (only in words with diacritics)
         w = re.sub(r"C(?!h)", "Ch", w)
         w = _ascii_fold(w)
+        tail = ""
+        cm = _COMPOUND_RE.fullmatch(w)
+        if cm and w.lower() not in KOKORO_IPA:
+            w, tail = cm.group(1), " " + cm.group(2)
         # English spelling rules read Sanskrit aspirates wrongly ("ph" as f, "th" as in "thin", "dh"/"bh" split
         # across syllables); an English voice has no aspiration, so the plain consonant is the closest sound.
         # Only words that carried IAST diacritics (certainly Sanskrit) are respelled this way.
-        return re.sub(r"([PpTtDdBbKkGg])h", r"\1", w)
+        return re.sub(r"([PpTtDdBbKkGg])h", r"\1", w) + tail
     t = _IAST_WORD_RE.sub(generic, t)
 
     def compound(m: re.Match) -> str:

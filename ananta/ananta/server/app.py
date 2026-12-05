@@ -1328,9 +1328,16 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         text = (body.get("text") or "").strip()
         if not text:
             raise HTTPException(400, "empty")
+        style = body.get("style") if body.get("style") in ("speech", "verse") else None
+        pause = body.get("pause_ms")
         try:
+            pause = None if pause is None else max(0, min(3000, int(pause)))
+        except (TypeError, ValueError):
+            pause = None
+        try:
+            kw = {"style": style, "pause_ms": pause} if (style or pause is not None) else {}
             audio, mime = st.voice_tts().synthesize(text[:4000], voice=body.get("voice") or st.settings.tts_voice or None,
-                                                    speed=float(body.get("speed") or st.settings.tts_speed or 1.0))
+                                                    speed=float(body.get("speed") or st.settings.tts_speed or 1.0), **kw)
         except Exception as ex:
             traceback.print_exc()
             raise HTTPException(500, f"speech synthesis failed: {ex}")
@@ -1338,9 +1345,13 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
 
     @app.post("/api/tts/split")
     def tts_split(body: dict = Body(...)):
+        # {text, partial?: bool, spoken?: [chunk texts already spoken from the draft]}
+        #   -> {chunks: [str], plan: [{text, kind, pause_ms, early_ok}], resume_at: int}
         try:
-            from ..voice.tts import split_for_speech
-            return {"chunks": split_for_speech(body.get("text", ""))}
+            from ..voice.tts import plan_speech, resume_index
+            plan = plan_speech(str(body.get("text") or "")[:20000], partial=bool(body.get("partial")))
+            spoken = [str(x) for x in (body.get("spoken") or []) if isinstance(x, str)][:200]
+            return {"chunks": [c["text"] for c in plan], "plan": plan, "resume_at": resume_index(spoken, plan)}
         except Exception:
             import re
             t = re.sub(r"\[(?:N|C)?\d+\]", "", body.get("text", ""))

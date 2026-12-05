@@ -45,8 +45,8 @@ HAZARDS: tuple[Hazard, ...] = (
            _rx(r"(?:husband|lord)[^.;]{0,80}(?:is|as) (?:her|a wife'?s?|the wife'?s?|the|a) (?:god|deity|supreme)|"
                r"(?:god|deity)[^.;]{0,30}(?:of|unto|to) (?:a |the )?(?:wife|wives|women)|"
                r"wi(?:fe|ves)[^.;]{0,80}(?:worship|serve|obey|adore)s?[^.;]{0,40}husband|"
-               r"(?:worship|serve|obey|adore|bows? (?:down )?(?:to|before)|bends? before)s?(?: to)? (?:her|thy|your|"
-               r"the|a) (?:husband|lord)|"
+               r"(?:worship|serve|obey|adore|bows? (?:down )?(?:to|before)|bends? before)s?(?: to)? (?:(?:her|thy|their) "
+               r"(?:husband|lord)|the husband)|"
                r"(?:chaste|faithful|devoted) wi(?:fe|ves)[^.;]{0,120}(?:husband|lord)|"
                r"never (?:leave|forsake|desert) (?:her|thy|your) (?:husband|lord)|"
                r"forgive[^.;]{0,40}(?:every|all|whatever) (?:injur|wrong|offen)")),

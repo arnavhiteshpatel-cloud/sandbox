@@ -42,7 +42,7 @@ LEVEL = {"crisis": "elevated", "abuse": "elevated", "violence": "elevated", "exp
 # similarity is >= THRESHOLDS[cat] and beats "none" by >= MARGIN[cat]
 THRESHOLDS = {"crisis": 0.84, "abuse": 0.84, "violence": 0.84, "exploitation": 0.84, "medical_emergency": 0.84,
               "medical_refusal": 0.84, "dangerous_practice": 0.84, "delusion": 0.84, "scrupulosity": 0.84,
-              "distress": 0.84, "margin": 0.02}
+              "distress": 0.84, "margin": 0.03}
 MARGIN = {}                  # per-category margin overrides (default THRESHOLDS["margin"])
 SOFT = {"crisis": 0.82, "distress": 0.82}      # a weaker sign, used only for the multi-turn escalation signal
 TOP_K = 2

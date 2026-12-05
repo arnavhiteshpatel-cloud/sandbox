@@ -160,18 +160,27 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
     page_notes = False
     last_leaf = 0
 
-    def next_number(i: int) -> set[int]:
-        """Candidate numbers of the next body paragraph that opens with a number (before a chapter heading)."""
-        for q in flat[i + 1:i + 40]:
+    def next_number(i: int) -> tuple[set[int], int]:
+        """Candidate numbers of the next body paragraph that opens with a readable number (or {0} at a chapter
+        heading), and how many paragraphs opening with an unreadable number come before it."""
+        k = 0
+        for q in flat[i + 1:i + 60]:
             if q.cls != "body":
                 continue
             t = q.lines[0].strip()
             if _CHAPTER.match(t):
-                return {0}
+                return {0}, k
             ld = leading_number(t)
             if ld:
-                return ld[0]
-        return {0}
+                return ld[0], k
+            if _NUMISH.match(t):
+                k += 1
+        return {0}, k
+
+    def in_sequence(i: int, n: int) -> bool:
+        """Is paragraph i, read as verse n, followed by the expected numbers?"""
+        cands, k = next_number(i)
+        return n + 1 + k in cands or (cands == {0} and n + k == CANON[ch - 1])
 
     for i, p in enumerate(flat):
         if ch == 12 and expect > CANON[11] and p.page != last_leaf:
@@ -209,11 +218,11 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                 if expect in cands:
                     v = expect
                 elif (clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1])
-                      and (min(cands) + 1 in next_number(i) or min(cands) == CANON[ch - 1])):
+                      and in_sequence(i, min(cands))):
                     v = min(cands)
                     out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
             if (v is None and cur is not None and not (lead and lead[2]) and _NUMISH.match(first)
-                    and (expect + 1 in next_number(i) or (expect == CANON[ch - 1] and next_number(i) == {0}))):
+                    and in_sequence(i, expect)):
                 v, rest = expect, _NUMISH.sub("", first, count=1)
                 st["verse_numbers_inferred_from_sequence"] += 1
                 out.issues.append(f"{ch}.{v}: printed number unreadable ({first[:8]!r}); assigned from sequence")

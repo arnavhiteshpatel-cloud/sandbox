@@ -387,8 +387,9 @@ def profile_settings(p: dict) -> dict:
             "hw_profile": p["profile"]}
 
 
-def preflight(hw: dict, cfg: dict | None = None) -> dict:
-    """Installer checks before anything large is downloaded. problems → stop; notes → print."""
+def preflight(hw: dict, cfg: dict | None = None, installed: list[str] | None = None, fresh: bool = True) -> dict:
+    """Installer checks before anything large is downloaded. problems → stop; notes → print. `installed`: models
+    Ollama already has (no download needed); `fresh`: the library and speech models are not installed yet."""
     cfg = cfg if cfg is not None else tiers_config()
     problems, notes = [], []
     if hw.get("system") == "Darwin":
@@ -401,19 +402,22 @@ def preflight(hw: dict, cfg: dict | None = None) -> dict:
     ram = float(hw.get("ram_gb") or 0)
     if ram and ram < 7.5:
         problems.append(f"This computer has {ram:.0f} GB of memory; Ananta needs at least 8 GB.")
-    p = plan(hw, cfg=cfg)
+    p = plan(hw, cfg=cfg, installed=installed)
     mm = cfg.get("memory_model") or {}
-    extra = 6.0          # program, Python environment, library, search index, speech models (estimate)
+    extra = 6.0 if fresh else 1.0   # program, Python environment, library, search index, speech models (estimate)
     free = hw.get("free_disk_gb")
     if p["model"] is None:
         why = "; ".join(r["reason"] for r in p["rejected"]) or "no tier for this memory size"
         problems.append(f"No language model fits this Mac: {why}.")
     elif free is not None:
-        need = float(model_info(p["model"], cfg).get("download_gb") or 0) + float(mm.get("disk_margin_gb", 5)) + extra
+        dl = 0.0 if p["model"] in (installed or []) else float(model_info(p["model"], cfg).get("download_gb") or 0)
+        need = dl + float(mm.get("disk_margin_gb", 5)) + extra
         if free < need:
             problems.append(f"Not enough free disk space: about {need:.0f} GB is needed ({p['model']} plus the "
                             f"library and speech models), {free:.0f} GB is free. Free up space and run the installer "
                             "again.")
+    if p["model"]:
+        notes += [f"{r['tag']} is not used: {r['reason']}." for r in p["rejected"]]
     return {"ok": not problems, "problems": problems, "notes": notes + p["warnings"], "plan": p}
 
 

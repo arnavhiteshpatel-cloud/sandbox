@@ -1,7 +1,7 @@
 """`ananta` command line. Normally you never need it: the macOS installer runs `ananta setup` and the
 background service runs `ananta serve`. It is here for maintenance and troubleshooting.
 
-    ananta setup [--model TAG] [--no-model] [--no-embed]   one-shot install/upgrade of data + model
+    ananta setup [--model TAG] [--profile P] [--no-model]  one-shot install/upgrade of data + model
     ananta serve [--port 8765] [--lan] [--lan-port 8766]   run the app (LAN = HTTPS for iPhone, pairing required)
     ananta doctor                                          check everything and explain what is missing
     ananta build                                           rebuild library.db from the corpus
@@ -14,6 +14,9 @@ background service runs `ananta serve`. It is here for maintenance and troublesh
     ananta service install|uninstall|status                macOS login item (launchd) for the server
     ananta verify-models                                   check downloaded models against config/model_pins.json
     ananta verify-install [--record]                       check the program files against the installer's record
+    ananta hardware [--json]                               chip, memory, GPU, disk, Ollama, and the model plan
+    ananta profile [quality|balanced|fast|auto]            model + context size + depth for this Mac
+    ananta validate-hardware [--quick]                     measure this Mac; writes a report (sends nothing)
 """
 from __future__ import annotations
 
@@ -679,6 +682,112 @@ def _doctor_supply_chain(line) -> None:
              f"{len(bad)} changed or missing since installation (e.g. {', '.join(bad[:3])}); re-run the installer")
 
 
+def cmd_hardware(a) -> None:
+    """Show this Mac's hardware and the model plan for it. Installer checks: --preflight (exit 2 = cannot install
+    here), --check-ollama (exit 3 = Ollama too old, 4 = not running)."""
+    from . import hardware as H
+    cfg = H.tiers_config()
+    hw = H.detect()
+    if a.check_ollama:
+        need = H.min_ollama_version(cfg)
+        if not hw.get("ollama_version"):
+            _say("Ollama is not running.")
+            sys.exit(4)
+        if not H.version_at_least(hw["ollama_version"], need):
+            _say(f"The installed Ollama is version {hw['ollama_version']}; Ananta needs {need} or newer (for Gemma 4).\n"
+                 "Update it: click the Ollama icon in the menu bar › Check for Updates (or download it from "
+                 "ollama.com), or quit Ollama, delete it from Applications and run this installer again (it then "
+                 "installs a checked copy).")
+            sys.exit(3)
+        _say(f"Ollama {hw['ollama_version']} (needs {need} or newer): ok.")
+        return
+    if a.preflight:
+        pf = H.preflight(hw, cfg, installed=ollama_models() if hw.get("ollama_version") else [],
+                         fresh=not library_db_path().exists())
+        _say(f"This Mac: {hw.get('chip') or '?'} · {hw.get('ram_gb') or 0:.0f} GB memory · "
+             f"{hw.get('gpu_cores') or '?'} GPU cores · macOS {hw.get('os_version') or '?'} · "
+             f"{hw.get('free_disk_gb') or 0:.0f} GB free disk")
+        p = pf["plan"]
+        if p["model"]:
+            _say(f"Language model for this Mac: {p['model']} ({p['profile']} profile, {p['num_ctx']}-token context, "
+                 f"about {H.model_info(p['model'], cfg).get('download_gb')} GB download).")
+        for n in pf["notes"]:
+            _say(f"Note: {n}")
+        for pr in pf["problems"]:
+            _say(f"Problem: {pr}")
+        sys.exit(0 if pf["ok"] else 2)
+    stored = None
+    try:
+        from .userdata import UserData
+        stored = UserData().get_settings().get("hw_profile")
+    except Exception:
+        pass
+    plans = {prof: H.plan(hw, prof, cfg) for prof in H.PROFILES}
+    if a.json:
+        print(json.dumps({"hardware": hw, "profile": stored, "plans": plans,
+                          "min_ollama_version": H.min_ollama_version(cfg)}, indent=1))
+        return
+    _say(f"Chip:        {hw.get('chip') or '?'} ({hw.get('arch')}{', Apple Silicon' if hw.get('apple_silicon') else ''})")
+    _say(f"CPU cores:   {hw.get('cpu_cores') or '?'} ({hw.get('perf_cores') or '?'} performance, "
+         f"{hw.get('eff_cores') or '?'} efficiency)")
+    _say(f"GPU:         {hw.get('gpu_name') or '?'}, {hw.get('gpu_cores') or '?'} cores")
+    _say(f"Memory:      {hw.get('ram_gb') or 0:.0f} GB (GPU budget about "
+         f"{H.gpu_budget_gb(float(hw.get('ram_gb') or 0), cfg):.1f} GB, estimate)")
+    _say(f"OS:          {hw.get('system')} {hw.get('os_version') or ''}")
+    _say(f"Free disk:   {hw.get('free_disk_gb') or 0:.0f} GB")
+    _say(f"Ollama:      {hw.get('ollama_version') or 'not running'} (needs {H.min_ollama_version(cfg)} or newer)")
+    _say(f"Tier:        {plans['balanced']['tier']}; saved profile: {stored or 'none (the tier default is used)'}")
+    for prof, p in plans.items():
+        if p["model"]:
+            _say(f"  {prof:9} {p['model']:28} context {p['num_ctx']:>6}  depth {p['depth']:8} "
+                 f"est. peak {p['fit']['peak_gb_est']} GB  {p['fit']['level']}")
+        else:
+            _say(f"  {prof:9} nothing fits: " + "; ".join(r["reason"] for r in p["rejected"]))
+    _say("All memory figures are estimates from config/model_tiers.json; `ananta validate-hardware` measures them.")
+
+
+def cmd_profile(a) -> None:
+    """Show or set the profile: quality | balanced | fast (model + context size + depth), or auto (tier default)."""
+    from . import hardware as H
+    from .config import Settings
+    from .userdata import UserData
+    cur = UserData().get_settings()
+    if not a.name:
+        s = Settings.load(cur)
+        _say(f"Profile: {cur.get('hw_profile') or 'none saved (the tier default is used)'}; model "
+             f"{s.effective_model()}, context {s.llm_num_ctx}, depth {s.depth}.")
+        _say("Set with: ananta profile quality | balanced | fast | auto")
+        return
+    prof = None if a.name == "auto" else a.name
+    if a.no_pull:
+        hw = H.detect()
+        p = H.plan(hw, profile=prof, installed=ollama_models() if hw.get("ollama_version") else [])
+        for r in p["rejected"]:
+            _say(f"  skipped {r['tag']}: {r['reason']}")
+        if not p["model"]:
+            sys.exit("No model fits this Mac for that profile.")
+        UserData().set_settings(H.profile_settings(p))
+        _say(f"Saved: {p['profile']} → {p['model']}, context {p['num_ctx']}, depth {p['depth']}. "
+             "Download the model with `ananta model pull " + p["model"] + "` if it is not installed.")
+        return
+    r = choose_model(profile=prof or H.plan(H.detect(ollama=lambda: None))["profile"])
+    if not r:
+        sys.exit(1)
+    _say("Restart Ananta to apply: ananta service install (or log out and in).")
+
+
+def cmd_validate_hardware(a) -> None:
+    """Measure this Mac and write a report you can send back. Nothing is sent anywhere."""
+    from . import hardware as H
+    _say("Ananta hardware validation. This measures this Mac only and sends nothing anywhere; it takes 2–15 minutes "
+         "and uses the language model heavily (the fans may run).")
+    rep, j, m = H.run_validation(model=a.model, quick=a.quick, turn=not a.no_turn, voice=not a.no_voice,
+                                 out_dir=Path(a.out).expanduser() if a.out else None, progress=_say)
+    _say("")
+    _say(m.read_text(encoding="utf-8"))
+    _say(f"Report written to:\n  {m}\n  {j}")
+
+
 def cmd_verify_models(a) -> None:
     from .integrity import verify_models
     bad = 0
@@ -969,6 +1078,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--no-model", action="store_true")
     s.add_argument("--no-embed", action="store_true")
     s.add_argument("--force", action="store_true")
+    s.add_argument("--profile", choices=["quality", "balanced", "fast"])
     s.set_defaults(fn=cmd_setup)
     s = sub.add_parser("serve")
     s.add_argument("--port", type=int, default=8765)
@@ -1007,6 +1117,22 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("catalog-export")
     s.add_argument("path")
     s.set_defaults(fn=cmd_catalog_export)
+    s = sub.add_parser("hardware", help="this Mac's chip, memory, GPU, disk, Ollama, and the model plan for it")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--preflight", action="store_true", help="(installer) stop if this Mac cannot run Ananta")
+    s.add_argument("--check-ollama", action="store_true", help="(installer) stop if Ollama is too old")
+    s.set_defaults(fn=cmd_hardware)
+    s = sub.add_parser("profile", help="quality | balanced | fast | auto: model, context size and depth")
+    s.add_argument("name", nargs="?", choices=["quality", "balanced", "fast", "auto"])
+    s.add_argument("--no-pull", action="store_true", help="save the settings without downloading")
+    s.set_defaults(fn=cmd_profile)
+    s = sub.add_parser("validate-hardware", help="measure this Mac and write a report (sends nothing)")
+    s.add_argument("--model", help="model to measure (default: the one in use)")
+    s.add_argument("--quick", action="store_true", help="fewer and shorter runs")
+    s.add_argument("--no-turn", action="store_true", help="skip the standard guide turn")
+    s.add_argument("--no-voice", action="store_true", help="skip speech timing")
+    s.add_argument("--out", help="folder for the report (default: <data folder>/reports)")
+    s.set_defaults(fn=cmd_validate_hardware)
     sub.add_parser("verify-models", help="check downloaded models against the pinned hashes").set_defaults(
         fn=cmd_verify_models)
     s = sub.add_parser("verify-install", help="check the program files against the installer's record")

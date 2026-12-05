@@ -260,11 +260,12 @@ def write_spot_check_sheet(path: Path, picks: list[tuple[str, str]]) -> None:
 class DPara:
     """One OCR paragraph of a DjVu XML page with the layout facts used to tell body text from foot-notes:
     median word height `h` and median line pitch `pitch` (0 for a one-line paragraph), in scan pixels."""
-    __slots__ = ("page", "idx", "lines", "h", "pitch", "confs", "top", "bottom", "cls")
+    __slots__ = ("page", "idx", "lines", "h", "pitch", "confs", "top", "bottom", "cls", "hmax")
 
-    def __init__(self, page, idx, lines, h, pitch, confs, top, bottom):
+    def __init__(self, page, idx, lines, h, pitch, confs, top, bottom, hmax=0.0):
         self.page, self.idx, self.lines, self.h, self.pitch = page, idx, lines, h, pitch
         self.confs, self.top, self.bottom = confs, top, bottom
+        self.hmax = hmax or h     # tallest word: letters with ascenders/descenders reach the full type size
         self.cls = ""          # set by classify_page: head | body | note | junk
 
     @property
@@ -311,7 +312,7 @@ def djvu_pages(xml: bytes | str | Path) -> list[list[DPara]]:
                 continue
             pitch = statistics.median([b - a for a, b in zip(tops, tops[1:])]) if len(tops) > 1 else 0.0
             page.append(DPara(len(pages) + 1, len(page), lines, statistics.median(hs), pitch, confs,
-                              min(tops), max(bots)))
+                              min(tops), max(bots), sorted(hs)[max(0, int(len(hs) * 0.9) - 1)]))
         pages.append(page)
         el.clear()
     return pages
@@ -332,7 +333,11 @@ def type_vote(p: DPara, body_pitch: float, body_h: float) -> str:
         if p.pitch < 0.84 * body_pitch:
             return "note"
         return "?"
-    if p.h < 0.85 * body_h:
+    # one line: a short line of lower-case letters is low even in body type, so look at the tall words too;
+    # one to three words are too few to judge
+    if len(p.text.split()) <= 3:
+        return "body" if p.hmax >= body_h else "?"
+    if p.h < 0.85 * body_h and p.hmax < 0.92 * body_h:
         return "note"
     if p.h >= 0.95 * body_h:
         return "body"

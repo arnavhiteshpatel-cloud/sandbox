@@ -208,6 +208,16 @@ class GuideRetriever:
                     hits = self.retriever.search(t, k=cfg.chunk_k)
                 items = [it for it in (self._from_hit(h, qv.get(t, case_vec), t) for h in hits) if it]
                 lists.append(("chunk", cfg.weights["chunk"] * (1.15 if i == 0 else 1.0), items))
+            # a text the person names (one or two) is what they are studying: each query also searches that text,
+            # so each part of the question gets its best passage there (benchmark S146: the Kaṭha's chariot verses)
+            if focus_works:
+                for t in cq[:6]:
+                    try:
+                        hits = self.retriever.search(t, k=2, only_works=set(focus_works), qvec=qv.get(t))
+                    except TypeError:
+                        hits = self.retriever.search(t, k=2, only_works=set(focus_works))
+                    items = [it for it in (self._from_hit(h, qv.get(t, case_vec), t) for h in hits) if it]
+                    lists.append(("focus", cfg.weights["chunk"] * 1.2, items))
         info["timing"]["search"] = round(time.time() - t1, 3)
         # ---- fusion
         pool = self._fuse(lists, cfg.rrf_k)

@@ -63,14 +63,14 @@ ATTRIBUTION = ("A. Govindacharya (tr.), Sri Bhagavad-Gita with Sri Ramanujachary
 # ------------------------------------------------------------------------------------------ line classes
 
 _EVEN_HEAD = re.compile(r"G\s?[IÍ1lF]\s?[TFE]\s?[AÁK].{0,8}WI\s?TH|COMMENTARY.{0,4}[\[\(\{|]\s*L\s?e\s?c", re.I)
-_PRATIKA_TAIL = re.compile(r"(?:^|\s)[a-zA-Z]?(?:&\s?[A-Za-z]?[ceo]{0,2}|S[ce]|K[ce])[.,;:]?[’'\"”?]?\s*$")
+_PRATIKA_TAIL = re.compile(r"(?:^|\s)[a-zA-Z]?(?:&\s?[A-Za-z]?[ceo]{0,2}|[SKk][ce]|ac)[.,;:]?[’'\"”?]?\s*$")
 _NUM = re.compile(r"^\W{0,3}([0-9IlitTSOogQBJ|]{1,3})(?:\s*[-–—]\s*([0-9IlitTSOogQBJ|]{1,3}))?\s*([.,:;])\s*(.*)$")
 _NUM_ALONE = re.compile(r"^\W{0,2}([0-9IlitTSOogQBJ|]{1,3})(?:\s*[-–—]\s*([0-9IlitTSOogQBJ|]{1,3}))?\s*[.,:;]?\s*\W{0,2}$")
 _DIG = str.maketrans({"I": "1", "l": "1", "i": "1", "t": "1", "T": "1", "|": "1", "J": "1", "S": "5", "O": "0",
                       "o": "0", "g": "9", "Q": "9", "B": "8"})
 _SPEAKER = re.compile(r"^\W{0,3}((?:Sri\s+)?(?:The\s+)?(?:Blessed\s+Lord|Lord|Sri\s+Bhagavan|Bhagavan|Arjuna|"
                       r"Sa\S{0,3}jaya|Dhrita\S{3,9})\s+(?:said|continued|now\s+said|again\s+said|spoke))\s*[:;.,]?\s*[-—:]*\s*$")
-_FN_START = re.compile(r"^\W{0,2}([1-9IlLi])\s?[.,]\s+\S")
+_FN_START = re.compile(r"^\W{0,2}(?:[1IlLi]\s?[.,]\s+\S|I[eé]\s+[A-Z])")   # page notes start at 1
 _TERMINAL = re.compile(r"[.!?:;’'\"”)\]—-]\s*$")
 
 
@@ -100,7 +100,9 @@ def is_pratika(s: str, vocab: ia_ocr.Vocab) -> bool:
     if ":" in body and re.search(r"\b(?:Up|Gi|Br|Bh|Sat|Ch)\b", body):
         return False   # a reference in a footnote ('Chh: Up: ... &c')
     toks = body.split()
-    known = sum(1 for t in toks if (w := ia_ocr.words(t)) and all(vocab.known(x) for x in w) and t[:1].islower())
+    # only the reference vocabulary counts here: OCR garbage repeats inside the book itself
+    known = sum(1 for t in toks if (w := ia_ocr.words(t)) and all(x in vocab.ref and len(x) > 2 for x in w)
+                and t[:1].islower())
     return known / len(toks) < 0.5
 
 
@@ -185,10 +187,11 @@ def clean_span(lines: list[str], a: int, b: int, vocab: ia_ocr.Vocab, stats: Cou
             i += 1
             continue
         prev = next((lines[k].strip() for k in range(i - 1, a - 1, -1) if lines[k].strip()), "")
-        if (_FN_START.match(s) and (i == a or not lines[i - 1].strip()) and not is_pratika(prev, vocab)
+        if (_FN_START.match(s) and (i == a or not lines[i - 1].strip() or len(lines[i - 1].strip()) < 6
+                                    or ia_ocr.deva_garbage(lines[i - 1], vocab)) and not is_pratika(prev, vocab)
                 and not _NUM_ALONE.match(prev) and not _SPEAKER.match(prev) and _fn_zone_ok(lines, i, b, vocab)):
             j = i
-            while j < b and j - i < 45 and not is_head(lines[j]):
+            while j < b and j - i < 62 and not is_head(lines[j]):
                 if j > i + 2 and is_pratika(lines[j], vocab):
                     break
                 j += 1
@@ -215,7 +218,7 @@ def clean_span(lines: list[str], a: int, b: int, vocab: ia_ocr.Vocab, stats: Cou
 def _fn_zone_ok(lines, i, b, vocab) -> bool:
     """A footnote zone runs to the next running head; accept only if one is found within 45 lines and the zone
     holds no pratīka anchor in its first lines (which would mean a verse, not a note)."""
-    for j in range(i, min(b, i + 45)):
+    for j in range(i, min(b, i + 62)):
         if is_head(lines[j]):
             return True
     return False

@@ -161,58 +161,47 @@ che chhe nathi ane hu tame mane maru mari tamaru"""
 
 
 def _fold(s: str) -> str:
-    """Lower-case ASCII search key (diacritics stripped, Indic scripts transliterated, spelling variants folded the
-    way the library's search keys are: 'vishwas'/'vishvas', 'kṣamā'/'kshama')."""
-    try:
-        from ..textutil import fold
-        return fold(s or "")
-    except Exception:   # pragma: no cover - textutil is part of the package
-        s = unicodedata.normalize("NFD", (s or "").lower())
-        return re.sub(r"[^a-z0-9 ]+", " ", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+    """Lower-case ASCII words: diacritics stripped ('kṣamā' -> 'ksama'); Devanagari, Gujarati and other Indic scripts
+    transliterated with the library's folding (textutil.fold). Latin text is not phonetically folded: that folding
+    merges English words ('father' and 'fat')."""
+    s = s or ""
+    if any(ord(c) > 0x024F for c in s):
+        try:
+            from ..textutil import detect_script, fold
+            if detect_script(s) != "Latn":
+                return fold(s)
+        except Exception:   # pragma: no cover
+            pass
+    s = unicodedata.normalize("NFD", s.lower().replace("’", "'"))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"'(s|t|ve|re|ll|d|m)\b", "", s)
+    return re.sub(r"[^a-z0-9]+", " ", s)
 
 
 _STOP = set(_fold(_STOP_RAW).split())
-_SUFFIXES = ("ations", "ation", "ments", "ment", "ness", "ings", "ing", "ies", "ied", "ers", "er", "ed", "ly", "es",
-             "s")
 
 
 def _stem(w: str) -> str:
-    """A deliberately small English suffix stripper; short (often Hinglish/Sanskrit) words are left alone."""
+    """A small English stemmer (plural, -ing, -ed, -ly, final -e/-y), consistent rather than linguistic: 'loving',
+    'loved', 'love' -> 'lov'; 'families', 'family' -> 'famili'. Words of four letters or fewer (often Hinglish or
+    Sanskrit: 'maa', 'papa', 'dosh') are left alone."""
     if len(w) <= 4 or not w.isalpha():
         return w
-    for suf in _SUFFIXES:
-        if w.endswith(suf) and len(w) - len(suf) >= 3:
-            w = w[: -len(suf)]
-            if suf in ("ies", "ied"):
-                w += "y"
-            break
-    if len(w) > 4 and w.endswith("e"):
+    if w.endswith("ies"):
+        w = w[:-3] + "y"
+    elif w.endswith("es") and (w[-3] in "sxz" or w[-4:-2] in ("ch", "sh")):
+        w = w[:-2]
+    elif w.endswith("s") and not w.endswith(("ss", "us", "is")):
         w = w[:-1]
+    for suf in ("ingly", "edly", "ing", "ied", "ed", "ly", "ment", "ness"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            w = w[: -len(suf)] + ("y" if suf == "ied" else "")
+            break
+    if len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeiouls":
+        w = w[:-1]                       # stopped/stopping -> stop
+    if len(w) > 3 and w[-1] in "ey":
+        w = w[:-1] + ("i" if w[-1] == "y" else "")
     return w
-
-
-_TOKEN_CACHE: dict[str, list[str]] = {}
-
-
-def tokens(text: str) -> list[str]:
-    """Search tokens: folded, stop words dropped (English and common Hinglish/Gujarati function words), stemmed.
-    Content words in Hinglish ('dhokha', 'bharosa', 'shaadi') are kept. Short texts (the knowledge files' own
-    phrases) are memoised."""
-    if len(text or "") <= 300:
-        hit = _TOKEN_CACHE.get(text)
-        if hit is None:
-            hit = _TOKEN_CACHE[text] = _tokens(text)
-        return list(hit)
-    return _tokens(text)
-
-
-def _tokens(text: str) -> list[str]:
-    out = []
-    for w in _fold(text).split():
-        if w in _STOP or len(w) < 2 or w.isdigit():
-            continue
-        out.append(_stem(w))
-    return out
 
 
 def _words(s: str) -> int:
