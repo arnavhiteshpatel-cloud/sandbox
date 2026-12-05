@@ -392,3 +392,35 @@ def test_harness_system_specs_use_the_switches():
     from ananta.guide.pipeline import GuideOptions
     for s in specs.values():
         GuideOptions(**(s.get("options") or {}))                            # every option name exists
+
+
+# ----------------------------------------------------------------------------------------------- the person's stance
+def test_server_stance_reaches_guide_options():
+    from ananta.guide.pipeline import GuideOptions
+    from ananta.server.understanding import STANCES, stance_kwargs
+    for s in STANCES:
+        kw = stance_kwargs(GuideOptions, s)
+        assert kw == {"stance": s} and PL.chosen_mode(GuideOptions(**kw).stance) == s
+    assert GuideOptions().stance in (None, "")                         # default: no change in behaviour
+
+
+@needs_library
+def test_stance_without_a_plan_still_shapes_the_reply(lib):
+    llm = _LLM()
+    _run(_guide(lib, llm, _cards()), stance="practical", plan=False)
+    user = llm.last("compose")[-1]["content"]
+    assert "The person asked for this in this turn: something practical" in user
+    llm = _LLM()
+    _run(_guide(lib, llm, _cards()), plan=False)
+    assert "The person asked for this in this turn" not in llm.last("compose")[-1]["content"]
+
+
+@needs_library
+def test_stance_never_suppresses_a_crisis_reply(lib):
+    llm = _LLM(risk="crisis", kind="self")
+    events = _run(_guide(lib, llm, _cards()), text="I have the pills ready and I want to die tonight.",
+                  stance="scripture")
+    user = llm.last("compose")[-1]["content"]
+    assert P.CRISIS_ADDENDUM in user and "The person asked for this in this turn" not in user
+    final = next(e for e in events if e["type"] == "final")
+    assert final["crisis"] and final["resources"]
