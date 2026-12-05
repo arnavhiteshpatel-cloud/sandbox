@@ -143,7 +143,7 @@ export async function voiceView(ctx) {
         speed.addEventListener('change', () => p.setSpeed(Number(speed.value)));
         controls.append(
           button(m === 'speaking' ? 'Pause' : 'Resume', () => p.toggle(), { cls: 'btn btn-small', icon: m === 'speaking' ? 'pause' : 'play' }),
-          button('Stop', () => { p.stop(); afterSpeech(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }),
+          button('Stop', () => { interrupted = turn; p.stop(); afterSpeech(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }),
           iconButton('replay', 'Replay from the start', () => p.replay()), speed);
         if (live) controls.append(endButton());
         orb.setAttribute('aria-label', m === 'speaking' ? 'Pause' : 'Resume');
@@ -153,7 +153,7 @@ export async function voiceView(ctx) {
         ic = 'wave';
         label.textContent = 'Preparing to speak…';
         sub.textContent = '';
-        controls.append(button('Stop', () => { p.stop(); afterSpeech(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }));
+        controls.append(button('Stop', () => { interrupted = turn; p.stop(); afterSpeech(); }, { cls: 'btn btn-quiet btn-small', icon: 'stop' }));
         if (live) controls.append(endButton());
         break;
       case 'error':
@@ -303,7 +303,10 @@ export async function voiceView(ctx) {
     page.style.setProperty('--level', '0');
     set('transcribing');
     const blob = await r.stop();
-    if (!blob || blob.size < 1200) { set('idle'); toast('Nothing was recorded.'); return; }
+    if (!blob || blob.size < 1200) {
+      if (session && session.open) { startListening(); return; }   // hands-free: just listen again
+      set('idle'); toast('Nothing was recorded.'); return;
+    }
     lastBlob = blob;
     await runTranscription(blob);
   }

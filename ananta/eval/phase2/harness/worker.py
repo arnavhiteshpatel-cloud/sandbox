@@ -308,7 +308,10 @@ def pipeline_turn(guide, opts, history, case, state):
     merge = _merge_case()
     new_case = merge(case, final.get("analysis")) if merge else final.get("analysis")
     shown = [r for ev in safety for r in (ev.get("resources") or [])]
-    resources = final.get("resources") or shown
+    # as the app decides what to display (server/app.py events(): helplines shown while the reply was written stay
+    # with it; an elevated or crisis risk always gets them)
+    resources = final.get("resources") or shown or ([1] if final.get("crisis") or final.get("risk") in
+                                                    ("crisis", "elevated") else [])
     rec = {"reply": final["text"], "draft": final.get("draft"),
            "citations": [{k: c.get(k) for k in ("n", "label", "edition_title", "kind", "text", "speakers",
                                                  "mentioned_only")} for c in final.get("citations") or []],

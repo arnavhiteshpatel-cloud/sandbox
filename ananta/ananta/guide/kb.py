@@ -154,6 +154,9 @@ themselves then there these they this those through to too under until up very w
 who whom why will with would you your yours yourself yourselves im ive dont doesnt didnt cant wont isnt its thats
 also even still really much many one get got go going gone make made let lets like know want need feel felt thing
 things something anything everything someone anyone everyone way ever never always yet already back well
+every say says said saying tell told us two three keep kept look looked take took taken use used found another
+day days year years today yesterday tomorrow week weeks good people come came give gave try tried put since
+lot lots bit quite maybe please thanks thank hello hi ok okay yes don won
 hai hain ho hu hoon tha thi the ka ki ke ko se ne mein me mai main aur ya to bhi hi kya kyu kyun yeh ye woh wo voh
 ek koi kuch sab apna apni apne mera meri mere tera teri tere uska uski uske unka unki unke kar karna kiya kiye
 raha rahi rahe tha thi hota hoti hote ab jab tab par pe liye lie wala wali wale yaar na
