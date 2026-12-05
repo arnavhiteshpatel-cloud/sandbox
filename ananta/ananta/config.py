@@ -121,8 +121,8 @@ def external_disclosure(provider: str = "anthropic", host: str = "") -> dict:
                    "keep what is sent; Ananta’s privacy promises do not apply there.")
     items = [
         {"title": "What would be sent.",
-         "text": "Each time you send a message: the conversation so far (up to the last ten exchanges), Ananta’s "
-                 "private summary of your situation, the scripture passages retrieved from your library, your "
+         "text": "Each time you send a message: the conversation so far (recent exchanges word for word, "
+                 "summaries of earlier ones and the facts you have shared in it), Ananta’s private summary of your situation, the scripture passages retrieved from your library, your "
                  "tradition if set, and your remembered items if memory is on."},
         {"title": "To whom.", "text": to_whom},
     ]

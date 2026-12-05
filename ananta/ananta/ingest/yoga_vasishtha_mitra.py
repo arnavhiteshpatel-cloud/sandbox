@@ -71,6 +71,8 @@ _VERSE = re.compile(r"^(<?)(\d{1,3})(?:\s?[-–—]\s?(\d{1,3}))?\.>?\s")     # 
 _NOTE_DEF = re.compile(r"^\[([A-Z]|\d{1,3})\]\s")
 _NOTE_MARK = re.compile(r"\[([A-Z]|\d{1,3})\]")
 _ARGUMENT = re.compile(r"^Argument\s*[.:]")
+_BACK = re.compile(r"^(CONCLUSION|END OF|FINIS|THE END|APPENDIX|INDEX|GENEALOGY)\b")
+_GLOSS = re.compile(r"^\(?_?Gloss_?\)?\s*[.:—-]")
 _EMBEDDED = re.compile("(?<=[.;:!?'\"\u201d\u2019)\\]])\\s+(\\d{1,3})\\.\\s+(?=[A-Z\u2018\u201c'\"(])")
 # Mitra's own notes between or after the verses ('NOTES:—', 'Note.—', 'NOTE TO CHAPTER X.', 'NOTES ON ...')
 _NOTES_PARA = re.compile(r"^\s*(?:NOTES?|Notes?)\b\s*(?:TO\b|ON\b|[.:—-])")
@@ -100,7 +102,13 @@ def split_paragraphs(text: str) -> list[tuple[int, list[str]]]:
 def is_heading(lines: list[str]) -> bool:
     """All-capitals short paragraph (chapter titles, 'SECTION II.', 'YOGA VASISHTHA.', 'FINIS.')."""
     t = " ".join(ln.strip() for ln in lines)
-    return len(t) <= 160 and not re.search(r"[a-zß-öø-ÿ]", strip_italics(t).replace("Argument", ""))
+    return (len(t) <= 160 and len(re.findall(r"[A-Z]", t)) >= 3
+            and not re.search(r"[a-zß-öø-ÿ]", strip_italics(t).replace("Argument", "")))
+
+
+def upper_ratio(t: str) -> float:
+    letters = [ch for ch in t if ch.isalpha() and ch.isascii()]
+    return sum(ch.isupper() for ch in letters) / len(letters) if letters else 0.0
 
 
 def unwrap(lines: list[str]) -> str:
@@ -223,6 +231,8 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
     pending_printed = None
     chapter_notes: list[dict] = []
     in_notes = False
+    in_back = False
+    title_or = False
     vol_chapters = out.chapters.setdefault(book, [])
     heads = [(i, _CHAPTER.match(p[0]).group(1)) for i, (_l, p) in enumerate(paras)
              if i >= start and _CHAPTER.match(p[0])]
@@ -282,6 +292,8 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
             chapter_title, section, argument = None, None, None
             chapter_notes = []
             in_notes = False
+            in_back = False
+            title_or = False
             if mc.group(2):                       # a footnote mark on the chapter heading
                 note = take_note(mc.group(2))
                 if note is not None:
@@ -294,6 +306,17 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
         if ch == 0:
             st["paragraphs_before_first_chapter"] += 1
             continue
+        if in_back:
+            st["back_matter_paragraphs_dropped"] += 1
+            continue
+        t = unwrap(p).strip()
+        if re.fullmatch(r"[*\s]+", t):
+            st["separators_dropped"] += 1
+            continue
+        if (is_heading(p) and _BACK.match(t)) or first.startswith("Transcriber"):
+            in_back = True                 # Mitra's 'CONCLUSION' essay, 'END OF THE THIRD VOLUME', PG notes
+            st["back_matter_paragraphs_dropped"] += 1
+            continue
         if _NOTES_PARA.match(first):
             in_notes = True
         if in_notes:
@@ -304,15 +327,26 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
                 st["translator_note_paragraphs"] += 1
                 continue
             in_notes = False
+        if expect_title and len(p) <= 3 and len(t) <= 160 and ":" not in t and not _VERSE.match(t) \
+                and not _ARGUMENT.match(first) and not re.match(r"^(SECTION|PART)\b", t) \
+                and (is_heading(p) or upper_ratio(t) >= 0.6 or t.lower().strip(".") == "or" or title_or):
+            chapter_title = t if chapter_title is None else f"{chapter_title} {t}"
+            title_or = t.lower().strip(".") == "or"
+            st["chapter_title_paragraphs"] += 1
+            continue
         if is_heading(p):
-            t = unwrap(p).strip()
-            if expect_title and chapter_title is None and not re.match(r"^(SECTION|PART)\b", t):
-                chapter_title = t
-            elif re.match(r"^(FINIS|THE END|END OF)", t):
-                st["end_marks_dropped"] += 1
-            else:
-                section = t if section is None or cur is not None else section + " " + t
+            expect_title = False
+            section = t if section is None or cur is not None else section + " " + t
             st["headings"] += 1
+            continue
+        if re.search("[\u0900-\u097f]", t) and not re.search(r"[A-Za-z]{2,}", t):
+            if cur is not None:          # a Sanskrit line printed between the verses: kept with the passage
+                cur.notes.append({"mark": None, "after": "(Sanskrit printed in the text)", "text": t})
+            st["devanagari_paragraphs_to_notes"] += 1
+            continue
+        if _GLOSS.match(t) and cur is not None:
+            cur.notes.append({"mark": None, "after": "(gloss)", "text": strip_italics(t)})
+            st["gloss_paragraphs_to_notes"] += 1
             continue
         if re.fullmatch(r"_[^_]{1,80}_", unwrap(p).strip()):         # italic epigraph line under a section
             section = (section + " — " if section else "") + strip_italics(unwrap(p).strip())

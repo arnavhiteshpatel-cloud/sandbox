@@ -17,6 +17,10 @@ Rāmāyaṇa/Kuṟaḷ/Viṣṇu Purāṇa/Kabir: 29/90 corrected (Rām 6.111 in
 omitted Bhīṣma's permission for a distressed king to oppress subjects; 12.259 presented a non-existent quotation);
 Upaniṣads: 22/70 corrected (Chāndogya 4.2 hid the king offering his daughter; three misquotations);
 situations part 3: 14/30 corrected; doctrinal map phase 2: 11/14 corrected (Śabarī cited at the wrong canto; Rāmānuja credited with later Śrīvaiṣṇava teaching);
+Mahābhārata other books: 58/72 corrected (Yakṣa answers not in the critical edition presented as text; Uśīnara/Śibi confused; self-harm unflagged);
+Mārkaṇḍeya/Harivaṃśa/Yājñavalkya/Vivekananda/Sarvadarśana: 32/50 corrected (Vivekananda 7.p7: draft falsely said he later withdrew the past-deeds claim);
+situations part 4: 28/35 corrected (suicide/self-sacrifice stories without cautions; MBh 12.105 lists fraud schemes yet was offered as 'a path to rebuild');
+new concepts: 12/12 corrected (a Gandhi quotation removed);
 situations part 2: 28/35 corrected (51 loci; weak cautions on suicide-method and 'better death' passages; ~15 paraphrases in quotation marks);
 situations part 1: 29/30 corrected (Pūjanī story inverted; suicide-planning episodes used as primary loci);
 concept graph: 23/423 corrected (#258 misstated Rāmānuja on śūdras). Conclusion: unchecked drafts are not fit to ship;
