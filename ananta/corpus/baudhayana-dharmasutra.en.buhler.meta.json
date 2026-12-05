@@ -17,7 +17,7 @@
  "completeness": "partial",
  "validated": false,
  "validation_notes": "1233 sūtras in 57 sections; DCS edition baudhayana-dharmasutra.sa.dcs has 1268 in 57. Sections whose highest Bühler sūtra number differs from the DCS count (found/DCS): 1.1: 16/21; 1.2: 17/25; 1.3: 47/39; 1.4: 8/34; 1.5: 13/11; 1.12: 15/16; 1.15: 31/32; 2.12: 15/16; 2.17: 45/44; 3.5: 6/7. Refs share the DCS shape but are Bühler's numbers; they are not claimed to align sūtra by sūtra. Verbatim check: 28/30 seeded random sūtras found word-for-word in the raw OCR text (failed: ['1123', '961']).",
- "notes": "retrieval=study — dharmasūtra kept out of guidance for its content (as Manu, acq-b) and uncorrected OCR. | Context: the dharmasūtras are normative legal and ritual treatises of roughly the 3rd–1st centuries BCE. Their prescriptions on varṇa (caste), on women, on punishments graded by caste and on 'outcastes' are historically situated and were contested within the tradition and outside it; they are not guidance for anyone's life today. Quote them, if at all, as historical witnesses and say so. | Source and method: Internet Archive item sacredlawsofarya00buhliala (IA date 1898); title page read: SACRED LAWS OF THE ARYAS; GEORG BUHLER; 1898. Raw files: https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.txt (sha256 3cc39321ca1c895e941198e9151d25d192ad45622ae0e555e3b5d67674cd68d2), https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.xml (sha256 c82f557adfcaa3f038960e6ba0fc6b7a490e0bc809742aa9011bc49f88a836a3). Deterministic cleanup only: running heads removed, scan specks removed, sūtra numbers moved into the ref, section headings moved into the ref, end-of-line hyphenation joined, lines unwrapped; Bühler's foot-notes separated by type size and sequence and kept as kind 'note' passages '<ref>.n<k>'. Bühler's introductions and the index are not included. OCR errors, including the SBE italic transliteration artefacts, are left as printed by the OCR; the passage-level quality gate flags them. [quality gate qg3: 732/1830 passages pass the OCR-defect detector; edition stays study-only (no hand-checked validation sample)]",
+ "notes": "retrieval=study — dharmasūtra kept out of guidance for its content (as Manu, acq-b) and uncorrected OCR. | Context: the dharmasūtras are normative legal and ritual treatises of roughly the 3rd–1st centuries BCE. Their prescriptions on varṇa (caste), on women, on punishments graded by caste and on 'outcastes' are historically situated and were contested within the tradition and outside it; they are not guidance for anyone's life today. Quote them, if at all, as historical witnesses and say so. | Source and method: Internet Archive item sacredlawsofarya00buhliala (IA date 1898); title page read: SACRED LAWS OF THE ARYAS; GEORG BUHLER; 1898. Raw files: https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.txt (sha256 3cc39321ca1c895e941198e9151d25d192ad45622ae0e555e3b5d67674cd68d2), https://archive.org/download/sacredlawsofarya00buhliala/sacredlawsofarya00buhliala_djvu.xml (sha256 c82f557adfcaa3f038960e6ba0fc6b7a490e0bc809742aa9011bc49f88a836a3). Deterministic cleanup only: running heads removed, scan specks removed, sūtra numbers moved into the ref, section headings moved into the ref, end-of-line hyphenation joined, lines unwrapped; Bühler's foot-notes separated by type size and sequence and kept as kind 'note' passages '<ref>.n<k>'. Bühler's introductions and the index are not included. OCR errors, including the SBE italic transliteration artefacts, are left as printed by the OCR; the passage-level quality gate flags them. [quality gate qg3: 732/1830 passages pass the OCR-defect detector; edition stays study-only (dharmasūtra kept out of guidance for the reasons acq-b gave for Manu (varṇa and gender prescriptions, penances and punishments to be contextualised, not quoted as guidance))]",
  "ingester": "ananta.ingest.buhler_dharmasutras",
  "ingested_at": "2026-12-05T04:09:59+00:00",
  "stats": {
@@ -30,7 +30,14 @@
    "pass": 732,
    "admitted_to_conversation": false,
    "unit": "buhler-dharmasutras",
-   "validation": null
+   "validation": {
+    "gate": "qg3",
+    "seed": 20261209,
+    "precision": 0.917,
+    "n_admitted_checked": 60,
+    "n_admitted_fit": 55,
+    "note": "italic-transliteration debris ('(.Sudra', 'Grzhya-stitra', 'Brahmarca') and one lost full stop; study scope for content in any case (STUDY_FOR_CONTENT)"
+   }
   }
  }
 }

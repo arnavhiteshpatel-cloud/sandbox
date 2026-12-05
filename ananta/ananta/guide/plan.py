@@ -253,12 +253,14 @@ def render_plan(plan: dict, cards: list[dict]) -> str:
     """The plan as COMPOSE reads it, after the person's message."""
     nums = {c["n"]: c for c in cards}
     lines = ["PLAN FOR THIS REPLY (from Ananta's planning step: follow it, write naturally, never mention the plan, "
-             "never print its labels):",
+             "never print its labels; these are notes for you: use the ideas in your own words, speaking to the "
+             "person as \"you\", and do not copy their sentences):",
              f"- What they need most now: {NEED_TEXT[plan['need']]}." +
              (" (They chose this themselves; safety guidance, if any, still comes first.)"
               if plan.get("chosen_by_person") else "")]
     if plan.get("understanding"):
-        lines.append(f"- What is really going on: {plan['understanding']}")
+        lines.append(f"- What is really going on (background for you; do not restate it to them): "
+                     f"{plan['understanding']}")
     if plan.get("direct_answer"):
         lines.append(f"- Answer their direct question plainly and early: {plan['direct_answer']}")
     if plan.get("passages"):
@@ -278,6 +280,9 @@ def render_plan(plan: dict, cards: list[dict]) -> str:
         lines.append(f"- Where readings differ (attribute each view): {plan['views']}")
     if plan.get("step"):
         lines.append(f"- One concrete next step: {plan['step']}")
+    elif plan.get("need") != "listen":
+        lines.append("- One concrete next step: none was planned; offer one small, concrete thing they could do "
+                     "this week that fits what they told you.")
     if plan.get("question"):
         lines.append(f"- The one question to ask back (at the end): {plan['question']}")
     if plan.get("cautions"):

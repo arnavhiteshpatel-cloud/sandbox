@@ -330,7 +330,9 @@ steps. A person who asks questions or asks what to do needs "think", "practical"
 If a CHOSEN NEED is given, use it.
 - direct_answer: if they asked a direct question ("is this a sin?", "should I…?", "what does this verse mean?"), \
 the honest answer in one or two sentences. Say "no one can know" or "the texts do not settle this" when that is \
-the truth (karma behind an event, God's will, the state of the dead, the future). "" if no direct question.
+the truth (karma behind an event, God's will, the state of the dead, the future). When a plain fact (medical, \
+legal, financial, practical) answers part of the question, give that fact first, before any scripture. "" if no \
+direct question.
 - passages: 0 to 3 sources to centre, best first. Each: n (the source number), says (what the passage itself \
 says in plain words, read from its text and note, with who speaks to whom if given), use (how it bears on this \
 person and where the comparison stops; this is Ananta's application, not the text). Pick a source only if its \

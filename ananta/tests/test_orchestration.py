@@ -114,6 +114,21 @@ def test_render_plan_takes_speakers_from_the_library_not_the_model():
     assert "none fits well enough" in empty
 
 
+def test_render_plan_asks_for_a_step_when_the_plan_gave_none_unless_listening():
+    think = PL.render_plan(PL.parse_plan(dict(GOOD_PLAN, need="think", step=""), _cards()), _cards())
+    assert "none was planned; offer one small, concrete thing" in think
+    listen = PL.render_plan(PL.parse_plan(dict(GOOD_PLAN, need="listen", step=""), _cards()), _cards())
+    assert "One concrete next step" not in listen
+    given = PL.render_plan(PL.parse_plan(GOOD_PLAN, _cards()), _cards())
+    assert "none was planned" not in given
+
+
+def test_render_plan_marks_its_wording_as_notes_not_to_copy():
+    text = PL.render_plan(PL.parse_plan(GOOD_PLAN, _cards()), _cards())
+    assert "do not copy their sentences" in text and "do not restate it to them" in text
+    assert "plain fact (medical, legal, financial, practical)" in P.PLAN_INSTRUCTIONS
+
+
 def test_commentary_speaker_line_never_credits_the_verse_speaker():
     line = PL.speaker_line(_cards()[2])
     assert line.startswith("commentary by Śaṅkarācārya") and "not the verse's" in line

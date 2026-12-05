@@ -72,14 +72,18 @@ integrator rebuilds it.
   sūtra is not counted as a fragment. The rejected stratum was not hand-checked, so recall is not estimated.
 * **Verbatim checks** (seeded passages found word-for-word in the raw `_djvu.txt`):
   * Bühler: 30/30, 30/30, 29/30 and 28/30;
-  * Pargiter: the result is in the meta.
+  * Pargiter: 32/40, ignoring margin numbers. All 8 misses were inspected; each is a hyphenated word split by a
+    page break or a margin number in the raw text.
 * **Build reports:** `logs/acq_d/pargiter.report.json` and `logs/acq_d/buhler_dharmasutras.report.json`.
 * **Legal.**
   * Pargiter, 1904 (d. 1927), and Bühler, 1898 (d. 1898), are both PD in the US and India.
   * The title pages and IA dates were checked by the ingesters.
   * archive.org was the only host used: one request at a time, 2 s or more apart, with the brief's User-Agent.
-* **Loader check.** The new editions and their Sanskrit counterparts were loaded with `library.build` into a
-  temporary `ANANTA_HOME` (see §4). The real `library.db` was not touched.
+* **Loader check.** The 6 new editions and their 6 Sanskrit counterparts were loaded with `library.build` into a
+  temporary `ANANTA_HOME`. The real `library.db` was not touched. Results:
+  * 21,667 passages, with no duplicate pids;
+  * all six new editions are `retrieval = study`;
+  * chunks built: DM 106, MP 1244, Āp 209, Gaut 129, Vas 173, Baudh 240.
 
 ## 3. Tests added
 * `tests/test_ingest_pargiter_markandeya.py` uses synthetic layout pages. It covers:

@@ -86,8 +86,10 @@ cd /home/user/sandbox/ananta && flock /home/user/ananta-data/cpu.lock env ANANTA
   * passage starts: 1641 at a line, 2130 after a sentence end; 2091 ślokas merged mid-sentence;
   * notes: 817 anchored by mark, 605 by page;
   * 166 verse numbers read through a one-digit OCR confusion.
-* **Verbatim check.** Seeded passages are matched against the raw `_djvu.txt`, ignoring margin numbers; the
-  result is in `validation_notes`.
+* **Verbatim check.** Seeded passages were matched against the raw `_djvu.txt`, ignoring margin numbers:
+  32/40 were found. All 8 misses were checked by hand. In each, a window spans a word whose hyphen halves the
+  raw text separates by a page break, foot-notes or a margin number ('tbe be- / 4 wildorn icnts'). None is a
+  text difference.
 * **Quality gate and hand check.** See `docs/ingest/QUALITY_GATE.md` (units `pargiter-devi` and
   `pargiter-markandeya`) and `docs/phase2/changes/acq-d.md`.
 
