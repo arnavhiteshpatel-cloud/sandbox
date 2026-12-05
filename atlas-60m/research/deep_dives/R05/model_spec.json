@@ -1,0 +1,436 @@
+{
+ "id": "R05",
+ "name": "T05-004 Obsolete / hard-to-find industrial automation & MRO parts sourcing, PO-first (central Illinois plants)",
+ "summary": "Stockless broker: plant maintenance/purchasing sends RFQs for obsolete PLC modules, drives, HMIs and hard-to-find MRO parts; founder sources from surplus dealers/refurbishers (e.g. Artisan Technology Group in Champaign, national surplus houses), quotes with a markup, buys only after the plant's PO and drop-ships with the dealer's warranty passed through. Base case: tiny, wage-like income (about $11k SDE in year 3) because a stockless broker buying at other dealers' public prices earns ~18% gross on ~$650/month per active plant, is paid net 45-60, and competes with Radwell/PLCCenter, IAC, Classic Automation, Artisan and the plants' own Google searches.",
+ "model_notes": [
+  "A 'customer' is an ACTIVE PLANT ACCOUNT that sends repeat RFQs. recurring_rev_per_cust_month = expected won-order revenue per active account per month (RFQs x win rate x average order value). Monthly gross profit per active account = recurring_rev x (1 - variable_cost_pct): pessimistic $46, base $117, optimistic $300.",
+  "one_time_rev_per_new_cust = the first won PO when an account opens.",
+  "variable_cost_pct bundles cost of the part bought from another dealer at its public/reseller price, card fees, absorbed freight and a returns/warranty reserve.",
+  "No inventory (PO-first); working capital = AR (net 45-60 paid by plants) minus card float (if he can get a card at 19).",
+  "Founder delivery: each won order costs ~3.5 founder hours incl. lost quotes; at the red-team-mandated 0.15 FTE delivery cap he can serve ~10 active accounts; beyond that a fractional purchasing coordinator is hired (fractional_staffing = 1).",
+  "Base has zero hired sellers because at base GP/account a rep is value-destroying (tested). Optimistic adds 1 rep in y3-5 and 2 from y6.",
+  "All demand-side drivers (close rates, order frequency, churn) are grade E: no public data exists for a one-person obsolete-parts broker; the $1k test is designed to measure them."
+ ],
+ "params": {
+  "launch_lag_months": {
+   "p": 5,
+   "b": 3,
+   "o": 2,
+   "unit": "months",
+   "grade": "E",
+   "source": "Vendor setup at plants (W-9, ACH, COI, Coupa/Ariba portals per R05-S019, R05-S027) plus finding first RFQ; small plants faster, corporates slower."
+  },
+  "founder_eff_y1": {
+   "p": 0.15,
+   "b": 0.2,
+   "o": 0.25,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Red-team convention: premed, ~15 h/week of which roughly half is selling (plant visits/cold calls); max 0.25."
+  },
+  "founder_eff_y2p": {
+   "p": 0.2,
+   "b": 0.25,
+   "o": 0.3,
+   "unit": "FTE seller",
+   "grade": "E",
+   "source": "Red-team convention: still premed / heading to medical school; max 0.30."
+  },
+  "new_cust_per_seller_month": {
+   "p": 1.5,
+   "b": 3,
+   "o": 5,
+   "unit": "new repeat-RFQ plant accounts per FTE-month",
+   "grade": "E",
+   "source": "Funnel E: ~150 touches/FTE-month -> 10% connect with maintenance/purchasing -> 30% send an RFQ -> ~40% of those become repeat RFQ senders. Base 3. Not observed; must be measured in the $1k test."
+  },
+  "max_new_cust_per_month": {
+   "p": 4,
+   "b": 8,
+   "o": 10,
+   "unit": "accounts/month",
+   "grade": "E",
+   "source": "Ring of ~1,170 manufacturing establishments (~400 with 20+ employees) within ~90 min (R05-S001, S002); large corporates mostly locked into integrated supply; at most a few % per year reachable."
+  },
+  "rep_ramp_months": {
+   "p": 6,
+   "b": 5,
+   "o": 4,
+   "unit": "months",
+   "grade": "E",
+   "source": "Inside-sales rep needs to learn PLC/drive families and dealer network."
+  },
+  "rep_productivity": {
+   "p": 0.5,
+   "b": 0.6,
+   "o": 0.7,
+   "unit": "fraction of full-time seller",
+   "grade": "E",
+   "source": "Hired rep without industrial background."
+  },
+  "reps_y1": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y2": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y3": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y4": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y5": {
+   "p": 0,
+   "b": 0,
+   "o": 1,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y6": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y7": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y8": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y9": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "reps_y10": {
+   "p": 0,
+   "b": 0,
+   "o": 2,
+   "unit": "headcount",
+   "grade": "E",
+   "source": "Base: no hires - at base GP/account a rep loses money (tested: base + 1 rep from y3 gives y3 SDE about -$43k). Optimistic only: 1 rep y3-5, 2 from y6."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 350,
+   "b": 650,
+   "o": 1200,
+   "unit": "$ revenue / active account / month",
+   "grade": "E",
+   "source": "Active account = plant that sends repeat RFQs. Base ~3 RFQs/month x ~25-30% win x ~$800 AOV. AOV anchored on dealer asking prices for obsolete PLC modules $145-$605 (Artisan, R05-S011) and drives/HMIs $1,258-$4,174 (IAC, R05-S015)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 350,
+   "b": 600,
+   "o": 900,
+   "unit": "$ first order",
+   "grade": "E",
+   "source": "First won PO when an account opens (approx one AOV)."
+  },
+  "monthly_churn": {
+   "p": 0.07,
+   "b": 0.045,
+   "o": 0.025,
+   "unit": "fraction/month",
+   "grade": "E",
+   "source": "Accounts go dormant when plant buyer finds the dealer directly (supplier is visible on Google), buyer turnover, or a bad part. Not observed."
+  },
+  "price_growth_per_year": {
+   "p": 0.0,
+   "b": 0.02,
+   "o": 0.03,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Surplus pricing tracks availability, not CPI."
+  },
+  "variable_cost_pct": {
+   "p": 0.87,
+   "b": 0.82,
+   "o": 0.75,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "COGS at public dealer price with 15-30% markup over it (E), plus card fee ~3%, absorbed freight ~2%, returns/warranty reserve ~1-2%. Benchmarks: online low-touch MRO GM 29.9% (Grainger Endless Assortment, R05-S032); full-service 39-45% (R05-S004..S008) - a stockless broker buying at retail from other dealers must sit well below both."
+  },
+  "cac_per_new_cust": {
+   "p": 300,
+   "b": 150,
+   "o": 75,
+   "unit": "$/new account",
+   "grade": "E",
+   "source": "Mileage to plants within 90 min, printed line cards, occasional sample/test cost."
+  },
+  "rep_cost_month": {
+   "p": 5000,
+   "b": 4500,
+   "o": 4500,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Inside-sales rep ~$45-50k + burden in central IL."
+  },
+  "rep_commission_pct": {
+   "p": 0.03,
+   "b": 0.03,
+   "o": 0.03,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "~15% of gross profit expressed on revenue."
+  },
+  "founder_delivery_capacity": {
+   "p": 8,
+   "b": 10,
+   "o": 12,
+   "unit": "active accounts",
+   "grade": "E",
+   "source": "~3.5 h per won order including lost quotes (search 3-5 dealers, quote, PO, pay, drop-ship tracking, portal invoicing, collections); 0.15 FTE (~26 h/month) handles ~7 won orders = ~10 accounts at ~0.7 orders/month."
+  },
+  "customers_per_delivery_staff": {
+   "p": 50,
+   "b": 70,
+   "o": 90,
+   "unit": "active accounts / FTE",
+   "grade": "E",
+   "source": "A purchasing/quote coordinator: ~170 h/month / 3.5 h per order ~ 50 orders ~ 70 accounts."
+  },
+  "fractional_staffing": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "0/1",
+   "grade": "E",
+   "source": "Red-team convention."
+  },
+  "founder_delivery_fte_at_capacity": {
+   "p": 0.15,
+   "b": 0.15,
+   "o": 0.15,
+   "unit": "FTE",
+   "grade": "E",
+   "source": "Red-team convention."
+  },
+  "delivery_staff_cost_month": {
+   "p": 4800,
+   "b": 4500,
+   "o": 4300,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Coordinator wage + burden, central IL."
+  },
+  "fixed_opex_month_y1": {
+   "p": 350,
+   "b": 200,
+   "o": 150,
+   "unit": "$/month",
+   "grade": "C/E",
+   "source": "GL/product liability median ~$45/mo (Insureon, R05-S026) - may need higher limits + additional-insured endorsements for plants (R05-S027); phone, accounting software, domain, bookkeeping."
+  },
+  "fixed_opex_growth_per_year": {
+   "p": 0.1,
+   "b": 0.12,
+   "o": 0.25,
+   "unit": "fraction/yr",
+   "grade": "E",
+   "source": "Small solo operation; optimistic grows with staff."
+  },
+  "admin_overhead_pct": {
+   "p": 0.03,
+   "b": 0.02,
+   "o": 0.015,
+   "unit": "fraction of revenue",
+   "grade": "E",
+   "source": "Bank, bad debt, portal fees."
+  },
+  "founder_market_wage_year": {
+   "p": 55000,
+   "b": 55000,
+   "o": 55000,
+   "unit": "$/yr",
+   "grade": "E",
+   "source": "Inside sales / buyer role in central IL."
+  },
+  "owner_draw_month": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "$/month",
+   "grade": "E",
+   "source": "Student; all profit retained as working capital."
+  },
+  "owner_draw_start_month": {
+   "p": 37,
+   "b": 37,
+   "o": 37,
+   "unit": "month",
+   "grade": "E",
+   "source": "Not used (draw 0)."
+  },
+  "tax_rate": {
+   "p": 0.25,
+   "b": 0.25,
+   "o": 0.25,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "Pass-through federal + IL 4.95% + SE tax, low bracket."
+  },
+  "ar_days": {
+   "p": 65,
+   "b": 50,
+   "o": 40,
+   "unit": "days",
+   "grade": "A/E",
+   "source": "Public MRO distributors' DSO: MSC ~41, Grainger ~47.5, Fastenal ~53.6, Applied ~61.6, DXP ~68.7 (R05-S004..S008); Flex-N-Gate default net 45 from receipt of goods/invoice (R05-S027). Small new vendor gets no better."
+  },
+  "inventory_days": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "days",
+   "grade": "E",
+   "source": "PO-first, drop-ship; no stock."
+  },
+  "ap_days": {
+   "p": 0,
+   "b": 20,
+   "o": 35,
+   "unit": "days of variable cost",
+   "grade": "E",
+   "source": "Dealers sell on card/prepay; terms only 'with approved credit' (Artisan FAQ, R05-S012). Card float only if he has a card: under-21 rules limit consumer cards (12 CFR 1026.51, R05-S030). Pessimistic = debit/prepay."
+  },
+  "startup_capex": {
+   "p": 400,
+   "b": 300,
+   "o": 250,
+   "unit": "$",
+   "grade": "E",
+   "source": "IL LLC filing + IDOR registration (R05-S031), domain, business cards."
+  },
+  "capex_pct_revenue": {
+   "p": 0,
+   "b": 0,
+   "o": 0,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "None."
+  },
+  "initial_cash": {
+   "p": 1000,
+   "b": 1000,
+   "o": 1000,
+   "unit": "$",
+   "grade": "A",
+   "source": "Brief."
+  },
+  "ev_multiple": {
+   "p": 1.0,
+   "b": 2.0,
+   "o": 3.0,
+   "unit": "x EBITDA after wage",
+   "grade": "E",
+   "source": "Owner-dependent micro-broker with no inventory, contracts or brand; often unsellable. Team suggested 3-5x (E) for a scaled distributor."
+  },
+  "founder_ownership": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "unit": "fraction",
+   "grade": "E",
+   "source": "No outside capital assumed."
+  }
+ },
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Working capital to carry AR on ~$15-20k/month of POs (net 45-60) plus GL/product insurance with additional-insured endorsements",
+   "mechanism": "Lets him accept larger drive/HMI POs ($1-4k) without card limits",
+   "incremental_annual_ebitda": 3000,
+   "classification": "accelerates",
+   "precondition": ">=8 active accounts, >=20% realized gross margin, zero counterfeit/DOA incidents unresolved, DSO measured < 60"
+  },
+  {
+   "amount": 50000,
+   "buys": "A part-time purchasing/quote coordinator for a year",
+   "mechanism": "Frees founder time for plant visits",
+   "incremental_annual_ebitda": -10000,
+   "classification": "subsidises",
+   "precondition": "Only if founder is turning away RFQs and GP/account > $200/month"
+  },
+  {
+   "amount": 100000,
+   "buys": "Stocking 50-150 fast-moving obsolete SKUs bought at surplus auctions/liquidations",
+   "mechanism": "Converts the business into a surplus dealer (true margin comes from buying stock cheaply), competing with Artisan/Radwell",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Two years of RFQ history showing repeat SKUs and sell-through; testing/repair capability"
+  },
+  {
+   "amount": 500000,
+   "buys": "Inventory + test bench + 2 inside-sales reps + e-commerce SEO on part numbers",
+   "mechanism": "Becomes a small Radwell/IAC-style surplus house",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Proven sourcing edge (cheap liquidation supply) and technician partner; founder full-time"
+  },
+  {
+   "amount": 1000000,
+   "buys": "Acquisition of a small regional surplus/repair shop",
+   "mechanism": "Buy existing inventory, repair bench and customer list",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Operator experience; full-time founder"
+  },
+  {
+   "amount": 5000000,
+   "buys": "Roll-up of surplus/repair shops",
+   "mechanism": "Consolidation",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "Not credible for this founder in this decade"
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~8-9 active accounts at base GP/account $117 => founder alone, reachable in year 2-3 base.",
+  "5000": "~45 active accounts at base GP (beyond founder capacity of ~10 => coordinator needed) or ~17 accounts at optimistic $300 GP. Not reached in base.",
+  "10000": "~90 active accounts at base GP or ~35 at optimistic; requires reps + coordinator + stocking. Optimistic year 4-5 only.",
+  "25000": "~85-100 accounts at optimistic GP plus staff: only as a stocking surplus dealer, not a stockless broker.",
+  "50000": "Requires a different business (inventory-owning surplus/repair house with national SEO).",
+  "100000": "Not credible.",
+  "83333": "Would need ~$5-6M revenue at 25% GM with staff - Artisan/IAC scale; not credible for a stockless part-time broker.",
+  "250000": "Not credible."
+ }
+}
