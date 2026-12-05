@@ -20,3 +20,5 @@
 | D16 | Low | Robustness | Client disconnect mid-stream saves the user message without a reply (next turn has two user turns in a row); no per-conversation lock; no message-size limit; Guide and the 98-prototype semantic screen are rebuilt on ever… | open | BASELINE_AUDIT.md D16 |
 | D17 | Low | Docs | "searchable passages 663,049" vs. 23,631 conversation chunks; "~19%" attributed to `retrieval.json`; "400 editions" in CATALOG_REPORT vs 397; doctor reports "23631 passages" for chunks; LEDGER refers to a non-existent `H… | open | BASELINE_AUDIT.md D17 |
 | K1 | Medium | Data | Gītā chapter 13 numbering in the library is one off from the standard numbering (extra opening verse in some editions); knowledge refs must use library refs and the reader should show both | open | gita-ch01-03 author report |
+- K2 (check-g2): concept ids `vibhuti` and `vishvarupa` are used in Gītā ch. 10–11 notes but missing from knowledge/concepts.jsonl. Open.
+- K3: Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara, Māṇḍūkya have no English in the library, so no reading notes yet. Unblocked when acq-a ingests Hume (1921); then commission notes. Open.

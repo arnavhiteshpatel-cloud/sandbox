@@ -1,0 +1,370 @@
+"""Situation / concept layer for retrieval (Phase II; docs/phase2/changes/retrieval.md, knowledge/phase2/SPEC.md).
+
+Bridges how people describe their lives ("obsessed with getting promoted", "dhokha diya") to the passages a teacher
+would reach for, through the curated, library-checked knowledge files — never by keyword lists:
+
+  knowledge/situations*.jsonl      life situations: phrasings, underlying questions, concepts, curated loci + `why`,
+                                   practical wisdom, pitfalls
+  knowledge/loci/*.jsonl           reading notes per locus: plain meaning, applies_to situations, cautions, concepts
+  knowledge/concept_relations.jsonl  the concept graph (remedy_for, means_to, part_of, leads_to …)
+  knowledge/concepts*.jsonl        concepts with user-situation triggers
+
+Situation phrasings, titles and underlying questions, and each locus note's plain meaning and applies_to situations,
+are embedded with the library's embedder (multilingual-e5; cache ANANTA_HOME/vectors/kindex.<model>.npz). At query
+time the case file (summary, underlying question, values in tension, the person's own words) is matched to the
+nearest situations and notes; their curated loci become retrieval candidates carrying a rationale (the curator's
+`why`), and the concepts they carry are expanded one hop through the concept graph.
+
+Only entries whose `status` is in the configured set are used (default draft+checked while the checkers work;
+ANANTA_KNOWLEDGE_STATUS=checked restricts to checked entries).
+"""
+from __future__ import annotations
+
+import glob
+import hashlib
+import json
+import os
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from ..paths import REPO_ROOT, vectors_dir
+
+DEFAULT_STATUS = ("draft", "checked")
+USE_WEIGHT = {"primary": 1.0, "supporting": 0.8, "contrast": 0.45}
+# concept-graph edges followed from an active concept, with the weight passed on (one hop)
+EDGE_WEIGHT = {("remedy_for", "in"): 0.8,    # X remedy_for ACTIVE  → X
+               ("means_to", "in"): 0.6,      # X means_to ACTIVE    → X
+               ("part_of", "out"): 0.5,      # ACTIVE part_of Y     → Y
+               ("part_of", "in"): 0.4,       # X part_of ACTIVE     → X
+               ("depends_on", "out"): 0.4,
+               ("leads_to", "in"): 0.35}     # X leads_to ACTIVE    → X (the cause behind the active concept)
+# works whose concepts.jsonl key-verse numbering is the library's (MBh key loci there are BORI-numbered)
+_KEY_LOCI_WORKS = re.compile(r"^(?:bhagavad-gita|yoga-sutra|[a-z-]+-upanishad)$")
+
+
+def status_filter() -> tuple[str, ...]:
+    env = os.environ.get("ANANTA_KNOWLEDGE_STATUS")
+    if env:
+        return tuple(s.strip() for s in env.split(",") if s.strip())
+    return DEFAULT_STATUS
+
+
+def _load_jsonl(pattern: str) -> list[dict]:
+    out = []
+    for f in sorted(glob.glob(str(REPO_ROOT / "knowledge" / pattern))):
+        try:
+            for line in open(f, encoding="utf-8"):
+                line = line.strip()
+                if line and not line.startswith("//"):
+                    try:
+                        out.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        pass
+        except OSError:
+            pass
+    return out
+
+
+def _key(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
+def _norm_ref(ref) -> str:
+    return str(ref or "").strip().replace("–", "-").replace(":", ".")
+
+
+@dataclass
+class Candidate:
+    work_id: str
+    ref: str
+    ref_end: str | None
+    score: float
+    via: str                                  # situation:<id> | note | concept:<id>
+    why: str = ""
+    caution: str = ""
+    note: dict | None = None                  # the locus reading note, if one exists
+    extra: dict = field(default_factory=dict)
+
+
+class KnowledgeIndex:
+    def __init__(self, statuses: tuple[str, ...] | None = None, embedder=None):
+        self.statuses = tuple(statuses) if statuses else status_filter()
+        ok = lambda r: (r.get("status") or "draft") in self.statuses          # noqa: E731
+        self.notes = [n for n in _load_jsonl("loci/*.jsonl") if ok(n) and n.get("work_id") and n.get("ref")]
+        self.situations = [s for s in _load_jsonl("situations*.jsonl") if ok(s) and s.get("situation_id")]
+        self.relations = [r for r in _load_jsonl("concept_relations*.jsonl") if ok(r)]
+        self.concepts = {c["concept_id"]: c for c in _load_jsonl("concepts*.jsonl") if c.get("concept_id")}
+        self.embedder = embedder
+        self._note_at: dict[tuple[str, str], list[int]] = defaultdict(list)
+        for i, n in enumerate(self.notes):
+            self._note_at[(n["work_id"], _norm_ref(n["ref"]))].append(i)
+        self._notes_by_concept: dict[str, list[int]] = defaultdict(list)
+        for i, n in enumerate(self.notes):
+            for c in n.get("concepts") or []:
+                self._notes_by_concept[c].append(i)
+        self._out_edges: dict[str, list[dict]] = defaultdict(list)
+        self._in_edges: dict[str, list[dict]] = defaultdict(list)
+        for r in self.relations:
+            self._out_edges[r.get("from")].append(r)
+            self._in_edges[r.get("to")].append(r)
+        self._docs = self._make_docs()
+        self._mat: np.ndarray | None = None
+
+    # ---------------------------------------------------------------- documents to embed
+    def _make_docs(self) -> list[tuple[str, int, str]]:
+        docs: list[tuple[str, int, str]] = []
+        for i, s in enumerate(self.situations):
+            for t in [s.get("title")] + list(s.get("phrasings") or []) + list(s.get("underlying_questions") or []):
+                if t and str(t).strip():
+                    docs.append(("S", i, str(t).strip()))
+        for i, n in enumerate(self.notes):
+            docs.append(("L", i, f"{n.get('title', '')}. {n.get('plain', '')}".strip()))
+            for a in n.get("applies_to") or []:
+                sit = a.get("situation") if isinstance(a, dict) else str(a)
+                if sit:
+                    docs.append(("L", i, str(sit)))
+        cids = list(self.concepts)
+        self._concept_ids = cids
+        for i, cid in enumerate(cids):
+            c = self.concepts[cid]
+            trig = c.get("user_situation_triggers") or []
+            trig = trig if isinstance(trig, list) else [t for t in str(trig).split(";") if t.strip()]
+            for t in trig[:8]:
+                docs.append(("C", i, str(t).strip()))
+        return docs
+
+    def _path(self):
+        return vectors_dir() / f"kindex.{getattr(self.embedder, 'slug', 'emb')}.npz"
+
+    def attach(self, embedder=None, build: bool = False, progress=None) -> bool:
+        """Load (or with build=True compute) the vectors. Returns True when semantic matching is ready."""
+        if embedder is not None:
+            self.embedder = embedder
+        if self.embedder is None:
+            return False
+        keys = [_key(d[2]) for d in self._docs]
+        cache: dict[str, np.ndarray] = {}
+        p = self._path()
+        if p.exists():
+            try:
+                z = np.load(p)
+                cache = {(k.decode() if isinstance(k, bytes) else str(k)): v for k, v in zip(z["keys"], z["vecs"])}
+            except Exception:
+                cache = {}
+        missing = [i for i, k in enumerate(keys) if k not in cache]
+        if missing and not build:
+            # a few new entries (files still arriving) are embedded on the fly; a cold cache needs a build
+            if len(missing) > 64:
+                self._mat = None
+                return False
+        for b in range(0, len(missing), 32):
+            idx = missing[b:b + 32]
+            vecs = self.embedder.embed_docs([self._docs[i][2] for i in idx])
+            for i, v in zip(idx, vecs):
+                cache[keys[i]] = np.asarray(v, dtype=np.float16)
+            if progress:
+                progress(f"knowledge docs embedded {min(b + 32, len(missing))}/{len(missing)}")
+        if missing:
+            try:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                allk = sorted(cache)
+                tmp = p.with_suffix(".tmp.npz")
+                np.savez(tmp, keys=np.asarray(allk, dtype="S16"), vecs=np.stack([cache[k] for k in allk]))
+                tmp.replace(p)
+            except OSError:
+                pass
+        if not self._docs:
+            return False
+        self._mat = np.stack([cache[k] for k in keys]).astype(np.float32)
+        self._kind = np.array([d[0] for d in self._docs])
+        self._owner = np.array([d[1] for d in self._docs])
+        return True
+
+    @property
+    def ready(self) -> bool:
+        return self._mat is not None
+
+    # ---------------------------------------------------------------- matching
+    def _best_per_owner(self, qvecs: list[np.ndarray], kind: str, n: int) -> np.ndarray:
+        """For each owner of this doc kind: the best cosine over its docs and over the query vectors."""
+        best = np.full(n, -1.0, dtype=np.float32)
+        if not n or self._mat is None:
+            return best
+        sel = self._kind == kind
+        if not sel.any():
+            return best
+        mat, own = self._mat[sel], self._owner[sel]
+        for q in qvecs:
+            sims = mat @ np.asarray(q, dtype=np.float32)
+            np.maximum.at(best, own, sims)
+        return best
+
+    def match(self, qvecs: list[np.ndarray], k_situations: int = 3, k_notes: int = 12, k_concepts: int = 4,
+              margin: float = 0.035) -> dict:
+        """Situations, locus notes and concepts nearest to the case. A match is kept only within `margin` cosine of
+        the best of its kind (e5 cosines are compressed into ~0.75–0.92, so relative closeness is what tells)."""
+        out = {"situations": [], "notes": [], "concepts": []}
+        if self._mat is None or not qvecs:
+            return out
+        for kind, items, k, key in (("S", self.situations, k_situations, "situations"),
+                                    ("L", self.notes, k_notes, "notes"),
+                                    ("C", self._concept_ids, k_concepts, "concepts")):
+            best = self._best_per_owner(qvecs, kind, len(items))
+            if not len(items):
+                continue
+            order = np.argsort(-best)[:k]
+            top = float(best[order[0]]) if len(order) else 0.0
+            out[key] = [(items[i], float(best[i]), float(best[i]) - top) for i in order
+                        if float(best[i]) >= top - margin]
+        return out
+
+    def note_for(self, work_id: str, ref: str, ref_end: str | None = None) -> dict | None:
+        """The reading note for this locus: exact start ref, else a note whose range contains it."""
+        r = _norm_ref(ref)
+        hit = self._note_at.get((work_id, r))
+        if hit:
+            return self.notes[hit[0]]
+        m = re.fullmatch(r"(.*?)(\d+)", r)
+        if not m:
+            return None
+        head, v = m.group(1), int(m.group(2))
+        for n in self.notes:
+            if n["work_id"] != work_id:
+                continue
+            nr = _norm_ref(n["ref"])
+            mm = re.fullmatch(r"(.*?)(\d+)", nr)
+            if not mm or mm.group(1) != head or not n.get("ref_end"):
+                continue
+            end = _norm_ref(n["ref_end"])
+            end = end[len(head):] if end.startswith(head) else end
+            if end.isdigit() and int(mm.group(2)) <= v <= int(end):
+                return n
+        return None
+
+    # ---------------------------------------------------------------- candidates
+    def situation_candidates(self, situations: list[tuple[dict, float, float]]) -> list[list[Candidate]]:
+        """One ranked list per matched situation: its curated loci in curated order, weighted by use."""
+        lists = []
+        for s, sim, rel in situations:
+            lst = []
+            for j, l in enumerate(s.get("loci") or []):
+                if not l.get("work_id") or not l.get("ref"):
+                    continue
+                w = USE_WEIGHT.get(l.get("use") or "supporting", 0.7)
+                lst.append(Candidate(l["work_id"], _norm_ref(l["ref"]), l.get("ref_end"), score=w, via=
+                                     f"situation:{s['situation_id']}", why=l.get("why") or "",
+                                     caution=l.get("caution") or "",
+                                     note=self.note_for(l["work_id"], l["ref"], l.get("ref_end")),
+                                     extra={"use": l.get("use"), "sim": sim, "rel": rel}))
+            lst.sort(key=lambda c: -c.score)          # stable: curated order within the same use
+            lists.append(lst)
+        return lists
+
+    def note_candidates(self, notes: list[tuple[dict, float, float]]) -> list[Candidate]:
+        out = []
+        for n, sim, rel in notes:
+            app = [a.get("situation") for a in (n.get("applies_to") or []) if isinstance(a, dict)]
+            out.append(Candidate(n["work_id"], _norm_ref(n["ref"]), n.get("ref_end"), score=sim, via="note",
+                                 why=n.get("title") or "", note=n, extra={"sim": sim, "rel": rel,
+                                                                          "applies": app[:2]}))
+        return out
+
+    def active_concepts(self, matched: dict) -> dict[str, float]:
+        """Concept weights from the matched situations, notes and concept triggers, expanded one hop."""
+        w: dict[str, float] = defaultdict(float)
+        for s, sim, rel in matched.get("situations", []):
+            for c in s.get("concepts") or []:
+                w[c] = max(w[c], 1.0 + rel * 10)
+        for n, sim, rel in matched.get("notes", [])[:6]:
+            for c in n.get("concepts") or []:
+                w[c] = max(w[c], 0.7 + rel * 10)
+        for cid, sim, rel in matched.get("concepts", []):
+            w[cid] = max(w[cid], 0.9 + rel * 10)
+        base = dict(w)
+        for c, cw in base.items():
+            for r in self._in_edges.get(c, []):
+                ew = EDGE_WEIGHT.get((r.get("relation"), "in"))
+                if ew and r.get("from"):
+                    w[r["from"]] = max(w[r["from"]], cw * ew)
+            for r in self._out_edges.get(c, []):
+                ew = EDGE_WEIGHT.get((r.get("relation"), "out"))
+                if ew and r.get("to"):
+                    w[r["to"]] = max(w[r["to"]], cw * ew)
+        return {c: v for c, v in w.items() if v > 0}
+
+    def concept_candidates(self, concepts: dict[str, float], limit: int = 30) -> list[Candidate]:
+        """Loci attached to the active concepts: notes tagged with them (more shared concepts rank higher), the
+        concept graph's own loci, and concepts.jsonl key verses where the numbering is the library's."""
+        score: dict[tuple, float] = defaultdict(float)
+        meta: dict[tuple, Candidate] = {}
+        for c, cw in concepts.items():
+            for i in self._notes_by_concept.get(c, []):
+                n = self.notes[i]
+                key = (n["work_id"], _norm_ref(n["ref"]), n.get("ref_end"))
+                score[key] += cw
+                meta.setdefault(key, Candidate(n["work_id"], _norm_ref(n["ref"]), n.get("ref_end"), 0.0,
+                                               via=f"concept:{c}", why=n.get("title") or "", note=n))
+            for r in self._out_edges.get(c, []) + self._in_edges.get(c, []):
+                for l in r.get("loci") or []:
+                    if l.get("work_id") and l.get("ref"):
+                        key = (l["work_id"], _norm_ref(l["ref"]), l.get("ref_end"))
+                        score[key] += 0.5 * cw
+                        meta.setdefault(key, Candidate(l["work_id"], key[1], l.get("ref_end"), 0.0, via=f"concept:{c}",
+                                                       why=r.get("note") or "", note=self.note_for(*key)))
+            con = self.concepts.get(c) or {}
+            for l in con.get("key_loci") or []:
+                cand = self._key_locus(l)
+                if cand:
+                    key = (cand[0], cand[1], cand[2])
+                    score[key] += 0.6 * cw
+                    meta.setdefault(key, Candidate(cand[0], cand[1], cand[2], 0.0, via=f"concept:{c}",
+                                                   why=l.get("why") or "", note=self.note_for(*key)))
+        ranked = sorted(score, key=lambda k: -score[k])[:limit]
+        out = []
+        for k in ranked:
+            c = meta[k]
+            c.score = score[k]
+            out.append(c)
+        return out
+
+    @staticmethod
+    def _key_locus(l: dict) -> tuple[str, str, str | None] | None:
+        """concepts.jsonl key locus {"work": "Bhagavad Gītā", "ref": "2.47–50"} → (work_id, ref, ref_end), only for
+        works whose numbering there is the library's (Gītā outside chapter 13, Yoga-sūtra, Upaniṣads)."""
+        from ..textutil import fold
+        name = fold(l.get("work") or "")
+        wid = None
+        if "gita" in name and "bhagavad" in name or name in ("gita", "bhagavad gita"):
+            wid = "bhagavad-gita"
+        elif "yoga sutra" in name:
+            wid = "yoga-sutra"
+        else:
+            m = re.search(r"\b(katha|kena|isha|isa|mundaka|prashna|prasna|aitareya|chandogya)\b.*upani", name)
+            if m:
+                wid = {"isa": "isha", "prasna": "prashna"}.get(m.group(1), m.group(1)) + "-upanishad"
+        if not wid or not _KEY_LOCI_WORKS.match(wid):
+            return None
+        first = re.split(r"\s*[;,]\s*", (l.get("ref") or "").strip())[0]
+        m = re.fullmatch(r"(\d+(?:\.\d+)*?)(?:\.(\d+))?(?:\s*[–-]\s*(\d+))?(?:\s*ff\.?)?", first)
+        if not m:
+            return None
+        head, v, end = m.group(1), m.group(2), m.group(3)
+        if wid == "bhagavad-gita" and head.split(".")[0] == "13":
+            return None
+        if not v:
+            return None
+        return wid, f"{head}.{v}", (f"{head}.{end}" if end else None)
+
+    def concept_queries(self, concepts: dict[str, float], k: int = 2) -> list[str]:
+        """Deterministic query expansion: the glosses and definition of the strongest concepts."""
+        out = []
+        for c in sorted(concepts, key=lambda x: -concepts[x])[:k]:
+            con = self.concepts.get(c)
+            if not con:
+                continue
+            gl = ", ".join((con.get("english_glosses") or [])[:3])
+            out.append(f"{gl}: {con.get('definition', '')}"[:300])
+        return out

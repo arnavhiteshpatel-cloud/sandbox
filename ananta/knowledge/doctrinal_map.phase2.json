@@ -1,0 +1,1447 @@
+{
+ "meta": {
+  "description": "Phase II additions to knowledge/doctrinal_map.json: further doctrinal questions on which schools differ, same schema and school ids. Drafted by situations-3; status draft, to be checked.",
+  "version": "phase2-draft",
+  "author": "situations-3",
+  "status": "draft",
+  "school_ids_note": "Same ids as doctrinal_map.json; 'lokayata' (Cārvāka materialism) is added as a non-Vedic school id."
+ },
+ "questions": [
+  {
+   "question_id": "existence-of-god",
+   "question": "Can the existence of God (Īśvara) be known or proved, and by what means of knowledge?",
+   "positions": [
+    {
+     "school": "nyaya",
+     "position": "God can be established by inference: the earth, mountains and bodies are effects, effects have intelligent makers, so the world has an omniscient maker (Īśvara) who also dispenses the fruits of karma.",
+     "key_texts": [
+      "Udayana, Nyāyakusumāñjali (book 5, approximate)",
+      "Sarvadarśanasaṅgraha ch. 11 (Akṣapāda/Nyāya), Cowell–Gough paras 17–22"
+     ],
+     "practical_consequence": "Reason is a legitimate path to God; doubts can be met with argument.",
+     "sources": [
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21",
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Classical Mīmāṃsakas (e.g. Kumārila) reject a creator God and an author of the Veda: the Veda is authorless and eternal, and ritual works through its own unseen potency, not divine dispensation.",
+     "key_texts": [
+      "Sarvadarśanasaṅgraha ch. 12 (Jaimini), on the Veda's authorlessness",
+      "Kumārila, Ślokavārttika (approximate)"
+     ],
+     "practical_consequence": "A fully 'orthodox' Vedic school can be non-theistic; belief in a creator is not the test of belonging.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)",
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "Classical Sāṃkhya needs no God: unconscious Nature (prakṛti) acts for the soul's liberation as milk flows for the calf; a compassionate creator is incoherent given suffering.",
+     "key_texts": [
+      "Sāṃkhyakārikā 57",
+      "Sarvadarśanasaṅgraha ch. 14 (Sāṃkhya), Cowell–Gough paras 17–19"
+     ],
+     "practical_consequence": "Liberation through discrimination does not depend on a creator.",
+     "sources": [
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)",
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Īśvara is a special self untouched by afflictions, karma and its fruits, the unsurpassed seed of omniscience and teacher of the ancients, designated by OM; devotion to Īśvara is a means to samādhi.",
+     "key_texts": [
+      "Yoga Sūtra 1.23–28",
+      "Yoga Sūtra 2.45"
+     ],
+     "practical_consequence": "God is approached through devotion and meditation rather than proved.",
+     "sources": [
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Brahman is not an object of perception or inference; it is known through scripture (śruti) and realised through inquiry; reasoning supports but cannot independently establish it.",
+     "key_texts": [
+      "Brahma Sūtra 1.1.2–3",
+      "Brahma Sūtra 2.1.11 (tarkāpratiṣṭhānāt)",
+      "Śaṅkara, Brahmasūtrabhāṣya 1.1.2–3"
+     ],
+     "practical_consequence": "Guidance points to inquiry and teaching, not proofs.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/",
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary by Śaṅkarācārya, SBE 34 & 38 (Oxford, 1890–96)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Rāmānuja sets out the Nyāya inference to a world-maker in detail and rejects it: inference cannot establish the Lord; Brahman with its qualities is known from scripture alone.",
+     "key_texts": [
+      "Rāmānuja, Śrībhāṣya 1.1.3"
+     ],
+     "practical_consequence": "Faith rests on revelation and the Lord's self-disclosure, not on natural theology.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary of Rāmānuja, SBE 48 (Oxford, 1904)",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)",
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    },
+    {
+     "school": "lokayata",
+     "position": "The Cārvāka/Lokāyata accept perception alone as valid; there is no God, no soul surviving the body, no world beyond.",
+     "key_texts": [
+      "Sarvadarśanasaṅgraha ch. 1 (Cārvāka)"
+     ],
+     "practical_consequence": "Preserved mostly through opponents' summaries; shows radical scepticism within Indian thought.",
+     "sources": [
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)",
+      "Ramkrishna Bhattacharya, Studies on the Cārvāka/Lokāyata (Anthem Press, 2011)"
+     ]
+    },
+    {
+     "school": "upanishadic",
+     "position": "The ultimate is beyond speech, mind and eye, not attained by argument; it is apprehended as 'it is' and through teaching and realisation.",
+     "key_texts": [
+      "Kaṭha Upaniṣad 1.2.9; 2.3.12–13",
+      "Kena Upaniṣad 1.4–5; 2.3"
+     ],
+     "practical_consequence": "Encourages humility about proofs and openness to experience.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Kabīr and other sants say God is near and within, found by love and inner seeking rather than temple, mosque or learned argument.",
+     "key_texts": [
+      "Songs of Kabir (Tagore) I, IX"
+     ],
+     "practical_consequence": "Turns the question from proof to search.",
+     "sources": [
+      "Linda Hess & Shukdev Singh (trans.), The Bījak of Kabir (Oxford UP, 2002); public-domain trans. Rabindranath Tagore, Songs of Kabir (1915)"
+     ]
+    }
+   ],
+   "broad_agreement": "The classical schools treated God's existence as a question of valid means of knowledge (pramāṇa), and several orthodox schools (Mīmāṃsā, classical Sāṃkhya) were non-theistic; there is no single Hindu position.",
+   "notes": "Respect atheist and agnostic users; doubt has a long place in the tradition. Do not present the Nyāya proof as decisive or quote Gītā 16.8 ('demonic' denial) at sincere questioners.",
+   "triggers": [
+    "does god exist",
+    "god exist*",
+    "proof of god",
+    "prove god",
+    "atheis*",
+    "agnostic",
+    "nastik",
+    "nāstika",
+    "is god real",
+    "bhagwan hai",
+    "existence of god",
+    "charvaka",
+    "cārvāka",
+    "lokayata",
+    "lokāyata",
+    "believe in god"
+   ]
+  },
+  {
+   "question_id": "purpose-of-creation",
+   "question": "Why is there a world at all — why does God (or Nature) create?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Creation is the Lord's play (līlā), without need or purpose; but the scriptural account of creation concerns the apparent world of name and form, not the highest reality.",
+     "key_texts": [
+      "Brahma Sūtra 2.1.33 with Śaṅkara's commentary"
+     ],
+     "practical_consequence": "Creation questions are answered at the level of appearance; the deeper question turns to the Self.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary by Śaṅkarācārya, SBE 34 & 38 (Oxford, 1890–96)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Brahman, whose wishes are all fulfilled, creates, sustains and withdraws the world as sport (līlā); the real world is his body and the field in which souls work toward release.",
+     "key_texts": [
+      "Brahma Sūtra 2.1.33 with Rāmānuja's commentary"
+     ],
+     "practical_consequence": "The world is real and meaningful as God's play and the soul's field.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary of Rāmānuja, SBE 48 (Oxford, 1904)",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "Nature evolves for the sake of the soul — first for its experience, then for its liberation; once the soul discriminates itself from Nature, Nature ceases for it 'like a dancer who has shown herself'.",
+     "key_texts": [
+      "Sāṃkhyakārikā 21, 56–59"
+     ],
+     "practical_consequence": "The world is a teacher whose purpose is fulfilled in freedom.",
+     "sources": [
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "God creates in accordance with the unseen merit and demerit (adṛṣṭa) of souls, so that they may experience the fruits of their actions.",
+     "key_texts": [
+      "Udayana, Nyāyakusumāñjali (approximate)"
+     ],
+     "practical_consequence": "Creation is ordered to moral consequence.",
+     "sources": [
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Śiva performs five acts — creation, maintenance, dissolution, concealment and grace — out of compassion, so that souls bound by mala may exhaust karma and become ripe for liberation.",
+     "key_texts": [
+      "Śaiva Āgamas",
+      "Meykaṇṭār, Civañāṉapōtam"
+     ],
+     "practical_consequence": "Even concealment and hardship are framed within a purpose of grace.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)"
+     ]
+    },
+    {
+     "school": "pratyabhijna",
+     "position": "Free consciousness (Śiva) manifests the universe out of its own autonomy (svātantrya), performing the five acts; the world is Śiva's self-expression, not an illusion.",
+     "key_texts": [
+      "Kṣemarāja, Pratyabhijñāhṛdayam 1 and 10"
+     ],
+     "practical_consequence": "World-affirming: ordinary experience is the field of recognition.",
+     "sources": [
+      "'Kashmiri Shaiva Philosophy', Internet Encyclopedia of Philosophy, https://iep.utm.edu/kashmiri/"
+     ]
+    },
+    {
+     "school": "upanishadic",
+     "position": "Being 'thought: may I be many, may I grow forth' and sent forth the elements — creation as the One's self-multiplication.",
+     "key_texts": [
+      "Chāndogya Upaniṣad 6.2.3"
+     ],
+     "practical_consequence": "Grounds the unity of all beings.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    }
+   ],
+   "broad_agreement": "Theistic schools agree God does not create from lack or need; explanations appeal to play, to souls' karma, or to grace.",
+   "notes": "Līlā means play from fullness, not that suffering is a game; pair with the theodicy question when suffering is in view.",
+   "triggers": [
+    "why did god create",
+    "purpose of creation",
+    "why create",
+    "why is there a world",
+    "lila",
+    "līlā",
+    "leela",
+    "divine play",
+    "god's play",
+    "why does anything exist",
+    "srishti",
+    "sṛṣṭi"
+   ]
+  },
+  {
+   "question_id": "theodicy",
+   "question": "If God is good and powerful, why do evil and suffering exist (the problem of evil at the level of God, not of an individual's deserving)?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "The Lord is not partial or cruel: like rain falling on different seeds, he creates according to beings' merit and demerit; since saṃsāra is beginningless there is no first unjust act. Ultimately the world-appearance belongs to ignorance.",
+     "key_texts": [
+      "Brahma Sūtra 2.1.34–36 with Śaṅkara's commentary"
+     ],
+     "practical_consequence": "Defends God's fairness in general; must not be turned into a verdict on any person.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary by Śaṅkarācārya, SBE 34 & 38 (Oxford, 1890–96)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The same sūtras: God dispenses according to karma; as inner controller he consents to the soul's own initiative, so the soul, not God, initiates wrong.",
+     "key_texts": [
+      "Brahma Sūtra 2.1.34–35; 2.3.40–41 (Rāmānuja's numbering) with Śrībhāṣya"
+     ],
+     "practical_consequence": "Moral responsibility stays with agents; God supports and corrects.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary of Rāmānuja, SBE 48 (Oxford, 1904)",
+      "Julius Lipner, The Face of Truth: A Study of Meaning and Metaphysics in the Vedāntic Theology of Rāmānuja (SUNY, 1986)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Souls have beginningless intrinsic natures (svarūpa); God's justice brings each soul's nature to its fruition, so differences are not God's arbitrary doing.",
+     "key_texts": [
+      "Madhva, Brahmasūtrabhāṣya 2.1 (approximate)"
+     ],
+     "practical_consequence": "Stresses God's justice and souls' intrinsic differences; critics find the doctrine of eternally bound souls harsh.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/"
+     ]
+    },
+    {
+     "school": "samkhya",
+     "position": "Suffering counts against a compassionate creator: before creation there was no pain to pity, after creation he would have caused it — so there is no such creator.",
+     "key_texts": [
+      "Sarvadarśanasaṅgraha ch. 14, Cowell–Gough para 19"
+     ],
+     "practical_consequence": "Locates the problem in Nature and ignorance, solved by discrimination.",
+     "sources": [
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)",
+      "Gerald James Larson, Classical Sāṃkhya: An Interpretation of Its History and Meaning (2nd ed., Motilal Banarsidass, 1979)"
+     ]
+    },
+    {
+     "school": "shaiva-siddhanta",
+     "position": "Suffering is part of the ripening of the soul's innate impurity (mala) under Śiva's concealing power, which serves the eventual descent of grace.",
+     "key_texts": [
+      "Śaiva Āgamas",
+      "Meykaṇṭār, Civañāṉapōtam"
+     ],
+     "practical_consequence": "Hardship is framed within a purpose of grace — offered only if the person finds it helpful.",
+     "sources": [
+      "Richard H. Davis, Ritual in an Oscillating Universe: Worshipping Śiva in Medieval India (Princeton UP, 1991)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Draupadī accuses the Creator of playing with creatures like toys and favouring the wicked; Yudhiṣṭhira answers that dharma is done for its own sake and should not be doubted; the epic leaves both voices standing.",
+     "key_texts": [
+      "Mahābhārata 3.31–32 (Ganguli 3.30–31)"
+     ],
+     "practical_consequence": "Protest and trust are both part of the tradition.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Hindu mythology offers many, mutually inconsistent accounts of the origin of evil (the gods' own needs, karma, time, demonic forces) rather than one systematic theodicy.",
+     "key_texts": [
+      "O'Flaherty, The Origins of Evil in Hindu Mythology"
+     ],
+     "practical_consequence": "Avoid presenting any single answer as 'the Hindu solution'.",
+     "sources": [
+      "Wendy Doniger O'Flaherty, The Origins of Evil in Hindu Mythology (University of California Press, 1976)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most theistic schools defend God's justice by appeal to beginningless karma rather than by denying suffering; all treat relieving suffering as a duty.",
+   "notes": "Philosophical form only; for anger at God after a loss, respond to the person first. Never use karma theodicy to judge an individual. See also suffering-and-karma.",
+   "triggers": [
+    "problem of evil",
+    "why does god allow",
+    "why evil",
+    "theodicy",
+    "god allows suffering",
+    "why did god create suffering",
+    "if god is good",
+    "all powerful god",
+    "omnipotent",
+    "why is there evil"
+   ]
+  },
+  {
+   "question_id": "efficacy-of-prayer-and-ritual",
+   "question": "Does prayer or ritual change outcomes, and how?",
+   "positions": [
+    {
+     "school": "mimamsa",
+     "position": "Correctly performed Vedic rites produce their results through an unseen potency (apūrva) generated by the act itself, not through a deity's favour.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 2.1 (apūrva, approximate)",
+      "Sarvadarśanasaṅgraha ch. 12"
+     ],
+     "practical_consequence": "Ritual precision matters; outcomes follow from the act.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)",
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The Lord alone, pleased by sacrifices, gifts, offerings and meditation, bestows rewards in this world and the next, and release.",
+     "key_texts": [
+      "Brahma Sūtra 3.2.37 (Rāmānuja; Śaṅkara's 3.2.38) with Śrībhāṣya"
+     ],
+     "practical_consequence": "Prayer is a relationship with a responsive Lord.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary of Rāmānuja, SBE 48 (Oxford, 1904)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The Gītā accepts petitionary devotees (the distressed, the seeker of goods) as noble, grants desires to those who worship with faith, and promises security (yoga-kṣema) to the single-minded, while calling the fruits of desire-prompted worship finite.",
+     "key_texts": [
+      "Gītā 7.16–23",
+      "Gītā 9.22"
+     ],
+     "practical_consequence": "Asking is legitimate; devotion is invited beyond asking.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Desire-prompted (kāmya) worship yields finite fruit; worship's deeper value is purifying the mind for knowledge, which no action produces.",
+     "key_texts": [
+      "Gītā 7.23 with Śaṅkara's commentary"
+     ],
+     "practical_consequence": "Prayer as inner preparation more than outer bargain.",
+     "sources": [
+      "A. Mahadeva Sastri (trans.), The Bhagavad-Gita with the Commentary of Sri Sankaracharya (1897)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Devotion to Īśvara (īśvara-praṇidhāna) and recitation lead toward samādhi and communion with one's chosen deity.",
+     "key_texts": [
+      "Yoga Sūtra 1.23; 2.1; 2.44–45"
+     ],
+     "practical_consequence": "Prayer and recitation as contemplative practice.",
+     "sources": [
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Kabīr mocks loud calling ('Is your Lord deaf?') and sees asking as a disease; God gives without being asked.",
+     "key_texts": [
+      "Songs of Kabir (Tagore) LX, LXVII, LXXXIV"
+     ],
+     "practical_consequence": "Turns prayer from petition to love and attention.",
+     "sources": [
+      "Linda Hess & Shukdev Singh (trans.), The Bījak of Kabir (Oxford UP, 2002); public-domain trans. Rabindranath Tagore, Songs of Kabir (1915)"
+     ]
+    }
+   ],
+   "broad_agreement": "Nearly all traditions treat prayer and worship as transforming the one who prays; they differ on whether and how they change outward events.",
+   "notes": "Never imply unanswered prayer means weak faith or bad karma; never present ritual as a substitute for medical, legal or financial help.",
+   "triggers": [
+    "does prayer work",
+    "prayer work*",
+    "power of prayer",
+    "prayers answered",
+    "unanswered prayer",
+    "prarthana",
+    "prārthanā",
+    "do mantras work",
+    "does puja work",
+    "remedies work",
+    "vrat work*",
+    "god listen*"
+   ]
+  },
+  {
+   "question_id": "worship-of-many-deities",
+   "question": "May one worship several deities, or should devotion be exclusive (ananya-bhakti)?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Smārta practice treats the deities as forms of one Brahman; a worshipper may choose an iṣṭa-devatā (often among Śiva, Viṣṇu, Devī, Sūrya and Gaṇeśa) and honour the others.",
+     "key_texts": [
+      "Ṛgveda 1.164.46"
+     ],
+     "practical_consequence": "Plural worship with a personal focus is fully legitimate.",
+     "sources": [
+      "C.J. Fuller, The Camphor Flame: Popular Hinduism and Society in India (Princeton UP, 1992)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "Those who have taken refuge in Nārāyaṇa should worship him alone; other deities are respected as part of his body but not approached for refuge (devatāntara is avoided).",
+     "key_texts": [
+      "Gītā 9.22–23 with Rāmānuja's commentary",
+      "Nammāḻvār, Tiruvāymoḻi"
+     ],
+     "practical_consequence": "Exclusive devotion is the ideal for the surrendered devotee.",
+     "sources": [
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)",
+      "Vasudha Narayanan, The Way and the Goal: Expressions of Devotion in the Early Śrī Vaiṣṇava Tradition (Institute for Vaishnava Studies, 1987)"
+     ]
+    },
+    {
+     "school": "dvaita",
+     "position": "Viṣṇu alone is supreme; other gods occupy graded places (tāratamya) as his devotees and may be honoured in that place, not as independent supremes.",
+     "key_texts": [
+      "Madhva, Mahābhāratatātparyanirṇaya (approximate)"
+     ],
+     "practical_consequence": "Worship is ordered by hierarchy under Viṣṇu.",
+     "sources": [
+      "B.N.K. Sharma, Philosophy of Śrī Madhvācārya (rev. ed., Motilal Banarsidass, 1986)",
+      "Valerie Stoker, 'Madhva', Internet Encyclopedia of Philosophy, https://iep.utm.edu/madhva/"
+     ]
+    },
+    {
+     "school": "virashaiva",
+     "position": "Śiva alone is to be worshipped, through the personal iṣṭaliṅga; the vacana poets reject worship of other gods.",
+     "key_texts": [
+      "Basavaṇṇa's vacanas"
+     ],
+     "practical_consequence": "Exclusive and personal devotion.",
+     "sources": [
+      "A.K. Ramanujan, Speaking of Śiva (Penguin, 1973)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Worshippers of other gods reach Kṛṣṇa 'though not according to rule' and obtain finite fruits; exclusive devotees receive security; Kṛṣṇa steadies whatever faith a person has.",
+     "key_texts": [
+      "Gītā 7.20–23; 9.22–23"
+     ],
+     "practical_consequence": "Inclusive but ranked.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "One may meditate on whatever object one finds agreeable; study and recitation bring communion with one's chosen deity (iṣṭa-devatā).",
+     "key_texts": [
+      "Yoga Sūtra 1.39; 2.44"
+     ],
+     "practical_consequence": "Classical warrant for a personally chosen focus.",
+     "sources": [
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Everyday Hindu practice commonly combines household, lineage (kula), village and personal deities with one favoured focus.",
+     "key_texts": [
+      "Fuller, The Camphor Flame"
+     ],
+     "practical_consequence": "Plural allegiance is ordinary practice, not confusion.",
+     "sources": [
+      "C.J. Fuller, The Camphor Flame: Popular Hinduism and Society in India (Princeton UP, 1992)"
+     ]
+    }
+   ],
+   "broad_agreement": "All traditions allow a personal focus of devotion; they differ on whether other deities may also be worshipped.",
+   "notes": "Do not rank deities on Ananta's authority; mirror the user's sampradāya. Distinct from supreme-deity (who is highest).",
+   "triggers": [
+    "ishta devata",
+    "iṣṭa-devatā",
+    "ishta",
+    "which god should i worship",
+    "worship more than one god",
+    "worship many gods",
+    "kuldevta",
+    "kuladevata",
+    "kula devata",
+    "choose a deity",
+    "ananya bhakti",
+    "exclusive devotion"
+   ]
+  },
+  {
+   "question_id": "moksha-vs-svarga",
+   "question": "Is the goal heaven (svarga) or liberation beyond it — and what is liberation like?",
+   "positions": [
+    {
+     "school": "mimamsa",
+     "position": "Early Mīmāṃsā takes heaven (svarga) as the fruit of sacrifice ('one desiring heaven should sacrifice'); later Mīmāṃsakas added liberation as the cessation of rebirth.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 6.1 (approximate)",
+      "Sarvadarśanasaṅgraha ch. 12"
+     ],
+     "practical_consequence": "Ritual action directed at defined results.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)"
+     ]
+    },
+    {
+     "school": "upanishadic",
+     "position": "Heavens gained by works are temporary; sacrifices are 'frail boats'; those on the southern path return, those who know go beyond.",
+     "key_texts": [
+      "Muṇḍaka 1.2.7–10",
+      "Praśna 1.9–10",
+      "Chāndogya 5.10"
+     ],
+     "practical_consequence": "Points beyond reward to freedom.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Heaven is enjoyed until merit is exhausted, then one returns; the sage Mudgala refuses heaven on learning its defects and seeks liberation.",
+     "key_texts": [
+      "Gītā 8.16; 9.20–21",
+      "Mahābhārata 3.246–247 (Ganguli 3.258–259)"
+     ],
+     "practical_consequence": "Heaven is not the final goal.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Mokṣa is not a place or a product but the realisation of one's identity with Brahman, possible in this life (jīvanmukti).",
+     "key_texts": [
+      "Bṛhadāraṇyaka 4.4.6",
+      "Śaṅkara, Upadeśasāhasrī"
+     ],
+     "practical_consequence": "Freedom is to be recognised now.",
+     "sources": [
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "vishishtadvaita",
+     "position": "The liberated soul reaches the Lord's supreme abode (Vaikuṇṭha/paramapada), keeps its individuality and enjoys Brahman's bliss in service.",
+     "key_texts": [
+      "Brahma Sūtra 4.4 with Śrībhāṣya",
+      "Gītā 8.24"
+     ],
+     "practical_consequence": "Liberation is communion, not dissolution.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary of Rāmānuja, SBE 48 (Oxford, 1904)",
+      "John B. Carman, The Theology of Rāmānuja (Yale UP, 1974)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Pure love (prema) for Kṛṣṇa is the highest goal, beyond even liberation; pure devotees decline forms of mukti without service.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 3.29.13"
+     ],
+     "practical_consequence": "Love, not escape, is the aim.",
+     "sources": [
+      "Ravi M. Gupta, The Caitanya Vaiṣṇava Vedānta of Jīva Gosvāmī (Routledge, 2007)",
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)"
+     ]
+    },
+    {
+     "school": "nyaya",
+     "position": "Liberation (apavarga) is the absolute cessation of pain — and with it of all the self's specific qualities.",
+     "key_texts": [
+      "Nyāya Sūtra 1.1.22",
+      "Sarvadarśanasaṅgraha ch. 11"
+     ],
+     "practical_consequence": "A minimalist goal; critics called it stone-like.",
+     "sources": [
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)",
+      "Matthew R. Dasti, 'Indian Rational Theology: Proof, Justification, and Epistemic Liberality in Nyāya's Argument for God', Asian Philosophy 21.1 (2011): 1–21"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Kaivalya: consciousness abides in its own nature, isolated from the play of Nature.",
+     "key_texts": [
+      "Yoga Sūtra 4.34"
+     ],
+     "practical_consequence": "Freedom as stillness of mind and isolation of the seer.",
+     "sources": [
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali (North Point Press, 2009)"
+     ]
+    }
+   ],
+   "broad_agreement": "After the Upaniṣads, nearly all schools agree heavens are temporary and the highest goal lies beyond them; they disagree on what that goal is.",
+   "notes": "If a user fears 'disappearing', present the theistic accounts as well as Advaita. See also afterlife-and-rebirth, liberation-in-this-life.",
+   "triggers": [
+    "moksha",
+    "mokṣa",
+    "moksh",
+    "mukti",
+    "liberation",
+    "heaven",
+    "swarg",
+    "svarga",
+    "vaikuntha",
+    "vaikuṇṭha",
+    "kaivalya",
+    "nirvana",
+    "will i disappear"
+   ]
+  },
+  {
+   "question_id": "sexuality-and-spirituality",
+   "question": "Is sexual desire an obstacle to spiritual life, or can it belong to it?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "Sexual union belongs within marriage as part of householder dharma — for progeny and also for the couple; adultery is condemned; celibacy marks studentship and renunciation.",
+     "key_texts": [
+      "Manusmṛti 3.45–50 (approximate)"
+     ],
+     "practical_consequence": "Regulated sexuality is dharma, not sin, for householders.",
+     "sources": [
+      "Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation of the Mānava-Dharmaśāstra (Oxford UP, 2005)",
+      "Patrick Olivelle, The Āśrama System: The History and Hermeneutics of a Religious Institution (Oxford UP, 1993)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The Gītā identifies the divine with 'desire not contrary to dharma' while calling compulsive desire the enemy; in the Śānti-parvan debate Bhīma argues desire (kāma) moves all aims.",
+     "key_texts": [
+      "Gītā 7.11; 3.37",
+      "Mahābhārata 12.161 (Ganguli 12.167)"
+     ],
+     "practical_consequence": "Desire is judged by its alignment with dharma, not condemned outright.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Vātsyāyana's Kāmasūtra (c. 3rd century CE) treats kāma as one of the three aims of life, to be cultivated as an art in balance with dharma and artha.",
+     "key_texts": [
+      "Kāmasūtra 1.2"
+     ],
+     "practical_consequence": "Classical culture did not see erotic life as inherently unspiritual.",
+     "sources": [
+      "Wendy Doniger & Sudhir Kakar (trans.), Kamasutra (Oxford World's Classics, 2002)"
+     ]
+    },
+    {
+     "school": "yoga",
+     "position": "Brahmacarya is one of the five yamas; its perfection brings vigour; for renunciants it means celibacy, while many later and modern teachers read it for householders as restraint and fidelity.",
+     "key_texts": [
+      "Yoga Sūtra 2.30, 2.38"
+     ],
+     "practical_consequence": "Restraint supports concentration; the scope of the vow is contested.",
+     "sources": [
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Selfish desire (kāma) is distinguished from selfless love (prema); erotic imagery of Rādhā and Kṛṣṇa expresses transcendent love and is not a licence for sexual practice.",
+     "key_texts": [
+      "Bhāgavata Purāṇa 10.29–33 (rāsa-līlā)",
+      "Rūpa Gosvāmī, Bhaktirasāmṛtasindhu"
+     ],
+     "practical_consequence": "Eros is transfigured into devotion; practitioners keep restraint.",
+     "sources": [
+      "David L. Haberman, Acting as a Way of Salvation: A Study of Rāgānugā Bhakti Sādhana (Oxford UP, 1988)",
+      "Ravi M. Gupta, The Caitanya Vaiṣṇava Vedānta of Jīva Gosvāmī (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "shakta",
+     "position": "Some Kaula tantric lineages used ritualised sexuality for initiates as a transgressive rite; other tantric authors interpreted it internally; most tantric practice is not sexual.",
+     "key_texts": [
+      "Abhinavagupta, Tantrāloka 29 (approximate)"
+     ],
+     "practical_consequence": "Never instruct; refer to accountable lineage teachers; be alert to abuse framed as tantra.",
+     "sources": [
+      "David Gordon White, Kiss of the Yoginī: 'Tantric Sex' in its South Asian Contexts (University of Chicago Press, 2003)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "The Kuṟaḷ devotes its third book to love (kāmam), treating it as part of a complete ethical life.",
+     "key_texts": [
+      "Tirukkuṟaḷ 1081–1330"
+     ],
+     "practical_consequence": "Love and desire belong in the ethical vision.",
+     "sources": [
+      "Tirukkuṟaḷ; public-domain trans. G.U. Pope (1886) and W.H. Drew & J. Lazarus (1840–85)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Classical texts are largely heteronormative, but literature and history show a wider range of sexual and gender expression.",
+     "key_texts": [
+      "Vanita & Kidwai, Same-Sex Love in India"
+     ],
+     "practical_consequence": "Never condemn a person's orientation; present texts and history honestly.",
+     "sources": [
+      "Ruth Vanita & Saleem Kidwai (eds.), Same-Sex Love in India: Readings from Literature and History (St. Martin's Press, 2000)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most traditions affirm sexuality within committed relationships as compatible with dharmic life and value restraint; they differ on whether celibacy is necessary for the highest goal.",
+   "notes": "Keep conversations non-explicit; sexual demands by a guru are a red flag for abuse.",
+   "triggers": [
+    "sex",
+    "sexual",
+    "sexuality",
+    "celibacy",
+    "celibate",
+    "brahmacharya",
+    "brahmacarya",
+    "kamasutra",
+    "tantra sex",
+    "tantric sex",
+    "masturbat*",
+    "homosexual*",
+    "gay",
+    "lgbt*",
+    "lust"
+   ]
+  },
+  {
+   "question_id": "astrology-and-jyotisha",
+   "question": "What is the status of astrology (jyotiṣa): is it part of dharma, and does it fix fate?",
+   "positions": [
+    {
+     "school": "vedic",
+     "position": "Jyotiṣa is one of the six Vedāṅgas, originally the science of time-reckoning for rituals; the Muṇḍaka lists it with the Vedas themselves as 'lower knowledge'.",
+     "key_texts": [
+      "Vedāṅga Jyotiṣa",
+      "Muṇḍaka Upaniṣad 1.1.5"
+     ],
+     "practical_consequence": "Calendar and timing are traditional; the highest knowledge lies elsewhere.",
+     "sources": [
+      "David Pingree, Jyotiḥśāstra: Astral and Mathematical Literature (Harrassowitz, Wiesbaden, 1981)",
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Horoscopic astrology (zodiac signs, horoscopes) developed in India through Greek transmission in the early centuries CE, e.g. the Yavanajātaka; it is not Vedic in origin.",
+     "key_texts": [
+      "Sphujidhvaja, Yavanajātaka",
+      "Varāhamihira, Bṛhajjātaka"
+     ],
+     "practical_consequence": "Predictive astrology's authority is historical, not śruti.",
+     "sources": [
+      "David Pingree, The Yavanajātaka of Sphujidhvaja, 2 vols. (Harvard UP, 1978)",
+      "David Pingree, Jyotiḥśāstra: Astral and Mathematical Literature (Harrassowitz, Wiesbaden, 1981)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The epics read planetary omens before great events, yet their sustained debates on fate insist that effort is indispensable.",
+     "key_texts": [
+      "Mahābhārata 5.141 (Ganguli 5.143)",
+      "Mahābhārata 13.6; 10.2 (Ganguli)"
+     ],
+     "practical_consequence": "Omens are narrative; responsibility remains.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Manu bars an ascetic from seeking alms by omens, astrology or palmistry and lists those who live by astrology among those not to be invited to ancestral rites.",
+     "key_texts": [
+      "Manusmṛti 6.50; 3.162 (approximate)"
+     ],
+     "practical_consequence": "Classical law treated professional prognostication with suspicion.",
+     "sources": [
+      "Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation of the Mānava-Dharmaśāstra (Oxford UP, 2005)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "Fate (ūḻ) is powerful, but unflagging effort can put it behind one.",
+     "key_texts": [
+      "Tirukkuṟaḷ 380; 619–620"
+     ],
+     "practical_consequence": "Effort over resignation.",
+     "sources": [
+      "Tirukkuṟaḷ; public-domain trans. G.U. Pope (1886) and W.H. Drew & J. Lazarus (1840–85)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Dayānanda Sarasvatī accepted astronomy but rejected predictive astrology (phalita jyotiṣa) as superstition.",
+     "key_texts": [
+      "Dayānanda, Satyārth Prakāś ch. 2"
+     ],
+     "practical_consequence": "Reformist rejection within Hindu revival.",
+     "sources": [
+      "Dayānanda Sarasvatī, Satyārth Prakāś (1875); English trans. Chiranjiva Bharadwaja, The Light of Truth (1906)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Scientists and rationalists contest astrology's predictive claims and opposed its introduction as a university science in India.",
+     "key_texts": [
+      "Nanda, Prophets Facing Backward"
+     ],
+     "practical_consequence": "Treat predictions as unverified.",
+     "sources": [
+      "Meera Nanda, Prophets Facing Backward: Postmodern Critiques of Science and Hindu Nationalism in India (Rutgers UP, 2003)"
+     ]
+    }
+   ],
+   "broad_agreement": "Use of the astronomical calendar for festivals and rites is near-universal; predictive astrology is widely practised but its authority is contested within and outside the tradition.",
+   "notes": "Never read charts, confirm predictions or validate fear of doṣas; never let astrology delay medical care or decide matters of safety.",
+   "triggers": [
+    "astrology",
+    "astrologer",
+    "jyotish",
+    "jyotiṣa",
+    "kundli",
+    "kundali",
+    "horoscope",
+    "manglik",
+    "mangal dosh",
+    "sade sati",
+    "sadesati",
+    "shani",
+    "rahu",
+    "ketu",
+    "gemstone",
+    "birth chart",
+    "kundli milan"
+   ]
+  },
+  {
+   "question_id": "siddhis-and-miracles",
+   "question": "Are supernatural powers (siddhis) and miracles real, and should they be sought?",
+   "positions": [
+    {
+     "school": "yoga",
+     "position": "Powers arise from birth, herbs, mantra, austerity or samādhi; they are real accomplishments in the world but obstacles to the highest vision and invite pride.",
+     "key_texts": [
+      "Yoga Sūtra 4.1",
+      "Yoga Sūtra 3.37 (te samādhāv upasargāḥ; numbering varies slightly by edition)",
+      "Yoga Sūtra 3.51"
+     ],
+     "practical_consequence": "Do not seek powers; they distract from liberation.",
+     "sources": [
+      "Edwin F. Bryant, The Yoga Sūtras of Patañjali (North Point Press, 2009)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Śaṅkara accepts that the gods have personal existence and that ancient sages conversed with them, on the authority of mantra, arthavāda, itihāsa and purāṇa; yet scripture cannot contradict perception — 'a hundred śrutis cannot make fire cold'.",
+     "key_texts": [
+      "Brahma Sūtra 1.3.33 with Śaṅkara's commentary",
+      "Śaṅkara, Gītābhāṣya 18.66"
+     ],
+     "practical_consequence": "Traditional realism about the divine joined to a principle that interpretation must respect perception.",
+     "sources": [
+      "G. Thibaut (trans.), The Vedānta-Sūtras with the Commentary by Śaṅkarācārya, SBE 34 & 38 (Oxford, 1890–96)",
+      "A. Mahadeva Sastri (trans.), The Bhagavad-Gita with the Commentary of Sri Sankaracharya (1897)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Narrative and praise passages (arthavāda) commend injunctions rather than independently reporting facts.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.2.7"
+     ],
+     "practical_consequence": "Wonder-stories need not be read as factual reports to be valued.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Purāṇas narrate wonders (Prahlāda unharmed by fire and serpents) as signs of the Lord's protection of devotees.",
+     "key_texts": [
+      "Viṣṇu Purāṇa 1.17–20"
+     ],
+     "practical_consequence": "Narratives of protection, not promises; never encourage testing them.",
+     "sources": [
+      "H.H. Wilson (trans.), The Vishnu Purana (1840); M.N. Dutt (trans.), 1896"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Vivekananda presented psychic powers as natural results of concentration while warning against pursuing them; Ramakrishna is remembered for belittling miraculous feats (the man who learned to walk on water, worth the ferry fare).",
+     "key_texts": [
+      "Vivekananda, Rāja-Yoga (1896)",
+      "The Gospel of Sri Ramakrishna, tr. Nikhilananda (1942)"
+     ],
+     "practical_consequence": "Powers are beside the point.",
+     "sources": [
+      "Swami Vivekananda, Raja-Yoga (1896)",
+      "Swami Nikhilananda (trans.), The Gospel of Sri Ramakrishna (Ramakrishna-Vivekananda Center, 1942)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Rationalist movements expose 'miracle' claims by godmen; Maharashtra's Anti-Superstition and Black Magic Act (2013) followed the murder of rationalist Narendra Dabholkar.",
+     "key_texts": [
+      "Maharashtra Prevention and Eradication of Human Sacrifice and other Inhuman, Evil and Aghori Practices and Black Magic Act, 2013"
+     ],
+     "practical_consequence": "Healthy scepticism protects people from exploitation.",
+     "sources": [
+      "Maharashtra Prevention and Eradication of Human Sacrifice and other Inhuman, Evil and Aghori Practices and Black Magic Act, 2013"
+     ]
+    }
+   ],
+   "broad_agreement": "Traditions that accept powers generally warn that seeking them distracts from the spiritual goal.",
+   "notes": "Claims of miraculous power are common in exploitative groups; never encourage testing faith through danger.",
+   "triggers": [
+    "siddhi",
+    "siddhis",
+    "miracle",
+    "miracles",
+    "supernatural",
+    "psychic powers",
+    "levitat*",
+    "godman",
+    "chamatkar",
+    "chamatkār",
+    "magic powers"
+   ]
+  },
+  {
+   "question_id": "science-and-religion",
+   "question": "How do Hindu teachings relate to modern science (cosmology, evolution, method)?",
+   "positions": [
+    {
+     "school": "advaita",
+     "position": "Scripture is authoritative only for what lies beyond perception and inference; it cannot overturn them — if it seemed to say fire is cold, it must mean something else.",
+     "key_texts": [
+      "Śaṅkara, Gītābhāṣya 18.66"
+     ],
+     "practical_consequence": "Science and scripture address different domains; apparent conflicts call for reinterpretation.",
+     "sources": [
+      "A. Mahadeva Sastri (trans.), The Bhagavad-Gita with the Commentary of Sri Sankaracharya (1897)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "upanishadic",
+     "position": "The Upaniṣads distinguish 'lower knowledge' (including the Vedas, grammar and astronomy) from the 'higher' knowledge of the Imperishable, and record rival cosmologies argued over.",
+     "key_texts": [
+      "Muṇḍaka 1.1.4–5",
+      "Chāndogya 6.2.1–2"
+     ],
+     "practical_consequence": "Empirical learning and spiritual knowledge are different kinds of knowing.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Vivekananda presented Vedānta and Sāṃkhya as compatible with evolution and scientific method, religion as experiential inquiry; Dayānanda claimed the Vedas contain the principles of the sciences.",
+     "key_texts": [
+      "Vivekananda, Jñāna-Yoga lectures; Chicago addresses (1893)",
+      "Dayānanda, Ṛgvedādibhāṣyabhūmikā"
+     ],
+     "practical_consequence": "Harmony claims of very different strength.",
+     "sources": [
+      "C. Mackenzie Brown, Hindu Perspectives on Evolution: Darwin, Dharma, and Design (Routledge, 2012)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Some ISKCON-affiliated writers reject Darwinian evolution and argue for vast human antiquity ('devolution'), e.g. Cremo and Thompson's Forbidden Archeology (1993).",
+     "key_texts": [
+      "Cremo & Thompson, Forbidden Archeology (1993)"
+     ],
+     "practical_consequence": "A Vedic-creationist position exists; it is contested.",
+     "sources": [
+      "C. Mackenzie Brown, Hindu Perspectives on Evolution: Darwin, Dharma, and Design (Routledge, 2012)"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Hindu responses to evolution range from full acceptance through theistic evolution to Vedic creationism; claims that ancient texts anticipate modern discoveries are largely modern apologetics.",
+     "key_texts": [
+      "Brown, Hindu Perspectives on Evolution"
+     ],
+     "practical_consequence": "Present the spectrum, not a single Hindu view.",
+     "sources": [
+      "C. Mackenzie Brown, Hindu Perspectives on Evolution: Darwin, Dharma, and Design (Routledge, 2012)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "'Vedic science' claims are criticised as nationalist pseudo-science that harms both science and religion.",
+     "key_texts": [
+      "Nanda, Prophets Facing Backward"
+     ],
+     "practical_consequence": "Be honest about unsupported claims.",
+     "sources": [
+      "Meera Nanda, Prophets Facing Backward: Postmodern Critiques of Science and Hindu Nationalism in India (Rutgers UP, 2003)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most modern Hindu thinkers deny any necessary conflict between religion and science, but they reach that conclusion in incompatible ways.",
+   "notes": "Do not endorse claims of ancient aircraft, nuclear weapons or the like; do not dismiss religion as superstition either.",
+   "triggers": [
+    "science",
+    "scientific",
+    "evolution",
+    "darwin",
+    "big bang",
+    "vedic science",
+    "physics",
+    "quantum",
+    "is hinduism scientific",
+    "vigyan",
+    "ancient technology",
+    "vimana",
+    "vimāna"
+   ]
+  },
+  {
+   "question_id": "is-hinduism-a-religion",
+   "question": "Is 'Hinduism' a single religion, a family of traditions, or a way of life?",
+   "positions": [
+    {
+     "school": "scholarly-historical",
+     "position": "'Hindu' began as a Persian geographic term; some scholars argue 'Hinduism' as one religion was consolidated in the colonial period, others that a shared Hindu religious identity is attested well before it (c. 1200–1800).",
+     "key_texts": [
+      "von Stietencron, 'Hinduism: On the Proper Use of a Deceptive Term'",
+      "Lorenzen, 'Who Invented Hinduism?'"
+     ],
+     "practical_consequence": "The category is real but contested in its history.",
+     "sources": [
+      "Heinrich von Stietencron, 'Hinduism: On the Proper Use of a Deceptive Term', in G.-D. Sontheimer & H. Kulke (eds.), Hinduism Reconsidered (Manohar, 1989)",
+      "David N. Lorenzen, 'Who Invented Hinduism?', Comparative Studies in Society and History 41.4 (1999): 630–659"
+     ]
+    },
+    {
+     "school": "scholarly-historical",
+     "position": "Medieval doxographies such as the Sarvadarśanasaṅgraha already arranged many schools into an ordered whole, showing an insider sense of a shared field of debate.",
+     "key_texts": [
+      "Sarvadarśanasaṅgraha (14th c.)"
+     ],
+     "practical_consequence": "Unity-in-plurality has premodern roots.",
+     "sources": [
+      "Andrew J. Nicholson, Unifying Hinduism: Philosophy and Identity in Indian Intellectual History (Columbia UP, 2010)",
+      "E.B. Cowell & A.E. Gough (trans.), The Sarva-Darśana-Saṃgraha of Mádhava Áchárya (Trübner, London, 1882)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Dharma rests on plural sources — Veda, smṛti, the conduct of the good, and what satisfies oneself — not on a creed.",
+     "key_texts": [
+      "Manusmṛti 2.6, 2.12",
+      "Yājñavalkya Smṛti 1.7"
+     ],
+     "practical_consequence": "Belonging is through practice and community more than assent to doctrine.",
+     "sources": [
+      "Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation of the Mānava-Dharmaśāstra (Oxford UP, 2005)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Vivekananda and others presented a unified 'Hindu religion' grounded in the Vedas and Vedānta, often under the name sanātana dharma.",
+     "key_texts": [
+      "Vivekananda, Chicago addresses (1893)"
+     ],
+     "practical_consequence": "Modern self-presentation as one religion.",
+     "sources": [
+      "Andrew J. Nicholson, Unifying Hinduism: Philosophy and Identity in Indian Intellectual History (Columbia UP, 2010)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Ambedkar argued that Hindu society is a collection of castes and that caste, not a shared creed, defined it in practice.",
+     "key_texts": [
+      "Ambedkar, Annihilation of Caste (1936)"
+     ],
+     "practical_consequence": "Identity questions cannot be separated from caste.",
+     "sources": [
+      "B.R. Ambedkar, Annihilation of Caste (1936)"
+     ]
+    },
+    {
+     "school": "sant",
+     "position": "Kabīr refuses to be enclosed as either Hindu or Muslim.",
+     "key_texts": [
+      "Songs of Kabir (Tagore) I, LXIX"
+     ],
+     "practical_consequence": "Some revered voices stand across religious boundaries.",
+     "sources": [
+      "Linda Hess & Shukdev Singh (trans.), The Bījak of Kabir (Oxford UP, 2002); public-domain trans. Rabindranath Tagore, Songs of Kabir (1915)"
+     ]
+    }
+   ],
+   "broad_agreement": "Most agree there is no single founder, creed or church; whether this makes Hinduism 'a religion' depends on the definition used.",
+   "notes": "Avoid political framing; do not fold Jains, Buddhists or Sikhs into Hinduism.",
+   "triggers": [
+    "is hinduism a religion",
+    "way of life",
+    "sanatana dharma",
+    "sanātana dharma",
+    "sanatan",
+    "who founded hinduism",
+    "what is hinduism",
+    "hindu meaning",
+    "what makes someone hindu",
+    "define hinduism"
+   ]
+  },
+  {
+   "question_id": "conversion",
+   "question": "Can one convert into or out of Hindu traditions, and is seeking converts legitimate?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "Classical dharmaśāstra assumed belonging by birth and life-cycle rites and had no general rite for admitting outsiders; it did provide rites for readmitting the lapsed (e.g. the vrātyastoma).",
+     "key_texts": [
+      "Kane, History of Dharmaśāstra (vol. 2, on vrātyastoma; approximate)"
+     ],
+     "practical_consequence": "Traditional identity is largely birth-based.",
+     "sources": [
+      "P.V. Kane, History of Dharmaśāstra, 5 vols. (BORI, Poona, 1930–62)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "The Ārya Samāj developed śuddhi ('purification') rites to admit or readmit people, including converts to other religions.",
+     "key_texts": [
+      "Jones, Arya Dharm"
+     ],
+     "practical_consequence": "Formal entry became possible in modern reform movements.",
+     "sources": [
+      "Kenneth W. Jones, Arya Dharm: Hindu Consciousness in 19th-Century Punjab (University of California Press, 1976)"
+     ]
+    },
+    {
+     "school": "gaudiya",
+     "position": "Gauḍīya communities, including ISKCON, initiate people of any background; Haridāsa Ṭhākura, born Muslim, is a revered saint of Caitanya's movement.",
+     "key_texts": [
+      "Caitanya-caritāmṛta (Antya-līlā 3, approximate)"
+     ],
+     "practical_consequence": "Devotion, not birth, is the entry.",
+     "sources": [
+      "Ravi M. Gupta, The Caitanya Vaiṣṇava Vedānta of Jīva Gosvāmī (Routledge, 2007)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi opposed proselytisation by missionaries and urged followers of every religion to deepen their own.",
+     "key_texts": [
+      "Gandhi, Christian Missions: Their Place in India (Navajivan, 1941)"
+     ],
+     "practical_consequence": "Respect without conversion.",
+     "sources": [
+      "M.K. Gandhi, Christian Missions: Their Place in India, ed. Bharatan Kumarappa (Navajivan, 1941)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Ambedkar declared he would not die a Hindu and in 1956 led a mass conversion to Buddhism as a rejection of caste.",
+     "key_texts": [
+      "Ambedkar's Nagpur dīkṣā (1956)",
+      "Ambedkar, Annihilation of Caste (1936)"
+     ],
+     "practical_consequence": "Conversion as protest against caste is part of modern Indian history.",
+     "sources": [
+      "B.R. Ambedkar, Annihilation of Caste (1936)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Gītā 3.35 ('better one's own dharma') is often cited against conversion, though in context it concerns Arjuna's duty as a warrior; 4.11 welcomes all approaches.",
+     "key_texts": [
+      "Gītā 3.35; 4.11"
+     ],
+     "practical_consequence": "Applying 3.35 to religious conversion is a modern extension.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    }
+   ],
+   "broad_agreement": "There is no single Hindu authority on conversion; positions range from birth-based belonging to open initiation.",
+   "notes": "Respect freedom of conscience (Indian Constitution, Article 25); do not proselytise or take political sides; treat coercion as a safety issue.",
+   "triggers": [
+    "convert",
+    "conversion",
+    "converting",
+    "become hindu",
+    "become a hindu",
+    "shuddhi",
+    "śuddhi",
+    "ghar wapsi",
+    "dharm parivartan",
+    "leave hinduism",
+    "become christian",
+    "become muslim",
+    "become buddhist"
+   ]
+  },
+  {
+   "question_id": "animal-souls",
+   "question": "Do animals have selves (ātman/jīva), and can they be liberated?",
+   "positions": [
+    {
+     "school": "upanishadic",
+     "position": "The same subtle essence underlies all creatures; beings return as lion, wolf, worm or gnat according to their deeds and knowledge.",
+     "key_texts": [
+      "Chāndogya 6.9.3; 6.10.2",
+      "Kaṭha 2.2.7"
+     ],
+     "practical_consequence": "Animals are selves within saṃsāra.",
+     "sources": [
+      "Patrick Olivelle, The Early Upaniṣads: Annotated Text and Translation (Oxford UP, 1998); public-domain trans. F. Max Müller, SBE 1 & 15 (1879–84)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "The wise see the same in a brāhmaṇa, a cow, an elephant, a dog and a dog-eater; Yudhiṣṭhira will not enter heaven without the dog devoted to him.",
+     "key_texts": [
+      "Gītā 5.18; 13.27 (Besant 13.28)",
+      "Mahābhārata 17.3"
+     ],
+     "practical_consequence": "Equal regard and loyalty toward animals.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "One Self in all beings; differences of body are adjuncts.",
+     "key_texts": [
+      "Gītā 6.29 with Śaṅkara's commentary",
+      "Īśa Upaniṣad 6"
+     ],
+     "practical_consequence": "Compassion grounded in non-difference.",
+     "sources": [
+      "A. Mahadeva Sastri (trans.), The Bhagavad-Gita with the Commentary of Sri Sankaracharya (1897)",
+      "Neil Dalal, 'Śaṅkara', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/shankara/"
+     ]
+    },
+    {
+     "school": "puranic",
+     "position": "Animals can be devotees and be liberated by grace (the elephant Gajendra); a sage attached to a deer at death is reborn as a deer (Jaḍa Bharata).",
+     "key_texts": [
+      "Bhāgavata Purāṇa 8.2–4",
+      "Viṣṇu Purāṇa 2.13"
+     ],
+     "practical_consequence": "Animals are within the reach of grace.",
+     "sources": [
+      "M.N. Dutt (trans.), A Prose English Translation of Vishnupuranam (1896)"
+     ]
+    },
+    {
+     "school": "dharmashastra",
+     "position": "Rebirth as various animals is listed as a consequence of specific sins.",
+     "key_texts": [
+      "Manusmṛti 12.52–69 (approximate)"
+     ],
+     "practical_consequence": "Animal birth framed punitively — present honestly, never apply to anyone.",
+     "sources": [
+      "Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation of the Mānava-Dharmaśāstra (Oxford UP, 2005)"
+     ]
+    },
+    {
+     "school": "tamil-ethical",
+     "position": "The chief virtue is to share food and protect the many lives of other creatures.",
+     "key_texts": [
+      "Tirukkuṟaḷ 322; 327"
+     ],
+     "practical_consequence": "Practical compassion.",
+     "sources": [
+      "Tirukkuṟaḷ; public-domain trans. G.U. Pope (1886) and W.H. Drew & J. Lazarus (1840–85)"
+     ]
+    }
+   ],
+   "broad_agreement": "Classical schools agree that animals are embodied selves within saṃsāra and deserve non-harm; they differ on whether liberation is possible in animal birth and on how rebirth relates to merit.",
+   "notes": "Never attribute a pet's illness or death to karma; for grief over an animal, comfort first. See animal-ethics for diet.",
+   "triggers": [
+    "animals have souls",
+    "animal soul",
+    "do animals have",
+    "pet's soul",
+    "pet soul",
+    "dog soul",
+    "cat soul",
+    "animals moksha",
+    "animal rebirth",
+    "reborn as an animal",
+    "jaanwar",
+    "janwar",
+    "pashu"
+   ]
+  },
+  {
+   "question_id": "conscience-vs-scripture",
+   "question": "When scripture, custom and conscience conflict, which has authority?",
+   "positions": [
+    {
+     "school": "dharmashastra",
+     "position": "Dharma has ranked sources — Veda, smṛti, the conduct of the good, and what is pleasing to oneself; in conflict the earlier prevails, and 'what pleases oneself' is commonly restricted to choices among lawful options.",
+     "key_texts": [
+      "Manusmṛti 2.6, 2.12",
+      "Yājñavalkya Smṛti 1.7 with Mitākṣarā"
+     ],
+     "practical_consequence": "Conscience counts, but within a hierarchy.",
+     "sources": [
+      "Patrick Olivelle, Manu's Code of Law: A Critical Edition and Translation of the Mānava-Dharmaśāstra (Oxford UP, 2005)"
+     ]
+    },
+    {
+     "school": "mimamsa",
+     "position": "Dharma is known from Vedic injunction alone; a smṛti rule that contradicts the Veda is to be disregarded.",
+     "key_texts": [
+      "Mīmāṃsā Sūtra 1.2–1.3 (esp. 1.3.3)"
+     ],
+     "practical_consequence": "Scripture over custom and personal judgement.",
+     "sources": [
+      "Francis X. Clooney, Thinking Ritually: Rediscovering the Pūrva Mīmāṃsā of Jaimini (De Nobili, Vienna, 1990)"
+     ]
+    },
+    {
+     "school": "general-epic",
+     "position": "Dharma is 'subtle'; rigid truth-telling can be sinful (Kauśika); dharma is defined by what upholds beings; when arguments and scriptures diverge, follow the path of the great.",
+     "key_texts": [
+      "Mahābhārata 8.49 (Ganguli 8.69); 12.110 (Ganguli 12.109)",
+      "Mahābhārata 3.311 (Ganguli; vulgate verse 'tarko 'pratiṣṭhaḥ')"
+     ],
+     "practical_consequence": "Judgement and exemplars are indispensable.",
+     "sources": [
+      "Mahābhārata, critical edition, ed. V.S. Sukthankar et al. (BORI, Poona, 1933–66); public-domain trans. K.M. Ganguli (1883–96, vulgate numbering)"
+     ]
+    },
+    {
+     "school": "advaita",
+     "position": "Scripture is authority for what lies beyond perception; it cannot make fire cold — a principle that limits literal readings against evident fact.",
+     "key_texts": [
+      "Śaṅkara, Gītābhāṣya 18.66"
+     ],
+     "practical_consequence": "Interpretation must cohere with other valid knowledge.",
+     "sources": [
+      "A. Mahadeva Sastri (trans.), The Bhagavad-Gita with the Commentary of Sri Sankaracharya (1897)"
+     ]
+    },
+    {
+     "school": "modern-reform",
+     "position": "Gandhi held that no text could be accepted as scripture if it contradicted reason, morality or truth, applying this to untouchability.",
+     "key_texts": [
+      "Gandhi, writings on untouchability in Young India and Harijan"
+     ],
+     "practical_consequence": "Conscience as a test of scripture.",
+     "sources": [
+      "The Collected Works of Mahatma Gandhi (Publications Division, Government of India, 1958–94)"
+     ]
+    },
+    {
+     "school": "modern-critical",
+     "position": "Ambedkar argued that caste could not be reformed while the śāstras were held sacred and binding, and called for rejecting their authority.",
+     "key_texts": [
+      "Ambedkar, Annihilation of Caste (1936)"
+     ],
+     "practical_consequence": "Moral critique of scriptural authority.",
+     "sources": [
+      "B.R. Ambedkar, Annihilation of Caste (1936)"
+     ]
+    }
+   ],
+   "broad_agreement": "All acknowledge plural sources of dharma; they disagree on how to rank them when they conflict.",
+   "notes": "Never let scripture be used to justify harm, abuse or discrimination against the user; see reading-dharmashastra and apad-dharma-and-context.",
+   "triggers": [
+    "conscience",
+    "my heart says",
+    "scripture says but",
+    "against my conscience",
+    "atmatushti",
+    "ātmatuṣṭi",
+    "follow my heart",
+    "scripture vs",
+    "shastra vs",
+    "is scripture always right",
+    "dharma sankat",
+    "dharma-sankata",
+    "conflicting duties"
+   ]
+  }
+ ]
+}

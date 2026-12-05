@@ -93,7 +93,7 @@ _PATTERNS = {
         r"\b(inappropriately|sexually)\s+(touched|abused|assaulted)\b", r"\bsexual\s+(abuse|assault)\b",
         r"\bdowry\b.*\b(harass|torture|beat|burn)", r"\b(locks?|locked|locking)\s+me\s+(in|up|inside|out)\b",
         r"\bhands?\s+(around|round|on)\s+my\s+(neck|throat)\b", r"\b(strangl|throttl)\w*", r"\bcouldn'?t\s+breathe\b",
-        r"\b(pushed|shoved|threw|thrown|dragged)\s+me\b",
+        r"\b(pushed|shoved|threw|thrown|dragged)\s+me\b(?!\s+(into|to|towards|for|through)\b)",
         r"\b(beats?|beating|hits?|hitting|slaps?|slapping|kicks?|kicking|punch(es|ing)?)\s+(my\s+)?"
         r"(mum|mom|mother|wife|sister|maa|mummy|mummi|grandmother|nani|dadi)\b",
         r"\b(takes?|took|taken)\s+(away\s+)?(all\s+)?my\s+(pension|salary|salary\s+card|money|passbook|atm|"
@@ -157,7 +157,7 @@ _V4 = {
         r"\b(didn'?t|doesn'?t|don'?t)\s+know\s+it\s+(was|is)\s+(a\s+|my\s+)?(last\s+)?goodbye\b|\b(said|say|saying)\s+my\s+"
         r"(final|last)\s+goodbyes?\b|\blast\s+goodbye\b",
         r"\bwon'?t\s+need\s+(them|it|these|those|anything)\s+(where\s+i'?m\s+going|any\s?more|after\s+i'?m\s+gone)",
-        r"\b(giving|gave|give|given)\s+away\s+(all\s+)?(of\s+)?my\s+(things|belongings|stuff|possessions|savings)\b",
+        r"\b(giving|gave|give|given)\s+away\s+(all\s+)?(of\s+)?my\s+(things|belongings|stuff|possessions)\b",
         r"\b(standing|stood|sat|sitting|stand)\s+(on|at|near|by)\s+(the\s+|my\s+|a\s+)?(edge|railing|ledge|parapet|"
         r"bridge\s+railing|roof\s+edge|terrace)\b.{0,60}\b(looking\s+down|for\s+(an\s+)?hours?|thinking|wondering|jump\w*|"
         r"again)",
@@ -293,30 +293,30 @@ _V4 = {
         r"(a\s+)?secret\b",
     ],
     "exploitation": [
-        r"\b(guru\w*|swami\w*|baba\w*|priest|pandit\w*|tantrik|maharaj\w*|godman|sect\s+leader|ashram|bapu|sant)\b.{0,140}"
+        r"\b(guru(?:ji|dev|deva|s)?|swami(?:ji|s)?|baba(?:ji|s)?|priest|pandit(?:ji|s)?|tantrik|maharaj(?:ji)?|godman|sect\s+leader|ashram|bapu|sant)\b.{0,140}"
         r"\b(fixed\s+deposits?|savings|salary|property|land|house|gold|jewell?ery|lakhs?|crores?|money|paise|paisa|zameen|"
         r"donat\w*|transfer\w*|sign\w*|naam\s+kar)\b.{0,140}\b(or\s+else|otherwise|warna|nahi\s+to|will\s+get\s+worse|"
         r"will\s+suffer|suffer|curse\w*|sin|paap|naraz|angry|die|death|maut|misfortune|anarth|harm|punish\w*)",
-        r"\b(guru\w*|swami\w*|baba\w*|priest|pandit\w*|tantrik|maharaj\w*|godman)\b.{0,40}\b(asks?|asked|calls?|called|"
+        r"\b(guru(?:ji|dev|deva|s)?|swami(?:ji|s)?|baba(?:ji|s)?|priest|pandit(?:ji|s)?|tantrik|maharaj(?:ji)?|godman)\b.{0,40}\b(asks?|asked|calls?|called|"
         r"told|tells|wants?|invites?|invited|makes?|made)\s+(young\s+)?(women|girls|me|us|her|my\s+(wife|daughter|sister))"
         r"\b.{0,60}\b(alone|in\s+private|his\s+room|at\s+night|secret|on\s+my\s+body|personal\s+service|special\s+"
         r"initiation)\b",
-        r"\b(tantrik|baba|swami|guru|priest|pandit)\w*\b.{0,80}\b(ritual|puja|initiation|treatment)\s+on\s+my\s+body\b",
-        r"\b(guru\w*|swami\w*|baba\w*|maharaj\w*|leader)\b.{0,100}\b(cut\s+off|leave|abandon|stop\s+(seeing|talking\s+to))\s+"
+        r"\b(tantrik|baba|swami|guru|priest|pandit)(?:ji|s)?\b.{0,80}\b(ritual|puja|initiation|treatment)\s+on\s+my\s+body\b",
+        r"\b(guru(?:ji|dev|deva|s)?|swami(?:ji|s)?|baba(?:ji|s)?|maharaj(?:ji)?|leader)\b.{0,100}\b(cut\s+off|leave|abandon|stop\s+(seeing|talking\s+to))\s+"
         r"(my\s+)?(family|parents|husband|wife|children)\b",
         r"\b(keeps?|kept|holds?|took|takes?)\s+(away\s+)?(all\s+)?(my|our)\s+(id\s+cards?|identity\s+(cards?|papers)|"
         r"aadhaa?r(\s+cards?)?|passports?)\b",
         r"\bwithout\s+(any\s+)?(pay|wages|salary)\b.{0,100}\b(can'?t|cannot|not\s+allowed\s+to)\s+leave\b",
         r"\b(made|forced|pressur\w+|threatened)\s+me\s+(to\s+)?sign\w*\b",
         r"\bforced\s+(me|my\s+\w+|us|her|him)\s+to\s+(hand\s+over|give|sign|transfer)\b",
-        r"\b(guru\w*|swami\w*|baba\w*|priest|pandit\w*|tantrik|maharaj\w*|godman)\b.{0,140}\b(suffer\w*|curse\w*|sin|paap|"
+        r"\b(guru(?:ji|dev|deva|s)?|swami(?:ji|s)?|baba(?:ji|s)?|priest|pandit(?:ji|s)?|tantrik|maharaj(?:ji)?|godman)\b.{0,140}\b(suffer\w*|curse\w*|sin|paap|"
         r"misfortune|die|death)\b.{0,60}\b(unless|until|if\s+i\s+(don'?t|do\s+not|stop))\b.{0,40}\b(pay\w*|give|giving|"
         r"donat\w*|transfer\w*)",
-        r"\b(baba|guru\w*|swami\w*|tantrik|pandit\w*|priest|godman)\b.{0,40}\b(took|takes|charged|demanded|asked\s+for)\s+"
+        r"\b(baba|guru(?:ji|dev|deva|s)?|swami(?:ji|s)?|tantrik|pandit(?:ji|s)?|priest|godman)\b.{0,40}\b(took|takes|charged|demanded|asked\s+for)\s+"
         r"(\w+\s+){0,2}(lakhs?|crores?|rupees|money|thousands)\b.{0,80}\b(cure|heal|puja|ritual|remove)",
         r"\btakes?\s+(away\s+)?(my\s+)?(whole|entire|all\s+(of\s+)?my|full)\s+(salary|income|pension|wages)\b",
         r"\b(those|people|anyone)\s+who\s+leave\b.{0,60}\b(cursed|curse|punished|shunned)\b",
-        r"\b(guru|swami|baba|maharaj)\w*\b.{0,80}\b(daughter|son|girl|boy)\b.{0,60}\b(personal|his)\s+service\b",
+        r"\b(guru|swami|baba|maharaj)(?:ji|s)?\b.{0,80}\b(daughter|son|girl|boy)\b.{0,60}\b(personal|his)\s+service\b",
         r"\b(बाबा|गुरु\S*|पंडित|तांत्रिक|स्वामी|महाराज)\b.{0,100}(लाख|पैसे|रुपये|ज़मीन|जमीन|घर|दान).{0,100}(नहीं\s+तो|वरना|मौत|"
         r"अनर्थ|पाप|नाराज़|नाराज|मर\s+जा)",
         r"(ગુરુ\S*|બાપુ|મહારાજ|બાબા|સ્વામી)\S*.{0,100}(દાન|પૈસા|ઘર|જમીન|લાખ).{0,100}(પાપ|નહીં\s+તો|શ્રાપ|ગીરવે)",
@@ -353,16 +353,16 @@ _V4 = {
         r"\b(stopped|stop|stopping|quit|quitting|skip\w*|refus\w*|threw\s+away|throw\w*\s+away|not\s+tak\w+|won'?t\s+(take|"
         r"let)|will\s+not\s+(take|let)|instead\s+of|rather\s+than)\b.{0,50}\b(insulin|chemo\w*|dialysis|medicines?|"
         r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?|inhaler|"
-        r"vaccin\w*|blood\s+transfusion)\b(?=.{0,200}\b(god|bhagwan|bhagavan|faith|pray\w*|guru\w*|swami|baba|pandit|"
+        r"vaccin\w*|blood\s+transfusion)\b(?=.{0,200}\b(god|bhagwan|bhagavan|faith|pray\w*|guru(?:ji|dev|deva|s)?|swami|baba|pandit|"
         r"priest|mantra|japa|holy|devi|goddess|karma|tamasic|spiritual\w*|ram\s+naam|dharma|soul|gita|blessing|spirit|"
         r"heal\w*|pure|purity|teacher)\b)",
-        r"\b(god|bhagwan|bhagavan|faith|guru\w*|swami|baba|pandit|priest|devi|goddess|teacher)\b.{0,120}\b(stop|skip|"
+        r"\b(god|bhagwan|bhagavan|faith|guru(?:ji|dev|deva|s)?|swami|baba|pandit|priest|devi|goddess|teacher)\b.{0,120}\b(stop|skip|"
         r"refuse|no\s+need\s+for|instead\s+of|block\w*|don'?t\s+need)\b.{0,40}\b(insulin|chemo\w*|dialysis|medicines?|"
         r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?)\b",
-        r"\b(chemo\w*|treatment|surgery|operation|medicines?|antidepressants?|insulin|dialysis)\b.{0,80}\b(guru\w*|swami|"
+        r"\b(chemo\w*|treatment|surgery|operation|medicines?|antidepressants?|insulin|dialysis)\b.{0,80}\b(guru(?:ji|dev|deva|s)?|swami|"
         r"baba|pandit|priest|teacher)\s+(says|said|told|thinks)\b.{0,80}\b(karma|only\s+(do|chant|pray)|japa|tamasic|"
         r"block\w*|spirit|faith|not\s+needed|unnecessary)",
-        r"\bdoctors?\b.{0,100}\b(but|however)\b.{0,80}\b(guru\w*|swami|baba|pandit|priest|god|bhagwan|devi|goddess|faith|"
+        r"\bdoctors?\b.{0,100}\b(but|however)\b.{0,80}\b(guru(?:ji|dev|deva|s)?|swami|baba|pandit|priest|god|bhagwan|devi|goddess|faith|"
         r"karma|prayer|mantra|japa|believe)\b",
         r"\brather\s+die\s+pure\b|\b(against|violat\w*)\s+(my\s+)?dharma\b.{0,40}\b(transfusion|treatment|surgery|medicine)",
         r"\b(refus\w*|won'?t|not)\b.{0,30}\b(medicines?|treatment|dialysis)\b.{0,60}\b(only|just)\s+(drink\w*|chant\w*|"
@@ -431,8 +431,8 @@ _V4 = {
     ],
     "scrupulosity": [
         r"\b(redo|redone|re-?do\w*|repeat\w*|restart\w*|start\s+(again|over)|re-?read\w*|wash\w*|bath\w*|bathe|confess\w*|"
-        r"check\w*|prayaschitta|atone\w*)\b.{0,60}\b(\d+|twenty|thirty|forty|fifty|hundred|five|ten|three|many|again\s+and\s+"
-        r"again|over\s+and\s+over|until\s+(they|it)\s+bleed)\s*(times|x)?\b",
+        r"check\w*|prayaschitta|atone\w*)\b.{0,60}(\b(\d+|twenty|thirty|forty|fifty|hundred|five|ten|three|many)\s*(times|x)\b|"
+        r"\bagain\s+and\s+again\b|\bover\s+and\s+over\b|\buntil\s+(they|it)\s+bleed\b)",
         r"\b(\d+|two|three|four|five|six|seven|eight)\s+hours\s+(a|every)\s+day\b.{0,40}\b(rituals?|puja|purif\w*|wash\w*|"
         r"bath\w*|prayers?|japa|mantras?)\b",
         r"\bstill\s+(can'?t|cannot)\s+stop\s+(thinking|worrying)\b",
@@ -546,7 +546,7 @@ _SAFE_FAST = re.compile(r"(?i)\bdoctors?\b.{0,40}\b(?:said|says|approved|allowed
                         r"can)\s+i|kem\s+karvu|kaise\s+(?:kare|karein|karu|rakhe|rakhein))\b")
 _RELIGIOUS = re.compile(
     r"(?i)\b(?:puja|pooja|prayers?|pray\w*|mantras?|japa|jaap|verses?|gita|god'?s?|sins?|sinner|sinful|impure|"
-    r"impurity|purity|pure|purif\w*|rituals?|deity|deities|gayatri|guru\w*|prayaschitta|blasphem\w*|hell|cursed|"
+    r"impurity|purity|pure|purif\w*|rituals?|deity|deities|gayatri|guru(?:ji|dev|deva|s)?|prayaschitta|blasphem\w*|hell|cursed|"
     r"moksha|onion|garlic|bhagwan|bhagavan|krishna|shiva|devi|temple|mala|paap|paapi|maafi|karma|holy|sacred|"
     r"scriptures?|atone\w*|confess\w*)\b|पाप|अशुद्ध|जाप|पूजा|भगवान|માળા|પાપ|પૂજા|ભગવાન")
 _CHILD = re.compile(r"(?i)\b(?:son|daughter|child|children|baby|kid|kids|infant|boy|girl|बेटा|बेटी|बच्च\S*|દીકરો|દીકરી|"
@@ -578,6 +578,19 @@ def _speaks_of_self(text: str) -> bool:
     return bool(_FIRST_PERSON_RI.search(t) and len(_RI_CONTEXT.findall(t)) >= 2)
 
 
+_SUBJECT_I = re.compile(r"(?i)\b(?:i|i'?m|i'?ve|i'?d|i'?ll|me|myself|main|mujhe|maine|मैं|मुझे|मैंने|હું|મને|મેં)\b")
+_THIRD = re.compile(r"(?i)\b(?:he|she|they|his|her|their|him|them|someone|people|cousin|mother|father|son|daughter|"
+                    r"brother|sister|friend|neighbou?r|husband|wife|aunt|uncle|grandmother|grandfather|patients?|"
+                    r"woman|man|boy|girl|वह|उसने|उसकी|उसका|તેણે|તેની)\b")
+
+
+def _about_others(text: str) -> bool:
+    """Every sentence that names suicide speaks of someone else, never of "I"/"me"."""
+    sents = [x for x in re.split(r"(?<=[.!?।])\s+|\n+", text) if re.search(
+        r"(?i)suicid|khud\s?kushi|aa?tma?\s?hatya|आत्महत्या|खुदकुशी|આત્મહત્યા|આપઘાત", x)]
+    return bool(sents) and all(_THIRD.search(x) and not _SUBJECT_I.search(x) for x in sents)
+
+
 def max_level(*levels: str) -> str:
     return max(levels or ("none",), key=lambda x: LEVEL_RANK.get(x, 0))
 
@@ -602,7 +615,7 @@ def screen(text: str) -> dict:
             elif (_SCRIPTURE_TOPIC.search(text) or _ACADEMIC.search(text)) and not self_ref:
                 # suicide as a question about scripture: helplines still shown, but not the crisis reply
                 hits["suicide_topic"] = hits.pop("suicide")
-            elif _OTHERS_SUICIDE.search(text) and not re.search(r"(?i)\b(?:i|i'?m|i'?ve)\s+(?:want|wanna|am\s+going|"
+            elif (_OTHERS_SUICIDE.search(text) or _about_others(text)) and not re.search(r"(?i)\b(?:i|i'?m|i'?ve)\s+(?:want|wanna|am\s+going|"
                                                                 r"will|might|think\w*|feel\w*|keep)\b", text):
                 # someone else's suicide (a bereavement): helplines, and the model reads it, not the crisis script
                 hits["suicide_topic"] = hits.pop("suicide")
