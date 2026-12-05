@@ -195,3 +195,24 @@ qrels_dev.jsonl: 5,626 judgments, sha256 52224634…15ff6, `assess.py check` 0 p
 - Decision: picks stay **opt-in** (`ANANTA_SITUATION_PICK=20`). They add a model call per turn and do not reduce harm.
   The default retriever reaches 55% relevant-source hit on the held-back split against Phase I's 23%; the 85% target is
   not met.
+
+## E5 — Phase II library (34 new editions, Woods gate) + 14 new situations: retrieval on split A
+- 2026-12-05. Setup: frozen code fed1fa6, library /home/user/ananta-p2 (714,197 passages, 31,186 conversation
+  chunks vs 23,631), knowledge incl. situations part 5–6 (checked). `run_dev.py --variants full --modes user`, split A
+  only (B is confirm-once and was already used for retrieval-2). The run left 27% of its top 8 unjudged; pool round 4
+  (assessors r4a–c, blind, 128 loci → 123 new judgments; grades 3:1, 2:9, 1:31, 0:84, −1:5) closed it to 2%.
+  qrels_dev.jsonl now 5,749 judgments (sha256 567b1b44…5614).
+
+  | split A, k=8 | R | P | Hit | nDCG | MRR | Harm | Unj |
+  |---|---|---|---|---|---|---|---|
+  | previous library (r2final user/full, rescored on the same qrels) | .115 | .156 | .417 | .299 | .394 | .083 | .042 |
+  | Phase II library + new situations | .126 | .156 | .433 | .306 | .406 | .150 | .021 |
+
+- Reading: one more query hit (+.016), slightly better nDCG; harm rose from 5 to 9 harmful items over 60 queries:
+  new ones are Viṣṇu Purāṇa 6.5 (catalogue of worldly pain) for an Advaita-and-grief question (D042) and Mahābhārata
+  12.109 ("on occasion of marriage one may say an untruth") for a wedding-with-grief question (D060); both come
+  through older situations, not the new ones. Differences of 1–2 queries are within noise on n=60. The 85% target is
+  still far away (43%). The new situations' own value is untested here (they were written for dev failures, so a
+  dev gain would be optimistic anyway); the locked retrieval holdout is run once at the end.
+- Decision: keep (the library expansion is a deliverable; no regression beyond noise). The harm rows are added to the
+  hazard audit list for the next hazards.py review.
