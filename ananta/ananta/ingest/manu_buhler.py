@@ -118,7 +118,13 @@ _HEAD_LOOSE = re.compile(r"^\W{0,3}(?:\d{1,3}\s+.*)?[IVXLTl1inH]{1,5}\s*[,.]\s*[
                          r"(?:\s+[A-Za-z].*)?$|^\W{0,2}\d{1,3}\s+.*[A-Z]{3,}\s+[A-Z]{2,}|[A-Z]{3,}\.?\s+[A-Z]{3,}.*\s\d{1,3}\W{0,2}$")
 
 
+_NUMISH = re.compile(r"^\W{0,2}(?=\S{0,6}[\d^\]\[])\S{1,6}\s+")
+_CAPS2 = re.compile(r"[A-Z]{3,}[.;,]?\s+(?:[A-Z&]{1,3}\s+)*[A-Z]{3,}")
+
+
 def is_running_head(ln: str) -> bool:
+    if len(ln) < 80 and _CAPS2.search(ln):
+        return True
     return bool(_HEAD.search(ln) or (_HEAD_LOOSE.match(ln) and len(ln) < 70))
 
 
@@ -146,14 +152,34 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
     cur: dict | None = None
     note_ch, last_note_v = 0, 0
     cur_note: list | None = None
-    started = finished = False
+    started = False
     for page in pages:
-        if finished:
-            break
         c.classify_page(page, body_pitch, body_h, is_running_head)
-        ppage = None
-        page_notes = False
-        for p in page:
+    flat = [p for page in pages for p in page]
+    ppage = None
+    page_notes = False
+    last_leaf = 0
+
+    def next_starts(i: int, n: int) -> bool:
+        """Does a later body paragraph (within a few) open with verse number n?"""
+        seen = 0
+        for q in flat[i + 1:i + 40]:
+            if q.cls != "body":
+                continue
+            seen += 1
+            ld = leading_number(q.lines[0].strip())
+            if ld and n in ld[0]:
+                return True
+            if seen >= 4:
+                return False
+        return False
+
+    for i, p in enumerate(flat):
+        if ch == 12 and expect > CANON[11] and p.page != last_leaf:
+            break
+        if p.page != last_leaf:
+            last_leaf, ppage, page_notes = p.page, None, False
+        if True:
             if p.cls == "head":
                 ppage = printed_page(p.lines[0])
                 st["running_heads_removed"] += 1
@@ -187,6 +213,10 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                     elif clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1]):
                         v = min(cands)
                         out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
+                if v is None and cur is not None and _NUMISH.match(first) and next_starts(i, expect + 1):
+                    v, rest = expect, _NUMISH.sub("", first, count=1)
+                    st["verse_numbers_inferred_from_sequence"] += 1
+                    out.issues.append(f"{ch}.{v}: printed number unreadable ({first[:8]!r}); assigned from sequence")
                 if v is not None:
                     cur = {"ch": ch, "v": v, "lines": [rest] + p.lines[1:], "notes": [], "confs": list(p.confs),
                            "leaf": p.page, "page": ppage}
@@ -236,8 +266,6 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                 st["note_continuations"] += 1
             else:
                 st["notes_unattached"] += 1
-        if ch == 12 and expect > CANON[11]:
-            finished = True
     return out
 
 

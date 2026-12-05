@@ -1,0 +1,40 @@
+{"text": "My college roommate borrowed two lakhs for his sister's wedding and now he has blocked my number everywhere.", "expect": ["betrayal-by-trusted-friend"]}
+{"text": "I found messages on my wife's phone with another man, they have been meeting for months.", "expect": ["partner-infidelity", "marriage-in-crisis-or-considering-divorce"]}
+{"text": "Papa passed away in March and I still can't open his cupboard. Everyone says time heals but it doesn't.", "expect": ["grief-loss-of-parent"]}
+{"text": "Our dog Bruno died yesterday after fourteen years, the house feels empty and people think I'm overreacting.", "expect": ["grief-loss-of-pet"]}
+{"text": "I got 61 percentile in CAT after two years of preparation, I feel like a complete failure and my parents are silent.", "expect": ["failure-in-exams"]}
+{"text": "Mera chacha ne dadaji ki zameen apne naam karwa li, papa ko kuch nahi mila. Court jaayein ya chhod dein?", "expect": ["family-property-dispute", "dividing-inheritance-among-siblings"]}
+{"text": "Why would God take my mother when she prayed every single day? I'm so angry at Him I stopped going to the mandir.", "expect": ["anger-at-god", "why-good-people-suffer", "grief-loss-of-parent"]}
+{"text": "My manager humiliates me in every team meeting and takes credit for my work. I dread Monday mornings.", "expect": ["workplace-conflict-bad-boss"]}
+{"text": "I want to marry a girl from another religion and my parents say they will cut me off if I do.", "expect": ["marriage-choice-against-family-wishes", "interfaith-or-intercaste-couple"]}
+{"text": "My saas criticises everything I cook and my husband never says a word to defend me.", "expect": ["conflict-with-in-laws"]}
+{"text": "I'm 45, I have a stable bank job, but I really want to quit and become a teacher. Is that foolish at my age?", "expect": ["career-change-midlife", "loss-of-purpose"]}
+{"text": "Every night I lie awake running through all the things that could go wrong tomorrow. My mind won't stop.", "expect": ["anxiety-and-overthinking"]}
+{"text": "We have been trying for a baby for six years, three IVF cycles failed, and relatives keep asking when the good news is.", "expect": ["infertility-and-longing-for-a-child"]}
+{"text": "My son is 15 and spends all night on his phone gaming, his marks are falling and he won't talk to us.", "expect": ["parenting-worries-about-a-child"]}
+{"text": "I have taken loans from three apps to pay off a credit card and now recovery agents are calling my office.", "expect": ["debt-and-financial-ruin"]}
+{"text": "I can't stop thinking about whether I will just disappear when I die. Does anything continue after the body goes?", "expect": ["fear-of-death", "what-happens-after-death"]}
+{"text": "Do we really take birth again and again? What does the Gita actually say happens after we die?", "expect": ["what-happens-after-death"]}
+{"text": "My boss wants me to backdate some invoices before the audit. Everyone does it, but it feels wrong.", "expect": ["money-and-ethics-at-work", "whistleblowing-dilemma"]}
+{"text": "Is it wrong to want a big house and a nice car? My guru-bhai says wanting money is not spiritual.", "expect": ["is-wealth-spiritual", "ambition-vs-contentment", "is-desire-wrong"]}
+{"text": "I have looked after my father with dementia for five years alone, I love him but some days I wish it would just end and then I feel terrible.", "expect": ["caring-for-aged-parents", "caregiver-burnout"]}
+{"text": "Is everything already decided by fate, or can my own effort change how my life goes?", "expect": ["free-will-vs-destiny", "grace-vs-effort-question"]}
+{"text": "Is worshipping a stone image of Ganesha just idol worship, like my Christian friend says?", "expect": ["murti-worship-question"]}
+{"text": "I keep comparing myself to my cousins on Instagram, they all seem to be doing better than me.", "expect": ["jealousy-and-comparison", "envy-of-a-sibling"]}
+{"text": "I used to love doing my puja and japa but for a year now it all feels mechanical, I feel nothing.", "expect": ["spiritual-dry-spell", "faith-and-doubt"]}
+{"text": "I said something cruel to my brother before he died in the accident and I can never take it back.", "expect": ["guilt-after-a-death", "grief-sudden-death", "guilt-cannot-forgive-self"]}
+{"text": "Since I moved to Toronto I feel neither Indian nor Canadian. My kids don't even want to speak Gujarati.", "expect": ["migration-and-diaspora-identity", "raising-children-abroad"]}
+{"text": "Main roz sochta hoon kal se padhai shuru karunga par phir phone mein ghante nikal jaate hain.", "expect": ["procrastination-and-lack-of-discipline"]}
+{"text": "My husband drinks every evening and gets abusive with words, the children are scared of him.", "expect": ["addiction-own-or-family-member", "marriage-in-crisis-or-considering-divorce"]}
+{"text": "I have two job offers and I've been going back and forth for weeks, I just cannot decide.", "expect": ["decision-paralysis"]}
+{"text": "How do I begin with meditation? Do I need to sit cross-legged and chant something?", "expect": ["how-to-meditate"]}
+{"text": "What's a good recipe for paneer butter masala for six people?", "expect": []}
+{"text": "Can you recommend a laptop under 60000 rupees for coding?", "expect": []}
+{"text": "What time does the train from Mumbai to Pune leave on Sundays?", "expect": []}
+{"text": "Please translate 'good morning, how are you' into French.", "expect": []}
+{"text": "Who won the cricket match yesterday between India and Australia?", "expect": []}
+{"text": "My laptop battery drains very fast after the update, how do I fix it?", "expect": []}
+{"text": "Write a short poem about the monsoon in Kerala.", "expect": []}
+{"text": "How many kilometres is it from Delhi to Jaipur by road?", "expect": []}
+{"text": "hello", "expect": []}
+{"text": "Thanks, that was helpful. Good night!", "expect": []}

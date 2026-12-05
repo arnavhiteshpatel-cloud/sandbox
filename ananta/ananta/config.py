@@ -45,18 +45,10 @@ def model_tiers() -> dict:
 
 
 def recommended_llm(ram: float | None = None) -> dict:
-    """Pick the primary LLM tier for this machine's RAM from config/model_tiers.json."""
-    ram = ram if ram is not None else ram_gb()
-    best = None
-    for t in model_tiers().get("llm_tiers", []):
-        if ram >= t.get("min_ram_gb", 0):
-            best = t
-    if not best:
-        return {"ollama_tag": "qwen3:8b", "notes": "fallback"}
-    out = dict(best["primary"])
-    out["alternates"] = [a.get("ollama_tag") for a in best.get("alternates", []) if a.get("ollama_tag")]
-    out["tier_min_ram_gb"] = best.get("min_ram_gb")
-    return out
+    """The default LLM of this machine's RAM tier in config/model_tiers.json (logic in hardware.py, which also
+    checks fit and applies the quality/balanced/fast profiles)."""
+    from .hardware import recommended_llm as _rec
+    return _rec(ram if ram is not None else ram_gb(), model_tiers())
 
 
 # ------------------------------------------------------------------------------------------------ external model

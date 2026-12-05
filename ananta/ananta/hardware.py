@@ -262,13 +262,13 @@ def check_fit(tag: str, num_ctx: int, hw: dict, cfg: dict, tier: dict | None = N
     mm = cfg.get("memory_model") or {}
     tier = tier or tier_for(ram, cfg) or {}
     m = model_info(tag, cfg)
-    res = {"tag": tag, "num_ctx": num_ctx, "level": "ok", "ok": True, "reason": "", "peak_gb_est": None,
+    res = {"tag": tag, "num_ctx": num_ctx, "level": "ok", "ok": True, "kind": None, "reason": "", "peak_gb_est": None,
            "gpu_budget_gb": None, "download_gb": m.get("download_gb") if m else None}
     if not m:
         res.update(level="unknown", reason=f"{tag} is not in config/model_tiers.json, so its memory use is unknown")
         return res
     if m.get("apple_silicon_only") and not hw.get("apple_silicon", True):
-        res.update(level="no", ok=False, reason=f"{tag} is an MLX-format model, which needs an Apple Silicon Mac")
+        res.update(level="no", ok=False, kind="format", reason=f"{tag} is an MLX-format model, which needs an Apple Silicon Mac")
         return res
     peak = estimate_peak_gb(tag, num_ctx, cfg)
     overhead = float(tier.get("app_overhead_gb_est", 3.0))
@@ -277,19 +277,19 @@ def check_fit(tag: str, num_ctx: int, hw: dict, cfg: dict, tier: dict | None = N
         budget = gpu_budget_gb(ram, cfg)
         res["gpu_budget_gb"] = budget
         if peak is not None and peak > budget:
-            res.update(level="no", ok=False, reason=(
+            res.update(level="no", ok=False, kind="gpu", reason=(
                 f"{tag} at {num_ctx // 1024}k context needs about {peak:.1f} GB of GPU memory (estimate), more than "
                 f"the about {budget:.1f} GB macOS lets the GPU use on a {ram:.0f} GB Mac"))
             return res
     if peak is not None and peak + overhead > ram:
-        res.update(level="no", ok=False, reason=(
+        res.update(level="no", ok=False, kind="ram", reason=(
             f"{tag} (about {peak:.1f} GB, estimate) plus Ananta itself (about {overhead:.1f} GB) is more than this "
             f"Mac's {ram:.0f} GB of memory"))
         return res
     free = hw.get("free_disk_gb")
     margin = float(mm.get("disk_margin_gb", 5))
     if need_download and free is not None and m.get("download_gb") and float(m["download_gb"]) + margin > free:
-        res.update(level="no", ok=False, reason=(
+        res.update(level="no", ok=False, kind="disk", reason=(
             f"downloading {tag} needs about {float(m['download_gb']) + margin:.0f} GB of free disk space "
             f"({m['download_gb']} GB plus {margin:.0f} GB to spare); only {free:.0f} GB is free"))
         return res
@@ -342,7 +342,7 @@ def plan(hw: dict, profile: str | None = None, cfg: dict | None = None, model: s
         ctx, fit = want_ctx, None
         while True:
             fit = check_fit(tag, ctx, hw, cfg, tier, need_download=tag not in have)
-            if fit["level"] != "no" or ctx <= 8192 or "disk" in fit["reason"] or "MLX" in fit["reason"]:
+            if fit["level"] != "no" or ctx <= 8192 or fit["kind"] in ("disk", "format"):
                 break
             ctx //= 2
         if fit["level"] == "no":

@@ -322,42 +322,74 @@ def besant_verses() -> dict[tuple[int, int], set]:
 
 
 def assign(ch: int, units: list[Unit], bes: dict, issues: list[str]) -> list[tuple[Unit, int, int]]:
-    """Give each verse unit a (first, last) printed-book verse number in sequence. Book numbering: for ch. 13
-    the 700-verse count (34 verses)."""
+    """Place verse candidates on the book's verse numbers 1..N of this chapter (ch. 13: 700-verse count) by a
+    monotone dynamic programme. Evidence per candidate: the printed number (strong), the pratīka anchor, and the
+    content-word overlap with Besant's rendering of the candidate number (a check, never a text source).
+    Unplaced candidates become commentary paragraphs; skipped numbers cost a little (verses can be lost)."""
     n_book = CANON[ch - 1] - (1 if ch == 13 else 0)
-    out = []
-    expect = 1
-    vs = [u for u in units if u.kind == "verse"]
-    for k, u in enumerate(vs):
-        first = last = None
+    cands = [u for u in units if u.kind == "verse"]
+    NEG = -1e9
+    GAP, SKIP_ANCH = 0.6, 2.5
+
+    def span(u: Unit, w: int) -> int:
+        if len(u.nums) > 1 and u.nums[0] == w and 0 < u.nums[1] - u.nums[0] <= 6:
+            return min(n_book, u.nums[1])
+        return w
+
+    def score(u: Unit, w: int) -> float:
+        s = 0.0
         if u.nums:
-            a = u.nums[0]
-            b = u.nums[1] if len(u.nums) > 1 else a
-            if a == expect and b >= a and b - a <= 6:
-                first, last = a, b
-            elif a == expect and b < a:      # '13-1 4' style damage: keep the first only
-                first = last = a
-            elif expect < a <= min(expect + 3, n_book):
-                # a jump: accept only if the next printed number continues from it, or Besant agrees
-                nxt = next((w.nums[0] for w in vs[k + 1:k + 2] if w.nums), None)
-                if nxt == (b if b >= a else a) + 1 or _besant_prefers(ch, a, u.text, bes):
-                    first, last = a, max(a, b)
-                    issues.append(f"{ch}: printed {a} after {expect - 1} (accepted; {a - expect} verse(s) not found)")
-            elif u.anchored and a < expect:
-                issues.append(f"{ch}: printed number {a} out of sequence at line {u.line} (expected {expect}); "
-                              f"anchored -> {expect}")
-                first = last = expect
-        if first is None and u.anchored and expect <= n_book:
-            first = last = expect
-            u.nums = u.nums or []
-        if first is None:
-            issues.append(f"{ch}: verse-like paragraph at line {u.line} not placed (printed {u.nums})")
+            s += 6.0 if u.nums[0] == w else -3.0
+        if u.anchored:
+            s += 2.0
+        k = content_keys(u.text)
+        s += 5.0 * overlap(k, bes.get((ch, _to701(ch, w)), set())) if bes else 0.0
+        return s
+
+    m = len(cands)
+    g = [[NEG] * (n_book + 1) for _ in range(m + 1)]
+    back: list[list] = [[None] * (n_book + 1) for _ in range(m + 1)]
+    g[0][0] = 0.0
+    for i, u in enumerate(cands):
+        # skip
+        pen = SKIP_ANCH if u.anchored else (1.0 if u.nums else 0.0)
+        for v in range(n_book + 1):
+            if g[i][v] > NEG and g[i][v] - pen > g[i + 1][v]:
+                g[i + 1][v] = g[i][v] - pen
+                back[i + 1][v] = ("skip", v)
+        # assign to w (> last v): best over v < w of g[i][v] - GAP*(w-v-1)
+        best, arg = NEG, None
+        for w in range(1, n_book + 1):
+            v = w - 1
+            if g[i][v] > NEG and g[i][v] + GAP * v > best:
+                best, arg = g[i][v] + GAP * v, v
+            if arg is None:
+                continue
+            val = best - GAP * (w - 1) + score(u, w)
+            e = span(u, w)
+            if val > g[i + 1][e]:
+                g[i + 1][e] = val
+                back[i + 1][e] = ("take", arg, w)
+    # end: remaining numbers after the last placed verse cost GAP each
+    end_v = max(range(n_book + 1), key=lambda v: g[m][v] - GAP * (n_book - v))
+    out = []
+    v = end_v
+    for i in range(m, 0, -1):
+        b = back[i][v]
+        u = cands[i - 1]
+        if b is None:
+            break
+        if b[0] == "skip":
+            issues.append(f"{ch}: verse-like paragraph at line {u.line} (printed {u.nums or '-'}, "
+                          f"anchored {u.anchored}) not placed; kept as commentary")
             u.kind = "cm"
             continue
-        if last > n_book:
-            last = n_book
-        out.append((u, first, last))
-        expect = last + 1
+        _, prev, w = b
+        out.append((u, w, v))
+        if u.nums and u.nums[0] != w:
+            issues.append(f"{ch}: printed number {u.nums[0]} at line {u.line} read as {w} (sequence/Besant)")
+        v = prev
+    out.reverse()
     return out
 
 
