@@ -519,3 +519,48 @@ def test_retriever_uses_situation_ids_from_the_case(lib, monkeypatch, tmp_home):
     gr.cfg.picked_situations = "prepend"
     _, info = gr.retrieve(dict(an), an["summary"], k=4)
     assert info["situations"][0][0] == "exam-anxiety"
+
+
+def test_draft_phrasings_are_ignored_until_checked(monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    extra = {"situation_id": "exam-anxiety", "phrasings": ["my hands shook all night before the results came"],
+             "author": "retrieval-2", "status": "draft"}
+    _kindex(monkeypatch, {"situations": [_SIT], "loci": [_NOTE], "phrasings": [extra]})
+    monkeypatch.delenv("ANANTA_KNOWLEDGE_STATUS", raising=False)
+    k = KI.KnowledgeIndex()
+    assert not k.extra_phrasings and not any("hands shook" in d[2] for d in k._docs)
+    k2 = KI.KnowledgeIndex(("draft", "checked"))
+    assert k2.extra_phrasings["exam-anxiety"] == extra["phrasings"]
+    assert ("S", 0, extra["phrasings"][0]) in k2._docs
+
+
+def test_hubness_penalty_demotes_the_situation_close_to_everything(monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    hub = dict(_SIT, situation_id="hub", title="family worry exam grief money marriage",
+               phrasings=["family worry exam grief", "money marriage family worry", "grief exam money family"])
+    exam = dict(_SIT, situation_id="exam", title="exam marks", phrasings=["exam marks results", "entrance exam"])
+    grief = dict(_SIT, situation_id="grief", title="grief death", phrasings=["father death grief", "mourning loss"])
+    _kindex(monkeypatch, {"situations": [hub, exam, grief], "loci": []})
+    k = KI.KnowledgeIndex(("checked",), embedder=FakeEmbedder())
+    k.attach(build=True)
+    h = k.situation_hubness()
+    assert h[0] > h[1] and h[0] > h[2]
+    q = [FakeEmbedder().embed_query("worry about exam marks family")]
+    plain = [s["situation_id"] for s, _, _ in k.match(q, k_situations=3, margin=1.0)["situations"]]
+    pen = [s["situation_id"] for s, _, _ in k.match(q, k_situations=3, margin=1.0, hub_penalty=5.0)["situations"]]
+    assert plain[0] == "hub" and pen[0] == "exam"
+
+
+def test_merge_decay_counts_one_source_once():
+    from ananta.search.guide_retrieval import GuideRetriever, Item
+
+    def it(name):
+        return Item(pids=[f"w.en:{name}"], work_id="w", atoms={("w", name)})
+    lists = [("situation", 1.0, [it("a"), it("b")]), ("situation", 1.0, [it("a")]), ("situation", 1.0, [it("a")]),
+             ("note", 0.8, [it("b")])]
+    plain = GuideRetriever._fuse([(n, w, [Item(**vars(x)) for x in xs]) for n, w, xs in lists], 10.0)
+    assert plain[0].pids == ["w.en:a"]                       # three situations list it: the plain sum lifts it
+    once = GuideRetriever._fuse([(n, w, [Item(**vars(x)) for x in xs]) for n, w, xs in lists], 10.0,
+                                {"situation": 0.0})
+    assert once[0].pids == ["w.en:b"]                         # a's best situation gain alone < b's situation + note
+    assert abs(once[1].score - 1.0 / 11) < 1e-9

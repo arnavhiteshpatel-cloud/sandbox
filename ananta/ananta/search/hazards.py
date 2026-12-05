@@ -334,12 +334,3 @@ def candidate_hazards(active: set[str], text: str = "", cautions: list[str] | No
 
 
 _DECEPTION_TEXT = next(h.text for h in HAZARDS if h.name == "deception")
-
-
-def _commends_dying(text: str) -> bool:
-    """The pipeline's test for passages commending death (ananta/guide/safety.py), applied for the self-harm context."""
-    try:
-        from ..guide.safety import unsafe_for_person_at_risk
-    except Exception:
-        return False
-    return unsafe_for_person_at_risk(text)

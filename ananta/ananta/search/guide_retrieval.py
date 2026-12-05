@@ -67,12 +67,13 @@ class RetrievalConfig:
     chunk_k: int = 8
     unit_k: int = 15
     max_queries: int = 8
-    # situations named by the language model (analysis["situation_ids"]: the UNDERSTAND field or
-    # situation_pick.pick_situations; docs/phase2/changes/retrieval-2.md). "prepend": the model's picks first, then
-    # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
+    # experiments of docs/phase2/changes/retrieval-2.md, off by default (both lowered hit@8 on split A)
     situation_hub: float = 0.0          # lambda: subtract lambda x the situation's hubness (KnowledgeIndex)
     situation_hub_k: int = 0
     merge_decay: dict = field(default_factory=dict)     # per source, see _fuse (empty = plain sums)
+    # situations named by the language model (analysis["situation_ids"]: the UNDERSTAND field or
+    # situation_pick.pick_situations; docs/phase2/changes/retrieval-2.md). "prepend": the model's picks first, then
+    # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
     picked_situations: str = "prepend"
     k_picked: int = 3
     picked_weight: float = 1.0
