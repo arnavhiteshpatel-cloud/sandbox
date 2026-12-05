@@ -580,3 +580,18 @@ def test_install_record_detects_changed_program_files(tmp_path):
     rec = integrity.check_install(tmp_path)
     assert rec["changed"] == ["ananta/x.py"] and rec["added"] == ["ananta/new.py"]
     assert integrity.check_install(tmp_path / "nowhere") is None
+
+
+def test_citation_checker_is_pinned_and_verified_in_its_folder(tmp_path):
+    from ananta import integrity
+    from ananta.guide import faithfulness as F
+    pin = next(p for p in integrity.model_pins() if p["repo"] == F.MODEL["repo"])
+    assert pin["revision"] == F.MODEL["revision"] and pin["files"] == F.MODEL_SHA256      # one pin, two readers
+    d = tmp_path / pin["local_dir"]
+    res = {m["repo"]: m for m in integrity.verify_models(tmp_path)}
+    assert res[pin["repo"]]["status"] == "not downloaded"
+    for rel in pin["files"]:
+        (d / rel).parent.mkdir(parents=True, exist_ok=True)
+        (d / rel).write_bytes(b"tampered")
+    res = {m["repo"]: m for m in integrity.verify_models(tmp_path, force=True)}
+    assert res[pin["repo"]]["status"] == "modified"

@@ -53,6 +53,29 @@ def _repo_dir(home: Path, pin: dict) -> Path:
     return home / pin["cache"] / ("models--" + pin["repo"].replace("/", "--"))
 
 
+def _verify_local_dir(d: Path, pin: dict, memo: dict) -> dict:
+    files = pin.get("files") or {}
+    if not d.is_dir() or not any((d / rel).exists() for rel in files):
+        return {"status": "not downloaded", "detail": ""}
+    bad, missing = [], []
+    for rel, want in files.items():
+        f = d / rel
+        if not f.exists():
+            missing.append(rel)
+            continue
+        st = f.stat()
+        key = f"{f.resolve()}|{st.st_size}|{int(st.st_mtime)}"
+        got = memo.get(key) or sha256_file(f)
+        memo[key] = got
+        if got != want:
+            bad.append(rel)
+    if bad:
+        return {"status": "modified", "detail": ", ".join(bad)}
+    if missing:
+        return {"status": "incomplete", "detail": ", ".join(missing)}
+    return {"status": "ok", "detail": ""}
+
+
 def verify_models(home: Path | None = None, force: bool = False) -> list[dict]:
     """One entry per pinned model: {repo, use, status, detail}. status: 'ok', 'not downloaded',
     'other revision' (downloaded, but not the pinned commit: files are still checked), 'modified' (a file's hash
@@ -65,8 +88,13 @@ def verify_models(home: Path | None = None, force: bool = False) -> list[dict]:
         memo = {}
     out = []
     for pin in model_pins():
-        rd = _repo_dir(home, pin)
         entry = {"repo": pin["repo"], "use": pin.get("use", ""), "revision": pin["revision"]}
+        if pin.get("local_dir"):
+            # downloaded into a plain folder (hf_hub_download local_dir=…), e.g. the citation checker: no snapshots,
+            # so the files themselves are the check
+            out.append({**entry, **_verify_local_dir(home / pin["local_dir"], pin, memo)})
+            continue
+        rd = _repo_dir(home, pin)
         snaps = rd / "snapshots"
         if not snaps.is_dir() or not any(snaps.iterdir()):
             out.append({**entry, "status": "not downloaded", "detail": ""})

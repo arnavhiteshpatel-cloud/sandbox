@@ -84,10 +84,9 @@ The rules are:
     foot-note text). Only 8% pass, so it was not validated.
 
 ## Scope
-The sūtra edition meets the 0.97 target. It is still held in study scope by `quality_gate.REF_CONSUMERS_HONOUR_GATE`
-until the ref-based passage pickers in `ananta/search` and `ananta/guide` honour the per-passage gate (see
-`QUALITY_GATE.md`). Without that, a rejected sūtra such as `npon a presented-idea` could be quoted when a person cites
-3.19. Once they do, set the flag and re-run `apply`. The 134 passing sūtras then enter conversation scope.
+The sūtra edition meets the 0.97 target. Since 2026-12-05 the ref-based passage pickers honour the per-passage gate
+(issue Q1), so the edition is passage-gated: its 134 passing sūtras are in conversation scope from the next library build;
+the 60 rejected sūtras stay readable in the library only.
 
 ## Tests
 `tests/test_ingest_woods_yoga.py` builds a synthetic `_djvu.xml` with the book's geometry and checks the following:

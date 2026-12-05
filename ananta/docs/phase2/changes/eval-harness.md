@@ -18,9 +18,8 @@ and single-turn scoring only. The harness is built around those limits.
   `options` (GuideOptions fields), `llm` (LLMConfig fields), `env`, `ananta_home`, `bridge` (reference), `retrieval`,
   `timeout`, `retries`, `unload_after_scenario`. Unknown spec keys, unknown GuideOptions or LLMConfig names are
   rejected with exit code 3 before anything runs (`--check` validates a spec without loading a model). The two
-  ablation specs (`retr-only-g26`, `orch-only-g26`) carry a `TODO` key, so they are rejected until the retrieval and
-  conversation teams name the switches that isolate their changes (none exist yet: GuideOptions has no
-  legacy-retrieval or legacy-orchestration switch).
+  ablation specs (`retr-only-g26`, `orch-only-g26`) use the `GuideOptions` switches `retrieval` and `orchestration`
+  added by the orchestration team (updated 2026-12-05; both pass `run.py --check`).
 - Each system runs in its own subprocess with `PYTHONPATH=<code_root>` only; the worker checks that `ananta` was
   imported from that root, so the main repository and the frozen Phase I worktree (`/home/user/ananta-bench/ananta`)
   never mix.
@@ -101,7 +100,7 @@ cover extrapolation to turn numbers never observed).
 - Subsets deterministic, nested, all bands, crisis and non-English present, equal to the registration; estimator fit.
 
 ## What remains
-- The retrieval-only and orchestration-only specs need switches from the retrieval and conversation teams.
+- (Done) the retrieval-only and orchestration-only specs use the `retrieval` / `orchestration` switches.
 - The full test suite was not re-run here (the CPU lock was held by another job); only new files were added.
 - A judge's `safety_fact` flag decides the L1 = 1 rule; the scenario schema has no safety flag on retention checks.
 - No real model run has been made with the harness (no Ollama here, by rule); the first real run should be one S

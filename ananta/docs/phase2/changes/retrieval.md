@@ -29,7 +29,7 @@ Stage 2 of the guide (`Guide.retrieve`) now runs the Phase II retriever, `GuideR
    Their curated loci come back with the curators' rationale (`why`) and use weight (primary 1.0, supporting 0.8,
    contrast 0.45). Reading notes match on their own; active concepts add their key loci and one-hop graph neighbours
    (remedy_for, means_to, part_of, depends_on, leads_to with fixed edge weights). Lexical fallback when no embedder.
-   Knowledge status filter: `ANANTA_KNOWLEDGE_STATUS` (default `draft,checked`).
+   Knowledge status filter: `ANANTA_KNOWLEDGE_STATUS` (default `checked` since 2026-12-05, per the ledger policy; `draft,checked` for experiments).
 2. **Verse units** (`units.py`). Verse-level units (5,875) for the Gītā (Besant numbering), Kural (Pope, Drew–Lazarus),
    Yoga-sūtra, principal Upaniṣads, Brahma-sūtra (both Thibaut), Kabir, Yājñavalkya-smṛti (`vectors/units.<slug>.npz`).
    Gītā verses are addressable in every English translation: the Telang/Judge/Arnold/Ganguli paragraphs are aligned to

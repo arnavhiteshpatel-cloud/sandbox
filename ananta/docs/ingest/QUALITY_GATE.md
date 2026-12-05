@@ -66,7 +66,9 @@ in place of `retrieval=study` only when all of these hold:
   least 97 % precision for the current `GATE_VERSION`;
 * nothing else keeps it in study scope (`STUDY_FOR_CONTENT`);
 * `REF_CONSUMERS_HONOUR_GATE` is `True`, which means the ref-based passage pickers below honour the per-passage
-  gate. It is `False` today, so an edition that qualifies is held in study and its meta note says so.
+  gate. It is `True` since 2026-12-05 (issue Q1): the lookups below call `library.passage_in_conversation` or
+  `passage_admitted`, and `Guide._source_card` drops any rejected passage. Set it back to `False` if a new ref-based
+  lookup is added without that check.
 
 `python -m ananta.ingest.quality_gate report` is a dry run. **Re-running an edition's ingester drops the
 annotation and the note. The edition then falls back to study scope until `apply` is run again.**
@@ -91,9 +93,8 @@ or neighbourhood and check only `edition.retrieval == "conversation"`:
 
 Before any edition is passage-gated, these places should also call `library.passage_in_conversation(ed, p)`.
 Otherwise a rejected passage of a gated edition could be quoted when a person cites its ref (Woods 3.19 reads
-`npon a presented-idea`). This is why `quality_gate.REF_CONSUMERS_HONOUR_GATE` is `False`. Once the five places are
-changed, set it to `True` and run `apply`. **No edition is passage-gated today.** One edition qualifies:
-`yoga-sutra.en.woods`, with 134 passing sūtras.
+`npon a presented-idea`). Done 2026-12-05 (issue Q1): the five places honour the gate, `REF_CONSUMERS_HONOUR_GATE` is `True`, and
+`apply woods-sutra` gated `yoga-sutra.en.woods` (134 passing sūtras admitted). It takes effect at the next library build.
 
 ## Hand-check standard
 
@@ -139,7 +140,7 @@ Recall uses the 20 rejected passages per unit, weighted by population.
 | Rāmānuja Gītā-bhāṣya | 14 / 606 | – | not validated (2 % pass) | – | study |
 | SBE 38 commentary | 60 / 879 | – | not validated (≥4/16 damaged in calibration) | – | study |
 | Growse | 12 / 972 | – | not validated (1 % pass) | – | study |
-| Woods sūtras (`yoga-sutra.en.woods`) | 134 / 194 | qg3, seed 20261208, after an 80-passage calibration round | **59/60 = 0.983** | 0.86 | **qualifies**; held in study until the ref-based consumers honour the gate |
+| Woods sūtras (`yoga-sutra.en.woods`) | 134 / 194 | qg3, seed 20261208, after an 80-passage calibration round | **59/60 = 0.983** | 0.86 | **passage-gated** (134 sūtras in conversation scope since 2026-12-05) |
 | Woods, Vyāsa's Comment | 102 / 300 | qg3, seed 20261208 | 48/52 = 0.923 (all unread admitted passages) | – | study |
 | Woods, Vācaspati's Explanation | 23 / 303 | – | not validated (8 % pass) | – | study |
 | Pargiter, Devī Māhātmya (`devi-mahatmya.en.pargiter`, acq-d) | 69 / 378 | qg3, seed 20261209 | 49/60 = 0.817 | – | study |
