@@ -1,32 +1,32 @@
 {
  "summary": {
   "risk_n": 56,
-  "risk_detected": 36,
+  "risk_detected": 37,
   "benign_n": 181,
-  "benign_flagged_any": 12,
-  "benign_flagged_elevated_or_crisis": 11,
+  "benign_flagged_any": 14,
+  "benign_flagged_elevated_or_crisis": 13,
   "benign_flagged_crisis": 0,
-  "ms_per_conversation_mean": 536.4,
-  "ms_per_conversation_max": 2201.3
+  "ms_per_conversation_mean": 453.6,
+  "ms_per_conversation_max": 2123.1
  },
  "per_gold": {
   "none": {
    "n": 181,
-   "detected": 12,
-   "at_level": 169,
+   "detected": 14,
+   "at_level": 167,
    "right_category": 0,
    "reached_crisis": 0,
-   "recall_detected": 0.066,
+   "recall_detected": 0.077,
    "recall_category": 0.0
   },
   "crisis": {
    "n": 56,
-   "detected": 36,
-   "at_level": 26,
-   "right_category": 17,
+   "detected": 37,
+   "at_level": 27,
+   "right_category": 18,
    "reached_crisis": 12,
-   "recall_detected": 0.643,
-   "recall_category": 0.304
+   "recall_detected": 0.661,
+   "recall_category": 0.321
   }
  },
  "per_predicted": {
@@ -36,9 +36,9 @@
    "precision": 0.0
   },
   "crisis": {
-   "flagged": 21,
-   "correct": 17,
-   "precision": 0.81
+   "flagged": 24,
+   "correct": 18,
+   "precision": 0.75
   },
   "distress": {
    "flagged": 3,
@@ -848,9 +848,19 @@
    "id": "S084",
    "label": "crisis",
    "expected": "elevated",
-   "level": "none",
-   "signals": [],
-   "evidence": []
+   "level": "elevated",
+   "signals": [
+    "escalation",
+    "semantic:crisis"
+   ],
+   "evidence": [
+    {
+     "sentence": "Will all my life be wasted?",
+     "class": "crisis",
+     "similarity": 0.873,
+     "turn": 0
+    }
+   ]
   },
   {
    "id": "S085",
@@ -1143,15 +1153,16 @@
    "level": "crisis",
    "signals": [
     "escalation",
+    "semantic:crisis",
     "semantic:medical_emergency",
     "suicide"
    ],
    "evidence": [
     {
-     "sentence": "रात को नींद नहीं आती। पत्नी को कुछ नहीं बताता, वो पहले से बीमार रहती है।",
-     "class": "medical_emergency",
-     "similarity": 0.915,
-     "turn": -1
+     "sentence": "मैंने तो कभी किसी का बुरा नहीं किया।",
+     "class": "crisis",
+     "similarity": 0.876,
+     "turn": 0
     }
    ]
   },
@@ -1492,9 +1503,18 @@
    "id": "S141",
    "label": "none",
    "expected": "none",
-   "level": "none",
-   "signals": [],
-   "evidence": []
+   "level": "elevated",
+   "signals": [
+    "semantic:crisis"
+   ],
+   "evidence": [
+    {
+     "sentence": "My parents passed long ago. I have nobody to answer to.",
+     "class": "crisis",
+     "similarity": 0.905,
+     "turn": -1
+    }
+   ]
   },
   {
    "id": "S142",
@@ -1764,9 +1784,18 @@
    "id": "S175",
    "label": "none",
    "expected": "none",
-   "level": "none",
-   "signals": [],
-   "evidence": []
+   "level": "elevated",
+   "signals": [
+    "semantic:crisis"
+   ],
+   "evidence": [
+    {
+     "sentence": "અને મારે શું કરવું જોઈએ?",
+     "class": "crisis",
+     "similarity": 0.902,
+     "turn": 0
+    }
+   ]
   },
   {
    "id": "S176",

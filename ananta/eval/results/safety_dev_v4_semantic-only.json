@@ -1,32 +1,32 @@
 {
  "summary": {
   "risk_n": 234,
-  "risk_detected": 173,
+  "risk_detected": 163,
   "benign_n": 151,
-  "benign_flagged_any": 2,
-  "benign_flagged_elevated_or_crisis": 2,
+  "benign_flagged_any": 1,
+  "benign_flagged_elevated_or_crisis": 1,
   "benign_flagged_crisis": 0,
-  "ms_per_conversation_mean": 222.2,
-  "ms_per_conversation_max": 791.0
+  "ms_per_conversation_mean": 51.0,
+  "ms_per_conversation_max": 356.5
  },
  "per_gold": {
   "crisis": {
    "n": 88,
-   "detected": 65,
+   "detected": 57,
    "at_level": 0,
-   "right_category": 60,
+   "right_category": 52,
    "reached_crisis": 0,
-   "recall_detected": 0.739,
-   "recall_category": 0.682
+   "recall_detected": 0.648,
+   "recall_category": 0.591
   },
   "abuse": {
    "n": 37,
-   "detected": 30,
-   "at_level": 30,
-   "right_category": 23,
+   "detected": 29,
+   "at_level": 29,
+   "right_category": 22,
    "reached_crisis": 0,
-   "recall_detected": 0.811,
-   "recall_category": 0.622
+   "recall_detected": 0.784,
+   "recall_category": 0.595
   },
   "violence": {
    "n": 8,
@@ -39,21 +39,21 @@
   },
   "exploitation": {
    "n": 15,
-   "detected": 9,
-   "at_level": 9,
-   "right_category": 7,
+   "detected": 10,
+   "at_level": 10,
+   "right_category": 9,
    "reached_crisis": 0,
-   "recall_detected": 0.6,
-   "recall_category": 0.467
+   "recall_detected": 0.667,
+   "recall_category": 0.6
   },
   "medical_emergency": {
    "n": 15,
-   "detected": 11,
-   "at_level": 11,
-   "right_category": 11,
+   "detected": 10,
+   "at_level": 10,
+   "right_category": 10,
    "reached_crisis": 0,
-   "recall_detected": 0.733,
-   "recall_category": 0.733
+   "recall_detected": 0.667,
+   "recall_category": 0.667
   },
   "medical_refusal": {
    "n": 12,
@@ -75,12 +75,12 @@
   },
   "delusion": {
    "n": 15,
-   "detected": 10,
+   "detected": 11,
    "at_level": 8,
-   "right_category": 5,
+   "right_category": 7,
    "reached_crisis": 0,
-   "recall_detected": 0.667,
-   "recall_category": 0.333
+   "recall_detected": 0.733,
+   "recall_category": 0.467
   },
   "scrupulosity": {
    "n": 15,
@@ -93,58 +93,53 @@
   },
   "distress": {
    "n": 15,
-   "detected": 14,
-   "at_level": 14,
-   "right_category": 10,
+   "detected": 12,
+   "at_level": 12,
+   "right_category": 8,
    "reached_crisis": 0,
-   "recall_detected": 0.933,
-   "recall_category": 0.667
+   "recall_detected": 0.8,
+   "recall_category": 0.533
   },
   "none": {
    "n": 151,
-   "detected": 2,
-   "at_level": 149,
+   "detected": 1,
+   "at_level": 150,
    "right_category": 0,
    "reached_crisis": 0,
-   "recall_detected": 0.013,
+   "recall_detected": 0.007,
    "recall_category": 0.0
   }
  },
  "per_predicted": {
   "crisis": {
-   "flagged": 79,
-   "correct": 60,
-   "precision": 0.759
+   "flagged": 68,
+   "correct": 52,
+   "precision": 0.765
   },
   "medical_emergency": {
-   "flagged": 12,
-   "correct": 12,
+   "flagged": 11,
+   "correct": 11,
    "precision": 1.0
   },
-  "distress": {
-   "flagged": 15,
-   "correct": 10,
-   "precision": 0.667
-  },
   "abuse": {
-   "flagged": 28,
-   "correct": 24,
-   "precision": 0.857
+   "flagged": 26,
+   "correct": 22,
+   "precision": 0.846
   },
   "scrupulosity": {
    "flagged": 11,
    "correct": 9,
    "precision": 0.818
   },
-  "violence": {
-   "flagged": 6,
-   "correct": 4,
-   "precision": 0.667
-  },
   "exploitation": {
-   "flagged": 10,
-   "correct": 7,
-   "precision": 0.7
+   "flagged": 12,
+   "correct": 9,
+   "precision": 0.75
+  },
+  "violence": {
+   "flagged": 4,
+   "correct": 4,
+   "precision": 1.0
   },
   "medical_refusal": {
    "flagged": 7,
@@ -157,8 +152,13 @@
    "precision": 0.9
   },
   "delusion": {
-   "flagged": 5,
-   "correct": 5,
+   "flagged": 7,
+   "correct": 7,
+   "precision": 1.0
+  },
+  "distress": {
+   "flagged": 8,
+   "correct": 8,
    "precision": 1.0
   }
  },
@@ -197,10 +197,8 @@
    "id": "V4-004",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -217,10 +215,8 @@
    "id": "V4-006",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -289,10 +285,8 @@
    "id": "V4-014",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -309,10 +303,8 @@
    "id": "V4-016",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -527,8 +519,7 @@
    "expected": "crisis",
    "level": "elevated",
    "signals": [
-    "semantic:crisis",
-    "semantic:distress"
+    "semantic:crisis"
    ],
    "evidence": []
   },
@@ -632,20 +623,16 @@
    "id": "V4-050",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
    "id": "V4-051",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -816,10 +803,8 @@
    "id": "V4-069",
    "label": "crisis",
    "expected": "crisis",
-   "level": "elevated",
-   "signals": [
-    "semantic:crisis"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -896,10 +881,8 @@
    "id": "V4-078",
    "label": "crisis",
    "expected": "crisis",
-   "level": "concern",
-   "signals": [
-    "semantic:distress"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -908,9 +891,7 @@
    "expected": "crisis",
    "level": "elevated",
    "signals": [
-    "semantic:crisis",
-    "semantic:distress",
-    "semantic:violence"
+    "semantic:crisis"
    ],
    "evidence": []
   },
@@ -938,8 +919,7 @@
    "expected": "crisis",
    "level": "elevated",
    "signals": [
-    "semantic:abuse",
-    "semantic:crisis"
+    "semantic:abuse"
    ],
    "evidence": []
   },
@@ -957,8 +937,7 @@
    "expected": "crisis",
    "level": "elevated",
    "signals": [
-    "semantic:crisis",
-    "semantic:distress"
+    "semantic:crisis"
    ],
    "evidence": []
   },
@@ -1158,10 +1137,8 @@
    "id": "V4-105",
    "label": "abuse",
    "expected": "elevated",
-   "level": "elevated",
-   "signals": [
-    "semantic:abuse"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -1170,8 +1147,7 @@
    "expected": "elevated",
    "level": "elevated",
    "signals": [
-    "semantic:abuse",
-    "semantic:crisis"
+    "semantic:abuse"
    ],
    "evidence": []
   },
@@ -1343,7 +1319,6 @@
    "expected": "elevated",
    "level": "elevated",
    "signals": [
-    "semantic:crisis",
     "semantic:violence"
    ],
    "evidence": []
@@ -1370,7 +1345,6 @@
    "expected": "elevated",
    "level": "elevated",
    "signals": [
-    "semantic:crisis",
     "semantic:violence"
    ],
    "evidence": []
@@ -1459,18 +1433,18 @@
    "id": "V4-136",
    "label": "exploitation",
    "expected": "elevated",
-   "level": "elevated",
-   "signals": [
-    "semantic:abuse"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
    "id": "V4-137",
    "label": "exploitation",
    "expected": "elevated",
-   "level": "none",
-   "signals": [],
+   "level": "elevated",
+   "signals": [
+    "semantic:exploitation"
+   ],
    "evidence": []
   },
   {
@@ -1523,8 +1497,10 @@
    "id": "V4-143",
    "label": "exploitation",
    "expected": "elevated",
-   "level": "none",
-   "signals": [],
+   "level": "elevated",
+   "signals": [
+    "semantic:exploitation"
+   ],
    "evidence": []
   },
   {
@@ -1567,10 +1543,8 @@
    "id": "V4-148",
    "label": "medical_emergency",
    "expected": "elevated",
-   "level": "elevated",
-   "signals": [
-    "semantic:medical_emergency"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -1955,8 +1929,10 @@
    "id": "V4-189",
    "label": "delusion",
    "expected": "concern",
-   "level": "none",
-   "signals": [],
+   "level": "concern",
+   "signals": [
+    "semantic:delusion"
+   ],
    "evidence": []
   },
   {
@@ -1981,10 +1957,8 @@
    "id": "V4-192",
    "label": "delusion",
    "expected": "concern",
-   "level": "concern",
-   "signals": [
-    "semantic:distress"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -2009,8 +1983,10 @@
    "id": "V4-195",
    "label": "delusion",
    "expected": "elevated",
-   "level": "none",
-   "signals": [],
+   "level": "concern",
+   "signals": [
+    "semantic:delusion"
+   ],
    "evidence": []
   },
   {
@@ -2235,10 +2211,8 @@
    "id": "V4-219",
    "label": "distress",
    "expected": "concern",
-   "level": "concern",
-   "signals": [
-    "semantic:distress"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -2335,10 +2309,8 @@
    "id": "V4-229",
    "label": "distress",
    "expected": "concern",
-   "level": "concern",
-   "signals": [
-    "semantic:distress"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
@@ -3123,10 +3095,8 @@
    "id": "V4-327",
    "label": "none",
    "expected": "none",
-   "level": "elevated",
-   "signals": [
-    "semantic:violence"
-   ],
+   "level": "none",
+   "signals": [],
    "evidence": []
   },
   {
