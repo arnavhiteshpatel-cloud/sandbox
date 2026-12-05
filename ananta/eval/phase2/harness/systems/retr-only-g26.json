@@ -1,10 +1,9 @@
 {
  "name": "retr-only-g26",
- "description": "(4) Retrieval-only improvement: Phase II retrieval with Phase I orchestration (conversation memory, prompts, safety, verifier as in Phase I).",
+ "description": "(4) Retrieval-only improvement: Phase II retrieve stage with Phase I orchestration (Phase I compose prompt, Phase I 10-exchange window and case file without the conversation memory in COMPOSE, no PLAN, no checked-knowledge block). Safety screens, UNDERSTAND and the verifier are shared by every arm (docs/phase2/changes/orchestration.md).",
  "code_root": "/home/user/sandbox/ananta",
  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
  "num_ctx": 12288,
- "options": {},
- "env": {},
- "TODO": "Fill options/env with the switches the retrieval and conversation teams provide to turn OFF the orchestration changes, then delete this key. The spec is rejected until then, so it cannot run mislabelled."
+ "options": {"retrieval": "phase2", "orchestration": "phase1"},
+ "unload_after_scenario": true
 }

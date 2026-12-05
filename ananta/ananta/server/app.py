@@ -34,7 +34,7 @@ from ..config import (EXTERNAL_SETTINGS, LLM_PROVIDERS, VERSION, Settings, chip,
 from ..guide import memory as M
 from ..guide.knowledge import Knowledge
 from ..guide.pipeline import Guide, GuideOptions
-from ..guide.safety import resources_for, screen
+from ..guide.safety import resources_for, screen, screen_turns
 from . import understanding as U
 from ..library import connect
 from ..llm.client import LLM, LLMConfig
@@ -342,8 +342,10 @@ _SUPPORT_TEXT = {
 
 
 def _screen(texts: list[str]) -> dict:
+    """Deterministic pattern screen of the person's recent messages, each separately, newest first, with the
+    multi-turn escalation rule (safety.screen_turns, audit D3); the guide adds the semantic screen when it runs."""
     try:
-        return screen(" ".join(texts))
+        return screen_turns(list(texts))
     except Exception:
         traceback.print_exc()
         return {"level": "none", "signals": []}

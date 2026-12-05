@@ -1,10 +1,9 @@
 {
  "name": "orch-only-g26",
- "description": "(5) Orchestration-only improvement: Phase II conversation memory, prompts, safety and verifier with Phase I retrieval.",
+ "description": "(5) Orchestration-only improvement: Phase II orchestration (PLAN stage, checked-knowledge block, Phase II compose prompt, conversation memory) with the Phase I retrieve stage. situation_cards 0: no source cards fetched from situations (that would be a retrieval change). Safety screens, UNDERSTAND and the verifier are shared by every arm (docs/phase2/changes/orchestration.md).",
  "code_root": "/home/user/sandbox/ananta",
  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
  "num_ctx": 12288,
- "options": {},
- "env": {},
- "TODO": "Fill options/env with the switch that selects the legacy (Phase I) retrieval path, then delete this key. The spec is rejected until then."
+ "options": {"retrieval": "phase1", "orchestration": "phase2", "situation_cards": 0},
+ "unload_after_scenario": true
 }
