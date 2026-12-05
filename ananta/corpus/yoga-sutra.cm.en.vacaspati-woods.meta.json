@@ -1,0 +1,28 @@
+{
+ "edition_id": "yoga-sutra.cm.en.vacaspati-woods",
+ "work_id": "yoga-sutra",
+ "title": "Yoga-sūtra — Vācaspati-miśra's Tattva-vaiśāradī, tr. J. H. Woods (1914)",
+ "lang": "en",
+ "kind": "commentary-translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/download/yogasystemofpata00wooduoft/yogasystemofpata00wooduoft_djvu.xml",
+ "license": "Public domain. James Haughton Woods (1864–1935), The Yoga-System of Patañjali, Harvard Oriental Series 17, Harvard University Press, Cambridge, Mass. 1914 (title page: '1914'). US: published 1914 → public domain. India: translator died 1935 → public domain (60 years p.m.a.). IA marks the item NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "James Haughton Woods (tr.), The Yoga-System of Patañjali (Harvard Oriental Series 17, 1914); OCR text from the Internet Archive scan yogasystemofpata00wooduoft (University of Toronto, Robarts Library).",
+ "ref_system": "pāda.sūtra.p<n>: paragraphs on each sūtra; <pāda>.0.p<n> = before the first sūtra of a pāda (Vyāsa's lead-in to a sūtra is filed under that sūtra)",
+ "author": "J. H. Woods",
+ "year": "1914",
+ "commentary_on": "yoga-sutra",
+ "script": "Latn",
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "sūtras found 194/195 (pāda counts {1: 51, 2: 55, 3: 54, 4: 34}); missing {3: [20]}; sūtra text echoed in Vācaspati's explanation 151/194. Numbering is Woods' (= yoga-sutra.en.johnston, 195 sūtras); yoga-sutra.sa.dcs holds 186.",
+ "notes": "Uncorrected OCR (IA yogasystemofpata00wooduoft; layers assigned from the _djvu.xml line boxes, sha256 57ed970b972ba25db4ac4b76cfeac269c08e9f31c7e4b24e941ccb91ca114f27; plain text https://archive.org/download/yogasystemofpata00wooduoft/yogasystemofpata00wooduoft_djvu.txt); title page read as 'YOGA-SYSTEM OF PATANJALI ©r tbe ancient Ibinbu Doctrine of Concentration of flDtnfc EMBRACING THE MNEMONIC RULES, CALLED YOGA-SUTRAS, OF PATANJALI AND THE COMMENT, CALLED YOGA-BHASHYA, ATTRIBUTED TO VEDA-VYASA AND THE EXPLANATION, CALLED TATTVA-VAigARADI, OF VACHASPATI-MigRA TRANSLATED FROM THE ORIGINAL SANSKRIT BY JAMES HAUGHTON WOODS PROFESSOR OF PHILOSOPHY IN HARVARD UNIVERSITY V CAMBRIDGE, MASSACHUSETTS Gbe 1barvar£> ^University press 1914'. Deterministic cleanup only, counts: {'book_headings': 3, 'footnote_lines_dropped': 994, 'footnote_marks_removed': 314, 'hyphen_joined': 898, 'hyphen_kept': 407, 'paragraph_rejoins': 77, 'running_heads': 347, 'sutra_end_not_found': 5, 'sutra_not_printed_separately': 1}. Foot-notes are dropped (two-column OCR interleaved line by line). OCR errors are left as printed by the OCR; each passage carries extra.quality.gate (ananta/ingest/quality_gate.py). retrieval=study until the gate is validated for these editions.",
+ "ingester": "ananta.ingest.woods_yoga",
+ "ingested_at": "2026-12-05T02:43:36+00:00",
+ "stats": {
+  "passages": 309,
+  "chars": 638948,
+  "duplicate_refs": 0
+ }
+}

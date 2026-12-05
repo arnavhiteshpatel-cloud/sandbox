@@ -68,23 +68,27 @@ class Line:
     text: str
     cls: str = ""          # head | note | V (sūtra/Comment) | C (Explanation) | book
     short: bool = False    # ends well short of the measure (last line of a paragraph)
+    para: int = 0          # the OCR's PARAGRAPH element (numbered through the book)
 
 
 def read_lines(xml: Path | bytes) -> list[list[Line]]:
     src = str(xml) if isinstance(xml, Path) else __import__("io").BytesIO(xml)
     pages: list[list[Line]] = []
+    npara = 0
     for _ev, el in ET.iterparse(src, events=("end",)):
         if el.tag != "OBJECT":
             continue
         out = []
-        for ln in el.iter("LINE"):
-            ws = [w for w in ln.iter("WORD") if (w.text or "").strip()]
-            if not ws:
-                continue
-            cs = [[int(x) for x in (w.get("coords") or "0,0,0,0").split(",")[:4]] for w in ws]
-            text = " ".join(w.text.strip() for w in ws)
-            out.append(Line(len(pages), min(c[0] for c in cs), max(c[2] for c in cs), min(c[3] for c in cs),
-                            statistics.median(c[1] - c[3] for c in cs), text))
+        for para in list(el.iter("PARAGRAPH")) or [el]:
+            npara += 1
+            for ln in para.iter("LINE"):
+                ws = [w for w in ln.iter("WORD") if (w.text or "").strip()]
+                if not ws:
+                    continue
+                cs = [[int(x) for x in (w.get("coords") or "0,0,0,0").split(",")[:4]] for w in ws]
+                text = " ".join(w.text.strip() for w in ws)
+                out.append(Line(len(pages), min(c[0] for c in cs), max(c[2] for c in cs), min(c[3] for c in cs),
+                                statistics.median(c[1] - c[3] for c in cs), text, para=npara))
         pages.append(out)
         el.clear()
     return pages
@@ -98,6 +102,7 @@ def classify_page(lines: list[Line], st: Counter) -> None:
         lines[0].cls = "head"
         st["running_heads"] += 1
     body = [ln for ln in lines if not ln.cls]
+    ln_score: dict[int, float] = {}
     # foot-notes: a tail block at the page foot set at note pitch, after a larger gap, usually opening with a mark
     note_from = None
     for k in range(len(body) - 1, 0, -1):
@@ -129,6 +134,18 @@ def classify_page(lines: list[Line], st: Counter) -> None:
         if pitch is not None:
             score += (max(gaps) - 72.0) / 3.0 if len(gaps) == 2 and min(gaps) > 72 else (pitch - 72.0) / 3.0
         ln.cls = "V" if score > 0 else "C"
+        ln_score[id(ln)] = score
+    # one layer per OCR paragraph: the sum of its lines' scores decides (single lines are often misjudged)
+    by_para: dict[int, list[Line]] = defaultdict(list)
+    for ln in body:
+        if ln.cls in ("V", "C"):
+            by_para[ln.para].append(ln)
+    for group in by_para.values():
+        cls = "V" if sum(ln_score[id(x)] for x in group) > 0 else "C"
+        for x in group:
+            if x.cls != cls:
+                st["layer_by_paragraph_vote"] += 1
+                x.cls = cls
     for cls in ("V", "C"):
         rights = sorted(x.right for x in body if x.cls == cls)
         if rights:
@@ -159,6 +176,7 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
     cur: Seg | None = None
     pending: Seg | None = None          # Comment text after an Explanation block: lead-in to the next sūtra
     in_sutra = 0
+    sutra_para = echo_para = -1
 
     def new(layer: str, s: int) -> Seg:
         nonlocal cur
@@ -209,18 +227,19 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
                 pending = None
                 seg = new("sutra", sutra)
                 seg.paras.append([ln])
-                in_sutra = 1
+                in_sutra, sutra_para = 1, ln.para
                 if lead is not None:          # the Comment's lead-in belongs to this sūtra
                     lead.sutra = sutra
                 num = re.match(r"^\S{1,3}?[.,]\s+", t).end()
-                if _sutra_end(t) or _after_sutra_end(t, num):
+                rest = _after_sutra_end(t, num)
+                if rest:
                     in_sutra = 0
-                    rest = _after_sutra_end(t, num)
-                    if rest:
-                        seg.paras[-1] = [_with_text(ln, t[:len(t) - len(rest)].rstrip())]
-                        new("vyasa", sutra).paras.append([_with_text(ln, rest)])
+                    seg.paras[-1] = [_with_text(ln, t[:len(t) - len(rest)].rstrip())]
+                    new("vyasa", sutra).paras.append([_with_text(ln, rest)])
                 continue
-            if in_sutra:
+            if in_sutra and ln.para == sutra_para:
+                # the sūtra is its OCR paragraph (a sūtra may have two sentences: 3.17); the Comment can run on
+                # in the same paragraph only after a 'i.'-style mark
                 rest = _after_sutra_end(t)
                 if rest:
                     cur.paras[-1].append(_with_text(ln, t[:len(t) - len(rest)].rstrip()))
@@ -229,12 +248,18 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
                     continue
                 cur.paras[-1].append(ln)
                 in_sutra += 1
-                if _sutra_end(t) or in_sutra > 4:
-                    if in_sutra > 4:
-                        st["sutra_end_not_found"] += 1
+                if in_sutra > 6:              # an OCR paragraph that swallowed the Comment: cut at a stop
+                    st["sutra_end_not_found"] += 1
                     in_sutra = 0
                 continue
-            layer = "vyasa" if ln.cls == "V" else "vacaspati"
+            if in_sutra and not _sutra_end(cur.paras[-1][-1].text):
+                st["sutra_unterminated_at_paragraph_end"] += 1
+            in_sutra = 0
+            # Vācaspati opens his explanation by repeating the sūtra with its number ('19. [As a result of …')
+            if sutra and ln.para != echo_para and _sutra_start(t, sutra) and cur is not None and cur.layer != "sutra":
+                echo_para = ln.para
+                st["explanation_opened_by_sutra_echo"] += 1
+            layer = "vacaspati" if ln.para == echo_para else ("vyasa" if ln.cls == "V" else "vacaspati")
             if layer == "vyasa" and cur is not None and cur.layer == "vacaspati" and sutra < COUNTS[pada]:
                 pending = new("vyasa", sutra)          # provisional; re-filed when the next sūtra starts
                 pending.paras.append([ln])
@@ -246,7 +271,7 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
                 continue
             # paragraph break: the previous line ended a sentence well short of the measure
             last = cur.paras[-1][-1] if cur.paras and cur.paras[-1] else None
-            if last is None:
+            if last is None or last.para != ln.para:
                 cur.paras.append([ln])
             elif _TERMINAL.search(last.text) and last.short:
                 cur.paras.append([ln])
@@ -262,7 +287,7 @@ def _sutra_end(t: str) -> bool:
 def _after_sutra_end(t: str, start: int = 0) -> str:
     """Text after the sūtra's closing stop when the Comment runs on in the same line ('verbal-communication, i.')."""
     t = t[start:]
-    m = re.search(r"(?:[.?!][\]\)]?|,)\s+(?=(?:i|ii|iii|iv)\.\s+[A-Z])|[.?!][\]\)]?\s+(?=[A-Z][a-z])", t)
+    m = re.search(r"(?:[.?!][\]\)]?|,)\s+(?=(?:i|ii|iii|iv)\.\s+[A-Z])", t)
     if not m or m.end() >= len(t):
         return ""
     return t[m.end():]
@@ -371,7 +396,8 @@ def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imp
                                                   else " (Vācaspati, tr. Woods)")
                 w.add(Passage(ref=ref, text=text, path=path, kind=kind,
                               ref_label=f"{label} {pada}.{s}{who if kind != 'verse' else ' (Woods)'}",
-                              extra={"quality": {"ocr": "uncorrected OCR (IA scan of the 1914 edition)"}}))
+                              extra={"quality": {"ocr": "uncorrected OCR (IA scan of the 1914 edition)"},
+                                     **({"printed_number": printed.get(ref, "")} if kind == "verse" else {})}))
         out[ed.edition_id] = len(items)
     return {"passages": out, "found": n_found, "missing": missing, "echo": echo, "stats": dict(st)}
 

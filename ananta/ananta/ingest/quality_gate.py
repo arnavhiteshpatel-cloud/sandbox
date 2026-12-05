@@ -357,6 +357,10 @@ UNITS: dict[str, list[str]] = {
     "narada-sturdy": ["narada-bhakti-sutra.en.sturdy", "narada-bhakti-sutra.cm.en.sturdy"],
     "shandilya-cowell": ["shandilya-bhakti-sutra.en.cowell", "shandilya-bhakti-sutra.cm.en.svapneshvara-cowell"],
     "growse": ["ramcharitmanas.en.growse"],
+    # Woods 1914: one book, but the three layers are set in three type sizes and OCR differently -> three units
+    "woods-sutra": ["yoga-sutra.en.woods"],
+    "woods-vyasa": ["yoga-sutra.cm.en.vyasa-woods"],
+    "woods-vacaspati": ["yoga-sutra.cm.en.vacaspati-woods"],
 }
 
 # Hand-check results of the validation samples (filled from logs/acq_c/<unit>.validation.json; see QUALITY_GATE.md).
