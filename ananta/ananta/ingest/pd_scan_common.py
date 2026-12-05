@@ -317,18 +317,42 @@ def djvu_pages(xml: bytes | str | Path) -> list[list[DPara]]:
     return pages
 
 
-def classify_page(page: list[DPara], body_pitch: float, body_h: float, ratio: float = 0.88) -> None:
-    """Mark each paragraph body / note / junk by type size relative to the book's body type (`body_pitch`,
-    `body_h`): foot-notes in the SBE volumes are set about 80% of the body size. A paragraph with fewer than
-    3 letters is junk (scan specks, stray page-edge characters)."""
+def type_vote(p: DPara, body_pitch: float, body_h: float) -> str:
+    """'body', 'note' or '?' for one paragraph from its type size. Line pitch over 3+ lines is reliable; for
+    one- and two-line paragraphs word height must agree."""
+    if p.pitch and len(p.lines) >= 3:
+        return "body" if p.pitch >= 0.88 * body_pitch else "note"
+    if p.pitch and len(p.lines) == 2:
+        if p.h < 0.84 * body_h:
+            return "note"
+        if p.pitch < 0.86 * body_pitch and p.h < 0.92 * body_h:
+            return "note"
+        if p.pitch >= 0.92 * body_pitch and p.h >= 0.88 * body_h:
+            return "body"
+        if p.pitch < 0.84 * body_pitch:
+            return "note"
+        return "?"
+    if p.h < 0.85 * body_h:
+        return "note"
+    if p.h >= 0.95 * body_h:
+        return "body"
+    return "?"
+
+
+def classify_page(page: list[DPara], body_pitch: float, body_h: float) -> None:
+    """Mark each paragraph body / note / junk. SBE foot-notes are set about 80% of the body size and always
+    follow the body text of the page, so from the first paragraph whose type size says 'note' to the end of
+    the page everything is a note; ambiguous paragraphs before it are body. A paragraph with fewer than 3
+    letters is junk (scan specks, stray page-edge characters)."""
+    in_notes = False
     for p in page:
         letters = sum(ch.isalpha() for ch in p.text)
         if letters < 3:
             p.cls = "junk"
-        elif p.pitch and len(p.lines) >= 2:
-            p.cls = "body" if p.pitch >= ratio * body_pitch else "note"
-        else:
-            p.cls = "body" if p.h >= ratio * body_h else "note"
+            continue
+        if not in_notes and p.idx > 0 and type_vote(p, body_pitch, body_h) == "note":
+            in_notes = True
+        p.cls = "note" if in_notes or (p.idx == 0 and type_vote(p, body_pitch, body_h) == "note") else "body"
 
 
 def body_metrics(pages: list[list[DPara]]) -> tuple[float, float]:

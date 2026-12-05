@@ -148,6 +148,7 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
             break
         c.classify_page(page, body_pitch, body_h)
         ppage = None
+        page_notes = False
         for p in page:
             if is_running_head(p):
                 ppage = printed_page(p.lines[0])
@@ -168,8 +169,11 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
             if p.cls == "junk":
                 st["specks_removed"] += 1
                 continue
-            if p.cls == "body":
+            if p.cls == "body" and not page_notes:
                 lead = leading_number(first)
+                if lead and lead[2] and cur is not None and max(lead[0]) < cur["v"] and cur["ch"] == ch:
+                    page_notes = True     # a lower clean number after the verses: the page's notes begin
+            if p.cls == "body" and not page_notes:
                 v = None
                 if lead:
                     cands, rest, clean = lead
@@ -194,6 +198,7 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                                           f"{first[:12]!r} kept as continuation")
                 continue
             # note paragraph
+            page_notes = True
             text = first
             mch = re.match(r"^\W{0,2}([IVXL]{1,5})\.\s+(?=\S)", text)
             if mch and mch.group(1) in ROMAN and ROMAN.index(mch.group(1)) + 1 in (note_ch + 1, ch):

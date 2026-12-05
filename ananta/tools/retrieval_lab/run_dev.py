@@ -116,8 +116,8 @@ def main() -> None:
     ap.add_argument("--no-score", action="store_true")
     a = ap.parse_args()
     scratch = EV / "runs"
-    qrels_path = merged_qrels(Path("/tmp") / "rt_qrels_merged.jsonl" if not (REPO / "tmp").exists() else
-                              REPO / "tmp" / "rt_qrels_merged.jsonl")
+    import tempfile
+    qrels_path = merged_qrels(Path(tempfile.gettempdir()) / f"rt_qrels_merged.{a.out_prefix}.jsonl")
     judged = sorted({r["qid"] for r in load_jsonl(qrels_path)})
     qs = {q["qid"]: q for q in load_jsonl(EV / "queries_dev.jsonl")}
     qids = judged if a.qids == "judged" else a.qids.split(",")

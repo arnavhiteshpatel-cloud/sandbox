@@ -4,7 +4,7 @@ Checker: check-g3. Author of draft: gita-ch16-18.
 
 ## Summary counts
 - Entries checked: 50
-- Entries corrected: 30 (4 content or safety fixes; 26 trimmed for length)
+- Entries corrected: 27 (4 content or safety fixes, 16.6 also trimmed; 24 trimmed for length)
 - Readings removed: 0 for inaccuracy. 4 readings were merged into another reading at the same locus to save length: 17.4 Rāmānuja (2nd), 18.18 Madhva (folded into the three-school reading), 18.54 Rāmānuja (2nd), 18.56 Rāmānuja (2nd). Readings went from 161 to 157.
 - Entries rejected: 0
 

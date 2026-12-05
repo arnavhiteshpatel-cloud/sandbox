@@ -4,7 +4,7 @@ Checker: check-g3. Author of draft: gita-ch13-15.
 
 ## Summary counts
 - Entries checked: 38
-- Entries corrected: 17 (1 factual correction; 16 trimmed for length, some with small rewording)
+- Entries corrected: 13 (1 factual correction; 12 trimmed for length, some with small rewording)
 - Readings removed: 0 for inaccuracy. In 15.16 two Śaṅkara readings were re-split by source verse, so the total count stays the same (125).
 - Entries rejected: 0
 
@@ -49,4 +49,4 @@ Checker: check-g3. Author of draft: gita-ch13-15.
   - reflection/servant at 13.23
   - akṣara = prakṛti/Śrī (15.16)
   - aśvattha etymology (15.1)
-- 13.25, 13.27, 14.14, 14.21 and 14.26 are still slightly over 280 words (≤292), which was judged acceptable without losing substance.
+- Some entries remain at 281–292 words (e.g. 13.27, 14.21, 15.15). Trimming them further would lose substance, so they were left.
