@@ -353,3 +353,17 @@ def test_translator_notes_never_become_cards(lib):
     it = gr._make(["mahabharata.en.ganguli:13.12.p1", "mahabharata.en.ganguli:13.12.n30"], "mahabharata", None,
                   "chunk")
     assert it.pids == ["mahabharata.en.ganguli:13.12.p1"]
+
+
+@needs_library
+def test_verses_cited_in_earlier_turns_are_pinned(lib):
+    from ananta.guide.knowledge import Knowledge
+    from ananta.guide.pipeline import Guide, GuideOptions
+    g = Guide(lib, _StubRetriever([]), None, Knowledge())
+    analysis = {"summary": "s", "risk": "none", "risk_kind": "none", "search_queries": [], "themes": [],
+                "_cited_earlier": [{"pid": "bhagavad-gita.en.besant:2.47", "turn": 1},
+                                   {"pid": "bhagavad-gita.en.besant:6.5", "turn": 2}]}
+    cards, _, _ = g.retrieve(analysis, [{"role": "user", "content": "Can you say more about that verse?"}],
+                             GuideOptions(max_sources=2, commentary_cards=0))
+    assert [c["pids"][0] for c in cards[:2]] == ["bhagavad-gita.en.besant:6.5", "bhagavad-gita.en.besant:2.47"]
+    assert all(c.get("cited_earlier") for c in cards[:2])

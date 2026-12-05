@@ -705,6 +705,19 @@ class Guide:
             if c:
                 cards.append(c)
                 used.add(p["pid"])
+        # verses the person cited in earlier turns (conversation memory: analysis["_cited_earlier"]), most recent
+        # first, so a later turn can refer back to them ("that verse you mentioned"); at most two
+        earlier = 0
+        for ce in reversed(analysis.get("_cited_earlier") or []):
+            pid = ce.get("pid") if isinstance(ce, dict) else None
+            if earlier >= 2 or not pid or pid in used:
+                continue
+            c = self._source_card(len(cards) + 1, [pid])
+            if c:
+                c["cited_earlier"] = True
+                cards.append(c)
+                used.add(pid)
+                earlier += 1
         crisis_now = analysis.get("risk") == "crisis"
         # any risk to the person (harm they may do to others is not this: S131's story of sparing a wrongdoer still
         # fits): no passage commending death, no story of death or self-sacrifice, no historical exceptions on

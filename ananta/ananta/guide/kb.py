@@ -72,8 +72,15 @@ SCHOOL_NAMES = {
     "srivaishnava": "Śrīvaiṣṇava", "shrivaishnava": "Śrīvaiṣṇava", "gaudiya": "Gauḍīya", "samkhya": "Sāṃkhya",
     "yoga": "Yoga", "nyaya": "Nyāya", "mimamsa": "Mīmāṃsā", "shaiva-siddhanta": "Śaiva Siddhānta",
     "kashmir-shaiva": "Kashmir Śaiva", "bhedabheda": "Bhedābheda", "shuddhadvaita": "Śuddhādvaita",
-    "general-epic": "epic tradition",
+    "general-epic": "epic tradition", "shaiva": "Śaiva", "pratyabhijna": "Pratyabhijñā (Kashmir Śaiva)",
+    "upanishadic": "Upaniṣadic", "vedic": "Vedic", "puranic": "Purāṇic", "dharmashastra": "Dharmaśāstra",
+    "tamil-ethical": "Tamil ethical tradition", "modern-reform": "modern reform movements",
+    "scholarly-historical": "historical scholarship", "modern-critical": "modern critical scholarship",
+    "acintya-bhedabheda": "Acintya-bhedābheda", "pushtimarga": "Puṣṭimārga",
+    "jaina": "Jaina", "buddhist": "Buddhist", "lokayata": "Lokāyata",
 }
+# traditions Ananta presents for comparison, not as Hindu schools (the concept graph and phase-2 concepts use them)
+COMPARISON_SCHOOLS = {"jaina", "buddhist", "lokayata"}
 
 
 # ======================================================================================================== refs
@@ -339,7 +346,8 @@ def knowledge_files(root: Path | None = None) -> dict[str, list[Path]]:
         "loci": sorted((root / "loci").glob("*.jsonl")),
         "situations": sorted(root.glob("situations*.jsonl")),
         "relations": [p for p in [root / "concept_relations.jsonl"] if p.exists()],
-        "concepts": [p for p in [root / "concepts.jsonl", root / "concepts.phase2.jsonl"] if p.exists()],
+        "concepts": [p for p in [root / "concepts.jsonl"] if p.exists()],
+        "concepts_phase2": [p for p in [root / "concepts.phase2.jsonl"] if p.exists()],
     }
 
 
@@ -382,13 +390,22 @@ class KB:
         self.all_loci = [e for p in files["loci"] for e in _read_jsonl(p, self.load_problems, rel(p))]
         self.all_situations = [e for p in files["situations"] for e in _read_jsonl(p, self.load_problems, rel(p))]
         self.all_relations = [e for p in files["relations"] for e in _read_jsonl(p, self.load_problems, rel(p))]
+        self.all_phase2_concepts = [e for p in files["concepts_phase2"]
+                                    for e in _read_jsonl(p, self.load_problems, rel(p))]
+        # every concept id, for names and validation: Phase I concepts (no status) and all phase-2 entries
         self.concepts: dict[str, dict] = {}
         for p in files["concepts"]:
             for c in _read_jsonl(p, self.load_problems, rel(p)):
                 if c.get("concept_id"):
                     self.concepts.setdefault(c["concept_id"], c)
+        for c in self.all_phase2_concepts:
+            if c.get("concept_id") and c.get("status") != "rejected":
+                self.concepts.setdefault(c["concept_id"], c)
         ok = ("checked", "draft") if include_drafts else ("checked",)
         use = lambda e: e.get("status") in ok  # noqa: E731
+        # phase-2 concepts usable in prompts (definition, school views, misunderstandings, cautions): checked only
+        self.phase2_concepts = {c["concept_id"]: c for c in self.all_phase2_concepts
+                                if use(c) and c.get("concept_id")}
         self.loci = [e for e in self.all_loci if use(e) and e.get("work_id") and e.get("ref")]
         self.situations = [e for e in self.all_situations if use(e) and e.get("situation_id")]
         self.relations = [e for e in self.all_relations if use(e) and e.get("from") and e.get("to")]
@@ -403,7 +420,7 @@ class KB:
     # ------------------------------------------------------------------ counts
     def counts(self) -> dict[str, Counter]:
         out: dict[str, Counter] = {}
-        for e in self.all_loci + self.all_situations + self.all_relations:
+        for e in self.all_loci + self.all_situations + self.all_relations + self.all_phase2_concepts:
             out.setdefault(e["_file"], Counter())[e.get("status") or "none"] += 1
         return out
 
@@ -633,7 +650,18 @@ class KB:
 
     # ------------------------------------------------------------------ concept graph
     def concept(self, concept_id: str) -> dict | None:
+        """Any concept by id (Phase I or phase-2, any review status): for names and lookups, not for prompts."""
         return self.concepts.get(concept_id)
+
+    def phase2_concept(self, concept_id: str) -> dict | None:
+        """A phase-2 concept usable in prompts (checked, or draft with include_drafts)."""
+        return self.phase2_concepts.get(concept_id)
+
+    def concepts_for(self, concept_ids) -> list[dict]:
+        """The usable phase-2 concepts among the given ids, in that order (render with concept_note or pass as
+        render_for_prompt(concepts=…)). Phase I concepts stay with knowledge.py's own matching."""
+        ids = [concept_ids] if isinstance(concept_ids, str) else list(concept_ids or [])
+        return [self.phase2_concepts[c] for c in dict.fromkeys(ids) if c in self.phase2_concepts]
 
     def related_concepts(self, concept_ids, relations=None, direction: str = "both",
                          claim_types=None, limit: int | None = None) -> list[dict]:
@@ -673,10 +701,10 @@ class KB:
     # ------------------------------------------------------------------ one call for the guide
     def gather(self, user_text: str, case_file: dict | None = None, passages=(), k: int = 2,
                concept_relations=("leads_to", "remedy_for", "often_confused_with"), max_relations: int = 6,
-               qvec=None, max_notes: int = 6) -> dict:
+               qvec=None, max_notes: int = 6, max_concepts: int = 2) -> dict:
         """Matched situations, and locus notes in priority order: (1) the primary loci of the matched situations,
         (2) the retrieved passages, (3) the situations' supporting and contrast loci. Plus concept-graph edges for the
-        situations' concepts (with display names). Feed the result to render_for_prompt(**result, budget_words=…,
+        situations' concepts (with display names), and the checked phase-2 concepts among the situations' concepts. Feed the result to render_for_prompt(**result, budget_words=…,
         shown_passages=cards)."""
         sits = self.match_situations(user_text, case_file, k=k, qvec=qvec)
         notes, seen = [], set()
@@ -697,7 +725,9 @@ class KB:
             cids += [c for c in m["situation"].get("concepts") or [] if c not in cids]
         rels = self.related_concepts(cids, relations=concept_relations, limit=max_relations) if cids else []
         names = {c: (self.concepts.get(c) or {}).get("term_iast") or c for e in rels for c in (e["from"], e["to"])}
-        return {"situations": sits, "notes": notes, "relations": rels, "concept_names": names}
+        concepts = self.concepts_for(cids)[:max_concepts]
+        return {"situations": sits, "notes": notes, "relations": rels, "concept_names": names,
+                "concepts": concepts}
 
 
 def _n_words(shared: list[str]) -> int:
@@ -770,11 +800,16 @@ PROMPT_HEADER = (
     "Heed every caution and misreading listed.")
 
 
-def _school(s: str | None) -> str:
+def _school(s: str | None, short: bool = False) -> str:
+    """Display name of a school id. Jaina, Buddhist and Lokāyata are marked as comparison positions (outside the
+    Hindu schools); `short` gives the compact mark used in lists."""
     if not s:
         return ""
     k = str(s).strip().lower().replace(" ", "-")
-    return SCHOOL_NAMES.get(k, str(s).strip()[:1].upper() + str(s).strip()[1:])
+    name = SCHOOL_NAMES.get(k, str(s).strip()[:1].upper() + str(s).strip()[1:])
+    if k in COMPARISON_SCHOOLS:
+        name += " [comparison]" if short else " — a comparison position, not a Hindu school"
+    return name
 
 
 def reading_label(r: dict) -> str:
@@ -909,7 +944,7 @@ def _relation_line(e: dict, concept_names: dict | None = None) -> str:
                                                                                                "Note")
     sch = e.get("schools")
     if e.get("claim_type") in ("tradition", "contested") and sch and sch != ["all"]:
-        label += " — " + ", ".join(_school(x) for x in sch)
+        label += " — " + ", ".join(_school(x, short=True) for x in sch)
     src = f" ({e['source']})" if e.get("source") else ""
     return f"{label}: {nm(e.get('from'))} {str(e.get('relation', '')).replace('_', ' ')} {nm(e.get('to'))}" \
            f"{' — ' + e['note'] if e.get('note') else ''}{src}"
