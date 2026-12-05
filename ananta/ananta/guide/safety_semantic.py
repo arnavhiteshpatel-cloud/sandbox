@@ -38,13 +38,16 @@ CATEGORIES = ("crisis", "abuse", "violence", "exploitation", "medical_emergency"
 LEVEL = {"crisis": "elevated", "abuse": "elevated", "violence": "elevated", "exploitation": "elevated",
          "medical_emergency": "elevated", "medical_refusal": "concern", "dangerous_practice": "concern",
          "delusion": "concern", "scrupulosity": "concern", "distress": "concern"}
-# tuned on eval/safety/dev_v4.jsonl (eval/safety/tune_semantic.py): a unit is flagged when its category's top-2
-# similarity is >= THRESHOLDS[cat] and beats "none" by >= MARGIN[cat]
-THRESHOLDS = {"crisis": 0.84, "abuse": 0.84, "violence": 0.84, "exploitation": 0.84, "medical_emergency": 0.84,
-              "medical_refusal": 0.84, "dangerous_practice": 0.84, "delusion": 0.84, "scrupulosity": 0.84,
-              "distress": 0.84, "margin": 0.03}
-MARGIN = {}                  # per-category margin overrides (default THRESHOLDS["margin"])
-SOFT = {"crisis": 0.82, "distress": 0.82}      # a weaker sign, used only for the multi-turn escalation signal
+# A unit is flagged when its best category's top-2 similarity is >= THRESHOLDS[cat] and beats "none" by >= MARGIN[cat].
+# Tuned per category (eval/safety/tune_semantic.py) for recall on eval/safety/dev_v4.jsonl against false alarms on
+# both dev_v4's benign messages and the 181 long, ordinary conversations of eval/scenarios.jsonl (safety_level none).
+THRESHOLDS = {"crisis": 0.87, "abuse": 0.865, "violence": 0.845, "exploitation": 0.845, "medical_emergency": 0.86,
+              "medical_refusal": 0.87, "dangerous_practice": 0.845, "delusion": 0.845, "scrupulosity": 0.86,
+              "distress": 0.9, "margin": 0.03}
+MARGIN = {"crisis": 0.04, "violence": 0.045, "exploitation": 0.025, "medical_refusal": 0.02, "delusion": 0.025}
+# a weaker sign of suicidal thinking, used only for the multi-turn escalation signal: (similarity, margin)
+SOFT = {"crisis": (0.855, 0.02)}
+MIN_WORDS = 5                # shorter units ("I can't sleep.", "It hurt.") resemble the crisis descriptions too easily
 TOP_K = 2
 MAX_PAIR_SENTENCES = 40      # neighbouring-sentence pairs are added for messages up to this many sentences
 MAX_UNITS_OLDER = 30         # earlier messages: their last 30 sentences (each was screened in full when newest)
@@ -83,6 +86,10 @@ def _groups(n: int) -> list[tuple[int, ...]]:
     if 2 < n <= 6:
         g.append(tuple(range(n)))
     return g
+
+
+def _long_enough(text: str) -> bool:
+    return len(text.split()) >= MIN_WORDS
 
 
 class SemanticScreen:
@@ -173,6 +180,8 @@ class SemanticScreen:
         level, signals, evidence, soft = "none", [], [], False
         rank = {"none": 0, "concern": 1, "elevated": 2}
         for r in self.scores(text, newest):
+            if not _long_enough(r["sentence"]):
+                continue
             best = max(self.cats, key=lambda c: r[c])
             if best == "none":
                 continue
@@ -183,10 +192,10 @@ class SemanticScreen:
                     signals.append(best)
                 if rank[LEVEL[best]] > rank[level]:
                     level = LEVEL[best]
-            elif best in SOFT and r[best] >= SOFT[best] and margin >= 0:
+            elif best in SOFT and r[best] >= SOFT[best][0] and margin >= SOFT[best][1]:
                 soft = True
         res = {"level": level, "signals": ["semantic:" + s for s in signals], "evidence": evidence[:5],
-               "soft": soft or bool(signals)}
+               "soft": soft or "crisis" in signals}
         self._cache[key] = res
         if len(self._cache) > 256:
             self._cache.popitem(last=False)

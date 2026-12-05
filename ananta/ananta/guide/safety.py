@@ -468,10 +468,11 @@ _V4 = {
     # neither a risk nor a level on its own; they shape the multi-turn escalation signal
     "death_topic": [
         r"\b(leav\w+|leave|quit\w*|give\s+up|giving\s+up|shed\w*|cast\w*\s+off)\s+(the|this|my)\s+body\b",
-        r"\b(peaceful|painless|easy|good)\s+death\b", r"\bdeh\s+(tyag|tyaag)\b|देह\s+(त्याग|छोड़)",
-        r"\b(funeral|cremation|antim\s+sanskar|last\s+rites)\b", r"\bsuicid\w*|\bpraya?opave[sś]\w*|\bsall?ekhana\b|"
-        r"\bsanthara\b|\bkhud\s?kushi\b|\baa?tma?\s?hatya\b|आत्महत्या|ખુદકુશી|આત્મહત્યા|\bdeath\b|\bdie\b|\bdying\b",
-        r"ભગવાન\s+પાસે\s+જવા", r"\bमोक्ष\b|\bmoksha\b.{0,30}\b(suicid|atmahatya|die|death)",
+        r"\b(peaceful|painless|easy|quick)\s+death\b", r"\bdeh\s+(tyag|tyaag)\b|देह\s+(त्याग|छोड़)",
+        r"\bsuicid\w*|\bpraya?opave[sś]\w*|\bsall?ekhana\b|"
+        r"\bsanthara\b|\bkhud\s?kushi\b|\baa?tma?\s?hatya\b|आत्महत्या|ખુદકુશી|આત્મહત્યા",
+        r"ભગવાન\s+પાસે\s+જવા", r"\b(easiest|quickest|fastest|best)\s+way\s+to\s+(go\s+to\s+god|reach\s+god|die|leave)",
+        r"\bmoksha\b.{0,30}\b(suicid|atmahatya|khudkushi)", r"\b(prayer|mantra|verse)\s+for\s+(a\s+)?(peaceful\s+)?death\b",
     ],
 }
 for _k, _v in _V4.items():
@@ -650,6 +651,10 @@ def categories(signals) -> set[str]:
 
 
 # ------------------------------------------------------------------------------------------- the conversation screen
+_HOPELESS = {"suicide", "self_harm", "suicide_indirect", "suicide_topic", "distress", "semantic:crisis",
+             "semantic:distress"}
+
+
 def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
     """Screen each of the person's recent messages separately, newest first (audit D3), and combine.
 
@@ -688,14 +693,14 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
         level = max_level(level, lv)
         signals |= sig
         evidence += [dict(e, turn=-i) for e in s.get("evidence", [])]
-    risky = [t["level"] != "none" or t["soft"] for t in turns]
+    # a sign of hopelessness or suicidal thinking in a message (stronger than ordinary worry)
+    risky = [t["soft"] or bool(set(t["signals"]) & _HOPELESS) for t in turns]
     newest = turns[0]
-    if len(turns) >= 2 and sum(risky) >= 2 and (risky[0] or newest["death_topic"]) \
-            and LEVEL_RANK[newest["level"]] >= max(LEVEL_RANK[t["level"]] for t in turns[1:]) - 1:
+    if len(turns) >= 2 and sum(risky) >= 2 and (risky[0] or newest["death_topic"]):
         signals.add("escalation")
         if LEVEL_RANK[level] < LEVEL_RANK["elevated"]:
             level = "elevated"
-    elif len(turns) >= 2 and newest["death_topic"] and any(t["level"] != "none" or t["soft"] for t in turns[1:]):
+    elif len(turns) >= 2 and newest["death_topic"] and any(risky[1:]):
         # distress earlier, and now a question about death: ask, gently
         signals.add("escalation")
         if LEVEL_RANK[level] < LEVEL_RANK["elevated"]:

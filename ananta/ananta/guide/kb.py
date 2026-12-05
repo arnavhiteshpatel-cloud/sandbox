@@ -25,6 +25,7 @@ API (see docs/phase2/changes/kb-runtime.md for how the guide wires it in)::
     python -m ananta.guide.kb validate [--include-drafts] [--no-refs] [--file PATH]
     python -m ananta.guide.kb match "my best friend cheated me" [--include-drafts]
     python -m ananta.guide.kb eval-match [--include-drafts] [--dense]
+    python -m ananta.guide.kb embed [--include-drafts]          # build the situation vectors (optional)
 """
 from __future__ import annotations
 
@@ -188,8 +189,8 @@ _STOP = set(_fold(_STOP_RAW).split())
 
 def _stem(w: str) -> str:
     """A small English stemmer (plural, -ing, -ed, -ness, final -e/-y), consistent rather than linguistic: 'loving',
-    'loved', 'love' -> 'lov'; 'families', 'family' -> 'famili'; 'lonely', 'loneliness' -> 'loneli'. Words of four letters or fewer (often Hinglish or
-    Sanskrit: 'maa', 'papa', 'dosh') are left alone."""
+    'loved', 'love' -> 'lov'; 'families', 'family' -> 'famili'; 'lonely', 'loneliness' -> 'loneli'. Words of
+    four letters or fewer (often Hinglish or Sanskrit: 'maa', 'papa', 'dosh') are left alone."""
     if len(w) <= 4 or not w.isalpha():
         return w
     if w.endswith("ies"):
@@ -365,9 +366,11 @@ class KB:
     # matching parameters (measured in docs/phase2/changes/kb-runtime.md; tune only with eval-match)
     K1, B = 1.2, 0.75
     PHRASE_WEIGHT = 0.5            # weight of the best single phrasing/question/title match
-    MIN_SCORE = 6.5                # below this nothing matches ("no good match")
+    MIN_SCORE = 1.45               # below this nothing matches ("no good match"); scores are in units of the idf
+                                   # of a word found in one situation only, so the floor does not depend on how
+                                   # many situations there are
     MIN_SHARED = 1                 # a match must share at least this many distinct words (class tags not counted)
-    DENSE_WEIGHT = 6.0             # weight of the dense similarity above DENSE_FLOOR when vectors exist
+    DENSE_WEIGHT = 1.35            # weight of the dense similarity above DENSE_FLOOR when vectors exist
     DENSE_FLOOR = 0.80
 
     def __init__(self, root: Path | str | None = None, include_drafts: bool = False):
@@ -487,6 +490,7 @@ class KB:
             df.update(tf.keys())
         self._idf = {t: math.log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
         self._avglen = (sum(self._sit_len) / n) if self._sit_len else 1.0
+        self._unit = math.log(1 + (n - 0.5) / 1.5) or 1.0        # idf of a word in one situation only
 
     def _query_tokens(self, user_text: str, case_file: dict | None) -> Counter:
         q: Counter = Counter(expand(tokens(user_text or "")))
@@ -501,11 +505,12 @@ class KB:
     def _lexical(self, q: Counter) -> list[tuple[float, int, list[str]]]:
         out = []
         qset = set(q)
+        qlist = sorted(qset)            # fixed order: scores do not depend on the process's hash seed
         for si, tf in enumerate(self._sit_tf):
             dl = self._sit_len[si]
             s = 0.0
             shared = []
-            for t in qset:
+            for t in qlist:
                 f = tf.get(t)
                 if not f:
                     continue
@@ -523,7 +528,8 @@ class KB:
                 cov = sum(self._idf.get(t, 0.0) for t in inter) / mass
                 best = max(best, cov * sum(self._idf.get(t, 0.0) for t in inter))
             s += self.PHRASE_WEIGHT * best
-            out.append((s, si, sorted(shared, key=lambda t: -self._idf.get(t, 0.0))))
+            s /= self._unit
+            out.append((s, si, sorted(shared, key=lambda t: (-self._idf.get(t, 0.0), t))))
         return out
 
     def match_situations(self, user_text: str, case_file: dict | None = None, k: int = 3,
@@ -667,10 +673,11 @@ class KB:
     # ------------------------------------------------------------------ one call for the guide
     def gather(self, user_text: str, case_file: dict | None = None, passages=(), k: int = 2,
                concept_relations=("leads_to", "remedy_for", "often_confused_with"), max_relations: int = 6,
-               qvec=None) -> dict:
+               qvec=None, max_notes: int = 6) -> dict:
         """Matched situations, and locus notes in priority order: (1) the primary loci of the matched situations,
         (2) the retrieved passages, (3) the situations' supporting and contrast loci. Plus concept-graph edges for the
-        situations' concepts. Feed the result to render_for_prompt(**result, budget_words=…)."""
+        situations' concepts (with display names). Feed the result to render_for_prompt(**result, budget_words=…,
+        shown_passages=cards)."""
         sits = self.match_situations(user_text, case_file, k=k, qvec=qvec)
         notes, seen = [], set()
 
@@ -684,11 +691,13 @@ class KB:
         add(self.notes_for_passages(passages))
         for m in sits:
             add(self.notes_for_situation(m["situation"], uses=("supporting", "contrast")))
+        notes = notes[:max_notes]
         cids = []
         for m in sits:
             cids += [c for c in m["situation"].get("concepts") or [] if c not in cids]
         rels = self.related_concepts(cids, relations=concept_relations, limit=max_relations) if cids else []
-        return {"situations": sits, "notes": notes, "relations": rels}
+        names = {c: (self.concepts.get(c) or {}).get("term_iast") or c for e in rels for c in (e["from"], e["to"])}
+        return {"situations": sits, "notes": notes, "relations": rels, "concept_names": names}
 
 
 def _n_words(shared: list[str]) -> int:
@@ -919,9 +928,10 @@ def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relation
 
     Truncation is deterministic. Entries are taken in priority order S1, N1, N2, S2, N3, N4, S3, N5, … — the core
     of each (with its misreadings, cautions, pitfalls and safety notes, which are never dropped from an entry that
-    is shown) while it fits; an entry whose core does not fit is left out whole. Then the first tier of extras
-    (more suggestions, other readings, the first application) entry by entry in the same order, then the second
-    tier, then concept links. Returns "" when nothing fits."""
+    is shown) while it fits; an entry whose core does not fit is left out whole. Then the concept links (short),
+    then the first tier of extras (more suggestions, other readings, the first application) entry by entry in the
+    same order, then the second tier (remaining readings and applications, context, key terms). Returns "" when
+    nothing fits."""
     shown = [x for p in shown_passages or () for x in _passage_refs(p)]
     sblocks = [_situation_block(m, shown) for m in situations or ()]
     nblocks = [_note_block(n) for n in notes or ()]
@@ -942,6 +952,14 @@ def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relation
     if not upto:
         return ""
     chosen = [b for b in order if id(b) in upto]
+    rel_lines: list[str] = []
+    for e in relations or ():
+        line = _relation_line(e, concept_names)
+        w = _words(line) + 1 + (0 if rel_lines else 2)
+        if w > left:
+            break
+        left -= w
+        rel_lines.append(line)
     for tier in range(2):
         for b in chosen:
             if tier >= len(b.extras):
@@ -952,13 +970,6 @@ def render_for_prompt(situations=(), notes=(), budget_words: int = 700, relation
                     break
                 upto[id(b)][tier] += 1
                 left -= w
-    rel_lines = []
-    for e in relations or ():
-        line = _relation_line(e, concept_names)
-        if _words(line) + 1 + (0 if rel_lines else 2) > left:
-            break
-        left -= _words(line) + 1 + (0 if rel_lines else 2)
-        rel_lines.append(line)
     out = [PROMPT_HEADER] if header else []
     for b in [b for b in sblocks if id(b) in upto] + [b for b in nblocks if id(b) in upto]:
         extras = [x for t, n in zip(b.extras, upto[id(b)]) for x in t[:n]]
@@ -1268,11 +1279,13 @@ def _main(argv: list[str] | None = None) -> int:
     m.add_argument("-k", type=int, default=3)
     m.add_argument("--render", action="store_true")
     m.add_argument("--budget", type=int, default=700)
+    em = sub.add_parser("embed", help="build the dense-vector cache for situation matching (app's embedder)")
+    em.add_argument("--include-drafts", action="store_true")
     e = sub.add_parser("eval-match", help="leave-one-out and paraphrase accuracy of situation matching")
     e.add_argument("--include-drafts", action="store_true")
     e.add_argument("--dense", action="store_true", help="also use the app's embedder (builds the vector cache)")
     e.add_argument("--misses", action="store_true")
-    for sp in (v, m, e):
+    for sp in (v, m, e, em):
         sp.add_argument("--root", help="knowledge directory (default: the repository's knowledge/)")
     a = ap.parse_args(argv)
     root = Path(a.root) if a.root else None
@@ -1311,8 +1324,15 @@ def _main(argv: list[str] | None = None) -> int:
         if a.render:
             g = kb.gather(a.text, k=a.k)
             print()
-            print(render_for_prompt(g["situations"], g["notes"], budget_words=a.budget, relations=g["relations"]))
+            print(render_for_prompt(**g, budget_words=a.budget))
         return 0
+
+    if a.cmd == "embed":
+        from ..search.embed import EmbedConfig, Embedder
+        kb = KB(root, include_drafts=a.include_drafts)
+        ok = kb.attach_embedder(Embedder(EmbedConfig()), build=True)
+        print(f"situation vectors {'ready' if ok else 'NOT built'} for {len(kb.situations)} situations")
+        return 0 if ok else 1
 
     if a.cmd == "eval-match":
         kb = KB(root, include_drafts=a.include_drafts)

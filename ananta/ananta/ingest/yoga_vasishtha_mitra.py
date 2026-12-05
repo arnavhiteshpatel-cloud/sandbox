@@ -65,12 +65,15 @@ SPOT_CHECK = {"checked": 0, "defective": 0, "note": ""}
 
 _START = re.compile(r"^\*\*\* ?START OF (?:THE|THIS) PROJECT GUTENBERG.*?$(?:\n.*?\*\*\*)?", re.M)
 _END = re.compile(r"^\*\*\* ?END OF (?:THE|THIS) PROJECT GUTENBERG", re.M)
-_CHAPTER = re.compile(r"^\s*CHAPTER\s+([IVXLC]+)\.?(?:\s+PAGE\.?)?\s*$")
+_CHAPTER = re.compile(r"^\s*(?:CHAPTER|Chapter)\.?\s+([IVXLC]+)\.?\s*(?:\[(\w{1,3})\])?(?:\s+PAGE\.?)?\s*$")
 _BOOK = re.compile(r"^\s*BOOK\s+([IVX]+)\.?\s*$")
-_VERSE = re.compile(r"^(\d{1,3})(?:\s?[-–—]\s?(\d{1,3}))?\.\s")
+_VERSE = re.compile(r"^(<?)(\d{1,3})(?:\s?[-–—]\s?(\d{1,3}))?\.>?\s")     # '<21.>' = number supplied by PG
 _NOTE_DEF = re.compile(r"^\[([A-Z]|\d{1,3})\]\s")
 _NOTE_MARK = re.compile(r"\[([A-Z]|\d{1,3})\]")
 _ARGUMENT = re.compile(r"^Argument\s*[.:]")
+_EMBEDDED = re.compile("(?<=[.;:!?'\"\u201d\u2019)\\]])\\s+(\\d{1,3})\\.\\s+(?=[A-Z\u2018\u201c'\"(])")
+# Mitra's own notes between or after the verses ('NOTES:—', 'Note.—', 'NOTE TO CHAPTER X.', 'NOTES ON ...')
+_NOTES_PARA = re.compile(r"^\s*(?:NOTES?|Notes?)\b\s*(?:TO\b|ON\b|[.:—-])")
 
 
 def body_of(text: str) -> str:
@@ -115,21 +118,58 @@ def unwrap(lines: list[str]) -> str:
 def body_start(paras: list[tuple[int, list[str]]]) -> int:
     """Index of the first paragraph of the translation proper: the first chapter heading after which the next
     two chapter headings are each more than 12 paragraphs away (contents lists have them a few lines apart)."""
-    heads = [i for i, (_l, p) in enumerate(paras) if len(p) == 1 and _CHAPTER.match(p[0])]
-    for k, i in enumerate(heads):
-        nxt = heads[k + 1: k + 3]
-        if all(b - a > 12 for a, b in zip([i] + nxt, nxt)):
-            # include the book/half headings just before it
-            j = i
-            while j > 0 and i - j < 12 and is_heading(paras[j - 1][1]):
-                j -= 1
-            return j
-    raise ValueError("no chapter body found")
+    heads = [i for i, (_l, p) in enumerate(paras) if _CHAPTER.match(p[0])]
+
+    def contents_entry(k: int) -> bool:
+        i = heads[k]
+        if k + 1 < len(heads) and heads[k + 1] - i <= 2:
+            return True
+        if _CHAPTER.match(paras[i][1][0]) and re.search(r"\s\d{1,4}\s*$", paras[i][1][0]):
+            return True
+        return any(re.search(r"\S\s{2,}\d{1,4}\s*$", ln) for _l, q in paras[i: i + 3] for ln in q)
+
+    entries = [k for k in range(len(heads)) if contents_entry(k)]
+    k = entries[-1] + 1 if entries else 0
+    if k >= len(heads):
+        raise ValueError("no chapter body found")
+    i = heads[k]
+    # include the book/half headings just before it
+    j = i
+    while j > 0 and i - j < 12 and is_heading(paras[j - 1][1]):
+        j -= 1
+    return j
+
+
+_FOOTNOTE_HEAD = re.compile(r"^Footnote\s+([A-Z]|\d{1,3})\s*:\s*")
+
+
+def collect_footnotes(paras: list[tuple[int, list[str]]]) -> dict[str, list[str]]:
+    """Footnote texts by label, in order of appearance. Two layouts occur: '[1] text…' paragraphs, and
+    'Footnote 1:' followed by indented text paragraph(s) in the FOOTNOTES section."""
+    defs: dict[str, list[str]] = {}
+    cur = None
+    for _l, p in paras:
+        first = p[0].strip()
+        m = _NOTE_DEF.match(first)
+        mf = _FOOTNOTE_HEAD.match(first)
+        if m:
+            defs.setdefault(m.group(1), []).append(unwrap(p)[m.end():].strip())
+            cur = None
+        elif mf:
+            rest = unwrap(p)[mf.end():].strip()
+            defs.setdefault(mf.group(1), []).append(rest)
+            cur = (mf.group(1), len(defs[mf.group(1)]) - 1)
+        elif cur is not None and p[0].startswith("  "):
+            lab, k = cur
+            defs[lab][k] = (defs[lab][k] + "\n" + unwrap(p)).strip()
+        else:
+            cur = None
+    return defs
 
 
 class Verse:
     __slots__ = ("book", "ch", "v", "end", "paras", "notes", "section", "argument", "title", "vol", "line",
-                 "printed_chapter", "numbered")
+                 "printed_chapter", "numbered", "number_supplied")
 
     def __init__(self, book, ch, v, end, vol, line, numbered=True):
         self.book, self.ch, self.v, self.end, self.vol, self.line = book, ch, v, end, vol, line
@@ -140,6 +180,7 @@ class Verse:
         self.title = None
         self.printed_chapter = None
         self.numbered = numbered
+        self.number_supplied = False
 
 
 class YVParse:
@@ -152,13 +193,11 @@ class YVParse:
 
 def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
     st = out.stats
-    paras = split_paragraphs(body_of(text))
+    m0 = _START.search(text)
+    off = text[:m0.end()].count("\n") if m0 else 0        # so that issue line numbers are file line numbers
+    paras = [(ln + off, q) for ln, q in split_paragraphs(body_of(text))]
     # footnote definitions anywhere in the volume (front matter included), matched to marks in order
-    defs: dict[str, list[str]] = {}
-    for _l, p in paras:
-        m = _NOTE_DEF.match(p[0].strip())
-        if m:
-            defs.setdefault(m.group(1), []).append(unwrap(p)[m.end():].strip())
+    defs = collect_footnotes(paras)
     mark_seen: Counter = Counter()
 
     def take_note(label: str) -> str | None:
@@ -182,9 +221,11 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
     expect_title = False
     in_footnotes = False
     pending_printed = None
+    chapter_notes: list[dict] = []
+    in_notes = False
     vol_chapters = out.chapters.setdefault(book, [])
     heads = [(i, _CHAPTER.match(p[0]).group(1)) for i, (_l, p) in enumerate(paras)
-             if i >= start and len(p) == 1 and _CHAPTER.match(p[0])]
+             if i >= start and _CHAPTER.match(p[0])]
     head_value = {}
     for k, (i, rom) in enumerate(heads):
         try:
@@ -206,7 +247,7 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
         mb = _BOOK.match(first) if len(p) == 1 else None
         if mb:
             n = roman_to_int(mb.group(1))
-            book = "6.1" if n == 6 and book0.startswith("6") is False else (book0 if n == 6 else str(n))
+            book = (book0 if book0.startswith("6") else "6.1") if n == 6 else str(n)
             vol_chapters = out.chapters.setdefault(book, [])
             ch = 0
             cur = None
@@ -217,7 +258,7 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
             ch = 0
             cur = None
             continue
-        mc = _CHAPTER.match(first) if len(p) == 1 else None
+        mc = _CHAPTER.match(first)
         if mc:
             # chapter number: the printed numeral when it continues the sequence (or the next heading confirms
             # a jump); otherwise the next number in sequence, with the printed numeral recorded
@@ -239,11 +280,30 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
             st["chapters"] += 1
             cur = None
             chapter_title, section, argument = None, None, None
-            expect_title = True
+            chapter_notes = []
+            in_notes = False
+            if mc.group(2):                       # a footnote mark on the chapter heading
+                note = take_note(mc.group(2))
+                if note is not None:
+                    chapter_notes.append({"mark": mc.group(2), "after": "(chapter heading)", "text": note})
+                    st["footnotes_attached"] += 1
+            if len(p) > 1:                        # title on the line under the heading
+                chapter_title = unwrap(p[1:]).strip()
+            expect_title = chapter_title is None
             continue
         if ch == 0:
             st["paragraphs_before_first_chapter"] += 1
             continue
+        if _NOTES_PARA.match(first):
+            in_notes = True
+        if in_notes:
+            mv = _VERSE.match(unwrap(p))
+            if not (mv and cur is not None and int(mv.group(2)) == cur.end + 1):
+                if cur is not None:
+                    cur.notes.append({"mark": None, "after": "(end of passage)", "text": strip_italics(unwrap(p))})
+                st["translator_note_paragraphs"] += 1
+                continue
+            in_notes = False
         if is_heading(p):
             t = unwrap(p).strip()
             if expect_title and chapter_title is None and not re.match(r"^(SECTION|PART)\b", t):
@@ -263,42 +323,61 @@ def parse_volume(text: str, vol: int, book0: str, out: YVParse) -> None:
             st["arguments"] += 1
             continue
         expect_title = False
-        raw = unwrap(p)
-        mv = _VERSE.match(raw)
-        if mv:
-            n = int(mv.group(1))
-            e = int(mv.group(2)) if mv.group(2) else n
-            prev_end = cur.end if cur and cur.ch == ch and cur.book == book else 0
-            if n != prev_end + 1:
-                out.issues.append(f"{book}.{ch}: verse {n} after {prev_end}")
-                st["verse_number_irregular"] += 1
-            cur = Verse(book, ch, n, max(e, n), vol, line)
-            raw = raw[mv.end():]
-            st["verse_paragraphs"] += 1
-        elif cur is None or cur.ch != ch or cur.book != book:
-            cur = Verse(book, ch, 1, 1, vol, line, numbered=False)   # Mitra prints verse 1 without a number
-            st["unnumbered_first_verses"] += 1
-        else:
-            st["continuation_paragraphs"] += 1
-        if not cur.paras:
-            cur.section, cur.argument, cur.title = section, argument, chapter_title
-            cur.printed_chapter = pending_printed
-            argument = None
-            out.verses.append(cur)
-        # footnote marks → notes
-        def repl(m):
-            note = take_note(m.group(1))
-            if note is not None:
-                before = raw[:m.start()].split()
-                cur.notes.append({"mark": m.group(1), "after": before[-1] if before else "", "text": note})
-                st["footnotes_attached"] += 1
-                return ""
-            st["footnote_marks_without_note"] += 1
-            return m.group(0)
-        raw = _NOTE_MARK.sub(repl, raw)
-        if "_" in raw:
-            st["italics_markup_removed"] += raw.count("_") // 2
-        cur.paras.append(strip_italics(raw).strip())
+        if re.match(r"^ {4,}\d{1,3}\.\s", p[0]) and cur is not None:
+            # an indented numbered table/list under a verse (e.g. 'FORMULÆ OF THE PRANAVA YOGA') is not a verse
+            cur.notes.append({"mark": None, "after": "(end of passage)", "text": strip_italics(unwrap(p))})
+            st["indented_tables_to_notes"] += 1
+            continue
+        queue = [unwrap(p)]
+        while queue:
+            raw = queue.pop(0)
+            mv = _VERSE.match(raw)
+            if mv:
+                n = int(mv.group(2))
+                e = int(mv.group(3)) if mv.group(3) else n
+                prev_end = cur.end if cur and cur.ch == ch and cur.book == book else 0
+                if n != prev_end + 1:
+                    out.issues.append(f"{book}.{ch}: verse {n} after {prev_end} (PG #{vol} line {line + 1})")
+                    st["verse_number_irregular"] += 1
+                cur = Verse(book, ch, n, max(e, n), vol, line)
+                if mv.group(1):
+                    cur.number_supplied = True
+                    st["verse_numbers_supplied_by_transcriber"] += 1
+                raw = raw[mv.end():]
+                st["verse_paragraphs"] += 1
+            elif cur is None or cur.ch != ch or cur.book != book:
+                cur = Verse(book, ch, 1, 1, vol, line, numbered=False)   # Mitra prints verse 1 without a number
+                st["unnumbered_first_verses"] += 1
+            else:
+                st["continuation_paragraphs"] += 1
+            # the next verse number printed inside this paragraph ('... the earth. 41. Thus they ...'): split
+            for ms in _EMBEDDED.finditer(raw):
+                if int(ms.group(1)) == cur.end + 1:
+                    queue.insert(0, raw[ms.start(1):])
+                    raw = raw[:ms.start()]
+                    st["embedded_verse_numbers_split"] += 1
+                    break
+            if not cur.paras:
+                cur.section, cur.argument, cur.title = section, argument, chapter_title
+                cur.printed_chapter = pending_printed
+                cur.notes.extend(chapter_notes)
+                chapter_notes = []
+                argument = None
+                out.verses.append(cur)
+
+            def repl(m, raw=raw, cur=cur):            # footnote marks → notes
+                note = take_note(m.group(1))
+                if note is not None:
+                    before = raw[:m.start()].split()
+                    cur.notes.append({"mark": m.group(1), "after": before[-1] if before else "", "text": note})
+                    st["footnotes_attached"] += 1
+                    return ""
+                st["footnote_marks_without_note"] += 1
+                return m.group(0)
+            raw = _NOTE_MARK.sub(repl, raw)
+            if "_" in raw:
+                st["italics_markup_removed"] += raw.count("_") // 2
+            cur.paras.append(strip_italics(raw).strip())
 
 
 def verse_text(v: Verse) -> str:
@@ -347,6 +426,8 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
             extra["covers"] = [f"{v.book}.{v.ch}.{k}" for k in range(v.v, v.end + 1)]
         if not v.numbered:
             extra["number_printed"] = False
+        if v.number_supplied:
+            extra["number_supplied_by_transcriber"] = True
         if v.notes:
             extra["footnotes"] = v.notes
         if v.section:

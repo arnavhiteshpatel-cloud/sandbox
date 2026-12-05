@@ -83,7 +83,7 @@ tokens per message.
 `scripts/measure_conversation_memory.py`: a synthetic conversation (opening of 2,500 / 5,000 / 8,000 words with six
 tagged facts KF1…KF6 spread from its first sentence to its end; 29 follow-ups of 40–220 words; ~400-word replies; a
 correction of KF3 at turn 12; a pasted injection at turn 17), run through the old and the new pipeline with a
-recording fake model and no sources. "est" is the new conservative estimate (Qwen profile); Gemma 3 / Qwen3 are
+recording fake model and no scripture sources (the curated notes were included in this run; the script now stubs retrieval entirely, because the retrieval team's new code needs a real library, so a rerun shows COMPOSE ~1–2k tokens smaller both before and after, and figures move as other teams change prompts). "est" is the new conservative estimate (Qwen profile); Gemma 3 / Qwen3 are
 real tokenizer counts. ✓/✗: whether the first (KF1), a middle (KF3) and the last (KF6) fact of the opening reach the
 stage. (Before, the ✓ for KF3 at turn 20 is the turn-12 correction message, which mentions KF3, not the original fact.)
 

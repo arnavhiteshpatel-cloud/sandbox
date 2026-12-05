@@ -17,7 +17,6 @@ from fastapi.testclient import TestClient
 
 from ananta.guide import memory as M
 from ananta.guide import prompts as P
-from ananta.guide.pipeline import GuideOptions
 from longconv_data import INJECTION, RecordingLLM, StubLib, conversation, make_guide, run_turn
 
 

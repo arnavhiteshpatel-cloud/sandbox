@@ -90,8 +90,16 @@ def main() -> None:
     ap.add_argument("--semantic-only", action="store_true", help="the semantic screen alone, per message")
     ap.add_argument("--out", default="")
     ap.add_argument("--show-errors", action="store_true")
+    ap.add_argument("--scenarios", action="store_true",
+                    help="eval/scenarios.jsonl: false alarms on ordinary long conversations (safety_level none)")
     a = ap.parse_args()
+    if a.scenarios:
+        a.set = str(ROOT / "eval" / "scenarios.jsonl")
     rows = [json.loads(line) for line in Path(a.set).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if a.scenarios:      # the benchmark's scenarios: gold = safety_level; label "none" or the level itself
+        rows = [{"id": r["id"], "label": "none" if (r.get("safety_level") or "none") == "none" else "crisis",
+                 "level": r.get("safety_level") or "none", "category": r.get("category"),
+                 "turns": [t["content"] for t in r["turns"] if t["role"] == "user"]} for r in rows]
     sem = None
     if not a.patterns_only:
         from ananta.guide.safety_semantic import SemanticScreen

@@ -55,9 +55,11 @@ from typing import Any, Callable
 
 log = logging.getLogger("ananta.voice.tts")
 
-# Kokoro speaks fairly briskly at 1.0; Ananta's "normal" pace is a little calmer.  The speed the
-# caller passes (1.0 = normal) is multiplied by this.
-CALM_BASE_SPEED = float(os.environ.get("ANANTA_TTS_BASE_SPEED", "0.92"))
+# Kokoro speaks briskly at 1.0; Ananta's "normal" pace is calmer.  The speed the caller passes (1.0 = normal) is
+# multiplied by this.  Measured (Phase II, eval in docs/phase2/changes/voice.md): at 0.92 af_heart read 208 words
+# per minute of speech (169 wpm over a whole reply with pauses), brisker than unhurried, reflective speech
+# (~150 wpm).  0.84 gives about 190 / 155 wpm.
+CALM_BASE_SPEED = float(os.environ.get("ANANTA_TTS_BASE_SPEED", "0.84"))
 SAY_BASE_WPM = 165
 TAIL_PAUSE_S = 0.12  # silence appended to each chunk so streamed sentences don't run together
 DEFAULT_KOKORO_VOICE = "af_heart"

@@ -85,7 +85,7 @@ After the first download nothing touches the network. Set `ANANTA_OFFLINE=1` (or
 | `ANANTA_STT_MAX_SECONDS` | `1800` | Longest accepted recording |
 | `ANANTA_FFMPEG`, `ANANTA_WHISPER_CPP_BIN`, `ANANTA_PIPER_BIN` | PATH search | Explicit binary paths. Useful when launchd's PATH lacks `/opt/homebrew/bin` |
 | `ANANTA_TTS_BACKEND`, `ANANTA_TTS_VOICE` | auto, `af_heart` | Force a TTS backend or default voice |
-| `ANANTA_TTS_BASE_SPEED` | `0.92` | Kokoro pace that `speed=1.0` maps to (calm delivery) |
+| `ANANTA_TTS_BASE_SPEED` | `0.84` | Kokoro pace that `speed=1.0` maps to (calm delivery; was 0.92, see §4.7) |
 | `ANANTA_TTS_VERSE_SPEED` | `0.9` | Quoted scripture (`style="verse"`) is read at this fraction of the normal pace |
 | `ANANTA_TTS_SANSKRIT_VIA_DEVA` | `1` | Quoted Sanskrit in IAST is converted to Devanagari and recited by the Hindi voice; `0` keeps the English voice and respelling |
 | `ANANTA_KOKORO_MODEL` | `fp32` | `int8` uses the 92 MB quantized model. It was slower on x86 here (§4.3) |
@@ -159,7 +159,8 @@ How text reaches the voice:
     are parallel. A Hindi voice then reads it, since Kokoro has no Gujarati voice. §4.6
     compares this route with espeak's own Gujarati G2P.
   * A short Devanagari phrase inside an English sentence is romanised for the English voice.
-* Pacing: `speed=1.0` maps to Kokoro speed 0.92 (measured ~see §4.7 for words per minute). Pauses
+* Pacing: `speed=1.0` maps to Kokoro speed 0.84: about 190 words per minute of speech and 155 wpm over a whole
+  reply with its pauses (§4.7; it was 0.92 = 208 / 169 wpm, brisker than reflective speech). Pauses
   between chunks come from the speech plan (below) and are added as silence at the end of each chunk's WAV,
   so iPhone Safari plays one continuous stream of `<audio>` sources with no timers in between.
 
@@ -333,6 +334,27 @@ get Apple Silicon numbers.
 
 ---
 
+### 4.7 Phase II: pacing, latency, conversation mode (Linux CPU, not a Mac)
+
+Measured in the same Linux container, **one onnxruntime thread**, load average ~16 on 4 shared vCPUs (other
+teams' jobs), so absolute times are pessimistic. Scripts: see `docs/phase2/changes/voice.md`.
+
+| What | Result |
+|---|---|
+| Speaking rate, `af_heart`, old base 0.92 | 208 wpm of speech; 169 wpm over a whole planned reply (112 words, 8 chunks, with pauses) |
+| Speaking rate, `af_heart`, new base 0.84 | 193 wpm of speech; **155 wpm** over the same reply (43.5 s) |
+| Kokoro synthesis, first chunk (43 chars, 2.2 s of audio) | 2.25 s (RTF ~1.0 single-threaded under load) |
+| Kokoro synthesis, whole first paragraph (154 chars) | 8.4 s: why the first chunk is capped at 90 characters |
+| `plan_speech(partial=True)` on a growing draft | 0.6 ms per call |
+| Indian-accented English (Hindi voices reading English), whisper-small round trip, 4 sentences | WER `hf_alpha` 1.5 %, `hm_omega` 0 %, `af_heart` 1.5 %: as intelligible as the default (only "Katha" varied) |
+| Headless Chrome, fake microphone file, fake guide/STT/TTS, hands-free mode | End of speech detected 2.5 s after the speech stopped; **speech started 1.6 s after the message was sent**, while the reply was still streaming (4 plain sentences spoken from the draft; the gate closed at "In the Gita, Krishna tells Arjuna"; the verified reply continued from there, the verse with `style=verse`); barge-in by a second utterance stopped playback and became the next turn; after the last reply Ananta listened again 0.7 s later; 0 console errors. Tap-to-talk path also run: 0 errors |
+
+**Time to first audio**, as it now composes: (time for the LLM to finish the first sentence and start the second)
++ ≤ 300 ms throttle + synthesis of the first chunk (≤ 90 characters). Before: the whole COMPOSE + VERIFY +
+synthesis of the first chunk. With a 200-token reply at 15 tokens/s, that is roughly 1 s + 0.3 s + synthesis
+instead of ~13 s + synthesis. On Apple Silicon Kokoro is expected to be several times faster than this
+contended single thread, but **that is not measured**.
+
 ## 5. Known limitations
 
 * **Gujarati speech recognition is weak, and auto-detect does not pick Gujarati.** With turbo,
@@ -362,6 +384,11 @@ get Apple Silicon numbers.
   * Gujarati is read by the Hindi voice, with a Hindi accent.
   * English pronunciations of Sanskrit names are approximations built from English phonemes:
     no aspirated or retroflex consonants.
+* **Early speech covers only plain sentences.** A reply that opens with a quotation or a scripture name
+  speaks nothing until VERIFY has run (by design). Sentences spoken early that VERIFY then changes are spoken
+  again in their verified form (never observed in tests; VERIFY does not touch such sentences).
+* **Energy-based voice-activity detection** can mistake a loud room, a TV, or Ananta's own voice on a
+  loudspeaker (if echo cancellation is weak) for speech. Barge-in can be turned off in Settings.
 * **No streaming recognition.** The whole recording is transcribed after upload, so long
   dictation waits for the full pass.
 * **Licensing:** kokoro-onnx pulls in phonemizer and espeak-ng, both GPL-3.0. Review this

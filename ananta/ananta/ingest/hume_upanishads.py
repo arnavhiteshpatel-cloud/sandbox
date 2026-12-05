@@ -67,8 +67,8 @@ ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "
             "twenty-fourth", "twenty-fifth", "twenty-sixth"]
 _DIGIT = str.maketrans({"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "5", "s": "5", "B": "8"})
 _NC = r"[0-9IlioOaSsB]"
-_NUM = re.compile(rf"^(?:[\^,.•*'’]\s)?(?:[0-9IlioOaSsB%]{{1,2}}(?:\s?\d)?\s?\((?P<k>{_NC}{{1,2}})\)[.,]?\s+"
-                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}(?:\s+|(?=[A-Z\[]))"
+_NUM = re.compile(rf"^(?:[\^,.•*'’]\s)?(?:(?P<o>[0-9IlioOaSsB%]{{1,2}}(?:\s?\d)?)\s?\((?P<k>{_NC}{{1,2}})\)[.,]?\s+"
+                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:\s?(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}(?:\s+|(?=[A-Z\[]))"
                   rf"|(?<=\d)['’\"^*]{{0,2}}\s+))"
                   rf"(?=\S)")
 # Kena numbers its verses "16 (3)." (running number, number within the khanda): the khanda number is used.
@@ -235,12 +235,20 @@ def _is_topic(block: list[tuple[int, str]], nxt: list[tuple[int, str]] | None, l
     return bool(_NUM.match(f) or f.startswith("[") or heading(f, l1, l2))
 
 
-def _strict_num(line: str) -> tuple[re.Match | None, set[int]]:
-    """A printed paragraph number at the start of a line (with its period / Kena parenthesis)."""
+# "N (k)." double numbers: Kena's N runs through the whole text and k is the verse of the khaṇḍa (used);
+# Kauṣītaki 2 prints the standard number N with another edition's number in parentheses (N used).
+INNER_NUMBER = {"kena-upanishad"}
+
+
+def _strict_num(line: str, inner: bool = True) -> tuple[re.Match | None, set[int]]:
+    """A printed paragraph number at the start of a line (with its period / parenthesised second number)."""
     m = _NUM.match(line)
     if not m or _IE.match(line):
         return None, set()
-    vals = num_values(m.group("k") or m.group("a"))
+    if m.group("k"):
+        vals = num_values(m.group("k") if inner else m.group("o").replace("%", "2"))
+    else:
+        vals = num_values(m.group("a"))
     return m, vals
 
 
@@ -260,11 +268,15 @@ class Item:
 
 def events(L: list[str], k: int, span: tuple[int, int], stats: Counter) -> list[tuple]:
     """Phase 1: the Upanishad as a flat list of ('heading', level, num) / Item events."""
-    _, _, _, l1, l2, _ = UPANISHADS[k]
+    work, _, _, l1, l2, _ = UPANISHADS[k]
+    inner = work in INNER_NUMBER
     out: list = []
     prev_open = False
     for body, notes in pages(L, span[0], span[1], stats):
-        body = list(body)
+        body = [[x for x in bl if len(re.findall(r"[A-Za-z0-9]", x[1])) >= 2] for bl in body]
+        stats["debris_lines_dropped"] += sum(len(bl) for bl in body)
+        body = [bl for bl in body if bl]
+        stats["debris_lines_dropped"] -= sum(len(bl) for bl in body)
         bi = -1
         while bi + 1 < len(body):
             bi += 1
@@ -302,16 +314,17 @@ def events(L: list[str], k: int, span: tuple[int, int], stats: Counter) -> list[
                 body.insert(bi + 1, block[hk:])
                 block = block[:hk]
             for k2 in range(1, len(block)):
-                m2, v2 = _strict_num(block[k2][1])
+                m2, v2 = _strict_num(block[k2][1], inner)
                 if m2 and v2 and (m2.group("p") or m2.group("k")) and \
-                        re.match(r"\W{0,2}[A-Z]", block[k2][1][m2.end():]) and _ends_sentence(block[k2 - 1][1]):
+                        re.match(r"\W{0,2}[A-Z]", block[k2][1][m2.end():]) and (
+                        _ends_sentence(block[k2 - 1][1]) or len(block[k2 - 1][1]) < 56):
                     body.insert(bi + 1, block[k2:])
                     block = block[:k2]
                     stats["internal_number_splits"] += 1
                     break
             nxt = body[bi + 1] if bi + 1 < len(body) else None
             text_ = " ".join(s for _, s in block)
-            m, vals = _strict_num(block[0][1])
+            m, vals = _strict_num(block[0][1], inner)
             if not m and j and len(block) <= 3 and not block[0][1].startswith("[") \
                     and not _ends_sentence(block[-1][1], text_):
                 out.append(Item("topic", block[0][0], [text_]))
@@ -340,7 +353,7 @@ def events(L: list[str], k: int, span: tuple[int, int], stats: Counter) -> list[
 
 def assign(items: list[Item], stats: Counter, issues: list[str], label: str) -> None:
     """Phase 3, one section: choose the printed numbers that form the best increasing chain (each accepted number
-    +1, each number skipped -0.6; a number without its period only when it is exactly the next one), then give
+    +1, each number skipped -0.45; a number without its period only when it is exactly the next one), then give
     unreadable numbers that exactly fill a gap their place in the sequence."""
     cands = [it for it in items if it.vals]
     best: list[tuple[float, int, int]] = []       # per (cand, value): (score, prev index, value)
@@ -363,13 +376,13 @@ def assign(items: list[Item], stats: Counter, issues: list[str], label: str) -> 
     for ci, v in opts:
         it = cands[ci]
         gain = 0.2 if (ci, v) in alt else 1.0
-        s0 = gain - 0.6 * (v - 1) if (it.strict or v == 1) and (ci, v) not in alt else None
+        s0 = gain - 0.45 * (v - 1) if (it.strict or v == 1) and (ci, v) not in alt else None
         sc, bk = (s0, None) if s0 is not None else (float("-inf"), None)
         for (cj, w), s in score.items():
             if cj < ci and w < v:
                 if not it.strict and v != w + 1 or ((ci, v) in alt or (cj, w) in alt) and v != w + 1:
                     continue
-                cand = s + gain - 0.6 * (v - w - 1)
+                cand = s + gain - 0.45 * (v - w - 1)
                 if cand > sc:
                     sc, bk = cand, (cj, w)
         score[(ci, v)], back[(ci, v)] = sc, bk
@@ -513,7 +526,42 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
             if pend_speaker:
                 cur.paras.append(pend_speaker)
             cur.topic.extend(pend_topic)
-    return {"units": units, "issues": issues}
+    # matter under a level-1 heading before its first level-2 heading that is only a subtitle (or OCR debris)
+    keep: list[Unit] = []
+    carry: list[str] = []
+    for u in units:
+        if u.n == 0 or u.implicit:
+            # Hume's topic headings that the OCR ran into the opening matter
+            while u.paras and _topic_like(u.paras[0]) and (len(u.paras) > 1 or u.n == 0):
+                para = u.paras.pop(0)
+                spk = [x for x in para if x.startswith("[") and x.rstrip().endswith("]")]
+                carry.append(" ".join(x for x in para if x not in spk))
+                if spk:
+                    u.paras.insert(0, spk)
+                    break
+                stats["topic_headings"] += 1
+            if u.n == 0 and (not u.paras or all(x.startswith("[") for p in u.paras for x in p)):
+                if u.paras and keep is not None:
+                    carry_speaker = [x for p in u.paras for x in p]
+                    nxt = next((v for v in units if v.sec == u.sec and v.n == 1), None)
+                    if nxt is not None:
+                        nxt.paras[0][:0] = carry_speaker
+                continue
+        txt = " ".join(" ".join(p) for p in u.paras)
+        if len(re.findall(r"[A-Za-z]", txt)) < 3 and not u.footnotes:
+            stats["debris_units_dropped"] += 1
+            carry.extend(u.topic)
+            continue
+        if l2 and u.sec[1] == 0 and u.n <= 1 and len(txt) < 100 and (
+                not _ends_sentence(txt.rstrip()) or re.fullmatch(r"\(.*\)\W*", txt.strip())):
+            carry.extend(u.topic + [txt])
+            stats["topic_headings"] += 1
+            continue
+        if carry:
+            u.topic = carry + u.topic
+            carry = []
+        keep.append(u)
+    return {"units": keep, "issues": issues}
 
 
 _LOOSE_NUM = re.compile(r"^(?:[^\w\s]{1,2}\s){0,2}(?:[0-9IlioOaSsBJTD%]{1,2}(?:\s?[0-9IlioOaSsBJTD])?\s?[.,«]{1,2}['’]?\s*"
@@ -547,7 +595,8 @@ def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = N
             if later and min(later) <= nxt_n:
                 break
             # letter forms ('[a]' = [2]) only inside a gap the later numbers prove; digits also at a section end
-            letter = rf"\[{_ocr_forms(nxt_n)}\]\s*|" if later else ""
+            body = " ".join(" ".join(p) for p in out[-1].paras)
+            letter = rf"\[{_ocr_forms(nxt_n)}\]\s*|" if later or f"[{nxt_n + 1}]" in body else ""
             last = out[-1]
             hit = None
             for pi, para in enumerate(last.paras):
@@ -584,6 +633,13 @@ def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = N
             stats["inline_number_splits" if how == "inline marker" else "numbers_assigned_by_sequence"] += 1
             nxt_n += 1
     return out
+
+
+def _topic_like(para: list[str]) -> bool:
+    return len(para) <= 4 and all(len(x) <= 64 for x in para) and not _NUM.match(para[0]) and \
+        not re.search(r"[.,;:!?]$", re.sub(r"[\s'’\"”*^]+$", "", " ".join(x for x in para if not x.startswith("[")))) \
+        and \
+        not para[0].startswith("[")
 
 
 def missing_numbers(units: list[Unit], work: str) -> list[str]:
@@ -749,14 +805,22 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
     return report
 
 
-SPOT_CHECKS: dict[str, str] = {}
+# Spot check (2026-12-05): 30 passages drawn at random (seed 20261205) from all 13 editions together (one book,
+# one OCR, one parser). 4/30 = 13% seriously defective (a page-foot note run into the text; a key word garbled
+# ('o^t/Z-nature' for 'ad-nature'); a topic heading or a stray number run into the text), 17/30 with minor OCR
+# damage (mostly inside Hume's parenthesised Sanskrit terms: '{ire^tha\', '(Atman)y', '!' read as 'I'),
+# 9/30 clean. Not clean enough to quote to a person -> study scope.
+SPOT_CHECK = ("retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: "
+              "4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), "
+              "17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.")
+SPOT_CHECKS: dict[str, str] = {w[0]: SPOT_CHECK for w in UPANISHADS}
 
 
 def run() -> list[str]:
     meta = ia_ocr.ia_metadata(IDENT)["metadata"]
     url, text, sha = ia_ocr.ia_text(IDENT, FNAME)
     imprint = ia_ocr.check_imprint(text, r"OXFORD UNIVERSITY PRESS[\s\S]{0,400}?19[23]\d", window=20000)
-    if "1921" not in imprint:
+    if "1921" not in imprint or re.search(r"SECOND\s+EDITION|REVISED", text[:20000]):
         raise ValueError(f"{IDENT}: title page imprint {imprint!r} is not the 1921 first edition")
     if "NOT_IN_COPYRIGHT" not in str(meta.get("possible-copyright-status", "")):
         raise ValueError(f"{IDENT}: IA does not mark the item NOT_IN_COPYRIGHT")
