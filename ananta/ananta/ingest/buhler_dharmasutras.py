@@ -70,10 +70,10 @@ CONTENT_NOTE = (
     "anyone's life today. Quote them, if at all, as historical witnesses and say so.")
 
 _RN = r"[IVXLl1T]{1,6}"
-_PRASNA = re.compile(r"^\W{0,2}PR\S{0,2}\s?S\s?N\s?A\s+(" + _RN + r")\s*[,.>;]?\s*(.*)$")
+_PRASNA = re.compile(r"^\W{0,2}P\S{1,5}\s?N\s?A\s+(" + _RN + r")\s*[,.>;]?\s*(.*)$")
 _AP_REST = re.compile(r"P\S{0,3}\s?A\s?L\s?A?\.?\s*(\d{1,2})\s*[,.]\s*K\s?H[^\d]{0,9}?(\d{1,2})")
 _BA_REST = re.compile(r"A\s?D\s?H\s?Y\S{0,5}\s*(\d{1,2})\s*[,.]?\s*(?:K\s?A[^\d]{0,9}?(\d{1,2}))?")
-_CHAPTER = re.compile(r"^\W{0,2}CHAPTER\s+(" + _RN + r")\s*\.?\W{0,2}$")
+_CHAPTER = re.compile(r"^\W{0,2}CHAPTER\s+([IVXLl1T](?:\s?[IVXLl1T]){0,5})\s*\.?\W{0,2}$")
 _OUTSIDE = re.compile(r"INTRODUCTION|TRANSLITERATION|^\W{0,2}INDEX\b|ADDENDA|CORRIGENDA|^\W{0,2}CONTENTS")
 _CAPS2 = re.compile(r"[A-Z]{3,}[.;,]?\s+(?:[A-Z&]{1,3}\s+)*[A-Z]{3,}")
 
@@ -167,6 +167,21 @@ def _starts_number(line: str) -> bool:
     return bool(ld and ld[2])
 
 
+def _split_heading(p: c.DPara, st: Counter) -> list[c.DPara]:
+    """OCR sometimes runs a section heading and the section's first sūtra into one paragraph: split them."""
+    first = p.lines[0].strip()
+    if len(p.lines) < 2 or not (_PRASNA.match(first) or _CHAPTER.match(first)):
+        return [p]
+    st["heading_split_from_paragraph"] += 1
+    out = []
+    for a, b in ((0, 1), (1, len(p.lines))):
+        q = c.DPara(p.page, p.idx, p.lines[a:b], p.h, p.pitch, p.confs if a == 0 else [], p.top, p.bottom, p.hmax,
+                    p.line_hmax[a:b])
+        q.cls = p.cls
+        out.append(q)
+    return out
+
+
 def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float, expected: dict[str, list[tuple]]) -> Parsed:
     st: Counter = Counter()
     issues: list[str] = []
@@ -182,7 +197,36 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float, expected
     last_note: list[str] | None = None
     recent: list[Sutra] = []       # sūtras of this page and the one before (for notes)
     leaf_prev = 0
+    jump: tuple | None = None
+    pre: list[list[c.DPara]] = []
     for page in pages:
+        b = []
+        for p in page:
+            if p.cls == "body":
+                for q in c.split_lines(p, _starts_number):
+                    b.extend(_split_heading(q, st))
+            elif p.cls == "note":
+                b.append(p)
+        pre.append(b)
+    flat = [p for b in pre for p in b if p.cls == "body"]
+    pos = {id(p): i for i, p in enumerate(flat)}
+
+    def continues_from_one(p, v: int = 1) -> bool:
+        """The next numbered sūtra paragraphs read v+1 and v+2, with no section heading before them."""
+        want, i = v + 1, pos.get(id(p), len(flat)) + 1
+        while i < len(flat) and want <= v + 2 and i - pos[id(p)] <= 12:
+            q = flat[i].lines[0].strip()
+            if len(flat[i].lines) <= 2 and (_PRASNA.match(q) or _CHAPTER.match(q)):
+                return False
+            ld2 = leading_number(q)
+            if ld2:
+                if want not in ld2[0]:
+                    return False
+                want += 1
+            i += 1
+        return want > v + 2
+
+    for page_i, page in enumerate(pages):
         if page and page[0].page != leaf_prev:
             leaf_prev = page[0].page
             recent = [s for s in recent if s.leaf >= leaf_prev - 1]
@@ -193,14 +237,8 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float, expected
                 st["outside_pages"] += 1
             outside, cur = True, None
             continue
-        body = []
-        for p in page:
-            if p.cls == "body":
-                body.extend(c.split_lines(p, _starts_number))
-            elif p.cls in ("note",):
-                body.append(p)
-            elif p.cls == "junk":
-                st["specks_removed"] += 1
+        body = pre[page_i]
+        st["specks_removed"] += sum(1 for p in page if p.cls == "junk")
         for p in body:
             first = p.lines[0].strip()
             if p.cls == "body" and len(p.lines) <= 2 and _OUTSIDE.search(first) and first.isupper():
@@ -231,7 +269,11 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float, expected
                     mc = _CHAPTER.match(first)
                     is_heading = bool(mc)
                     if mc:
-                        ch = roman(mc.group(1))
+                        rn = mc.group(1).replace(" ", "")
+                        ch = roman(rn)
+                        if ch and ch > 30 and rn.endswith("L"):    # 'XI I L': the closing 'I.' read as 'L'
+                            ch = roman(rn[:-1] + "I")
+                            st["chapter_numeral_final_L_read_as_I"] += 1
                         if ch == 1 and work in (None, "apastamba"):
                             start_work = "gautama"
                         elif ch == 1 and work == "gautama" and sec > 20:
@@ -252,11 +294,22 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float, expected
                             continue
                     keys = [k for k, _n in expected[work]]
                     if key in keys and sec < keys.index(key) <= sec + 3:
+                        jumped = keys.index(key) == sec + 2
                         if keys.index(key) > sec + 1:
                             issues.append(f"{work} {keys[sec + 1]}: heading not found")
                         sec = keys.index(key)
+                        jump = (sec, len(sutras[work])) if jumped else None
                     elif key in keys and keys.index(key) == sec:
-                        st["heading_repeated"] += 1
+                        if jump is not None and jump[0] == sec:
+                            # the earlier heading was this one misread: its sūtras belong to the skipped section
+                            for s_ in sutras[work][jump[1]:]:
+                                s_.key = keys[sec - 1]
+                            issues.append(f"{work} {keys[sec - 1]}: heading misread as {keys[sec]} (relabelled)")
+                            st["heading_misread_relabelled"] += 1
+                            jump = None
+                        else:
+                            st["heading_repeated"] += 1
+                        cur, seen_heading = None, True
                         continue
                     else:
                         sec += 1
@@ -281,13 +334,14 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float, expected
                     exp = (cur.n + 1) if cur and cur.key == keys[sec] else 1
                     if exp in cands:
                         v = exp
-                    elif clean and min(cands) == 1 and cur is not None and cur.n >= 5 and not seen_heading \
-                            and sec + 1 < len(keys):
+                    elif 1 in cands and (clean or re.match(r"^\W{0,2}[iIl1]\s?[.,]\s", first)) and cur is not None \
+                            and cur.n >= 5 and not seen_heading and sec + 1 < len(keys) and continues_from_one(p):
                         sec += 1                    # the heading of this section was not read
                         v = 1
                         st["section_by_number_reset"] += 1
                         issues.append(f"{work} {keys[sec]}: heading unreadable; started at sūtra 1")
-                    elif clean and exp < min(cands) <= exp + 3:
+                    elif clean and (exp < min(cands) <= exp + 3 or
+                                    exp < min(cands) <= exp + 9 and continues_from_one(p, min(cands))):
                         v = min(cands)
                         issues.append(f"{work} {keys[sec]}.{exp}–{v - 1}: not found")
                 if v is not None:

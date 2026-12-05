@@ -361,6 +361,12 @@ UNITS: dict[str, list[str]] = {
     "woods-sutra": ["yoga-sutra.en.woods"],
     "woods-vyasa": ["yoga-sutra.cm.en.vyasa-woods"],
     "woods-vacaspati": ["yoga-sutra.cm.en.vacaspati-woods"],
+    # acq-d: Pargiter 1904 (one scan; the Devī Māhātmya is sampled on its own because it is the priority text)
+    "pargiter-devi": ["devi-mahatmya.en.pargiter"],
+    "pargiter-markandeya": ["markandeya-purana.en.pargiter"],
+    # acq-d: Bühler, SBE 2 + 14 (one scan, one compositor and OCR run for all four dharmasūtras)
+    "buhler-dharmasutras": ["apastamba-dharmasutra.en.buhler", "gautama-dharmasutra.en.buhler",
+                            "vasishtha-dharmasutra.en.buhler", "baudhayana-dharmasutra.en.buhler"],
 }
 
 # Hand-check results of the validation samples (filled from logs/acq_c/<unit>.validation.json; see QUALITY_GATE.md).
@@ -407,6 +413,13 @@ STUDY_FOR_CONTENT: dict[str, str] = {
                             "prescriptions to be contextualised, not quoted as guidance); its passages pass the gate "
                             "at precision 1.0 (60/60), so removing this entry admits them",
 }
+# acq-d: the four dharmasūtras in Bühler's SBE 2/14 carry the same content reasons as Manu (varṇa and gender rules,
+# penances, punishments); they stay in study scope whatever their OCR precision.
+for _eid in ("apastamba-dharmasutra.en.buhler", "gautama-dharmasutra.en.buhler", "vasishtha-dharmasutra.en.buhler",
+             "baudhayana-dharmasutra.en.buhler"):
+    STUDY_FOR_CONTENT[_eid] = ("dharmasūtra kept out of guidance for the reasons acq-b gave for Manu (varṇa and "
+                               "gender prescriptions, penances and punishments to be contextualised, not quoted as "
+                               "guidance)")
 
 GATED_NOTE = "retrieval=passage-gated"
 
