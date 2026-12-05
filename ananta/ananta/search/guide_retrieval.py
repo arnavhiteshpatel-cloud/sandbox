@@ -76,6 +76,8 @@ class RetrievalConfig:
     # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
     picked_situations: str = "prepend"
     k_picked: int = 3
+    k_situations_picked: int = 3        # nearest situations kept after the model's picks (split A: 3 = 5 on hit@8,
+                                        # fewer harmful; without picks k_situations=5 stays, 3 lowered hit@8)
     picked_weight: float = 1.0
 
 
@@ -200,7 +202,7 @@ class GuideRetriever:
         if picked:
             ids = {s["situation_id"] for s in picked}
             rest = [] if cfg.picked_situations == "only" else \
-                [m for m in matched["situations"] if m[0]["situation_id"] not in ids]
+                [m for m in matched["situations"][:cfg.k_situations_picked] if m[0]["situation_id"] not in ids]
             matched["situations"] = [(s, 1.0, 0.0) for s in picked] + rest
             info["picked"] = sorted(ids)
         info["situations"] = [(s["situation_id"], round(sim, 3)) for s, sim, _ in matched["situations"]]
