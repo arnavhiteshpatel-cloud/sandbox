@@ -1,0 +1,79 @@
+AUDIT 1: what was done about each finding
+=========================================
+Commits (branch claude/quirky-lovelace-6e696k):
+  sandbox f4dfc80  buylist scanner fixes (A-01, A-03..A-08, A-15, A-17..A-22, A-28)
+  sandbox 33aa543  cashflow ledger fixes (A-02, A-09..A-11, A-14, A-15, A-22, A-24..A-26)
+  sandbox ca957d5  opportunity DB and portfolio model fixes (A-12, A-27)
+  newrev  905f9c1  kalshi-itf fixes (A-13, A-14, A-16, A-22, A-23)
+All suites were re-run on Python 3.9.25, the macOS system interpreter: scanner 28 passed, ledger 6, portfolio model 4.
+kalshi-itf was re-run on Python 3.11: 12 passed.
+
+A-01 FIXED    scanner report.py: the JSON payload is built before the f-string, so no backslash sits inside an
+              f-string expression. The suite now runs on 3.9.
+A-02 FIXED    ledger report.py: the same fix.
+A-03 FIXED    core.py: a Card Kingdom key held by more than one CK row is counted as ambiguous and skipped, and the
+              output is de-duplicated by key. Test: test_two_ck_skus_on_one_scryfall_id_are_skipped_and_never_crash.
+A-04 FIXED    store.record_scan de-duplicates by key, so the UNIQUE constraint can no longer abort a scan.
+A-05 FIXED    Stage A "new" means no sighting of $1.60 or more in the previous 14 days. Retention allows a $0.10 dip.
+              Test: test_stage_a_wobbling_prices_are_not_new.
+A-06 FIXED    fetch.download catches OSError, HTTPException, EOFError and ValueError, and doesn't sleep after the
+              last attempt. CLI exit codes: 3 for source changes, 4 for download failures, 5 for anything else.
+              Tests: parametrised download errors and exit 4.
+A-07 FIXED    plan_basket budgets at checkout cash per card: ask x (1 + tax + fee) + shipping. README and report
+              figures were regenerated from a real run: $149.79 at checkout for 27 cards, expected net $51.75.
+A-08 FIXED    Stage A needs 7 scans in the window plus a baseline scan. Otherwise it reports "insufficient recent
+              scans". Test: test_stage_a_needs_recent_scans.
+A-09 FIXED    plasma_violation checks only the gaps and 7-day windows that involve the new visit. A past
+              violation no longer blocks a legal new one. Tests were added.
+A-10 FIXED    `visit` writes income, hours and the visit count in one transaction (add_many).
+A-11 FIXED (by definition)  Counts are defined as increments, and the README and the CLI help say so. A
+              calendar-month metric was not added; the increment rule makes the 30-day window correct.
+A-12 FIXED    portfolio_sim: a failed stream books a one-time loss of U(0, max_loss) at loss_horizon (C-03 at d60,
+              the lodger at d90). The docstring matches, inputs are validated, and 4 tests were added.
+A-13 FIXED    kalshi-itf reads the Telegram token from ~/.config/itfmon/telegram_token (it warns unless the file
+              is chmod 600); the environment variable still wins. test-notify says where the token came from and
+              warns that background jobs don't see shell variables.
+A-14 FIXED    All three Mac installers refuse Documents, Desktop, Downloads and iCloud Drive. The kalshi-itf plist
+              also gains ThrottleInterval 60.
+A-15 FIXED    Suites run under Python 3.9 (the scanner and ledger target 3.9). Added tests cover:
+              - duplicate CK SKUs;
+              - wobbling Stage A data and scan gaps;
+              - download error paths;
+              - unchanged-source skipping and bad dates;
+              - past plasma violations;
+              - NaN and infinite amounts;
+              - backups.
+              The basket test now uses the checkout-cost rule.
+A-16 FIXED    notify.py strips the token from exception text before logging it. Test:
+              test_token_never_logged_on_failure.
+A-17 FIXED    CK language detection uses word-boundary patterns. Unhandled or fictional languages (Quenya, Elven,
+              Klingon, Latin and others) count as ambiguous instead of English.
+A-18 FIXED    The ambiguity pattern applies to the CK variation only. The List and Mystery Booster match only
+              set codes plst, mb1, mb2 and pmb. World Championship matches only wc and ptc. Oversize is always
+              ambiguous.
+A-19 FIXED    Sightings store every match whose net is at least min(stage_a.min_net - hysteresis, rules.min_net),
+              with a qualifies flag, so Stage A ignores changes to the trading rules. Test:
+              test_watch_rows_ignore_rule_changes.
+A-20 FIXED    --date is validated before anything is written. A scan whose two source timestamps haven't changed
+              is not recorded.
+A-21 FIXED    The basket buys 1 copy per printing by default (copies_per_printing), and the report heading uses
+              the config value.
+A-22 FIXED    All three installers write the plist with Python's plistlib instead of sed.
+A-23 FIXED    The kalshi-itf installer rebuilds a .venv whose Python is missing or older than 3.11. .venv/ is
+              git-ignored.
+A-24 FIXED    The ledger rejects NaN and infinite amounts (math.isfinite).
+A-25 FIXED    The tax set-aside is year-to-date per calendar year: rate x max(YTD net, 0), minus what was already
+              set aside. A later loss releases earlier set-aside.
+A-26 FIXED    Backups are named by the real date and time (ledger_YYYY-MM-DD_HHMMSS), whatever --date says.
+A-27 FIXED    The opportunity DB has:
+              - REAL numeric columns;
+              - Unicode-minus, en-dash, leading-dot and k/m parsing;
+              - generated IDs of the form {team_dir}-autoNNN;
+              - warnings for unknown override IDs;
+              - v.get("score");
+              - atomic writes for SQLite, CSV and XLSX;
+              - numeric XLSX cells.
+A-28 FIXED    Downloads stream to a temporary file and are parsed in 1 MB chunks (jsonstream.py). Measured on the
+              real feeds with 3.9: peak 434 MB, 10.7 s.
+
+Not changed: nothing. Every finding was fixed or, for A-11, resolved by defining the input.
