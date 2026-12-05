@@ -356,6 +356,64 @@
    "source": "Bootstrapped."
   }
  },
- "capital_ladder": [],
- "milestone_notes": {}
+ "capital_ladder": [
+  {
+   "amount": 10000,
+   "buys": "Payroll float (cleaners paid bi-weekly, clients pay net-30), a second backpack vacuum/auto-scrubber rental, umbrella insurance, OSHA BBP set-up (hep-B vaccine offers) for clinic accounts.",
+   "mechanism": "Lets him accept 3-5x/week clinic accounts and federal net-30 sites without cash stress; no new demand created.",
+   "incremental_annual_ebitda": 6000,
+   "classification": "accelerates",
+   "precondition": ">=8 paying accounts, >=35% gross margin with W-2 staff, AR collected <35 days."
+  },
+  {
+   "amount": 50000,
+   "buys": "A salaried operations lead 6-12 months ahead of the 15-account trigger, so the founder sells instead of covering call-outs; basic van/equipment.",
+   "mechanism": "Converts founder selling FTE from ~0.3 to ~0.6 during term; worth ~+0.75 accounts/month.",
+   "incremental_annual_ebitda": 20000,
+   "classification": "accelerates",
+   "precondition": ">=15 accounts, measured churn <=2.5%/month over 6+ months, documented close rate >=25% of walkthroughs."
+  },
+  {
+   "amount": 100000,
+   "buys": "Acquisition of a small local book of commercial accounts (owner-operator retiring) at ~1.5-2.5x SDE with seller note and retention earn-out.",
+   "mechanism": "Buys $35-60k SDE of existing recurring accounts plus trained cleaners.",
+   "incremental_annual_ebitda": 40000,
+   "classification": "accelerates",
+   "precondition": "Own ops lead in place; diligence shows top-5 accounts <40% of revenue, W-2 workforce, and seller stays 6 months; earn-out tied to 12-month retention."
+  },
+  {
+   "amount": 500000,
+   "buys": "Purchase of one established C-U or Bloomington-Normal janitorial firm ($150-250k SDE) plus integration (scheduling software, managers).",
+   "mechanism": "Scale + route density; cross-sell window/floor care.",
+   "incremental_annual_ebitda": 150000,
+   "classification": "accelerates",
+   "precondition": "First tuck-in integrated with >=85% account retention; founder full-time or a GM hired; SBA/bank leverage available."
+  },
+  {
+   "amount": 1000000,
+   "buys": "Regional platform: 3-5 small Central Illinois cleaning firms (Champaign, Bloomington, Decatur, Danville).",
+   "mechanism": "Roll-up at 2-3x SDE; centralised sales/admin; possible multiple arbitrage at exit (unverified).",
+   "incremental_annual_ebitda": 300000,
+   "classification": "accelerates",
+   "precondition": "Two prior acquisitions retained; management bench; audited monthly financials."
+  },
+  {
+   "amount": 5000000,
+   "buys": "Multi-metro facility-services platform.",
+   "mechanism": "Would require PE-style team and add-on pipeline; capital would mostly fund overhead ahead of proof.",
+   "incremental_annual_ebitda": null,
+   "classification": "not useful yet",
+   "precondition": "$1M+ EBITDA platform with repeatable acquisition integration first."
+  }
+ ],
+ "milestone_notes": {
+  "1000": "~5-6 W-2-staffed accounts at ~$700/month (~$4k MRR) with founder supervising; reachable in 4-8 months base case.",
+  "5000": "~38-40 accounts (~$28k MRR) with one salaried ops lead; base model reaches this only around year 5 while the founder is part-time.",
+  "10000": "~60-65 accounts (~$45k MRR, ~$550k/yr revenue) with 1-2 ops leads; needs founder full-time or a hired seller.",
+  "25000": "~140 accounts (~$100k MRR, $1.2M/yr) - roughly the whole realistic C-U share; needs a second metro or an acquisition.",
+  "50000": "~270 accounts / $2.3M+ revenue at ~20% SDE margin - multi-city and/or 2+ acquisitions.",
+  "100000": "~$5-6M revenue at ~20% - only the optimistic scenario approaches this by year 8-10; implausible as organic C-U business.",
+  "83333": "$1M/yr owner earnings = ~$5M revenue at 20% SDE (or $8M at 12%); requires a regional roll-up.",
+  "250000": "$3M EBITDA = ~$25-30M revenue at 10-12% EBITDA (ABM's adjusted EBITDA margin is 5.9%); only via a PE-backed multi-metro platform - not a credible plan from this starting point."
+ }
 }

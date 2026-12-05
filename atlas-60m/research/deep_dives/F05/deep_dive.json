@@ -88,5 +88,409 @@
     "grade": "A"
    }
   ]
+ },
+ "market": {
+  "counts": [
+   {
+    "geo": "Champaign County, IL",
+    "metric": "Employer establishments NAICS 238220+238160+238210 (2023)",
+    "value": 97,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign County, IL",
+    "metric": "NAICS 238220 plumbing/HVAC establishments (22 with <5 employees)",
+    "value": 53,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "McLean County, IL (Bloomington-Normal)",
+    "metric": "Establishments, 3 NAICS",
+    "value": 85,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Peoria + Tazewell Counties, IL",
+    "metric": "Establishments, 3 NAICS",
+    "value": 182,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Sangamon County, IL (Springfield)",
+    "metric": "Establishments, 3 NAICS",
+    "value": 114,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Macon County, IL (Decatur)",
+    "metric": "Establishments, 3 NAICS",
+    "value": 51,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Vermilion County, IL (Danville)",
+    "metric": "Establishments, 3 NAICS",
+    "value": 25,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "7 central-IL counties above",
+    "metric": "Establishments, 3 NAICS",
+    "value": 554,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Winnebago County, IL (Rockford)",
+    "metric": "Establishments, 3 NAICS",
+    "value": 176,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Chicago collar counties (DuPage, Kane, Lake, Will, McHenry)",
+    "metric": "Establishments, 3 NAICS",
+    "value": 2583,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Illinois (sum of counties)",
+    "metric": "Establishments: 238220 4,042; 238160 983; 238210 2,663",
+    "value": 7688,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Midwest mid-size metro anchor counties: Allen IN 272, Polk IA 318, Dane WI 305, Kent MI 380, Lancaster NE 268, Greene MO 205, Lucas OH 184, Linn IA 141",
+    "metric": "Establishments, 3 NAICS",
+    "value": "2,073 (8 counties)",
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "United States",
+    "metric": "Establishments: 238220 110,542; 238160 24,373; 238210 82,499",
+    "value": 217414,
+    "source_id": "F05-S001",
+    "grade": "A"
+   },
+   {
+    "geo": "Champaign-Urbana area",
+    "metric": "Residential-facing firms with live websites identified from YP and verified",
+    "value": 48,
+    "source_id": "F05-S029",
+    "grade": "C"
+   },
+   {
+    "geo": "Central IL (48 sites)",
+    "metric": "Sites crediting RYNO/Blue Corona / referencing Thryv / hibu / with Google Ads tag",
+    "value": "4 / ~10 / ~6 / 4",
+    "source_id": "F05-S030",
+    "grade": "C"
+   }
+  ],
+  "notes": "CBP counts are employer establishments only. They include commercial/industrial mechanical and electrical contractors that do not buy consumer search ads, and exclude nonemployer sole proprietors. Assume ~50-65% of employer establishments are residential-facing and plausible buyers (E). That gives roughly 50-60 in Champaign County and ~300-350 across seven central-IL counties. At a 10% eventual share the local ceiling is ~30-35 clients ($25-30k MRR). Beyond that the business must sell remotely to other Midwest metros (the 8 anchor counties listed hold ~2,070 establishments) or to Chicago's collar counties (2,583), which have more agencies. Census API (api.census.gov) required a key, so the official 2023 CBP flat file was used instead."
+ },
+ "competitors": [
+  {
+   "name": "Hook Agency (Minneapolis)",
+   "pricing": "Google Ads + LSA from $2,000/mo; Local SEO $3,750/mo; Meta from $3,000/mo",
+   "positioning": "Premium home-services specialist; reports booked jobs; content/podcast-led acquisition",
+   "weakness": "Price excludes small shops (most clients spend $5-8k/mo total)",
+   "source_id": "F05-S012"
+  },
+  {
+   "name": "SearchKings",
+   "pricing": "Flat monthly fee (undisclosed), no setup, month-to-month, $500 Google credit",
+   "positioning": "Claims largest LSA account manager worldwide; 5,000+ customers; AI 'Call Intelligence'",
+   "weakness": "Remote, high-volume account management; no local presence; fee opaque",
+   "source_id": "F05-S014"
+  },
+  {
+   "name": "Scorpion",
+   "pricing": "Not published",
+   "positioning": "Large multi-vertical (home services, legal, medical) tech+ads+marketing; claims 20k+ businesses",
+   "weakness": "Trustpilot complaints: lock-in contracts, websites removed after leaving, charges for irrelevant leads (D)",
+   "source_id": "F05-S031"
+  },
+  {
+   "name": "RYNO Strategic Solutions (merged with Blue Corona)",
+   "pricing": "Not published",
+   "positioning": "Home-services agency; Premier Partner; already on Bash, Bratcher, Dogtown, Glesco sites in C-U",
+   "weakness": "Larger-firm focus and long reporting stack; small shops may be below minimums (U)",
+   "source_id": "F05-S021"
+  },
+  {
+   "name": "WebFX",
+   "pricing": "$750/mo; $975 or 15%; $4,500 or 12%; setup up to $5,800",
+   "positioning": "Large generalist agency with published pricing",
+   "weakness": "Generalist; % of spend pricing grows with spend",
+   "source_id": "F05-S013"
+  },
+  {
+   "name": "LocaliQ (USA TODAY Co.)",
+   "pricing": "ARPU $2,794/mo incl. media",
+   "positioning": "Newspaper-backed SMB digital marketing",
+   "weakness": "Customer count down 7% in 2025 (13.3k vs 14.3k)",
+   "source_id": "F05-S017"
+  },
+  {
+   "name": "Thryv / hibu",
+   "pricing": "Not verified",
+   "positioning": "SMB directory/website/marketing vendors; present on many small central-IL contractor sites",
+   "weakness": "Thryv is exiting Marketing Services by 2028 to focus on SaaS -> its clients may be displaced",
+   "source_id": "F05-S018"
+  },
+  {
+   "name": "Google self-serve + Google reps",
+   "pricing": "$0 management fee",
+   "positioning": "Automatic lead credits, Maximize leads bidding, AI Max for Search",
+   "weakness": "Owners lack time; Google's goal is more spend, not booked jobs",
+   "source_id": "F05-S003"
+  },
+  {
+   "name": "Local designers/agencies (e.g. Sourceline Media, Neon Moth, Surface 51 seen in site footers)",
+   "pricing": "Unknown",
+   "positioning": "Websites + some ads for local firms",
+   "weakness": "Often web-first, not LSA specialists (U)",
+   "source_id": "F05-S030"
+  }
+ ],
+ "acquisition": {
+  "channels_ranked": [
+   {
+    "channel": "Manual cold calls to business main lines + same-week walk-in with printed audit",
+    "why": "Owners decide alone; B2B calls exempt from most TSR rules (16 CFR 310.6(b)(7)); in-person offsets age/credibility",
+    "cost_per_month": "$50-150 (phone, printouts, local mileage)",
+    "expected_conversion": "~25% reach an owner/decision-maker; ~20% of owner conversations accept a free audit; ~20-25% of audits buy a pilot -> ~1-1.5% of dials (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Referrals from first clients, supply houses and adjacent trades (e.g. plumbing <-> HVAC <-> electrical)",
+    "why": "Referrals drive 85% of agency new business (B)",
+    "cost_per_month": "$0-100",
+    "expected_conversion": "Higher close (30-50%) but low volume until ~10 clients (E)",
+    "grade": "B/E"
+   },
+   {
+    "channel": "Low-volume, CAN-SPAM-compliant cold email to info@ addresses with a personalised audit screenshot",
+    "why": "Cheap follow-up to calls; no B2B exemption so physical address + opt-out required",
+    "cost_per_month": "$0-30",
+    "expected_conversion": "1-3% reply (E)",
+    "grade": "E"
+   },
+   {
+    "channel": "Trade association / supply-house counter days, local home shows (summer)",
+    "why": "Meet many owners at once",
+    "cost_per_month": "$0-300 when used",
+    "expected_conversion": "U",
+    "grade": "U"
+   },
+   {
+    "channel": "Own Google Ads/LSA for the agency",
+    "why": "Not recommended at start: agency keywords are expensive and the founder has no proof",
+    "cost_per_month": "n/a",
+    "expected_conversion": "n/a",
+    "grade": "E"
+   }
+  ],
+  "funnel": {
+   "touches_per_week": "60 dials + 15 walk-ins in term (~6-7 h)",
+   "reply_or_connect_rate": "~25% reach an owner (E)",
+   "meeting_rate": "~20% of owner conversations -> audit (E)",
+   "close_rate": "~20-25% of audits -> paid pilot; ~60% of pilots renew at full price (E)",
+   "cycle_days": "7-21 days to pilot; +60 days to full price",
+   "grade": "E",
+   "notes": "No verified close-rate data for a 19-year-old seller. The $1k test exists to measure these rates. Agency surveys show cold outreach often has negative ROI for established agencies, and 33% use outbound at all (F05-S019)."
+  }
+ },
+ "regulatory": [
+  {
+   "requirement": "No occupational licence for managing advertising",
+   "authority_or_statute": "No licensing statute identified (Illinois statutes site ilga.gov returned 503; unverified)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "U"
+  },
+  {
+   "requirement": "Operate as sole proprietor in own name, or register an assumed business name / LLC",
+   "authority_or_statute": "Illinois Assumed Business Name Act (805 ILCS 405) / Illinois LLC Act via Secretary of State (fees not verified: ilsos.gov unreachable; commonly cited $150 LLC filing, E)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 150,
+   "source_id": "U"
+  },
+  {
+   "requirement": "Google Ads Third-party partner policy: transparency on costs and expected results, separate account per advertiser, no false claims, never verify a client account as your own",
+   "authority_or_statute": "Google Ads Third-party partner policy",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F05-S025"
+  },
+  {
+   "requirement": "LSA advertiser screening (client side): business + owner background checks, business registration, general liability insurance, state/local trade licences; electricians get extra background checks",
+   "authority_or_statute": "Google LSA screening and verification requirements",
+   "founder_can_do_at_19": "needs partner",
+   "cost_usd": 0,
+   "source_id": "F05-S009"
+  },
+  {
+   "requirement": "Google Partner badge (optional credibility)",
+   "authority_or_statute": "Google Partners program: 70% optimization score, $10,000 ad spend per 90 days across managed accounts, 50% of strategists certified",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F05-S010"
+  },
+  {
+   "requirement": "Cold calling: manual live calls only; no autodialer/prerecorded calls or texts to cell phones without consent",
+   "authority_or_statute": "TCPA 47 U.S.C. 227; TSR B2B exemption 16 CFR 310.6(b)(7) (misrepresentation rules still apply)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F05-S027"
+  },
+  {
+   "requirement": "Cold email: accurate headers, non-deceptive subject, ad disclosure, physical postal address, opt-out honoured within 10 business days; no B2B exception",
+   "authority_or_statute": "CAN-SPAM Act (FTC)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F05-S028"
+  },
+  {
+   "requirement": "Do not imply affiliation with Google (e.g. 'calling from Google') or guarantee placements",
+   "authority_or_statute": "Google third-party policy; FTC Act s.5 (deception); TSR 310.3(a)(2)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "F05-S025"
+  },
+  {
+   "requirement": "Professional liability / E&O insurance (advisable, not legally required)",
+   "authority_or_statute": "Contractual/commercial practice",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 600,
+   "source_id": "E"
+  },
+  {
+   "requirement": "Written month-to-month services agreement (scope, fee, client owns accounts, no performance guarantee, 30-day cancellation)",
+   "authority_or_statute": "Contract law; age of majority 18 so he can contract at 19 (E)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "E"
+  },
+  {
+   "requirement": "Sales tax on advertising-management services",
+   "authority_or_statute": "Illinois Dept. of Revenue: services generally not subject to Retailers' Occupation Tax (not verified this session)",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "U"
+  },
+  {
+   "requirement": "Income and self-employment tax; issue invoices; keep records",
+   "authority_or_statute": "IRS / Illinois Dept. of Revenue",
+   "founder_can_do_at_19": "yes",
+   "cost_usd": 0,
+   "source_id": "E"
+  }
+ ],
+ "operations": {
+  "steps": [
+   {
+    "step": "Prospect list + public-search audit (search 'plumber near me' etc. for the client's town; screenshot LSA pack, GBP rating/review count, site speed, ad tag presence)",
+    "who": "Founder",
+    "hours_per_unit": 0.5,
+    "tools": "Browser, Google Sheets"
+   },
+   {
+    "step": "Audit meeting (in person or phone) and pilot agreement",
+    "who": "Founder",
+    "hours_per_unit": 1.5,
+    "tools": "Printed one-page audit, e-sign agreement"
+   },
+   {
+    "step": "Onboarding: client grants access to Google Ads/LSA and GBP as manager; client creates its own billing",
+    "who": "Founder + client",
+    "hours_per_unit": 1.5,
+    "tools": "Google Ads manager account (MCC)"
+   },
+   {
+    "step": "LSA profile and verification: job types, service area, hours, licence/insurance upload, background-check invites; chase documents (Google says ~3-4 weeks)",
+    "who": "Founder + client",
+    "hours_per_unit": 4,
+    "tools": "LSA dashboard"
+   },
+   {
+    "step": "Search campaign for high-value jobs; negative keywords; call/lead conversion tracking",
+    "who": "Founder",
+    "hours_per_unit": 4,
+    "tools": "Google Ads, call tracking (WhatConverts $40+/mo)"
+   },
+   {
+    "step": "GBP clean-up + review-request routine (text/email template the client's office sends)",
+    "who": "Founder",
+    "hours_per_unit": 2,
+    "tools": "GBP"
+   },
+   {
+    "step": "Weekly: review LSA leads, mark booked, give lead feedback (can earn credits), adjust budget/bids, check spam calls",
+    "who": "Founder/AM",
+    "hours_per_unit": 0.75,
+    "tools": "LSA app, call tracking"
+   },
+   {
+    "step": "Monthly: one-page report (leads, booked jobs, cost per booked job, reviews) + 20-min call with owner",
+    "who": "Founder/AM",
+    "hours_per_unit": 1.5,
+    "tools": "Looker Studio (free) or reporting tool"
+   },
+   {
+    "step": "Ongoing total per client after setup",
+    "who": "Founder/AM",
+    "hours_per_unit": 5,
+    "tools": "per month (E)"
+   }
+  ],
+  "tools": [
+   {
+    "tool": "Google Ads manager account + LSA + Skillshop certifications",
+    "price": "$0",
+    "purpose": "Manage client accounts; certifications for credibility"
+   },
+   {
+    "tool": "WhatConverts call tracking",
+    "price": "$40-100/client/mo or $500/mo unlimited accounts",
+    "purpose": "Track calls/forms to booked jobs"
+   },
+   {
+    "tool": "Google Workspace + domain",
+    "price": "~$10-20/mo (E, not verified)",
+    "purpose": "Professional email"
+   },
+   {
+    "tool": "Looker Studio",
+    "price": "$0",
+    "purpose": "Client reports"
+   },
+   {
+    "tool": "E-sign + invoicing (e.g. Stripe invoicing/ACH)",
+    "price": "~3% card / lower ACH (E)",
+    "purpose": "Billing in advance"
+   }
+  ]
+ },
+ "unit_economics": {
+  "price_per_unit": "$750/client/month base (pilot $400; LSA-only $400)",
+  "variable_cost_per_unit": "~$75/month (call tracking ~$40-60, payment fees ~3%); +$250/month AM cost per client once delivery is staffed (AM $5k/mo loaded / 20 clients)",
+  "gross_margin_pct": "~90% founder-delivered; ~57% with account managers (E)",
+  "cac": "~$250 cash + ~10-15 founder hours per closed client (~$500-650 if time is costed at $25/h) (E)",
+  "ltv": "At 5.5%/month churn (~18-month life): ~$12k contribution founder-delivered, ~$7.6k with AM delivery (E)",
+  "payback_months": "<1 month cash; ~1-2 months including founder time",
+  "grade": "E",
+  "notes": "Monthly owner profit targets at $750 ARPU: $5k ~ 8-9 clients founder-delivered; $10k ~ 20 clients with 1 AM; $25k ~ 50-55 clients with 3 AMs + 1 rep; $50k ~ 100+ clients. Churn is the decisive variable: at 8%/month the founder must replace roughly a third of the book every 5 months."
  }
 }
