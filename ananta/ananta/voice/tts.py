@@ -164,30 +164,81 @@ _WORK_NAMES = {
 _REF_RE = re.compile(
     r"\b(BG|BhG|Bh\.?G\.?|Bhagavad\s+G[iī]t[aā]|G[iī]t[aā]|MBh|Mah[aā]bh[aā]rata|Ram|R[aā]m[aā]ya[nṇ]a|"
     r"RV|Rig\s?[Vv]eda|Rigveda|Ṛgveda|YS|Yoga\s+S[uū]tras?|BhP|SB)\.?\s+"
-    r"(\d{1,3})\.(\d{1,3})(?:\.(\d{1,3}))?(?:\s*[-–]\s*(\d{1,3}))?\b")
+    r"(\d{1,3})[.:](\d{1,3})(?:[.:](\d{1,3}))?(?:\s*[-–]\s*(\d{1,3}))?\b")
+# Any other named work: "Kaṭha Upaniṣad 1.2.20", "Brahma Sūtra 1.1.1", "Bhāgavata Purāṇa 10.14.8"
+_NAMED_REF_RE = re.compile(
+    r"\b((?:[A-ZĀĪŪŚṢṚ][\ẁ-ͯāīūṛṝḷṅñṭḍṇśṣṃṁḥ-]*\s+){1,3}"
+    r"(?:Upani[sṣ]h?ad|S[uū]tras?|Pur[aā][nṇ]a|Sm[rṛ]ti|Sa[mṃ]hit[aā]|G[iī]t[aā]|Ved[aā]))\s+"
+    r"(\d{1,3})[.:](\d{1,3})(?:[.:](\d{1,3}))?(?:\s*[-–]\s*(\d{1,3}))?\b")
+# A bare "2.47" / "18:66" counts as chapter and verse only where the sentence points at a verse:
+# "(2.47)", "in 2.47", "see 18.66", "verse 2.47".  Decimals ("2.5 hours", "3.5%") are left alone.
+_BARE_REF_RE = re.compile(
+    r"(?:(?<=\()|(?<=\b[Ii]n\s)|(?<=\b[Ss]ee\s)|(?<=\b[Aa]t\s)|(?<=\b[Ff]rom\s)|(?<=\bcf\.\s)|(?<=\b[Cc]f\s))"
+    r"(\d{1,2})[.:](\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?"
+    r"(?![\d.:]?\d)(?!\s*(?:%|percent|per\s?cent|hours?|hrs?|minutes?|mins?|seconds?|years?|months?|weeks?|days?|"
+    r"times|am|pm|a\.m|p\.m|kg|km|miles?|lakh|crore|million|billion|°))")
+
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def number_words(n: int) -> str:
+    """0..999 in English words ("47" -> "forty-seven"); larger numbers are returned as digits."""
+    if n < 0 or n > 999:
+        return str(n)
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")
+    rest = n % 100
+    return _ONES[n // 100] + " hundred" + (" and " + number_words(rest) if rest else "")
+
+
+def _nw(s: str | None) -> str:
+    return number_words(int(s)) if s else ""
+
+
+def _cv(a: str, b: str, c: str | None, end: str | None, units=("chapter", "verse"),
+        units3=("chapter", "section", "verse")) -> str:
+    if c:
+        s = f"{units3[0]} {_nw(a)}, {units3[1]} {_nw(b)}, {units3[2]} {_nw(c)}"
+    else:
+        s = f"{units[0]} {_nw(a)}, {units[1]} {_nw(b)}"
+    return s + (f" to {_nw(end)}" if end else "")
 
 
 def expand_references(text: str) -> str:
+    """Spell out verse references for the ear: "BG 2.47" -> "Bhagavad Gita, chapter two, verse forty-seven"."""
     def rep(m: re.Match) -> str:
         key = re.sub(r"\s+", " ", m.group(1).replace(".", "")).lower()
         name = _WORK_NAMES.get(key) or _WORK_NAMES.get(_ascii_fold(key)) or m.group(1)
         a, b, c, end = m.group(2), m.group(3), m.group(4), m.group(5)
-        if c:
-            unit = ("mandala", "hymn", "verse") if name == "Rig Veda" else ("book", "chapter", "verse")
-            s = f"{name}, {unit[0]} {int(a)}, {unit[1]} {int(b)}, {unit[2]} {int(c)}"
-        elif name == "Yoga Sutras":
-            s = f"{name}, chapter {int(a)}, sutra {int(b)}"
-        else:
-            s = f"{name}, chapter {int(a)}, verse {int(b)}"
-        if end:
-            s += f" to {int(end)}"
-        return s
+        if name == "Rig Veda":
+            return f"{name}, " + _cv(a, b, c, end, units3=("mandala", "hymn", "verse"))
+        if name == "Yoga Sutras" and not c:
+            return f"{name}, " + _cv(a, b, c, end, units=("chapter", "sutra"))
+        if name == "Bhagavata Purana":
+            return f"{name}, " + _cv(a, b, c, end, units3=("book", "chapter", "verse"))
+        return f"{name}, " + _cv(a, b, c, end, units3=("book", "chapter", "verse"))
     text = _REF_RE.sub(rep, text)
+    text = _NAMED_REF_RE.sub(lambda m: f"{m.group(1).strip()}, " + _cv(*m.group(2, 3, 4, 5)), text)
     # "verse 2.47" / "verses 2.47-48" with no work name
-    text = re.sub(r"\b([Vv]erses?|[Ss]hlokas?|[Ś]lokas?)\s+(\d{1,3})\.(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\b",
-                  lambda m: f"{m.group(1).lower()} {int(m.group(3))}"
-                  + (f" to {int(m.group(4))}" if m.group(4) else "") + f" of chapter {int(m.group(2))}", text)
+    text = re.sub(r"\b([Vv]erses?|[Ss]hlokas?|[Ś]lokas?)\s+(\d{1,3})[.:](\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\b",
+                  lambda m: f"{m.group(1).lower()} {_nw(m.group(3))}"
+                  + (f" to {_nw(m.group(4))}" if m.group(4) else "") + f" of chapter {_nw(m.group(2))}", text)
+    text = _BARE_REF_RE.sub(lambda m: _cv(m.group(1), m.group(2), None, m.group(3)), text)
     return text
+
+
+def soften_brackets(text: str) -> str:
+    """Parentheses and leftover square brackets become commas, so they are heard as a light aside rather than
+    read as symbols or run on without a breath."""
+    t = re.sub(r"\s*[(\[]\s*([^()\[\]\n]{1,240}?)\s*[)\]]", r", \1,", text)
+    t = re.sub(r"[()\[\]{}]", " ", t)
+    t = re.sub(r",\s*([,.;:!?])", r"\1", t)
+    t = re.sub(r"^\s*,\s*", "", t)
+    return re.sub(r"\s+,", ",", t)
 
 
 # ---- IAST / Sanskrit pronunciation lexicon --------------------------------------------------
