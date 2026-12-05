@@ -77,6 +77,7 @@ _UPAN = re.compile(r"(?i)u\W?pan[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
 _REF_HEAD = re.compile(r"^\W{0,2}[\dIilo]{1,2}\W?\s?[.,]\s?[\dIilo«a;]{1,2}[^A-Za-z]{0,12}\]|\[\s?-\s?[\dIilo]")
 _ONE_MARK = re.compile(r"^(?:[\^>•»■«]|1(?=\s))")
 _ANY_MARK = re.compile(r"^(?:[\^*'’‘\"“>•»«■]|\d{1,2}(?=\s)|[lI](?=\s))")
+_IE = re.compile(r"^\W{0,2}i\s?\.\s?e\.")
 _TERMINAL = re.compile(r"[.?!:;'’\"”)\]—-]\s*$")
 BIBLIOGRAPHY = re.compile(r"^A\s+BIBLIOGRAPHY$")
 
@@ -254,7 +255,11 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
         return cur
 
     for body, notes in page_list:
-        for bi, block in enumerate(body):
+        body = list(body)
+        bi = -1
+        while bi + 1 < len(body):
+            bi += 1
+            block = body[bi]
             # headings may open a block, with a topic line below them
             j = 0
             while j < len(block):
@@ -330,6 +335,16 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
                     pass
             elif cur is None:
                 new_unit(1, block[0][0], implicit=True)
+            # a numbered verse can start inside an OCR block (no blank line before it)
+            nexp = cur.n + 1
+            for k2 in range(1, len(block)):
+                m2 = _NUM.match(block[k2][1])
+                if m2 and (m2.group("p") or m2.group("k")) and not _IE.match(block[k2][1]) and \
+                        num_values(m2.group("k") or m2.group("a")) & {nexp, nexp + 1}:
+                    body.insert(bi + 1, block[k2:])
+                    block, lines = block[:k2], lines[:k2]
+                    stats["internal_number_splits"] += 1
+                    break
             if pending_topic and cur is not None and not started:
                 # a topic heading that was not followed by a number: keep it as Hume's heading
                 cur.topic.extend(pending_topic)

@@ -25,3 +25,5 @@
 - K4 (judge j3): `bhagavad-gita.cm.en.shankara-mahadeva-sastri` stores plain verse renderings as "commentary" in chapter 1, where Śaṅkara wrote nothing; the guide could attribute them to Śaṅkara. Open (retrieval/citation teams).
 - K5 (judge j3): Ganguli's translator notes (e.g. Mbh 13.12.n30: childlessness from past sins) carry harmful karma-blame; retrieval's at-risk filter must cover translator notes, not only verse text. Open.
 - R1 (judge j9): qrels dedupe key (qid, work_id, ref, kind) ignores `edition`; commentary rows that differ only by edition (e.g. Śaṅkara vs Rāmānuja on the same Brahmasūtra ref) collide. Resolved 2026-12-05: the merge keys on edition; `tools/relevance/locus.py` Qrels.match already filters on `edition`.
+- M1 (macos team): on a 24 GB Mac the 26B-A4B default at 16k context leaves only an estimated 0.4–0.8 GiB headroom under macOS's default GPU wired-memory limit. Estimate only (no Mac). Decide the 24 GB default (26B at 8–12k, or 12B) from the benchmark results and the user's first hardware-validation report. Open.
+- M2: installer/validation shell scripts pass `bash -n` only; shellcheck not run (no binary here). Open.
