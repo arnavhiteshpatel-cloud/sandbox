@@ -60,8 +60,10 @@ GRETIL_SA = "markandeya-purana.sa.gretil"
 ROMAN_FIX = str.maketrans({"Y": "V", "y": "V", "T": "I", "l": "I", "1": "I", "i": "I", "!": "I", "|": "I",
                            "v": "V", "x": "X", "c": "C", "J": "I", "t": "I", "U": "II", "u": "II", "W": "VI",
                            "w": "VI", "r": "I", "f": "I", "H": "II", "n": "II", "m": "III"})
-_CANTO = re.compile(r"^\W{0,2}(?:[CGcO][a-zA-Z\\]{2,4}|C\s?A\s?N\s?T\s?O|ca\w{1,3})\s*[.,:]?\s+([IVXLCYUTilvxcyJtrfHnmuWw1!|]{1,10})"
-                    r"\s*[.,*:;'\"•J]{0,3}\s*$")
+_CANTO = re.compile(r"^\W{0,2}(?:[CGcO][^\s]{2,5}|C\s?A\s?N\s?T\s?O)\s*[.,:]?\s+([IVXLCYUTilvxcyJtrfHnmuWw1!|]{1,10}?)"
+                    r"\s*[.,]?\s*[*:;'\"•J«»f+t†‡§7?]{0,3}\s*$")
+# a canto heading proper (not a running head set in small capitals): 'Canto LXXXI.', 'Casio XC.', 'Gakto LXXXYI.'
+_HEADING_WORD = re.compile(r"^\W{0,2}[CG][a-z«]{2,4}\s")
 _SPEAKER = re.compile(r"(?i)\bsp[o0][kh]e\b|\bsaid\b|\bspake\b")
 _NUMTOK = re.compile(r"^[0-9IlSOoBgqZzGbJjT|!\]\[s?]{1,3}[.,']?$")
 _MARK = re.compile(r"[*†‡§¶]|\|\|")
@@ -183,18 +185,25 @@ def split_page(index: int, raw: list[list], st: Counter) -> Page:
     while notes and (len(notes[-1].text) <= 6 and _alpha(notes[-1].text) <= 2):
         notes.pop()
         st["signatures_removed"] += 1
-    starts_num = [ln for ln in body if len(ln.text) >= 30 and not _is_numberish(ln.text.split()[0])]
-    pg.text_left = statistics.median([ln.left for ln in starts_num]) if starts_num else (
+    plain_lines = [ln for ln in body if len(ln.text) >= 30 and not _is_numberish(ln.text.split()[0])]
+    num_lines = [ln for ln in body if len(ln.text.split()) > 1 and _is_numberish(ln.text.split()[0])]
+    tl = statistics.median([ln.left for ln in plain_lines]) if plain_lines else (
         statistics.median([ln.left for ln in body]) if body else 0)
+    if len(num_lines) >= 3:      # margin numbers stand ~65 px left of the text column
+        tl = max(tl, statistics.median([ln.left for ln in num_lines]) + 50)
+    pg.text_left = tl
     out: list[Line] = []
     lone: list[Line] = []
-    for ln in body:
+    for k, ln in enumerate(body):
         toks = ln.text.split()
         if len(toks) == 1 and _is_numberish(toks[0]):
             lone.append(ln)
             continue
-        if len(toks) > 1 and _is_numberish(toks[0]) and ln.left < pg.text_left - 30:
-            ln.num, ln.text = toks[0], " ".join(toks[1:])
+        if len(toks) > 1 and _is_numberish(toks[0]):
+            nb = [body[j].left for j in (k - 1, k + 1) if 0 <= j < len(body) and len(body[j].text) >= 20
+                  and not _is_numberish(body[j].text.split()[0])]
+            if ln.left < pg.text_left - 30 or (nb and ln.left < max(nb) - 35):
+                ln.num, ln.text = toks[0], " ".join(toks[1:])
         out.append(ln)
     for ln in lone:     # a margin number the OCR set as a line of its own: give it to the line beside it
         near = min(out, key=lambda x: abs(x.top - ln.top), default=None)
@@ -251,6 +260,7 @@ class Seg:
     page: int
     num: str | None = None
     marks: int = 0
+    left_off: float = 0.0     # left edge relative to the text column (margin-set argument lines < 0)
 
 
 @dataclass
@@ -283,28 +293,53 @@ def _note_groups(notes: list[Line]) -> list[list[str]]:
     return out
 
 
-def stream(pages: list[Page], st: Counter) -> tuple[list[Canto], list[str]]:
-    """Cantos with their body segments, titles, arguments and notes. Also returns the opening invocation."""
+def _strict(num: str | None) -> int | None:
+    tok = (num or "").strip(".,'")
+    return int(tok) if tok.isdigit() else None
+
+
+def stream(pages: list[Page], st: Counter, issues_out: list[str] | None = None) -> tuple[list[Canto], list[str]]:
+    """Cantos with their body segments, titles, arguments and notes. Also returns the opening invocation.
+
+    A canto starts at its heading line ('Canto LXXXI.'). Where the OCR lost the heading, the canto is still
+    started when a centred title line is followed, after Pargiter's argument and a speaker line, by a margin
+    number 1 or 2 that restarts the verse count (recorded in the issues)."""
     cantos: list[Canto] = []
     invocation: list[str] = []
+    issues_out = issues_out if issues_out is not None else []
     cur: Canto | None = None
     state = "before"
+    pend: dict | None = None      # a centred title line inside a canto body: a canto whose heading was lost?
+    maxnum = 0
+
+    def add_line(t, pgi, num, left_off=0.0):
+        nonlocal maxnum
+        cur.segs.append(Seg("line", t, pgi, num, len(_MARK.findall(t)), left_off))
+        v = _strict(num)
+        if v is not None and v <= 400:
+            maxnum = max(maxnum, v)
+
     for pg in pages:
-        page_marks_before = None
         for ln in pg.body:
             t = ln.text
             m = _CANTO.match(t)
             val = roman(m.group(1)) if m else None
             nxt = (cur.n + 1) if cur else 1
-            if m and (val == nxt or (val is None and _centred(ln, pg) and t[:1] == "C" and t[1:2].islower()
-                                     and cur is not None)):
-                if cur is not None and val != nxt:
+            heading = bool(m and _HEADING_WORD.match(t) and _centred(ln, pg) and len(t) < 22
+                           and (val == nxt or sum(ch.isupper() for ch in m.group(1)) >= 0.5 * len(m.group(1))))
+            if heading and (cur is None or val != cur.n) and nxt <= LAST_CANTO:
+                n_new = nxt
+                if val is not None and cur is not None and cur.n + 2 <= val <= min(cur.n + 3, LAST_CANTO):
+                    n_new = val                                 # a heading was not recognised
+                    st["canto_heading_skipped"] += val - nxt
+                    issues_out.append(f"canto(s) {list(range(nxt, val))}: not found (the next heading reads {val})")
+                elif val != nxt:
                     st["canto_number_by_sequence"] += 1
-                cur = Canto(nxt, pg.index)
+                cur = Canto(n_new, pg.index)
                 cantos.append(cur)
-                state = "head"
+                state, pend, maxnum = "head", None, 0
                 continue
-            if m and val is not None and cur is not None and val == cur.n:
+            if m and val is not None and cur is not None and (val == cur.n or nxt > LAST_CANTO):
                 st["canto_running_heads_in_body"] += 1     # a running head the head band missed
                 continue
             if cur is None:
@@ -317,7 +352,7 @@ def stream(pages: list[Page], st: Counter) -> tuple[list[Canto], list[str]]:
                     state = "body"
                 elif ln.num is not None:
                     state = "body"
-                    cur.segs.append(Seg("line", t, pg.index, ln.num, len(_MARK.findall(t))))
+                    add_line(t, pg.index, ln.num)
                 elif _centred(ln, pg) or (not cur.summary and len(t) < 60 and not cur.titles) or \
                         re.match(r"(?i)^om\b", t):
                     cur.titles.append(t)
@@ -327,10 +362,42 @@ def stream(pages: list[Page], st: Counter) -> tuple[list[Canto], list[str]]:
             if _SPEAKER.search(t) and _centred(ln, pg) and len(t) < 70:
                 cur.segs.append(Seg("speaker", t, pg.index))
                 continue
-            if _centred(ln, pg) and len(t) < 45 and ln.num is None and re.match(r"(?i)^(?:om|the\s+devi|end)", t):
-                cur.titles.append(t)
+            if _centred(ln, pg) and ln.num is None and len(t) < 70:
+                if pend is None:
+                    pend = {"titles": [t], "at": len(cur.segs), "page": pg.index}
+                else:
+                    pend["titles"].append(t)
                 continue
-            cur.segs.append(Seg("line", t, pg.index, ln.num, len(_MARK.findall(t))))
+            v = _strict(ln.num)
+            after_speaker = bool(cur.segs) and cur.segs[-1].kind == "speaker" and len(cur.segs) >= 3 and all(
+                sg.kind == "line" and sg.num is None and sg.left_off < -30 for sg in cur.segs[-3:-1])
+            if ln.num is not None and v is not None and v <= 2 and maxnum > 5 and cur.n < LAST_CANTO and \
+                    (pend is not None or (after_speaker and maxnum > 10)):
+                at = pend["at"] if pend is not None else len(cur.segs) - 1
+                if pend is None:     # no title line: Pargiter's argument is the run of margin-set lines before
+                    while at > 0 and cur.segs[at - 1].kind == "line" and cur.segs[at - 1].num is None \
+                            and cur.segs[at - 1].left_off < -30:
+                        at -= 1
+                moved = cur.segs[at:]
+                last_sp = max((k for k, sg in enumerate(moved) if sg.kind == "speaker"), default=-1)
+                new = Canto(cur.n + 1, pend["page"] if pend else pg.index, titles=pend["titles"] if pend else [])
+                new.summary = [sg.text for sg in moved[:max(0, last_sp)] if sg.kind == "line"]
+                new.segs = moved[max(0, last_sp):]
+                del cur.segs[at:]
+                st["canto_started_by_verse_reset"] += 1
+                issues_out.append(f"canto {new.n}: heading not in the OCR; started where the verse count "
+                                  f"restarts (leaf {pg.index})")
+                cur = new
+                cantos.append(cur)
+                maxnum = 0
+                pend = None
+            elif pend is not None and ln.num is not None and v is not None and maxnum - 3 <= v <= maxnum + 4:
+                cur.titles.extend(pend["titles"])      # the count goes on: a centred line inside the canto
+                pend = None
+            elif pend is not None and len(cur.segs) - pend["at"] > 40:
+                cur.titles.extend(pend["titles"])
+                pend = None
+            add_line(t, pg.index, ln.num, ln.left - pg.text_left)
         if cur is not None:
             for g in _note_groups(pg.notes):
                 cur.notes.append((pg.index, g))
@@ -480,7 +547,7 @@ class Parsed:
 
 
 def parse(raw_pages: list[list[list]], known=None, start_marker: str = "REVERENCE TO THE ADORABLE",
-          end_marker: str = r"^\W{0,2}I\s?N\s?D\s?E\s?X\W{0,2}$") -> Parsed:
+          end_marker: str = r"^\W{0,2}(?:I\s?N\s?D\s?E\s?X|C\s?O\s?N\s?T\s?E\s?N\s?T\s?S)\W{0,2}$") -> Parsed:
     st: Counter = Counter()
     issues: list[str] = []
     known = known or (lambda w: True)
@@ -493,7 +560,7 @@ def parse(raw_pages: list[list[list]], known=None, start_marker: str = "REVERENC
     pages = pages[s_idx:e_idx]
     pages, dups = dedupe(pages, known)
     st["duplicate_pages_dropped"] = len(dups)
-    cantos, invocation = stream(pages, st)
+    cantos, invocation = stream(pages, st, issues)
     verses = {ct.n: verses_of(ct, st, issues) for ct in cantos}
     return Parsed(cantos, verses, invocation, st, issues, dups)
 
