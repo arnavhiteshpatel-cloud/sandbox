@@ -142,6 +142,9 @@ Recall uses the 20 rejected passages per unit, weighted by population.
 | Woods sūtras (`yoga-sutra.en.woods`) | 134 / 194 | qg3, seed 20261208, after an 80-passage calibration round | **59/60 = 0.983** | 0.86 | **qualifies**; held in study until the ref-based consumers honour the gate |
 | Woods, Vyāsa's Comment | 102 / 300 | qg3, seed 20261208 | 48/52 = 0.923 (all unread admitted passages) | – | study |
 | Woods, Vācaspati's Explanation | 23 / 303 | – | not validated (8 % pass) | – | study |
+| Pargiter, Devī Māhātmya (`devi-mahatmya.en.pargiter`, acq-d) | 69 / 378 | qg3, seed 20261209 | 49/60 = 0.817 | – | study |
+| Pargiter, Mārkaṇḍeya Purāṇa (`markandeya-purana.en.pargiter`, acq-d) | 604 / 3407 | qg3, seed 20261209 | 44/60 = 0.733 (real-word substitutions: 'bad'/had, 'hit'/his, 'hound'/bound) | – | study |
+| Bühler, four dharmasūtras (`*-dharmasutra.en.buhler`, acq-d) | 2854 / 4584 | qg3, seed 20261209 | 55/60 = 0.917 | – | study; **stays study for content** (as Manu) |
 
 **What the residual errors are.** The damage left in passages that pass is undetectable from the text alone:
 * real-word substitutions;

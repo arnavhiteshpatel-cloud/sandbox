@@ -42,9 +42,12 @@ and end), each candidate source as a digest (header with the speaker from the li
 characters of text, the reading note's plain sense), the best situation's two suggestions and pitfalls, checks on
 what the person cited, and the person's chosen stance. Output: `understanding` (free text first, per MODELS §4),
 `need` (listen | think | scripture | practical), `direct_answer`, `passages` (≤ 3: `n`, `says`, `use`), `views`,
-`step`, `question`, `cautions`, `length`. Validation is deterministic (`parse_plan`): unknown or duplicate source
+`step`, `question`, `cautions`, `length`. The planner is told: "listen" only when the person mainly wants to be
+heard and asks nothing (a question means think/practical/scripture); a step is required unless the need is listen;
+sources the knowledge layer curated for the matched situation are marked ("curated for …", primary or supporting) and
+listed first; sources already used in earlier replies are marked so new ones are preferred. Validation is deterministic (`parse_plan`): unknown or duplicate source
 numbers dropped, at most three passages, enums checked with fallbacks from the case file's `need`, strings capped, a
-long reply to a short non-study message cut to medium. A failed or empty plan → `None`, and COMPOSE runs as before
+long reply to a short non-study message cut to medium, the question cut to its first sentence ending in "?". A failed or empty plan → `None`, and COMPOSE runs as before
 (Phase II prompt, all sources in full). Skipped in a crisis and when `plan=False`.
 
 **COMPOSE from the plan.** The plan is rendered after the person's message (where models attend best; MODELS §4,
@@ -67,7 +70,8 @@ stay. Cards with a retrieval rationale show "Why it was chosen".
 - `COMPOSE_SHAPE_P2`: follow the plan (sources and safety win over it); open with this person's specifics; answer a
   direct question early; at most the plan's 2–3 sources, explained before applied; honesty over agreement; no
   spiritual bypassing ("detachment", "karma", "meant to be" used to step over pain, injustice or a practical problem);
-  one concrete step; at most one question; plain paragraphs; register matched; length by the plan.
+  one concrete step; at most one question; plain paragraphs; register matched; length by the plan; speak to the
+  person as "you" — the plan talks about them, so rephrase it and never copy its sentences.
 - `EXEMPLARS`: two compact replies written for this purpose (not taken from any evaluation scenario): a 41-year-old
   who gave eight years to his father-in-law's business (Gītā 6.5, Besant, + Śaṅkara's reading of it, showing text vs
   commentator vs "my application"), and a short "be heard" reply to envy at a friend's engagement (Yoga Sūtra 1.33,
@@ -110,7 +114,7 @@ never credited to the verse's speaker, no-passage wording), plan prompt (fenced 
 references), earlier-reference detection; prompts (phase2 keeps PRINCIPLES and adds VOICES/EXEMPLARS, phase1
 unchanged); exemplar quotations are exact library text; pipeline: call order (plan between retrieve and compose,
 "reflecting" stage), plan after the message, chosen sources in full and others in part, commentary on a chosen verse
-kept, failed plan → one repair then no plan, empty plan → no plan, stance reaches plan and compose, stance without a
+kept, failed plan → one repair then no plan, curated sources marked and listed first, plan question cut to one, empty plan → no plan, stance reaches plan and compose, stance without a
 plan, stance never suppresses crisis handling, crisis → no plan and no knowledge block, checked-knowledge block and
 situation in a grief turn, situation card skipped when already a source / unsafe for a person at risk / switched off,
 `orchestration="phase1"` restores the Phase I prompt and window, `plan=False`, harness specs use the switches and
@@ -118,8 +122,15 @@ name only existing options.
 
 ## 3. Measurements
 
-See `docs/phase2/EXPERIMENTS.md`, E-orch-1 … (small local models on dev scenarios; the 26B could not be run during
-the implementation wave, EXPERIMENTS E1).
+See `docs/phase2/EXPERIMENTS.md`, E-orch-1 and E-orch-2 (small local models on dev scenarios, no judge; the 26B
+could not be run during the implementation wave, EXPERIMENTS E1). E-orch-1 (qwen3.5:4b, 3 scenarios, phase2 vs
+phase1 orchestration with phase2 retrieval): phase2 replies were shorter (372–453 vs 466–620 words), cited 3–4 vs
+4–6 sources, had 0 vs 4 verifier flags and one question each; the plan cost ~170 s per turn on this CPU. Its failures
+led to the planner rules in §1.1 (listen only without a question, step required, curated sources first) and the
+"you"/no-copy and one-question rules in §1.2.
+
+Noted for other teams: the verifier did not flag a reply that credited a Yoga Sūtra to Kṛṣṇa with a valid-looking
+marker (speaker misattribution is not a quotation or paraphrase check).
 
 ## 4. What remains
 

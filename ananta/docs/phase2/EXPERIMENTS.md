@@ -31,3 +31,30 @@ only `status: checked` entries are used at runtime, and the draft→checked step
   did not finish within 25 min (with repacking: 182 s). Conclusion: this 15 GB, 4-core container cannot benchmark a
   12 GB model while the implementation teams are active. Decision: model benchmarks run in a quiet window after the
   implementation wave, with repacking on (default) and no other heavy jobs. None of this predicts Mac performance.
+
+## E-orch-1 — PLAN stage + knowledge layer vs Phase I compose, qwen3.5:4b (orchestration team)
+- Hypothesis: a cheap PLAN call (need, 1–3 passages with what each says, one step, one question, length) plus the
+  checked knowledge layer (situations, locus notes) makes a small model cite fewer, better-fitting sources and misattribute less.
+- Setup (2026-12-05): harness `run.py`, model `qwen3.5:4b-q4_K_M`, dev scenarios D005, D015, D021 (last turn scored),
+  retrieval phase2 for both arms; arm A `orchestration=phase2` (KB + PLAN + new compose prompt), arm B
+  `orchestration=phase1` (Phase I compose prompt). Every turn under the CPU lock. Outputs `/home/user/ananta-data/orch-runs/e1/`.
+  No judge scores (no judge model available here); measured: reply words, sources cited, verifier flags, question marks.
+- Result:
+
+  | scenario | phase2 words / sources / flags / "?" | phase1 words / sources / flags / "?" |
+  |---|---|---|
+  | D005 | 372 / 4 / 0 / 1 | 466 / 5 / 2 / 2 |
+  | D015 | 372 / 3 / 0 / 1 | 620 / 6 / 0 / 1 |
+  | D021 | 453 / 3 / 0 / 1 | 509 / 4 / 2 / 3 |
+
+  Phase2 replies were shorter, cited fewer sources, had no verifier flags and one question each; D005 gained a concrete
+  step (work out the money runway, then talk it through with the spouse). Wall time rose (plan call 170 s on this CPU;
+  turns 480–660 s vs 310–460 s). Failures seen in phase2: the plan chose "listen" for two turns that asked questions, so
+  the step vanished and a key fact the person needed (D015) was missed; the reply copied third-person plan wording
+  ("Raghav's anger…"), opened with "I hear you", copied a long plan question, and once named the wrong speaker for a
+  sūtra (an error the verifier does not catch — noted for the citations team). Phase1 replies carried more
+  misattributions and "wording not found" flags.
+- Decision: kept. General fixes made from the failures (not tuned to these scenarios): "listen" only when the person
+  asks nothing; a step is required unless the need is listen; passages curated for the matched situation are marked
+  and listed first in the plan digest; compose told to address the person as "you" and never copy plan sentences;
+  the plan question is cut to one sentence.
