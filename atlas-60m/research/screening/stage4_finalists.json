@@ -1,0 +1,115 @@
+{
+ "finalists": {
+  "F01": {
+   "ids": [
+    "T23-001"
+   ],
+   "name": "Niche bookkeeping + payroll-admin + tax firm for owner-operated trades businesses",
+   "why": "Blind combined #1; top-5 on both CAP and ENT; recurring; rolls up (accounting-practice M&A)."
+  },
+  "F02": {
+   "ids": [
+    "T21-004"
+   ],
+   "name": "Fire-extinguisher / life-safety inspection route (Illinois)",
+   "why": "Blind combined #2, ENT #2, rank range 1-4 under every ENT weighting; mandated recurring demand; route roll-up comps."
+  },
+  "F03": {
+   "ids": [
+    "T22-003",
+    "T04-012",
+    "T04-001",
+    "T04-002",
+    "T04-003"
+   ],
+   "name": "Licensed P&C producer -> own agency -> acquire retiring books (insurance-agency roll-up)",
+   "why": "Blind combined #3 (T22-003) and ENT #1 (T04-012); five near-duplicates from two teams merged; licence available at 18."
+  },
+  "F04": {
+   "ids": [
+    "T14-001",
+    "T13-004",
+    "T14-002"
+   ],
+   "name": "Pay-per-held-meeting B2B appointment setting (niche: lab-equipment vendors / P&C agencies / MSPs)",
+   "why": "Blind CAP #1 (rank 1-2 in every CAP weighting); three near-duplicates merged; fastest cash."
+  },
+  "F05": {
+   "ids": [
+    "T13-001"
+   ],
+   "name": "Flat-fee Google Local Services Ads + Google Ads management for home-service contractors",
+   "why": "Blind CAP #2 (rank 1-4 in every CAP weighting); recurring retainers."
+  },
+  "F06": {
+   "ids": [
+    "T11-001",
+    "T05-001",
+    "T27-003"
+   ],
+   "name": "Used / refurbished laboratory equipment recommerce (consignment -> buy-test-resell)",
+   "why": "Three teams proposed it independently; blind combined #7-9; uses founder's chemistry/lab knowledge; the inventory model makes capital use predictable."
+  },
+  "F07": {
+   "ids": [
+    "T21-002",
+    "T21-001"
+   ],
+   "name": "Lab calibration & certification services (pipette/balance calibration -> biosafety-cabinet/fume-hood certification)",
+   "why": "Blind combined #6 and #19; mandated recurring; founder-fit (lab science); ISO 17025 moat."
+  },
+  "F08": {
+   "ids": [
+    "T08-002",
+    "T08-001"
+   ],
+   "name": "Credentialing -> specialty billing/RCM for small outpatient practices",
+   "why": "Blind ENT #6 (T08-002) and CAP #7 (T08-001); credentialing is the entry offer, billing the recurring core; healthcare-adjacent founder."
+  },
+  "F09": {
+   "ids": [
+    "T06-001",
+    "T06-003"
+   ],
+   "name": "Small-commercial janitorial (sell contracts, subcontract delivery) in Champaign-Urbana",
+   "why": "Blind combined #10 and #17; local, testable in weeks; the classic sales-led service aggregator."
+  },
+  "F10": {
+   "ids": [
+    "T22-006",
+    "T22-001"
+   ],
+   "name": "Employee-to-owner: work at a retiring owner's route business (e.g. pest control), then SBA/seller-financed buyout -> platform",
+   "why": "Blind combined #11 and ENT #4; the brief requires an employment/apprenticeship pathway and an acquisition path; SBA SOP 50 10 8.1 favours insider buyouts."
+  }
+ },
+ "benchmarks": {
+  "C01": {
+   "ids": [
+    "T02-001",
+    "T01-001",
+    "T01-005"
+   ],
+   "name": "Equipment-finance / commercial-loan / factoring brokerage (prior Atlas recommendation)",
+   "why": "Brief asks directly whether equipment finance beats other middleman models. Blind rank 41 (T02-001), 61, 36."
+  },
+  "C02": {
+   "ids": [
+    "T10-001",
+    "T09-003",
+    "T09-006"
+   ],
+   "name": "UGC / AI-video (Higgsfield-class) creative-testing studio",
+   "why": "Brief asks directly whether UGC/AI advertising is attractive. Blind rank 40, 37, 42."
+  },
+  "C03": {
+   "ids": [
+    "T12-001",
+    "T11-002",
+    "T11-003"
+   ],
+   "name": "Real e-commerce: own-made consumable brand vs authorised marketplace reseller vs B2B consumables delivery",
+   "why": "Brief asks directly about e-commerce. Blind rank 34, 60, 32."
+  }
+ }
+}

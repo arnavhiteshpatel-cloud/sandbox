@@ -34,3 +34,12 @@ access to each other's outputs, not different human analysts.
 - Stage 2: 76 ADVANCE business records selected (tools/stage2_select.py); rest logged with reasons in
   research/screening/stage2_not_selected.csv. Blind packet (team ids removed, shuffled) sent to 2 independent scorers
   (A: operator/lender view; B: PE/growth investor view). tools/stage3_combine.py merges them.
+
+## Status 2026-12-05 (stage 3/4)
+- Blind re-scoring complete (76/76 by both scorers). Author self-scores exceeded blind scores by +0.80 (CAP) and +0.90 (ENT)
+  on average; largest inflation T11 (+1.52), T24 (+1.44), T22 (+1.23). A-vs-B correlation 0.91 (high agreement — note
+  both scorers are the same underlying model, so agreement overstates independence). No blind disqualifications.
+- Stage 3: 27 records (top 25 blind combined + blind top-10 CAP/ENT). research/screening/stage3_selected.csv.
+- Stage 4: 10 finalists (F01–F10, clusters of near-duplicates merged) + 3 benchmarks (C01 equipment/commercial finance
+  brokerage, C02 UGC/AI video, C03 e-commerce) because the brief asks about them directly. stage4_finalists.json.
+  13 deep-dive agents launched; outputs research/deep_dives/<ID>/ (deep_dive.json structured, since .md is blocked).
