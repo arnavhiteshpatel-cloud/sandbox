@@ -20,7 +20,7 @@ for line in open(src, encoding="utf-8"):
             handbacks.append(t)
         elif b.get("type") == "text" and b.get("text", "").strip():
             texts.append(b["text"])
-handbacks = [h for h in handbacks if len(h) > 400] or handbacks
+handbacks = ([h for h in handbacks if len(h) > 400] or handbacks)[-1:]
 parts = handbacks or texts[-1:]
 with open(dest, "w", encoding="utf-8") as fh:
     fh.write(f"# {title}\n\n> Compiled by the coordinator from the team agent's final hand-back(s). Team agents could not write\n"

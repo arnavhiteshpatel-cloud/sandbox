@@ -6,14 +6,24 @@
 
 ## T02 Equipment financing: independent audit
 
-**Status:** REPORT.md could not be written (the tool refused the file), so this reply is the condensed report. Written in `/home/user/sandbox/atlas-60m/research/teams/T02_equipment_financing/`:
-- `opportunities.jsonl`: 18 records. 2 ADVANCE, 6 PARK, 10 REJECT; MCA/working capital (T02-015) is DISQUALIFIED.
-- `sources.jsonl`: 44 sources, T02-S001 to S044.
+**Status:**
+- REPORT.md could not be written (the tool refused the file), so this reply is the condensed report.
+- Written in `/home/user/sandbox/atlas-60m/research/teams/T02_equipment_financing/`:
+  - `opportunities.jsonl`: 18 records. 2 ADVANCE, 6 PARK, 10 REJECT; MCA/working capital (T02-015) is DISQUALIFIED.
+  - `sources.jsonl`: 44 sources, T02-S001 to S044.
+- No personal-account connectors (Upwork or other) were used. Only public pages, SEC EDGAR, the BLS API and read-only git.
 
-**Method limit:** web search was used up on our first query (the budget is shared), so everything comes from WebFetch or curl of known primary pages. We read statutes, ELFA releases, SEC 10-Ks, 17 funder broker pages and the BLS API. California leginfo, the Illinois legislature site, the Utah code, Monitor, BizBuySell and the salary sites were blocked.
+**Method limit:**
+- Web search was used up on our first query (the budget is shared), so everything comes from fetching known primary pages directly.
+- We read statutes, ELFA releases, SEC 10-Ks, 17 funder broker pages and the BLS API.
+- California leginfo, the Illinois legislature site, the Utah code, Monitor, BizBuySell and the salary sites were blocked.
 
 ### Landscape (how the money is made)
-- **Volume is near a record.** ELFA's October 2026 index: new business $12.5B, up 17.6% year to date. The 2026 forecast is $141.3B, the highest since 2006. Approval is 77.5% overall and 80.5% for small-ticket; delinquency is 1.8%. ELFA warns more Fed hikes could pressure credit (S001).
+- **Volume is near a record.**
+  - ELFA's October 2026 index: new business $12.5B, up 17.6% year to date.
+  - The 2026 forecast is $141.3B, the highest since 2006.
+  - Approval is 77.5% overall and 80.5% for small-ticket; delinquency is 1.8%.
+  - ELFA warns more Fed hikes could pressure credit (S001).
 - **The industry is $1.51T.** 87% of buyers use financing. Medical equipment is the most financed (82%), computers among the least (47%) (S002).
 - **Lenders earn a thin spread.** In 2024 the industry's return on assets was 1.1% and return on equity 7.9%. Approval fell to 61.8% and banks hold 55% of volume (S003). Captives own new-unit sales (Deere, S039).
 - **Brokers are paid points by funders.** Funders publish only maximums: "up to 15%" (TimePayment, Ameris, Maxim) or "up to 11 points" (North Mill). None publishes typical payouts (S014, S015, S018, S024).
