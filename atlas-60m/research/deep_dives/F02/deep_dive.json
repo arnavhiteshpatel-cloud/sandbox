@@ -705,5 +705,287 @@
    "source_id": "F02-S036",
    "grade": "A"
   }
- ]
+ ],
+ "validation_1000": {
+  "spend_items": [
+   {
+    "item": "ICC/NAFED Certified Portable Fire Extinguisher Technician (FE) exam (online proctored, open-book)",
+    "usd": 250,
+    "why": "Mandatory credential. Passing it proves he can master NFPA 10, and it is reusable if he works for an incumbent instead. Fee is estimated (E); confirm on the ICC catalog before buying"
+   },
+   {
+    "item": "NFPA 10 study: free read-only NFPA access plus the 49 CFR sections NAFED lists; no paid course unless a practice test is failed",
+    "usd": 0,
+    "why": "Spend nothing unless needed; the NAFED prep course ($350) is a fallback"
+   },
+   {
+    "item": "Printing: 200 one-page 'site compliance check' sheets with a conditional service agreement on the back, plus 100 leave-behinds",
+    "usd": 70,
+    "why": "Instrument for collecting signed, priced commitments"
+   },
+   {
+    "item": "Mileage/fuel for ~150 door visits and 3 trips to candidate RIN/partner firms",
+    "usd": 120,
+    "why": "Field time is the real cost"
+   },
+   {
+    "item": "Clipboard, tag-colour reference card, notebook",
+    "usd": 20,
+    "why": "Record tag colour, punched month, vendor and unit counts"
+   },
+   {
+    "item": "Unspent reserve held for OSFM licence fees if 'continue' triggers",
+    "usd": 540,
+    "why": "Do not spend because budget exists; the $900 + $300 licences come only after demand is proven"
+   }
+  ],
+  "day1": [
+   "Read 41 IAC 251 and 29 CFR 1910.157 end to end, and book the FE exam about 4-5 weeks out.",
+   "Build a 150-site walk list from prospects.csv plus the downtown Champaign, Campustown, downtown Urbana and N Prospect clusters (restaurants, bars, shops, apartment lobbies, churches).",
+   "Draft the discovery sheet. It records: tag colour/year, punched month, vendor name on the tag, number and type of units, whether a hood system is present, the decision-maker, last invoice amount if shown, and satisfaction 1-5.",
+   "Draft a conditional service agreement: 'Effective only once [Name] holds OSFM Class A/Class 1 licences; no service before then; price $X per unit, no trip charge for 3+ units; cancel anytime before first visit.' It must not claim to be a licensed distributor (41 IAC 251.220(a)).",
+   "Set up a CRM sheet with columns for each field and a pipeline stage."
+  ],
+  "week1": [
+   "Walk 40-50 doors over 2 afternoons plus Saturday. Record only what is visible in public areas.",
+   "Hold at least 12 decision-maker conversations and ask to see the last extinguisher invoice.",
+   "Get 3-5 signed conditional agreements.",
+   "Request 2-3 written GL/workers' comp quotes for a new fire-equipment contractor (future action, outside this read-only research).",
+   "Identify 3 RIN-holding firms from the OSFM list (e.g., 51 Fire & Safety, C C Fire, Capital City) to ask later about a hydro/RIN statement or subcontract."
+  ],
+  "month1": [
+   "Visit 150 doors and hold 50+ decision-maker conversations.",
+   "Collect at least 30 price points or invoices, to compute median $/unit and $/site and trip-charge prevalence.",
+   "Get 20+ signed conditional agreements.",
+   "Pass the FE exam.",
+   "Obtain insurance quotes.",
+   "Ask 3 licensed distributors whether they would (a) sign a RIN-holder statement or (b) pay a commission for referred accounts. This tests real paid demand before licensure; the legality of agent arrangements must be confirmed with OSFM (U).",
+   "Make the decision gate."
+  ],
+  "day90": [
+   "If continue: form the LLC or assumed name, bind insurance, and file the OSFM distributor and employee applications together.",
+   "On licensure, convert signed agreements into first paid visits; target at least 15 paid sites and $2,500+ collected.",
+   "Track hours per site, revenue per site and pull-through.",
+   "If pivot: either sign on as a licensed employee or trainee with an incumbent for the summer, or sell portfolio accounts as a commissioned agent for a licensed firm.",
+   "If kill: stop. The FE certificate and price data remain useful."
+  ],
+  "continue_if": "Day 30-45: >=25 signed conditional agreements from <=150 doors, covering >=150 extinguishers, at >=$10/unit or >=$120/site/yr. Median incumbent invoice >=$10/unit (or >=$110/site/yr including trip). FE exam passed. Insurance quote <=$6,000/yr. At least one RIN holder willing to sign. Then, within 90 days of licensure: >=15 paid sites and >=$2,500 collected.",
+  "pivot_if": "10-24 agreements per 150 doors, OR median incumbent price $8-10/unit, OR insurance $6-8k/yr. Pivot to property-manager portfolios only, or to a commissioned-agent or employee role with a licensed firm while gathering acquisition targets.",
+  "kill_if": "<10 signed agreements per 100 doors; OR median incumbent invoice <$8/unit with no trip charge; OR insurance >$8,000/yr or unobtainable for a new 19-year-old contractor; OR no RIN holder or subcontractor available within 90 miles; OR FE exam failed twice.",
+  "why_this_tests_real_demand": "Before licensure he cannot legally perform or advertise service, so the test collects three things: (1) signed, priced, conditional service agreements tied to each site's tag-due month; (2) real incumbent invoices showing what customers pay today; (3) where OSFM permits it, actual paid orders routed through a licensed partner. A website, logo or LLC is never counted as evidence. Signed agreements must convert to paid first visits within 90 days of licensure, or the result is treated as failure."
+ },
+ "backing": {
+  "smallest_credible_demonstration": "12 months of licensed operation with: >=250 paying sites; >=85% renewal of first-anniversary sites; average >=$180/site/yr with pull-through; contribution margin >=60%; <=1.0 founder-hour per site-visit; clean OSFM record and insurance; cash-positive after his own costs. Plus a documented acquisition target from the OSFM licensee list, with seller financials and a non-binding LOI including seller financing.",
+  "accelerate_vs_subsidise": "$10k accelerates only the licensing step after validation. $50k mostly subsidises: a van and tech hired before ~1,000 sites lose money (model base: one tech at $6.3k/month serving 1,000 sites at $180/yr). From $100k, capital accelerates when it buys an existing tag book with retained licensed techs and verified renewals; acquisition is the proven industry playbook (Pye-Barker, APi). Capital should not fund organic canvassing hires: a $4.5k/month seller adding ~7 sites/month worth ~$180/yr each does not pay back."
+ },
+ "recession_behaviour": "Defensive. Inspections are legally required (OSHA; 41 IAC 251), and APi describes inspection, service and monitoring revenue as 'less cyclical and reasonably recurring' (A). Downside comes from restaurant and retail closures (higher churn), deferral of replacement purchases and harder price shopping. Public and nonprofit customers pay slowly in budget crises. Expect a 5-15% revenue dip versus 20-40% for discretionary services (E).",
+ "failure_modes": [
+  "Thin route density: too few units per stop and too much driving per $",
+  "Underpricing to win accounts that incumbents then re-win with a discount",
+  "Founder time collapses in exam weeks, organic chemistry and MCAT prep; service dates slip and accounts churn",
+  "Insurance unavailable or >$8k/yr for a new 19-year-old contractor",
+  "Licence auto-suspension if insurance or the employee licence lapses (41 IAC 251.220(g)); fines up to $1,000 per safety violation",
+  "Liability event: a serviced extinguisher fails in a fire",
+  "Kitchen-system manufacturers refuse to authorise a micro distributor, capping revenue per site",
+  "First tech hire before density, causing a cash-flow cliff",
+  "Consolidator (Pye-Barker/APi) buys a local incumbent and prices aggressively",
+  "Acquisition stage: seller's licensed techs leave, customers churn after the owner exits, or the founder overpays"
+ ],
+ "exit": {
+  "path": "Sell the tag book or company to a strategic buyer: Pye-Barker (22 acquisitions in H1 2026, bought a 2016-founded extinguisher firm), APi, Cintas, or a regional firm (Getz, DI Fire, Illini). Alternatively, use it as the base of a central-Illinois roll-up and exit later at a higher platform multiple.",
+  "comps": [
+   {
+    "deal_or_benchmark": "APi acquisition of Chubb fire & security (2021): EV $3.1B, TTM revenue ~$2.2B, adj. EBITDA ~$213M",
+    "multiple": "14.6x adj. EBITDA pre-synergy; ~13.3x incl. synergies (APi); 1.4x revenue",
+    "source_id": "F02-S031",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "APi 2025 bolt-ons: 14 acquisitions, $233M total consideration (~$16.6M average)",
+    "multiple": "Not disclosed",
+    "source_id": "F02-S030",
+    "grade": "A"
+   },
+   {
+    "deal_or_benchmark": "Pye-Barker: >100 acquisitions in 2 years incl. tiny extinguisher firms",
+    "multiple": "Not disclosed",
+    "source_id": "F02-S028",
+    "grade": "C"
+   },
+   {
+    "deal_or_benchmark": "Micro route (<$500k revenue) sale to strategic",
+    "multiple": "2-4x SDE / 0.5-1.0x revenue (E, unverified; business-for-sale sites blocked)",
+    "source_id": "F02-S041",
+    "grade": "E"
+   }
+  ]
+ },
+ "realistic_ceiling": "Organic, founder-run in Champaign-Urbana: ~$100-250k revenue and $30-80k SDE by years 4-6, mostly the founder's wage. Acquisition-led central-Illinois firm (5-15 techs, kitchen systems, emergency lighting): $1-3M revenue and $0.2-0.6M EBITDA. A $3M+ EBITDA regional platform only via buy-and-build with sprinkler/alarm licensed managers, competing with PE-backed consolidators for sellers.",
+ "pathway_c": "Phase 1 (years 0-2): a licensed micro route proves he can sell, deliver and retain at measured unit economics. Phase 2 (years 2-5): with backing, buy 1-3 retiring-owner routes. Candidates come from the OSFM list: 63 IL firms have <=2 licensed employees and 43 are downstate. Add kitchen systems and emergency lighting, and hire licensed managers for sprinkler (21+) and alarm. Phase 3: either sell to Pye-Barker/APi at a platform multiple or keep it as a cash-yielding services holding company. Its main value for a larger enterprise is a repeatable acquisition-and-integration playbook in regulated, recurring services, not organic cash.",
+ "wrong_if": [
+  "Collected local invoices show $20+/unit plus trip charges ($300+/site/yr). Then organic economics roughly double.",
+  "Property managers sign portfolio accounts (100+ units each) quickly. Then sites per sales hour jump 5-10x.",
+  "An incumbent owner near retirement sells a route on mostly seller-financed terms to a 20-year-old with a 12-month track record. Then the acquisition path starts by year 2.",
+  "Kitchen-system manufacturers authorise him easily. Then revenue per restaurant rises to $500+/yr.",
+  "The founder leaves premed and works full-time. Then founder FTE rises from 0.3-0.5 to 1.0 and the optimistic case (~$64k SDE in year 3) becomes the base.",
+  "Insurance for a new fire-equipment contractor is much cheaper than assumed (<$2k/yr)."
+ ],
+ "launch_kit": {
+  "cold_call_script": "(In person, pre-licence version) 'Hi, I'm [Name], a UIUC student starting a local fire-extinguisher service. I'm getting my State Fire Marshal licence now and I'm not offering service yet, just learning what local businesses pay and need. Can I ask four quick questions? 1) Who services your extinguishers now? 2) When are they due? [check tag month and colour] 3) Roughly what did last year's visit cost, and is there a trip charge? 4) What would make you switch? If it helps, here is a no-obligation agreement: once I'm licensed, I'd do your annual service at $X per unit with no trip charge, and you can cancel anytime before the visit.' (Post-licence version) '...I'm the licensed technician; I can inspect and tag your units before they're due in [month] at $X each, no trip charge, with a photo report.'",
+  "cold_emails": [
+   "Subject: Your extinguisher tags are due in [month]. Hi [Name], I run [Business], a locally licensed fire-extinguisher service in Champaign-Urbana (OSFM licence #[ ]). For buildings like [Property], I do the annual NFPA 10 inspection and Illinois tag at $[X]/unit with no trip charge, plus a photo report for each building. Could I quote your [N] buildings before the [month] due date? [Signature, physical address, opt-out line]",
+   "Follow-up 1 (4 business days later): Hi [Name], a quick follow-up. If you can share last year's invoice, I'll show a line-by-line comparison, and if I can't beat it I'll tell you. [opt-out line]",
+   "Follow-up 2 (10 days later): Hi [Name], last note from me. I'm scheduling the [area] route for [month]; units added by [date] get the in-route rate. Reply 'no' and I won't email again. [opt-out line]"
+  ],
+  "linkedin_message": "Hi [Name], I'm a UIUC student and OSFM-licensed fire-extinguisher technician building a service route in C-U. I'd value 10 minutes to learn how [Company] handles extinguisher and emergency-light compliance across its buildings. Happy to send a no-obligation comparison against your current invoice.",
+  "voicemail": "Hi, this is [Name] with [Business], the local licensed fire-extinguisher service. I'm routing [street/area] in [month] and can inspect and tag your units with no trip charge. Call or text [business number]. Again, [Name], [number].",
+  "discovery_questions": [
+   "Who services your extinguishers today, and how long have you used them?",
+   "When are your tags due? (check colour and punched month)",
+   "How many units of each type, and do you have a hood suppression system?",
+   "What did you pay last time, and was there a trip charge?",
+   "Have you ever been cited by a fire inspector or insurer?",
+   "Who else needs to approve a vendor change?",
+   "What would make you switch: price, reliability, reporting, response time?",
+   "Do you own or manage other locations?"
+  ],
+  "objections": [
+   {
+    "objection": "We've used the same company for years.",
+    "response": "Totally fair. I only ask to see the invoice. If I can't save you money or improve something, I'll leave you alone, and you can try me for one year and cancel anytime."
+   },
+   {
+    "objection": "You're a student. Are you even licensed?",
+    "response": "Yes. Here is my State Fire Marshal ID card and distributor licence number, and every tag carries my licence numbers. I also carry $1M liability insurance; here's the certificate."
+   },
+   {
+    "objection": "It's only $50, why bother switching?",
+    "response": "No reason to switch for nothing. I'd do it at no trip charge, send a photo report and remind you a month ahead. If that isn't worth it, keep your vendor."
+   },
+   {
+    "objection": "Cintas does it with our uniforms.",
+    "response": "Makes sense to bundle. I can price just the extinguishers against your Cintas line item, and you keep everything else the same."
+   },
+   {
+    "objection": "Send me something in writing.",
+    "response": "Here's a one-page quote with per-unit pricing, what's included and cancellation terms. I'll check back the week before your due date."
+   }
+  ],
+  "proposal_outline": "1) Site list and unit inventory (type, size, location, due month). 2) Scope per NFPA 10: annual inspection, tagging and labels, 6-year/hydro schedule. 3) Prices per unit, add-ons and replacement unit prices. 4) Schedule (anniversary month) and reporting (photo report, deficiency list). 5) Licences and insurance (OSFM numbers, COI). 6) Terms: 12-month auto-renew, 30-day cancellation, payment net-15 or card on site, liability language modelled on industry T&Cs. 7) Signature.",
+  "suppliers_or_partners": [
+   {
+    "name": "ICC/NAFED (FE certification)",
+    "role": "Exam and credential",
+    "source_id": "F02-S015"
+   },
+   {
+    "name": "Illinois Office of the State Fire Marshal",
+    "role": "Licensing, tag rules, licensee list",
+    "source_id": "F02-S010"
+   },
+   {
+    "name": "51 Fire & Safety Corp. (Paxton)",
+    "role": "Candidate RIN-holder/hydro subcontractor or route-acquisition target (not contacted)",
+    "source_id": "F02-S013"
+   },
+   {
+    "name": "C C Fire Equipment Co. (Decatur)",
+    "role": "Candidate subcontractor or acquisition target (not contacted)",
+    "source_id": "F02-S013"
+   },
+   {
+    "name": "Capital City Fire Extinguisher Svc Co. (Springfield)",
+    "role": "Candidate acquisition target (not contacted)",
+    "source_id": "F02-S013"
+   },
+   {
+    "name": "Twin Lakes Fire Service (Urbana)",
+    "role": "Sprinkler/inspection referral partner",
+    "source_id": "F02-S025"
+   },
+   {
+    "name": "WebstaurantStore (retail price benchmark for units)",
+    "role": "Price ceiling reference; wholesale distributors not verified (U)",
+    "source_id": "F02-S034"
+   },
+   {
+    "name": "Champaign County Chamber of Commerce",
+    "role": "Local credibility/networking",
+    "source_id": "F02-S040"
+   }
+  ],
+  "software_stack": [
+   {
+    "tool": "Google Sheets CRM + route sheet",
+    "price": "$0",
+    "purpose": "Pipeline, due-month calendar"
+   },
+   {
+    "tool": "Field-service/inspection app (e.g., a fire-inspection SaaS or general FSM tool)",
+    "price": "$0-150/month (E, unverified)",
+    "purpose": "Digital reports, scheduling, invoices"
+   },
+   {
+    "tool": "Card reader + invoicing",
+    "price": "~2.6-3% per transaction (E)",
+    "purpose": "Collect on site"
+   },
+   {
+    "tool": "Google Business Profile",
+    "price": "$0",
+    "purpose": "Inbound search"
+   }
+  ],
+  "student_weekly_schedule": "Term (15 h): Tue and Thu 1-5 pm field visits or canvassing (8 h); Sat 9 am-12 pm canvass the next due-month cluster (3 h); Sun 1 h route planning and invoicing; 3 h across weekday evenings for quotes, property-manager emails and records. Exam weeks: service only, no canvassing. Summer: 30-40 h/week for property-manager turnovers and catch-up.",
+  "weekly_metrics": [
+   {
+    "metric": "Doors visited",
+    "target": "30 (term) / 90 (summer)"
+   },
+   {
+    "metric": "Decision-maker conversations",
+    "target": "10"
+   },
+   {
+    "metric": "Invoices or price points collected (validation phase)",
+    "target": "5"
+   },
+   {
+    "metric": "Signed agreements or new sites",
+    "target": "2-3"
+   },
+   {
+    "metric": "Site-visits completed (post-licence)",
+    "target": "8-12"
+   },
+   {
+    "metric": "Average revenue per site",
+    "target": ">=$180/yr"
+   },
+   {
+    "metric": "Field hours per site-visit",
+    "target": "<=1.0"
+   },
+   {
+    "metric": "Receivables >30 days",
+    "target": "<10% of AR"
+   },
+   {
+    "metric": "First-anniversary renewal rate",
+    "target": ">=85%"
+   }
+  ],
+  "first_10_actions": [
+   "Read 41 IAC 251, the OSFM application forms and the 29 CFR 1910.157 hydro table.",
+   "Book the ICC/NAFED FE exam and study NFPA 10 (2026) open-book.",
+   "Build the 150-door walk list and discovery sheet.",
+   "Draft the conditional agreement with careful 'not yet licensed' wording.",
+   "Walk 50 doors in week 1 and log tags, vendors and prices.",
+   "Get 3 insurance quotes for a new Illinois fire-equipment distributor (GL $1M + WC).",
+   "Identify a RIN holder and ask for an affirmative statement (after the read-only phase).",
+   "Ask OSFM whether a commissioned sales agent for a licensed distributor is permitted.",
+   "Hold the day-30/45 decision gate against the numeric thresholds.",
+   "If continue: register the business, bind insurance, and file distributor and employee applications together."
+  ]
+ }
 }

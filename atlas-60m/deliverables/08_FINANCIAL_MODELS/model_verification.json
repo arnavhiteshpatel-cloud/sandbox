@@ -1,0 +1,93 @@
+{
+ "C01_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "C02_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "C03_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F01_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F02_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F03_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F04_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F05_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F06_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F07_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F08_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F09_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "F10_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ }
+}
