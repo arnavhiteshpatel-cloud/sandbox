@@ -8,3 +8,11 @@ decision it led to. Failed experiments stay here.
   weights into anonymous memory for CPU). Restarted 01:05 with the runner option `use_mmap: true`, passed through a
   benchmark-only env hook (`ANANTA_OLLAMA_OPTIONS`) added to the frozen worktree's `llm/client.py`. The hook changes memory
   handling only, not prompts or sampling. This container is not a Mac; speeds here say nothing about Apple Silicon.
+
+## E2 — How often Claude-drafted knowledge was wrong (independent checking)
+Checkers re-read every cited passage in the library. Corrections per file so far:
+Gītā 7–12: 11/83 entries corrected; Mahābhārata Śānti/Anuśāsana: 40/60 corrected, 4 readings removed (e.g. 12.130
+omitted Bhīṣma's permission for a distressed king to oppress subjects; 12.259 presented a non-existent quotation);
+situations part 1: 29/30 corrected (Pūjanī story inverted; suicide-planning episodes used as primary loci);
+concept graph: 23/423 corrected (#258 misstated Rāmānuja on śūdras). Conclusion: unchecked drafts are not fit to ship;
+only `status: checked` entries are used at runtime, and the draft→checked step is mandatory for every new file.
