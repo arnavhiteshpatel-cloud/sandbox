@@ -1,0 +1,48 @@
+{
+ "C02": {
+  "customers_per_delivery_staff": {
+   "p": 1,
+   "b": 1,
+   "o": 1,
+   "reason": "Model artifact (RT4-S015): simulate() hires delivery staff in whole FTEs, so at the analyst's base steady state (~5.2 clients, founder capacity 4) the model pays a full $4.5k/month strategist for ~1.2 clients, which is what drags base y3 SDE from ~$66k (y2-y3 run-rate without the step) to $30k and makes y10 SDE fall while revenue rises 5x. Creative strategy/editing is overwhelmingly bought per client from contractors (the analyst's own variable_cost_pct already assumes contract editors). Encode as one 'unit' per client at the same per-client cost."
+  },
+  "delivery_staff_cost_month": {
+   "p": 917,
+   "b": 750,
+   "o": 571,
+   "reason": "Analyst's own per-client delivery cost preserved (their staff cost / clients per strategist): b $4,500/6 = $750, o $4,000/7 = $571, p $5,500/6 = $917 (p uses 6 rather than their 5 to stay conservative on the correction's size; $1,100 if 5). Paired with customers_per_delivery_staff=1 so delivery cost scales with clients instead of in ~$54k/yr steps."
+  },
+  "founder_delivery_capacity": {
+   "p": 1.5,
+   "b": 2,
+   "o": 3,
+   "reason": "Analyst's own source line: strategy ~10-19 h/client/month and '15 h/week minus selling supports ~3'; base of 4 clients (40-76 h/month) is inconsistent with also selling 0.35 FTE. Lowering this partly offsets the staffing correction (harsher, not kinder)."
+  },
+  "monthly_churn": {
+   "p": 0.15,
+   "b": 0.08,
+   "o": 0.05,
+   "reason": "Only creative-studio-specific datapoint is Adcrate's self-reported ~12-month average tenure (C02-S023, C) = ~8.3%/month; AgencyAnalytics 2026 (RT4-S014, B) reports 86% of agency clients staying >12 months (skewed to SEO/PPC, survivorship) which would imply far lower churn. 10% sits outside the only evidence; 8% is still harsh. Grade C/E - the month-6 renewal test must measure it."
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.45,
+   "o": 0.6,
+   "reason": "Same founder, same ~15 h/week: finalists' base founder_eff_y2p averages 0.52 (F01-F09), benchmarks 0.40 (RT4-S015). The analyst lowered C02 because the founder also delivers; once delivery is per-client contracted (above) and founder capacity is cut to 2, 0.45 is consistent. Combined effect of all five C02 corrections: base y3 SDE ~$76k, y5 ~$70k, y10 ~$99k (vs analyst $30k/$25k/$17k); pessimistic worsens to about -$3k y3."
+  }
+ },
+ "C03": {
+  "customers_per_delivery_staff": {
+   "p": 10,
+   "b": 10,
+   "o": 10,
+   "reason": "Same whole-FTE step artifact (RT4-S015): base hires a $3,600/month driver for ~5 accounts above founder capacity 40, so y10 SDE falls to $15k while revenue grows. A route business adds hourly part-time driver time per block of accounts. Affects y10 (15k -> ~52k), not y3."
+  },
+  "delivery_staff_cost_month": {
+   "p": 543,
+   "b": 514,
+   "o": 486,
+   "reason": "Analyst's per-account delivery cost preserved ($3,800/70, $3,600/70, $3,400/70 x 10 accounts), paired with 10 accounts per unit (~28 h/month part-time at the analyst's $18-19/h)."
+  }
+ }
+}

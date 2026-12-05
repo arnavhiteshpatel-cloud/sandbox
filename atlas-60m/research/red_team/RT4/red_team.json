@@ -1,0 +1,264 @@
+{
+ "rt_id": "RT4",
+ "role": "reverse red team - steelman rejected options and audit the funnel",
+ "items": [
+  {
+   "id": "C01",
+   "verdict": "FAILS (as primary)",
+   "rejection_as_primary_justified": "yes",
+   "steelman_case": "Strongest honest case: (1) it is the only option whose large-capital endgame (an originate-and-hold lessor or factor) matches an asset class the uncle already invests in, and Triumph's factoring segment shows 12.9-13.8% yields with 0.18-0.97% charge-offs (C01-S024, A); (2) it costs <$900 to get a hard demand signal (funder approvals + funded deals), Illinois needs no licence for contingent-fee brokers (815 ILCS 175/15-80(a)(5), A), and several funders accept first-time brokers (C01-S007, C); (3) per hour it pays well when it works (~$200-250/h at $2k per funded deal and 8-10 h per deal, E); (4) a niche the analyst did not test - financing desk for vendors without captives where the founder has domain credibility (used lab/analytical equipment resellers, i.e. F06's sellers and buyers) - would turn one-off deals into a recurring vendor channel and pair with F06/F07. None of this changes the verdict: even at 4 deals/FTE-month and $2,500 per deal (both above any evidence) base y3 SDE is ~$38k (RT4-S015), still below F01, and the A-grade Marlin evidence (broker channel 26%->2% in 2009, -52% originations in 2020) is decisive on durability.",
+   "most_damaging_finding": "The rejection is right, but partly for an overstated reason: the head-to-head comparator (generic recurring B2B service, y3 SDE ~$99k base) is ~1.5x better than the best real finalist in its own analyst model (F01 $65k) and 2-3x better than F03/F05/F07/F08 ($34-42k). Against real finalists C01's gap is ~$20-45k/yr at year 3, not ~$80k. The decisive evidence is recession behaviour and non-recurrence, not the phantom comparator.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "comparator inflation (analyst too harsh)",
+     "criticism": "Head-to-head uses an untested generic retainer business (0.4 new clients/month at $2k/month, 90% retention, all E) that no deep-dived finalist matches; '5x more by year 3' and '10x exit value' are relative to a phantom.",
+     "evidence": "C01 head_to_head y3 generic $99k vs comparison_metrics base y3: F01 65.1k, F03 41.6k, F05 40.2k, F07 35.2k, F08 34.3k",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Restate the head-to-head against F01/F05 actual model outputs."
+    },
+    {
+     "rank": 2,
+     "category": "unexplored niche",
+     "criticism": "Only construction/ag/truck dealers were considered - verticals where the founder has no edge and captives dominate. A science-equipment vendor-finance desk (F06 counterparties, lab-equipment resellers) was not examined.",
+     "evidence": "C01 icps list contains only dealers/auctioneers and trucking (deep_dive.json icps)",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Check whether 2-3 broker-friendly funders accept used lab/analytical equipment and whether resellers lack a finance option; still a test, not a primary."
+    },
+    {
+     "rank": 3,
+     "category": "recession / durability (supports rejection)",
+     "criticism": "Broker-sourced B-D credit is the first channel cut in downturns; analyst evidence is A-grade and I found nothing contradicting it.",
+     "evidence": "Marlin 2009 originations -65%, broker share ~26%->2%; 2020 -52%",
+     "source_id": "RT4-S015",
+     "grade": "A",
+     "what_would_resolve_it": "Not resolvable by a $1k test; structural."
+    },
+    {
+     "rank": 4,
+     "category": "commission per deal",
+     "criticism": "$2,000/deal is E; no funder publishes typical points. Raising it to $2,500-3,000 lifts base y3 SDE to $27-34k only.",
+     "evidence": "Sensitivity run on analyst spec",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "First 3 commission statements."
+    }
+   ],
+   "validation_test_critique": "Good test: it measures funder approvals, dealer activation and funded deals with real money moving, and kill thresholds (<3 approvals by day 45; 0 funded after 60 dealer contacts/120 days; <$1,200 average; >15 h/deal) are meaningful. Weakness: 120 days of weekday-only dealer visits for a premed student mostly measures his schedule, not demand; and it cannot test recession behaviour, the decisive risk.",
+   "base_case_is_really_base": "yes - if anything fair; base equals ~1.35 funded deals/month at $2k, consistent with A-grade Marlin deals-per-dealer data and a part-time founder.",
+   "questions_for_analyst": [
+    "Re-run the head-to-head against F01 and F05 model outputs rather than a generic service.",
+    "Would any broker-friendly funder take used lab/analytical equipment from a specialist reseller (F06 synergy)?",
+    "What share of the 2008-09 independent-broker population survived to 2011?"
+   ],
+   "unable_to_verify": [
+    "Typical (not maximum) broker points for B-D credit used equipment - unpublished.",
+    "Equipment funders' chargeback terms."
+   ]
+  },
+  {
+   "id": "C02",
+   "verdict": "FAILS (as primary)",
+   "rejection_as_primary_justified": "yes on durability and $60M fit; NO on the stated income basis - the $30k year-3 figure is mostly a model artifact",
+   "steelman_case": "(1) The base y3 SDE of $30k is depressed by the engine's whole-FTE delivery hiring: at ~5 clients the model pays a $54k/yr strategist for ~1.2 clients. With per-client contract strategists at the analyst's own cost per client, founder capacity cut to a more honest 2 clients, churn at the only creative-specific datapoint (~8%/month, Adcrate 12-month tenure) and founder effort at finalist parity, base y3 SDE is ~$76k and y5 ~$70k (RT4-S015) - level with F01 ($65-80k) and F05 ($40-86k depending on the same staffing fix). Even with the analyst's 10% churn the fix alone gives $65-76k. (2) Fastest cash of any option (first revenue month 2-3) and the best skills transfer into owned brands, the e-commerce question the founder asked. (3) A niche the analyst listed but did not model: claims-substantiated creative for supplement/skincare/oral-care brands, where FTC 16 CFR 465 / 255 exposure ($53,088 per knowing violation, C02-S012, A) and TikTok AIGC rejection rules make a science-literate reviewer worth a premium and plausibly reduce churn. What does not change: y10 SDE ~$53-99k vs F01 $527k / F08 $640k; Icon-type $1,000 human-UGC anchors (RT4-S013) and AI price deflation cap pricing; no moat; enterprise value ~0. As a primary $60M vehicle it still fails; as a cash engine it is a legitimate alternative to F04/F05, not a $2-5k/month hobby.",
+   "most_damaging_finding": "For the founder's question the analyst's headline ('~$30k, a job, ~$0 above market wage') is wrong by ~2.5x at year 3 because of a model step-cost, not evidence; the correct rejection basis is churn-driven non-compounding (y10) and zero defensibility.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "model mechanics (analyst too harsh)",
+     "criticism": "Whole-unit delivery staff in simulate() make SDE fall from $40.5k (y2) to $30.4k (y3) to $17k (y10) while revenue rises from $134k to $792k. Fractional/per-client staffing: y3 $76.5k, y10 $60k.",
+     "evidence": "Recomputed with a copy of simulate() (one-line change)",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Coordinator re-runs all models with per-client delivery or fixes the engine; F04/F05/F08/F09 move too."
+    },
+    {
+     "rank": 2,
+     "category": "inconsistent founder effort",
+     "criticism": "Benchmarks get base founder_eff_y2p 0.35-0.45 (mean 0.40) vs finalists 0.45-0.6 (mean 0.52) for the same 15 h/week founder.",
+     "evidence": "model_spec.json params across 12 deep dives",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Harmonise founder effort assumptions or document why each differs."
+    },
+    {
+     "rank": 3,
+     "category": "churn evidence",
+     "criticism": "10%/month is U and sits above the only creative-specific datapoint (Adcrate ~12-month tenure = ~8.3%/mo); AgencyAnalytics (B) implies much lower for agencies generally. Churn remains the decisive uncertainty either way.",
+     "evidence": "C02-S023 (C); RT4-S014 (B)",
+     "source_id": "RT4-S014",
+     "grade": "B",
+     "what_would_resolve_it": "Month-6 renewal data from the test; ask 3-5 operators for cohort retention."
+    },
+    {
+     "rank": 4,
+     "category": "comparator inflation",
+     "criticism": "Head-to-head generic B2B service at the same 1.5 new clients/FTE-month yields y3 $134k - 2x the best real finalist. Selling a $2k/month B2B retainer is not as easy as selling a $950 creative pilot.",
+     "evidence": "C02 head_to_head vs comparison_metrics",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Compare against F04/F05 outputs."
+    },
+    {
+     "rank": 5,
+     "category": "price anchor (supports rejection)",
+     "criticism": "Icon's '$1000 for 6 human UGC ads' (page ambiguous whether monthly or one-time) pins the low end; the $2.8k blended retainer is 2-3x that anchor and unproven.",
+     "evidence": "icon.com fetched 2026-12-05",
+     "source_id": "RT4-S013",
+     "grade": "C",
+     "what_would_resolve_it": "Pilot-to-retainer conversion at $2.5k in the test."
+    }
+   ],
+   "validation_test_critique": "Sound and demand-real (paid $950 pilots, retainers, renewal). Thresholds are meaningful except that 90 days cannot measure churn, the decisive variable; the analyst correctly adds a month-6 churn gate. Add: one claims-sensitive (supplement/skincare) segment arm to test whether a science-review premium lowers churn.",
+   "base_case_is_really_base": "no - it is a pessimistic-leaning base because of the whole-FTE staffing step and low founder effort; corrected base y3 ~$65-76k, y10 ~$53-99k (still far below F01/F08 at y10).",
+   "questions_for_analyst": [
+    "Why does base SDE fall while revenue grows 5x - would a rational operator hire a full strategist for 1.2 clients?",
+    "Why is founder effort 0.35 when F-series analysts use 0.5-0.6 for the same student?",
+    "Is there any cohort retention data for $2-5k/month creative retainers beyond Adcrate's claim?"
+   ],
+   "unable_to_verify": [
+    "Creative-retainer churn for small DTC clients (no public cohort data).",
+    "Whether Icon's $1,000 is recurring (page contradicts itself)."
+   ]
+  },
+  {
+   "id": "C03",
+   "verdict": "FAILS (as primary)",
+   "rejection_as_primary_justified": "yes",
+   "steelman_case": "(1) The filter programme's base y3 SDE ($21k) beats three FINALISTS' own base cases (F02 $1.5k, F09 $9.3k, F10 -$2.4k) and its y10 collapse to $15k is the same whole-FTE driver artifact (per-account part-time driver: y10 ~$52-55k). (2) The stronger version is not delivery but labour-embedded change-out (analyst's own 'wrong if': +$4-6/filter, >$400/account/month), which turns a commodity drop-ship into a route service like F02 with switching costs. (3) The chemistry-fit version is B2B (not Amazon) calibration buffers/standards bundled with F07's calibration visits - cross-sell rather than a standalone brand. But: Champaign has 37+9 property-manager establishments (A), Filterbuy at $5.09 and Second Nature (2,500+ PM clients) cap price, GrowGeneration's -14.4% sales kills the hydroponics channel, and GMP labs need ISO 17034/NIST-traceable reference materials a student cannot certify. No version reaches finalist-level y10 or a $60M path.",
+   "most_damaging_finding": "Market ceiling, not margins: base plateaus at ~45-56 accounts with ~$105/month contribution each; a sales rep never pays back (analyst's own arithmetic), so capital cannot accelerate it.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "model mechanics (analyst too harsh at y10 only)",
+     "criticism": "Whole-FTE driver hire for ~5 accounts makes y10 SDE $15k; per-account part-time driver gives ~$52-55k. y3 unchanged.",
+     "evidence": "Recomputed",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "Engine fix."
+    },
+    {
+     "rank": 2,
+     "category": "inconsistent bar",
+     "criticism": "Process rejects C03 while keeping F02/F09/F10, whose own base y3 is lower; finalists were kept for roll-up/acquisition optionality, which a filter route also has weakly.",
+     "evidence": "comparison_metrics base y3",
+     "source_id": "RT4-S015",
+     "grade": "E",
+     "what_would_resolve_it": "State the selection criterion explicitly (y10/EV, not y3)."
+    },
+    {
+     "rank": 3,
+     "category": "commodity pricing (supports rejection)",
+     "criticism": "Filterbuy $5.09/filter retail and 'up to 40% below distributors' claims cap delivered price ~$6; contribution per account ~$105/month.",
+     "evidence": "C03-S029/S030",
+     "source_id": "RT4-S015",
+     "grade": "C",
+     "what_would_resolve_it": "Signed pilot orders at >=$6.50 or change-out labour fee."
+    }
+   ],
+   "validation_test_critique": "Good: tests signed standing orders and reorders with <$700 at risk; kill rules are concrete. It cannot test the account ceiling or churn beyond 90 days; add a change-out-labour price test (the only variant that changes the economics).",
+   "base_case_is_really_base": "yes for y3; no for y10 (artifact).",
+   "questions_for_analyst": [
+    "What happens to account value if change-out labour is sold at $5/filter?",
+    "Did you price B2B buffer/standard sales to F07 calibration customers?"
+   ],
+   "unable_to_verify": [
+    "Distributor filter costs (quote-only).",
+    "Amazon ACoS for pH/EC solutions."
+   ]
+  }
+ ],
+ "cross_cutting_findings": [
+  {
+   "finding": "Engine artifact: simulate() hires delivery staff in whole FTEs (ceil). At small scale this charges a full salary for 1-5 customers. Base y3 SDE with per-client (fractional) delivery: C02 30.4k->76.5k, F05 40.2k->85.8k, F04 50.5k->83.0k, F09 9.3k->54.8k, F08 34.3k->56.8k, F01 65.1k->80.0k; y10: C03 15.0k->55.4k, F03 24.0k->52.2k, C02 17.1k->60.3k. It distorts year-3 rankings (high-ticket, low-capacity services are hit hardest) and creates 'revenue up 5x, SDE down' paths no operator would choose.",
+   "evidence": "RT4-S015 (E, recomputation)",
+   "severity": "high"
+  },
+  {
+   "finding": "Benchmarks were modelled with less founder effort than finalists for the same 15 h/week student: base founder_eff_y2p mean 0.40 (C01 0.45, C02 0.35, C03 0.40) vs 0.52 for F01-F09. Effect on C02 base y3 is about +$18k once delivery is fixed; C01 +$3k; C03 +$5k.",
+   "evidence": "RT4-S015",
+   "severity": "medium"
+  },
+  {
+   "finding": "All three benchmark head-to-heads compare against a 'generic recurring B2B service' with untested E inputs that yields base y3 SDE $99-134k, 1.5-2x the best real finalist ($65k F01) and 3x most finalists ($34-42k). The rejections are directionally right but the stated multiples (4-5x income, 10x exit value) are against a phantom.",
+   "evidence": "C01/C02/C03 head_to_head vs comparison_metrics.json",
+   "severity": "medium"
+  },
+  {
+   "finding": "Stage 2 was ADVANCE-only in practice: 76 of 76 selected were team ADVANCE and 0 PARK: stage2_select.py fills with top PARKs only up to a 75-record target, and ADVANCE alone (76) already exceeded it, so the PARK fill never ran. 153 of 204 non-DQ PARK business records had author combined scores >= the lowest selected ADVANCE (4.35). Applying the measured author inflation (+0.85, sd 0.43) the expected number of PARKs that would have landed in the blind top 25 is ~5; if PARKs are less inflated (0.6/0.4) it is ~12/~22. Entry therefore depended on each team's self-imposed ADVANCE count (T22 advanced 6, T02/T07/T12 only 2).",
+   "evidence": "RT4-S016",
+   "severity": "high"
+  },
+  {
+   "finding": "Same-model scoring: blind A-vs-B correlation 0.91 (CAP and ENT) vs author-vs-blind combined correlation 0.67. The two 'independent' blind scorers agree with each other far more than with the authors, which is what correlated errors from one model look like; their agreement is not two votes.",
+   "evidence": "RT4-S016; stage3_summary.json",
+   "severity": "medium"
+  },
+  {
+   "finding": "Blind y3 is a weak predictor of deep-dive y3: deep-dive base / blind y3 averaged 0.58 (median 0.64) across the 13 deep dives, ranging from 0.03 (F02, blind #2) to 1.0 (F01). Blind rank #2 (F02) and #11 (F10) produced the two worst deep dives, while ranks 16-22 (T27-001, T07-001, T23-002, T17-001) were cut on blind numbers. Any re-entered record should be expected to shrink ~35-40% too.",
+   "evidence": "stage3_selected.csv blind y3 vs comparison_metrics.json (E)",
+   "severity": "medium"
+  },
+  {
+   "finding": "Stage-4 cluster merging gave finalist slots to rank-25 (T04-003) and rank-29 (T22-001) records via F03/F10 while distinct models at ranks 16, 20, 21 and 22 were excluded with one-line reasons, two of which ('subsumed by F03/F04', 'overlaps F01') do not hold: T17-001 is a recurring managed service, not producing insurance or appointment setting.",
+   "evidence": "tools/stage3_select.py NOT_FINAL_REASON; stage3_selected.csv",
+   "severity": "medium"
+  },
+  {
+   "finding": "Author inflation is uneven by team (CAP: T02 -0.15 to T11 +1.52). Blind re-scoring corrected this for the 76, but Stage 2 entry itself rested on each team's own ADVANCE verdicts, so the uneven self-assessment shaped who was ever blind-scored.",
+   "evidence": "stage3_summary.json",
+   "severity": "low"
+  }
+ ],
+ "funnel_reentry": [
+  {
+   "id": "T27-001",
+   "name": "Commercial/institutional water treatment + ASHRAE 188 Legionella water management programmes, Central Illinois",
+   "case": "Blind ENT #7 (range 6-18), combined #16, blind y3 $40-45k - above F07's deep-dive $35k, and it is the record with the deepest use of the founder's chemistry. Primary check: CMS QSO-17-30 says certified hospitals, CAHs and nursing homes 'must have water management plans and documentation' and LTC surveyors will expect them (RT4-S001, A); CMS data list 72 certified nursing homes in the 14-county ring around Champaign plus hospitals/CAHs (RT4-S012, A). Entry offer that a 19-year-old can credibly sell is the compliance document/sampling layer (WMP drafting $1-2.5k + quarterly culture sampling via an accredited lab), with chemical programmes later via an independent/toll-blender partner or a trainee stint (F10-style apprenticeship). Recurring, high gross margin (Veralto 60%, B), strategic buyers (ChemTreat/Veralto, Ecolab, Kurita). Risks: liability if an outbreak occurs, incumbents already bundle WMPs, CWT credential and chemical know-how take time, price data are E.",
+   "verdict": "RE-ENTER - full deep dive (replace F02 or F09 slot); test the WMP/sampling wedge with nursing homes first."
+  },
+  {
+   "id": "T17-001",
+   "name": "AI-augmented back-office service desk for independent P&C agencies (COIs, endorsements, loss runs, renewal prep)",
+   "case": "Combined #22, blind y3 $50-55k; independently rediscovered by T04 (T04-018, PARK, cut at Stage 2 - the 'multiple teams found it' test used to promote F06). Recurring $1.5-3k/month managed service to ~37,000 US independent agencies whose stated key challenge is finding talent (RT4-S009, B). The Stage-4 reason 'subsumed by F03/F04' is wrong - it is a different model - and it is the best acquisition-sourcing engine for F03 (seeing agencies' books and principals' succession plans), the way F01 is argued to feed F10. Primary check cuts both ways: Illinois' clerical licensing exception is written for employees of an insurer or producer (215 ILCS 5/500-20, RT4-S007, A), so an outside vendor's posture is U unless the founder holds a producer licence (which F03 step 1 obtains at 18). Same-day COI SLAs collide with class hours; AMS vendors may ship the feature.",
+   "verdict": "RE-ENTER - deep dive merged with F03 step 1 (licensed founder sells the service desk) and T04-018."
+  },
+  {
+   "id": "T07-001",
+   "name": "Contingency perm recruiting of lab, QC/QA and chemistry staff for Midwest manufacturers and contract labs",
+   "case": "Blind CAP #9 (range 5-32), blind y3 $50-55k - higher than 10 of 13 deep-dive base results. Primary checks: Illinois excludes recruiters 'compensated solely by any employer' from employment-agency licensing (RT4-S005, A); chemical technicians median $60,390 and ~7,600 annual US openings (RT4-S006, A) -> ~$12k fee at 20%. Founder's lab literacy is a genuine screening edge; validation (fee agreements, submittals, interviews) is a clean demand test; ~100% gross margin, no capital. Against: one-off fees (no compounding, like C01), 5-month time to first fee, business-hours calling vs classes, thin Illinois volume in the core occupation. Note the prior Atlas project's own recommendation was a controls/I&C recruiting desk (T07-003, PARK, cut at Stage 2).",
+   "verdict": "RE-ENTER as a cash-engine deep dive (compete with F04/F05 for the 'fast cash' slot), not as the compounding primary."
+  },
+  {
+   "id": "T23-002",
+   "name": "Fixed-fee R&D tax-credit studies for Illinois manufacturers, biotech and software SMBs",
+   "case": "Blind combined #21, blind y3 $50-60k; science background helps technical interviews; Inkle prices R&D studies at 15% of credit, $2,000 minimum (C). Primary checks weaken the demand thesis: Form 6765 Section G becomes required only for tax years beginning after 2025 and is NOT required for filers with QREs <= $1.5M and gross receipts <= $50M on an original return (RT4-S002, A) - i.e. most of the target SMBs; and the small-business retroactive 174A amended-return window closed on July 6, 2026 (RT4-S004, A). Circular 230 bars contingent fees on original returns (team source, A), and CFO trust for a 19-year-old is low.",
+   "verdict": "DO NOT RE-ENTER standalone; fold into F01 as an annual upsell to F01's own clients and CPA partners and test inside F01's $1k test."
+  },
+  {
+   "id": "T04-018 / T07-003 (Stage-2 PARK cuts)",
+   "name": "Outsourced agency operations service; engineering/controls recruiting",
+   "case": "Both were never blind-scored because Stage 2 admitted ADVANCE only. With measured author deflation they sit at an estimated blind combined ~5.0-5.1, near the rank-25 cut (5.19). They matter mainly as independent corroboration of T17-001 and T07-001.",
+   "verdict": "Merge into the T17-001 and T07-001 re-entries; no separate deep dive."
+  }
+ ],
+ "ranking_among_assigned": [
+  {
+   "id": "C02",
+   "rank": 1,
+   "reason": "Corrected base y3 ~$65-76k (finalist-level cash engine) and fastest first revenue; fails as primary on churn, no moat, y10."
+  },
+  {
+   "id": "C03",
+   "rank": 2,
+   "reason": "Recurring, low capital, y3 $21k beats F02/F09/F10; hard local ceiling and commodity price."
+  },
+  {
+   "id": "C01",
+   "rank": 3,
+   "reason": "Cheap test but non-recurring, A-grade evidence of broker-channel collapse in recessions; only lending endgame is large and far away."
+  }
+ ]
+}

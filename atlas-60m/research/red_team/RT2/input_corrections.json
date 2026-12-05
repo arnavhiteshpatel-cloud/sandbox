@@ -1,0 +1,56 @@
+{
+ "F07": {
+  "recurring_rev_per_cust_month": {
+   "p": 25,
+   "b": 40,
+   "o": 65,
+   "reason": "Analyst's own base account is pipette-only ~15 pipettes x ~$30 + 0.5 balance = ~$41/mo (model_spec note); published academic on-site prices are $17.50-25.50 (F07-S014/S015, C). BSC revenue cannot start until NSF accreditation, which in practice is earned while employed by an incumbent (6 of 7 IL certifiers accredited since 2020 inside existing firms, RT2-S001, A), so blending BSC into the month-4 base rate overstates years 1-3. Re-run: base y3 SDE $35k -> $21k (with the two corrections below)."
+  },
+  "price_growth_per_year": {
+   "p": 0.02,
+   "b": 0.03,
+   "o": 0.05,
+   "reason": "Base 5% is described as 'mix shift toward BSC' but BSC is already blended into the base $55 rate - double count. Observable price drift is one itinerant increase $22->$24 (F07-S014) against $185 campus-contract BSC pricing (F07-S004)."
+  },
+  "capex_pct_revenue": {
+   "p": 0.1,
+   "b": 0.05,
+   "o": 0.04,
+   "reason": "12% of revenue forever charges ~$168k of capex over 10 years in base (RT2-S017) vs a $30-40k BSC kit (F07-S024, A data) plus a second balance; photometer recalibration is already in variable cost. 12% also drives most of the -$90k cash trough together with owner draws."
+  }
+ },
+ "F06": {
+  "max_new_cust_per_month": {
+   "p": 3,
+   "b": 6,
+   "o": 15,
+   "reason": "Supply, not founder time, is the binding constraint: iBid (State of Illinois surplus) Lab Equipment category showed 'No items found' and no University of Illinois storefront on 2026-12-05 (RT2-S007/S008, B); analyst found 9 centrifuge / 5 incubator / 4 microscope lots nationally on Public Surplus and 0 BSC/-80/HPLC/balance lots (F06-S036, C). A 40/month base ceiling never binds and lets the optimistic case hire 5 sourcers for supply that is not shown to exist; with a 15/month ceiling the optimistic case collapses (y10 SDE -$25k, RT2-S017)."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 600,
+   "b": 900,
+   "o": 1400,
+   "reason": "All anchors are asking prices (LabX lots ~$1,000-1,250 per centrifuge are for high-end 5804R-class units; Marshall prices include recertification + 6-month warranty). No sold price was observed (eBay 403, RT2-S020). The base mix includes stir plates, shakers, small incubators and student-grade microscopes, which sit well below centrifuge asks. Grade E; replace with the founder's own 100-comp sold sheet in week 1."
+  }
+ },
+ "F08": {
+  "recurring_rev_per_cust_month": {
+   "p": 550,
+   "b": 950,
+   "o": 1300,
+   "reason": "6% of $18k is the US full-service mid-point, but the visible price floor is moving down: offshore 2.49-2.99% (RT2-S013, C), offshore labour at 15-17% of US cost (RT2-S015, A), and therapy practices can self-bill in SimplePractice at $1.79/claim (~$320/mo for 180 claims, RT2-S014, C). A blended ~5.3% ($950) is a more defensible base; pessimistic ~3% ($550) is where offshore anchors land."
+  },
+  "one_time_rev_per_new_cust": {
+   "p": 100,
+   "b": 400,
+   "o": 900,
+   "reason": "Credentialing is $99 (MedSole, RT2-S013), $149 (SimplePractice, RT2-S014) or free (Grow/Headway/Alma, F08-S013/S014; SimplePractice sign-up promo). A practice signing a % billing contract will expect onboarding credentialing to be discounted or bundled; $700 base assumes ~4-5 full-price applications per new client."
+  },
+  "founder_eff_y2p": {
+   "p": 0.35,
+   "b": 0.5,
+   "o": 0.85,
+   "reason": "Analyst justifies 0.6 by 'summers/gap year and partial full-time from year 3 averaged' - that is a hope, not a base, for a premed. F06 and F07 use 0.5 for the same founder; use the same base for comparability."
+  }
+ }
+}

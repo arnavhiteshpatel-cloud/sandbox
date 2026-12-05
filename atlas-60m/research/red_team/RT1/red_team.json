@@ -1,0 +1,368 @@
+{
+ "rt_id": "RT1",
+ "items": [
+  {
+   "id": "F01",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The base case leaves out the founder's tax-season hours. He prepares every return himself (~6 h each by the analyst's own ops table), and the deadlines are statutory: W-2/1099 by Feb 1 2027 and 1120-S mid-March, both inside a semester that runs Jan 19-May 13. At the modelled ~30 clients that is ~180 h in Feb-Apr, his whole term-time budget, while the model assumes he is still selling at 0.5 FTE. Correcting this, plus Paychex-anchored churn (82-83% annual retention, A) and a realistic tax-attach price, roughly halves base year-3 SDE from $65k to ~$32k (EBITDA after market wage ~$8k).",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "founder time / seasonality",
+     "criticism": "Jan-Apr is both the peak selling window and the peak delivery window, and it sits inside the spring semester. The analyst's model spreads this across the year as a flat founder_eff, and founder tax-prep hours appear nowhere in the model (neither as cost nor as lost selling time). The EA exam cannot be taken in Mar-Apr, so the credential that is supposed to fix credibility arrives at the earliest in summer 2027.",
+     "evidence": "Spring 2027 instruction Jan 19-May 13; W-2 due Feb 1 2027; 1120-S due Mar 16 2026 (Mar 15 normally); no EA testing in Mar-Apr.",
+     "source_id": "RT1-S005; RT1-S004; RT1-S003; RT1-S006",
+     "grade": "A",
+     "what_would_resolve_it": "Re-model with a seasonal founder_eff (near zero selling Feb-Apr) and an explicit outsourced-prep cost per return, e.g. a contract EA at a quoted per-return fee. Alternatively drop tax returns until he is an EA and price bookkeeping and payroll alone."
+    },
+    {
+     "rank": 2,
+     "category": "trust / credibility",
+     "criticism": "To deliver, he needs QBO accountant access, a payroll admin role, bank feeds, employees' SSNs/W-4s and 7216 consent from a 5-30 person firm. The same owner would treat Google-account access (F05) far more casually. As a non-EA PTIN holder he has no representation rights. One unreasonable-position return costs at least $1,000 or 50% of the fee (IRC 6694), and a payroll miss creates employer penalties that fall on the client. Nothing in the evidence shows that trades owners hand this access to a 19-year-old. The analyst's mitigations (a contract EA reviewer and never holding funds) are sensible but untested.",
+     "evidence": "IRC 6694 penalties; IRS Pub 5708 Safeguards obligations (F01-S024); employer liability (F01-S022). No primary data on owner willingness; I tried a bookkeeper-fraud study and got HTTP 402.",
+     "source_id": "RT1-S013; RT1-S018",
+     "grade": "A/U",
+     "what_would_resolve_it": "Make the $1k test measure access, not just interest: the count of owners who sign an engagement letter AND grant QBO and payroll access within 14 days. Report the refusal reasons verbatim."
+    },
+    {
+     "rank": 3,
+     "category": "churn (graded E)",
+     "criticism": "1.5%/month is not conservative. Paychex, with ~800k clients, a 50-year brand and 30-day terms, retains 82-83% a year, which is ~1.6%/month. Construction establishments fail at ~44% within 5 years (BLS, F01-S028). Retention for a new firm should be at or below Paychex's, not above it.",
+     "evidence": "Payroll client retention 82-83% for FY2026 and FY2025.",
+     "source_id": "RT1-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Use 1.8% base and 2.5% pessimistic. Replace with measured 6- and 12-month logo retention before any backing."
+    },
+    {
+     "rank": 4,
+     "category": "price / AI compression",
+     "criticism": "AI pressure on this ICP is real but narrower than the analyst implies. Pilot's $99 tier is cash-basis with a standard chart of accounts and no payroll or tax, so it does not do job costing. The sharper threat is QuickBooks Live: 'expert' bookkeeping 'backed by Intuit's AI', sold inside the client's own ledger at an unpublished price. The $500 blend also assumes most clients buy returns from him, yet the analyst's own continue threshold accepts $350. At $350 the contribution after the half-time bookkeeper is ~$67/month, i.e. not a business.",
+     "evidence": "Pilot page; QB Live page; analyst unit economics ($227 delivery labour/client).",
+     "source_id": "RT1-S007; RT1-S008",
+     "grade": "C",
+     "what_would_resolve_it": "Price-test inside the $1k test at a $450 minimum average and record whether a CPA relationship already exists for returns (tax attach rate)."
+    },
+    {
+     "rank": 5,
+     "category": "validation thresholds",
+     "criticism": "The model's base funnel (0.3 FTE x 2.5/month after a 1-month lag) predicts ~1.5 clients by day 90, yet 'continue' needs 5. The base case therefore lands in 'pivot', so the test is a top-decile bar and the base case is unreconciled. The test cannot observe churn (expected <0.25 lost clients in 90 days). Its price floor ($350) is below break-even contribution.",
+     "evidence": "Recomputed with simulate(): base active clients month 3 = 1.5.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Raise the price floor to a $450 average. Add a 6-month retention gate (all 5 clients still paying at month 6, with at least one February deadline met) before any capital."
+    },
+    {
+     "rank": 6,
+     "category": "overlap with F05",
+     "criticism": "Same buyers. 8 of the ~47 named prospects appear in both F01's and F05's lists, and in Champaign County both draw on the same ~200 owner-operated trades firms. Running both would split ~15 h/week. On structural economics F01 dominates: a hired seller's steady-state book is ~97-117 clients for F01 vs ~21-25 for F05, because churn is 4x lower.",
+     "evidence": "Prospect overlap computation; hired-seller steady-state calculation.",
+     "source_id": "RT1-S021; RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Pick one. Use F05-style free Google audits only as a door-opener if they cost no delivery time."
+    },
+    {
+     "rank": 7,
+     "category": "scaling / ceiling",
+     "criticism": "The organic ceiling of $350-550k SDE needs a full-time founder. The $60M route depends on an untested buy-and-build or a later trades acquisition. Neither is evidenced beyond rules of thumb (Poe 1x revenue, C; PE multiples, D).",
+     "evidence": "Analyst's own sources F01-S026/S037.",
+     "source_id": "F01-S026; F01-S037",
+     "grade": "C/D",
+     "what_would_resolve_it": "Treat it as a capital-generation and deal-flow vehicle, not the $60M engine. Have it judged on SDE per founder-hour."
+    }
+   ],
+   "validation_test_critique": "It mostly tests real demand: deposits and signed retainers from strangers. Four flaws. (1) The continue bar of 5 retainers sits far above the model's base-case trajectory (~1.5 clients by day 90), so the base case falls in 'pivot'. (2) The $350 price floor yields near-zero contribution once a bookkeeper delivers, so a 'pass' at $350 is a fail economically. (3) Churn, the variable that drives value, cannot be observed in 90 days. (4) Starting in December puts the test through the Feb 1 and mid-March deadlines with an uncredentialed preparer. That is a good stress test, but it is also how a first-season error happens. Fixes: a $450 average-price floor, a 6-month retention gate, an explicit access-granted metric, and no tax returns in season 1 except under a contract EA who signs.",
+   "base_case_is_really_base": "No. It assumes ~0.5 FTE of selling from year 2 on top of delivery and unmodelled tax-prep hours, i.e. a founder averaging 20+ h/week while premed. It also assumes churn better than Paychex and a $500 blend that needs high tax attach. RT1-corrected base: year-3 SDE ~$32k (not $65k), year-5 ~$46k, EBITDA after market wage ~$8k in year 3. The analyst's base is roughly the 'leaves premed' case.",
+   "questions_for_analyst": [
+    "Where in the model are the founder's return-preparation hours (~6 h/return) charged, and what happens to selling FTE in Feb-Apr?",
+    "What share of ICP firms already have a CPA preparing their returns, i.e. what tax attach rate does the $500 blend assume?",
+    "Why is base churn (1.5%) better than Paychex's 82-83% annual retention?",
+    "Why does 'continue' accept $350 when contribution at $350 is ~$67/month after bookkeeper labour?",
+    "What are QuickBooks Live Full Service bookkeeping's actual prices? It sits inside every target client's software.",
+    "Will the contract EA/CPA sign as preparer or only review? Who carries 6694 exposure in season 1?"
+   ],
+   "unable_to_verify": [
+    "Illinois Public Accounting Act text (ilga.gov blocked; not retried)",
+    "Gusto pricing and accountant-partner terms (HTTP 403)",
+    "QuickBooks Live price (not published)",
+    "Owner willingness to grant payroll/bank access to a student (no data; Hiscox study HTTP 402)",
+    "2027 MCAT dates (AAMC 404)",
+    "Whether LocaliQ-style or Paychex-style churn applies to a micro-firm's first 2 years"
+   ]
+  },
+  {
+   "id": "F05",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Above one person, the economics do not scale. With 5.5-6.5% monthly churn, a hired seller producing 1.4 clients/month sustains a book of only ~21-25 clients. At a realistic $600 fee that book contributes ~$5k/month against ~$6.1k of rep cost, so every hire beyond the founder loses money. The $750 fee itself equals WebFX's floor for small spenders and is 15-30% of the ~$2.6-5.6k/month spend that Google's own 'minimum 10 leads per week' recommendation implies. The corrected base (price $600, churn 6.5%, the analyst's own delivery capacity of ~5) is negative after staffing. F05 is a $30-60k/yr student job, not a business.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "unit economics / scaling",
+     "criticism": "Hired sellers and account managers do not pay at SMB-agency churn. Steady-state rep book = 0.7 x 2 / churn = ~25 clients at 5.5% (~$8.9k/month contribution vs $6.7k rep cost: thin) and ~21 at 6.5% with a $600 price ($5.0k vs $6.1k: negative). The model's base growth from year 4 depends on hires that barely break even.",
+     "evidence": "Recomputed with simulate() and a closed-form steady state.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Show a measured founder close rate and 6-month churn. If churn exceeds 5%, abandon the hiring plan and treat F05 as a capped side income."
+    },
+    {
+     "rank": 2,
+     "category": "price",
+     "criticism": "$750 is WebFX's Lite fee for $100-5,000 of monthly spend, from a large agency. Its own guidance is 10-20% of spend. Google recommends at least 10 leads/week on Maximize leads, so a typical contractor spends ~$2.6-5.6k/month at LocaliQ's CPLs, and $750 is 15-30% of that. The analyst's own LSA-only tier is $400. A 19-year-old with no case studies will realise below $750.",
+     "evidence": "WebFX pricing; Google bidding help; LocaliQ CPLs.",
+     "source_id": "RT1-S011; RT1-S009",
+     "grade": "C/A",
+     "what_would_resolve_it": "Measure the realised blended price at the day-90 renewal, not the pilot price."
+    },
+    {
+     "rank": 3,
+     "category": "platform dependence / AI",
+     "criticism": "The deliverable is shrinking. Lead disputes are now automatic credits; badges are merged; Maximize-leads and Target-CPL bidding automate bid management; AI Max and AI Mode ads automate Search (all A, analyst). What remains is setup, job types and reviews, which is largely one-time work. That argues for a setup fee, not a retainer.",
+     "evidence": "F05-S003/S005/S006/S022/S023; Google bidding help.",
+     "source_id": "RT1-S009",
+     "grade": "A",
+     "what_would_resolve_it": "Show in pilots that clients with management beat self-managed LSA on cost per booked job, against a baseline."
+    },
+    {
+     "rank": 4,
+     "category": "churn (graded B/E)",
+     "criticism": "The LocaliQ figure is revenue-weighted 'budget retention' with an undefined period in the passages I read. LocaliQ still lost 7% of customers net, despite a national salesforce. The AgencyAnalytics lifetimes (86% >1 yr) come from surviving, referral-fed agencies and do not apply to cold-called contractors. The analyst also misreads '85% referrals' as the share of new business; it is the share of agencies citing referrals.",
+     "evidence": "USA TODAY Co. 10-K; AgencyAnalytics methodology.",
+     "source_id": "RT1-S002; RT1-S012",
+     "grade": "A/B",
+     "what_would_resolve_it": "Use 6.5% base and 9% pessimistic until the founder's own cohort shows otherwise."
+    },
+    {
+     "rank": 5,
+     "category": "founder time double-count",
+     "criticism": "The analyst gives the founder 0.35 FTE of selling plus 9 clients of delivery while saying he has 15 h/week split 60/40. 25 h/month of delivery at 4-6 h per client is 4-6 clients, and setup adds 8-12 h per new client.",
+     "evidence": "Analyst's own model_spec text.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Set founder_delivery_capacity to 5 and founder_eff_y1 to 0.25."
+    },
+    {
+     "rank": 6,
+     "category": "validation timing",
+     "criticism": "Google verification 'takes 3-4 weeks after submitting your documents', and urgent trades (HVAC, plumbing, electrical) need extra technician background checks. A pilot signed in weeks 3-4 goes live around days 50-60, so the day-90 requirement of '45 days of live LSA data' and the '>=2 renewals at $700 by day 90' cannot both be met with real data. Owners will renew or churn on roughly 30 days of leads, in winter (roofing off-season).",
+     "evidence": "Google screening page.",
+     "source_id": "RT1-S010",
+     "grade": "A",
+     "what_would_resolve_it": "Target firms already running LSA (they have a baseline). Extend the decision point to day 120 and require a cost-per-booked-job baseline at signing."
+    },
+    {
+     "rank": 7,
+     "category": "market size / competition",
+     "criticism": "Champaign County has 97 employer establishments in the three trades and ~300-350 residential-facing firms across 7 counties (A/E). Incumbent vendors (RYNO/Blue Corona, Thryv, hibu, SearchKings) are already present (C). At 6.5% churn, a 30-client book needs ~2 new clients/month, i.e. ~7% of the residential pool every year, just to stay flat.",
+     "evidence": "F05-S001; F05-S030.",
+     "source_id": "F05-S001; F05-S030",
+     "grade": "A/C",
+     "what_would_resolve_it": "Accept remote selling across Midwest metros, which removes the in-person edge."
+    },
+    {
+     "rank": 8,
+     "category": "overlap with F01",
+     "criticism": "Same owners (8 shared named prospects). F05's only advantages are speed and a low trust barrier; F01 beats it on retention and on the acquisition path (practices at ~1x revenue vs agency books whose revenue churns).",
+     "evidence": "Prospect overlap computation.",
+     "source_id": "RT1-S021",
+     "grade": "E",
+     "what_would_resolve_it": "Choose one. F05-style audits can be the door-opener for F01, not a second business."
+    }
+   ],
+   "validation_test_critique": "It tests willingness to pay for a $400 pilot well. It does not credibly test the $700+ retained price, because Google verification (3-4 weeks after documents) leaves only ~30 days of live leads before the day-90 renewal. It also cannot observe 5.5-6.5% churn in 90 days, and 'continue' (3 clients by day 60) sits above the base trajectory (~1 client). The 'cost per booked job vs prior channel' kill test assumes owners know their prior cost per booked job, which most small contractors do not. Fixes: a day-120 decision, a baseline captured at signing, renewal at >=$600 after >=45 live days, and a separate metric for setup-fee-only demand.",
+   "base_case_is_really_base": "No. It uses WebFX's floor price ($750), delivery capacity (9) that its own hour budget does not support, and churn at the generous edge of the LocaliQ evidence. With RT1 corrections the founder-only steady state is ~5-9 clients x ~$600, about $3-5k/month of near-pure founder wage, and the staffed base loses money (min cumulative cash ~-$138k in the mechanical model).",
+   "questions_for_analyst": [
+    "What LSA cost per lead applies to Champaign HVAC/plumbing (U), and what ad spend does a pilot client need to commit?",
+    "How many of the 48 prospects already run LSA, and do they self-manage?",
+    "Why is founder_delivery_capacity 9 when your hour budget supports ~5?",
+    "How does the day-90 renewal get 45 days of live data if verification takes 3-4 weeks after documents?",
+    "What does SearchKings actually charge (U)? It is the self-described largest LSA manager and sells month-to-month with no setup fee.",
+    "Is the 95% LocaliQ budget retention monthly, and is it logo or revenue retention?"
+   ],
+   "unable_to_verify": [
+    "LSA per-lead prices by trade/metro",
+    "SearchKings / Scorpion fees",
+    "Definition/period of LocaliQ 'budget retention' in the passages read",
+    "Illinois statutes (ilga.gov blocked)"
+   ]
+  },
+  {
+   "id": "F04",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Even on the analyst's own inputs, a hired account executive is value-destroying. Steady-state book is 0.7 x 1.5 / 8% churn = ~13 clients, contributing ~$5.0k/month after SDR delivery against ~$9.1k/month of AE cost and commission. With churn corrected to 10% (pilots cannot show closed instrument deals inside 30-90 days) the base case hits ~-$140k cumulative cash. And the core pricing unit, pay-per-held-meeting, has no named firm publishing it. Incumbents sell SDR seats, and SalesHive refuses per-meeting pricing because of disputes.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "unit economics / scaling",
+     "criticism": "The business only works as the founder's own labour. With SDR delivery at $4,500 per 2.5 clients, contribution is ~$384/client/month. A hired AE's steady-state book (~10-13 clients) covers less than half its cost. The base model's year-5 EBITDA after market wage is -$29k on the analyst's own inputs.",
+     "evidence": "simulate() and the closed-form steady state on F04 model_spec.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Only a price of $3,500+ with churn of 6% or lower changes this. Both would need to be measured on paying clients."
+    },
+    {
+     "rank": 2,
+     "category": "price evidence",
+     "criticism": "No named firm publishes per-meeting prices. The two blog ranges contradict each other (D). SalesHive explicitly refuses per-meeting pricing (C). The market sells seats ($4,249-$11,950/month). The $2,800 hybrid is an invention to be tested, not a market price.",
+     "evidence": "Analyst sources F04-S010..S015.",
+     "source_id": "F04-S010; F04-S013",
+     "grade": "C/D",
+     "what_would_resolve_it": "Collect 5+ signed pilots at the stated per-meeting price."
+    },
+    {
+     "rank": 3,
+     "category": "churn / sales cycle",
+     "criticism": "Instrument and LIMS deals take months, and academic demand is shocked (Bruker 10-K, A). Clients therefore judge pilots on 'meetings' they cannot convert inside 2-4 months. Month-to-month contracts are the norm, so 8%/month is optimistic.",
+     "evidence": "Analyst's own Bruker and contract-term evidence.",
+     "source_id": "F04-S010; F04-S012",
+     "grade": "A/C",
+     "what_would_resolve_it": "Track a 6-month logo retention on the first 3 clients; require client-confirmed opportunities, not held meetings."
+    },
+    {
+     "rank": 4,
+     "category": "founder edge / credibility",
+     "criticism": "The 'science fluency' edge is that of a chemistry undergraduate. The buyers are vendor sales VPs, and the prospects are PhD lab managers. There is no local advantage: Illinois has only 19 analytical-instrument establishments (A). Many small makers sell through distributors and independent reps, a substitute the analyst did not examine.",
+     "evidence": "F04-S001/S002 counts; distributor substitution is RT1 judgement (E).",
+     "source_id": "F04-S002",
+     "grade": "A/E",
+     "what_would_resolve_it": "In the test, record how many vendors already use distributors or independent reps, and why they would add an SDR agency."
+    },
+    {
+     "rank": 5,
+     "category": "AI / DIY compression",
+     "criticism": "The tool stack is $100-400/month (Apollo $49-99, Instantly $47-94, Clay $54+). AI-SDR products are marketed as agents. A vendor with even one inside rep can replicate a light programme. The AI-SDR price level could not be verified.",
+     "evidence": "F04-S017..S020; Apollo page ('Run agents that work in the background').",
+     "source_id": "RT1-S016; RT1-S015",
+     "grade": "C/U",
+     "what_would_resolve_it": "Ask every lost prospect what they use instead."
+    },
+    {
+     "rank": 6,
+     "category": "deliverability / regulatory",
+     "criticism": "Delivery means high-volume cold email into a narrow scientific audience under Gmail's <0.1% spam guidance and CAN-SPAM, which has no B2B exception and $53,088 per email penalties. One bad campaign can burn domains for all clients.",
+     "evidence": "F04-S004/S006 (A).",
+     "source_id": "F04-S004",
+     "grade": "A",
+     "what_would_resolve_it": "Hold the per-client send volume and complaint rate in the test, and include it in the kill criteria (the analyst has partly done this)."
+    }
+   ],
+   "validation_test_critique": "It tests whether vendors pay a $500 refundable setup fee and a per-meeting fee, which is real money. But the free 'proof meetings' contaminate the signal. 'Continue' (2 clients at $1,500+ by day 90) is ~4x the base trajectory (~0.5 clients). Show rate and the 20% opportunity rate are judged by the client after only a few meetings, so the sample is tiny. 6-12 month churn, the decisive variable, is unobservable. A pass would not show that an employee-delivered business is viable. Add an SDR-delivered pilot gate: one client delivered by a hired student SDR at >=25% contribution.",
+   "base_case_is_really_base": "Partly. Years 1-3 (~$16-51k SDE) are a plausible founder wage. The year-4+ hiring path is not a base case: it destroys value on the analyst's own inputs (year-5 SDE ~$1.6k, EBITDA after wage -$29k), and the optimistic $625k year-3 SDE is not credible.",
+   "questions_for_analyst": [
+    "Name one firm that sells pay-per-held-meeting to lab or instrument vendors, with a price.",
+    "What share of the 43 prospects sell through distributors or independent reps, and why would they add an outsourced SDR?",
+    "How will a client judge a meeting's value inside a 30-90 day pilot when cycles run months?",
+    "Why model hired AEs at all, when the steady-state book cannot cover AE cost?"
+   ],
+   "unable_to_verify": [
+    "AI-SDR prices (Artisan page rendered without prices)",
+    "Per-meeting price levels in any niche",
+    "Show-rate benchmarks",
+    "Illinois telephone statutes"
+   ]
+  },
+  {
+   "id": "F09",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "On the analyst's own base inputs the business needs ~$81k of outside cash (cumulative cash trough around month 85) and loses money after a market wage in year 3 (-$10.9k). Replacing the below-median $16.50/h cleaner wage with the BLS median of $17.71/h (A) pushes the trough to ~-$150-196k. Under the brief's rule that backing must never make an unprofitable business viable, the base case does not qualify.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "working capital / profitability",
+     "criticism": "Base min cumulative cash is -$81.5k and EBITDA after market wage is negative in year 3 and only +$20k in year 5. Driver: 30 AR days against bi-weekly payroll, a 40% gross margin, and salaried supervisors hired in whole units.",
+     "evidence": "comparison_metrics.json; simulate() reproduction.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Demand cash-in-advance or autopay billing (AR <=5 days) and show >=38% realised gross margin, or the business is backing-dependent."
+    },
+    {
+     "rank": 2,
+     "category": "labour cost",
+     "criticism": "$16.50/h is below the BLS janitor median of $17.71 (national). The analyst's kill rule tolerates $18. The variable cost line is understated by 3-6 points, which halves contribution per account.",
+     "evidence": "F09-S033.",
+     "source_id": "F09-S033",
+     "grade": "A",
+     "what_would_resolve_it": "Price hourly offers in the test and record the actual hiring wage."
+    },
+    {
+     "rank": 3,
+     "category": "churn (graded E) and competition",
+     "criticism": "2.5%/month has no source (the analyst concedes U). Local evidence points to active price competition: 14 bids on a $988/month federal site won by a Miami firm, 40 employer firms plus 372 one-person janitorial businesses in the county, and RamClean with W-2 crews and GPS inspections. ABM contracts are cancellable on 30-90 days' notice.",
+     "evidence": "Analyst F09-S016/S001/S021/S024; RT1 could not retrieve any churn statistic.",
+     "source_id": "RT1-S019",
+     "grade": "A/U",
+     "what_would_resolve_it": "Measure 6-month retention on the first 5 accounts; no backing before that."
+    },
+    {
+     "rank": 4,
+     "category": "founder time / operations",
+     "criticism": "Cleaner call-outs happen in the evening and are unpredictable. A premed covering them breaks either coursework or service. The founder supervising 15 sites while selling at 0.3 FTE is inconsistent with a 15 h/week budget.",
+     "evidence": "Analyst's own time budget.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Have a second W-2 lead cleaner on call from account #2. Cap founder delivery capacity at ~10 sites."
+    },
+    {
+     "rank": 5,
+     "category": "validation measurement",
+     "criticism": "The founder cleans account #1 himself 'to learn true hours'. If his hours are not costed at the W-2 rate, the '>=35% realised gross margin' threshold is met artificially.",
+     "evidence": "Analyst's test design.",
+     "source_id": "RT1-S020",
+     "grade": "E",
+     "what_would_resolve_it": "Cost all hours, including his, at a loaded $20.7/h in the margin calculation."
+    },
+    {
+     "rank": 6,
+     "category": "ceiling / $60M relevance",
+     "criticism": "The ceiling as an owner-run Champaign-Urbana firm is $50-180k (analyst). Asking multiples are 1.3-3x SDE (D). The path to scale is a facility-services roll-up for which there is no evidence the founder can finance or operate it.",
+     "evidence": "F09-S032.",
+     "source_id": "F09-S032",
+     "grade": "D",
+     "what_would_resolve_it": "Not resolvable at this stage; treat it as an operating apprenticeship."
+    }
+   ],
+   "validation_test_critique": "It tests demand properly: signed agreements and paid invoices from strangers, with local A-grade price anchors. Weaknesses: 'continue' at 3 agreements is above the base trajectory (~0.8 accounts by day 90). Margin is measured on tiny samples, one of them founder-cleaned. Churn and cleaner turnover are unobservable in 90 days. There is no working-capital criterion, although cash is what breaks the base case. Add AR <=10 days, all hours costed at the loaded W-2 rate, and a 6-month retention gate.",
+   "base_case_is_really_base": "No as a business. It is cash-negative (needs ~$81k from outside by about month 85) and loses money after a market wage through year 4. With a median wage the trough is ~-$150-196k. The realistic standalone outcome is a $5-20k/yr operating apprenticeship.",
+   "questions_for_analyst": [
+    "Who funds the ~$81k working-capital trough in your base, and does that violate the brief's backing rule?",
+    "Why is the cleaner wage below the BLS median when the kill rule accepts $18/h?",
+    "What evidence supports 2.5%/month churn for small accounts?",
+    "Can clients be billed in advance by autopay, i.e. is AR of 30 days necessary?"
+   ],
+   "unable_to_verify": [
+    "Small-janitorial customer churn (CleanLink 500, sweptworks 404)",
+    "Champaign MSA janitor wages (BLS blocked)",
+    "Franchise Item 19s",
+    "Urbana licensing"
+   ]
+  }
+ ],
+ "cross_cutting_findings": [
+  "Founder time is counted twice in all four base cases. Each gives the founder 0.3-0.5 FTE of selling (0.45-0.5 from year 2) and separately has him deliver 2-15 accounts. That implies ~20+ h/week averaged over the year while premed. The analysts' base cases are effectively 'part-time premed, full-time summers'. The honest base for a student who stays premed is closer to each pessimistic founder_eff. The coordinator should present every base as conditional on the premed decision.",
+  "Every 90-day 'continue' threshold sits 2-6x above the model's own base-case trajectory at day 90: F01 5 vs ~1.5 clients; F05 3 vs ~1; F04 2 vs ~0.5; F09 3 vs ~0.8. So either the bases are too low or the tests are top-decile bars. The base case lands in 'pivot' in every item. The tests also cannot observe churn, the input that drives value in all four (expected churn events in 90 days are well under 1).",
+  "Hired-seller steady-state economics separate the four cleanly. A rep's sustainable book = productivity x close rate / churn. F01 ~97-117 clients (contribution well above cost); F05 ~21-25 (about break-even); F04 ~10-13 (below cost); F09 needs a supervisor layer and working capital. Only the low-churn model (F01) benefits from capital in the way the brief requires.",
+  "Churn evidence that does exist is primary (Paychex 82-83% annual payroll retention; LocaliQ ~95% budget retention with a 7% customer decline). It favours bookkeeping and payroll over marketing services by roughly 4x on monthly churn.",
+  "F01 and F05 are the same go-to-market against the same ~200 Champaign County trades owners (8 shared named prospects). They should not both be finalists as separate businesses: F01 dominates on retention, capital usefulness and exit path; F05 only on speed and trust barrier.",
+  "The model charges the founder's market wage only on selling FTE, not on delivery hours, so 'EBITDA after market wage' is overstated in every founder-delivery year (worst for F04, where the founder spends ~22-30 h per client-month)."
+ ],
+ "ranking_among_assigned": [
+  {
+   "id": "F01",
+   "rank": 1,
+   "reason": "The only one with primary-evidenced low churn (Paychex A). A hired seller's book covers its cost ~2-3x, so capital can buy acquisitions of practices at ~1x revenue, and it gives the best deal-flow toward a trades acquisition. Revisions needed: tax-season time, trust test, price floor."
+  },
+  {
+   "id": "F05",
+   "rank": 2,
+   "reason": "The fastest and cheapest paid test with the lowest trust barrier, but a founder wage. Staffing and capital do not pay at 5.5-6.5% churn and a ~$600 realistic fee. Best used as a door-opener for F01, not a separate business."
+  },
+  {
+   "id": "F09",
+   "rank": 3,
+   "reason": "Real local demand with A-grade price anchors and a plausible roll-up path, but the base needs outside working capital and loses money after a market wage. Operationally hostile to a premed schedule."
+  },
+  {
+   "id": "F04",
+   "rank": 4,
+   "reason": "No local edge and no evidenced per-meeting price. Long sales cycles drive churn. Hired AEs destroy value even on the analyst's inputs. It is a high hourly student wage, not an enterprise."
+  }
+ ]
+}

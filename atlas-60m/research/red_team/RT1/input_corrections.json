@@ -1,0 +1,76 @@
+{
+ "F01": {
+  "monthly_churn": {
+   "p": 0.025,
+   "b": 0.018,
+   "o": 0.013,
+   "reason": "Paychex FY2026 10-K (A, RT1-S001): payroll client retention 82-83%/yr = ~1.6%/month for a 50-year national incumbent on 30-day terms. A new firm run by a 19-year-old, serving construction firms (BLS 5-yr survival 56%, F01-S028), should not beat the incumbent. Analyst's 1.5% sits at the optimistic edge, not base."
+  },
+  "founder_eff_y1": {
+   "p": 0.15,
+   "b": 0.25,
+   "o": 0.35,
+   "reason": "Spring semester runs Jan 19-May 13 2027 (A, RT1-S005) and overlaps the W-2/1099 deadline Feb 1 2027 (A, RT1-S004), 1120-S due mid-March (A, RT1-S003) and April 15. The founder prepares every return himself (analyst ops table: ~6 h/return) and is the only person able to fix catch-ups, so Feb-Apr selling time is close to zero. The analyst averaged this away."
+  },
+  "founder_eff_y2p": {
+   "p": 0.3,
+   "b": 0.4,
+   "o": 0.7,
+   "reason": "At ~30 clients the analyst's own 6 h/return means ~180 h of return prep packed into Feb-Apr. That is ~15 h/week for 12 weeks, his entire stated term-time budget, and the model does not charge it anywhere. 0.5 FTE of selling on top of delivery and tax prep implies ~20+ h/week averaged over the year while premed. 0.4 is the honest base."
+  },
+  "recurring_rev_per_cust_month": {
+   "p": 325,
+   "b": 425,
+   "o": 600,
+   "reason": "The $500 blend assumes most clients also buy the $1,500-2,500 return from a 19-year-old PTIN holder in years 1-3. Most 3-10 employee trades owners already have a CPA for returns, and the analyst's own retainer tier for <=10 employees is $450 before tax. The analyst's own continue threshold accepts $350. Pilot Essentials $99 (C, RT1-S007) and QuickBooks Live, sold inside the client's own software (C, RT1-S008), cap the plain-books component."
+  }
+ },
+ "F05": {
+  "recurring_rev_per_cust_month": {
+   "p": 450,
+   "b": 600,
+   "o": 800,
+   "reason": "WebFX (C, RT1-S011): the norm is 10-20% of spend, and $750 is WebFX's own floor for $100-5,000/month of spend, from a large established agency. Google recommends at least 10 leads/week on Maximize leads (A, RT1-S009); at LocaliQ's ~$60-130 per lead (C, F05-S015/S016) that is ~$2.6-5.6k/month of spend. 10-20% of that is $260-1,100. An unknown 19-year-old must price below WebFX's floor, and the analyst's own LSA-only tier is $400."
+  },
+  "monthly_churn": {
+   "p": 0.09,
+   "b": 0.065,
+   "o": 0.045,
+   "reason": "LocaliQ (A, RT1-S002) averages 95% budget retention with a large brand and sales and service staff, yet its customer count still fell 7%. A new agency whose offer steps from a $400 pilot to $750 adds early-life churn. The definition of the 95% figure was not visible in the 10-K passages read, so 5.5% as base is generous."
+  },
+  "founder_delivery_capacity": {
+   "p": 4,
+   "b": 5,
+   "o": 8,
+   "reason": "Internal inconsistency. The analyst says ~25 h/month is available for delivery in term at 4-6 h per client per month, which supports 4-6 clients, not 9. Setup takes another 8-12 h per new client. 9 double-counts founder hours already used as 0.35-0.5 FTE of selling."
+  },
+  "founder_eff_y1": {
+   "p": 0.2,
+   "b": 0.25,
+   "o": 0.35,
+   "reason": "The analyst's own split is 60% selling of 15 h/week, about 9 h. Under the convention F01 uses (9 h ~ 0.25-0.3 FTE) that is ~0.25, not 0.35."
+  }
+ },
+ "F04": {
+  "monthly_churn": {
+   "p": 0.15,
+   "b": 0.1,
+   "o": 0.07,
+   "reason": "Contracts are month-to-month across the market (C, F04-S010/S012/S013). Instrument and LIMS cycles run months (analyst), so a 30-90 day pilot cannot show closed revenue. SalesHive refuses per-meeting pricing because it drives disputes over meeting quality (C). Add the academic demand shock (A, Bruker 10-K). 8% (~12-month life) is the optimistic case for a per-meeting offer from an unknown vendor."
+  }
+ },
+ "F09": {
+  "variable_cost_pct": {
+   "p": 0.7,
+   "b": 0.63,
+   "o": 0.58,
+   "reason": "Base wage of $16.50/h is below the BLS janitor median of $17.71/h (A, F09-S033), and the analyst's own kill rule tolerates $18/h. At $17.71 + ~17% burden = ~$20.7/h against $38-42 billed per labour-hour, plus travel and supplies, variable cost is ~61-66%, not 60%. Cleaner turnover forces pay at or above the median."
+  },
+  "founder_delivery_capacity": {
+   "p": 8,
+   "b": 10,
+   "o": 15,
+   "reason": "Internal inconsistency. With 15 h/week of which 6-9 h is selling, 6-9 h/week remains for inspections, scheduling, hiring and call-out cover. 15 sites at ~1 h/site-week of inspection alone exceeds that."
+  }
+ }
+}

@@ -1,0 +1,277 @@
+{
+ "rt_id": "RT2",
+ "items": [
+  {
+   "id": "F07",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "The 'local gap' is measured wrongly. The analyst counted certifiers physically in Illinois (7). NSF's own directory also has a service-location search, and 57 accredited certifiers list Illinois as a service area, including several in Indianapolis (about 2 hours from Champaign, closer than Chicago), Fort Wayne, Ohio, Michigan and Wisconsin. UIUC's DRS also says departmental safety contacts already coordinate certification 'with a qualified vendor' and keeps a list of vendors who have certified on campus. So the cabinets are already being certified every year by routed incumbents. The gap is distance from existing vendors, not unmet demand. The only door into BSC work (the NSF accreditation reports) runs through those same incumbents: 6 of the 7 Illinois certifiers were accredited since 2020 while working inside existing firms.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "underestimated competition / unverified demand",
+     "criticism": "'7 NSF certifiers in IL, none in central IL' is a physical-location count. Service-location search returns 57 certifiers serving Illinois (Lewis Testing, CBRE and others in Indianapolis; Winergy Fort Wayne; Integra (OH) naming Illinois explicitly; Quality Air (MI); Class 1 Air (WI); TSS; ENV Services). UIUC cabinets are already certified annually (DRS reminders, vendor list on request), so a new entrant must displace an incumbent on price or service, not fill a vacuum.",
+     "evidence": "NSF service-location listing 2026-12-05; DRS BSC page",
+     "source_id": "RT2-S002",
+     "grade": "A",
+     "what_would_resolve_it": "Get the DRS vendor list legitimately (via a lab the founder works in, disclosed), and ask 10 department safety contacts who certifies now, the price, the lead time and any complaints. The gap is real only if most say 'waits of more than 6 weeks' or 'more than $300'."
+    },
+    {
+     "rank": 2,
+     "category": "regulatory/credential barrier; age and time",
+     "criticism": "The NSF route (analyst: 20 supervised reports incl. 5 on B2 cabinets, an 8-hour practical) is not verified; RT2's fetch of the NSF page failed too. Every IL certifier earned it as an employee of a certifier firm. That firm is the founder's future competitor and has no reason to train a 15 h/week student and then let him take central-Illinois routes; expect a non-compete. UIUC cabinets are mostly A2 (DRS), so 5 B2 reports are hard to log locally. Weekday field work clashes with premed classes.",
+     "evidence": "NSF IL listing dates (2016, 2020, 2021, 2022, 2025, 2025, 2026, all at firms); DRS 'Most BSCs on Campus are Class II Type A2'",
+     "source_id": "RT2-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Get a written apprenticeship or subcontract offer from a named certifier that allows independent central-IL work, before spending anything on BSC."
+    },
+    {
+     "rank": 3,
+     "category": "overestimated margins / model base case",
+     "criticism": "The base rate of $55/account/month blends in BSC revenue from month 4, even though BSC cannot start for 1–2+ years. The analyst's own pipette-only account is about $41. On top of that, 5%/yr price growth counts the same mix shift a second time, and capex is charged at 12% of revenue forever (about $168k over 10 years, against a $30–40k kit). With $40, 3% and 5%, base year-3 SDE falls from $35k to $21k (EBITDA after market wage about −$4k), and years 5–10 turn negative once the model hires a technician.",
+     "evidence": "RT2 re-run of simulate()",
+     "source_id": "RT2-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Model two phases explicitly: pipette-only until an accreditation month, then BSC as a separate revenue line and the kit as a lump capex."
+    },
+    {
+     "rank": 4,
+     "category": "model mechanics",
+     "criticism": "The year-5 dip comes from the model, not from a decision anyone would make. simulate() hires a whole $62k/yr technician the month active accounts pass 120, while base growth is only about 4 accounts a month, so the tech sits mostly idle for years (y4 SDE $44.5k → y5 $10.7k). The −$90k minimum cash is mainly owner draws ($1k/month from month 30, about $91k by month 120) plus the 12% capex. With draws at zero, the low point is −$12.7k. With capex% at zero, it is −$11.4k. So the 'funding need' is presentation. The real point underneath: at pipette prices, a full-time technician does not pay for himself until about 250 accounts.",
+     "evidence": "simulate() decomposition",
+     "source_id": "RT2-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Let founder capacity rise on graduation, or allow part-time techs; report draws separately from the funding need."
+    },
+    {
+     "rank": 5,
+     "category": "commodity pricing / differentiation",
+     "criticism": "The pipette entry layer is priced by travelling vendors at $17.50–25.50 (an ISO 17025-accredited one at $24). The founder would be unaccredited, quoting $28, against Novamed, which already serves the Peoria federal lab. Unaccredited certificates exclude CLIA/GLP/cGMP buyers. Also, ISO 8655-6 asks for a 0.001 mg-readable balance for pipettes of 10 µL and below (E: my reading of the standard; not verified). That means the $4.3k semi-micro balance cannot properly calibrate the common P2/P10 pipettes, and a microbalance costs several times more.",
+     "evidence": "F07-S014/S015 prices; ISO 8655-6 balance table not accessible",
+     "source_id": "F07-S014",
+     "grade": "C",
+     "what_would_resolve_it": "Check the ISO 8655-6:2022 resolution table before buying anything; confirm $28 is paid by at least 8 labs."
+    },
+    {
+     "rank": 6,
+     "category": "procurement/COI",
+     "criticism": "There is no statutory COI bar: 30 ILCS 500/50-13 covers only state employees paid more than 60% of the Governor's salary. But UIUC's internal conflict-of-commitment policy and supplier onboarding could not be read (403/404). If the founder is a paid lab employee, selling to his own lab or department needs written disclosure. T21 itself warned not to request the DRS vendor list 'as a business without disclosure'.",
+     "evidence": "FindLaw 50-13; UIUC policy fetch failed",
+     "source_id": "RT2-S009",
+     "grade": "A",
+     "what_would_resolve_it": "Read the UIUC conflict-of-commitment policy and the supplier registration requirements in person or through the student-employee handbook."
+    },
+    {
+     "rank": 7,
+     "category": "recession/insourcing",
+     "criticism": "Universities can insource BSC work: UW Seattle's in-house rate is $432, and UW-Madison runs an EH&S programme. UIUC already insources fume hoods. Federal research cuts reduce cabinet counts and PI budgets.",
+     "evidence": "F07-S005/S006, RT2-S005",
+     "source_id": "RT2-S005",
+     "grade": "B",
+     "what_would_resolve_it": "Ask DRS/OSH whether in-house BSC certification has been considered."
+    },
+    {
+     "rank": 8,
+     "category": "founder fit",
+     "criticism": "The science background helps him get into PI labs and talk GLP/ISO, but BSC certification is airflow, HEPA and electrical technician work learned by apprenticeship. Chemistry and premed do not shorten the accreditation path. The advantage is partly a story.",
+     "evidence": "Eagleson syllabus (airflow, duct traverse, electrical troubleshooting)",
+     "source_id": "RT2-S006",
+     "grade": "C",
+     "what_would_resolve_it": "n/a"
+    }
+   ],
+   "validation_test_critique": "It mostly tests the wrong layer. 150 committed pipettes at $25 or more is about $3.75k of commodity revenue; that shows labs will try a cheaper local vendor, not that the business works. The BSC threshold (40 cabinets under LOI at $225 or more) is a costless, non-binding signal: labs may only use accredited certifiers, so an LOI to an unaccredited student shows politeness, not switching. The kill rule of an average under $20 is below the whole market floor and will almost never trigger. The test that matters is on the supply side: a signed apprenticeship or subcontract from an incumbent that allows central-IL work, plus department safety contacts committing POs to a partner-performed calibration day.",
+   "base_case_is_really_base": "No. It bills BSC revenue from month 4 before any accreditation, counts mix-shift price growth twice, keeps the founder at 0.5 FTE for ten years, and hires a full-time technician with no economic rationale. Corrected base: year-3 SDE about $21k (mostly his wage) and roughly break-even or negative EBITDA after market wage through year 10.",
+   "questions_for_analyst": [
+    "What does the NSF service-location search show for Illinois, and who certifies UIUC's cabinets today, at what price?",
+    "Which certifier would supervise the 20 reports (5 on B2), and on what non-compete terms?",
+    "How many B2 cabinets exist within 90 minutes of Champaign?",
+    "Why does base revenue include BSC from month 4?",
+    "Does ISO 8655-6:2022 require a microbalance for ≤10 µL pipettes, and how much does one cost?",
+    "Why does the model hire a $62k technician at 121 accounts with about 4 new accounts a month?"
+   ],
+   "unable_to_verify": [
+    "NSF accreditation requirements and fees (nsf.org 403; Wayback unreachable)",
+    "UIUC conflict-of-commitment and purchasing policies (403/404)",
+    "UIUC BSC count and current vendors (DRS list available only on request)",
+    "ISO 8655-6:2022 balance-resolution table"
+   ]
+  },
+  {
+   "id": "F06",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Supply, not demand or founder time, is the binding constraint, and the model ignores it. The State of Illinois surplus auction site (iBid) showed 'No items found' in Lab Equipment on 2026-12-05 and had no University of Illinois storefront. Viewing at the state warehouse is 'Virtual Only', so he cannot inspect before he buys. The analyst found 9 centrifuge lots nationally on Public Surplus. Yet the base demand ceiling of 40 units a month never binds. With a realistic 6 a month the base barely changes (it is founder-capped anyway), but the optimistic scale-up collapses: the 5 hired sourcers have nothing to source.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "supply constraint / scaling",
+     "criticism": "Accessible public lab-equipment supply is thin. iBid IL Lab Equipment had 0 lots, there was no UIUC storefront, and viewing is virtual only. Public Surplus had 9 centrifuge, 5 incubator and 4 microscope lots nationally (analyst). Professional repeat bidders already compete for these lots. Optimistic hiring of 1–5 sourcers is impossible without proprietary supply (consignment or lab cleanouts).",
+     "evidence": "iBid 2026-12-05",
+     "source_id": "RT2-S007",
+     "grade": "B",
+     "what_would_resolve_it": "Week-1 evidence of a recurring channel: written UIUC surplus access rules plus 8 or more qualifying lots a month within 250 miles, logged for 8 weeks."
+    },
+    {
+     "rank": 2,
+     "category": "unverifiable prices / overestimated margins",
+     "criticism": "The ASP of $1,100 and the 25% acquisition cost come from asking prices (LabX lots, Marshall recertified with a 6-month warranty). No sold price or hammer price was observed. The base mix includes low-value benchtop gear. At $900 ASP and a 6/month cap, base year-3 SDE is about $20k and EBITDA after wage about −$2.5k.",
+     "evidence": "Analyst F06 summary; RT2 re-run",
+     "source_id": "RT2-S017",
+     "grade": "D/E",
+     "what_would_resolve_it": "A 100-comp eBay sold sheet built manually in a browser (bots are blocked), plus 10 completed buy-sell cycles."
+    },
+    {
+     "rank": 3,
+     "category": "weak earnings / wage not profit",
+     "criticism": "Base owner earnings of $20–26k for about 7–8 h per unit is a part-time wage (about $45–60/h before risk). It is not an asset: the exit is close to zero because it depends on the founder.",
+     "evidence": "comparison_metrics",
+     "source_id": "RT2-S018",
+     "grade": "E",
+     "what_would_resolve_it": "n/a"
+    },
+    {
+     "rank": 4,
+     "category": "platform dependence",
+     "criticism": "eBay takes 13.6%, and it plus LabX is the main sales channel. Returns and freight damage on heavy, fragile instruments, and buyer disputes, carry eBay's policy risk.",
+     "evidence": "F06-S001",
+     "source_id": "RT2-S018",
+     "grade": "A",
+     "what_would_resolve_it": "Measure the direct-buyer share by day 90."
+    },
+    {
+     "rank": 5,
+     "category": "regulatory/ethical",
+     "criticism": "There are real hazards (decontamination under OSHA 1910.1030, radioactive-source devices, refrigerants), and the analyst handles them sensibly. If the founder sells consigned equipment from UIUC labs he works in, that raises state-property and COI questions: university-owned equipment generally cannot be consigned by a PI to a private reseller.",
+     "evidence": "State surplus rules not fetched (ilga blocked)",
+     "source_id": "RT2-S020",
+     "grade": "U",
+     "what_would_resolve_it": "Get UIUC property-disposal rules in writing before any consignment pitch to UIUC labs."
+    },
+    {
+     "rank": 6,
+     "category": "founder fit",
+     "criticism": "The science background is genuinely useful here (valuing instruments, function testing, credibility with lab managers), but that advantage applies to a business with a low ceiling.",
+     "evidence": "n/a",
+     "source_id": "RT2-S017",
+     "grade": "E",
+     "what_would_resolve_it": "n/a"
+    }
+   ],
+   "validation_test_critique": "It is the most honest test of the three: real money, real sales, measured contribution and $/hour. But 6 units is too few for the contribution percentage to mean much. The 'buy at 30% or less of median sold comp' rule depends on sold data the analyst could not observe. The most important threshold, 8 or more qualified buying opportunities a month within 250 miles, should be the primary gate rather than one item in a list of conditions. Add: at least half the units must come from a repeatable source, not one-off luck.",
+   "base_case_is_really_base": "Partly. It is a modest part-time base and honestly labelled. But it is built on asking-price anchors (D), and its supply ceiling (40/month) is not evidenced. The optimistic case (y10 SDE $914k) depends on supply that does not appear to exist.",
+   "questions_for_analyst": [
+    "How does UIUC dispose of lab surplus, and can a student reseller buy it?",
+    "How many qualifying lots closed within 250 miles in the last 90 days, and at what hammer prices?",
+    "What is the realised eBay sold median for the 15 target models?",
+    "Can UIUC-owned equipment be consigned by a PI at all?"
+   ],
+   "unable_to_verify": [
+    "eBay sold prices (403)",
+    "GovDeals/EquipNet volumes",
+    "UIUC surplus channel (OBFS pages 404)",
+    "Illinois state-property statute (ilga blocked)"
+   ]
+  },
+  {
+   "id": "F08",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The ICP the analyst can actually reach (newly enumerated Illinois organisations, about 70% counselors, social workers and NPs) is the population free platforms already serve. Grow, Headway and Alma credential them for free and bill payers for them ('Clients pay $21/session' with insurance). Therapy practices can also self-bill in SimplePractice at $1.79 a claim (about $320 a month for 180 claims, against $1,100 a month at 6%). Offshore billers publish 2.49–2.99% starting rates, and CareCloud says offshore labour costs 15–17% of US labour. With a blended $950 a month, $400 onboarding and a 0.5-FTE founder, base year-3 SDE goes from $34k to about −$11k. The business works only if he pivots to complex-billing specialties (PT/OT/SLP, chiropractic, multi-provider groups) and grows by buying books on earn-out.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "insufficient differentiation / commoditisation",
+     "criticism": "The credentialing entry offer is free or $99–149 (Grow, Headway, Alma; MedSole $99; SimplePractice $149, free on sign-up). The recurring billing is squeezed by DIY at $1.79/claim and offshore at 2.5–3%. A US-based student biller at 6% has a plausible but unproven niche: practices with high denial rates that want a local, accountable firm.",
+     "evidence": "SimplePractice pricing; MedSole blog",
+     "source_id": "RT2-S014",
+     "grade": "C",
+     "what_would_resolve_it": "Day-90 data: share of lost prospects citing free platforms or DIY, and the fee actually signed."
+    },
+    {
+     "rank": 2,
+     "category": "unverified demand / acquisition cost",
+     "criticism": "The close rate (1.4 billing clients per FTE-month) and churn (2%/month) have no benchmark, as the analyst admits. Billing switching takes 45–90 days, and trust in a 19-year-old handling PHI and cash flow is the biggest barrier. The base hires sellers in year 3 regardless of results.",
+     "evidence": "F08 funnel (E)",
+     "source_id": "RT2-S018",
+     "grade": "E",
+     "what_would_resolve_it": "Measured closes from the $1k test; tie seller hires to evidence in the model."
+    },
+    {
+     "rank": 3,
+     "category": "regulatory (Medicaid percentage rule omitted)",
+     "criticism": "The analyst cites Medicare's 42 CFR 424.73 but not Medicaid's 42 CFR 447.10(f). Where a billing agent receives payment, it bars any percentage fee. Counselors and social workers depend heavily on Illinois Medicaid MCOs, so every percentage contract must route payment to an account the practice controls. Illinois fee-splitting risk for non-physicians looks lower than feared: the Social Work Act 225 ILCS 20/19(1)(l) bans only compensation for services 'not actually rendered' and carves out bona fide independent-contractor arrangements.",
+     "evidence": "Cornell 447.10; FindLaw 225 ILCS 20/19",
+     "source_id": "RT2-S011",
+     "grade": "A",
+     "what_would_resolve_it": "Get a contract template reviewed by counsel covering 22.2(d), 447.10 and 424.73, with deposits going to a practice-controlled lockbox."
+    },
+    {
+     "rank": 4,
+     "category": "HIPAA burden understated",
+     "criticism": "Penalties are understated. The analyst cites the unadjusted $100–$50k. The 2025 inflation-adjusted figures are $145–$73,011 per violation, with an annual cap of $2.19M. As a business associate, the founder needs a Security Rule risk analysis, BAAs, MFA, encrypted devices and cyber cover from day one. Insurance medians quoted are for all industries; healthcare billing will cost more.",
+     "evidence": "45 CFR 102.3",
+     "source_id": "RT2-S012",
+     "grade": "A",
+     "what_would_resolve_it": "Get real quotes for cyber and E&O as a healthcare business associate (read-only online quote pages)."
+    },
+    {
+     "rank": 5,
+     "category": "model mechanics",
+     "criticism": "The base case sits on 0.6 founder FTE (other analysts use 0.5) and a 6% fee. The pessimistic case's −$742k is an artefact of fixed opex growing 40% a year compounded with only 7 clients, so it is not informative. The optimistic SDE margin of about 59% (y3 $675k on $1.14M) is far above what scaled RCM firms earn.",
+     "evidence": "RT2 re-run",
+     "source_id": "RT2-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Cap fixed-opex growth to scale; benchmark optimistic margins."
+    },
+    {
+     "rank": 6,
+     "category": "founder fit",
+     "criticism": "The premed/science background adds almost nothing to payer enrollment, claims scrubbing and AR follow-up. These are process and administrative skills where offshore teams compete. The fit is mostly a story, apart from comfort with clinicians and medical vocabulary.",
+     "evidence": "n/a",
+     "source_id": "RT2-S015",
+     "grade": "E",
+     "what_would_resolve_it": "n/a"
+    }
+   ],
+   "validation_test_critique": "The 8 paid credentialing clients (about $3k) test the commoditised hook, not the business. The '2 signed billing agreements at 5% or more' gate is the right one, but n=2 is weak, and a signature is not a working account. Require at least 1 month of live claims, with measured founder hours per client and fee realised (the $500 contribution figure depends on 10 clients per biller). The kill trigger ('more than 40% say they'll use free credentialing') is meaningful and should apply to billing too: kill if more than 40% of qualified billing prospects say DIY/EHR or offshore at 3% or less is good enough.",
+   "base_case_is_really_base": "No. The 6% fee, the 1.4 closes per FTE-month, 0.6 founder FTE and $700 of onboarding revenue are all at the hopeful end. Corrected base: year-3 SDE about −$11k, year-5 about $22k, year-10 about $350k, provided seller hires happen as scripted.",
+   "questions_for_analyst": [
+    "What share of the 117 new target orgs a month are already on Grow, Headway, Alma or Rula, or self-billing in an EHR?",
+    "What fee have real small PT/OT/SLP practices in Illinois signed recently?",
+    "Is the Medicaid 447.10(f) structure built into the contract?",
+    "What is the realistic number of claims per biller once denials, appeals, patient statements and calls are included?",
+    "Was the Medical Practice Act's repeal/sunset date extended?"
+   ],
+   "unable_to_verify": [
+    "Headway clinician billing terms (403)",
+    "RevNu acquisition note in CareCloud 10-K (not reached)",
+    "Medical Practice Act sunset (ilga blocked)",
+    "Funnel and churn benchmarks (none public)"
+   ]
+  }
+ ],
+ "cross_cutting_findings": [
+  "simulate() charges the founder's market wage only on his selling FTE (column C), not on the hours he spends delivering. In founder-delivered businesses (F06, F07, early F08), 'EBITDA after market wage' is therefore overstated.",
+  "Delivery staff are hired in whole FTEs the moment active customers exceed founder capacity, whatever the economics. This produces step dips (F07 year 5; F08 year 3 with a seller hire) that no operator would choose. Founder FTE is also flat from year 2 to year 10, with no graduation step.",
+  "min_cum_cash includes owner draws. F07's −$90k 'funding need' is about $91k of draws plus overstated capex; the real business trough is about −$13k.",
+  "Fixed opex grows at a compound rate regardless of scale (F08 pessimistic 40%/yr gives about $12k/month overhead with 7 clients), so pessimistic losses are mechanically inflated and not decision-useful.",
+  "Tax is charged on each positive month with no loss offset; this is minor.",
+  "All three are founder-labour businesses whose year-3 'owner earnings' are mostly a wage ($20–35k corrected), far below the $60M trajectory. Only F08 (book acquisitions on earn-out) and F07 (roll-up of certifiers, as Transcat does) have a credible capital-absorbing path, and both need years of proof first.",
+  "The science/premed background is a real edge only in F06 (valuing instruments) and partly in F07 (getting into labs). It is a story in F08. In all three, premed time demands are the main execution risk."
+ ],
+ "ranking_among_assigned": [
+  {
+   "id": "F08",
+   "rank": 1,
+   "reason": "Recurring revenue, legal to do at 19, and capital turns into EBITDA through earn-out book acquisitions (0.4–0.7x revenue). It needs a pivot away from therapy practices that free platforms serve and a lower fee assumption."
+  },
+  {
+   "id": "F07",
+   "rank": 2,
+   "reason": "Demand is mandated and recurring, and there are real strategic acquirers (Transcat paid 1–3.7x revenue). But the profitable BSC layer is gated by incumbents and the entry layer is a commodity. Better pursued as a paid summer apprenticeship or a later acquisition than as a founder start-up."
+  },
+  {
+   "id": "F06",
+   "rank": 3,
+   "reason": "The cheapest honest test and a genuine fit, but the ceiling is supply-capped and the business is a part-time wage with no exit value. Useful only as a skills/network side project."
+  }
+ ]
+}

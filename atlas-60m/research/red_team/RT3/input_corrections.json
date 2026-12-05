@@ -1,0 +1,22 @@
+{
+  "F03": {
+    "new_cust_per_seller_month": {"p": 2, "b": 3.5, "o": 6,
+      "reason": "Analyst's 3/5/8 is the Reagan survivor rate (successful young producers, full-time, at median-$23M agencies with leads and carrier markets; RT3-S013/F03-S010, B). The same spec discounts hired producers by the ~50% failure rate (rep_productivity 0.55) but applies no failure discount to the founder himself, a part-time 19-year-old writing through an aggregator where the carrier's sales team may contact the prospect (RT3-S007, C). Survivor-weighted expectation is ~0.55-0.7 of the survivor rate -> base 3.5."},
+    "recurring_rev_per_cust_month": {"p": 25, "b": 50, "o": 90,
+      "reason": "Base $75/month implies an $8.5k average account premium (E). Insureon medians for the small businesses a newcomer actually wins are BOP $83/month and WC $54/month (~$1.6k/yr premium -> ~$160/yr agency commission after the 30% network share; F03-S024/S025, C); contractors' WC $179/month. A mix weighted to micro accounts with some 10-20-employee contractors gives ~$5-6k premium -> ~$50/month retained commission. Optimistic $90 requires a deliberately larger-account niche."}
+  },
+  "F10": {
+    "launch_lag_months": {"p": 96, "b": 66, "o": 48,
+      "reason": "SOP 50 10 8.1 requires the buyer to have been employed/actively participating for 'at least the last 24 consecutive months' preceding the application (RT3-S001, A). Base 54 assumes full-time employment begins right after graduation AND the owner sells AND the lender closes the month the clock completes (zero slack). Adding ~12 months for seller timing, LOI, valuation, SBA processing and the IDPH licence re-issue (non-transferable licence, F10-S009) gives 66; pessimistic covers a switch of employer (clock restarts)."},
+    "owner_draw_start_month": {"p": 108, "b": 79, "o": 61,
+      "reason": "Keeps the analyst's own rule (lag + 12 months) consistent with the corrected launch lag."},
+    "new_cust_per_seller_month": {"p": 0.2, "b": 0.35, "o": 0.6,
+      "reason": "Base 0.65 x 0.8 FTE = 0.52 blocks/month = ~$620k of acquired revenue a year (~3 tuck-ins/yr) for years 5-10. Central-IL employer pest receipts total ~$55M across ~43 establishments, several of them Rollins/Rentokil branches (F10-S014, A), and strategics pay ~1.5-1.8x revenue (RT3-S009, A/E) vs an SBA ceiling of ~0.85x revenue for these margins (RT3-S016). Winning ~$3.4M of off-market, below-strategic-price revenue in ~5 years is not a base case. 0.35 x 0.8 = ~0.28 blocks/month = ~1.5 small deals a year."},
+    "max_new_cust_per_month": {"p": 0.25, "b": 0.5, "o": 1.0,
+      "reason": "Ceiling on SBA-priceable supply in central Illinois given ~45% of building-services owners aged 55+ (F10-S015, A), frequent family succession among multi-generation independents (F10-S026-S034, F02-S023, C), and Rentokil+Rollins completing ~60 tuck-ins a year nationally (RT3-S009, F10-S017, A)."}
+  },
+  "F02": {
+    "recurring_rev_per_cust_month": {"p": 8, "b": 12, "o": 20,
+      "reason": "The analyst's $15 base ($180/site/yr) includes a $25-40 trip charge per visit (E). The main regional incumbent serving Champaign County (D I Fire, Ansul-authorised, three offices) advertises 'no trip charges' (F02-S022, C), so a newcomer competing on price cannot assume one; removing it gives ~$140-150/site/yr = ~$12/month. Still grade U until real invoices are collected."}
+  }
+}

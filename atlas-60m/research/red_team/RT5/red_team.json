@@ -1,0 +1,497 @@
+{
+ "rt_id": "RT5",
+ "target": "research/COORDINATOR_DRAFT_THESIS.md",
+ "items": [
+  {
+   "id": "THESIS-PRIMARY",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "F01 stays the best year-3 earner even when RT5 caps founder hours (y3 SDE $46k at 0.35 FTE vs F05 $14k, F08 -$8k). But its lead depends on untested E-grade close and churn rates, and its peak season (Jan-Apr) lands on the T25 MCAT window (Jan-May 2028). Its 'platform seed' rationale (a privileged view into acquisition targets) runs into 26 USC 7216 when the firm also prepares returns. F01 is the right first business to TEST, but the draft has not shown it is the right PRIMARY.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "seasonality / founder time",
+     "criticism": "The primary's busiest selling and delivery window (Jan-Apr tax season) overlaps the T25 gate plan, which puts the MCAT in Jan-May 2028, and spring exams every year. The draft lists the clash as a weakness but still picks F01 over options with no such spike (F05, F08).",
+     "evidence": "F01 analyst flags it (RT5-S012); T25 G2 says take MCAT Jan-May 2028",
+     "source_id": "RT5-S012",
+     "grade": "B",
+     "what_would_resolve_it": "Pre-commit the 2028 tax season to retention-only (no new returns) or pick a non-seasonal primary; or show the founder can deliver 2027 tax season at <=15 h/week."
+    },
+    {
+     "rank": 2,
+     "category": "unverified demand (E-grade drivers)",
+     "criticism": "F01's year-3 margin over the others is set by E-grade close rate (2.5 clients per seller-month), churn (1.5%/month) and hours per client. Halving the close rate cuts y3 SDE to $34.5k. Halving close, doubling churn and holding effort at 0.3 FTE together cut it to $5k, at which point F05 ($19.7k) and F04 ($30k) beat it.",
+     "evidence": "build_model.simulate sensitivity",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Run the $1k test; measure owner-conversation-to-retainer rate, accepted price, h/client-month and 90-day churn before naming a primary."
+    },
+    {
+     "rank": 3,
+     "category": "regulatory / strategy conflict",
+     "criticism": "The draft's reason 'builds an unusually privileged view into trades businesses that later become acquisition targets' is legally constrained. A return preparer may not use return information 'for any purpose other than to prepare' returns without consent (criminal misdemeanour). Tax return information includes data furnished in connection with preparation, which covers much of a bundled bookkeeping file. Using client data to pick or price an acquisition is also a conflict of interest.",
+     "evidence": "26 USC 7216(a); 26 CFR 301.7216-1(b)(3)",
+     "source_id": "RT5-S002",
+     "grade": "A",
+     "what_would_resolve_it": "Drop 'deal-flow from client books' as a rationale, or design written 7216 consents and an arm's-length process. Get counsel before any approach to a client."
+    },
+    {
+     "rank": 4,
+     "category": "capital generation is weak",
+     "criticism": "As a 'capital-generation' engine F01 yields about $103k cumulative pre-tax SDE over years 1-3 in base, most of it his own wage (EBITDA after a market wage is $35k in year 3). A paid licensed P&C role or sales internship produces similar cash at no risk. F01's real value is skills and credibility, not capital.",
+     "evidence": "comparison_metrics / simulate; F03 Champaign agent median $53k",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "State F01's role honestly as a skills/credibility vehicle; compare it against the employment alternative on cash and on skills."
+    },
+    {
+     "rank": 5,
+     "category": "tax / exit",
+     "criticism": "Bookkeeping and tax are 'accounting' services excluded from QSBS (\u00a71202(e)(3)(A)). Small practices sell for about 1x revenue, and the analyst's own ceiling with acquisitions is $5-15M EV, 'still not $60M'. F01 cannot be the wealth engine itself.",
+     "evidence": "\u00a71202(e)(3)(A); F01 analyst ceiling",
+     "source_id": "RT5-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Treat F01 as a stepping stone with a planned exit, or merge it into a later QSBS-eligible operating company."
+    },
+    {
+     "rank": 6,
+     "category": "trust barrier / competition",
+     "criticism": "A 19-year-old asking for bank and payroll access, against $99/month AI tiers, with a Bench 'trust wedge' now two years old (Bench resumed under Employer.com in Jan 2025).",
+     "evidence": "F01 analyst (Pilot $99, Bench timeline)",
+     "source_id": "RT5-S012",
+     "grade": "C",
+     "what_would_resolve_it": "Measure in the test: share of owners who refuse access because of age, and price objections citing AI or offshore tiers."
+    }
+   ],
+   "validation_test_critique": "F01's $1k test is good: it counts paid retainers at $350+, cash collected, hours per client and missed deadlines. Weaknesses: (a) 90 days, starting December, runs into tax season, so 'hours per client' is measured in an atypical period; (b) 5 retainers is too small a sample to estimate a close rate (wide CI); (c) it doesn't measure churn, which drives the year-10 numbers; (d) it doesn't test the draft's own F05->F01 cross-sell. Add: conversations->meeting->retainer funnel counts, and an F05/F01 two-offer split on the same prospect list.",
+   "base_case_is_really_base": "No. The base assumes 0.5 FTE from year 2 (about 20 h/week plus full-time summers), more than T25's own <=15 h/week gate. With 0.35 FTE, y3 SDE is $46k and $5k/month arrives at month 36, not 27. Year-10 $527k also assumes no medical school; it cannot coexist with the medicine branch.",
+   "questions_for_analyst": [
+    "Within the dual track, who runs a 195-client firm in year 10 if he matriculates in 2029?",
+    "How will tax-season delivery be staffed in Jan-Apr 2028 while he takes the MCAT?",
+    "Is the 'acquisition-target visibility' rationale compatible with 7216 consent rules, and will clients sign such consents?",
+    "Why is F01 primary rather than the subject of one of two parallel tests on the same ICP?"
+   ],
+   "unable_to_verify": [
+    "Real churn of trades bookkeeping clients (no public data)",
+    "Illinois conformity to \u00a71202 exclusion",
+    "Full \u00a77216 consent rules (301.7216-3) not read"
+   ]
+  },
+  {
+   "id": "THESIS-PATHWAY-C",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "Pathway C as a principle (operate first, then buy businesses at small-company multiples) matches where top-percentile wealth sits. The specific chain F05 -> F01 -> F10 is coordinator wishful thinking: F10 is pest control (not the HVAC/plumbing ICP), HVAC/plumbing targets need licensed partners, the client pool is about 200-350 firms, F05 clients churn about 5% a month, and 7216 limits using F01 client data. The bridge also needs a full-time founder by about 23-25, which conflicts with keeping the medicine option to June 2029.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "untested synthesis / ICP mismatch",
+     "criticism": "The cross-sell story was tested by no analyst (the draft admits this). F10's modelled path is pest control via 24 months' employment at an independent, not trades-client acquisition. F05/F01 serve HVAC, plumbing, electrical and roofing, so there is no shared ICP with F10.",
+     "evidence": "F10 summary (pest, Owner Buyout); F05 ICP",
+     "source_id": "RT5-S010",
+     "grade": "B",
+     "what_would_resolve_it": "Specify ONE acquisition target class and show the bridge with numbers. Measure F05->F01 attach rate in the $1k tests."
+    },
+    {
+     "rank": 2,
+     "category": "tiny shared pool",
+     "criticism": "F05 has about 300-350 residential trades buyers in seven counties and F01 about 212 firms with 5-49 employees in Champaign County. Selling two offers into the same small pool splits the founder's limited selling time rather than multiplying it.",
+     "evidence": "Census CBP via F05/F01 analysts",
+     "source_id": "RT5-S011",
+     "grade": "B",
+     "what_would_resolve_it": "Count addressable firms by both offers; plan a remote/regional channel before claiming cross-sell leverage."
+    },
+    {
+     "rank": 3,
+     "category": "churn undermines cross-sell",
+     "criticism": "F05 churn of about 5%/month (LocaliQ, A) means the average relationship ends in under 2 years, often on budget cuts, which makes a poor base for selling a trust-heavy finance product.",
+     "evidence": "LocaliQ 10-K via F05",
+     "source_id": "RT5-S011",
+     "grade": "B",
+     "what_would_resolve_it": "Track whether F05 clients who churn would still buy F01; the test should record this."
+    },
+    {
+     "rank": 4,
+     "category": "capital bridge is thin",
+     "criticism": "The cash business does not fund the acquisition. F01 base yields about $103k cumulative SDE in years 1-3, mostly his wage, while a $900k SBA deal needs about $90k equity or a lender waiver. Search-fund evidence: median international fund 1.1x, 31 of 152 acquisitions lost capital.",
+     "evidence": "simulate; IESE via T26",
+     "source_id": "RT5-S015",
+     "grade": "B",
+     "what_would_resolve_it": "Model the acquisition explicitly: equity source, DSCR at 1.25x, seller note on full standby, and a no-uncle variant."
+    },
+    {
+     "rank": 5,
+     "category": "fork not stated",
+     "criticism": "Pathway C requires full-time operating and an SBA personal guarantee in the mid-20s, while the medicine option is held to June 2029. Both cannot be kept; the draft never names the fork date.",
+     "evidence": "T25 gates; SBA SOP via F10",
+     "source_id": "RT5-S010",
+     "grade": "B",
+     "what_would_resolve_it": "State a single fork (e.g. June 2028): medicine with passive ownership OR operator to acquirer."
+    }
+   ],
+   "validation_test_critique": "No test validates the bridge. A cheap proxy: in the F05/F01 outreach, log owner age, succession plans and willingness to discuss a sale (as F10's test does), ideally with owners who are not his clients, to avoid the 7216 and conflict problem.",
+   "base_case_is_really_base": "No base case exists: the draft's numbers never connect the cash business to an acquisition; the template 'treats acquisitions poorly' (draft's own caveat).",
+   "questions_for_analyst": [
+    "Which acquisition class (insurance books, pest routes, fire/life-safety, trades) is the target, and is it QSBS-eligible?",
+    "What is the no-uncle equity plan for the first deal?",
+    "What share of the F05->F01->F10 chain has any measured conversion?"
+   ],
+   "unable_to_verify": [
+    "Whether part-time student employment counts toward SBA's 24-month Owner Buyout clock (F10 analyst: undefined)"
+   ]
+  },
+  {
+   "id": "T25-MODEL",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The model reproduces exactly, but its tail is almost entirely an E-grade assumption: about 83% of draws in the 'large' tier clear the target, so P($60M) is roughly 0.83 times P(large) plus 0.11 times P(scaled). The 20% gate-pass rate implies optimistic-case performance (base cases miss every gate). Under skeptical but defensible inputs the dual track falls to about 2.6% and sales-then-business (D) beats it at 3.5%. In real dollars the dual track is 0.9-1.8%. '4.2%' should be reported as 'about 1-4%, E'.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "gate-pass rate inconsistent with deep dives",
+     "criticism": "T25 lets 20% of runs pass the business gate. In the base case, no finalist reaches G1 ($3k/month revenue at month 6: F01 and F05 about $2.4k), G2 ($5k/month contribution at months 13-16: F01 $1.5-2.9k, F05 $3.7-4.8k) or G3 ($15k/month at month 19: F01 $1.8k). Only optimistic cases pass, and analysts call those upper bounds. At a 10% pass rate the dual track drops from 4.19% to 3.70%.",
+     "evidence": "simulate at gate months; T25 re-run",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Set the pass rate from the measured $1k-test funnel; until then use 5-10%."
+    },
+    {
+     "rank": 2,
+     "category": "tier probabilities rest on tiny, survivor SCF cells plus an unsupported x1.3",
+     "criticism": "Calibration uses SCF cells of about 74 families, survivors only, and multiplies by 1.3 for 'founder quality'. The bucket odds are generic and not tied to the business chosen; F01's own ceiling is $5-15M EV. Removing the x1.3 gives E 3.48%, C 3.05%, D 3.49%.",
+     "evidence": "T25-S013 via T25 sources; re-run",
+     "source_id": "RT5-S014",
+     "grade": "B",
+     "what_would_resolve_it": "Tie tier odds to a named path (service firm vs acquisition platform) and show the large-tier mass is reachable only via acquisitions."
+    },
+    {
+     "rank": 3,
+     "category": "dual-track tail is not driven by the gated test",
+     "criticism": "Of the 4.19%, 1.53 pp comes from the 20% who pass the signal, 1.05 pp from medicine, and 1.60 pp from the branch that fails both and goes sales-then-business. D alone gives 4.61%. The draft's 'best p10/p50' is true, but the tail case for the dual track is weaker than presented.",
+     "evidence": "branch decomposition",
+     "source_id": "RT5-S006",
+     "grade": "E",
+     "what_would_resolve_it": "Report D alongside E and say explicitly that E buys floor (p10/p50) and D buys tail."
+    },
+    {
+     "rank": 4,
+     "category": "definition mismatch with T26",
+     "criticism": "T25 counts gross, unrealised, pre-tax enterprise value at 50. T26 requires $60M after tax. Taxing T25's equity at a 28.75% exit rate cuts E to 3.27%. Nominal vs real is reported correctly, but the draft quotes only the nominal figure.",
+     "evidence": "re-run with equity x 0.7125",
+     "source_id": "RT5-S006",
+     "grade": "E",
+     "what_would_resolve_it": "Use one target definition across the project and always quote nominal and real together."
+    },
+    {
+     "rank": 5,
+     "category": "gate design and dates",
+     "criticism": "At 19 in Dec 2026, with Illinois's Sept-1 school cutoff, he is most likely a sophomore (born about Dec 2006-Aug 2007), possibly a freshman (Sep-Dec 2007). A junior is unlikely unless accelerated; credit-hour 'junior standing' from AP does not change the MCAT timeline. The gates fit a no-gap sophomore. Problems: G0 ends Jan 2027, but its 90-day first-customer test runs to about March 2027. Gates use revenue, which is lumpy for F01 catch-ups and tax season. G2 sits on F01's tax season. The <=15 h/week cap contradicts the 0.5-0.6 FTE year-2 assumptions in the finalist models.",
+     "evidence": "T25 report; F01/F08/F03 model_spec",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Confirm class year. Key gates to retained MRR, close rate and hours per client. Align the model FTE with the cap. Consider shifting G2/G3 one year (a gap year is already in G4)."
+    }
+   ],
+   "validation_test_critique": "Not a business test. The model's G1-G3 thresholds are sensible as ratios of effort to outcome but are effectively 'optimistic case or medicine'. Make that explicit so passing a gate is read as a rare event, not a 20% coin flip.",
+   "base_case_is_really_base": "Partly. The medicine paths use cited A/B inputs. The business paths' tier odds and signal rate are E and tilted favourable (x1.3 uplift, a traction bonus, 20% pass).",
+   "questions_for_analyst": [
+    "Why 20% gate-pass when finalist base cases miss all gates?",
+    "What justifies x1.3 founder quality for a 19-year-old with no network?",
+    "Why count pre-tax unrealised equity when T26 targets after-tax wealth?"
+   ],
+   "unable_to_verify": [
+    "AAMC gap-year share (site blocked)",
+    "Founder's actual class year and credit standing"
+   ]
+  },
+  {
+   "id": "T26-MATH",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The arithmetic is correct ($47.0M pre-tax at 40, $41.0M with QSBS, $5.9-7.8M EBITDA at 8x/6x), but T26's QSBS exclusion list omits accounting and insurance. QSBS therefore does not apply to F01 (accounting) or F03 (insurance) and probably not to F08 (health); its Path C example falls from $55M to about $46-47M without QSBS. In 2026 dollars the target needs about $101M pre-tax at 40 ($12.6-16.8M EBITDA).",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "QSBS misapplied",
+     "criticism": "\u00a71202(e)(3) excludes accounting (A) and insurance (B) businesses; T26-S003 lists neither. The draft's PRIMARY and its insurance roll-up are both ineligible. Pest, fire/life-safety and trades route businesses are likely eligible if run as C-corps.",
+     "evidence": "\u00a71202(e)(3) text",
+     "source_id": "RT5-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Tag every finalist QSBS-eligible/ineligible/uncertain; choose a C-corp route-services platform if QSBS matters."
+    },
+    {
+     "rank": 2,
+     "category": "nominal vs real",
+     "criticism": "The draft quotes the nominal requirement only. If the goal means 2026 purchasing power, the target is $129M nominal: $72.0M after tax at 40, $101.1M pre-tax, $16.8M EBITDA at 6x.",
+     "evidence": "recomputation",
+     "source_id": "RT5-S008",
+     "grade": "E",
+     "what_would_resolve_it": "Ask the founder which he means; show both."
+    },
+    {
+     "rank": 3,
+     "category": "target framing",
+     "criticism": "$60M is about a 99.9th-percentile outcome (0.13% of families; 0.08% of 45-54-year-olds). Optimising for P($60M) favours concentration, leverage and personal guarantees, which also raise P(ruin). The plan should maximise P(>=$5M/$10M real) subject to a ruin limit and keep $60M as a stretch.",
+     "evidence": "SCF via T25",
+     "source_id": "RT5-S014",
+     "grade": "B",
+     "what_would_resolve_it": "Add P(>=$5M), P(>=$10M) and P(NW<0 at 30) to every path comparison."
+    },
+    {
+     "rank": 4,
+     "category": "exit-tax simplifications",
+     "criticism": "Assumes zero basis and a single 28.75% rate. \u00a7453 installment sales or rollover equity change the timing. Minor; directionally fine.",
+     "evidence": "wealth_math.csv",
+     "source_id": "RT5-S008",
+     "grade": "E",
+     "what_would_resolve_it": "None needed for decision purposes."
+    }
+   ],
+   "validation_test_critique": "n/a (arithmetic, not a venture).",
+   "base_case_is_really_base": "Yes for arithmetic; no for Path C's example, which assumes QSBS that the draft's own businesses cannot get.",
+   "questions_for_analyst": [
+    "Which finalist businesses qualify for QSBS?",
+    "Does Illinois conform to the \u00a71202 exclusion?",
+    "Is the founder's $60M nominal or real?"
+   ],
+   "unable_to_verify": [
+    "Illinois \u00a71202 conformity",
+    "\u00a71202 treatment of marketing agencies (F05) and medical billing (F08)"
+   ]
+  },
+  {
+   "id": "UNCLE",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The draft rightly confines the uncle to SBA equity at the acquisition stage, but it has no no-uncle branch and ignores the structure trap. Every 20%+ owner gives an unlimited personal guarantee. An uncle who takes 20%+ equity must guarantee too; under 20% he gets no distributions until the loan is repaid; and a standby lender cannot hold equity. In practice only a gift is clean, which may not match 'conditional backing'.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "no-uncle path missing",
+     "criticism": "The plan never says what happens if backing never comes. Uncle-independent routes exist: SBA Owner Buyout (lender may waive the 10% equity after 24 months' employment), Business Expansion for an established agency (equity waivable, DSC 1.15), seller notes on full standby for up to half the injection, and savings from a W-2 sales job.",
+     "evidence": "SBA SOP via F10/F03",
+     "source_id": "RT5-S010",
+     "grade": "B",
+     "what_would_resolve_it": "Add an explicit no-uncle timeline (likely 2-4 years slower, E) and make it the base case."
+    },
+    {
+     "rank": 2,
+     "category": "structural trap",
+     "criticism": "The guarantee falls on the 20-something founder, not the uncle. The uncle's rational structures are a gift (no return to him), a <20% stake with no distributions, or a standby loan with no equity. None fits a PE-style investor. Pressure to use family money to 'make the deal work' is exactly what the brief forbids.",
+     "evidence": "SBA SOP via F10",
+     "source_id": "RT5-S010",
+     "grade": "B",
+     "what_would_resolve_it": "Agree terms in writing before any deal (gift vs investment), and set a rule: no deal that needs his money to meet 1.25x DSCR."
+    },
+    {
+     "rank": 3,
+     "category": "family dynamics / judge-and-funder",
+     "criticism": "The uncle is both arbiter of 'competence' and potential funder. That invites optimising for approval over customers, and a failure with family money carries relational cost. T25 rightly says to review gates with an independent adviser, not the uncle.",
+     "evidence": "T25 report",
+     "source_id": "RT5-S006",
+     "grade": "E",
+     "what_would_resolve_it": "Pre-agree objective proof metrics (as F01/F03/F08 analysts define them) so approval isn't discretionary."
+    },
+    {
+     "rank": 4,
+     "category": "unverified wealth",
+     "criticism": "The uncle's >$100M is 'reported, not verified (U)'.",
+     "evidence": "T25 report",
+     "source_id": "RT5-S006",
+     "grade": "U",
+     "what_would_resolve_it": "Irrelevant if the plan's base case excludes him."
+    }
+   ],
+   "validation_test_critique": "The 'smallest credible demonstration' metrics in the deep dives (e.g., F01: 25+ retainers, churn <1.5%, delivery by hires) are good objective proof points; adopt them as the uncle conversation.",
+   "base_case_is_really_base": "Draft treats uncle capital as available at the acquisition stage; base case should assume it is not.",
+   "questions_for_analyst": [
+    "What does the plan look like at age 25 with zero family capital?",
+    "Would the uncle accept a gift-only or <20%-no-distribution structure?"
+   ],
+   "unable_to_verify": [
+    "Uncle's actual terms and net worth"
+   ]
+  },
+  {
+   "id": "METHOD",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The finalist ranking rests on E-grade close, churn and hours inputs written by instances of the same model and checked by scorers that are the same model again (A-B correlation 0.91). Searches were mostly unavailable (T26 ran none, T15 ran 3). '0 formula mismatches' verifies spreadsheet mechanics, not inputs. The year-3 differences between finalists ($65k vs $40k vs $34k) are smaller than the swings from plausible input changes ($5k-$65k for F01).",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "non-independent judgement",
+     "criticism": "All teams, analysts and blind scorers are the same underlying model; their agreement is not corroboration.",
+     "evidence": "PROGRESS_LEDGER; stage3_summary (corr 0.91)",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Weight only third-party-verifiable facts (A/B) and the founder's own $1k-test data."
+    },
+    {
+     "rank": 2,
+     "category": "input uncertainty swamps differences",
+     "criticism": "Plausible adverse shifts in E inputs move F01 y3 SDE from $65k to $5k and reorder the finalists (F04 and F05 overtake F01).",
+     "evidence": "sensitivity",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Show rank stability under a joint-uncertainty sweep, or say the top 3-4 are statistically tied."
+    },
+    {
+     "rank": 3,
+     "category": "hours assumption inconsistent",
+     "criticism": "The draft says 'at ~15 h/week', yet the models assume 0.5-0.6 FTE from year 2 (F01 0.5, F08 0.6, F03 0.6). At 0.35 FTE: F01 $46k, F05 $14k, F08 -$8k in year 3.",
+     "evidence": "model_spec; simulate",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Re-run all finalists at the T25 cap (see input_corrections.json for F01)."
+    },
+    {
+     "rank": 4,
+     "category": "simulator has no kill rule",
+     "criticism": "Pessimistic cases accumulate -$364k (F01) and -$742k (F08) because the template keeps hiring. Real pessimistic outcomes are 'kill at day 90, lose under $1k'.",
+     "evidence": "simulate",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Add a kill trigger to pessimistic runs; report downside as time lost, not imaginary cash burn."
+    },
+    {
+     "rank": 5,
+     "category": "search budget exhausted",
+     "criticism": "T26 ran 0 searches, T15 3, T25 about 12. Key sources (AAMC, BLS, ilga.gov, listing sites) were blocked. Contradicting evidence was rarely sought.",
+     "evidence": "team reports",
+     "source_id": "RT5-S005",
+     "grade": "U",
+     "what_would_resolve_it": "Re-check decision-critical items (7216, QSBS, SBA) from primary text before the final deliverable."
+    }
+   ],
+   "validation_test_critique": "The $1k tests are the project's only independent evidence. Pre-register thresholds and record raw funnel counts.",
+   "base_case_is_really_base": "No: bases assume more founder hours than the stated constraint.",
+   "questions_for_analyst": [
+    "Which conclusions survive if every E-graded input is replaced by its pessimistic value except one?"
+   ],
+   "unable_to_verify": [
+    "Any external benchmark for close rates of a 19-year-old seller"
+   ]
+  },
+  {
+   "id": "NICHE",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "As 'strongest niche not considered', F07 BSC certification has the weakest base economics of the six contenders: -$89.5k minimum cash, $5k/month SDE only at month 106, y3 $35k. Its 'local gap' is a count of where certifiers are based, not evidence of unmet demand: UIUC already certifies annually, Indianapolis (about 2 h away) has about 13 certifiers, and peer universities insource. NSF accreditation needs 20 supervised reports, which doesn't fit 15 h/week. The label 'not considered' is also confusing, since F07 is a finalist.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "gap is geographic, not demand",
+     "criticism": "Seven certifiers physically in Illinois, none central, but UIUC requires and obtains annual certification today. Indiana has 19 (about 13 in Indianapolis).",
+     "evidence": "F07 summary (NSF listing)",
+     "source_id": "RT5-S013",
+     "grade": "B",
+     "what_would_resolve_it": "Get UIUC's current BSC vendor, price and count (purchase records) before calling it a gap."
+    },
+    {
+     "rank": 2,
+     "category": "capital-before-proof",
+     "criticism": "The BSC kit costs about $30-40k plus training, and the base case needs about $90k of cumulative cash. That is the pattern the brief forbids (backing making it viable).",
+     "evidence": "comparison_metrics F07 base min_cum_cash -89,554",
+     "source_id": "RT5-S007",
+     "grade": "E",
+     "what_would_resolve_it": "Only pursue via a paid apprenticeship with an existing certifier."
+    },
+    {
+     "rank": 3,
+     "category": "stronger alternative",
+     "criticism": "F08 has a statewide lead flow (about 127 new target-specialty Illinois organisations a month in NPPES, A), uses premed knowledge, has the highest base y10 SDE ($640k), and buys books at about 0.4-0.7x revenue (A-derived). But its y3 is fragile to founder hours (-$8k at 0.35 FTE) and it faces HIPAA and offshore price pressure.",
+     "evidence": "F08 summary; simulate",
+     "source_id": "RT5-S007",
+     "grade": "B",
+     "what_would_resolve_it": "If the slot means 'unglamorous niche he wouldn't think of', present F08 as the economics pick and F07 as the founder-fit/moat pick, with both caveats."
+    }
+   ],
+   "validation_test_critique": "F07's test (150 pipettes committed in writing at $25+, 40 BSC LOIs at $225+) does test demand; the pipette leg tests a commodity the analyst says is a price war.",
+   "base_case_is_really_base": "Yes-ish (analyst was harsh), which is the point: base is poor.",
+   "questions_for_analyst": [
+    "Who certifies UIUC's cabinets now and at what price?",
+    "Does UIUC conflict-of-interest policy allow a student vendor?"
+   ],
+   "unable_to_verify": [
+    "UIUC BSC count, vendor and price"
+   ]
+  },
+  {
+   "id": "EMPLOYMENT",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The P&C CSR/producer role is a sound student job (licence at 18, about $700 all-in, feeds F03). The pest-route trainee is weak in Champaign: 5 employer establishments, several of them chain branches, and chain tenure does not count toward an SBA Owner Buyout. The draft omits the post-graduation employment path that T25's own model rates best on tail (D, sales then business, 4.6%), and T15's technical/medical sales track where his science background is an edge.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "missing best-tail path",
+     "criticism": "T25 D (sales career 22-28, then business) gives the highest P($60M) in the original model (4.61%) and in the skeptical re-run (3.49% vs dual track 2.56%). It also funds acquisition equity without the uncle.",
+     "evidence": "T25 re-run",
+     "source_id": "RT5-S006",
+     "grade": "E",
+     "what_would_resolve_it": "Add D as the default post-graduation route if neither medicine nor a gated business wins."
+    },
+    {
+     "rank": 2,
+     "category": "local pest market too thin",
+     "criticism": "Champaign-Urbana has 5 pest establishments with employees ($7.67M receipts), and several are Orkin/Terminix/Rentokil branches. Chain tenure doesn't count toward an independent buyout, and part-time hours may not count toward the 24-month clock.",
+     "evidence": "Census via F10",
+     "source_id": "RT5-S010",
+     "grade": "B",
+     "what_would_resolve_it": "Defer F10 step 1 to post-graduation in a larger metro, or replace it with fire/life-safety."
+    },
+    {
+     "rank": 3,
+     "category": "student-now stack ignored",
+     "criticism": "T15-019 (part-time inside sales/SDR plus one paid sales internship) builds the same selling skills with W-2 pay and no capital. Sales engineers' median is $124.9k (BLS, A).",
+     "evidence": "T15 report",
+     "source_id": "RT5-S016",
+     "grade": "B",
+     "what_would_resolve_it": "Offer as alternative to F03 step 1 if no Champaign agency will hire him."
+    }
+   ],
+   "validation_test_critique": "F03's test (licensed, signed split agreement, 3+ bound accounts, quote-to-bind >=20%) is a real-demand test; keep it.",
+   "base_case_is_really_base": "Yes for the P&C wage (Champaign median $53k, A); the pest trainee wage ($22.14/h, A) is real but the buyout endgame is not base-case.",
+   "questions_for_analyst": [
+    "Will a Champaign agency give written book-vesting to a part-time student?"
+   ],
+   "unable_to_verify": [
+    "Whether part-time student work counts toward SBA's 24-month Owner Buyout clock"
+   ]
+  }
+ ],
+ "cross_cutting_findings": [
+  "Quote P($60M) as a range with its definition: dual track about 2.6-4.2% nominal and pre-tax under T25-style assumptions; 0.9-1.8% in 2026 dollars; all E-grade. D (sales then business) matches or beats the dual track on the tail.",
+  "The draft's businesses are QSBS-ineligible where it matters (F01 accounting, F03 insurance; F08 likely health). Pest, fire/life-safety and trades route C-corps are the eligible acquisition classes.",
+  "Every finalist model assumes more founder hours (0.5-0.6 FTE from year 2) than the 15 h/week the draft and T25 G0 state. Year-10 values assume he is not in medical school.",
+  "T25 gates are passable only at deep-dive optimistic trajectories, so in expectation the dual track means 'medicine unless the business is exceptional'. Say so.",
+  "No business here generates acquisition capital fast. A W-2 sales or insurance job is a comparable capital generator with lower risk; businesses win on skills and credibility only if the $1k tests show real close rates.",
+  "Using client tax and bookkeeping data to source acquisitions conflicts with 26 USC 7216.",
+  "Base cases should assume zero uncle capital; uncle money is upside, gift-only, at acquisition stage."
+ ],
+ "ranking_among_assigned": [
+  {
+   "id": "F01 (as one of two parallel $1k tests, trades ICP)",
+   "rank": 1,
+   "reason": "Most robust year-3 SDE under the hours cap ($46k at 0.35 FTE); recurring; but seasonal clash, 7216 and QSBS limits."
+  },
+  {
+   "id": "F05 (paired test, same ICP)",
+   "rank": 2,
+   "reason": "Fastest feedback ($5k/month at month 17 base) and lowest trust barrier; measures the cross-sell; 5% churn caps it."
+  },
+  {
+   "id": "EMPLOYMENT: licensed P&C role now; T25-D sales career post-grad",
+   "rank": 3,
+   "reason": "Comparable cash with no risk, best modelled tail (D), uncle-independent equity build."
+  },
+  {
+   "id": "F08",
+   "rank": 4,
+   "reason": "Best y10 and cheapest book acquisitions, statewide leads; fragile to hours, HIPAA, offshore pricing."
+  },
+  {
+   "id": "F03 / F10 acquisition platform",
+   "rank": 5,
+   "reason": "The genuine wealth mechanism, but only after a full-time fork; F10 needs a larger metro."
+  },
+  {
+   "id": "F07",
+   "rank": 6,
+   "reason": "Founder-fit and moat story, but capital-before-proof and weakest base economics."
+  }
+ ]
+}

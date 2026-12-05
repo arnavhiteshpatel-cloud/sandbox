@@ -1,0 +1,881 @@
+{
+ "rt_id": "RT3",
+ "items": [
+  {
+   "id": "F03",
+   "verdict": "SURVIVES WITH MAJOR REVISIONS",
+   "most_damaging_finding": "The model's base case is not a base case. It assumes he leaves medicine (0.6 FTE from year 2), sells at the survivor-producer rate, and wins $8.5k-premium accounts. Correcting just the founder's own failure discount and account size (Insureon micro-account medians) cuts base SDE to ~$16k in year 3, ~$34k in year 5 and ~$57k in year 10, against the analyst's $42k/$85k. The acquisition arithmetic also only works for small books. Book asset purchases fall under SBA 'Initial Acquisition': 10% equity that cannot be waived, DSC 1.25, no earnouts. Whole agencies only pencil at about 5x EBITDA or less, while the market average is 11.5x upfront.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "premed conflict / base case",
+     "criticism": "Every positive scenario needs him to quit the medical track by ~22. In the pessimistic case (he stays premed) the book stalls at ~50 accounts. The base hides a binary life choice inside a blended FTE of 0.6.",
+     "evidence": "Analyst's own model notes and pessimistic run (SDE y10 -$16k); RT3 re-run.",
+     "source_id": "RT3-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Present two explicit bases, 'stays premed' and 'commits full-time by 22', with a decision date. Weight the comparison by an explicit probability."
+    },
+    {
+     "rank": 2,
+     "category": "unrealistic earnings / survivorship",
+     "criticism": "Founder productivity uses the Reagan survivor rate (5 accounts/FTE-month), which is full-time hires at $23M agencies. Hired producers are discounted for ~50% failure, but the founder is not. He is also part-time, 19, and writes through an aggregator where the carrier's sales team may handle the prospect.",
+     "evidence": "Reagan: 1,025 young producers, roughly half unsuccessful; Smart Start text.",
+     "source_id": "RT3-S013",
+     "grade": "B",
+     "what_would_resolve_it": "Measure his own accounts per 10 selling hours over the first 120 days, and re-base the model on that number."
+    },
+    {
+     "rank": 3,
+     "category": "overestimated account size",
+     "criticism": "An $8.5k average premium is an assumption. The businesses a newcomer wins skew micro: BOP $83/month plus WC $54/month gives ~$160/yr of retained commission. At a $50/month base, the organic agency is a ~$90-140k revenue wage business by year 10.",
+     "evidence": "Insureon median premiums.",
+     "source_id": "F03-S024",
+     "grade": "C",
+     "what_would_resolve_it": "Record the premium of every quoted account in the $1k test. Continue only if the median retained commission is at least $600/yr."
+    },
+    {
+     "rank": 4,
+     "category": "acquisition arithmetic / SBA rules",
+     "criticism": "The analyst assumes book purchases can use Business Expansion (DSC 1.15, waivable equity). The SOP lists 'a small business acquiring another small business through an asset purchase' under Initial Acquisition: 10% equity that cannot be reduced, DSC 1.25, and QoE at $3M or more. Business Expansion requires buying 100% of the ownership interest. Earnouts are prohibited and the seller may only consult for up to 24 months, which removes the usual retention-earnout protection in book deals. Those deals must therefore be seller-financed outside SBA, or he bears the attrition risk.",
+     "evidence": "SOP 50 10 8.1 Appendix 15 text.",
+     "source_id": "RT3-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Get a written lender view (preferred SBA lender) on how a book asset purchase by his agency would be categorised. Model book deals as seller-note or retention deals outside SBA."
+    },
+    {
+     "rank": 5,
+     "category": "price competition",
+     "criticism": "For a $1.5M-revenue agency with 30% EBITDA after market comp, SBA DSCR is 1.30 at 5x, 1.08 at 6x and 0.93 at 7x. At MarshBerry's 11.5x upfront it is 0.57 and needs $518k of cash equity. He can only win off-market deals priced below process prices; Sica|Fletcher via Ad Astra says process deals clear ~25% higher. Small books at 1.5-1.75x commissions do pencil (DSCR 1.65-1.93 at a 50% incremental margin), but 2.5x is marginal (1.15).",
+     "evidence": "RT3 arithmetic table; MarshBerry; Ad Astra.",
+     "source_id": "RT3-S016",
+     "grade": "E",
+     "what_would_resolve_it": "Get 3+ real small-book or agency offering memoranda or closed-deal prices in central Illinois (listing sites were blocked)."
+    },
+    {
+     "rank": 6,
+     "category": "supply of orphaned books",
+     "criticism": "87% of agencies have a perpetuation tool or plan (on par with 85% in 2024). Tracked M&A is ~854 deals a year across ~37k agencies (~2.3%/yr), mostly to PE-backed buyers using earnouts. Orphaned supply is mainly tiny personal-lines books. That is enough to build a $0.3-1M EBITDA agency, but not a $5-8M platform without competing at PE prices.",
+     "evidence": "Big I 2026 page; MarshBerry.",
+     "source_id": "RT3-S004",
+     "grade": "B",
+     "what_would_resolve_it": "Count central-IL agencies whose principals are 60+ with no second licensed producer (IDOI/NIPR producer lookups by agency) and test 20 conversations about price expectations."
+    },
+    {
+     "rank": 7,
+     "category": "scaling / SBA ceiling",
+     "criticism": "SBA's aggregate guaranty cap of $3.75M per borrower and affiliates (~$5M of loans) limits an SBA-financed platform to roughly $0.8-1M EBITDA at 5x. Beyond that he needs senior/PE capital at platform multiples, with dilution. A $5-8M EBITDA agency is a ~$17-27M revenue firm, roughly a top-150 US agency.",
+     "evidence": "SOP loan limits.",
+     "source_id": "RT3-S002",
+     "grade": "A",
+     "what_would_resolve_it": "Lay out a capital stack showing how acquisitions beyond ~$5M of SBA debt are funded and what ownership he keeps."
+    },
+    {
+     "rank": 8,
+     "category": "platform dependence / credibility",
+     "criticism": "Carrier access depends on an aggregator. Renaissance requires P&C experience and SIAA says start-ups succeed with 2+ years. Smart Start's page says nothing on whether it accepts a 19-year-old principal.",
+     "evidence": "Smart Start page; F03-S021/S022.",
+     "source_id": "RT3-S007",
+     "grade": "C",
+     "what_would_resolve_it": "Read Smart Choice's Illinois agency agreement terms (public documents only) or get written acceptance terms after licensing."
+    }
+   ],
+   "validation_test_critique": "About $700 of the $1,000 buys the licence. The licence is a real option, but it is not a demand test. Bound policies and BOR letters are real demand, but 3 binds in 120 days carries almost no statistical weight. If he binds as an employee on the agency's carriers and leads, it proves the agency's demand, not his. The test checks nothing about the enterprise thesis: seller willingness at \u22641.75x, lender categorisation, or retention of a purchased book. Add: median retained commission per account \u2265$600; accounts per 10 selling hours; 10 conversations with agency principals aged 60+ recording asking-price expectations; one lender pre-screen conversation (no application).",
+   "base_case_is_really_base": "No. It is conditional on leaving premed, uses survivor-level productivity and an $8.5k average account, and hires producers whose payoff falls outside the window. Corrected base SDE: ~$16k (y3), ~$34k (y5), ~$57k (y10) without producer hires.",
+   "questions_for_analyst": [
+    "What share of accounts a 19-year-old actually wins are micro (<$300 commission)?",
+    "Under SOP 50 10 8.1, is an asset purchase of a book by his agency Initial Acquisition (non-waivable equity) or Business Expansion? Name the lender that told you otherwise.",
+    "How are retention protections handled in an SBA book deal when earnouts are prohibited and the seller can only consult for up to 24 months?",
+    "Why is the founder not discounted for the ~50% producer failure rate applied to hires?",
+    "How is growth past ~$5M of SBA debt financed, and what ownership does he keep?",
+    "What happens to the plan if he matriculates to medical school in 2029-30?"
+   ],
+   "unable_to_verify": [
+    "Live Illinois book/agency asking prices (listing sites 403 per analyst; not retried)",
+    "Smart Choice eligibility for a 19-year-old principal",
+    "Lender categorisation of book asset purchases in practice",
+    "Share of Big I's 87% whose plan is an internal successor vs sale to an outside buyer"
+   ]
+  },
+  {
+   "id": "F10",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "The deal's coverage is thin and rests on one pick. At 3.0x SDE the headline DSCR is 1.37. But Owner Buyout requires no QoE, and DSCR falls to 1.05 if normalised SDE is 15% lower, 0.94 if 10% of revenue leaves after the owner exits, and 1.19 if the GM wage is set at the BLS Illinois mean ($135k). Strategics pay 1.47-1.80x revenue (Rentokil 20-F, re-derived), which is a DSCR of 0.57-0.69. So the plan only works if one of ~5 Champaign-Urbana employers (several of them chain branches) has an owner who sells to him below strategic price, at exactly the end of a 24-consecutive-month clock he can only run full-time after graduation.",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "acquisition arithmetic",
+     "criticism": "Debt-service coverage is fragile ($1.2M revenue, $300k SDE, $110k GM wage, Prime 7% + 3%, 10-year term, half the equity on seller standby). At 2.5x SDE DSCR is 1.65; at 3.0x 1.37; at 3.5x 1.18 (fails). At 3.0x with SDE 15% lower it is 1.05; with 10% attrition 0.94. Owner Buyouts are exempt from QoE, so a seller's add-backs may reach the lender untested.",
+     "evidence": "RT3 arithmetic; SOP DSC and QoE rules.",
+     "source_id": "RT3-S016",
+     "grade": "E",
+     "what_would_resolve_it": "Get 3 years of tax returns reconciled to bank deposits and price at \u22642.7x normalised SDE. Fund a QoE-lite review regardless."
+    },
+    {
+     "rank": 2,
+     "category": "price competition",
+     "criticism": "Rentokil bought 36 businesses for $115m in 2025 on ~$64m annualised revenue (~1.80x) and for $232m in 2024 on ~$158m (~1.47x). Part of that was contingent consideration tied to revenue and profit targets, which an SBA buyer cannot offer. The SBA price ceiling for these margins is ~0.85x revenue, so he wins only sellers who value legacy over ~half their price.",
+     "evidence": "Rentokil 20-F note (re-fetched, numbers reproduced).",
+     "source_id": "RT3-S009",
+     "grade": "A",
+     "what_would_resolve_it": "In the $1k test, ask owners what number they would need and whether they have had strategic approaches. Record it."
+    },
+    {
+     "rank": 3,
+     "category": "supply / single point of failure",
+     "criticism": "Champaign-Urbana MSA has 5 employer pest establishments with $7.67M of receipts, and several are Orkin/Terminix/Rentokil branches. Independents are often multi-generation family firms (TLC since 1968, American Pest 75 years, Stolley since 1934; Getz shows family succession in 2000 and 2021). The 24-month clock binds him to one employer, and a switch restarts it.",
+     "evidence": "Census EC 2022 / CBP 2023 as reported by the analyst (not re-fetched); company pages.",
+     "source_id": "F10-S014",
+     "grade": "A",
+     "what_would_resolve_it": "Before committing 24 months, get a signed non-binding LOI framework with a price formula (e.g. \u22643x trailing normalised SDE), not just a ROFO."
+    },
+    {
+     "rank": 4,
+     "category": "premed conflict / timeline",
+     "criticism": "The SOP requires 'actively participating ... for at least the last 24 consecutive months'. Part-time term work is unlikely to satisfy a credit committee looking for management experience. Realistically the clock starts at graduation. The base lag of 54 months has zero slack, and the path rules out medical school outright.",
+     "evidence": "SOP text.",
+     "source_id": "RT3-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Get a written view from 2 SBA preferred lenders on part-time tenure. Make an explicit career decision before starting the clock."
+    },
+    {
+     "rank": 5,
+     "category": "model mechanics",
+     "criticism": "The template turns a lump platform purchase into a monthly flow. Equity value (EV x EBITDA) ignores ~$2M+ of acquisition debt. Cumulative cash bottoms at -$273k with no funding source. The base tuck-in pace (0.52 blocks/month, ~$620k acquired revenue a year, ~3 deals a year) assumes capturing ~$3.4M of a ~$55M regional market at below-strategic prices. Corrected base at year 10: revenue ~$2.1M, SDE ~$0.33M, EBITDA after market wage ~$0.24M (analyst: $4.5M / $0.93M / $0.84M).",
+     "evidence": "tools/build_all_models.py equity formula; RT3 re-run.",
+     "source_id": "RT3-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Model each acquisition as a discrete event with its own price, debt schedule and equity, and report net equity after debt."
+    },
+    {
+     "rank": 6,
+     "category": "personal risk",
+     "criticism": "Every 20%+ owner gives an unlimited personal guarantee. If the loan is not fully secured (goodwill-heavy deals usually are not), the lender must take available equity in personal real estate, and life insurance is required for a business dependent on one owner. At ~24 he would carry ~$0.85M of personal recourse.",
+     "evidence": "SOP collateral, life insurance and guarantee sections.",
+     "source_id": "RT3-S002",
+     "grade": "A",
+     "what_would_resolve_it": "Show a downside case (20% revenue loss) with debt service still covered, before signing."
+    },
+    {
+     "rank": 7,
+     "category": "uncle capital",
+     "criticism": "A gift is unlimited, clean equity. But the uncle cannot fix DSC: matching a 1.5x-revenue strategic bid needs ~$0.8-0.9M of extra equity earning a ~4% cash yield, and a PE-literate investor will refuse. If he owns 20% or more he must guarantee; under 20% he gets no non-tax distributions until the loan is repaid; a standby lender cannot also hold equity.",
+     "evidence": "SOP equity-source rules.",
+     "source_id": "RT3-S001",
+     "grade": "A",
+     "what_would_resolve_it": "Limit the uncle's role to the gift or tuck-in mezzanine after 2 post-close fiscal years, as the analyst says. Do not count it in the base."
+    },
+    {
+     "rank": 8,
+     "category": "bankability of a young buyer",
+     "criticism": "The SOP sets no age or experience minimum, but lenders weigh 'management experience' and 'loan size relative to the age of the business'. The only lender page found (Live Oak, pest) returned 404, and SBA loan-level data was unreachable. Whether a 23-24-year-old gets an ~$850k Owner Buyout approved is unverified. Brokers cite SBA funding as a leading obstacle (38%).",
+     "evidence": "BizBuySell/SBT; SOP 'other factors'.",
+     "source_id": "RT3-S011",
+     "grade": "B",
+     "what_would_resolve_it": "Do an informational lender pre-screen (no application) during the 90-day test."
+    }
+   ],
+   "validation_test_critique": "It does test supply-side demand (a paid job, owners' openness, the employer's attitude), which is the right constraint. But '8 of 30 owners open to a succession conversation' is cheap talk, and a non-binding ROFO has almost no value. Neither tests price, which is where the plan breaks. Better thresholds: at least 3 owners state a price expectation \u22643x SDE (or \u22640.85x revenue); the employer agrees in writing to a price formula and to share tax returns at month 12; one lender pre-screen says part-time tenure counts or does not. Caution: canvassing 30 owners about succession while employed by one of them can damage the very relationship the plan depends on.",
+   "base_case_is_really_base": "No. It assumes a zero-slack 54-month clock, ~3 below-strategic tuck-ins a year in a ~$55M regional market, and equity value without debt. Its own cash path needs $273k of unfunded capital. Corrected base: revenue ~$2.1M, SDE ~$0.33M by year 10 (age ~29).",
+   "questions_for_analyst": [
+    "Which named independent employer would he join, and what is known about its owner's succession plans?",
+    "Does part-time term employment count toward 'actively participating ... 24 consecutive months' for any named lender?",
+    "What is the DSCR after 10% post-close attrition and a QoE-style normalisation, and what price keeps it \u22651.25?",
+    "Where do the 10% equity ($45-90k) and the ~$273k cumulative cash shortfall come from in the no-uncle case?",
+    "Why is acquisition debt not deducted from equity value?",
+    "How many central-IL independents above $0.8M revenue exist after excluding chain branches? Name them."
+   ],
+   "unable_to_verify": [
+    "Census EC/CBP pest counts (relied on analyst's A-grade extraction; not re-fetched)",
+    "Lender appetite for ~24-year-old Owner Buyout borrowers (Live Oak pest page 404; SBA FOIA data 404)",
+    "Pest-specific small-deal SDE multiples",
+    "Post-ownership-change customer attrition for small pest firms",
+    "Rollins per-deal multiples"
+   ]
+  },
+  {
+   "id": "F02",
+   "verdict": "FAILS (as primary)",
+   "most_damaging_finding": "Neither leg produces enterprise value. Organically, by the analyst's own base, year-5 SDE is ~$12k, or ~$6.6k without a trip charge the main regional competitor does not levy. On acquisitions, once the owner-technician's labour is replaced, a micro route ($300k revenue, $75k SDE) has ~$25k of EBITDA. That gives DSCR 0.97 even at 2.0x SDE on a Prime+6% SBA loan. Only $1M+ firms pencil (DSCR 1.29 at 3x SDE), and those are what Pye-Barker (100+ deals in two years) and APi pay ~1.4x revenue for (DSCR 0.60).",
+   "criticisms": [
+    {
+     "rank": 1,
+     "category": "acquisition arithmetic",
+     "criticism": "Micro routes are mostly the owner's job. After a $50k replacement wage they cover debt service only at \u2264~1.9x SDE, and small 7(a) loans carry up to Prime+6% (13%). A $1M firm at 3x SDE works (DSCR 1.29). At a Chubb-like 1.4x revenue it does not (0.60).",
+     "evidence": "RT3 arithmetic; SOP rate caps.",
+     "source_id": "RT3-S016",
+     "grade": "E",
+     "what_would_resolve_it": "Get financials of 2-3 downstate 1-3-technician firms from the OSFM list (public info only) to test real margins and owner wages."
+    },
+    {
+     "rank": 2,
+     "category": "consolidator competition",
+     "criticism": "Pye-Barker made 22 acquisitions in H1 2026 and 100+ in two years, and markets itself as the 'preferred partner' for exiting owners. It buys firms as young as 2016-founded. APi made 14 acquisitions in 2025.",
+     "evidence": "Pye-Barker PR; APi 10-K (analyst).",
+     "source_id": "RT3-S010",
+     "grade": "C",
+     "what_would_resolve_it": "Evidence of off-market downstate sales to individuals at \u22643x SDE."
+    },
+    {
+     "rank": 3,
+     "category": "organic economics",
+     "criticism": "Per-site revenue is unverified (U). The base assumes a $25-40 trip charge, but D I Fire (Ansul-authorised, serves Champaign County) advertises no trip charges. Correcting to $12/site/month gives base SDE of ~$6.6k (y5) and ~$18k (y10), a part-time wage.",
+     "evidence": "D I Fire page (analyst); RT3 re-run.",
+     "source_id": "F02-S022",
+     "grade": "C",
+     "what_would_resolve_it": "Collect 30+ real invoices in the $1k test, as the analyst proposes."
+    },
+    {
+     "rank": 4,
+     "category": "scaling / regulatory",
+     "criticism": "Reaching $5-8M EBITDA in fire and life safety requires sprinkler (inspector must be 21+, contractor licence $3,000) and alarm (experience requirement) capability, multi-state density, and competing head-on with APi, Pye-Barker and Cintas. An extinguisher-only firm at $5-8M EBITDA would need ~$35-50M of revenue.",
+     "evidence": "41 IAC 109.45; 68 IAC 1240.100 (analyst sources).",
+     "source_id": "F02-S036",
+     "grade": "A",
+     "what_would_resolve_it": "A credible multi-licence management plan; not achievable before ~25."
+    },
+    {
+     "rank": 5,
+     "category": "supply",
+     "criticism": "63 of 122 Illinois-addressed licensed distributors have \u22642 licensed employees, but 78 of the firms are in Chicago-metro ZIPs and only 43 are downstate. Supply exists, but buying them is mostly buying an owner's job.",
+     "evidence": "OSFM licensee list (analyst extraction).",
+     "source_id": "F02-S013",
+     "grade": "A",
+     "what_would_resolve_it": "Identify downstate firms with \u22653 technicians whose principals are near retirement."
+    },
+    {
+     "rank": 6,
+     "category": "premed conflict",
+     "criticism": "Field service needs daytime business hours, and the analyst's own base (0.3-0.5 FTE) yields a wage. Going full-time is the only route to the optimistic case.",
+     "evidence": "Analyst model.",
+     "source_id": "RT3-S017",
+     "grade": "E",
+     "what_would_resolve_it": "Explicit career decision."
+    }
+   ],
+   "validation_test_critique": "Selling before licensure is illegal, so the test collects unpaid 'conditional agreements'. These cost the signer nothing and will overstate conversion. Price discovery (30 real invoices, tag-colour vendor census) is the valuable part. The 25-from-150 threshold is not meaningful without a deposit or a dated start obligation. Nothing tests the acquisition thesis. Add: a small refundable deposit, or a dated purchase order effective on licensure; and 3 conversations with downstate 1-3-technician owners about price.",
+   "base_case_is_really_base": "Broadly yes for the organic route (already weak), but its per-site price includes an unverified trip charge. Acquisitions, the only scaling path, are not modelled at all.",
+   "questions_for_analyst": [
+    "What do real Champaign invoices show per unit and per site?",
+    "What do downstate 1-3-technician firms earn after paying the owner a market technician wage?",
+    "What is a realistic insurance quote ($1M GL + workers' comp) for a 19-year-old sole operator?",
+    "Is there any evidence of Pye-Barker or APi paying \u22643x SDE for micro routes, i.e. room for an SBA buyer?"
+   ],
+   "unable_to_verify": [
+    "Private Illinois extinguisher service prices",
+    "Micro-route transaction multiples",
+    "Insurance cost for a new 19-year-old fire-equipment distributor",
+    "Pye-Barker deal prices (private)"
+   ]
+  }
+ ],
+ "cross_cutting_findings": [
+  "Acquisition ceiling under SBA, all three paths: at Prime 7.00% + 3% (A), 10-year amortisation, ~90% financed and DSC 1.25, the most an SBA buyer can pay is ~5.3x EBITDA after a market owner/GM wage. Strategic/PE prices of 9.5-11.5x EBITDA-after-wage (pest 1.5-1.8x revenue, agencies 11.5x upfront, fire ~1.4x revenue / 13-14.6x large-cap) give DSCR 0.57-0.69. The founder wins only off-market, relationship-priced deals, so deal supply rather than customer demand is the binding constraint.",
+  "SBA rules the analysts under-weighted: earnouts prohibited (strategics routinely use contingent consideration); seller may only consult \u226424 months except in Owner Buyout; asset purchases default to Initial Acquisition with non-waivable 10% equity; aggregate SBA guaranty cap $3.75M (~$5M of loans) per borrower and affiliates; collateral-shortfall liens on personal real estate and life insurance; global DSC \u22651:1 when owner comp is adjusted. The SBA ladder therefore tops out at roughly $0.8-1.0M EBITDA. Past that, a $5-8M platform needs institutional senior debt or PE equity, with dilution.",
+  "Model template: none of the three models handles acquisitions as lump purchases with debt. The comparison metric equity_value = EBITDA x multiple x ownership ignores acquisition debt (material for F10, whose base cumulative cash also bottoms at -$273k). Use the RT3 acquisition table, or a deal-level model, for any acquisition claim.",
+  "The premed conflict is binary, not a blended FTE. All three need near full-time work from ~22-23 (F10 legally, via the 24-consecutive-month clock). If he matriculates to medical school, all three revert to their pessimistic cases. Comparisons should weight scenarios by an explicit probability of leaving medicine (RT3 assumption: 35-50%, E, unverified).",
+  "Uncle capital: an unborrowed gift is unlimited SBA equity and removes the 10% hurdle (~$45-90k for a pest Owner Buyout; ~$225k cash for a $2.25M agency, Initial Acquisition, half of which may be seller standby). It cannot make an under-covered price bankable without accepting a ~4% cash yield. A 20%+ stake triggers an unlimited personal guarantee he will not give; a <20% stake gets no non-tax distributions until the loan is repaid. No-uncle case: F03 book deals ($15-25k equity) and an F10 Owner Buyout with half the equity on seller standby (~$45k saved from wages) remain feasible. Whole-agency deals (\u2265$112k cash) and any $5-8M platform do not.",
+  "Probability of a $5-8M EBITDA platform by ~age 40 (E, RT3 judgement; unconditional, assuming a 35-50% chance he commits full-time by ~23): F03 ~2-4% (~6-8% conditional on commitment); F10 ~1-3% (~3-6% conditional); F02 <1% (~1-2% conditional). Even a $6M EBITDA platform at 11x minus ~3.5x debt is ~$45M of equity; after PE dilution to 50-70%, founder equity of ~$22-32M at 40 must still roughly double by 50 to reach $60M.",
+  "Supply: Big I's 87% perpetuation figure (B), Pye-Barker's 'preferred partner for owners planning exits' (C) and multi-generation family succession among central-IL pest and fire firms (C) all point the same way. Truly orphaned, SBA-priceable businesses exist mainly at micro scale, where the buyer is mostly buying the owner's job."
+ ],
+ "ranking_among_assigned": [
+  {
+   "id": "F03",
+   "rank": 1,
+   "reason": "Cheapest real option (~$700 licence at 18), partly compatible with being a student, durable licence and skills, highest exit multiples, and small books at \u22641.75x commissions pencil (DSCR 1.65-1.93). The organic phase is a wage and whole-agency deals need \u22645x pricing plus outside equity."
+  },
+  {
+   "id": "F10",
+   "rank": 2,
+   "reason": "The most bankable single structure (Owner Buyout: waivable equity, no QoE, seller may stay). But it hinges on one owner in a ~5-firm local market selling below strategic price at the end of a full-time 24-month clock. DSCR drops below 1.25 under modest normalisation or attrition, and the path is incompatible with medical school."
+  },
+  {
+   "id": "F02",
+   "rank": 3,
+   "reason": "Organic economics are a part-time wage. Micro routes do not cover debt service once the owner's labour is replaced. Scaling requires sprinkler and alarm licences and head-on competition with Pye-Barker and APi."
+  }
+ ],
+ "acquisition_arithmetic": {
+  "method": "RT3-S016: 10-yr amortisation; Prime 7.00% (RT3-S003) + SOP max spread by loan size; SBA upfront fee per SOP chart, financed; 2% closing costs; 10% equity (F10 Owner Buyout: half on full-standby seller note); DSCR = EBITDA after owner/GM market wage / annual debt service. Revenue/margin inputs are illustrative (E).",
+  "rows": [
+   {
+    "name": "F10 2.5x SDE",
+    "rev": 1200000,
+    "SDE": 300000,
+    "owner_wage": 110000,
+    "EBITDA": 190000,
+    "price": 750000,
+    "price_x_rev": 0.62,
+    "price_x_SDE": 2.5,
+    "price_x_EBITDA": 3.95,
+    "cash_equity": 37500,
+    "standby": 37500,
+    "loan": 705525,
+    "rate": 0.1,
+    "debt_service": 114821,
+    "DSCR": 1.65,
+    "cash_after_DS": 75179
+   },
+   {
+    "name": "F10 3.0x SDE",
+    "rev": 1200000,
+    "SDE": 300000,
+    "owner_wage": 110000,
+    "EBITDA": 190000,
+    "price": 900000,
+    "price_x_rev": 0.75,
+    "price_x_SDE": 3.0,
+    "price_x_EBITDA": 4.74,
+    "cash_equity": 45000,
+    "standby": 45000,
+    "loan": 849735,
+    "rate": 0.1,
+    "debt_service": 138290,
+    "DSCR": 1.37,
+    "cash_after_DS": 51710
+   },
+   {
+    "name": "F10 3.5x SDE",
+    "rev": 1200000,
+    "SDE": 300000,
+    "owner_wage": 110000,
+    "EBITDA": 190000,
+    "price": 1050000,
+    "price_x_rev": 0.88,
+    "price_x_SDE": 3.5,
+    "price_x_EBITDA": 5.53,
+    "cash_equity": 52500,
+    "standby": 52500,
+    "loan": 991358,
+    "rate": 0.1,
+    "debt_service": 161339,
+    "DSCR": 1.18,
+    "cash_after_DS": 28661
+   },
+   {
+    "name": "F10 strategic 1.5x rev",
+    "rev": 1200000,
+    "SDE": 300000,
+    "owner_wage": 110000,
+    "EBITDA": 190000,
+    "price": 1800000,
+    "price_x_rev": 1.5,
+    "price_x_SDE": 6.0,
+    "price_x_EBITDA": 9.47,
+    "cash_equity": 90000,
+    "standby": 90000,
+    "loan": 1700075,
+    "rate": 0.1,
+    "debt_service": 276679,
+    "DSCR": 0.69,
+    "cash_after_DS": -86679
+   },
+   {
+    "name": "F10 strategic 1.8x rev",
+    "rev": 1200000,
+    "SDE": 300000,
+    "owner_wage": 110000,
+    "EBITDA": 190000,
+    "price": 2160000,
+    "price_x_rev": 1.8,
+    "price_x_SDE": 7.2,
+    "price_x_EBITDA": 11.37,
+    "cash_equity": 108000,
+    "standby": 108000,
+    "loan": 2040590,
+    "rate": 0.1,
+    "debt_service": 332097,
+    "DSCR": 0.57,
+    "cash_after_DS": -142097
+   },
+   {
+    "name": "F10 3.0x SDE, normalised SDE -15%",
+    "rev": 1200000,
+    "SDE": 255000,
+    "owner_wage": 110000,
+    "EBITDA": 145000,
+    "price": 900000,
+    "price_x_rev": 0.75,
+    "price_x_SDE": 3.53,
+    "price_x_EBITDA": 6.21,
+    "cash_equity": 45000,
+    "standby": 45000,
+    "loan": 849735,
+    "rate": 0.1,
+    "debt_service": 138290,
+    "DSCR": 1.05,
+    "cash_after_DS": 6710
+   },
+   {
+    "name": "F10 3.0x SDE, yr1 attrition -10% rev",
+    "rev": 1080000,
+    "SDE": 240000,
+    "owner_wage": 110000,
+    "EBITDA": 130000,
+    "price": 900000,
+    "price_x_rev": 0.83,
+    "price_x_SDE": 3.75,
+    "price_x_EBITDA": 6.92,
+    "cash_equity": 45000,
+    "standby": 45000,
+    "loan": 849735,
+    "rate": 0.1,
+    "debt_service": 138290,
+    "DSCR": 0.94,
+    "cash_after_DS": -8290
+   },
+   {
+    "name": "F10 3.0x SDE, GM $135k",
+    "rev": 1200000,
+    "SDE": 300000,
+    "owner_wage": 135000,
+    "EBITDA": 165000,
+    "price": 900000,
+    "price_x_rev": 0.75,
+    "price_x_SDE": 3.0,
+    "price_x_EBITDA": 5.45,
+    "cash_equity": 45000,
+    "standby": 45000,
+    "loan": 849735,
+    "rate": 0.1,
+    "debt_service": 138290,
+    "DSCR": 1.19,
+    "cash_after_DS": 26710
+   },
+   {
+    "name": "F03 book 1.5x comm",
+    "rev": 100000,
+    "SDE": 50000,
+    "owner_wage": 0,
+    "EBITDA": 50000,
+    "price": 150000,
+    "price_x_rev": 1.5,
+    "price_x_SDE": 3.0,
+    "price_x_EBITDA": 3.0,
+    "cash_equity": 15000,
+    "standby": 0.0,
+    "loan": 140346,
+    "rate": 0.13,
+    "debt_service": 25864,
+    "DSCR": 1.93,
+    "cash_after_DS": 24136
+   },
+   {
+    "name": "F03 book 1.75x comm",
+    "rev": 100000,
+    "SDE": 50000,
+    "owner_wage": 0,
+    "EBITDA": 50000,
+    "price": 175000,
+    "price_x_rev": 1.75,
+    "price_x_SDE": 3.5,
+    "price_x_EBITDA": 3.5,
+    "cash_equity": 17500,
+    "standby": 0.0,
+    "loan": 164622,
+    "rate": 0.13,
+    "debt_service": 30338,
+    "DSCR": 1.65,
+    "cash_after_DS": 19662
+   },
+   {
+    "name": "F03 book 2.5x comm",
+    "rev": 100000,
+    "SDE": 50000,
+    "owner_wage": 0,
+    "EBITDA": 50000,
+    "price": 250000,
+    "price_x_rev": 2.5,
+    "price_x_SDE": 5.0,
+    "price_x_EBITDA": 5.0,
+    "cash_equity": 25000,
+    "standby": 0.0,
+    "loan": 235175,
+    "rate": 0.13,
+    "debt_service": 43340,
+    "DSCR": 1.15,
+    "cash_after_DS": 6660
+   },
+   {
+    "name": "F03 book 3.0x comm",
+    "rev": 100000,
+    "SDE": 50000,
+    "owner_wage": 0,
+    "EBITDA": 50000,
+    "price": 300000,
+    "price_x_rev": 3.0,
+    "price_x_SDE": 6.0,
+    "price_x_EBITDA": 6.0,
+    "cash_equity": 30000,
+    "standby": 0.0,
+    "loan": 282210,
+    "rate": 0.12,
+    "debt_service": 48929,
+    "DSCR": 1.02,
+    "cash_after_DS": 1071
+   },
+   {
+    "name": "F03 agency 5x EBITDA",
+    "rev": 1500000,
+    "SDE": 600000,
+    "owner_wage": 150000,
+    "EBITDA": 450000,
+    "price": 2250000,
+    "price_x_rev": 1.5,
+    "price_x_SDE": 3.75,
+    "price_x_EBITDA": 5.0,
+    "cash_equity": 225000,
+    "standby": 0.0,
+    "loan": 2125719,
+    "rate": 0.1,
+    "debt_service": 345951,
+    "DSCR": 1.3,
+    "cash_after_DS": 104049
+   },
+   {
+    "name": "F03 agency 6x EBITDA",
+    "rev": 1500000,
+    "SDE": 600000,
+    "owner_wage": 150000,
+    "EBITDA": 450000,
+    "price": 2700000,
+    "price_x_rev": 1.8,
+    "price_x_SDE": 4.5,
+    "price_x_EBITDA": 6.0,
+    "cash_equity": 270000,
+    "standby": 0.0,
+    "loan": 2551362,
+    "rate": 0.1,
+    "debt_service": 415222,
+    "DSCR": 1.08,
+    "cash_after_DS": 34778
+   },
+   {
+    "name": "F03 agency 7x EBITDA",
+    "rev": 1500000,
+    "SDE": 600000,
+    "owner_wage": 150000,
+    "EBITDA": 450000,
+    "price": 3150000,
+    "price_x_rev": 2.1,
+    "price_x_SDE": 5.25,
+    "price_x_EBITDA": 7.0,
+    "cash_equity": 315000,
+    "standby": 0.0,
+    "loan": 2977006,
+    "rate": 0.1,
+    "debt_service": 484494,
+    "DSCR": 0.93,
+    "cash_after_DS": -34494
+   },
+   {
+    "name": "F03 agency PE 11.5x",
+    "rev": 1500000,
+    "SDE": 600000,
+    "owner_wage": 150000,
+    "EBITDA": 450000,
+    "price": 5175000,
+    "price_x_rev": 3.45,
+    "price_x_SDE": 8.62,
+    "price_x_EBITDA": 11.5,
+    "cash_equity": 517500,
+    "standby": 0.0,
+    "loan": 4892403,
+    "rate": 0.1,
+    "debt_service": 796216,
+    "DSCR": 0.57,
+    "cash_after_DS": -346216
+   },
+   {
+    "name": "F02 route 2.0x SDE",
+    "rev": 300000,
+    "SDE": 75000,
+    "owner_wage": 50000,
+    "EBITDA": 25000,
+    "price": 150000,
+    "price_x_rev": 0.5,
+    "price_x_SDE": 2.0,
+    "price_x_EBITDA": 6.0,
+    "cash_equity": 15000,
+    "standby": 0.0,
+    "loan": 140346,
+    "rate": 0.13,
+    "debt_service": 25864,
+    "DSCR": 0.97,
+    "cash_after_DS": -864
+   },
+   {
+    "name": "F02 route 3.0x SDE",
+    "rev": 300000,
+    "SDE": 75000,
+    "owner_wage": 50000,
+    "EBITDA": 25000,
+    "price": 225000,
+    "price_x_rev": 0.75,
+    "price_x_SDE": 3.0,
+    "price_x_EBITDA": 9.0,
+    "cash_equity": 22500,
+    "standby": 0.0,
+    "loan": 211658,
+    "rate": 0.13,
+    "debt_service": 39006,
+    "DSCR": 0.64,
+    "cash_after_DS": -14006
+   },
+   {
+    "name": "F02 firm 3.0x SDE",
+    "rev": 1000000,
+    "SDE": 220000,
+    "owner_wage": 90000,
+    "EBITDA": 130000,
+    "price": 660000,
+    "price_x_rev": 0.66,
+    "price_x_SDE": 3.0,
+    "price_x_EBITDA": 5.08,
+    "cash_equity": 66000,
+    "standby": 0.0,
+    "loan": 620862,
+    "rate": 0.1,
+    "debt_service": 101042,
+    "DSCR": 1.29,
+    "cash_after_DS": 28958
+   },
+   {
+    "name": "F02 firm strategic 1.4x rev",
+    "rev": 1000000,
+    "SDE": 220000,
+    "owner_wage": 90000,
+    "EBITDA": 130000,
+    "price": 1400000,
+    "price_x_rev": 1.4,
+    "price_x_SDE": 6.36,
+    "price_x_EBITDA": 10.77,
+    "cash_equity": 140000,
+    "standby": 0.0,
+    "loan": 1321810,
+    "rate": 0.1,
+    "debt_service": 215118,
+    "DSCR": 0.6,
+    "cash_after_DS": -85118
+   }
+  ],
+  "max_price_at_DSC_1.25": "~5.3x EBITDA after market wage (e.g. $190k -> ~$1.0M; $450k -> ~$2.4M)"
+ },
+ "model_reruns": {
+  "F03_p": {
+   "orig": {
+    "sde_y3": -430,
+    "sde_y5": 2204,
+    "sde_y10": -16017,
+    "ebitda_mw_y5": -16364,
+    "ebitda_mw_y10": -34585,
+    "rev_y10": 29283,
+    "min_cum_cash": -40926,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   },
+   "rt3": {
+    "sde_y3": -6188,
+    "sde_y5": -8474,
+    "sde_y10": -32581,
+    "ebitda_mw_y5": -27042,
+    "ebitda_mw_y10": -51149,
+    "rev_y10": 9761,
+    "min_cum_cash": -136591,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   }
+  },
+  "F03_b": {
+   "orig": {
+    "sde_y3": 41555,
+    "sde_y5": 84553,
+    "sde_y10": 24005,
+    "ebitda_mw_y5": 52723,
+    "ebitda_mw_y10": -7825,
+    "rev_y10": 297465,
+    "min_cum_cash": -2299,
+    "m_sde_5k": 40,
+    "m_sde_25k": null
+   },
+   "rt3": {
+    "sde_y3": 15972,
+    "sde_y5": 34351,
+    "sde_y10": -93700,
+    "ebitda_mw_y5": 2521,
+    "ebitda_mw_y10": -125530,
+    "rev_y10": 138817,
+    "min_cum_cash": -311913,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   }
+  },
+  "F03_o": {
+   "orig": {
+    "sde_y3": 181020,
+    "sde_y5": 280763,
+    "sde_y10": 1416780,
+    "ebitda_mw_y5": 235670,
+    "ebitda_mw_y10": 1371687,
+    "rev_y10": 2644241,
+    "min_cum_cash": -714,
+    "m_sde_5k": 16,
+    "m_sde_25k": 56
+   },
+   "rt3": {
+    "sde_y3": 109180,
+    "sde_y5": 141928,
+    "sde_y10": 705966,
+    "ebitda_mw_y5": 96835,
+    "ebitda_mw_y10": 660873,
+    "rev_y10": 1622602,
+    "min_cum_cash": -716,
+    "m_sde_5k": 21,
+    "m_sde_25k": 83
+   }
+  },
+  "F10_p": {
+   "orig": {
+    "sde_y3": -2380,
+    "sde_y5": -3148,
+    "sde_y10": 111027,
+    "ebitda_mw_y5": -3148,
+    "ebitda_mw_y10": 16527,
+    "rev_y10": 1022259,
+    "min_cum_cash": -521724,
+    "m_sde_5k": 108,
+    "m_sde_25k": null
+   },
+   "rt3": {
+    "sde_y3": -2380,
+    "sde_y5": -3148,
+    "sde_y10": -24359,
+    "ebitda_mw_y5": -3148,
+    "ebitda_mw_y10": -118859,
+    "rev_y10": 303810,
+    "min_cum_cash": -423030,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   }
+  },
+  "F10_b": {
+   "orig": {
+    "sde_y3": -2380,
+    "sde_y5": 6524,
+    "sde_y10": 925827,
+    "ebitda_mw_y5": -37476,
+    "ebitda_mw_y10": 837827,
+    "rev_y10": 4467465,
+    "min_cum_cash": -273352,
+    "m_sde_5k": 64,
+    "m_sde_25k": 78
+   },
+   "rt3": {
+    "sde_y3": -2380,
+    "sde_y5": -3148,
+    "sde_y10": 329432,
+    "ebitda_mw_y5": -3148,
+    "ebitda_mw_y10": 241432,
+    "rev_y10": 2088667,
+    "min_cum_cash": -627876,
+    "m_sde_5k": 80,
+    "m_sde_25k": 108
+   }
+  },
+  "F10_o": {
+   "orig": {
+    "sde_y3": -2380,
+    "sde_y5": 438319,
+    "sde_y10": 3492626,
+    "ebitda_mw_y5": 357319,
+    "ebitda_mw_y10": 3411626,
+    "rev_y10": 12517470,
+    "min_cum_cash": -60511,
+    "m_sde_5k": 42,
+    "m_sde_25k": 51
+   },
+   "rt3": {
+    "sde_y3": -2380,
+    "sde_y5": 66404,
+    "sde_y10": 2246565,
+    "ebitda_mw_y5": -14596,
+    "ebitda_mw_y10": 2165565,
+    "rev_y10": 8335293,
+    "min_cum_cash": -240227,
+    "m_sde_5k": 55,
+    "m_sde_25k": 62
+   }
+  },
+  "F02_p": {
+   "orig": {
+    "sde_y3": -21151,
+    "sde_y5": -26713,
+    "sde_y10": -54143,
+    "ebitda_mw_y5": -43213,
+    "ebitda_mw_y10": -70643,
+    "rev_y10": 12025,
+    "min_cum_cash": -323542,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   },
+   "rt3": {
+    "sde_y3": -21565,
+    "sde_y5": -27446,
+    "sde_y10": -55327,
+    "ebitda_mw_y5": -43946,
+    "ebitda_mw_y10": -71827,
+    "rev_y10": 9749,
+    "min_cum_cash": -329562,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   }
+  },
+  "F02_b": {
+   "orig": {
+    "sde_y3": 1460,
+    "sde_y5": 12260,
+    "sde_y10": 29506,
+    "ebitda_mw_y5": -10240,
+    "ebitda_mw_y10": 7006,
+    "rev_y10": 90625,
+    "min_cum_cash": -29108,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   },
+   "rt3": {
+    "sde_y3": -1499,
+    "sde_y5": 6598,
+    "sde_y10": 18457,
+    "ebitda_mw_y5": -15902,
+    "ebitda_mw_y10": -4043,
+    "rev_y10": 73627,
+    "min_cum_cash": -38954,
+    "m_sde_5k": null,
+    "m_sde_25k": null
+   }
+  },
+  "F02_o": {
+   "orig": {
+    "sde_y3": 64455,
+    "sde_y5": 159408,
+    "sde_y10": 920496,
+    "ebitda_mw_y5": 127408,
+    "ebitda_mw_y10": 888496,
+    "rev_y10": 1998470,
+    "min_cum_cash": -3379,
+    "m_sde_5k": 24,
+    "m_sde_25k": 67
+   },
+   "rt3": {
+    "sde_y3": 48682,
+    "sde_y5": 111585,
+    "sde_y10": 700791,
+    "ebitda_mw_y5": 79585,
+    "ebitda_mw_y10": 668791,
+    "rev_y10": 1695177,
+    "min_cum_cash": -3390,
+    "m_sde_5k": 33,
+    "m_sde_25k": 76
+   }
+  }
+ }
+}
