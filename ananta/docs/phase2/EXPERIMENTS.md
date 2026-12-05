@@ -95,7 +95,7 @@ Findings:
 
 ## E-orch-2 — the same phase2 orchestration on Gemma 4 12B (orchestration team)
 - Hypothesis: with the E-orch-1 planner fixes, the 12B follows the plan, keeps the voices apart and gives a step.
-- Setup (2026-12-05 04:15–05:45): `gemma4:12b-it-qat`, num_ctx 12288, D015 and D021 (D036 stopped to free the shared
+- Setup (2026-12-05 04:15–05:20): `gemma4:12b-it-qat`, num_ctx 12288, D015 and D021 (D036 stopped to free the shared
   CPU), retrieval and orchestration phase2. Outputs `/home/user/ananta-data/orch-runs/e2/`. Per turn: UNDERSTAND
   590–720 s, PLAN 350–380 s, COMPOSE 650 s (first token 517 s; ~29.7k-character prompt) on this 4-core CPU.
 - Result: D015 381 words, 3 sources, 0 verifier flags, 1 question; D021 370 words, 2 sources, 2 flags (two phrases
@@ -111,3 +111,17 @@ Findings:
   when a non-listen plan has no step, COMPOSE is told to offer one small, concrete step that fits; the rendered plan
   says its wording is notes not to be copied or restated; the planner gives a plain fact (medical, legal, financial,
   practical) before any scripture when it answers part of the question. Tested in E-orch-3.
+
+## E-orch-3 — Gemma 4 12B after the E-orch-2 fixes (orchestration team)
+- Setup (2026-12-05 05:23–06:45): as E-orch-2, outputs `/home/user/ananta-data/orch-runs/e3/`. D015's first two
+  attempts were OOM-killed by the container's memory cgroup (12B runner loaded beside another job's idle 4B runner);
+  rerun after that runner was unloaded. Per turn ~1400–1470 s on this CPU.
+- Result: D015 348 words, 3 sources, 0 verifier flags, 1 question; D021 396 words, 2 sources, 1 flag (a phrase put in
+  quotation marks that is not in the shown text, marked by the verifier), 1 question. D021's plan is now "think" (it
+  had a direct answer); both plans still left `step` empty, and the new fallback line produced a concrete step in
+  both replies (sit with the child and tell one memory of the grandparents; sit with the spouse this week). The
+  openings no longer copy the plan's understanding verbatim. D015 now says plainly "it is not your fault" and adds Gītā
+  7.16 (the distressed, ārta, among those who worship), but still does not give the plain medical fact (the planner
+  rule was not followed by the 12B).
+- Decision: kept. Open: the medical/legal fact rule needs either the 26B or a deterministic hint from UNDERSTAND
+  (case-file facts) — not attempted here.

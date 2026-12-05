@@ -114,7 +114,7 @@ never credited to the verse's speaker, no-passage wording), plan prompt (fenced 
 references), earlier-reference detection; prompts (phase2 keeps PRINCIPLES and adds VOICES/EXEMPLARS, phase1
 unchanged); exemplar quotations are exact library text; pipeline: call order (plan between retrieve and compose,
 "reflecting" stage), plan after the message, chosen sources in full and others in part, commentary on a chosen verse
-kept, failed plan → one repair then no plan, curated sources marked and listed first, plan question cut to one, empty plan → no plan, stance reaches plan and compose, stance without a
+kept, failed plan → one repair then no plan, curated sources marked and listed first, plan question cut to one, a plan with a direct answer is not "listen", step fallback when none was planned, plan wording marked as notes, empty plan → no plan, stance reaches plan and compose, stance without a
 plan, stance never suppresses crisis handling, crisis → no plan and no knowledge block, checked-knowledge block and
 situation in a grief turn, situation card skipped when already a source / unsafe for a person at risk / switched off,
 `orchestration="phase1"` restores the Phase I prompt and window, `plan=False`, harness specs use the switches and
@@ -122,12 +122,21 @@ name only existing options.
 
 ## 3. Measurements
 
-See `docs/phase2/EXPERIMENTS.md`, E-orch-1 and E-orch-2 (small local models on dev scenarios, no judge; the 26B
+See `docs/phase2/EXPERIMENTS.md`, E-orch-1, E-orch-2 and E-orch-3 (small local models on dev scenarios, no judge; the 26B
 could not be run during the implementation wave, EXPERIMENTS E1). E-orch-1 (qwen3.5:4b, 3 scenarios, phase2 vs
 phase1 orchestration with phase2 retrieval): phase2 replies were shorter (372–453 vs 466–620 words), cited 3–4 vs
 4–6 sources, had 0 vs 4 verifier flags and one question each; the plan cost ~170 s per turn on this CPU. Its failures
 led to the planner rules in §1.1 (listen only without a question, step required, curated sources first) and the
 "you"/no-copy and one-question rules in §1.2.
+
+E-orch-2/3 (Gemma 4 12B, D015 and D021; ~25–29 min per turn on this 4-core CPU: UNDERSTAND ~10 min, PLAN ~6 min,
+COMPOSE ~11 min): 348–396 words, 2–3 sources, 0–2 verifier flags, one question, direct question answered early and
+honestly, text kept apart from "my own application", curated passages used. E-orch-2 showed no step and plan
+sentences copied; the fixes below brought a concrete step into both E-orch-3 replies. Fixes after E-orch-2: a plan
+with a `direct_answer` is never "listen" unless the person chose it (`parse_plan`); a non-listen plan without a step
+tells COMPOSE to offer one small concrete step (`render_plan`); the rendered plan says its wording is notes, not to be
+copied or restated; the planner is told to give a plain fact (medical, legal, financial, practical) before scripture
+(not yet followed by the 12B).
 
 Noted for other teams: the verifier did not flag a reply that credited a Yoga Sūtra to Kṛṣṇa with a valid-looking
 marker (speaker misattribution is not a quotation or paraphrase check).
