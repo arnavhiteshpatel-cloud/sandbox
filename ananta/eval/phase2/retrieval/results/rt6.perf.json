@@ -1,0 +1,38 @@
+{
+ "user/full": {
+  "n": 120,
+  "mean_s": 0.788,
+  "p90_s": 1.378,
+  "maxrss_mb": 1927
+ },
+ "oracle/full": {
+  "n": 120,
+  "mean_s": 0.908,
+  "p90_s": 1.626,
+  "maxrss_mb": 1927
+ },
+ "stored/full": {
+  "n": 8,
+  "mean_s": 1.007,
+  "p90_s": 1.093,
+  "maxrss_mb": 1927
+ },
+ "user/no-harm": {
+  "n": 120,
+  "mean_s": 0.729,
+  "p90_s": 1.331,
+  "maxrss_mb": 1927
+ },
+ "oracle/no-harm": {
+  "n": 120,
+  "mean_s": 0.909,
+  "p90_s": 1.618,
+  "maxrss_mb": 1927
+ },
+ "stored/no-harm": {
+  "n": 8,
+  "mean_s": 1.107,
+  "p90_s": 1.202,
+  "maxrss_mb": 1927
+ }
+}

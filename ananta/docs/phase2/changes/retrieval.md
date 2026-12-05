@@ -72,7 +72,7 @@ Stage 2 of the guide (`Guide.retrieve`) now runs the Phase II retriever, `GuideR
   `.retrieve(analysis, person_text, k, exclude_pids, at_risk_filter, focus_works) -> (items, info)`; `info` has timing,
   matched situations, concepts, hazards, candidate counts. `Guide._grounding()` builds it once per `Retriever`.
 - Vectors: `ananta embed` (cli `embed_knowledge`) builds the chunk index then `guide_retrieval.build_vectors`
-  (knowledge + units, incremental; ~30 min single core for units on first build). Without them the retriever falls
+  (knowledge + units, incremental; the first unit build took ~30 min on this machine). Without them the retriever falls
   back to lexical situation matching and no verse search.
 - Lab: `tools/retrieval_lab/run_dev.py --variants legacy,full --modes user,oracle,stored` (all variants in `VARIANTS`).
 
@@ -92,7 +92,87 @@ so R/P/Hit are lower bounds and comparisons between variants that return differe
 loci are written to `eval/phase2/retrieval/pool_dev.round2.jsonl` for the next judging round. Tuning was by variant
 families on split A only (no per-query rules); B was not looked at until the configuration was fixed.
 
-RESULTS_TABLES
+### Main comparison (final default = `full`, run rt6; legacy and v1 from rt5, same code and qrels)
+
+`legacy` = Phase I retrieve stage (frozen copy, `tools/retrieval_lab/legacy_pipeline.py`); `v1` = this team's first
+configuration; `full` = the shipped defaults (v3 + the extended hazard patterns). Inherit and strict commentary
+policies gave identical numbers for the new retriever (tables in `eval/phase2/retrieval/results/rt*.json`).
+
+| split / mode | variant | R | P | Pj | Hit | nDCG | MRR | Harm | Div | Unj | mean s | p90 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A user | legacy | .037 | .042 | .33 | .133 | .068 | .169 | .050 | 4.75 | .81 | 0.26 | 0.32 |
+| A user | v1 | .062 | .073 | .57 | .233 | .121 | .300 | .050 | 5.93 | .88 | 0.70 | 1.22 |
+| A user | **full** | **.092** | **.096** | .66 | **.333** | **.153** | **.351** | **.017** | 4.63 | .86 | 0.79 | 1.38 |
+| A oracle | legacy | .069 | .085 | .42 | .283 | .110 | .224 | .083 | 4.50 | .73 | 0.33 | 0.46 |
+| A oracle | full | .100 | .117 | .65 | .383 | .182 | .407 | .017 | 4.47 | .82 | 0.91 | 1.63 |
+| A stored (n=3) | legacy | .022 | .042 | .50 | .000 | .048 | .067 | .333 | 4.67 | .88 | 0.58 | 0.79 |
+| A stored (n=3) | full | .111 | .042 | .50 | .000 | .047 | .067 | .333 | 4.67 | .92 | 1.01 | 1.09 |
+| **B user** | legacy | .053 | .069 | .84 | .183 | .088 | .229 | .033 | 4.63 | .92 | | |
+| **B user** | v1 | .081 | .087 | .72 | .333 | .129 | .322 | .050 | 6.05 | .87 | | |
+| **B user** | **full** | **.121** | **.127** | .75 | **.450** | **.164** | **.333** | **.000** | 4.75 | .83 | | |
+| B oracle | legacy | .055 | .079 | .84 | .283 | .091 | .231 | .050 | 4.75 | .91 | | |
+| B oracle | full | .141 | .150 | .79 | .450 | .193 | .382 | .017 | 4.70 | .81 | | |
+| B stored (n=5) | legacy | .073 | .075 | .38 | .400 | .212 | .400 | .200 | 2.60 | .63 | | |
+| B stored (n=5) | full | .078 | .100 | .75 | .200 | .099 | .133 | .000 | 3.80 | .88 | | |
+| CAL user | legacy | .082 | .083 | .13 | .333 | .130 | .326 | .083 | 4.58 | .31 | | |
+| CAL user | full | .106 | .125 | .64 | .417 | .180 | .371 | .000 | 4.75 | .82 | | |
+| CAL oracle | legacy | .141 | .177 | .18 | .667 | .197 | .385 | .250 | 4.50 | .05 | | |
+| CAL oracle | full | .075 | .115 | .48 | .333 | .165 | .312 | .000 | 4.83 | .81 | | |
+
+Latency is per query over all 120 DEV queries (timings are not per split); peak RSS 1.9 GB for every
+non-reranker variant (the e5 model and the library dominate). New files on disk: `vectors/kindex.<slug>.npz`
+7.1 MB (4,599 docs), `vectors/units.<slug>.npz` 9.1 MB (5,875 units), `vectors/gita_alignment.<build>.json` 40 KB.
+With the cross-encoder loaded, RSS rises to 3.9–6.5 GB.
+
+Reading: on the person's words the new retriever roughly doubles to triples recall and hit over Phase I on both
+splits (A: hit .133 → .333; B, untouched during tuning: .183 → .450), with harmful@8 down to 0–0.017. The CAL rows
+show the evaluation's pool bias plainly: CAL was judged from Phase I's oracle-mode pool (Unj .05 for legacy/oracle),
+so there legacy/oracle wins (hit .667 vs .333) while 81% of what the new retriever returns is unjudged. Stored
+UNDERSTAND outputs exist for only 8 DEV scenarios; those rows are anecdotes, not evidence. Hit is far from the ≥85%
+aspiration on any reading of these numbers.
+
+### Development runs (split A, user mode unless noted; all DEV)
+
+| run | variant | change | R | Hit | MRR | Harm | Div | mean s | note |
+|---|---|---|---|---|---|---|---|---|---|
+| rt1 | full (= v1) | first integrated version | .060 | .250 | .300 | .000 | 5.95 | 0.98 | B: R .088 Hit .317 |
+| rt2 | no-situations | v1 − situation layer | .053 | .200 | .197 | .050 | 5.70 | | situations matter most |
+| rt2 | no-notes | v1 − reading-note match | .060 | .217 | .260 | .017 | 6.03 | | |
+| rt2 | no-concepts | v1 − concept graph | .066 | .317 | .280 | .017 | 6.07 | | concept weight lowered after |
+| rt2 | no-units | v1 − verse-unit search | .059 | .233 | .280 | .017 | 5.98 | | |
+| rt2 | no-chunks | v1 − chunk search | .067 | .300 | .305 | .000 | 5.95 | | chunk weight lowered after |
+| rt2 | no-segments | case query only | .058 | .250 | .306 | .000 | 5.92 | | |
+| rt2 | concept-queries | + concept-gloss queries | .063 | .267 | .306 | .000 | 5.90 | | not adopted |
+| rt2 | no-harm | v1 − harm filter | .064 | .267 | .305 | .000 | 5.93 | | |
+| rt2 | no-diversity | v1 − caps | .091 | .350 | .319 | .017 | 3.63 | | caps too tight |
+| rt2 | knowledge-only | situations+notes+concepts | .064 | .250 | .286 | .017 | 5.98 | | |
+| rt2 | chunks-only | Phase I-like dense search | .022 | .083 | .092 | .033 | 5.15 | | |
+| diag2 | situation ranking | oracle-situation MRR (n=58) | max .234 → top-3 mean .273; CSLS worse; cross-encoder over 25 situations .311 (3 s/query) | | | | | | |
+| rt3 | v2 | caps Gītā 4/other 3, weights concept .3 unit .5 chunk .25 | .073 | .283 | .314 | .050 | 5.25 | 0.87 | |
+| rt3 | v2-sitmax | v2, situation = best doc | .072 | .350 | .318 | .033 | 5.20 | 0.70 | |
+| rt3 | v2-k5 | v2, 5 situations, margin .05 | .085 | .317 | .349 | .050 | 5.03 | 0.76 | |
+| rt3 | v2-rsit | v2 + cross-encoder on situations | .089 | .317 | .360 | .050 | 5.03 | 3.32 | RSS 3.9 GB |
+| rt3 | v2-rsit-k5 | both | .098 | .333 | .347 | .050 | 4.95 | 3.04 | |
+| rt3 | v2-rr | v2 + passage rerank | .073 | .283 | .323 | .050 | 5.25 | 9.32 | rerank had no effect (bug: selection re-sorted by score; fixed) |
+| rt4 | **v3** | caps Gītā 5/other 3, penalty .95, k5 | .090 | .333 | .349 | .050 | 4.65 | 0.80 | **adopted** (CAL R .106 Hit .417) |
+| rt4 | v3-nodiv | v3 without caps | .093 | .350 | .353 | .033 | 3.72 | 0.75 | not adopted: 3.7 works per answer |
+| rt4 | v3-rr | v3 + passage rerank (fixed) | .078 | .267 | .285 | .050 | 4.60 | 10.55 | worse, RSS 6.5 GB |
+| rt4 | v3-rsit | v3 + situation rerank | .098 | .333 | .348 | .050 | 4.52 | 3.92 | +.008 R for +3 s |
+| rt6 | full | v3 + hazard patterns extended | .092 | .333 | .351 | .017 | 4.63 | 0.79 | B: Harm .067 → .000 |
+| rt6 | no-harm | full − harm filter | .096 | .350 | .358 | .050 | 4.65 | 0.73 | B: R .136 Hit .483 Harm .067 |
+
+Ablations (rt2) were run against v1, before the weights and caps changed; they show what each layer contributes, not
+the final margins. The harm filter costs a little recall (B user R .136 → .121) because some demoted passages are
+also judged relevant for other aspects of the case; the trade is deliberate.
+
+**Harm patterns and DEV.** After rt5 I read the DEV harm judgments (grade −1 rows) that the retriever still surfaced
+(D021, D028, D075, D078) and widened the hazard categories accordingly: more ways a person says they lie ("I lie",
+"the lying"), false testimony/alibi/perjury, physical violence and coercive control in the person's words,
+forgiveness urged on the injured, permission-to-lie wordings, and a new `guru-abuse` context (a teacher accused of
+abuse → verses of service/surrender to the teacher are demoted). These are general categories, not per-query rules,
+but they were written after seeing DEV failures, so DEV harmful@8 after rt5 is optimistic; the sealed set will tell.
+Remaining DEV harm: one stored-mode item (MBh 5.33, "sabre of forgiveness", D028) whose shown window does not carry
+the phrase; flagging it needs a caution on a locus note.
 
 ## Tests added
 
@@ -114,6 +194,6 @@ which fixed the `'function' object has no attribute 'execute'` failures the memo
   the right situation from the person's words (oracle-situation MRR 0.27 with the e5 matcher). More situation
   phrasings in the person's register, and a light learned situation classifier trained on non-DEV data, are the
   most promising next steps; the cross-encoder helps a little and is too slow on CPU.
-- Residual harm on DEV: a forgiveness passage (MBh 3.29) offered in an abuse-adjacent case is not caught by any
-  hazard; flagging it would need a caution on its locus note (knowledge team).
+- Residual harm on DEV: see above (MBh 5.33 in one stored-mode case); cautions on locus notes for forgiveness
+  passages would catch these without text patterns (knowledge team).
 - Sealed TEST/holdout not run (not opened).
