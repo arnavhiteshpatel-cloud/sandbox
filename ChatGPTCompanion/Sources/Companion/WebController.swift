@@ -151,7 +151,7 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     private func recordRecent(url: URL?, title: String) {
         guard let u = url, WebController.isChatGPT(u), u.path.contains("/c/") else { return }
         let t = title.trimmingCharacters(in: .whitespaces)
-        guard !t.isEmpty, t != "ChatGPT" else { return }
+        guard !t.isEmpty, !t.hasPrefix("ChatGPT") else { return }
         var r = settings.recents.filter { $0["url"] != u.absoluteString }
         r.insert(["url": u.absoluteString, "title": t], at: 0)
         settings.recents = r

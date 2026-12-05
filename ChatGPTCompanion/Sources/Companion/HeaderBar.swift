@@ -66,7 +66,8 @@ final class HeaderBar: NSView {
 
     func setTitle(_ t: String) {
         var s = t
-        if s == "ChatGPT" || s.isEmpty { s = "" }
+        // Only show real conversation titles, not ChatGPT's own page/marketing title.
+        if s.isEmpty || s.hasPrefix("ChatGPT") { s = "" }
         if s.hasSuffix(" | ChatGPT") { s = String(s.dropLast(10)) }
         if s.hasSuffix(" - ChatGPT") { s = String(s.dropLast(10)) }
         titleLabel.stringValue = s
