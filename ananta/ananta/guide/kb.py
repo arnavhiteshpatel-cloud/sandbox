@@ -191,9 +191,22 @@ def _stem(w: str) -> str:
     return w
 
 
+_TOKEN_CACHE: dict[str, list[str]] = {}
+
+
 def tokens(text: str) -> list[str]:
     """Search tokens: folded, stop words dropped (English and common Hinglish/Gujarati function words), stemmed.
-    Content words in Hinglish ('dhokha', 'bharosa', 'shaadi') are kept."""
+    Content words in Hinglish ('dhokha', 'bharosa', 'shaadi') are kept. Short texts (the knowledge files' own
+    phrases) are memoised."""
+    if len(text or "") <= 300:
+        hit = _TOKEN_CACHE.get(text)
+        if hit is None:
+            hit = _TOKEN_CACHE[text] = _tokens(text)
+        return list(hit)
+    return _tokens(text)
+
+
+def _tokens(text: str) -> list[str]:
     out = []
     for w in _fold(text).split():
         if w in _STOP or len(w) < 2 or w.isdigit():

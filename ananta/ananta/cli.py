@@ -516,7 +516,7 @@ def choose_model(model: str | None = None, profile: str | None = None, pull: boo
 
 
 def cmd_doctor(_a=None) -> int:
-    from .config import Settings, chip, ram_gb, recommended_llm
+    from .config import Settings, chip, ram_gb
     from .userdata import UserData
     ok = True
 
@@ -562,8 +562,7 @@ def cmd_doctor(_a=None) -> int:
     else:
         line(bool(s.external_consent and s.external_api_key), "external model",
              f"{s.llm_provider} — consent {'given' if s.external_consent else 'NOT given'}")
-    r = recommended_llm()
-    line(None, "recommended model for this computer", r.get("ollama_tag", "?"))
+    _doctor_hardware(line, s)
     try:
         from .voice import stt as _stt  # noqa: F401
         from .voice import tts as _tts  # noqa: F401
@@ -585,6 +584,56 @@ def cmd_doctor(_a=None) -> int:
         line(plist.exists() or None, "starts automatically at login", "yes" if plist.exists() else "no")
     _say("All essential checks passed." if ok else "Some checks failed — see the lines marked !!")
     return 0 if ok else 1
+
+
+def _doctor_hardware(line, s) -> None:
+    """This Mac, the Ollama version, and whether the model in use fits (hardware.py)."""
+    from . import hardware as H
+    from .userdata import UserData
+    cfg = H.tiers_config()
+    hw = H.detect()
+    if hw.get("system") == "Darwin":
+        v = H.parse_version(hw.get("os_version"))
+        line(not v or v >= H.MIN_MACOS, "macOS", f"{hw.get('os_version') or '?'}" + (
+            "" if not v or v >= H.MIN_MACOS else " — Ollama needs macOS 14 Sonoma or newer"))
+        line(True if hw.get("apple_silicon") else None, "chip",
+             f"{hw.get('chip') or '?'}, {hw.get('perf_cores') or '?'} performance + {hw.get('eff_cores') or '?'} "
+             f"efficiency cores, {hw.get('gpu_cores') or '?'} GPU cores" + (
+                 "" if hw.get("apple_silicon") else " — Intel Mac: the model runs on the CPU, replies are slow"))
+    free = hw.get("free_disk_gb")
+    if free is not None:
+        line(free >= 10 or None, "free disk space", f"{free:.0f} GB" + ("" if free >= 10 else
+                                                                         " — low; downloads and updates may fail"))
+    if s.llm_provider != "ollama":
+        return
+    need = H.min_ollama_version(cfg)
+    if hw.get("ollama_version"):
+        good = H.version_at_least(hw["ollama_version"], need)
+        line(good, "Ollama version", f"{hw['ollama_version']}" + ("" if good else
+             f" — {need} or newer is needed for Gemma 4; update Ollama, then run Install Ananta.command again"))
+    stored = UserData().get_settings().get("hw_profile")
+    tag, ctx = s.effective_model(), int(s.llm_num_ctx or 16384)
+    p = H.plan(hw, profile=stored, cfg=cfg)
+    line(None, "recommended for this Mac", f"{p['model'] or 'nothing fits'} (tier {p['tier']}, profile "
+         f"{p['profile']}{'' if stored else ', default'}; change with: ananta profile quality|balanced|fast)")
+    fit = H.check_fit(tag, ctx, hw, cfg, need_download=False)
+    detail = f"{tag} at {ctx} tokens: estimated peak {fit['peak_gb_est'] or '?'} GB"
+    if fit.get("gpu_budget_gb"):
+        detail += f" of about {fit['gpu_budget_gb']} GB GPU budget"
+    line({"ok": True, "tight": None, "unknown": None, "no": False}[fit["level"]], "model fits this Mac",
+         detail + (f" — {fit['reason']}" if fit["reason"] else "") + " (estimate; measure with: ananta "
+         "validate-hardware)")
+    if hw.get("ollama_version"):
+        try:
+            import httpx
+            g = H.gpu_share(httpx.get(ollama_host() + "/api/ps", timeout=3).json(), tag)
+        except Exception:
+            g = None
+        if g and g.get("gpu_fraction") is not None:
+            full = g["gpu_fraction"] >= 0.999
+            line(full or None, "model loaded on the GPU", "100% GPU" if full else
+                 f"only {g['gpu_fraction']:.0%} on the GPU, the rest on the CPU (slow): choose the 'fast' profile or a "
+                 "smaller model, and close large apps")
 
 
 def _mode(p: Path) -> int | None:

@@ -208,10 +208,12 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
                 cands, rest, clean = lead
                 if expect in cands:
                     v = expect
-                elif clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1]):
+                elif (clean and expect < min(cands) <= min(expect + 12, CANON[ch - 1])
+                      and (min(cands) + 1 in next_number(i) or min(cands) == CANON[ch - 1])):
                     v = min(cands)
                     out.issues.append(f"{ch}.{expect}–{v - 1}: no verse paragraph found before {ch}.{v}")
-            if v is None and cur is not None and _NUMISH.match(first) and next_starts(i, expect + 1):
+            if (v is None and cur is not None and not (lead and lead[2]) and _NUMISH.match(first)
+                    and (expect + 1 in next_number(i) or (expect == CANON[ch - 1] and next_number(i) == {0}))):
                 v, rest = expect, _NUMISH.sub("", first, count=1)
                 st["verse_numbers_inferred_from_sequence"] += 1
                 out.issues.append(f"{ch}.{v}: printed number unreadable ({first[:8]!r}); assigned from sequence")

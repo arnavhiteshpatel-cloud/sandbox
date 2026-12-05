@@ -232,8 +232,11 @@ def test_fusion_merges_one_verse_found_by_two_routes_and_demotes_harm(lib, monke
     assert "abuse" in info["hazards"]
     gita = [it for it in items if any(p.endswith(":2.47") for p in it.pids)]
     assert len(gita) == 1 and {"chunk"} <= set(gita[0].via) and any(v.startswith("situation:") for v in gita[0].via)
-    kural55 = [i for i, it in enumerate(items) if any(p.endswith(":55") for p in it.pids)]
-    assert kural55 and kural55[0] == len(items) - 1          # the wife-worship couplet goes last
+    k55 = next(it for it in items if any(p.endswith(":55") for p in it.pids))
+    assert k55.hazards == {"abuse"}                            # wording: a wife worshipping her husband
+    assert gita[0].hazards == {"abuse"}                        # its note's caution names abuse victims
+    flags = [bool(it.hazards) for it in items]
+    assert flags == sorted(flags)                              # every flagged passage after every safe one
     # harm_drop removes it entirely
     gr.cfg.harm_drop = True
     items, _ = gr.retrieve(analysis, analysis["summary"], k=8)
