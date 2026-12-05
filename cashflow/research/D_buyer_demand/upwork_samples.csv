@@ -39,3 +39,17 @@ query_title,job_id,title,created_date,job_type,budget,proposals_tier,client_coun
 "Merchant Center",2126487552938406480,"GMC Setup & Verification",2026-11-28,fixed,100,"5 to 10",Philippines,n/a,
 "orthomosaic",2124282504171151815,"Create Orthomosaic From Drone Imagery",2026-11-21,fixed,75,"10 to 15",US,n/a,"only title match; 2712 images; hired"
 "meeting minutes",2111541943578431073,"Municipal Meeting Minutes QA Reviewer (All About Town)",2026-10-17,hourly,"5-8/hr","10 to 15",US,$138,"competitor already sells AI-drafted municipal minutes with offshore QA"
+"subtitles",2126639129358390141,"Subtitle editor 80-min lecture",2026-11-28,hourly,"5-10/hr","20 to 50",Australia,$10144,"~10 subtitle-title posts Nov 23-Dec 4; $5-$500"
+"subtitles",2128197135487840532,"Video editor put HINDI subtitles",2026-12-02,fixed,5,"15 to 20",US,$5445,
+"product upload",2126672920530842192,"Amazon bulk upload 750 products",2026-11-28,fixed,75,"10 to 15",India,$222,"$0.10/product"
+"product upload",2128060649399846966,"Uploading products to ebay",2026-12-02,hourly,"3/hr","50+",Ireland,$1568,
+"product upload",2125686135596111056,"Shopify Product Upload Specialist",2026-11-25,hourly,"3-6/hr","50+",Germany,$14170,"24 invites"
+"migration (Accounting & Consulting)",2122635140822692847,"Migrate Lloyds Business Finance Assistant to FreeAgent",2026-11-17,fixed,800,"10 to 15",UK,n/a,"sunset-driven (BFA closes 2026-12-14); 10 interviewed; only Upwork post found for this sunset"
+"migration (Accounting & Consulting)",2127937818019485303,"Migrate QBO to Sage 50 Windows",2026-12-02,hourly,"8-12/hr","5 to 10",US,n/a,"hired"
+"migration (Accounting & Consulting)",2124652255577570314,"Church accountant Wave to ChMeetings migration",2026-11-22,fixed,500,"15 to 20",US,$1142,
+"migration (Accounting & Consulting)",2125732387841515754,"Xero & MYOB migration expert (vendor)",2026-11-25,fixed,250,"5 to 10",Australia,$1320,
+"migration (Accounting & Consulting)",2121332527836793905,"QuickBooks Online Data Migration (30k+9k invoices)",2026-11-13,hourly,n/a,"50+",US,$9765,
+"migration (Accounting & Consulting)",2128296032177717906,"CPA QuickBooks to Odoo migrations (S4 Solutions)",2026-12-03,hourly,"60-90/hr","10 to 15",US,$15890,"competitor uses AI-assisted migration tooling"
+"import (Accounting & Consulting)",2121031972726984251,"Zoho Books setup + historical CSV import",2026-11-13,hourly,"11-28/hr","20 to 50",US,$1866,
+"import (Accounting & Consulting)",2124506686687470023,"US EA/CPA with ProSeries import .tax2025 & e-file",2026-11-22,fixed,50,"Fewer than 5",US,$19244,"credential-gated => few bids"
+"(job get)",2124450084714118154,"Export 2 clean 1:1 Vector cutting PDFs from DXF",2026-11-22,fixed,20,n/a,Sweden,$152,"connects_cost=10 to apply; account plan Freelancer Basic; client hire rate 50%; hired same posting"
