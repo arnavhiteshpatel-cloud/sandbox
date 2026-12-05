@@ -35,8 +35,17 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
 | 1 | Conversation engine and personal memory (D1, D2, D9, D14, D16) | `ananta/guide/memory.py`, changes/conversation.md | running |
 | 1 | Crisis recognition and safe response (D3, D4, D7, §12) | safety.py, changes/safety.md | running |
 | 1 | Sealed safety holdout (independent) | `eval/phase2/holdout_safety/` | running |
-| 1 | Privacy and security (D10, D11, D13, D15, D16) | changes/security.md | running |
+| 1 | Privacy and security (D10, D11, D13, D15, D16) | changes/security.md | done: 294 tests pass; macOS-only parts untested on a Mac |
 | 1 | Citation verification (D8) | verify.py, changes/citations.md | running |
+| 1 | Knowledge authors: Gītā 7–18, MBh Śānti/Anuśāsana, MBh other books, Upaniṣads, Yoga Sūtra, Brahmasūtra, Rāmāyaṇa, Kuṟaḷ, Viṣṇu Purāṇa, Kabir; situations parts 2–3 | `knowledge/loci/*.jsonl`, `knowledge/situations.part*.jsonl` | most drafts done; Upaniṣads and situations 2–3 running |
+| 1 | Independent knowledge checkers (one per file group) | `knowledge/phase2/review/*.review.md`, status → checked/rejected | running |
+| 1 | Retrieval relevance judges j1–j4 (D013–D060) | `eval/phase2/retrieval/batches/` | running |
+| 1 | Retrieval overhaul implementation | `ananta/search/`, `ananta/guide/` retrieve stage | running |
+| 2 | Corpus acquisition A (Rāmānuja Gītā, Hume, Thibaut SBE 38, Woods YS, Vivekacūḍāmaṇi, Aṣṭāvakra) | `ananta/ingest/`, `corpus/` | running |
+| 2 | Corpus acquisition B (Manu, Growse, Yoga Vāsiṣṭha, Bhakti-sūtras, dharmasūtras, Bhāgavata) | `ananta/ingest/`, `corpus/` | running |
+| 2 | macOS deployment: tiers, hardware detection, validation script, iPhone, offline, install docs | installer, `ananta/hardware.py`, docs | running |
+| 2 | Natural voice | `ananta/voice/`, voice UI | running |
+| 2 | Local model benchmarking (integrator) | `docs/phase2/EXPERIMENTS.md` E1… | running: Gemma 4 26B IQ3_S; Qwen3.6-35B-A3B IQ2_M downloading |
 
 ## Decisions
 

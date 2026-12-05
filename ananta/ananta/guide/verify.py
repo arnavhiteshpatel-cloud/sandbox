@@ -410,7 +410,9 @@ _ROOT_NAMES = re.compile(
     r"\b(?:the\s+)?(?:yoga\s+)?s[uū]tras?\b|\bthe\s+(?:verse|[sś]h?loka|mantra|kural)\b|"
     r"\b(?:the\s+)?(?:mah[aā]bh[aā]rata|r[aā]m[aā]ya[nṇ]a|bh[aā]gavata(?:m|\s+pur[aā][nṇ]a)?|"
     r"brahma\s*s[uū]tras?|kura[lḷ])\b|\bk[rṛ]i?[sṣ]h?[nṇ]a\b|\bthe\s+lord\b|\bpata[nñ]jali\b")
-_CLAIM_VERB = re.compile(_SPEECH.pattern[:-3] + r"|speaks\s+of|spoke\s+of|calls|called|describes|described|"
+_CLAIM_VERB = re.compile(r"\b(?:speaks\s+of|spoke\s+of|refers\s+to|reminds\s+us|makes\s+(?:it\s+)?clear|"
+                         r"uses\s+the\s+(?:words?|phrase|image)|in\s+the\s+words\s+of|" + _SPEECH.pattern[5:-3] +
+                         r"|calls|called|describes|described|"
                          r"mentions|mentioned|refers\s+to|names|pictures|compares|compared|reminds\s+us|"
                          r"invites|offers|suggests|suggested|emphasi[sz]es|stresses|affirms|affirmed|holds|shows|"
                          r"makes\s+(?:it\s+)?clear|uses\s+the\s+(?:words?|phrase|image)|in\s+the\s+words\s+of)\b")
@@ -977,7 +979,9 @@ def _claim(sent: str, lib=None) -> str | None:
             continue
         if _NEG_SPEECH.search(sent[max(0, vm.start() - 30):vm.end() + 12]):
             return None                                  # "Krishna never says …": not a claim that it does
-        rest = sent[vm.end():]
+        rest = re.sub(r"\s*\((?:[^()]|\([^()]*\))*\)", "", sent[vm.end():])   # the verifier's own notes
+        if re.match(r"""^\s*(?:to\s+\w+\s*)?[,:]?\s*["“‘'*_«]""", rest):
+            return None                                  # the claim is a quotation: checked word for word above
         if _DESCRIBE_VERB.match(vm.group(0)):
             obj = _bare_claim(rest)
             return f"It {vm.group(0).lower()} {obj}" if len(obj.split()) >= 3 else None

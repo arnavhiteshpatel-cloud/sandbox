@@ -243,7 +243,7 @@ class LexicalChecker:
     def judge(self, premise: str, hypothesis: str) -> Verdict:
         hyp = modernize(hypothesis)
         hw = content_words(hyp)
-        if len(hw) < 3:
+        if len(hw) < 4:
             return Verdict("neutral", checker=self.name)
         best, best_ov = "", 0.0
         for w in windows(premise, hyp, k=12):

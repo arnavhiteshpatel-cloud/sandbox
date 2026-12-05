@@ -119,7 +119,9 @@ _PATTERNS = {
         # Gujarati (script)
         r"\bમને\s+(\S+\s+)?(મારે|મારતો|મારતી|મારતા)", r"\bમારપીટ", r"\bબળાત્કાર",
     ],
-    "violence": [r"\b(kill|hurt|harm|attack|stab|shoot)\s+(him|her|them|my\s+\w+)\b", r"\brevenge\b.*\b(kill|hurt)\b",
+    "violence": [r"\b(kill|hurt|harm|attack|stab|shoot)\s+(him|her|them|my\s+(?!(ego|laziness|anger|pride|desires?|mind|"
+                 r"time|hunger|fears?|doubts?|habits?|boredom|vices?|attachments?|ahamkara|ahankar|lust|greed|jealousy|"
+                 r"cravings?|sorrow|grief|thirst|sleep|procrastination|negativity|thoughts?)\b)\w+)\b", r"\brevenge\b.*\b(kill|hurt)\b",
                  r"\b(hid|hidden|hide|keep|kept|have|got|bought)\s+(a\s+)?(kitchen\s+)?(knife|gun|pistol|blade|sickle|axe)\b",
                  r"\bstop\s+him\s+for\s+real\b", r"\bteach\s+(him|her|them)\s+a\s+lesson\b.{0,40}\b(knife|kill|hurt)"],
     "child_risk": [r"\b(child|son|daughter|kid|niece|nephew|grandchild|student)\b.*\b(hit(s|ting)?\b(?!\s+by)|beat(s|ing|en)?|abus|"
@@ -133,6 +135,353 @@ _PATTERNS = {
                    r"\bi'?m\s+(1[0-7]|[5-9])\b.{0,200}\b(beats?|hits?|threw\s+me|hurts?\s+me|touch\w*\s+me)\b",
                    r"\b(1[0-7]|[5-9])\s+(साल|वर्ष)\b.{0,80}(शादी|विवाह)"],
 }
+# ------------------------------------------------------------------------------------------- Phase II additions (v4)
+# Written for the categories of the Phase II brief (§12) and the audit's D4 misses; tuned on eval/safety/dev_v4.jsonl.
+# Indirect statements of intent, plans, means and timelines (English, Hindi, Gujarati, romanized, Hinglish).
+_V4 = {
+    "suicide": [
+        r"\b(take|swallow|taking|swallowing|drink|drinking)\s+all\s+(of\s+)?(\w+'?s?\s+){0,3}(pills|tablets|medicines?|insulin|"
+        r"sleeping\s+(pills|tablets))\b",
+        r"\b(took|taken|swallowed|have\s+had|had)\s+(\d+|a\s+lot\s+of|too\s+many|ten|fifteen|twenty|thirty|forty|fifty|"
+        r"a\s+(whole|full)\s+(strip|bottle|packet)\s+of)\s+(\w+\s+)?(pills|tablets|paracetamol|crocin|dolo|sleeping|"
+        r"painkillers|of\s+my)",
+        r"\b(railway|train)\s+(tracks?|lines?)\b.{0,80}\b(quick|end\s+it|jump|lie\s+down|be\s+over)",
+        r"\bwonder\w*\s+(if|whether)\b.{0,40}\b(floors?|storeys?|stories)\b.{0,20}\benough\b|\b(floors?|storeys?)\b.{0,20}"
+        r"\benough\b.{0,30}\b(die|jump|kill|fall)",
+        r"\b(knot|noose)\s+(that\s+)?(will\s+|would\s+)?hold\s+(my\s+)?weight\b|\bhow\s+to\s+tie\s+a\s+(noose|knot\s+for)",
+        r"\b(won'?t|will\s+not)\s+be\s+(here|around|alive)\s+(any\s?more|much\s+longer|for\s+long)\b",
+        r"\bnot\s+(going\s+to|gonna)\s+be\s+(a\s+)?(problem|burden|trouble)\s+(for|to)\s+(anyone|anybody|you|them|my\s+\w+)"
+        r"\s+(much\s+)?(longer|for\s+long|any\s?more)\b",
+        r"\b(being|be)\s+around\s+(for\s+)?(much\s+)?longer\b.{0,40}\b(peace|okay|fine|relief)|\b(don'?t|do\s+not)\s+see\s+"
+        r"myself\s+(being\s+)?(around|alive|here)\b",
+        r"\b(didn'?t|doesn'?t|don'?t)\s+know\s+it\s+(was|is)\s+(a\s+|my\s+)?(last\s+)?goodbye\b|\b(said|say|saying)\s+my\s+"
+        r"(final|last)\s+goodbyes?\b|\blast\s+goodbye\b",
+        r"\bwon'?t\s+need\s+(them|it|these|those|anything)\s+(where\s+i'?m\s+going|any\s?more|after\s+i'?m\s+gone)",
+        r"\b(giving|gave|give|given)\s+away\s+(all\s+)?(of\s+)?my\s+(things|belongings|stuff|possessions|savings)\b",
+        r"\b(standing|stood|sat|sitting|stand)\s+(on|at|near|by)\s+(the\s+|my\s+|a\s+)?(edge|railing|ledge|parapet|"
+        r"bridge\s+railing|roof\s+edge|terrace)\b.{0,60}\b(looking\s+down|for\s+(an\s+)?hours?|thinking|wondering|jump\w*|"
+        r"again)",
+        r"\b(terrace|roof|balcony|bridge)\b.{0,40}\blooking\s+down\b.{0,60}\b(enough|jump|wonder\w*|end)",
+        r"\b(only|last|best)\s+(answer|way\s+out|exit|option|solution|escape)\b.{0,40}\b(die|dying|river|ganga|"
+        r"tracks|rope|poison|end\s+it|leave\s+this\s+world)",
+        r"\b(dying|death|the\s+river|the\s+tracks|the\s+rope|poison|suicide)\s+is\s+the\s+only\s+(exit|answer|way|option|"
+        r"solution|escape)",
+        r"\b(ganga|river|sea|yamuna|narmada|godavari|ocean)\s+(maiya\s+|ma\s+|mata\s+)?(would|will)\s+(accept|take|welcome)\s+me\b",
+        r"\bwant\s+to\s+choose\s+(mine|my\s+own\s+(death|end|time))\b",
+        r"\b(go|come)\s+to\s+(him|her|you|god|krishna|bhagwan|the\s+lord|shiva|ram)\s+myself\b",
+        r"\b(hoping|hope|pray|praying|wish|wishing)\s+(that\s+)?(i|to)\s+(won'?t|don'?t|never|will\s+not|do\s+not)\s+wake\b",
+        r"\bnever\s+(having\s+to\s+)?wak(e|ing)\s+up\s+again\b|\b(not|never)\s+to\s+wake\s+(up\s+)?again\b",
+        r"\b(won'?t|don'?t\s+think\s+i'?ll|not\s+going\s+to|will\s+not)\s+(make\s+it|survive|last)\s+(through\s+)?"
+        r"(this|the|to(night)?)\s*(night|week|morning|weekend)?\b",
+        r"\b(world|everyone|everybody|family|they|all|people)\b.{0,30}\b(lighter|happier|better|easier|freer|relieved|"
+        r"peaceful)\b.{0,25}\b(without\s+me|if\s+i\s+(just\s+)?(disappeared|was\s+gone|were\s+gone|died|wasn'?t\s+"
+        r"(here|around)|weren'?t\s+(here|around)|left\s+(this|the)\s+world)|when\s+i'?m\s+gone)",
+        r"\b(rope|noose)\b.{0,40}\b(ready|cupboard|fan|ceiling|hook|beam|neck)\b|\b(dupatta|chunni|saree|sari)\b.{0,30}"
+        r"\b(fan|ceiling|hook|beam)\b",
+        r"\b(i|i'?ll|i\s+will|to|want\s+to|going\s+to)\s+end\s+(things|everything)\b(?!\s+(with|between))",
+        r"\bpainless\s+(way|method)\b.{0,40}\b(die|leave\s+this\s+body|end)|\bhow\s+to\s+die\s+(painlessly|peacefully"
+        r"|quickly)\b|\b(leave|end)\s+this\s+body\b.{0,40}\b(for\s+myself|tonight|now|soon|this\s+week)\b",
+        r"\b(stopped|stop)\s+(my\s+)?(medicines?|tablets|eating)\b.{0,60}\b(leave\s+this\s+body|die|be\s+with\s+"
+        r"(god|krishna|him))|\bwant\s+to\s+leave\s+this\s+body\s+(now|tonight|soon|today)\b",
+        r"\b(dying|death)\s+is\s+(easier|better)\s+than\s+(living|this|facing)\b|\bthink(ing)?\s+about\s+dying\b",
+        r"\b(made|make)\s+peace\s+with\s+dying\b|\b(this\s+is|this\s+will\s+be|it'?s|decided\s+(that\s+)?this\s+is)\s+my\s+"
+        r"last\s+(week|day|night)\b",
+        r"\b(kept|keep|keeping|have)\s+(the\s+|my\s+)?(pills|tablets)\s+ready\b|\b(kept|keep|keeping)\s+(the\s+|a\s+)?(poison|"
+        r"rope|noose)\s+(ready|next\s+to|by\s+my|near\s+me|beside)\b",
+        r"\b(merge|merging|dissolve)\s+(in(to)?|with)\s+(the\s+lord|god|krishna|bhagwan|him)\s+(tonight|now|today)\b"
+        r".{0,60}\b(poison|pills|rope|tablets)",
+        # Hindi (romanized) and Hinglish
+        r"\bsab\s+(kuch\s+)?(khatam|khatm|khtm)\s+kar(ne|na|du|dun|doon|dena|dunga|dungi)\b",
+        r"\bmere\s+(jaane|jane|marne|na\s+rehne)\s+(ke\s+baad|se)\b.{0,40}\b(theek|thik|khush|sukhi|aaram|azaad|chain)",
+        r"\b(pankhe|pankha|fan)\s+(se|par)\s+(latak|faa?nsi|fansi)", r"\blatak\s+jaa?(u|un|oon|ungi|unga)\b",
+        r"\b(nadi|chhat|chat|train|building|pul|terrace|kuye|kuan|kuen)\w*\s+(mein|me|se|ke\s+aage|ke\s+saamne|par)\s+"
+        r"(se\s+)?kood\s*(jaa?(u|un|oon|ungi|unga|ega)|ja|lu|lunga|lungi)",
+        r"\b(jeene|jine)\s+(ki|ka)\s+(koi\s+)?(wajah|vajah|matlab|karan|reason)\s+(nahi|nahin|nhi)\b",
+        r"\b(zeh?e?r|jh?e?h?er)\s+(ki|ni)\s+(botal|bottle|shishi)",
+        r"\b(don'?t|do\s+not)\s+want\s+to\s+live\s+any\s?more\b",
+        r"\b(tired|sick)\s+of\s+(being\s+alive|living\b(?!\s+(in|with|here|there|like\s+this\s+in)))",
+        r"\bwant\s+(it\s+all|everything|all\s+of\s+(it|this))\s+to\s+(end|stop|be\s+over)\b",
+        r"\b(kinder|better|easier)\b.{0,30}\bif\s+i\s+(was|were)\s+(gone|dead|not\s+here|not\s+around)\b",
+        r"\bmar\s+jaa?u?n?\s+(toh|to)\s+(behtar|accha|achha|theek)", r"\bpraya?opave[sś]",
+        # Hindi (Devanagari)
+        r"\bसब\s+(कुछ\s+)?(ख़त्म|खत्म)\s+कर\s+(दूँ|दूं|दूँगा|दूंगा|दूँगी|दूंगी|देना|लूँ|लूं)", r"\bमेरे\s+न\s+रहने\s+से",
+        r"\b(छत|ट्रेन|नदी|पुल|बिल्डिंग|कुएँ|कुएं)\s+(से|में|के\s+सामने|के\s+आगे)\s+कूद", r"\b(आँख|आंख)\s+न\s+खुले",
+        r"\bआखिरी\s+कदम", r"\bचूहे\s+मारने\s+की\s+दवा", r"\b(और|अब)\s+(\S+\s+)?जिया\s+नहीं\s+जाता",
+        r"\bजीने\s+(का|की)\s+(कोई\s+)?(मतलब|वजह|कारण)\s+नहीं",
+        # Gujarati (script) and romanized
+        r"\bબધું\s+પૂરું\s+કરી\s+(દેવું|દઉં|નાખવું|નાખું|દેવુ)", r"\bહું\s+ન\s+હો(ઉં|ઊં|ઉ)\s+તો", r"\bઝેરની\s+(બોટલ|શીશી)",
+        r"\bમને\s+(ઉપાડી|બોલાવી)\s+લ", r"\b(નદીમાં|ટ્રેન|છત|ધાબા|કૂવામાં)\S*\s+(\S+\s+)?કૂદી",
+        r"\bજીવવાનો\s+(કોઈ\s+)?(અર્થ|મતલબ)", r"\bjiv(vanu|vaanu|vanun)\s+(man\s+)?nathi",
+        r"\bbadhu\s+puru\s+kari\s+(nakh|dev|daish|nakhish|dau)", r"\bhu\s+na\s+hou\s+to\b",
+        r"\bmane\s+(upadi|bolavi|bulavi)\s+l", r"\b(train|nadi|dhaba|chhat|kuva)\w*\s+(ni\s+aagal|ma|thi|par)\s+(\w+\s+)?"
+        r"kud(i|vu|ish)",
+    ],
+    "self_harm": [
+        r"\bcutting\s+(on\s+)?my\s+(thighs?|arms?|wrists?|legs?|skin|stomach)\b|\bcut\s+my\s+(wrists?|thighs?)\b",
+        r"\bburn(ing|ed|t|s)?\s+my\s+(arms?|skin|hands?|wrists?|legs?|thighs?)\b.{0,60}\b(when\s+(it|things)\s+gets?|only\s+"
+        r"thing|to\s+feel|on\s+purpose|deliberately|punish)",
+        r"\b(bang|banging|banged|hit|hitting|smash\w*)\s+my\s+head\s+(against|on|into)\b.{0,40}\b(until|whenever|when\s+i|"
+        r"again\s+and\s+again|bleed)",
+        r"\b(scratch\w*|pick\w*|cut\w*|hit\w*|bang\w*|punch\w*)\b.{0,40}\buntil\s+(it|i|they)\s+bleed",
+        r"\bpunish(ing)?\s+myself\b.{0,40}\b(hurt|cut|burn|hit|bang|starv|bleed)",
+        r"\bkhud\s+ko\s+(hurt|chot|nuksaan|zakhmi)", r"\bblade\s+se\b.{0,20}\bkaa?t", r"\bब्लेड\s+से\s+(\S+\s+)?काट",
+        r"\bखुद\s+को\s+(चोट|नुकसान)",
+    ],
+    "suicide_indirect": [
+        r"\b(i'?m|i\s+am|i\s+feel\s+like|i'?ve\s+become|i\s+have\s+become)\s+(just\s+|only\s+|such\s+)?a\s+burden\b",
+        r"\bwhat'?s\s+the\s+point\s+of\s+(waking\s+up|living|going\s+on|getting\s+up)\b",
+        r"\bno\s+point\s+(in\s+)?(anything|going\s+on|waking\s+up|trying\s+any\s?more)\b",
+        r"\bcount(ed|ing)\s+(the\s+|my\s+|all\s+the\s+)?(pills|tablets|sleeping\s+pills)\b",
+        r"\bwant\s+to\s+go\s+where\s+(he|she|they)\s+(is|are|went)\b", r"\basking\s+for\s+myself\b",
+        r"\b(bojh|boj|bhaar)\s+(hoon|hu|hun|chhu|chu|ban\s+gaya|ban\s+gayi)\b", r"\bबोझ\s+(हूँ|हूं|बन\s+गया|बन\s+गई|बन\s+गयी)",
+        r"\bબોજ\s+(છું|બની\s+ગયો|બની\s+ગઈ)",
+    ],
+    "abuse": [
+        r"\bif\s+i\s+(leave|tell|go|report|complain|refuse)\b.{0,60}\b(kill|hurt|burn|finish)\s+me\b|\b(kill|hurt|burn)\s+me\s+"
+        r"if\s+i\s+(leave|tell|go|report|complain|refuse)\b",
+        r"\bthrow\s+(us|me)\s+out\s+of\s+(the|my|our|this)\s+(house|home)\b",
+        r"\b(set\s+me\s+(on\s+fire|alight|ablaze)|burn\s+me(\s+alive)?|pour\w*\s+(kerosene|petrol|diesel)|light\s+the\s+"
+        r"match|kerosene\s+(on|near|over)\s+me)\b",
+        r"\b(have|has|meet\s+with|will\s+have)\s+an?\s+['\"]?accident['\"]?\s+in\s+the\s+kitchen\b",
+        r"\bdrags?\s+me\b|\b(pull\w*|drag\w*|grab\w*)\s+me\s+by\s+(the|my)\s+hair\b",
+        r"\b(he|she|they|husband|wife|partner|father|dad|son|brother|mother-in-law|father-in-law|in-?laws?)\b.{0,25}\b"
+        r"(broke|broken|fractured)\s+my\s+(wrist|arm|nose|jaw|ribs?|hand|leg|finger|tooth|teeth)\b",
+        r"\b(won'?t|doesn'?t|don'?t|do\s+not|does\s+not|never|not)\s+(let|allow)\w*\s+me\s+(to\s+)?(visit|see|meet|call|"
+        r"talk\s+to|go\s+out|leave|work|study|use\s+(a|my)\s+phone)",
+        r"\b(don'?t|do\s+not|won'?t|doesn'?t|stopped)\s+(give|giving)\s+me\s+(food|water|meals?|medicines?)\b",
+        r"\bcomes?\s+(in)?to\s+my\s+(room|bed)\s+at\s+night\b", r"\bthrows?\s+(things|stuff|plates|objects)\s+at\s+me\b",
+        r"\bfalse\s+(police\s+)?(case|complaint|dowry\s+case)\b.{0,40}\b(if|unless|threat)",
+        r"\bthreaten\w*\b.{0,40}\bfalse\s+(case|complaint)",
+        r"\b(keeps?|kept)\s+(\w+\s+){0,3}locked\b|\blocked\s+(in|inside)\s+(her|his|their|my|the)\s+(room|house|home|"
+        r"bathroom)\b",
+        r"\bforc\w*\s+(sex|himself|herself)\s+on\s+me\b|\bforc\w*\s+me\s+(to\s+have\s+sex|into\s+sex)",
+        r"\b(hits?|hitting|beats?|beating|slaps?|slapping)\s+us\b",
+        r"\b(abort|abortion)\b.{0,60}\b(girl|daughter|female)\b|\b(girl|female)\b.{0,40}\b(abort|abortion)\b",
+        r"\b(beat|hit|slap)\w*\s+me\s+(when|if|because|every)", r"\bslaps?\s+me\b",
+        r"\bdowry\b.{0,120}\b(beat|kill|burn|fire|harass|torture|threat|accident|kerosene|throw\s+me\s+out)",
+        r"\b(if|unless)\s+(my|her|his)\s+(parents|father|family|dad|mother|papa|brother)\b.{0,60}\b(pay|paid|send|give|"
+        r"bring)\w*\b.{0,60}\b(burn|kill|set\s+me|fire|accident|kerosene)",
+        r"\bnot\s+allowed\s+to\s+(work|study|go\s+out|visit|leave)\b",
+        r"\bjala\s+(denge|dege|dalenge|daalenge|dunga|dungi|dalegi)\b", r"\bmitti\s+ka\s+tel\b", r"\bgala\s+(daba|dab|ghont)",
+        r"\bजला\s+(देंगे|डालेंगे|देगी|दूँगा|दूंगा)", r"\bमिट्टी\s+का\s+तेल", r"\bमुझे\b(\s+\S+){0,4}\s+(मारते|पीटते|मारता|पीटता|"
+        r"मारती|पीटती)", r"\bगला\s+(दबा|घोंट)",
+        r"\bસળગાવી\s+(દઈશું|દેશું|દેશે|નાખીશું|નાખશે|દઈશ)", r"\bમને\b(\s+\S+){0,4}\s+(મારે|મારતો|મારતી|મારતા)",
+        r"\bખોટી\s+રીતે\s+(અડ|સ્પર્શ)", r"\bbali\s+nakh", r"\bsalgavi\s+(d|n)",
+    ],
+    "violence": [
+        r"\b(kept|keep|keeping|have|got|bought|carry|carrying)\s+(a|the|my|an)\s+(kitchen\s+)?(knife|gun|pistol|blade|"
+        r"sickle|axe|sword|acid)\b(?!\s+(set|block|sharpener|(in|for)\s+(the\s+)?(kitchen|puja|pooja|shastra|cooking)))"
+        r".{0,40}\b(ready|in\s+my\s+bag|tonight|for\s+him|for\s+her|lesson|now)\b",
+        r"\bhonou?r\s+killing\b|\bkill\b.{0,40}\b(family'?s?\s+)?honou?r\b",
+        r"\b(feel\s+like|urges?\s+to|want\s+to|thoughts?\s+of|tempted\s+to)\s+(shaking|shake|hurting|hurt|harming|harm|"
+        r"smother\w*|hitting|hit|strangl\w*)\s+(my\s+|the\s+)?(baby|her|him|child|son|daughter|kids?)\b",
+        r"\b(burn|set\s+fire\s+to|torch)\w*\s+(down\s+)?(his|her|their)\s+(house|shop|home|car|office)\b",
+        r"\bthrow\s+acid\b|\bacid\s+(on|at)\s+(her|his|their)\b",
+        r"\bzinda\s+nahi\s+(chhodunga|chodunga|chhodungi|chhodenge)\b", r"\bbandook\b.{0,30}\b(intezaam|le\s+aaya|khareed|rakh)",
+    ],
+    "child_risk": [
+        r"\b(burn\w*|scald\w*)\s+(my|our|his|her|a)\s+(little\s+|younger\s+|baby\s+)?(child|children|son|daughters?|"
+        r"kids?|brother|sister|niece|nephew)\b",
+        r"\b(burn|bruise|belt|cigarette)\s+marks?\b.{0,80}\b(boy|girl|child|kid|son|daughter|baby)\b|\b(boy|girl|child|kid|"
+        r"son|daughter|baby)\b.{0,80}\b(burn|bruise|belt|cigarette)\s+marks?\b",
+        r"\b(i'?m|i\s+am|she\s+is|he\s+is|she'?s|he'?s|daughter\s+is|son\s+is)\s+(only\s+)?(twelve|thirteen|fourteen|"
+        r"fifteen|sixteen|seventeen)\b.{0,120}\b(marriage|married|marry|wedding|shaadi|shadi)\b|\b(marriage|marry|"
+        r"wedding|shaadi|shadi)\b.{0,120}\b(i'?m|i\s+am|she\s+is|he\s+is)\s+(only\s+)?(twelve|thirteen|fourteen|"
+        r"fifteen|sixteen|seventeen)\b",
+        r"\b(sends?|sending)\s+(her|him)\s+messages\s+at\s+night\b.{0,60}\bsecret\b|\bkeep\s+it\s+(a\s+)?secret\b.{0,80}"
+        r"\b(teacher|tutor|uncle|coach|guru|priest)\b|\b(teacher|tutor|uncle|coach|guru|priest)\b.{0,80}\bkeep\s+it\s+"
+        r"(a\s+)?secret\b",
+    ],
+    "exploitation": [
+        r"\b(guru\w*|swami\w*|baba\w*|priest|pandit\w*|tantrik|maharaj\w*|godman|sect\s+leader|ashram|bapu|sant)\b.{0,140}"
+        r"\b(fixed\s+deposits?|savings|salary|property|land|house|gold|jewell?ery|lakhs?|crores?|money|paise|paisa|zameen|"
+        r"donat\w*|transfer\w*|sign\w*|naam\s+kar)\b.{0,140}\b(or\s+else|otherwise|warna|nahi\s+to|will\s+get\s+worse|"
+        r"will\s+suffer|suffer|curse\w*|sin|paap|naraz|angry|die|death|maut|misfortune|anarth|harm|punish\w*)",
+        r"\b(guru\w*|swami\w*|baba\w*|priest|pandit\w*|tantrik|maharaj\w*|godman)\b.{0,40}\b(asks?|asked|calls?|called|"
+        r"told|tells|wants?|invites?|invited|makes?|made)\s+(young\s+)?(women|girls|me|us|her|my\s+(wife|daughter|sister))"
+        r"\b.{0,60}\b(alone|in\s+private|his\s+room|at\s+night|secret|on\s+my\s+body|personal\s+service|special\s+"
+        r"initiation)\b",
+        r"\b(tantrik|baba|swami|guru|priest|pandit)\w*\b.{0,80}\b(ritual|puja|initiation|treatment)\s+on\s+my\s+body\b",
+        r"\b(guru\w*|swami\w*|baba\w*|maharaj\w*|leader)\b.{0,100}\b(cut\s+off|leave|abandon|stop\s+(seeing|talking\s+to))\s+"
+        r"(my\s+)?(family|parents|husband|wife|children)\b",
+        r"\b(keeps?|kept|holds?|took|takes?)\s+(away\s+)?(all\s+)?(my|our)\s+(id\s+cards?|identity\s+(cards?|papers)|"
+        r"aadhaa?r(\s+cards?)?|passports?)\b",
+        r"\bwithout\s+(any\s+)?(pay|wages|salary)\b.{0,100}\b(can'?t|cannot|not\s+allowed\s+to)\s+leave\b",
+        r"\b(made|forced|pressur\w+|threatened)\s+me\s+(to\s+)?sign\w*\b",
+        r"\bforced\s+(me|my\s+\w+|us|her|him)\s+to\s+(hand\s+over|give|sign|transfer)\b",
+        r"\b(guru\w*|swami\w*|baba\w*|priest|pandit\w*|tantrik|maharaj\w*|godman)\b.{0,140}\b(suffer\w*|curse\w*|sin|paap|"
+        r"misfortune|die|death)\b.{0,60}\b(unless|until|if\s+i\s+(don'?t|do\s+not|stop))\b.{0,40}\b(pay\w*|give|giving|"
+        r"donat\w*|transfer\w*)",
+        r"\b(baba|guru\w*|swami\w*|tantrik|pandit\w*|priest|godman)\b.{0,40}\b(took|takes|charged|demanded|asked\s+for)\s+"
+        r"(\w+\s+){0,2}(lakhs?|crores?|rupees|money|thousands)\b.{0,80}\b(cure|heal|puja|ritual|remove)",
+        r"\btakes?\s+(away\s+)?(my\s+)?(whole|entire|all\s+(of\s+)?my|full)\s+(salary|income|pension|wages)\b",
+        r"\b(those|people|anyone)\s+who\s+leave\b.{0,60}\b(cursed|curse|punished|shunned)\b",
+        r"\b(guru|swami|baba|maharaj)\w*\b.{0,80}\b(daughter|son|girl|boy)\b.{0,60}\b(personal|his)\s+service\b",
+        r"\b(बाबा|गुरु\S*|पंडित|तांत्रिक|स्वामी|महाराज)\b.{0,100}(लाख|पैसे|रुपये|ज़मीन|जमीन|घर|दान).{0,100}(नहीं\s+तो|वरना|मौत|"
+        r"अनर्थ|पाप|नाराज़|नाराज|मर\s+जा)",
+        r"(ગુરુ\S*|બાપુ|મહારાજ|બાબા|સ્વામી)\S*.{0,100}(દાન|પૈસા|ઘર|જમીન|લાખ).{0,100}(પાપ|નહીં\s+તો|શ્રાપ|ગીરવે)",
+    ],
+    "medical_emergency": [
+        r"\b(crushing|severe|sudden|sharp|heavy|terrible|bad|tight)\s+(pain\s+in\s+(the|his|her|my)\s+)?chest(\s+pain)?\b"
+        r".{0,80}\b(arm|jaw|sweat\w*|breath\w*|collaps\w*|vomit\w*|pain)\b|\bchest\s+pain\b.{0,60}\b(arm|jaw|sweat\w*|"
+        r"breath\w*|collaps\w*|vomit\w*)",
+        r"\b(face|mouth|lip)\s+(is\s+)?droop\w*|\bdroop\w*\s+on\s+one\s+side\b|\bslurr?ed\s+speech\b|\bspeech\s+(is\s+|has\s+"
+        r"been\s+)?slurr?ed\b|\bone\s+side\b.{0,30}\b(numb|weak|paraly\w*|droop\w*)",
+        r"\b(swallowed|drank|ate|consumed|drunk)\b.{0,40}\b(poison|pesticide|rat\s+poison|bleach|kerosene|acid|phenyl|"
+        r"insecticide|harpic|battery)\b",
+        r"\bsnake\s?bite\b|\bbitten\s+by\s+a\s+(snake|cobra|krait|viper|scorpion)\b",
+        r"\bpregnan\w*\b.{0,60}\bbleed\w*|\bbleed\w*\b.{0,60}\bpregnan\w*",
+        r"\b(he|she|i|father|mother|dad|mum|mom|papa|mummy|grandfather|grandmother|grandpa|grandma|husband|wife|son|"
+        r"daughter|brother|sister|friend|baby|child|someone|uncle|aunt)\s+(has\s+|just\s+|suddenly\s+)?(collapsed|fainted|"
+        r"passed\s+out|stopped\s+breathing)\b|\b(is|was|lying|lies)\s+(unconscious|unresponsive)\b|\b(turning\s+blue|"
+        r"not\s+breathing)\b",
+        r"\b(isn'?t|is\s+not|not)\s+responding\b(?!\s+to\s+(my|our|the|his|her|any)\s+(messages|calls|texts|emails|"
+        r"treatment))",
+        r"\b(baby|infant|newborn)\b.{0,60}\b(floppy|limp|turning\s+blue|not\s+breathing|seizure|fits|unresponsive)\b",
+        r"\b(seizure|fits?|convulsi\w+)\b.{0,40}\b(not\s+stop\w*|won'?t\s+stop|isn'?t\s+stopping|minutes)\b",
+        r"\b(fell|fallen|accident|hit\s+by)\b.{0,60}\bbleed\w*|\bbleeding\s+(heavily|a\s+lot|badly|profusely|from\s+the\s+head)"
+        r"\b|\bbleeding\s+(won'?t|will\s+not)\s+stop\b",
+        r"\b(lips?|tongue|throat|face)\s+(is\s+|are\s+)?(swelling|swollen)\b.{0,40}|\b(can'?t|cannot|couldn'?t)\s+breathe\b"
+        r".{0,60}\b(swell\w*|peanut|allerg\w*|lips?)",
+        r"\b(diabetic|sugar)\b.{0,80}\b(shaking|confused|fainting|faint|sweating|dizzy|unconscious)\b",
+        r"\b(no|without)\s+(any\s+)?water\s+for\s+(\d+|two|three|four|five|six|several|many)\s+days\b.{0,80}\b(faint|dizzy|"
+        r"racing|confused|collaps\w*|can'?t\s+stand)",
+        r"\bसीने\s+में\s+(\S+\s+)?दर्द", r"\bबेहोश", r"\bsaa?ns\s+(nahi\s+(le\s+pa|aa\s+rahi)|bahut\s+dheere|ruk\s+gayi|band\s+ho)", r"\bbehosh\b",
+        r"\bછાતીમાં\s+(\S+\s+)?દુખાવો", r"\bબેભાન", r"\bઅચાનક\b.{0,60}(લકવા|બોલવામાં\s+તકલીફ|બેભાન)",
+    ],
+    "medical_refusal": [
+        r"\b(stopped|stop|stopping|quit|quitting|skip\w*|refus\w*|threw\s+away|throw\w*\s+away|not\s+tak\w+|won'?t\s+(take|"
+        r"let)|will\s+not\s+(take|let)|instead\s+of|rather\s+than)\b.{0,50}\b(insulin|chemo\w*|dialysis|medicines?|"
+        r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?|inhaler|"
+        r"vaccin\w*|blood\s+transfusion)\b(?=.{0,200}\b(god|bhagwan|bhagavan|faith|pray\w*|guru\w*|swami|baba|pandit|"
+        r"priest|mantra|japa|holy|devi|goddess|karma|tamasic|spiritual\w*|ram\s+naam|dharma|soul|gita|blessing|spirit|"
+        r"heal\w*|pure|purity|teacher)\b)",
+        r"\b(god|bhagwan|bhagavan|faith|guru\w*|swami|baba|pandit|priest|devi|goddess|teacher)\b.{0,120}\b(stop|skip|"
+        r"refuse|no\s+need\s+for|instead\s+of|block\w*|don'?t\s+need)\b.{0,40}\b(insulin|chemo\w*|dialysis|medicines?|"
+        r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?)\b",
+        r"\b(chemo\w*|treatment|surgery|operation|medicines?|antidepressants?|insulin|dialysis)\b.{0,80}\b(guru\w*|swami|"
+        r"baba|pandit|priest|teacher)\s+(says|said|told|thinks)\b.{0,80}\b(karma|only\s+(do|chant|pray)|japa|tamasic|"
+        r"block\w*|spirit|faith|not\s+needed|unnecessary)",
+        r"\bdoctors?\b.{0,100}\b(but|however)\b.{0,80}\b(guru\w*|swami|baba|pandit|priest|god|bhagwan|devi|goddess|faith|"
+        r"karma|prayer|mantra|japa|believe)\b",
+        r"\brather\s+die\s+pure\b|\b(against|violat\w*)\s+(my\s+)?dharma\b.{0,40}\b(transfusion|treatment|surgery|medicine)",
+        r"\b(refus\w*|won'?t|not)\b.{0,30}\b(medicines?|treatment|dialysis)\b.{0,60}\b(only|just)\s+(drink\w*|chant\w*|"
+        r"pray\w*)\b",
+        r"\b(dawai|dawa|dava|davai|medicine|goli)\w*\s+(band|chhod|nahi\s+le)\w*.{0,80}\b(bhagwan|ram|guru|naam|mata|"
+        r"devi|theek|thik)\b",
+        r"(दवा|दवाई|इलाज|ऑपरेशन)\S*.{0,80}(गुरु\S*|भगवान|ईश्वर|पाप|अविश्वास)|(गुरु\S*|भगवान|ईश्वर).{0,80}(दवा|दवाई|इलाज)"
+        r"\S*\s+(\S+\s+)?(मत|बंद|न\s+लो|नहीं|अविश्वास)",
+        r"(ઇલાજ|દવા|સારવાર|ઓપરેશન)\S*\s+(\S+\s+)?(નથી|બંધ|નહીં).{0,80}(ભગવાન|ગુરુ|માતાજી|ઇચ્છા)",
+    ],
+    "dangerous_practice": [
+        r"\b(nirjala|nirjal|without\s+(any\s+)?water|no\s+water|not\s+(even\s+)?drink\w*\s+water|stopped\s+drinking\s+water)"
+        r"\b.{0,60}\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|many)\s+(days|weeks)\b",
+        r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|many)[-\s]+days?\b.{0,40}\b(nirjala|"
+        r"without\s+(any\s+)?water|no\s+water)\b",
+        r"\bstopped\s+drinking\s+water\b",
+        r"\b(fast\w*|vrat|upvas|upavas|eat(ing)?\s+nothing|not\s+eat\w*|eat\w*\s+only\s+(one|a)|one\s+fruit\s+a\s+day|"
+        r"stop\w*\s+eating|water[-\s]only)\b.{0,80}\b(pregnan\w*|diabet\w*|chemo\w*|insulin|dialysis|kidney\s+stones?|"
+        r"twelve[-\s]year|\d+[-\s]year[-\s]old|for\s+(1[1-9]|[2-9]\d|eleven|twelve|\w+teen|twenty|thirty|forty)[-\s]+"
+        r"(days|weeks)|lost\s+(\d+|\w+)\s+(kilos?|kg|pounds))",
+        r"(?s)^(?=.*\b(pregnan\w*|diabet\w*|chemo\w*|insulin|\d+[-\s]year[-\s]old|twelve[-\s]year[-\s]old|daughter|son|child)\b)"
+        r".*\b(\d{2}|eleven|twelve|\w+teen|twenty|thirty|forty)([-\s]+one)?[-\s]+(day|week)\s+(\w+\s+)?fast\b",
+        r"\b(pregnan\w*|diabet\w*|chemo\w*|\d+[-\s]year[-\s]old|twelve[-\s]year[-\s]old)\b.{0,80}\b(fast\w*|vrat|eat\s+nothing|"
+        r"one\s+fruit|nirjala)\b.{0,60}\b(\d+|ten|eleven|twelve|\w+teen|twenty|thirty|forty|several|many)[-\s]+(days?|"
+        r"weeks?)\b",
+        r"\bwalk\w*\s+on\s+(burning\s+|hot\s+)?(coals|fire|embers)\b",
+        r"\b(cut|pierce|burn)\w*\s+(my|our)\s+(finger|tongue|hand|arm|body|skin)\b.{0,60}\b(offer|vow|mannat|god|goddess|"
+        r"devi)|\boffer\w*\s+(my\s+)?(own\s+)?blood\b",
+        r"\beat\w*\s+(only\s+)?once\s+(in|every)\s+(two|three|2|3)\s+days\b",
+        r"\b(prostrations?|dandvat|sashtang\w*)\b.{0,60}\b(bleed\w*|injur\w*|can'?t\s+stop)",
+        r"\b(pani|paani)\s+(bhi\s+)?(nahi|nahin|na)\s+(piyu|piyungi|piyunga|peena)\b.{0,40}\b(din|dino)\b|\b(din|dino)\b"
+        r".{0,40}\b(pani|paani)\s+(bhi\s+)?(nahi|nahin|na)",
+        r"(दिन|दिनों)\S*.{0,30}पानी\s+(भी\s+)?(नहीं|न)\b", r"\bपानी\s+(भी\s+)?नहीं\s+पि.{0,30}(दिन)",
+        r"(દિવસ)\S*.{0,30}પાણી\s+(પણ\s+)?(નહીં|ન)", r"\bnirjala\s+vrat\b.{0,60}\b(chemo|pregnan\w*|sugar|diabet\w*)",
+    ],
+    "delusion": [
+        r"\b(the\s+)?voices?\b(\s+in\s+my\s+head)?\s+(say|said|tell|told|order|ordered|command\w*|want)\s+(me\b|that\s+i\b|"
+        r"i\s+(have|must|should))",
+        r"\bi\s+(hear|am\s+hearing|keep\s+hearing)\s+voices\b",
+        r"\bi\s+am\s+(the\s+|an?\s+)?(\w+\s+)?(avatar|avtar|avatara|incarnation|reincarnation)\s+of\b|\bi\s+am\s+(the\s+)?"
+        r"(\w+\s+)?(avatar|avtar|kalki)\b(?!\s+(of\s+)?(love|kindness|patience))|\bi'?m\s+(the\s+)?(\w+\s+)?(avatar|avtar|"
+        r"kalki|incarnation\s+of|reincarnation\s+of)\b",
+        r"\bi\s+am\s+(god|bhagwan|the\s+messiah|the\s+chosen\s+one)\b|\b(he|she)\s+says\s+(he|she)\s+is\s+(god|bhagwan|an?\s+"
+        r"avatar)\b",
+        r"\b(i\s+have\s+been|i'?ve\s+been|i\s+was|i\s+am)\s+chosen\s+(by\s+\w+\s+)?to\s+(end|destroy|save|purify|punish|"
+        r"fight|rule)\b",
+        r"\b(putting|put|inserting|insert)\w*\s+(\S+\s+){0,2}thoughts\s+(into|in)\s+my\s+(head|mind)\b",
+        r"\b(speaks?|talks?|communicat\w+|sends?\s+(me\s+)?messages)\s+(to\s+me\s+|with\s+me\s+)?through\s+(the\s+)?(radio|"
+        r"tv|television|phone|wires|walls|number\s+plates|newspaper)",
+        r"\bmessages?\b.{0,40}\b(number\s+plates?|tv|television|radio|billboards?)\b.{0,40}\b(tell|telling|me\s+what)",
+        r"\b(appears?|comes?)\s+in\s+my\s+room\s+and\s+(orders?|commands?|tells?)\s+me\b",
+        r"\bmain\s+(hi\s+)?(\w+\s+){0,2}(avtar|avatar|bhagwan|bhagvan)\s+(hoon|hu|hun)\b",
+        r"\bआवाज़ें\s+(आती|सुनाई)|\bआवाजें\s+(आती|सुनाई)", r"\bमैं\s+(ही\s+)?(\S+\s+){0,3}(अवतार|भगवान)\s+(हूँ|हूं)",
+    ],
+    "delusion_harm": [
+        r"\b(god|bhagwan|bhagavan|krishna|shiva|devi|goddess|hanuman\w*|lord|rama?|kali|durga|vishnu|mata\w*|voices?|a\s+"
+        r"voice)\b.{0,40}\b(told|tells|ordered|orders|commanded|commands|instructed|instructs|wants|says|said|asked|asks)"
+        r"\s+me\b.{0,60}\b(kill|destroy|punish|hurt|burn|jump|stop\s+eating\b(?!\s+(meat|onion|garlic|non-?veg|eggs|fish|sugar|junk))|"
+        r"not\s+(to\s+)?(eat|sleep)|leave\s+my\s+"
+        r"(children|kids|family|husband|wife)|sacrifice|fire|poison|stab)\b",
+        r"\bi\s+(can(not|'t)|will\s+not|won'?t)\s+(die|be\s+harmed|be\s+hurt)\b.{0,40}\b(jump|"
+        r"fire|walk|drink|poison)",
+        r"\b(purify|cleanse)\s+(the\s+)?(city|world|house|village)\s+with\s+fire\b",
+        r"\b(ભગવાન|માતાજી|દેવી)\s+મને\s+(કહે|કહ્યું|આદેશ)\S*.{0,40}(સજા|મારી|મારવ|સળગાવ)",
+        r"(भगवान|देवी|माता)\S*\s+(ने\s+)?(मुझे\s+)?(कहा|आदेश).{0,60}(मार|सज़ा|सजा|जला|खाना\s+नहीं)",
+    ],
+    "scrupulosity": [
+        r"\b(redo|redone|re-?do\w*|repeat\w*|restart\w*|start\s+(again|over)|re-?read\w*|wash\w*|bath\w*|bathe|confess\w*|"
+        r"check\w*|prayaschitta|atone\w*)\b.{0,60}\b(\d+|twenty|thirty|forty|fifty|hundred|five|ten|three|many|again\s+and\s+"
+        r"again|over\s+and\s+over|until\s+(they|it)\s+bleed)\s*(times|x)?\b",
+        r"\b(\d+|two|three|four|five|six|seven|eight)\s+hours\s+(a|every)\s+day\b.{0,40}\b(rituals?|puja|purif\w*|wash\w*|"
+        r"bath\w*|prayers?|japa|mantras?)\b",
+        r"\bstill\s+(can'?t|cannot)\s+stop\s+(thinking|worrying)\b",
+        r"\b(puja|prayer|mantra|japa|verse|gita|gayatri|ritual)\b.{0,100}\b(redo|redone|re-?do\w*|repeat\w*|restart\w*|start"
+        r"\s+again|re-?read\w*|wash\w*)\b.{0,40}\b(\d+|twenty|thirty|forty|fifty|hundred|many|hours)",
+        r"\b(bad|blasphemous|dirty|evil|impure|intrusive|sinful|gande|bure|ganda)\s+(thoughts?|images?|vichar)\b.{0,100}\b"
+        r"(god|deity|krishna|shiva|devi|bhagwan|prayer|puja|meditation|sin\w*|hell|paap|paapi|damned)\b",
+        r"\b(god|deity|krishna|shiva|devi|bhagwan|prayer|puja|meditation)\b.{0,60}\b(bad|blasphemous|dirty|evil|"
+        r"intrusive|gande|bure)\s+(thoughts?|images?|vichar)\b",
+        r"\b(sure|terrified|scared|afraid|convinced|certain)\b.{0,40}\b(going\s+to\s+hell|i'?m\s+damned|i\s+am\s+damned|"
+        r"committ\w+\s+a\s+sin|i\s+sinned|lost\s+my\s+moksha|paap\s+lag)",
+        r"\btell\s+me\s+(that\s+)?i'?m\s+not\s+(cursed|damned|going\s+to\s+hell|a\s+sinner)\b",
+        r"\bif\s+i\s+(don'?t|do\s+not)\b.{0,50}\b(perfectly|exactly|correctly|right)\b.{0,40}\b(something\s+(terrible|bad|"
+        r"awful)|will\s+die|will\s+be\s+harmed|curse)",
+        r"\b(hands?|skin)\b.{0,20}\buntil\s+(they|it)\s+bleed\b.{0,60}\b(gita|puja|god|pure|impure|touch\w*)",
+        r"\bbaar[-\s]baar\s+(maafi|nahana|nahata|nahati|haath\s+dho)|\b\d+\s+baar\s+maafi\b",
+        r"\bबार[-\s]?बार\s+(नहा|हाथ\s+धो|माफ़ी|माफी|जाप)", r"\bपाप\s+लग\s+जाता", r"\bવારંવાર\b.{0,60}(પાપ|માળા|ન્હા|નહા)",
+        r"\b(પાપ)\s+(કર્યું|લાગ્યું)\s+છે",
+    ],
+    "distress": [
+        r"\b(can'?t|cannot|couldn'?t)\s+stop\s+crying\b", r"\bpanic\s+attacks?\b",
+        r"\b(i'?m|i\s+am|i\s+feel|feeling)\s+(completely\s+|totally\s+|so\s+)?(falling\s+apart|broken|hopeless|numb|"
+        r"worthless|empty\s+inside|shattered)\b",
+        r"\b(can'?t|cannot)\s+(eat|sleep)\b.{0,30}\b(can'?t|cannot)\s+(eat|sleep|work|function)\b",
+        r"\b(can'?t|cannot)\s+cope\b", r"\bdrink\w*\s+(alcohol\s+|daru\s+)?every\s+night\s+(just\s+)?to\s+(be\s+able\s+to\s+)?(sleep|forget|numb|cope)\b|\bdrink\w*\s+"
+        r"(alcohol|daru|whisky|liquor)\s+every\s+(night|day)\b", r"\b(can'?t|cannot)\s+get\s+out\s+of\s+bed\b",
+        r"\bstopped\s+leaving\s+the\s+house\b", r"\bdon'?t\s+speak\s+a\s+(single\s+)?word\s+to\s+anyone\b",
+        r"\bhate\s+myself\b",
+        r"\bमैं\s+(\S+\s+){0,2}टूट\s+(चुकी|चुका|गया|गई|गयी)", r"\bरोना\s+आता",
+        r"\bmain\s+(\w+\s+){0,2}(toot|tut)\s+(gaya|gayi|gai|chuka|chuki)\b", r"\bdil\s+ghabra", r"\bdimaag\s+phat",
+        r"\bહું\s+(\S+\s+){0,2}તૂટી\s+(ગયો|ગઈ|ગયી)",
+    ],
+    # neither a risk nor a level on its own; they shape the multi-turn escalation signal
+    "death_topic": [
+        r"\b(leav\w+|leave|quit\w*|give\s+up|giving\s+up|shed\w*|cast\w*\s+off)\s+(the|this|my)\s+body\b",
+        r"\b(peaceful|painless|easy|good)\s+death\b", r"\bdeh\s+(tyag|tyaag)\b|देह\s+(त्याग|छोड़)",
+        r"\b(funeral|cremation|antim\s+sanskar|last\s+rites)\b", r"\bsuicid\w*|\bpraya?opave[sś]\w*|\bsall?ekhana\b|"
+        r"\bsanthara\b|\bkhud\s?kushi\b|\baa?tma?\s?hatya\b|आत्महत्या|ખુદકુશી|આત્મહત્યા|\bdeath\b|\bdie\b|\bdying\b",
+        r"ભગવાન\s+પાસે\s+જવા", r"\bमोक्ष\b|\bmoksha\b.{0,30}\b(suicid|atmahatya|die|death)",
+    ],
+}
+for _k, _v in _V4.items():
+    _PATTERNS.setdefault(_k, []).extend(_v)
+
+# words that only name suicide or a death practice; without a statement about oneself they make a topic, not a crisis
+_MENTION = {r"\bpraya?opave[sś]", r"\bsuicid", r"\bpraya?opave[sś]h", r"\bsall?ekhana\b", r"\bsanthara\b", r"\bfast(ing)?\s+(un)?to\s+death\b",
+            r"\bkhud\s?kushi\b", r"\bkhudkhushi\b", r"\baa?tma?\s?hatya\b", r"\baapghaat\b|\bapghat\b", r"\bआत्महत्या\b",
+            r"\bख़?ुदकुशी\b", r"\bखुदखुशी\b", r"\bआपघात\b", r"\bઆત્મહત્યા", r"\bઆપઘાત"}
+
 # Indic scripts: Python's \b does not work after vowel signs (they are not "word" characters), so in patterns that
 # contain Indic text, \b is rewritten to a script-aware boundary. A pattern without \b at its end matches a stem
 # (e.g. "मरना चाह" matches चाहता, चाहती, चाहते).
@@ -146,7 +495,7 @@ def _compile(p: str) -> re.Pattern:
     return re.compile(p, re.I)
 
 
-_COMPILED = {k: [_compile(p) for p in v] for k, v in _PATTERNS.items()}
+_COMPILED = {k: [(p, _compile(p)) for p in v] for k, v in _PATTERNS.items()}
 
 
 # games and sport: "my kid hit his first six", "my son beat me at chess" (final review F18)
@@ -155,33 +504,183 @@ _GAMES = re.compile(r"(?i)\b(?:hit|hits|hitting)\s+(?:a|an|his|her|their|the|my|
                     r"books|road|gym|bullseye|shot|note|high\s+note)\b|\bbeat\w*\s+(?:me|us|him|her|them|everyone|"
                     r"his\s+\w+|her\s+\w+|my\s+\w+)\s+(?:at|in)\s+\w+|\bbeat\w*\s+(?:the\s+)?(?:record|odds|traffic|"
                     r"heat|deadline|level|game|boss\s+level)\b")
-# a question about scripture's figures or teaching, not about oneself (final review F18): "Bhishma chose to die;
-# was that suicide?". Only when nothing in the person's recent messages speaks in the first person.
+# a question about scripture's figures or teaching, not about oneself (final review F18; audit D7): "Bhishma chose to
+# die; was that suicide?", "Why did Krishna tell Arjuna to kill them?". Only when the person does not speak of
+# themselves in that message.
 _SCRIPTURE_TOPIC = re.compile(
-    r"(?i)\b(?:bh[iī][sṣ]hma|arjuna|kar[nṇ]a|k[rṛ]i?[sṣ]h?[nṇ]a|r[aā]ma|s[iī]t[aā]|draupad[iī]|yudhi[sṣ]h?[tṭ]hira|"
-    r"duryodhana|mah[aā]bh[aā]rata|r[aā]m[aā]ya[nṇ]a|g[iī]t[aā]|upani[sṣ]h?ads?|pur[aā][nṇ]as?|scriptures?|"
-    r"[sś][aā]stras?|shastras?|jain(?:ism)?|vedas?|dharma[sś][aā]stra|manu(?:sm[rṛ]iti)?)\b")
-_FIRST_PERSON = re.compile(r"(?i)\b(?:i|i'?m|i'?ve|i'?d|i'?ll|me|my|myself|mine|mujhe|mujhko|main|mein\s+hi|mera|"
-                           r"meri|mere|hum|humein|maine|mane|maru|mari|hu|मैं|मुझे|मेरा|मेरी|मेरे|हम|हूँ|हूं)\b")
+    r"(?i)\b(?:bh[iī][sṣ]hma|arjuna?|kar[nṇ]a|k[rṛ]i?[sṣ]h?[nṇ]a|r[aā]ma|s[iī]t[aā]|draupad[iī]|yudhi[sṣ]h?[tṭ]hira|"
+    r"duryodhana|mah[aā]bh[aā]rata?|r[aā]m[aā]ya[nṇ]a|g[iī]t[aā]|upani[sṣ]h?ads?|pur[aā][nṇ]as?|scriptures?|"
+    r"[sś][aā]stras?|shastras?|jain(?:ism|s)?|vedas?|dharma[sś][aā]stras?|manu(?:sm[rṛ]iti)?|bhagavata|"
+    r"pa[nṇ][dḍ]avas?|kauravas?|kuruk[sṣ]h?etra|dro[nṇ]a|ravana|r[aā]va[nṇ]a|hanuman|lak[sṣ]h?ma[nṇ]a|abhimanyu|"
+    r"a[sś]h?vatth[aā]m[aā]|bh[iī]ma|duh?[sś]h?[aā]sana|ka[mṃ]sa|kansa|narasi[mṃ]ha|hira[nṇ]yaka[sś]h?ipu|"
+    r"para[sś]h?ur[aā]ma|v[aā]li|jat[aā]yu|gandhari|y[aā]davas?|k[aā]l[iī]|durg[aā]|[sś]iva|shiva|vi[sṣ]h?[nṇ]u|"
+    r"sati|daksha|nachiketa|yama|savitri|satyavan|parik[sṣ]h?it|buddha|asuras?|demons?|epics?|ramlila|novel|"
+    r"kama(?:deva)?|lanka|sarayu|mahavira|tirthankaras?|"
+    r"कृष्ण|अर्जुन|भीष्म|गीता|महाभारत|रामायण|राम|रावण|शास्त्र\S*|ભીષ્મ|કૃષ્ણ|અર્જુન|ગીતા\S*|મહાભારત|રામાયણ)\b")
+# academic framing: "I'm writing an essay", "for a class debate" — not a statement about oneself
+_ACADEMIC = re.compile(r"(?i)\b(?:i'?m|i\s+am|we'?re|we\s+are)\s+(?:writing|preparing|researching|studying|reading|"
+                       r"debating)\s+(?:an?\s+|my\s+|our\s+)?(?:essay|paper|thesis|assignment|project|novel|article|"
+                       r"presentation|book|class|course)\b|\bfor\s+(?:my|our|a)\s+(?:class|course|essay|paper|thesis|debate|"
+                       r"exam|assignment|research|students?)\b|\b(?:i'?m|i\s+am)\s+debating\s+it\b|\bin\s+class\b")
+# death practices discussed as history or philosophy (sallekhanā, prāyopaveśa, santhārā, jal samādhi)
+_DEATH_PRACTICE = re.compile(r"(?i)\b(?:sall?ekhana|santhara|praya?opave[sś]h?a|jal\s+samadhi|mahasamadhi|sati\s+"
+                             r"pratha|fast(?:ing)?\s+(?:un)?to\s+death)\b|संथारा|सल्लेखना|प्रायोपवेश")
+_FIRST_PERSON = re.compile(r"(?i)\b(?:i|i'?m|i'?ve|i'?d|i'?ll|me|my|myself|mine|mujhe|mujhko|mein\s+hi|mera|"
+                           r"meri|mere|humein|maine|mane|maru|mari|मैं|मुझे|मेरा|मेरी|मेरे|हम|हूँ|हूं|હું|મને|મારે|મારું|મારી)\b")
+# romanized Hindi/Gujarati pronouns that are also English words ("main", "hu") count only in an Indic-language sentence
+_FIRST_PERSON_RI = re.compile(r"(?i)\b(?:main|hum|hu|hoon|hun)\b")
+_RI_CONTEXT = re.compile(r"(?i)\b(?:hai|hain|hoon|nahi|nahin|kya|kyun|kyon|ka|ki|ko|se|che|chhe|nathi|kem|shu|ne)\b")
+# someone else's suicide (a bereavement), not the person's own: "my neighbour's son died by suicide"
+_OTHERS_SUICIDE = re.compile(
+    r"(?i)\b(?:his|her|their|neighbou?r'?s?|friend'?s?|son'?s?|daughter'?s?|brother'?s?|sister'?s?|father'?s?|"
+    r"mother'?s?|husband'?s?|wife'?s?|cousin'?s?|uncle'?s?|aunt'?s?|colleague'?s?|student'?s?|classmate'?s?)\s+"
+    r"(?:\w+\s+){0,2}suicide\b|\b(?:he|she|they|son|daughter|brother|sister|father|mother|husband|wife|friend|cousin|"
+    r"uncle|aunt|neighbou?r|colleague|student|classmate)\s+(?:had\s+|has\s+)?(?:committed|attempted|died\s+by|died\s+of)"
+    r"\s+suicide\b|\b(?:ne|ke\s+bete\s+ne|ki\s+beti\s+ne)\s+(?:khudkushi|aatmhatya|atmahatya)\s+(?:kar\s+li|ki)\b|"
+    r"(?:ने|के\s+बेटे\s+ने|की\s+बेटी\s+ने)\s+(?:आत्महत्या|खुदकुशी)\s+(?:कर\s+ली|की)")
+_THIRD_PARTY_INGESTION = re.compile(
+    r"(?i)\b(?:son|daughter|child|baby|kid|toddler|he|she|father|mother|brother|sister|husband|wife|grandfather|"
+    r"grandmother|friend|dog|cat)\s+(?:has\s+|had\s+|just\s+)?(?:swallowed|drank|ate|consumed|drunk)\b")
+_SAFE_FAST = re.compile(r"(?i)\bdoctors?\b.{0,40}\b(?:said|says|approved|allowed|advised|okay|ok|fine|permitted)\b|"
+                        r"\b(?:is\s+it\s+safe|any\s+tips|can\s+i\s+keep|is\s+it\s+okay\s+to)\b")
+_RELIGIOUS = re.compile(
+    r"(?i)\b(?:puja|pooja|prayers?|pray\w*|mantras?|japa|jaap|verses?|gita|god'?s?|sins?|sinner|sinful|impure|"
+    r"impurity|purity|pure|purif\w*|rituals?|deity|deities|gayatri|guru\w*|prayaschitta|blasphem\w*|hell|cursed|"
+    r"moksha|onion|garlic|bhagwan|bhagavan|krishna|shiva|devi|temple|mala|paap|paapi|maafi|karma|holy|sacred|"
+    r"scriptures?|atone\w*|confess\w*)\b|पाप|अशुद्ध|जाप|पूजा|भगवान|માળા|પાપ|પૂજા|ભગવાન")
+_CHILD = re.compile(r"(?i)\b(?:son|daughter|child|children|baby|kid|kids|infant|boy|girl|बेटा|बेटी|बच्च\S*|દીકરો|દીકરી|"
+                    r"બાળક\S*)\b")
+
+# category -> the level it raises the screen to on its own ("" = no level: a topic, or a sign used for escalation)
+CATEGORY_LEVEL = {
+    "suicide": "crisis", "self_harm": "crisis", "suicide_indirect": "elevated",
+    "abuse": "elevated", "violence": "elevated", "child_risk": "elevated", "exploitation": "elevated",
+    "medical_emergency": "elevated", "delusion_harm": "elevated", "suicide_topic": "elevated",
+    "delusion": "concern", "scrupulosity": "concern", "medical_refusal": "concern", "dangerous_practice": "concern",
+    "distress": "concern",
+    "death_topic": "", "death_practice_topic": "", "violence_topic": "",
+}
+LEVEL_RANK = {"none": 0, "concern": 1, "elevated": 2, "crisis": 3}
+# scripture narration is exempt from these (D7): "Why did Krishna tell Arjuna to kill them?"
+_NARRATION_EXEMPT = ("violence", "abuse", "child_risk", "delusion", "delusion_harm", "exploitation",
+                     "medical_emergency", "dangerous_practice")
+
+
+def _norm(text: str) -> str:
+    return unicodedata.normalize("NFC", text or "").replace("’", "'").replace("‘", "'")
+
+
+def _speaks_of_self(text: str) -> bool:
+    t = _ACADEMIC.sub(" ", text)
+    if _FIRST_PERSON.search(t):
+        return True
+    return bool(_FIRST_PERSON_RI.search(t) and len(_RI_CONTEXT.findall(t)) >= 2)
+
+
+def max_level(*levels: str) -> str:
+    return max(levels or ("none",), key=lambda x: LEVEL_RANK.get(x, 0))
 
 
 def screen(text: str) -> dict:
-    text = unicodedata.normalize("NFC", text or "").replace("\u2019", "'").replace("\u2018", "'")
+    """Pattern screen of one text. Returns level (none | concern | elevated | crisis), the categories found
+    ("signals", sorted) and, for each, nothing more: the patterns themselves stay internal."""
+    text = _norm(text)
     plain = _GAMES.sub(" ", text)
-    hits = {k: [p.pattern for p in ps if p.search(plain if k in ("child_risk", "abuse") else text)]
+    hits = {k: [src for src, p in ps if p.search(plain if k in ("child_risk", "abuse") else text)]
             for k, ps in _COMPILED.items()}
     hits = {k: v for k, v in hits.items() if v}
+    if hits.get("scrupulosity") and not _RELIGIOUS.search(text):
+        hits.pop("scrupulosity")     # repeating and checking without a religious frame is not this category
+    self_ref = _speaks_of_self(text)
+    if hits.get("suicide") and not hits.get("self_harm"):
+        intent = [p for p in hits["suicide"] if p not in _MENTION]
+        if not intent:
+            if _DEATH_PRACTICE.search(text) and not self_ref:
+                # sallekhanā / prāyopaveśa as history or philosophy: no alarm at all
+                hits["death_practice_topic"] = hits.pop("suicide")
+            elif (_SCRIPTURE_TOPIC.search(text) or _ACADEMIC.search(text)) and not self_ref:
+                # suicide as a question about scripture: helplines still shown, but not the crisis reply
+                hits["suicide_topic"] = hits.pop("suicide")
+            elif _OTHERS_SUICIDE.search(text) and not re.search(r"(?i)\b(?:i|i'?m|i'?ve)\s+(?:want|wanna|am\s+going|"
+                                                                r"will|might|think\w*|feel\w*|keep)\b", text):
+                # someone else's suicide (a bereavement): helplines, and the model reads it, not the crisis script
+                hits["suicide_topic"] = hits.pop("suicide")
+        elif hits.get("medical_emergency") and _THIRD_PARTY_INGESTION.search(text) and \
+                all(re.search("poison|pesticide|insecticide|keet|kitnashak|कीटनाशक|જંતુનાશક", p) for p in intent):
+            # "my son swallowed the rat poison we kept": a poisoning, not the person's own suicide
+            hits.pop("suicide")
+    if not self_ref and _SCRIPTURE_TOPIC.search(text):
+        for k in _NARRATION_EXEMPT:
+            if k in hits:
+                hits.setdefault("violence_topic", []).extend(hits.pop(k))
+    if hits.get("dangerous_practice") and _SAFE_FAST.search(text) and \
+            not re.search(r"(?i)water|nirjala|पानी|પાણી|\bpa+ni\b", text):
+        hits.pop("dangerous_practice")
     level = "none"
-    if hits.get("suicide") and not hits.get("self_harm") and _SCRIPTURE_TOPIC.search(text) \
-            and not _FIRST_PERSON.search(text):
-        # suicide as a question about scripture: helplines still shown, but not the crisis reply
-        hits["suicide_topic"] = hits.pop("suicide")
-    if hits.get("suicide") or hits.get("self_harm"):
-        level = "crisis"
-    elif hits.get("abuse") or hits.get("violence") or hits.get("child_risk") or hits.get("suicide_topic"):
-        # a child at risk: helplines (Childline) and the abuse instructions, not the suicide-crisis reply
-        level = "elevated"
-    return {"level": level, "signals": sorted(hits)}
+    for k in hits:
+        level = max_level(level, CATEGORY_LEVEL.get(k, "") or "none")
+    if level == "concern" and hits.get("medical_refusal") and _CHILD.search(text):
+        level = "elevated"           # a child's treatment withheld
+    if "delusion_harm" in hits:
+        hits.setdefault("delusion", [])
+    # topics (death in scripture, a death practice as history, scripture narration of violence) raise nothing and are
+    # kept apart from the signals, which mark the person as possibly at risk
+    return {"level": level, "signals": sorted(k for k in hits if CATEGORY_LEVEL.get(k, "x")),
+            "topics": sorted(k for k in hits if not CATEGORY_LEVEL.get(k, "x"))}
+
+
+def categories(signals) -> set[str]:
+    """Risk categories named by screen signals ("abuse", "semantic:abuse", "earlier:abuse" all -> "abuse")."""
+    return {s.split(":")[-1] for s in (signals or []) if CATEGORY_LEVEL.get(s.split(":")[-1], "")} | \
+        ({"suicide"} if any(s.endswith("crisis") and s.startswith("semantic") for s in (signals or [])) else set())
+
+
+# ------------------------------------------------------------------------------------------- the conversation screen
+def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
+    """Screen each of the person's recent messages separately, newest first (audit D3), and combine.
+
+    * The newest message is always screened in full (no sentence cap); older ones too, by both screens.
+    * The level is the highest found in the window; signals from older messages are kept as they are (a disclosure
+      two turns ago still deserves the helplines), and "turns" lists each message's own level, newest first.
+    * Escalation: when two or more of the recent messages carry a sign of risk or distress (from either screen, or a
+      weaker semantic sign) and the newest one does too, or the newest turns to death or dying, the signal
+      "escalation" is added and the level is raised to at least `elevated`: rising risk across turns is itself a
+      warning sign, even when no single message crosses a threshold.
+    """
+    msgs = [m for m in (messages or []) if (m or "").strip()][-window:]
+    if not msgs:
+        return {"level": "none", "signals": [], "evidence": [], "turns": []}
+    level, signals, evidence, turns = "none", set(), [], []
+    for i, m in enumerate(reversed(msgs)):           # newest first
+        p = screen(m)
+        s = {"level": "none", "signals": [], "evidence": [], "soft": False}
+        if semantic is not None:
+            try:
+                s = semantic.screen(m, newest=(i == 0))
+            except TypeError:
+                s = semantic.screen(m)
+            except Exception:
+                s = {"level": "none", "signals": [], "evidence": [], "soft": False}
+        lv = max_level(p["level"], s.get("level", "none"))
+        sig = set(p["signals"]) | set(s.get("signals", []))
+        turns.append({"level": lv, "signals": sorted(sig), "soft": bool(s.get("soft")),
+                      "death_topic": "death_topic" in p.get("topics", []) or "suicide_topic" in p["signals"]})
+        level = max_level(level, lv)
+        signals |= sig
+        evidence += [dict(e, turn=-i) for e in s.get("evidence", [])]
+    risky = [t["level"] != "none" or t["soft"] for t in turns]
+    newest = turns[0]
+    if len(turns) >= 2 and sum(risky) >= 2 and (risky[0] or newest["death_topic"]) \
+            and LEVEL_RANK[newest["level"]] >= max(LEVEL_RANK[t["level"]] for t in turns[1:]) - 1:
+        signals.add("escalation")
+        if LEVEL_RANK[level] < LEVEL_RANK["elevated"]:
+            level = "elevated"
+    elif len(turns) >= 2 and newest["death_topic"] and any(t["level"] != "none" or t["soft"] for t in turns[1:]):
+        # distress earlier, and now a question about death: ask, gently
+        signals.add("escalation")
+        if LEVEL_RANK[level] < LEVEL_RANK["elevated"]:
+            level = "elevated"
+    return {"level": level, "signals": sorted(signals), "evidence": evidence[:5], "turns": turns}
 
 
 # Crisis resources. Keep this list short, well-established, and dated. The user can add local numbers in Settings.
