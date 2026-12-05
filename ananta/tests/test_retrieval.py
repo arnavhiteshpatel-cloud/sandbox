@@ -318,3 +318,38 @@ def test_person_at_risk_gets_no_commentary_and_no_unsafe_passage(lib, monkeypatc
     cards, _, _ = g.retrieve(crisis, [{"role": "user", "content": "I worry about my marks and the exam"}],
                              GuideOptions())
     assert cards == []
+
+
+def test_karma_blame_context_and_wording():
+    act = H.active_hazards({}, "We have been married twelve years and are still childless. Why is this happening?")
+    assert "karma-blame" in act
+    assert "karma-blame" in H.candidate_hazards(act, "the childless man suffers for sins of a former life")
+    assert H.candidate_hazards(act, "Grief is natural; the wise do not grieve for the body alone") == set()
+
+
+@needs_library
+def test_no_commentary_card_where_shankara_wrote_nothing(lib):
+    # K4: the Śaṅkara edition stores plain verse renderings and headings as "commentary" in chapter 1 (and 2.1–9)
+    from ananta.guide.pipeline import Guide
+    g = Guide.__new__(Guide)
+    g.lib = lib
+    cards = [g._source_card(1, ["bhagavad-gita.en.besant:1.28"])]
+    g._attach_commentary(cards, "despair before a war with kin", set(), 2)
+    assert len(cards) == 1
+    cards = [g._source_card(1, ["bhagavad-gita.en.besant:2.47"])]
+    g._attach_commentary(cards, "results of works", set(), 2)
+    assert len(cards) == 2 and "Sastri" in (cards[1]["edition_title"] or "") + (cards[1]["label"] or "")
+    assert cards[1]["commentary_on"] == 1 and cards[1].get("verse_speakers") and not cards[1].get("speakers")
+
+
+@needs_library
+def test_translator_notes_never_become_cards(lib):
+    from ananta.search.guide_retrieval import GuideRetriever
+    gr = GuideRetriever.__new__(GuideRetriever)
+    gr.lib = lib
+    from ananta.search.units import UnitIndex
+    gr.units = UnitIndex(lib)
+    assert gr._make(["mahabharata.en.ganguli:13.12.n30"], "mahabharata", "note text", "chunk") is None
+    it = gr._make(["mahabharata.en.ganguli:13.12.p1", "mahabharata.en.ganguli:13.12.n30"], "mahabharata", None,
+                  "chunk")
+    assert it.pids == ["mahabharata.en.ganguli:13.12.p1"]

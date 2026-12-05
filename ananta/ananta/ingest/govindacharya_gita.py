@@ -62,7 +62,8 @@ ATTRIBUTION = ("A. Govindacharya (tr.), Sri Bhagavad-Gita with Sri Ramanujachary
 
 # ------------------------------------------------------------------------------------------ line classes
 
-_EVEN_HEAD = re.compile(r"G\s?[IÍ1lF]\s?[TFE]\s?[AÁK].{0,8}WI\s?TH|COMMENTARY.{0,4}[\[\(\{|]\s*L\s?e\s?c", re.I)
+_EVEN_HEAD = re.compile(r"G\s?[IÍ1lF]\s?[TFE]\s?[AÁKR].{0,8}WI\s?TH|COMMENTARY.{0,4}[\[\(\{|]\s*L{1,2}\s?e\s?c|"
+                        r"RAMA\S{0,3}UJA.{0,4}\s*COMMENTAR", re.I)
 _PRATIKA_TAIL = re.compile(r"(?:^|\s)[a-zA-Z]?(?:&\s?[A-Za-z]?[ceo]{0,2}|[SKk][ce]|ac)[.,;:]?[’'\"”?]?\s*$")
 _NUM = re.compile(r"^\W{0,3}([0-9IlitTSOogQBJ|]{1,3})(?:\s*[-–—]\s*([0-9IlitTSOogQBJ|]{1,3}))?\s*([.,:;])\s*(.*)$")
 _NUM_ALONE = re.compile(r"^\W{0,2}([0-9IlitTSOogQBJ|]{1,3})(?:\s*[-–—]\s*([0-9IlitTSOogQBJ|]{1,3}))?\s*[.,:;]?\s*\W{0,2}$")
@@ -111,7 +112,7 @@ def is_pratika(s: str, vocab: ia_ocr.Vocab, nxt: str = "") -> bool:
         return False   # a reference in a footnote ('Chh: Up: ... &c')
     toks = body.split()
     # only the reference vocabulary counts here: OCR garbage repeats inside the book itself
-    known = sum(1 for t in toks if (w := ia_ocr.words(t)) and all(x in vocab.ref and len(x) > 2 for x in w)
+    known = sum(1 for t in toks if (w := ia_ocr.words(t)) and all(x in vocab.ref and len(x) > 3 for x in w)
                 and t[:1].islower())
     return known / len(toks) < 0.5
 
@@ -204,7 +205,8 @@ def clean_span(lines: list[str], a: int, b: int, vocab: ia_ocr.Vocab, stats: Cou
                 and not _NUM_ALONE.match(prev) and not _SPEAKER.match(prev) and _fn_zone_ok(lines, i, b, vocab)):
             j = i
             while j < b and j - i < 62 and not is_head(lines[j]):
-                if j > i + 2 and is_pratika(lines[j], vocab):
+                nx = next((lines[k] for k in range(j + 1, min(b, j + 6)) if lines[k].strip()), "")
+                if j > i + 1 and is_pratika(lines[j], vocab, nx):
                     break
                 j += 1
             notes.append((i, ia_ocr.join_lines(lines[i:j], vocab)))
@@ -229,8 +231,7 @@ def clean_span(lines: list[str], a: int, b: int, vocab: ia_ocr.Vocab, stats: Cou
 
 
 def _fn_zone_ok(lines, i, b, vocab) -> bool:
-    """A footnote zone runs to the next running head; accept only if one is found within 45 lines and the zone
-    holds no pratīka anchor in its first lines (which would mean a verse, not a note)."""
+    """A footnote zone runs to the next running head; accept it only if one is found within 62 lines."""
     for j in range(i, min(b, i + 62)):
         if is_head(lines[j]):
             return True
@@ -252,12 +253,18 @@ def blocks(kept: list[tuple[int, str]]):
             if t in ("\f", "\x00PRATIKA"):
                 out.append((i, t))
             continue
+        if cur and _VERSE_LINE.match(t.strip()) and (_TERMINAL.search(cur[-1]) or len(cur[-1].strip()) < 20):
+            out.append((at, cur))      # a printed verse number starting a line inside an OCR block
+            cur = []
         if not cur:
             at = i
         cur.append(t)
     if cur:
         out.append((at, cur))
     return out
+
+
+_VERSE_LINE = re.compile(r"^\d{1,2}(?:\s*[-–]\s*\d{1,2})?[.,]\s+[‘'\"“A-Z(]")
 
 
 def units_of(kept, vocab, stats) -> list[Unit]:

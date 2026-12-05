@@ -265,7 +265,7 @@ class DPara:
     def __init__(self, page, idx, lines, h, pitch, confs, top, bottom, hmax=0.0):
         self.page, self.idx, self.lines, self.h, self.pitch = page, idx, lines, h, pitch
         self.confs, self.top, self.bottom = confs, top, bottom
-        self.hmax = hmax or h     # tallest word: letters with ascenders/descenders reach the full type size
+        self.hmax = hmax or h     # tall words (90th percentile): ascenders reach the full type size
         self.cls = ""          # set by classify_page: head | body | note | junk
 
     @property
@@ -319,42 +319,60 @@ def djvu_pages(xml: bytes | str | Path) -> list[list[DPara]]:
 
 
 def type_vote(p: DPara, body_pitch: float, body_h: float) -> str:
-    """'body', 'note' or '?' for one paragraph from its type size. Line pitch over 3+ lines is reliable; for
-    one- and two-line paragraphs word height must agree."""
+    """'body', 'note' or '?' for one paragraph from its type size. Line pitch over 3+ lines is reliable. For
+    one- and two-line paragraphs the tall words decide (`hmax`, the 90th-percentile word height: letters with
+    ascenders reach about 1.25× the median word height in body type, about 1.0× in the smaller note type)."""
+    n_words = len(p.text.split())
     if p.pitch and len(p.lines) >= 3:
         return "body" if p.pitch >= 0.88 * body_pitch else "note"
     if p.pitch and len(p.lines) == 2:
-        if p.h < 0.84 * body_h:
+        if p.pitch < 0.86 * body_pitch:
             return "note"
-        if p.pitch < 0.86 * body_pitch and p.h < 0.92 * body_h:
+        if p.hmax <= 1.08 * body_h and p.pitch < 0.95 * body_pitch:
             return "note"
-        if p.pitch >= 0.92 * body_pitch and p.h >= 0.88 * body_h:
+        if p.hmax >= 1.15 * body_h or (p.pitch >= 0.93 * body_pitch and p.hmax >= 1.12 * body_h):
             return "body"
-        if p.pitch < 0.84 * body_pitch:
-            return "note"
         return "?"
-    # one line: a short line of lower-case letters is low even in body type, so look at the tall words too;
-    # one to three words are too few to judge
-    if len(p.text.split()) <= 3:
-        return "body" if p.hmax >= body_h else "?"
-    if p.h < 0.85 * body_h and p.hmax < 0.92 * body_h:
+    if n_words <= 3:      # too few letters to judge a size from
+        return "body" if p.hmax >= 1.15 * body_h else "?"
+    if p.hmax <= 1.08 * body_h:
+        return "note"
+    if p.hmax >= 1.15 * body_h:
+        return "body"
+    if p.h < 0.85 * body_h:
         return "note"
     if p.h >= 0.95 * body_h:
         return "body"
     return "?"
 
 
-def classify_page(page: list[DPara], body_pitch: float, body_h: float, is_head=None) -> None:
-    """Mark each paragraph head / body / note / junk. A paragraph with fewer than 3 letters is junk (scan
-    specks, stray page-edge characters); the first other paragraph is the running head if `is_head(text)`
-    says so. SBE foot-notes are set about 80% of the body size and always follow the body text of the page,
-    so from the first later paragraph whose type size says 'note' to the end of the page everything is a note;
-    ambiguous paragraphs before it are body."""
-    in_notes = False
+def body_evidence(p: DPara, body_pitch: float, body_h: float) -> float:
+    """Signed evidence that a paragraph is in body type (>0) rather than note type (<0), weighted by how much
+    of it there is: line pitch counts once per line gap, word heights count half."""
+    def clip(x):
+        return max(-1.0, min(1.0, x))
+    ev = 0.0
+    if p.pitch and len(p.lines) >= 2:
+        ev += clip((p.pitch / body_pitch - 0.885) / 0.06) * (len(p.lines) - 1)
+    if len(p.text.split()) >= 4:
+        ev += 0.5 * clip((p.hmax / body_h - 1.11) / 0.06)
+        ev += 0.5 * clip((p.h / body_h - 0.9) / 0.07)
+    return ev
+
+
+def classify_page(page: list[DPara], body_pitch: float, body_h: float, is_head=None, bias=None) -> None:
+    """Mark each paragraph head / body / note / junk.
+
+    A paragraph with fewer than 3 letters is junk (scan specks, stray page-edge characters); the first other
+    paragraph is the running head if `is_head(text)` says so. SBE foot-notes are set about 80% of the body size
+    and always follow the body text of the page, so the page is split once: the split point is the one that
+    best agrees with the type-size evidence of all paragraphs (`body_evidence`, plus an optional caller
+    `bias(paragraph)`, e.g. a verse number lower than the verses above it), so that one short paragraph with a
+    misleading size cannot flip the rest of the page."""
+    rest: list[DPara] = []
     first = True
     for p in page:
-        letters = sum(ch.isalpha() for ch in p.text)
-        if letters < 3:
+        if sum(ch.isalpha() for ch in p.text) < 3:
             p.cls = "junk"
             continue
         if first:
@@ -362,13 +380,21 @@ def classify_page(page: list[DPara], body_pitch: float, body_h: float, is_head=N
             if is_head is not None and len(p.lines) == 1 and is_head(p.lines[0]):
                 p.cls = "head"
                 continue
-            if type_vote(p, body_pitch, body_h) == "note":
-                p.cls = "note"     # a page that starts with notes (continued from the previous page)
-                in_notes = True
-                continue
-        elif not in_notes and type_vote(p, body_pitch, body_h) == "note":
-            in_notes = True
-        p.cls = "note" if in_notes else "body"
+        rest.append(p)
+    if not rest:
+        return
+    ev = [body_evidence(p, body_pitch, body_h) + (bias(p) if bias else 0.0) for p in rest]
+    best_k, best = 0, None
+    total = sum(ev)
+    left = 0.0
+    for k in range(len(rest) + 1):       # rest[:k] body, rest[k:] notes
+        score = left - (total - left)
+        if best is None or score > best:
+            best, best_k = score, k
+        if k < len(rest):
+            left += ev[k]
+    for i, p in enumerate(rest):
+        p.cls = "body" if i < best_k else "note"
 
 
 def body_metrics(pages: list[list[DPara]]) -> tuple[float, float]:

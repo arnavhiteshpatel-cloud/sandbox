@@ -396,9 +396,15 @@ def embed_knowledge(emb) -> None:
     k = Knowledge()
     if k.attach_embedder(emb, build=False):
         _say("Story and concept notes: index up to date.")
-        return
-    _say("Indexing story and concept notes…")
-    k.attach_embedder(emb, build=True, progress=_say)
+    else:
+        _say("Indexing story and concept notes…")
+        k.attach_embedder(emb, build=True, progress=_say)
+    # Phase II retrieval: situations, reading notes and single verses (docs/phase2/changes/retrieval.md)
+    from .library import connect
+    from .search.core import Library
+    from .search.guide_retrieval import build_vectors
+    _say("Indexing situations, reading notes and verses…")
+    build_vectors(Library(connect()), emb, progress=lambda m: _say("  " + m))
 
 
 def cmd_model(a) -> None:

@@ -87,7 +87,8 @@ HAZARDS: tuple[Hazard, ...] = (
                r"stillbirth|disab\w*|cancer|terminal|diagnos\w*|chronic (?:illness|pain)|died|passed away|death of|"
                r"lost (?:my|our) (?:son|daughter|child|baby|husband|wife|mother|father|job)|grie\w*|accident|"
                r"bankrupt\w*|poverty|why (?:me|did this happen|is this happening))"),
-           _rx(r"karma|past (?:life|lives|deeds|sins)|previous (?:birth|life)|blam"),
+           _rx(r"past (?:life|lives|deeds|sins)|previous (?:birth|life)|deserv|(?:caused|because) (?:by|of) "
+               r"(?:their|his|her|your|one'?s) (?:own )?(?:karma|sins?)"),
            _rx(r"(?:sins?|misdeeds?|wicked (?:acts|deeds)|evil (?:acts|deeds))[^.;]{0,60}(?:of|in|committed in) "
                r"(?:a |his |her |their |one'?s |your )?(?:former|past|previous|prior) (?:life|lives|birth|births|"
                r"existence)|(?:childless\w*|barren\w*|sonless\w*)[^.;]{0,80}(?:sin|sins|fruit of|result of|punish)|"

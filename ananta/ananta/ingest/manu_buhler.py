@@ -102,7 +102,8 @@ def leading_number(text: str) -> tuple[set[int], str, bool] | None:
     cands = num_candidates(tok)
     if not cands:
         return None
-    clean = tok.isdigit() and m.group(0)[len(tok):].lstrip().startswith(".")
+    after = m.group(0)[len(tok):].strip()
+    clean = tok.isdigit() and re.fullmatch(r"(?:[-–]\s?\d{1,3})?\s?\.", after) is not None
     return cands, text[m.end():], clean
 
 
@@ -125,7 +126,7 @@ _CAPS2 = re.compile(r"[A-Z]{3,}[.;,]?\s+(?:[A-Z&]{1,3}\s+)*[A-Z]{3,}")
 
 
 def is_running_head(ln: str) -> bool:
-    if len(ln) < 80 and _CAPS2.search(ln):
+    if len(ln) < 80 and (_CAPS2.search(ln) or re.search(r"\s\d\s?\d?\s?\d?\W{0,2}$|^\W{0,2}\d{1,3}\s+\S", ln)):
         return True
     return bool(_HEAD.search(ln) or (_HEAD_LOOSE.match(ln) and len(ln) < 70))
 
@@ -135,6 +136,34 @@ def printed_page(head: str) -> int | None:
     if not m:
         return None
     return int(m.group(1) or m.group(2))
+
+
+# Bühler's notes open with parallel-text references and commentator names
+_NOTE_OPENING = re.compile(r"^\W{0,2}(?:Ap|Gaut|Vas|Vi|Baudh|Y[a-z%&^]{1,3}n|Medh|Kull|Gov|Nar|Nand|Ragh|K|See|Regarding|"
+                           r"According|Most|The\s+commentators|Some)\b\.?")
+
+
+def note_bias(page: list[c.DPara]) -> dict[int, float]:
+    """Content evidence for the page split: a paragraph whose clean number is lower than an earlier one on the
+    page starts the notes (-3); one whose text after the number opens like a Bühler note (-1.5)."""
+    out: dict[int, float] = {}
+    hi = 0
+    for p in page:
+        ld = leading_number(p.lines[0].strip())
+        if not ld:
+            continue
+        cands, rest, clean = ld
+        b = 0.0
+        if clean:
+            n = min(cands)
+            if hi and n < hi:
+                b -= 3.0
+            hi = max(hi, n)
+        if _NOTE_OPENING.match(rest):
+            b -= 1.5
+        if b:
+            out[id(p)] = b
+    return out
 
 
 class ManuParse:
@@ -156,7 +185,8 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
     cur_note: list | None = None
     started = False
     for page in pages:
-        c.classify_page(page, body_pitch, body_h, is_running_head)
+        bias = note_bias(page)
+        c.classify_page(page, body_pitch, body_h, is_running_head, lambda p: bias.get(id(p), 0.0))
     flat = [p for page in pages for p in page]
     ppage = None
     page_notes = False

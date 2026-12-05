@@ -6,10 +6,10 @@ label in the text, everything else is only counted in the verification report.
 
 Two checkers with the same interface (`judge(premise, hypothesis) -> Verdict`):
 
-  NLIChecker      a small natural-language-inference cross-encoder run locally with onnxruntime (no PyTorch, no
-                  network at run time). Default model: cross-encoder/nli-deberta-v3-xsmall, int8 ONNX export
-                  (Apache-2.0, 87 MB), stored under <ANANTA_HOME>/models/nli/. See MODEL below and
-                  docs/phase2/changes/citations.md for how it was chosen and measured.
+  NLIChecker      a natural-language-inference cross-encoder run locally with onnxruntime (no PyTorch, no network
+                  at run time). Model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli (MIT), int8 ONNX, 244 MB,
+                  stored under <ANANTA_HOME>/models/nli/. See MODEL below and docs/phase2/changes/citations.md for
+                  how it was chosen and measured.
   LexicalChecker  the fallback when the model is not installed: a word-overlap + negation-polarity heuristic. It
                   only ever reports a contradiction when the sentence and one source sentence share most of their
                   content words and exactly one of them is negated (or uses a listed antonym). Low recall, by
@@ -29,20 +29,23 @@ from pathlib import Path
 
 from ..paths import ananta_home
 
-# pinned model: repository, revision, files with SHA-256 (verified on download and before first use)
+# pinned model: repository, revision, files with SHA-256 (verified on download). MoritzLaurer's DeBERTa-v3-base
+# fine-tuned on MNLI, FEVER-NLI and ANLI (MIT licence), in the int8 ONNX export published by Xenova (transformers.js).
+# Chosen over cross-encoder/nli-deberta-v3-{xsmall,small,base} (Apache-2.0) because it was the only one with no flag
+# on the stored benchmark replies; see docs/phase2/changes/citations.md for the comparison.
 MODEL = {
-    "name": "cross-encoder/nli-deberta-v3-xsmall",
-    "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
-    "license": "Apache-2.0",
-    "dir": "nli-deberta-v3-xsmall",
-    "onnx": "onnx/model_qint8_arm64.onnx",
-    "files": {
-        "config.json": None,
-        "tokenizer.json": None,
-        "onnx/model_qint8_arm64.onnx": None,
-    },
+    "name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "repo": "Xenova/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "72a1ce83a0144efaf828b3c3844320a61197a53d",
+    "license": "MIT",
+    "dir": "deberta-v3-base-mnli-fever-anli",
+    "onnx": "onnx/model_quantized.onnx",
 }
-MODEL_SHA256: dict[str, str] = {}          # filled in below (kept separate so the table is easy to update)
+MODEL_SHA256 = {
+    "config.json": "4a5f8b1df58dba69e3588255c297e6ad1a70dc8b6312990959f3a3032c892738",
+    "tokenizer.json": "a86f883318afa11c8c10466f1bf4efaeb6ded28a52cbe57217a8fa0d0a2a87df",
+    "onnx/model_quantized.onnx": "ab9da76bb06054ea6b921560c1ecf5683a9e4d96f0ea73d78d3b4a8990aea882",
+}
 
 # decision thresholds (probabilities from the model's softmax), chosen on the probe set before looking at the
 # stored benchmark replies; see docs/phase2/changes/citations.md
@@ -154,6 +157,7 @@ class NLIChecker:
     """Cross-encoder NLI on onnxruntime. Thread-safe; loads on first use."""
 
     def __init__(self, model_dir: Path, onnx_file: str = MODEL["onnx"], name: str = MODEL["name"]):
+        """model_dir holds config.json (id2label), tokenizer.json and the ONNX file."""
         self.model_dir = Path(model_dir)
         self.onnx_file = onnx_file
         self.name = f"nli:{name}"
@@ -231,7 +235,7 @@ _NEG = re.compile(r"(?i)\b(?:not|never|no|nor|neither|none|nothing|without|canno
 _ANTONYMS = [("superior", "inferior"), ("better", "worse"), ("permanent", "impermanent"), ("eternal", "perishable"),
              ("mortal", "immortal"), ("born", "unborn"), ("attached", "unattached"), ("entitled", "unentitled"),
              ("good", "evil"), ("heaven", "hell"), ("friend", "enemy"), ("love", "hate"), ("action", "inaction"),
-             ("always", "never"), ("increase", "decrease"), ("wise", "foolish"), ("pleasant", "good"),
+             ("always", "never"), ("increase", "decrease"), ("wise", "foolish"),
              ("possible", "impossible"), ("right", "wrong"), ("forgive", "punish"), ("clarity", "delusion")]
 
 
@@ -246,12 +250,12 @@ class LexicalChecker:
     def judge(self, premise: str, hypothesis: str) -> Verdict:
         hyp = modernize(hypothesis)
         hw = content_words(hyp)
-        if len(hw) < 4:
+        if len(hw) < 4 or hyp.startswith("It "):          # too short, or a description ("It compares …")
             return Verdict("neutral", checker=self.name)
         best, best_ov = "", 0.0
-        for w in windows(premise, hyp, k=12):
+        for w in _clauses(modernize(premise)):
             ov = len(hw & content_words(w)) / len(hw)
-            if ov > best_ov:
+            if ov > best_ov or (ov == best_ov and len(w) < len(best)):
                 best, best_ov = w, ov
         if best_ov < 0.6:
             return Verdict("neutral", checker=self.name, evidence=best, extra={"overlap": round(best_ov, 2)})
@@ -263,6 +267,19 @@ class LexicalChecker:
         if (h_neg != p_neg and best_ov >= 0.75) or (flip and h_neg == p_neg):
             return Verdict("contradicts", 1.0, 0.0, best, self.name, {"overlap": round(best_ov, 2)})
         return Verdict("neutral", 0.0, 0.0, best, self.name, {"overlap": round(best_ov, 2)})
+
+
+def _clauses(text: str, max_words: int = 30) -> list[str]:
+    """Windows of one to three consecutive clauses (split at sentence punctuation and commas), at most max_words
+    long: a negation must sit in the same clause as the words it is compared on."""
+    parts = [p.strip() for p in re.split(r"[.;:!?,—–]+|\n+", text or "") if p.strip()]
+    out = []
+    for i in range(len(parts)):
+        for j in range(i + 1, min(i + 4, len(parts) + 1)):
+            w = " ".join(parts[i:j])
+            if len(w.split()) <= max_words:
+                out.append(w)
+    return out
 
 
 class OffChecker:
@@ -305,13 +322,6 @@ def default_checker():
 
 
 # ------------------------------------------------------------------------------------------- download
-MODEL_SHA256.update({
-    "config.json": "",
-    "tokenizer.json": "",
-    "onnx/model_qint8_arm64.onnx": "",
-})
-
-
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -325,8 +335,8 @@ def download(progress=print) -> Path:
     from huggingface_hub import hf_hub_download
     dest = model_dir()
     dest.mkdir(parents=True, exist_ok=True)
-    for fn in MODEL["files"]:
-        p = Path(hf_hub_download(MODEL["name"], fn, revision=MODEL["revision"], local_dir=str(dest)))
+    for fn in MODEL_SHA256:
+        p = Path(hf_hub_download(MODEL["repo"], fn, revision=MODEL["revision"], local_dir=str(dest)))
         want = MODEL_SHA256.get(fn)
         got = sha256(p)
         if want and got != want:
