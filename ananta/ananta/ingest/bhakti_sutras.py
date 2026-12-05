@@ -84,19 +84,22 @@ class SutraParse:
 
 
 def _margins(pages: list[list[c.DLine]], body_h: float) -> dict[int, float | None]:
-    """Left text margin per page: the second-smallest left edge of body-type lines, unless the page is mostly
-    indented quotation, in which case the median margin of pages of the same parity (recto/verso) is used."""
-    est = {}
+    """Left text margin per page: the smallest left edge with at least three body-type lines starting within
+    25 px of it (indented quotations and the sūtras' hanging indents lie to its right); if a page has no such
+    cluster, the margin of the previous page of the same parity."""
+    out: dict[int, float | None] = {}
+    last = {0: None, 1: None}
     for pg in pages:
+        if not pg:
+            continue
         xs = sorted(l.left for l in pg if len(l.text) >= 25 and l.h >= 0.95 * body_h)
-        if pg:
-            est[pg[0].page] = xs[1] if len(xs) >= 2 else None
-    par = {}
-    for k in (0, 1):
-        v = sorted(x for p, x in est.items() if x is not None and p % 2 == k)
-        par[k] = v[len(v) // 2] if v else None
-    return {p: (x if x is not None and par[p % 2] is not None and x <= par[p % 2] + 60 else par[p % 2])
-            for p, x in est.items()}
+        m = next((x for i, x in enumerate(xs) if i + 2 < len(xs) and xs[i + 2] - x <= 25), None)
+        k = pg[0].page % 2
+        if m is None:
+            m = last[k]
+        last[k] = m
+        out[pg[0].page] = m
+    return out
 
 
 def parse_sturdy(pages: list[list[c.DLine]], vocab: c.Vocabulary) -> SutraParse:
@@ -182,12 +185,17 @@ def parse_sturdy(pages: list[list[c.DLine]], vocab: c.Vocabulary) -> SutraParse:
                 prev = ln
                 para_kind = "sutra"
                 continue
-            if (started and cur_sutra is not None and para_kind == "sutra" and indent > 120 and small
-                    and (prev is None or ln.top - prev.bottom < 80) and not nt):
+            if (started and cur_sutra is not None and para_kind == "sutra" and indent > 120 and not nt
+                    and ((prev is None and small) or (prev is not None and ln.top - prev.bottom < 60
+                                                      and ln.left >= cur_sutra["left"] + 60))):
                 cur_sutra["lines"].append(t)            # hanging-indent continuation (also across a page)
                 prev = ln
                 continue
             # commentary / introduction line
+            if len(re.findall(r"[A-Za-z]", t)) < 3 or (len(t) < 45 and _STURDY_HEAD.search(t)
+                                                      and re.search(r"\d|SUTRA|INQUIRY", t, re.I)):
+                st["specks_or_heads_removed"] += 1
+                continue
             kind = "quote" if indent > 140 else "comment"
             new_para = (para is None or para_kind != kind or (kind == "comment" and 60 < indent <= 140)
                         or (prev is not None and ln.top - prev.bottom > 90))
