@@ -983,6 +983,9 @@ def _claim(sent: str, lib=None) -> str | None:
         if re.match(r"""^\s*(?:to\s+\w+\s*)?[,:]?\s*["“‘'*_«]""", rest):
             return None                                  # the claim is a quotation: checked word for word above
         if _DESCRIBE_VERB.match(vm.group(0)):
+            if re.search(r"(?i)\b(?:is|are|was|were|be|been)\s+$", before):
+                whole = _bare_claim(plain)                # passive: "giving is described as …"
+                return whole if len(whole.split()) >= 5 else None
             obj = _bare_claim(rest)
             return f"It {vm.group(0).lower()} {obj}" if len(obj.split()) >= 3 else None
         if _OBJECT_VERB.match(vm.group(0)) or re.match(r"(?i)\s+to\s", rest):
@@ -990,7 +993,7 @@ def _claim(sent: str, lib=None) -> str | None:
             if m:
                 rest = rest[m.end():]
         clause = _bare_claim(rest[_THAT.match(rest).end():])
-        if re.match(r"(?i)(?:why|how|what|whether|when|where)\b", clause):
+        if re.match(r"(?i)(?:why|how|whether)\b", clause):
             # "explains why birth and death cannot apply: what has always existed …": the claim is after the colon;
             # "explains how to let go" makes none
             after = clause.split(":", 1)[1].strip() if ":" in clause else ""

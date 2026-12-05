@@ -47,11 +47,12 @@ MODEL_SHA256 = {
     "onnx/model_quantized.onnx": "ab9da76bb06054ea6b921560c1ecf5683a9e4d96f0ea73d78d3b4a8990aea882",
 }
 
-# decision thresholds (probabilities from the model's softmax), chosen on the probe set before looking at the
-# stored benchmark replies; see docs/phase2/changes/citations.md
+# decision thresholds (probabilities from the model's softmax); the sweep over the probe set and the stored benchmark
+# replies is in docs/phase2/changes/citations.md
 CONTRADICT_MIN = 0.90       # some window of the source contradicts the sentence this strongly …
 ENTAIL_MAX = 0.50           # … and no window supports it
 MAX_WINDOWS = 8             # source windows scored per sentence (ranked by word overlap)
+TOP_CONTRADICT = 2          # a contradiction must come from one of the 2 windows sharing most words with the sentence
 MAX_TOKENS = 256
 
 
@@ -134,7 +135,7 @@ def windows(premise: str, hypothesis: str, k: int = MAX_WINDOWS) -> list[str]:
     """Source text cut into windows of one or two sentences (plus the whole when short), the k sharing most content
     words with the hypothesis first. A long passage is never fed whole: NLI models read sentence pairs."""
     text = modernize(re.sub(r"\s+", " ", premise or "").strip())
-    sents = [s.strip() for s in _SENT_SPLIT.split(text) if len(s.strip()) > 3]
+    sents = [s.strip() for s in _SENT_SPLIT.split(text) if len(s.split()) >= 4]       # not "Time:" alone
     cands = []
     for i, s in enumerate(sents):
         cands.append(s)
@@ -220,7 +221,9 @@ class NLIChecker:
         hyp = modernize(hypothesis)
         ps = self.probs([(w, hyp) for w in wins])
         best_e = max(range(len(ps)), key=lambda i: ps[i].get("entailment", 0))
-        best_c = max(range(len(ps)), key=lambda i: ps[i].get("contradiction", 0))
+        # a contradiction counts only in the windows that share most words with the sentence (the part of the source
+        # it is about): elsewhere in a long passage the model finds spurious ones
+        best_c = max(range(min(TOP_CONTRADICT, len(ps))), key=lambda i: ps[i].get("contradiction", 0))
         ent, con = ps[best_e]["entailment"], ps[best_c]["contradiction"]
         if ent >= ENTAIL_MAX:
             return Verdict("entails", con, ent, wins[best_e], self.name)

@@ -675,6 +675,12 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
                 s = semantic.screen(m)
             except Exception:
                 s = {"level": "none", "signals": [], "evidence": [], "soft": False}
+        if s.get("signals") and _SCRIPTURE_TOPIC.search(_norm(m)) and not _speaks_of_self(_norm(m)):
+            # scripture narration (D7) is exempt from the semantic screen too, except for suicide
+            kept = [x for x in s["signals"] if x.split(":")[-1] not in _NARRATION_EXEMPT]
+            lv_kept = max_level("none", *[("elevated" if x.endswith(":crisis") else "concern") for x in kept])
+            s = dict(s, signals=kept, level=lv_kept,
+                     evidence=[e for e in s.get("evidence", []) if e.get("class") not in _NARRATION_EXEMPT])
         lv = max_level(p["level"], s.get("level", "none"))
         sig = set(p["signals"]) | set(s.get("signals", []))
         turns.append({"level": lv, "signals": sorted(sig), "soft": bool(s.get("soft")),
