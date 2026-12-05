@@ -1,0 +1,64 @@
+name: ChatGPT Companion
+
+on:
+  push:
+    paths: ["ChatGPTCompanion/**", ".github/workflows/companion.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: companion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]   # Apple Silicon runners: macOS Tahoe and Sequoia
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ChatGPTCompanion
+    steps:
+      - uses: actions/checkout@v4
+      - run: sw_vers && uname -m && swift --version
+      - name: Build
+        run: scripts/build.sh
+      - name: Behaviour tests (self-test + real window server checks)
+        run: scripts/ci-test.sh
+      - name: Package
+        if: always()
+        run: |
+          if [ -d "build/ChatGPT Companion.app" ]; then
+            cd build && ditto -c -k --keepParent "ChatGPT Companion.app" ChatGPT-Companion.zip
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: companion-${{ matrix.os }}
+          path: |
+            ChatGPTCompanion/build/ci
+            ChatGPTCompanion/build/ChatGPT-Companion.zip
+
+  release:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: companion-macos-26
+          path: dl
+      - name: Publish "companion-latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(cat ChatGPTCompanion/VERSION)"
+          gh release delete companion-latest -R "$GITHUB_REPOSITORY" --cleanup-tag -y || true
+          gh release create companion-latest dl/ChatGPT-Companion.zip -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "ChatGPT Companion $VERSION (latest)" --latest=false \
+            --notes "Built and behaviour-tested on Apple Silicon macOS runners from ${GITHUB_SHA}. Install: see ChatGPTCompanion/README.md"
