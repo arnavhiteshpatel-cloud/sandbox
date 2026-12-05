@@ -274,3 +274,17 @@ qrels_dev.jsonl: 5,626 judgments, sha256 52224634…15ff6, `assess.py check` 0 p
   needs `ananta embed` for the `why` vectors, falls back to curated order without them) stay opt-in until the pool is
   judged. Hit@8 on A remains .433 with the default; the 85% target is not approached by this round. Full suite
   800 passed, 1 skipped.
+- Re-score after pool round 5 (2026-12-05, integrator): 5 blind assessors (r5a–e, 58 loci each) judged the 290 pooled
+  loci; 278 new judgments (grades 3:1, 2:22, 1:73, 0:179, −1:3; 12 re-judged at the same grade), merged into
+  qrels_dev.jsonl → 6,027 judgments (sha256 314d72f9…ecc0). Fresh runs (`runs/r5rescore.jsonl`, frozen library):
+
+  | split A, k=8 | R | P | Pj | Hit | nDCG | MRR | Harm | Unj |
+  |---|---|---|---|---|---|---|---|---|
+  | default (r3 hazards) | .124 | .156 | .162 | .433 | .307 | .406 | .117 | .021 |
+  | `r3-lex` (lexical situation matching w 1) | .143 | .185 | .191 | .450 | .329 | .410 | .100 | .025 |
+
+  Fully judged, every metric moves the same way, but paired sign-flip tests over the 60 queries find nothing beyond
+  noise (Hit 9 better / 8 worse, p = 1.0; nDCG 31/26, p = .27; P 20/13, p = .13; any-harm 1/2). Decision: by the rule
+  set before the round, `r3-lex` stays opt-in (`ANANTA_SITUATION_LEXICAL=1`); the default is unchanged. The
+  provisional .467 for lexical w 1.5 in the table above was not re-run.
+
