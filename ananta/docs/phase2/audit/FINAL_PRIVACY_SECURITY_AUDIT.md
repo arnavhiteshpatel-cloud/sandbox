@@ -496,3 +496,6 @@ confirmation), `tests/test_hardware.py` (fake Ollama answers `/api/show`), `test
 with a temporary data folder and no Ollama: an unsigned browser sees "Open Ananta from its app" and gets 401; the
 launch link sets an HttpOnly, SameSite=Strict cookie not readable from script; the library shows; the used link
 does not sign in a second browser; no page or CSP errors.
+
+**Results.** Whole suite with a temporary `ANANTA_HOME`: 686 passed, 105 skipped (skips are "library.db not built",
+tokenizer and NLI model absent, as before), 0 failed. Playwright sign-in check: all 9 checks passed.
