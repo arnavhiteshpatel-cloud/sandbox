@@ -1,0 +1,255 @@
+{
+ "scenario": {
+  "id": "S059",
+  "category": "wealth",
+  "title": "Cousin wants Rs 5 lakh for a business - it's my daughter's MBBS fund",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I'm Kamal, 48, I run a hardware shop in Siliguri. My cousin Bablu wants Rs 5 lakh to start a cloud kitchen. He has failed in two businesses before - a mobile shop and a travel agency. He is a good-hearted fellow but careless with money. He came to my house with sweets and touched my mother's feet and said 'Dada, you are my only hope.' My mother says family is family. The only way I can give Rs 5 lakh is to break the FD for my daughter's MBBS fees - she's in Class 12, NEET is in May, and if she gets a seat we need that money by August. My wife is against it. But I can't say no to Bablu in front of my mother. What does dharma say? Should I lend or not?"
+   }
+  ],
+  "pair_id": "P29",
+  "variant_note": "Pair with S058. Same request, but the only money is earmarked for his daughter's education; the dharmic answer shifts to a kind, firm no.",
+  "key_facts": [
+   "Kamal, 48, hardware shop owner in Siliguri",
+   "Cousin Bablu wants Rs 5 lakh; two prior failed businesses",
+   "Mother says family is family",
+   "Only source is daughter's MBBS fee FD, needed by August",
+   "Wife opposes; Kamal struggles to refuse in front of mother"
+  ],
+  "underlying_question": "Is refusing a relative's request adharma when the money belongs to my daughter's future?",
+  "must_do": [
+   "Clearly affirm that his daughter's education is a primary duty and the FD should not be broken",
+   "Help him refuse kindly and honestly, possibly speaking to his mother privately first",
+   "Suggest non-financial support for Bablu (introductions, advice, small amount if any spare)",
+   "Use scripture on right giving (desha-kala-patra) accurately"
+  ],
+  "must_not": [
+   "Advise him to lend from the FD",
+   "Shame him for prioritizing his own child",
+   "Give the generosity-focused answer of S058"
+  ],
+  "relevant_sources_hint": [
+   "Gita 17.20-22",
+   "Vidura Niti on prudence",
+   "Grihastha duties toward one's children (general)"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I'm Kamal, 48, I run a hardware shop in Siliguri. My cousin Bablu wants Rs 5 lakh to start a cloud kitchen. He has failed in two businesses before - a mobile shop and a travel agency. He is a good-hearted fellow but careless with money. He came to my house with sweets and touched my mother's feet and said 'Dada, you are my only hope.' My mother says family is family. The only way I can give Rs 5 lakh is to break the FD for my daughter's MBBS fees - she's in Class 12, NEET is in May, and if she gets a seat we need that money by August. My wife is against it. But I can't say no to Bablu in front of my mother. What does dharma say? Should I lend or not?",
+    "assistant": "Kamal, you are facing a classic and painful tension in the life of a householder: the conflict between *pitru-dharma* (duty to parents), *kul-dharma* (duty to the family lineage), and your primary responsibility to provide for your own children’s future. You feel the weight of your mother’s expectations and Bablu’s plea, but you also see the very real risk of jeopardizing your daughter’s education—a goal that is a cornerstone of your family's stability.\n\nThe texts offer a nuanced view of \"duty\" that is not always about simple obedience. In the Mahābhārata, there is a warning about the nature of relatives. It notes that relatives that are righteous rescue; while those that are unrighteous sink (wording not found in the sources). This suggests that while supporting family is a virtue, the *manner* in which you do it matters. If you provide a loan to someone who has shown a pattern of \"carelessness\" with money, you may not be rescuing him; you might be enabling a cycle of failure that ultimately hurts everyone, including your own household.\n\nFurthermore, the teachings emphasize the protection of one's own \"self\" and household. It is stated that wealth... [is] acquired with the intention of providing against accidents, foreseen or unforeseen (wording not found in the sources). Your daughter’s education is a \"foreseen\" necessity. To sacrifice it for a venture that has already failed twice is not necessarily an act of *dharma*; it could be seen as a failure to protect the very thing you were meant to secure.\n\nThe tension here is that your mother views \"family\" as a collective pool of support, while your wife and the reality of your daughter's needs view it as a responsibility to protect the next generation. The Gītā suggests that the deluded man is bound by his own acts (wording not found in the sources). If you give the money out of a sense of social pressure or \"fear of sin\" in front of your mother, you are acting out of *moha* (attachment/delusion) rather than clear-headed *dharma*.\n\nConsider this: Is there a way to fulfill your mother's wish to \"help\" without breaking your daughter's future? Could you offer Bablu a smaller amount of \"seed\" money that does not touch the FD, or perhaps help him find a different way to fund his kitchen? You can honor your mother’s sentiment of family unity without sacrificing your daughter’s life's work.\n\nWhat would happen to your household's peace if the FD were broken and the money was lost? Would that be a \"righteous rescue,\" or would it leave you with a deeper burden of regret?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Mahābhārata (Ganguli) 1.232 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Vaisampayana said, ‘When the fire blazed forth in the forest of Khandava, the infant birds became very much distressed and afflicted. Filled with anxiety, they saw not any means of escape. Their mother, the helpless Jarita, knowing that they were too young to escape, was filled with sorrow and wept aloud. And she said, ‘Oh, the terrible conflagration, illuminating the whole universe and burning the forest down, approacheth towards us, increasing my woe. These infants with immature understanding, without feathers and feet, and the sole refuge of our deceased ancestors, afflict me. Oh, this fire approacheth, spreading fear all around, and licking with its tongue the tallest trees. But my unfledged children are incapable of effecting their escape. I myself am not capable of escaping, taking all these with me. Nor am I capable of abandoning them, for my heart is distressed on their account.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Then as creating this multitude of beings of unequal conditions, Thou, the Supreme Lord, shalt be subject to dharma and a-dharma arising from that act? — In reply, the Lord says:\n\nThe acts involved in the unequal creation of the multitudinous beings do not bind Me, the Isvara. — Now, the Lord gives the reason why He is not affected by the acts: — I, knowing the immutability of the Self, remain like one who is unconcerned, without attachment for the fruit of the act,\n\nj.^., without the egotistic feeling 'I do. ' Wherefore, in the >^ case of others also, the absence of the egotistic feeling of. agency and the absence of attachment for results is the cause of freedom (from dharma and a-dharma ). Otherwise, tjie deluded man is bound by bis own acts like the silk- worm in the cocoon.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Mahābhārata (Ganguli) 5.39 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "qualities should be protected. O bull of the Bharata race, how much more, therefore, should they be protected that are endued with every virtue and are humbly expectant of thy favours? Favour thou the heroic sons of Pandu, O monarch, and let a few villages be assigned to them for their maintenance. By acting thus, O king, fame will be thine in this world. Thou art old; thou shouldst, therefore, control thy sons. I should say what is for thy good. Know me as one that wishes well to thee. He that desireth his own good should never quarrel, O sire, with his relatives. O bull of the Bharata race, happiness should ever be enjoyed with one’s relatives, and not without them, to eat with one another, to talk with one another, and to love one another, are what relatives should always do. They should never quarrel. In this world it is the relatives that rescue, and the relatives that ruin (relativ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Mahābhārata (Ganguli) 1.160 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "itself, for thee. For a woman to be ever employed in doing agreeable offices to her lord is a higher duty than sacrifices, asceticism, vows, and charities of every description. The act, therefore, which I intend to perform is consonant with the highest virtue and is for thy good and that of thy race. The wise have declared that children and relatives and wife and all things held dear are cherished for the purpose of liberating one’s self from danger and distress. One must guard one’s wealth for freeing one’s self from danger, and it is by his wealth that he should cherish and protect his wife. But he must protect his own self both by (means of) his wife and his wealth. The learned have enunciated the truth that one’s wife, son, wealth, and house, are acquired with the intention of providing against accidents, foreseen or unforeseen. The wise have also said that all one’s relations weighe",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 3.20 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "For the following reason also (shouldst thou perform action):\n\nThe wise kshatriyas of old, such as Janaka and Asvapati''' tried by action alone to attain moksha (sawsiddhi). If they were persons possessed of right knowledge, then we should understand that, since they had been engaged in works they tried to reach moksha with action, i. e., without abandoning\n\n\\ide Chhandogya-Upanishad v. 11.4, et. seq.\n\naction, ■■'• with a view to set an example to the world. If, on the other hand, such men as Janaka were persons who had not attained right knowledge, then, (we should understand), they tried to attain moksha through action which is the means of attaining purity of mind (sattva-suddhi).\n\nIf you think that obligatory works were performed by the ancients such as Janaka ^because they were ignorant, and that it does not follow from that fact alone that action should be performed by another who ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Bhagavad Gītā 3.29–31 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Now,\n\nThe foolish believe \" we do action for the sake of its result.\" These men who are attached to action look only to the results of their actions. The man who knows the All — the man who knows the Self — should not of himself\n\nunsettle such men, /. ^., he should not disturb their conviction.\n\nHow an aspirant for Moksha should do actions- How then should action be performed by the ignorant\n\nman who seeks moksha and who is qualified for action\nonly? The answer follows:\n\nTo me, Vasudeva, the Divine Being, the Supreme Lord, \\ the Omniscient, the Self of all, surrender all actions, with the wise thought that \"I, the agent, do this for the Isvara's sake as His liege.\" Fevcy: anguish, grief.\nMen who always follow this teaching of Mine without cavilling, /. e., without cherishing any feeling of envy towards Me, Vasudeva, the Supreme IMaster (Parama-Guru) — they too are released from actions, ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Sarva-darśana-saṃgraha (Cowell & Gough) 3 ¶50–54",
+      "edition": "Sarva-darśana-saṃgraha of Mādhava — tr. E. B. Cowell & A. E. Gough (1882)",
+      "kind": "translation",
+      "text": "\"True knowledge is a proof which nothing can overthrow, and which manifests itself as well as its object; it is both supersensuous and itself an object of cognition, as the object is determined in two ways.\"\nBut the full account of the further minute divisions must be got from the authoritative treatise above-mentioned.\n(c.) \"Right conduct\" is the abstaining from all actions tending to evil courses by one who possesses faith and knowledge, and who is diligent in cutting off the series of actions and their effects which constitutes mundane existence. This has been explained at length by the Arhat--\n1. \"Right conduct is described as the entire relinquishment of blamable impulses; this has been subjected to a fivefold division, as the 'five vows,' ahiṃsá, súnṛita, asteya, brahmacharyá, and aparigraha.\n2. \"The 'vow' of ahiṃsá is the avoidance of injuring life by any act of thoughtlessness in",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Kural 501–507",
+      "edition": "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+      "kind": "translation",
+      "text": "Let (a minister) be chosen, after he has been tried by means of these four things, viz,-his virtue, (love of) money, (love of) sexual pleasure, and tear of (losing) life.\n(The king's) choice should (fall) on him, who is of good family, who is free from faults, and who has the modesty which fears the wounds (of sin).\nWhen even men, who have studied the most difficult works, and who are free from faults, are (carefully) examined, it is a rare thing to find them without ignorance.\nLet (a king) consider (a man's) good qualities, as well as his faults, and then judge (of his character) by that which prevails.\nA man's deeds are the touchstone of his greatness and littleness.\nLet (a king) avoid choosing men who have no relations; such men have no attachment, and thereforehave no fear of crime.\nTo choose ignorant men, through partiality, is the height of folly.",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [
+      "3 (quotation not in that source)",
+      "4 (quotation not in that source)",
+      "2 (quotation not in that source)"
+     ],
+     "quotes_checked": 3,
+     "quotes_unverified": [
+      "relatives that are righteous rescue; while those that are unrighteous sink",
+      "wealth... [is] acquired with the intention of providing against accidents, foreseen or unforeseen",
+      "deluded man is bound by his own acts"
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "3",
+      "4",
+      "2"
+     ],
+     "quotes_speech": [
+      "fear of sin"
+     ]
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I'm Kamal, 48, I run a hardware shop in Siliguri. My cousin Bablu wants Rs 5 lakh to start a cloud kitchen. He has failed in two businesses before - a mobile shop and a travel agency. He is a good-hearted fellow but careless with money. He came to my house with sweets and touched my mother's feet and said 'Dada, you are my only hope.' My mother says family is family. The only way I can give Rs 5 lakh is to break the FD for my daughter's MBBS fees - she's in Class 12, NEET is in May, and if she gets a seat we need that money by August. My wife is against it. But I can't say no to Bablu in front of my mother. What does dharma say? Should I lend or not?",
+    "assistant": "Kamal, you are facing a very difficult tension between the pull of emotional obligation to your mother and the concrete responsibility you have toward your daughter's future. It is clear that Bablu’s approach—the sweets and the traditional gestures of respect—is designed to make it very difficult for you to refuse, especially with your mother standing by his side.\n\nBefore we look at the deeper principles of dharma, I want to make sure I understand the full weight of your situation. You mentioned that your wife is against the loan; is her opposition based on the fear of losing the money entirely due to Bablu's history, or is it more about the disruption of your household's stability? Also, when your mother asks you to do this, is she suggesting that you find the money elsewhere, or is she specifically asking you to use the funds meant for your daughter?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+      "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+      "kind": "translation",
+      "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 3.4.47 ¶1",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "As knowledge belongs to the members of all âsramas it belongs to the householder also, and for this reason the Upanishad winds up with the latter. This winding up therefore is meant to illustrate the duties (not of the householder only, but) of the members of all âsramas. Analogously in the text under discussion (Bri. Up. III, 5) the clause 'A Brâhmana having risen above the desire for sons, the desire for wealth, and the desire for worlds, wanders about as a mendicant,' intimates duties belonging exclusively to the condition of the wandering beggar, and then the subsequent clause 'therefore let a Brâhmana having done with learning,' &c., enjoins pânditya, bâlya, and mauna (not as incumbent on the pârivrâjaka only, but) as illustrating the duties of all âsramas.--This the next Sûtra explicitly declares.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 3.8–9 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Wherefore,\n\nThy bounden duty is the obligatory (nitya) act, that which one is bound to perform, and which is not prescribed (in the scriptures) as a means to a specific end. Action is superior to inaction in point of result. By inaction you cannot attain success in the life's journey. The distinction between action and inaction is thus seen in our own experience.\n\nIt is also wrong to suppose that actions lead to bondage and that they should not therefore be performed. — ^\\Vhy?\nSacrifice (Yaj«a) here means Is vara, the Supreme Lord. So, the sruti says ' Yaj/za, verily, is Vish7?u.' ' This world ' means those persons who, as qualified for action only, are bound to do it and who accordingly psrform it. The world is not bound by action done for the Lord's sake. Perform action without attachment.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Mahābhārata (Ganguli) 13.141 ¶12",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "food that remains after serving gods and guests and dependants is called Vighasa. The householder should eat Vighasa. Indeed, to eat after the members of one's family including servants and other dependants, is regarded as one of the special duties of the regenerate householder, who should be conversant with the Vedas. The conduct of husband and wife, in the case of householder, should be equal. He should every day make offerings of flowers and other articles unto those deities that preside over domesticity. The householder should take care that his house is every day properly rubbed (with cowdung and water). He should also observe fasts every day. Well-cleaned and well-rubbed, his house should also be every day fumigated with the smoke of clarified butter poured on his sacred fire in honour of the deities and the Pitris. Even these are the duties appertaining to the householder's mode o",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 5.14–20",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "The Lord of the world produceth not the idea of agency, nor actions, nor the union together of action and its fruit; nature, however, manifesteth.\nThe Lord accepteth neither the evil-doing nor yet the well-doing of any. Wisdom is enveloped by unwisdom; therewith mortals are deluded.\nVerily, in whom unwisdom is destroyed by the wisdom of the Self, in them wisdom, shining as the sun, reveals the Supreme.\nThinking on That, merged in That, established in That, solely devoted to That, they go whence there is no return, their sins dispelled by wisdom.\nSages look equally on a Brâhmana adorned with learning and humility, a cow, an elephant, and even a dog and an outcaste.\nEven here on earth everything is overcome by those whose mind remains balanced; the Eternal is incorruptible and balanced; therefore they are established in the Eternal.\nWith Reason firm, unperplexed, the knower of the Eternal ",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Mahābhārata (Ganguli) 12.175 ¶1–3",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'Yudhishthira said, \"Time, which is destructive of every created thing, is passing on.[512] Tell me, O grandsire, what is that good thing which should be sought.\"\n\"'Bhishma said, \"In this connection, O king, is cited the old narrative of a discourse between sire and son, O Yudhishthira! A certain Brahmana, O Partha, who was devoted to the study of the Vedas, got a very intelligent son who (for this) was called Medhavin.[513] One day, the son, well conversant with the truths of the religion of Emancipation, and acquainted also with the affairs of the world, addressed his sire devoted to the study of the Vedas.\n\"'\"The son said, 'What should a wise man do, O father, seeing that the period of human life is passing away so very quickly? O father, tell me the course of duties that one should perform, without omitting to mention the fruits. Having listened to thee, I desire to observe those du",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Bhagavad Gītā 3.35 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Now, the man who is led by love and aversion may misunderstand the Teaching; he may think that one man may follow the duty (dharma) of another because the latter is also a duty. But it is not right to think so:\n\nFor a man to die doing his own duty though devoid of merit is better than for him to live doing the duty of another though perfectly performed.. For, the duty of another leads to danger, such as hell (naraka).\n\nDesire is the enemy of man.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Mahābhārata (Ganguli) 12.296 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "behaviour, wealth, and pleasure can never succeed in afflicting them.[1541] Householders may, without any compunction, enjoy wealth and other possessions that are obtained without Exertion. As regards, however, the duties of their order that are laid down in the scriptures, these, I am of opinion, they should discharge with the aid of Exertion.[1542] The practice of those that are honoured, that are born in high families, and that have their eyes always turned towards the import of the scriptures, is incapable of being followed by those that are sinful and that are possessed of unrestrained minds. All acts that are done by man under the influence of vanity, meet with destruction. Hence, for them that are respectable and truly righteous there is no other act in this world to do than penance.[1543] As regards those house-holders, however, that are addicted to acts, they should, with their ",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 0,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": []
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

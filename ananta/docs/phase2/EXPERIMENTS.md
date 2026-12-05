@@ -10,6 +10,18 @@ decision it led to. Failed experiments stay here.
   handling only, not prompts or sampling. This container is not a Mac; speeds here say nothing about Apple Silicon.
 - 01:30: S001 was killed again after 1,643 s (a qwen3.5:4b runner from another team's job was also resident). The error
   record was removed and the run restarted 08:45 with nothing else loaded; ~10 GB used at load, 5 GB available.
+- 10:47 all 15 scenarios (19 turns) completed without errors; output `eval/results/raw/gemma4-26b-iq3.jsonl`.
+  Measured on this 4-core Linux CPU container (not a Mac), compared with the Phase I 12B run on the same container:
+
+  | model | median s/turn (max) | UNDERSTAND median | COMPOSE median | reply words median | quotes unverified / markers removed (19 turns) |
+  |---|---|---|---|---|---|
+  | Gemma 4 26B-A4B UD-IQ3_S (3-bit proxy for the Mac's 4-bit default) | 387 (458) | 151 s | 238 s | 304 | 4 / 1 |
+  | Gemma 4 12B (Phase I default) | 439 (582) | 152 s | 297 s | 396 | 10 / 5 |
+
+  The 26B (4B active parameters) is slightly faster than the 12B on CPU, and its replies trip the citation verifier
+  less often. (The "~25 min per turn" seen for the 12B earlier today was CPU contention from other teams' jobs, not the
+  model.) Quality: blinded pairwise judging against the 12B, tag `g26-vs-g12` (3 independent judges, 5 scenarios
+  each) — result below when scored.
 
 ## E2 — How often Claude-drafted knowledge was wrong (independent checking)
 Checkers re-read every cited passage in the library. Corrections per file so far:
