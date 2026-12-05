@@ -117,7 +117,8 @@ def test_plan_marks_quoted_scripture_and_paces_it():
     first_para_end = next(c for c in plan if c["text"].endswith("is exhausting."))
     assert first_para_end["pause_ms"] == T.PAUSE_MS["paragraph"] > T.PAUSE_MS["sentence"]
     assert plan[-1]["pause_ms"] == 0
-    assert not any("[" in t or '"' in t or ">" in t for t in texts)
+    assert not any("[" in t or ">" in t for t in texts)
+    assert not any('"' in c["text"] for c in plan if c["kind"] == "verse")
 
 
 def test_only_plain_sentences_may_be_spoken_before_verification():

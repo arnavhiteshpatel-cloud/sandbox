@@ -253,8 +253,8 @@ def walk(pages: list[list[c.DPara]], body_pitch: float, body_h: float, stats: Co
                 after_book = True
                 yield ("book", mb.group(1))
                 continue
-            if after_book and len(p.lines) <= 2 and not re.search(r"[a-z]{3,}", p.text):
-                stats["book_titles_removed"] += 1      # 'AYODHYA.' / 'THE SEQUEL' under the book heading
+            if after_book and len(p.lines) <= 2 and len(p.text) <= 40 and not re.search(r"[a-z]{4,}", p.text):
+                stats["book_titles_removed"] += 1      # 'AYODHYA.' / 'THE SEQUEL' / 'lanKa.' under the book heading
                 continue
             after_book = False
             if not started:

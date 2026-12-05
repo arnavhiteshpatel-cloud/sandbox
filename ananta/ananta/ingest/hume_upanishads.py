@@ -68,12 +68,12 @@ ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "
 _DIGIT = str.maketrans({"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "5", "s": "5", "B": "8"})
 _NC = r"[0-9IlioOaSsB]"
 _NUM = re.compile(rf"^(?:[\^,.•*'’]\s)?(?:[0-9IlioOaSsB%]{{1,2}}(?:\s?\d)?\s?\((?P<k>{_NC}{{1,2}})\)[.,]?\s+"
-                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}\s*|['’\"^*]{{0,2}}\s+))"
+                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}(?:\s+|(?=[A-Z\[]))|['’\"^*]{{0,2}}\s+))"
                   rf"(?=\S)")
 # Kena numbers its verses "16 (3)." (running number, number within the khanda): the khanda number is used.
 # A number without its period ("10 He sought", "3^ If he") is accepted only when it is exactly the next number.
 _PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Za-z]\s?\d?)?$")
-_UPAN = re.compile(r"(?i)u\W?pan[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
+_UPAN = re.compile(r"(?i)u\W?[pf]an[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
 _REF_HEAD = re.compile(r"^\W{0,2}[\dIilo]{1,2}\W?\s?[.,]\s?[\dIilo«a;]{1,2}[^A-Za-z]{0,12}\]|\[\s?-\s?[\dIilo]")
 _ONE_MARK = re.compile(r"^(?:[\^>•»■«]|1(?=\s))")
 _ANY_MARK = re.compile(r"^(?:[\^*'’‘\"“>•»«■]|\d{1,2}(?=\s)|[lI](?=\s))")
@@ -302,7 +302,8 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
             printed = m.group(0).strip() if m else ""
             started = False
             if vals:
-                if cur is not None and 1 in vals and cur.n >= 1 and not cur.implicit and expected not in vals:
+                if cur is not None and 1 in vals and cur.n >= 1 and not cur.implicit and expected not in vals \
+                        and m.group("p") and re.match(r"[\W]{0,2}[A-Z]", block[0][1][m.end():]):
                     # restart without a recognised heading -> next section
                     if l2:
                         sec[1] += 1
@@ -397,17 +398,20 @@ def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = N
                 if hit:
                     break
             if not hit and min(later) == nxt_n + 1:
-                cands = [(pi, m) for pi, para in enumerate(last.paras) if pi > 0 and (m := _LOOSE_NUM.match(para[0]))
-                         and not _IE.match(para[0])]
+                cands = [(pi, li, m) for pi, para in enumerate(last.paras) for li, ln in enumerate(para)
+                         if (pi or li) and (m := _LOOSE_NUM.match(ln)) and not _IE.match(ln)
+                         and (li == 0 or _ends_sentence(para[li - 1]))]
                 if len(cands) == 1:
-                    pi, m = cands[0]
-                    hit = (pi, 0, m, "by sequence")
+                    pi, li, m = cands[0]
+                    hit = (pi, li, m, "by sequence")
             if not hit:
                 break
             pi, li, m, how = hit
             para = last.paras[pi]
             before = para[:li] + ([para[li][:m.start()].rstrip()] if para[li][:m.start()].strip() else [])
             after = [para[li][m.end():]] + para[li + 1:]
+            if before and re.fullmatch(r"\[[^\]]{1,60}\]", before[-1]):     # speaker cue belongs to the verse
+                after.insert(0, before.pop())
             new = Unit(u.sec, nxt_n, last.line, printed=m.group(0).strip() + ("" if how == "inline marker"
                                                                                else f" (read as {nxt_n} by sequence)"))
             new.paras = [after] + last.paras[pi + 1:]
@@ -417,8 +421,8 @@ def split_inline(units: list[Unit], stats: Counter, issues: list[str] | None = N
             have.add((u.sec, nxt_n))
             stats["inline_number_splits" if how == "inline marker" else "numbers_assigned_by_sequence"] += 1
             if issues is not None:
-                issues[:] = [x for x in issues if f": number {nxt_n} not found" not in x or
-                             not x.startswith(f"{u.sec}")]
+                tag = f" {'.'.join(str(x) for x in u.sec if x)}: number {nxt_n} not found"
+                issues[:] = [x for x in issues if tag not in x]
             nxt_n += 1
     return out
 
@@ -462,12 +466,17 @@ def sanskrit_counts(edition_id: str | None, directory: Path | None = None) -> di
     return dict(out)
 
 
-def ref_of(work_levels: tuple, u: Unit) -> str:
+# Aitareya: Hume numbers the khaṇḍas continuously (4 = Adhyāya 2, 5 = Adhyāya 3); the standard refs (and the
+# GRETIL Sanskrit edition) are adhyāya.mantra for Adhyāyas 2 and 3.
+FLAT_L1 = {"aitareya-upanishad": {2, 3}}
+
+
+def ref_of(work_levels: tuple, u: Unit, flat: set = frozenset()) -> str:
     l1, l2 = work_levels
     parts = []
     if l1:
         parts.append(u.sec[0])
-        if l2 and u.sec[1]:
+        if l2 and u.sec[1] and u.sec[0] not in flat:
             parts.append(u.sec[1])
     parts.append(u.n)
     return ".".join(str(x) for x in parts)
@@ -487,8 +496,8 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
             continue
         stats: Counter = Counter()
         P = parse(text, k, span, stats, L)
-        units = split_inline(P["units"], stats)
-        refs = [ref_of((l1, l2), u) for u in units]
+        units = split_inline(P["units"], stats, P["issues"])
+        refs = [ref_of((l1, l2), u, FLAT_L1.get(work, set())) for u in units]
         counts: Counter = Counter(r.rsplit(".", 1)[0] if "." in r else "" for r, u in zip(refs, units) if u.n)
         sk = sanskrit_counts(sa, sanskrit_dir)
         mism = []
