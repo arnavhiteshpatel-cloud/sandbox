@@ -1,107 +1,107 @@
 {
  "T23-001": {
-  "stage": "Stage 4 finalist F01",
-  "reason": "Blind combined #1; top-5 on both CAP and ENT; recurring; rolls up (accounting-practice M&A)."
+  "stage": "FINAL PICK 2 - capital-generation business (compounding; launch summer 2027) [F01]",
+  "reason": "Corrected y3 ~$35-40k, y10 ~$284k student / $458k full-time; low churn compounds; practices buyable at ~1x revenue; tax-season clash and 26 USC 7216 limits. See 01/11."
  },
  "T21-004": {
-  "stage": "Stage 4 finalist F02",
-  "reason": "Blind combined #2, ENT #2, rank range 1-4 under every ENT weighting; mandated recurring demand; route roll-up comps."
+  "stage": "Rejected after audit (fails as primary) [F02]",
+  "reason": "Corrected y3 about -$6k; micro-route acquisitions do not cover debt service; consolidators (Pye-Barker, apparent FESSI acquisition of local leader)."
  },
  "T22-003": {
-  "stage": "Stage 4 finalist F03",
-  "reason": "Blind combined #3 (T22-003) and ENT #1 (T04-012); five near-duplicates from two teams merged; licence available at 18."
+  "stage": "FINAL PICK 3/5 - employment/apprenticeship (P&C licence + producer job) and first leg of the long-term enterprise (books at <=1.75x commissions) [F03]",
+  "reason": "Organic SDE weak while premed (~$7-10k y3) but cheapest real option; RT3 deal table: books pencil at 1.5-1.75x (DSCR 1.55-1.93). See 01/13."
  },
  "T14-001": {
-  "stage": "Stage 4 finalist F04",
-  "reason": "Blind CAP #1 (rank 1-2 in every CAP weighting); three near-duplicates merged; fastest cash."
+  "stage": "FINAL PICK 1 - strongest immediate opportunity (primary business, start now) [F04]",
+  "reason": "Highest and most robust corrected y3 SDE for a premed (~$55-63k); science edge; no licence/capital; red team: fails as long-term primary (wage-like, ~$0 exit), so paired with F01. See 01/10."
  },
  "T13-001": {
-  "stage": "Stage 4 finalist F05",
-  "reason": "Blind CAP #2 (rank 1-4 in every CAP weighting); recurring retainers."
+  "stage": "Retained inside Pick 2 as door-opener (paid LSA setup); fails as standalone primary [F05]",
+  "reason": "Corrected ~$30-35k y3; ~6.5%/mo churn; Google dependence; hired sellers do not pay (RT1, accepted)."
  },
  "T21-002": {
-  "stage": "Stage 4 finalist F07",
-  "reason": "Blind combined #6 and #19; mandated recurring; founder-fit (lab science); ISO 17025 moat."
+  "stage": "Rejected after audit (fails as primary) [F07]",
+  "reason": "~57-63 accredited BSC certifiers serve Illinois; ~$10k y3; capital before proof."
  },
  "T05-001": {
-  "stage": "Stage 4 finalist F06",
-  "reason": "Three teams proposed it independently; blind combined #7-9; uses founder's chemistry/lab knowledge; the inventory model makes capital use predictable."
+  "stage": "Rejected after audit (fails as primary) [F06]",
+  "reason": "Supply-constrained; ~$10k y3; ~$0 exit."
  },
  "T11-001": {
-  "stage": "Stage 4 finalist F06",
-  "reason": "Three teams proposed it independently; blind combined #7-9; uses founder's chemistry/lab knowledge; the inventory model makes capital use predictable."
+  "stage": "Rejected after audit (fails as primary) [F06]",
+  "reason": "Supply-constrained; ~$10k y3; ~$0 exit."
  },
  "T27-003": {
-  "stage": "Stage 4 finalist F06",
-  "reason": "Three teams proposed it independently; blind combined #7-9; uses founder's chemistry/lab knowledge; the inventory model makes capital use predictable."
+  "stage": "Rejected after audit (fails as primary) [F06]",
+  "reason": "Supply-constrained; ~$10k y3; ~$0 exit."
  },
  "T06-001": {
-  "stage": "Stage 4 finalist F09",
-  "reason": "Blind combined #10 and #17; local, testable in weeks; the classic sales-led service aggregator."
+  "stage": "Secondary - self-funding cash/skills track; fails as primary [F09]",
+  "reason": "Corrected ~$31-33k y3 once restructured (W-2 staff, fractional supervision)."
  },
  "T22-006": {
-  "stage": "Stage 4 finalist F10",
-  "reason": "Blind combined #11 and ENT #4; the brief requires an employment/apprenticeship pathway and an acquisition path; SBA SOP 50 10 8.1 favours insider buyouts."
+  "stage": "Long-term enterprise component - post-graduation route-service buyout option (fails as near-term primary) [F10]",
+  "reason": "RT3: DSCR 1.37 at 3.0x SDE, <1.0 under stress; needs 24 months full-time employment; keep as Branch B/D option. See 13."
  },
  "T08-002": {
-  "stage": "Stage 4 finalist F08",
-  "reason": "Blind ENT #6 (T08-002) and CAP #7 (T08-001); credentialing is the entry offer, billing the recurring core; healthcare-adjacent founder."
+  "stage": "Parked - only if founder goes full-time within 12-18 months [F08]",
+  "reason": "Corrected y3 about -$5k as student, y10 $342k (fragile: close rate x0.5 -> $42k); HIPAA; analyst now recommends PARK."
  },
  "T13-004": {
-  "stage": "Stage 4 finalist F04",
-  "reason": "Blind CAP #1 (rank 1-2 in every CAP weighting); three near-duplicates merged; fastest cash."
+  "stage": "FINAL PICK 1 - strongest immediate opportunity (primary business, start now) [F04]",
+  "reason": "Highest and most robust corrected y3 SDE for a premed (~$55-63k); science edge; no licence/capital; red team: fails as long-term primary (wage-like, ~$0 exit), so paired with F01. See 01/10."
  },
  "T04-012": {
-  "stage": "Stage 4 finalist F03",
-  "reason": "Blind combined #3 (T22-003) and ENT #1 (T04-012); five near-duplicates from two teams merged; licence available at 18."
+  "stage": "FINAL PICK 3/5 - employment/apprenticeship (P&C licence + producer job) and first leg of the long-term enterprise (books at <=1.75x commissions) [F03]",
+  "reason": "Organic SDE weak while premed (~$7-10k y3) but cheapest real option; RT3 deal table: books pencil at 1.5-1.75x (DSCR 1.55-1.93). See 01/13."
  },
  "T08-001": {
-  "stage": "Stage 4 finalist F08",
-  "reason": "Blind ENT #6 (T08-002) and CAP #7 (T08-001); credentialing is the entry offer, billing the recurring core; healthcare-adjacent founder."
+  "stage": "Parked - only if founder goes full-time within 12-18 months [F08]",
+  "reason": "Corrected y3 about -$5k as student, y10 $342k (fragile: close rate x0.5 -> $42k); HIPAA; analyst now recommends PARK."
  },
  "T27-001": {
-  "stage": "Stage 3 (25)",
-  "reason": "Water treatment: strong ENT but needs chemical-programme expertise and a supplier relationship; Legionella liability; parked as Pathway-C extension of F07."
+  "stage": "Re-entry deep dive R01 - parked",
+  "reason": "Weakened: ~$12k y3; CMS requires a plan to exist, not its quality; chains buy centrally; treaters bundle."
  },
  "T06-003": {
-  "stage": "Stage 4 finalist F09",
-  "reason": "Blind combined #10 and #17; local, testable in weeks; the classic sales-led service aggregator."
+  "stage": "Secondary - self-funding cash/skills track; fails as primary [F09]",
+  "reason": "Corrected ~$31-33k y3 once restructured (W-2 staff, fractional supervision)."
  },
  "T14-002": {
-  "stage": "Stage 4 finalist F04",
-  "reason": "Blind CAP #1 (rank 1-2 in every CAP weighting); three near-duplicates merged; fastest cash."
+  "stage": "FINAL PICK 1 - strongest immediate opportunity (primary business, start now) [F04]",
+  "reason": "Highest and most robust corrected y3 SDE for a premed (~$55-63k); science edge; no licence/capital; red team: fails as long-term primary (wage-like, ~$0 exit), so paired with F01. See 01/10."
  },
  "T21-001": {
-  "stage": "Stage 4 finalist F07",
-  "reason": "Blind combined #6 and #19; mandated recurring; founder-fit (lab science); ISO 17025 moat."
+  "stage": "Rejected after audit (fails as primary) [F07]",
+  "reason": "~57-63 accredited BSC certifiers serve Illinois; ~$10k y3; capital before proof."
  },
  "T07-001": {
-  "stage": "Stage 3 (25)",
-  "reason": "Lab/QC recruiting: placement fees good but blind ENT rank 36-41; kept as an alternative inside F06/F07's lab network."
+  "stage": "Re-entry deep dive R02 (merged with T07-003) - weakened; cheap selling test only",
+  "reason": "~$33k y3, first fee ~month 7; DTLSA registration likely for contract lab techs."
  },
  "T23-002": {
   "stage": "Stage 3 (25)",
   "reason": "R&D tax-credit studies: needs CPA/EA sign-off and technical writing credibility; overlaps F01."
  },
  "T17-001": {
-  "stage": "Stage 3 (25)",
-  "reason": "Insurance back-office desk: subsumed by F03 (same buyer) and F04 (appointment-setting variant)."
+  "stage": "Re-entry deep dive R03 (merged with T04-018) - optional apprenticeship/servicing engine for F03",
+  "reason": "~$28k y3, ~$146k y10; price ~$1,000/mo vs offshore VAs; deal flow to F03 mostly illusory; P&C licence useful (215 ILCS 5/500-15(b))."
  },
  "T04-001": {
-  "stage": "Stage 4 finalist F03",
-  "reason": "Blind combined #3 (T22-003) and ENT #1 (T04-012); five near-duplicates from two teams merged; licence available at 18."
+  "stage": "FINAL PICK 3/5 - employment/apprenticeship (P&C licence + producer job) and first leg of the long-term enterprise (books at <=1.75x commissions) [F03]",
+  "reason": "Organic SDE weak while premed (~$7-10k y3) but cheapest real option; RT3 deal table: books pencil at 1.5-1.75x (DSCR 1.55-1.93). See 01/13."
  },
  "T18-001": {
   "stage": "Stage 3 (25)",
   "reason": "Student-rental make-ready crews: seasonal (August) concentration; overlaps F09."
  },
  "T04-003": {
-  "stage": "Stage 4 finalist F03",
-  "reason": "Blind combined #3 (T22-003) and ENT #1 (T04-012); five near-duplicates from two teams merged; licence available at 18."
+  "stage": "FINAL PICK 3/5 - employment/apprenticeship (P&C licence + producer job) and first leg of the long-term enterprise (books at <=1.75x commissions) [F03]",
+  "reason": "Organic SDE weak while premed (~$7-10k y3) but cheapest real option; RT3 deal table: books pencil at 1.5-1.75x (DSCR 1.55-1.93). See 01/13."
  },
  "T04-002": {
-  "stage": "Stage 4 finalist F03",
-  "reason": "Blind combined #3 (T22-003) and ENT #1 (T04-012); five near-duplicates from two teams merged; licence available at 18."
+  "stage": "FINAL PICK 3/5 - employment/apprenticeship (P&C licence + producer job) and first leg of the long-term enterprise (books at <=1.75x commissions) [F03]",
+  "reason": "Organic SDE weak while premed (~$7-10k y3) but cheapest real option; RT3 deal table: books pencil at 1.5-1.75x (DSCR 1.55-1.93). See 01/13."
  },
  "T17-019": {
   "stage": "Stage 2 (75) - cut at Stage 3",
@@ -112,8 +112,8 @@
   "reason": "blind combined rank 28 (CAP 6.0, ENT 4.325); blind y3 owner income A $25000 / B $20000"
  },
  "T22-001": {
-  "stage": "Stage 4 finalist F10",
-  "reason": "Blind combined #11 and ENT #4; the brief requires an employment/apprenticeship pathway and an acquisition path; SBA SOP 50 10 8.1 favours insider buyouts."
+  "stage": "Long-term enterprise component - post-graduation route-service buyout option (fails as near-term primary) [F10]",
+  "reason": "RT3: DSCR 1.37 at 3.0x SDE, <1.0 under stress; needs 24 months full-time employment; keep as Branch B/D option. See 13."
  },
  "T20-001": {
   "stage": "Stage 2 (75) - cut at Stage 3",
@@ -124,28 +124,28 @@
   "reason": "Transaction coordination: cash-flow only, ceiling ~$35k/yr per blind scorers."
  },
  "T11-003": {
-  "stage": "Stage 4 benchmark C03",
-  "reason": "Brief asks directly about e-commerce. Blind rank 34, 60, 32."
+  "stage": "Benchmark rejected (e-commerce) [C03]",
+  "reason": "Corrected ~$15k y3; fees+ads consume margin; no inventory financing for new sellers."
  },
  "T07-002": {
   "stage": "Stage 2 (75) - cut at Stage 3",
   "reason": "blind combined rank 33 (CAP 4.65, ENT 5.45); blind y3 owner income A $40000 / B $50000"
  },
  "T12-001": {
-  "stage": "Stage 4 benchmark C03",
-  "reason": "Brief asks directly about e-commerce. Blind rank 34, 60, 32."
+  "stage": "Benchmark rejected (e-commerce) [C03]",
+  "reason": "Corrected ~$15k y3; fees+ads consume margin; no inventory financing for new sellers."
  },
  "T22-005": {
   "stage": "Stage 2 (75) - cut at Stage 3",
   "reason": "blind combined rank 35 (CAP 6.05, ENT 3.95); blind y3 owner income A $25000 / B $30000"
  },
  "T01-005": {
-  "stage": "Stage 4 benchmark C01",
-  "reason": "Brief asks directly whether equipment finance beats other middleman models. Blind rank 41 (T02-001), 61, 36."
+  "stage": "Benchmark rejected (equipment/loan/factoring brokerage) [C01]",
+  "reason": "Corrected ~$11k y3 student / ~$40k full-time; non-recurring; broker channel cut 26%->2% in 2009 (Marlin)."
  },
  "T09-003": {
-  "stage": "Stage 4 benchmark C02",
-  "reason": "Brief asks directly whether UGC/AI advertising is attractive. Blind rank 40, 37, 42."
+  "stage": "FINAL PICK 4 - alternative (fallback cash engine) [C02]",
+  "reason": "Corrected y3 ~$59-60k after RT4 fixed the whole-FTE artefact; churn-sensitive; ~$0 exit; Higgsfield adds no moat. See 05."
  },
  "T18-002": {
   "stage": "Stage 2 (75) - cut at Stage 3",
@@ -156,16 +156,16 @@
   "reason": "blind combined rank 39 (CAP 5.675, ENT 4.225); blind y3 owner income A $25000 / B $30000"
  },
  "T10-001": {
-  "stage": "Stage 4 benchmark C02",
-  "reason": "Brief asks directly whether UGC/AI advertising is attractive. Blind rank 40, 37, 42."
+  "stage": "FINAL PICK 4 - alternative (fallback cash engine) [C02]",
+  "reason": "Corrected y3 ~$59-60k after RT4 fixed the whole-FTE artefact; churn-sensitive; ~$0 exit; Higgsfield adds no moat. See 05."
  },
  "T02-001": {
-  "stage": "Stage 4 benchmark C01",
-  "reason": "Brief asks directly whether equipment finance beats other middleman models. Blind rank 41 (T02-001), 61, 36."
+  "stage": "Benchmark rejected (equipment/loan/factoring brokerage) [C01]",
+  "reason": "Corrected ~$11k y3 student / ~$40k full-time; non-recurring; broker channel cut 26%->2% in 2009 (Marlin)."
  },
  "T09-006": {
-  "stage": "Stage 4 benchmark C02",
-  "reason": "Brief asks directly whether UGC/AI advertising is attractive. Blind rank 40, 37, 42."
+  "stage": "FINAL PICK 4 - alternative (fallback cash engine) [C02]",
+  "reason": "Corrected y3 ~$59-60k after RT4 fixed the whole-FTE artefact; churn-sensitive; ~$0 exit; Higgsfield adds no moat. See 05."
  },
  "T09-014": {
   "stage": "Stage 2 (75) - cut at Stage 3",
@@ -236,12 +236,12 @@
   "reason": "blind combined rank 59 (CAP 5.175, ENT 3.8); blind y3 owner income A $35000 / B $45000"
  },
  "T11-002": {
-  "stage": "Stage 4 benchmark C03",
-  "reason": "Brief asks directly about e-commerce. Blind rank 34, 60, 32."
+  "stage": "Benchmark rejected (e-commerce) [C03]",
+  "reason": "Corrected ~$15k y3; fees+ads consume margin; no inventory financing for new sellers."
  },
  "T01-001": {
-  "stage": "Stage 4 benchmark C01",
-  "reason": "Brief asks directly whether equipment finance beats other middleman models. Blind rank 41 (T02-001), 61, 36."
+  "stage": "Benchmark rejected (equipment/loan/factoring brokerage) [C01]",
+  "reason": "Corrected ~$11k y3 student / ~$40k full-time; non-recurring; broker channel cut 26%->2% in 2009 (Marlin)."
  },
  "T14-003": {
   "stage": "Stage 2 (75) - cut at Stage 3",
@@ -302,5 +302,49 @@
  "T22-017": {
   "stage": "Stage 2 (75) - cut at Stage 3",
   "reason": "blind combined rank 76 (CAP 2.55, ENT 5.25); blind y3 owner income A $0 / B $0; fatal flaw: Not executable or testable at 19: requires an existing cash-generating platform and $150k+ equity."
+ },
+ "T07-003": {
+  "stage": "Re-entry deep dive R02 (merged into T07-001)",
+  "reason": "See R02."
+ },
+ "T04-018": {
+  "stage": "Re-entry deep dive R03 (merged into T17-001)",
+  "reason": "See R03."
+ },
+ "T27-009": {
+  "stage": "Re-entry deep dive R04 (from PARK blind re-score) - parked",
+  "reason": "~$32k y3; free Kaplan + CARE substitutes; competes with GPA; needs A in orgo."
+ },
+ "T05-004": {
+  "stage": "Re-entry deep dive R05 (from PARK blind re-score) - rejected",
+  "reason": "~$10k y3; ~18% realised margin; worse than equipment-finance brokerage for this founder."
+ },
+ "T14-004": {
+  "stage": "PARK blind re-score: would rank #5 of 76; same model as F05",
+  "reason": "Covered by F05 deep dive."
+ },
+ "T23-004": {
+  "stage": "PARK blind re-score: would rank #26; practice acquisition = F01 long-term path",
+  "reason": "Covered in 13 roadmap (Branch B)."
+ },
+ "T22-008": {
+  "stage": "PARK blind re-score: would rank #34; practice acquisition = F01 long-term path",
+  "reason": "Covered in 13 roadmap (Branch B)."
+ },
+ "T21-018": {
+  "stage": "PARK blind re-score: would rank #38; fire/calibration acquisition",
+  "reason": "Covered by RT3 deal table (F02 acquisition leg)."
+ },
+ "T22-002": {
+  "stage": "PARK blind re-score: would rank #40; fire/life-safety acquisition",
+  "reason": "Covered by RT3 deal table (F02 acquisition leg)."
+ },
+ "T14-010": {
+  "stage": "PARK blind re-score: would rank #43",
+  "reason": "Commodity outbound-infrastructure service; not deep-dived."
+ },
+ "T13-014": {
+  "stage": "PARK blind re-score: would rank #46",
+  "reason": "Upwork PPC freelancing = a wage; not deep-dived."
  }
 }

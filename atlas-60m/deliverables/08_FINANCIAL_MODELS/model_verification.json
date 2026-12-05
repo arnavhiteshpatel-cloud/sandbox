@@ -347,5 +347,86 @@
    "fractional_staffing",
    "founder_delivery_fte_at_capacity"
   ]
+ },
+ "R01_corrections_applied": [],
+ "R01_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R01_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R02_corrections_applied": [
+  "fixed_opex_growth_per_year(cap)"
+ ],
+ "R02_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R02_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R03_corrections_applied": [
+  "fixed_opex_growth_per_year(cap)"
+ ],
+ "R03_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R03_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R04_corrections_applied": [],
+ "R04_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R04_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R05_corrections_applied": [
+  "fixed_opex_growth_per_year(cap)"
+ ],
+ "R05_analyst": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
+ },
+ "R05_corrected": {
+  "checked": 96,
+  "mismatches": 0,
+  "formula_errors": [],
+  "n_errors": 0,
+  "missing_params_defaulted": []
  }
 }
