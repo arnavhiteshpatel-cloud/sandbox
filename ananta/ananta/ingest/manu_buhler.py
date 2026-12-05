@@ -63,7 +63,7 @@ _OCR_DIGIT = {"I": "1", "l": "1", "i": "1", "|": "1", "!": "1", "T": "1", "t": "
               "y": "7", "?": "7", "&": "8", "$": "8", "e": "6"}
 
 _NUM_HEAD = re.compile(r"^((?:'?[0-9IlLiTtJjSsOoQDBgqZzGbAnHy|!?&$\[\]e]'?){1,4}(?:\s[0-9IlTtio]{1,2}){0,2})"
-                       r"\s?[.,·:]\s*")
+                       r"(?:\s?[-–]\s?[0-9IlTtSsOoyj]{1,4})?\s?[.,·:]\s*")
 _JUNK_PREFIX = re.compile(r"^[^\w\s]{1,3}\s+|^[a-z]{1,2}[^\w\s]{0,2}\s+(?=\d)")
 
 
@@ -114,7 +114,8 @@ _CHAPTER = re.compile(r"^\W{0,2}C\s?h?\s?[a-z]{2,4}t?\s?[ec]r\s+([IVXLl1T]{1,5})
 _PRINTED_PAGE = re.compile(r"^\s*(\d{1,3})\s|\s(\d{1,3})\s*$")
 
 
-_HEAD_LOOSE = re.compile(r"^\W{0,3}(?:\d{1,3}\s+.*)?[IVXLTl1in]{1,5}\s*[,.]\s*[\dIlTSsOoZz]{1,4}\s*[.,-]?(?:\s+[A-Za-z].*)?$")
+_HEAD_LOOSE = re.compile(r"^\W{0,3}(?:\d{1,3}\s+.*)?[IVXLTl1inH]{1,5}\s*[,.]\s*[\dIlTSsOoZzi]{1,4}\s*[.,-]?"
+                         r"(?:\s+[A-Za-z].*)?$|^\W{0,2}\d{1,3}\s+.*[A-Z]{3,}\s+[A-Z]{2,}|[A-Z]{3,}\.?\s+[A-Z]{3,}.*\s\d{1,3}\W{0,2}$")
 
 
 def is_running_head(ln: str) -> bool:
@@ -208,17 +209,22 @@ def parse(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> ManuP
             if mch and mch.group(1) in ROMAN and ROMAN.index(mch.group(1)) + 1 in (note_ch + 1, ch):
                 note_ch, last_note_v = ROMAN.index(mch.group(1)) + 1, 0
                 text = text[mch.end():]
-            if note_ch < ch and not out.verses.get((note_ch, last_note_v + 1)) and not mch:
-                # first note of a chapter printed without the chapter prefix
-                note_ch, last_note_v = ch, 0
             lead = leading_number(text)
             target = None
             if lead:
-                cands, rest, _clean = lead
-                hi = expect - 1 if note_ch == ch else CANON[note_ch - 1]
-                ok = sorted(n for n in cands if last_note_v <= n <= hi and (note_ch, n) in out.verses)
-                if ok:
-                    target = ok[0]
+                cands = lead[0]
+                for cch in [note_ch] + ([ch] if ch != note_ch else []):
+                    if cch < 1:
+                        continue
+                    lo = last_note_v if cch == note_ch else 0
+                    hi = expect - 1 if cch == ch else CANON[cch - 1]
+                    ok = sorted(n for n in cands if lo <= n <= hi and (cch, n) in out.verses)
+                    if ok:
+                        target = ok[0]
+                        if cch != note_ch:
+                            note_ch = cch
+                        rest = lead[1]
+                        break
             if target is not None:
                 cur_note = [rest] + p.lines[1:]
                 out.verses[(note_ch, target)]["notes"].append(cur_note)

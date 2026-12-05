@@ -29,7 +29,7 @@ from ..textutil import detect_script
 from . import memory as M
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
-from .safety import resources_for, screen, unsafe_for_person_at_risk
+from .safety import resource_kind, resources_for, safety_addenda, screen, screen_turns, unsafe_for_person_at_risk
 from .verify import _SCRIPTURE_VOICE, _qtext, iter_quotes, phonetic_in, quote_in, source_cue, verify
 
 CONCEPT_VERSE_FLOOR = 0.81     # chosen on the scenario set: eval/results/retrieval_pipeline.json
@@ -175,9 +175,10 @@ class Guide:
                 pass
 
     # ------------------------------------------------------------------ safety
-    def safety_screen(self, text: str) -> dict:
-        """Pattern screen, raised (never lowered) by the semantic screen when the embedding model is available."""
-        scr = screen(text)
+    def safety_screen(self, text) -> dict:
+        """Screen the person's recent messages (a list, oldest first, or one text): each message separately, newest
+        first and in full (safety.screen_turns, audit D3), by the pattern screen and, when the embedding model is
+        available, the semantic screen, which can only raise the level."""
         if not self._semantic_tried:
             self._semantic_tried = True
             emb = getattr(self.retriever, "embedder", None)
@@ -187,16 +188,7 @@ class Guide:
                     self._semantic = SemanticScreen(emb)
                 except Exception:
                     self._semantic = None
-        if self._semantic is not None:
-            try:
-                sem = self._semantic.screen(text)
-            except Exception:
-                sem = {"level": "none", "signals": [], "evidence": []}
-            rank = {"none": 0, "elevated": 1, "crisis": 2}
-            if rank[sem["level"]] > rank[scr["level"]]:
-                scr = dict(scr, level=sem["level"])
-            scr = dict(scr, signals=sorted(set(scr["signals"]) | set(sem["signals"])), evidence=sem["evidence"])
-        return scr
+        return screen_turns([text] if isinstance(text, str) else list(text), semantic=self._semantic)
 
     # ------------------------------------------------------------------ conversation memory (memory.py)
     def _budgets(self, opts: GuideOptions) -> dict:
@@ -665,6 +657,39 @@ class Guide:
                     used.add(pid)
                     added += 1
 
+    def _reading_block(self, cards: list[dict], opts: GuideOptions) -> str:
+        """Ananta's reading notes on the source cards, plus the practical wisdom and pitfalls of the situation the case
+        was matched to, within opts.notes_budget_chars. Notes help read the sources; they are never quoted or cited
+        as scripture (and carry no marker the reply could cite)."""
+        budget = max(0, int(opts.notes_budget_chars))
+        lines: list[str] = []
+        used = 0
+        for c in cards:
+            rn = c.get("reading_note")
+            if not rn:
+                continue
+            line = f"On [{c['n']}]: {rn}"
+            if used + len(line) > budget:
+                break
+            lines.append(line)
+            used += len(line)
+        sits = (getattr(self, "_retrieval_info", None) or {}).get("situation_entries") or []
+        if sits and used < budget:
+            s = sits[0]
+            wis = [w for w in (s.get("practical_wisdom") or [])[:3] if w]
+            pit = [p for p in (s.get("pitfalls") or [])[:2] if p]
+            if wis or pit:
+                line = (f"Situations like this ({s.get('title', '')}): " + " ".join(wis) +
+                        (" Pitfalls to avoid: " + " ".join(pit) if pit else ""))
+                room = budget - used
+                if room > 200:
+                    lines.append(line if len(line) <= room else line[:room].rsplit(" ", 1)[0] + " …")
+        if not lines:
+            return ""
+        return ("ANANTA READING NOTES (Ananta's own notes to help you read the sources and the situation; use them to "
+                "understand, never quote them, never cite them as scripture or give them a source number):\n- " +
+                "\n- ".join(lines))
+
     def retrieve(self, analysis: dict, history: list[dict], opts: GuideOptions) -> tuple[list[dict], dict, list[str]]:
         user_text = history[-1]["content"]
         pinned, user_notes = self.pinned_from_user(user_text)
@@ -793,31 +818,8 @@ class Guide:
         if script in ("Deva", "Gujr"):
             lang_hint = "The person is writing in an Indian script; reply in the same language."
         parts.append(lang_hint)
-        signals = analysis.get("_safety_signals", [])
-        kind = analysis.get("risk_kind")
-        if kind == "others" and not signals:
-            # harm to other people (a product, a decision, revenge): prevention first, not a crisis-line script
-            parts.append(P.OTHERS_ADDENDUM + "." + (P.OTHERS_URGENT if crisis else ""))
-        elif crisis:
-            parts.append(P.CRISIS_ADDENDUM)
-        elif analysis.get("risk") == "concern":
-            parts.append(P.DISTRESS_ADDENDUM)
-        elif analysis.get("risk") == "elevated" and kind == "self" and not signals:
-            parts.append(P.POSSIBLE_RISK_ADDENDUM + ".")
-        elif analysis.get("risk") == "elevated":
-            if kind != "abuse" and any(x in analysis.get("_safety_signals", []) for x in
-                                       ("semantic:crisis", "suicide_topic")) and not any(
-                    x in analysis.get("_safety_signals", []) for x in ("abuse", "violence", "child_risk")):
-                ev = analysis.get("_safety_evidence") or []
-                example = f' (for example: "{ev[0][:200]}")' if ev else ""
-                if kind == "self" or analysis.get("_model_risk") in ("elevated", "crisis"):
-                    parts.append(P.POSSIBLE_RISK_ADDENDUM + example + ".")
-                else:
-                    # only the meaning-based screen saw a risk, and the model did not: it is often wrong (an
-                    # anxious father, in the benchmark), so the model reads the words itself before raising suicide
-                    parts.append(P.SCREEN_RISK_ADDENDUM.format(example=example))
-            else:
-                parts.append(P.ELEVATED_ADDENDUM)
+        # safety guidance: risk level, the model's risk_kind and risk_signs, and the screens' signals (safety.py)
+        parts += safety_addenda(analysis, crisis)
         return "\n\n".join(parts)
 
     def _compose_messages(self, history, context: str) -> list[dict]:
@@ -867,12 +869,13 @@ class Guide:
         t0 = time.time()
         timing = {}
         last_user = history[-1]["content"]
-        # the same window as the server's screen: the person's last four messages
-        scr = self.safety_screen(" \n".join([m["content"] for m in history if m["role"] == "user"][-4:]))
-        if scr["level"] != "none":
-            # crisis and elevated (abuse, violence) both get helplines: a disclosure of abuse needs them as much
+        # the person's last four messages, each screened separately, newest first and in full (audit D3)
+        scr = self.safety_screen([m["content"] for m in history if m["role"] == "user"][-4:])
+        if scr["level"] in ("crisis", "elevated"):
+            # crisis and elevated (abuse, violence) both get helplines: a disclosure of abuse needs them as much.
+            # A "concern" (scrupulosity, a risky fast, distress) gets the quiet link via the final risk instead.
             yield {"type": "safety", "level": scr["level"], "signals": scr["signals"],
-                   "resources": resources_for(opts.region)}
+                   "resources": resources_for(opts.region, resource_kind(scr["signals"]))}
 
         yield {"type": "stage", "stage": "listening"}
         # the conversation state (facts ledger, summaries, citations, disclosures): brought up to date, read by
