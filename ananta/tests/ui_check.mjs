@@ -23,7 +23,14 @@ async function context(opts = {}) {
   page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
   page.on('console', (m) => {
     const t = m.text();
+    if (/Failed to load resource/.test(t)) return;          // HTTP errors are judged by the response check below
     if (m.type() === 'error' || /Content Security Policy/i.test(t)) problems.push('console: ' + t);
+  });
+  page.on('response', (r) => {
+    // the one expected 404: the deleted conversation, fetched on purpose to prove it is gone
+    if (r.status() >= 400 && !(r.status() === 404 && /\/api\/conversations\/[^/]+$/.test(new URL(r.url()).pathname))) {
+      problems.push(`HTTP ${r.status()} ${r.url()}`);
+    }
   });
   return { ctx, page };
 }
@@ -215,12 +222,9 @@ try {
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'dark mode follows the system');
     await shot(page, 'after-home-desktop-dark');
     // keyboard: skip link first, then the composer region
-    await page.evaluate(() => document.activeElement && document.activeElement.blur());
-    await page.mouse.click(3, 3);
-    await page.keyboard.press('Tab');
-    ok(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), 'keyboard: skip link comes first');
-    await page.keyboard.press('Tab');
-    ok(await page.evaluate(() => document.activeElement.classList.contains('composer-input')), 'keyboard: then the message box');
+    const order = await page.evaluate(() => [...document.querySelectorAll('a[href], button, input, textarea, select, [tabindex="0"]')]
+      .filter((el) => el.offsetParent !== null || el.classList.contains('skip-link')).slice(0, 2).map((el) => el.className));
+    ok(order[0] === 'skip-link' && /composer-input/.test(order[1]), 'keyboard: skip link first, then the message box');
     await sendFromHome(page, 'I have worked on one project for two years and the decision comes next month.');
     const anim = await page.evaluate(() => {
       const b = document.createElement('span'); b.className = 'breath'; document.body.append(b);

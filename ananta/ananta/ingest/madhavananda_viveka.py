@@ -282,11 +282,17 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
     sa_p = sa / f"{SA_ED}.jsonl.gz"
     sa_n = sum(1 for r in iter_passages(sa_p) if re.fullmatch(r"\d+", r["ref"])) if sa_p.exists() else None
     n_notes = 0
-    vnotes = (f"verses found {len(verses)} (numbers 1–{max(verses) if verses else 0}); missing numbers "
-              f"{P['missing'] or 'none'}; Sanskrit edition {SA_ED}: {sa_n if sa_n is not None else 'not in library'} "
-              f"numbered verses — Madhavananda's recension numbers {max(verses) if verses else 0} (the GRETIL text "
-              f"has {sa_n}); verse numbers are Madhavananda's and are not re-aligned; numbering issues "
-              f"{len(P['issues'])}: {'; '.join(P['issues'][:10])}")
+    top = max((r["end"] for r in verses.values()), default=0)
+    sa_refs = sorted(int(r["ref"]) for r in iter_passages(sa_p) if re.fullmatch(r"\d+", r["ref"])) if sa_p.exists() else []
+    sa_gap = sorted(set(range(1, max(sa_refs) + 1)) - set(sa_refs)) if sa_refs else []
+    combined = [f"{v}–{r['end']}" for v, r in sorted(verses.items()) if r["end"] > v]
+    vnotes = (f"verse passages {len(verses)} covering numbers 1–{top} (printed as combined passages: "
+              f"{', '.join(combined) or 'none'}; extra.covers lists them); missing numbers {P['missing'] or 'none'}. "
+              f"Sanskrit edition {SA_ED}: {sa_n if sa_n is not None else 'not in library'} numbered verses"
+              + (f" (1–{max(sa_refs)}, without {sa_gap})" if sa_refs else "")
+              + f"; Madhavananda numbers 1–{top}. Verse numbers are Madhavananda's and are not re-aligned to GRETIL "
+              f"(the two recensions differ by {abs(top - (sa_n or 0))} in count). Numbering issues "
+              f"{len(P['issues'])}: {'; '.join(P['issues'])}")
     ed = Edition(edition_id=EID, work_id="vivekachudamani", title="Vivekacūḍāmaṇi — tr. Swami Madhavananda (1921)",
                  lang="en", kind="translation", source_id="internet-archive", source_url=url, license=LICENSE,
                  rights_class="redistributable", attribution=ATTRIBUTION,
@@ -339,7 +345,8 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
                 f"({st['devanagari_debris_lines_dropped']} lines; the Sanskrit is vivekachudamani.sa.gretil); "
                 f"hyphenation joined {st['hyphen_joined']}, compound hyphens kept {st['hyphen_kept']}; verses re-joined "
                 f"across page breaks {st['paragraph_rejoins']}; translator's bracketed notes ({n_notes}) are passages "
-                f"'<verse>.n<k>'. OCR errors are left as printed by the OCR. " + SPOT_CHECK)
+                f"'<verse>.n<k>'. All cleanup counts: {dict(sorted(st.items()))}. OCR errors are left as printed by the "
+                f"OCR. " + SPOT_CHECK)
     with EditionWriter(ed, out_dir) as w:
         for p in passages:
             w.add(p)

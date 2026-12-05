@@ -25,3 +25,9 @@ situations part 2: 28/35 corrected (51 loci; weak cautions on suicide-method and
 situations part 1: 29/30 corrected (Pūjanī story inverted; suicide-planning episodes used as primary loci);
 concept graph: 23/423 corrected (#258 misstated Rāmānuja on śūdras). Conclusion: unchecked drafts are not fit to ship;
 only `status: checked` entries are used at runtime, and the draft→checked step is mandatory for every new file.
+- 01:30 the restarted run was OOM-killed again after 27 min (llama-server anon-rss ~8 GB from weight repacking, while
+  other teams' test runs and vector builds used ~6 GB). With repacking disabled (`LLAMA_ARG_REPACK=false`) anon memory
+  fell to ~2.1 GB, but the weights then compete for page cache (RssFile stayed ~6 GB of 11 GB) and a 3.6k-token prompt
+  did not finish within 25 min (with repacking: 182 s). Conclusion: this 15 GB, 4-core container cannot benchmark a
+  12 GB model while the implementation teams are active. Decision: model benchmarks run in a quiet window after the
+  implementation wave, with repacking on (default) and no other heavy jobs. None of this predicts Mac performance.
