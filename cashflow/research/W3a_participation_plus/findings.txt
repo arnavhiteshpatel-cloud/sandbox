@@ -1,0 +1,409 @@
+COORDINATOR CORRECTION (2026-12-05): nothing establishes the owner's sex or gender. An earlier red-team report
+used "he" without basis. Sex-specific options are therefore CONDITIONAL on eligibility in both directions:
+- Sperm donation (W3a-01) applies only to eligible male donors.
+- Egg donation (W3a-10) stays REJECTED, but on hours, timing and medical burden, not on sex.
+
+W3a: PAID PARTICIPATION BEYOND PLASMA AND ONLINE USER-RESEARCH PANELS
+Operation Cashflow, discovery team W3a. Retrieved 2026-12-05. Read-only: no sign-ups, applications, messages or accounts.
+
+Scope: personal paid participation other than plasma (N-01) and online user-research panels (N-02),
+both already verified by RT3. The bar to beat is plasma at about $22-32/h before tax including travel
+(RT3), with evidence that money is paid to ordinary people now. All income here is taxable.
+Location, sex and age of the owner are unknown. The RT3 report refers to the owner as "he", so
+male-only options are assessed as applicable and female-only ones as conditional. If that is wrong,
+egg donation and GTA roles (below) change status.
+
+Labels: VERIFIED / OBSERVED / THIRD-PARTY / ESTIMATED / UNKNOWN (EVIDENCE_STANDARD.md).
+"Search excerpt" means we read a search-engine summary of the page, not the page itself. Those are
+labelled THIRD-PARTY.
+
+=====================================================================================
+0. BOTTOM LINE
+=====================================================================================
+- Only one candidate clearly beats plasma on $/h AND can reach $250+/month alone:
+  SPERM DONATION (W3a-01). It pays about $100-300 per accepted donation, at 1-3 visits a week. That works
+  out to about $65-160/h including travel (ESTIMATED), or about $430-1,700/month gross at 1-2 visits a week.
+  It stacks with plasma: we found no regulatory conflict.
+  It is heavily gated:
+  - male, about 19-38 years old, some college;
+  - lives or works near a bank location;
+  - passes a screen that fewer than 4% of applicants pass (VERIFIED).
+  - Verdict: VALIDATE WITH A LOW-COST EXPERIMENT, conditional on the owner meeting the prescreen.
+- Second tier, supplements of roughly $50-200/month each:
+  - stool donation (W3a-09), only near a programme (e.g. Roseville MN);
+  - university behavioural/MRI healthy-volunteer studies (W3a-03), only in academic-medical metros;
+  - sensitive-exam teaching associate roles (W3a-08);
+  - Red Cross / blood-centre research-cell collections (W3a-02).
+  W3a-02 is NOT complementary to plasma: a research whole-blood or buffy-coat collection triggers an
+  8-week plasma deferral by federal rule (VERIFIED).
+- Rejected:
+  - mystery shopping and merchandising apps: about $7-20/shop, about $10-12/h;
+  - standardized patients: $13-25/h;
+  - mock juries and in-person focus groups: frequency-capped at about 1-2 a year by "no participation in
+    past 6 months" screens;
+  - taste panels;
+  - bone-marrow donation: unpaid;
+  - outpatient investigational-drug trials: they exclude recent plasma donors, so they substitute for
+    plasma rather than add to it;
+  - egg donation for this owner.
+
+=====================================================================================
+1. SPERM DONATION (W3a-01)  - VALIDATE WITH A LOW-COST EXPERIMENT (conditional)
+=====================================================================================
+Who pays: commercial sperm banks, e.g. California Cryobank and Sperm Bank California.
+Published pay:
+- California Cryobank: "Compensation ranges from $100-$300 for a donation that yields vials".
+  The donor average is stated as $200 per donation.
+  Donors are "expected to donate at least once per week", and 2-3 visits a week are encouraged.
+  Pay is by check every other week. (OBSERVED, https://spermbank.com/about/faqs, operated by
+  California Cryobank.)
+- Sperm Bank California: "around $100 per donation", plus milestone bonuses during screening of
+  "up to $625". Part of the pay is withheld "until program completion". "Many donors earn over $500
+  monthly". (OBSERVED, https://www.spermbankcalifornia.com/become-sperm-donor/sperm-donor-compensation)
+- Aggregators give $100-150/donation and "up to $1,200-1,500/month" for Seattle Sperm Bank and Fairfax
+  (THIRD-PARTY, low quality, not used for the economics).
+Frequency limits: at least 1 and up to about 3 donations a week (OBSERVED, CCB).
+  Banks usually require some days of abstinence, which limits the useful frequency. The CCB-specific
+  rule is UNKNOWN.
+  Commitment is "9-12 months" (OBSERVED, CCB). This is a roughly 1-year stream, not permanent.
+Eligibility screens:
+  - CCB: age 19-38, "some college experience" with proof (OBSERVED).
+  - Must "live, work, or attend school near one of our many locations" (OBSERVED).
+  - Height minimums of about 5'7"-5'9" are cited by aggregators (THIRD-PARTY).
+  - Semen analysis, genetic carrier and infectious-disease testing, plus a lifestyle questionnaire.
+  - Acceptance: "Less than four in 100 men accepted to be sperm donors".
+    Basis: 11,700+ applicants at Cryos International, Human Reproduction, 2023.
+    VERIFIED: University of Sheffield and HFEA press releases agree.
+    https://sheffield.ac.uk/news/less-four-100-men-accepted-be-sperm-donors
+    - 54.9% withdrew;
+    - 17.4% were rejected on health or genetic grounds;
+    - 11.7% failed the lifestyle questionnaire;
+    - 11.2% were rejected on sperm quality.
+    News summaries say the US arm accepted only about 1.03% (THIRD-PARTY, UPI/WebMD search excerpts).
+    Many losses are self-withdrawal, so a committed applicant who meets the prescreen does better than
+    4%. How much better is UNKNOWN.
+Geography: CCB lists Portland OR, Spokane WA, Los Angeles, Los Altos, Orange County, Cambridge MA,
+  New York, Greensboro NC, Durham NC and Jacksonville FL (OBSERVED).
+  Sperm Bank California is in San Diego and Orange County (OBSERVED).
+  Outside these metros (and those of other banks, not checked) this does not exist.
+Realistic $/h (ESTIMATED):
+  - On-site time per visit is about 20-40 min (UNKNOWN; not published), plus travel of 15-30 min each way.
+  - That is about 1-1.5 h door to door.
+  - At $100-200 per accepted donation: about $65-200/h.
+  - Some samples may not "yield vials". CCB pays on donations that yield vials, so the realistic average
+    is lower than the headline: assume $100-150.
+Monthly (ESTIMATED):
+  - Conservative: 1/week x $100 = about $430.
+  - Base: 1.5/week x $125 = about $800.
+  - Optimistic: 2/week x $200 = about $1,700.
+  - Time: about 1.5-3 h/week.
+  - Discount for the withheld portion where it applies (SBC).
+Time to first revenue (UNKNOWN to ESTIMATED):
+  - CCB: "Most donors are able to start routinely donating within a few weeks of their first in-person
+    appointment" (OBSERVED).
+  - SBC pays screening milestones (OBSERVED).
+  - About 3-8 weeks is plausible, so the 30-day gate is at risk.
+Stacks with plasma: YES as far as we found. Neither bank's FAQ mentions blood or plasma donation, and
+  there is no shared haemoglobin limit. A full plasma schedule (2/week) plus sperm 2/week would exceed
+  5 h/week. The sensible mix is sperm 1.5-2/week plus plasma 0-1/week.
+Non-financial burdens: genetic offspring (identity-release policies, family limits, possible future
+  contact). It is a 9-12 month commitment. This is a personal decision, not a business choice.
+Smallest experiment ($0, about 20 min):
+  - The owner checks: age, education and a bank within about 30 min.
+  - If all yes, they submit one truthful online application.
+  - Pass: accepted to the in-person semen evaluation, then cleared to donate within 60 days.
+  - Kill: no bank within 30 min, or rejection at any stage.
+  - Never misstate height, education or health; banks verify.
+
+=====================================================================================
+2. RED CROSS "SPECIALIZED DONOR PROGRAM" AND OTHER PAID RESEARCH BLOOD / CELL COLLECTIONS (W3a-02)
+   - VALIDATE ONLY AS A PLASMA SUBSTITUTE; DOES NOT STACK FOR WHOLE BLOOD
+=====================================================================================
+Background: whole blood for transfusion is unpaid. Paid collections exist for research and
+cell-therapy manufacturing.
+Published pay:
+- American Red Cross Specialized Donor Program (THIRD-PARTY, search excerpts of the official page;
+  redcrossblood.org returned 403 to our fetches and we did not get around it):
+  - paid "based on appointment type, up to $350 per collection";
+  - whole blood or buffy coat collection, about 1-2 h, "compensated starting at $200";
+  - a prescreen pays $50 (excerpt);
+  - eligibility: 18-64, 110-500 lb, general good health;
+  - "you must wait between donating blood and giving a Specialized Donor Program collection";
+  - leukapheresis at "62 fixed site locations across the country" (FAQ excerpt);
+  - interest form, then a call back in 7-10 days; phone 1-833-595-2214.
+- Fred Hutch (Seattle) research cell donation (OBSERVED,
+  https://www.fredhutch.org/en/research/divisions/clinical-research-division/research/cceh-donor-program.html):
+  - "up to $300 for Non-Mobilized donation", "up to $800 for Mobilized donation" (4 growth-factor
+    injections plus 2 donation days);
+  - ages 18-70;
+  - no blood donation in the last 8 weeks, no leukapheresis in the past 3 weeks;
+  - "a long waiting period before you are contacted to donate".
+- Stanford Blood Center research protocol (OBSERVED, https://stanfordbloodcenter.org/cmnc-research):
+  - "compensated up to $2,000";
+  - ages 18-40;
+  - time commitment unstated (on an image we could not read).
+Frequency limit (VERIFIED, 21 CFR 630.15(a)(1), https://www.law.cornell.edu/cfr/text/21/630.15):
+  whole blood or single-unit apheresis red cells no more than once in 8 weeks.
+Plasma conflict (VERIFIED, 21 CFR 630.15(b)(6)(i)): "You must defer a donor from donating plasma by
+  plasmapheresis for 8 weeks" after a Whole Blood or single apheresis RBC donation. There is an
+  exception for devices with extracorporeal volume under 100 mL.
+  - One $200 research whole-blood or buffy-coat collection therefore displaces about 15 plasma visits,
+    worth about $800 at RT3's $55/visit.
+  - It is strongly NEGATIVE for an active plasma donor.
+  - Leukapheresis returns red cells. Its effect on plasma eligibility is UNKNOWN (centre medical
+    director; 630.15(b)(6)(iii) cumulative red-cell-loss rule).
+Realistic $/h (ESTIMATED):
+  - $200 for a 1-2 h collection plus about 1 h travel and check-in: about $65-100/h.
+  - Leukopak at up to $350 for an estimated 3-4 h door to door: about $90-115/h.
+Monthly: once per 8 weeks at $200-350 is about $110-190/month (ESTIMATED), if called. Call-up frequency
+  is UNKNOWN; Fred Hutch warns of long waits.
+Geography: Red Cross fixed sites (62, THIRD-PARTY). Fred Hutch is Seattle only; Stanford is the Bay Area.
+Use case: a fallback for someone who cannot reach a plasma centre, or who wants a low-frequency
+  alternative. Not an add-on to twice-weekly plasma.
+Experiment: none needed unless plasma fails. Then: one interest form, and accept the first offered
+  collection. Pass: paid $200+ within 45 days.
+
+=====================================================================================
+3. UNIVERSITY / HOSPITAL / NIH OUTPATIENT HEALTHY-VOLUNTEER STUDIES (behavioural, MRI, physiology)
+   (W3a-03) - VALIDATE AS A SUPPLEMENT (metro-dependent)
+=====================================================================================
+Who pays: university and hospital investigators from grant budgets; NIH intramural.
+Published pay (examples):
+- UAB healthy-volunteer brain-imaging/sleep study, dated 2026-06-01 (OBSERVED,
+  https://www.uab.edu/reporter/clinical-trials/healthy-volunteer-brain-imaging-research-study):
+  - "$150 after completing the study visit";
+  - one in-person visit "lasting up to 4 hours", plus up to 2 weeks of sleep diaries and a device to return;
+  - $/h is about $25-30 before travel.
+- University of Maryland CAIR (OBSERVED, https://medschool.umaryland.edu/cair/volunteer-for-a-study/faqs):
+  "compensation for our current studies ranges from $25 to over $300 per visit", paid in cash or gift cards.
+- Johns Hopkins hub listings (THIRD-PARTY, search excerpts; hub.jhu.edu returned 403):
+  - fMRI at $30/hour for about 1.5 h (Dec 2025);
+  - a $50/hour MRI study for ages 17-20 and 50+ (Sep 2024);
+  - $130 total for a contrast MRI plus follow-up (Sep 2025);
+  - $30 per session (Oct 2025).
+- NIH Clinical Center (Bethesda) publishes no current rate. Its FAQ says only "Some of these studies
+  compensate"; NIH reports payments of $2,000 or more to the IRS (OBSERVED, https://os1.cc.nih.gov/recruit/crvp/faqs.html).
+  A 2000 NIH report gave $20 for the first hour and $10 for each additional outpatient hour
+  (THIRD-PARTY, outdated).
+- ResearchMatch (NIH-funded, Vanderbilt) is a free matching registry, not a payer. It shows "119,800"
+  volunteers and "1,416" studies; no compensation information (OBSERVED, https://www.researchmatch.org/).
+Frequency (binding constraint):
+  - The ITHS (Seattle) healthy-volunteer board showed 16 active studies on 2026-12-05.
+  - Only 3 stated a dollar amount ($15 for 25 min online, $200 for a patient study, $700+ for a
+    pregnancy study).
+  - Most target specific populations: pregnant people, children, ALS, autism, Black young adults
+    (OBSERVED, https://www.iths.org/participate/studies/healthy-volunteers/).
+  - A generic healthy adult qualifies for few studies at any time, and most are one-off: you cannot
+    repeat the same study.
+Eligibility: MRI safety screens (no implants, non-removable piercings, claustrophobia or pregnancy;
+  under 350 lb at UMN CMRR), age bands and handedness (OBSERVED, https://med.umn.edu/node/62671).
+Realistic $/h including travel (ESTIMATED): about $20-40/h. That is comparable to plasma, not clearly
+  better.
+Monthly (ESTIMATED): conservative $0 (no academic centre nearby); base $50-150 (1-2 studies a month in a
+  large academic metro); optimistic $250.
+Stacks with plasma:
+  - YES for behavioural, MRI and survey studies.
+  - NO for drug or vaccine studies (see W3a-13).
+  - Studies with large blood draws may ask about recent donation, and vice versa.
+Geography: strong. It needs a research university or academic medical centre within about 30 min.
+Experiment ($0, 1 h): browse the local university's public study board. Count studies open to a healthy
+  adult of the owner's age and sex with stated pay of $25/h or more.
+  - Pass: 3 or more.
+  - Kill: fewer than 2.
+
+=====================================================================================
+4. IN-PERSON AND PHONE FOCUS GROUPS / IN-PERSON UX SESSIONS (W3a-04) - REJECT as a stream
+   (opportunistic only)
+=====================================================================================
+Published pay:
+- User Interviews incentive guide, last updated 2025-01-02, 2024 session data (OBSERVED,
+  https://www.userinterviews.com/blog/the-ultimate-guide-to-user-research-incentives):
+  - in-person moderated consumer sessions: most common "$100/hour" (42% of sessions), 83% between
+    "$60 and $120/hour";
+  - in-person professional sessions: low-wage $75-100/h, mid-wage $125-175/h.
+- Focus-group blogs give $75-175 per in-person session and $150-350 for 2 h (THIRD-PARTY).
+Frequency limit (the killer):
+  - Industry screeners typically exclude anyone who joined another group "in the past six months"
+    (THIRD-PARTY, Quirk's, https://www.quirks.com/articles/qualitatively-speaking-the-importance-of-being-earnest).
+  - The same column attributes stricter ESOMAR limits: none in the same category in 2 years, at most
+    5 groups in 5 years. We did not see the ESOMAR document itself.
+  - Facilities keep participation records and check ID.
+  - Answered truthfully, a consumer can do about 1-2 in-person groups a year. Lying about past
+    participation is misrepresentation and is excluded.
+$/h including travel: about $50-75/h (ESTIMATED).
+Monthly: about $15-50 averaged (ESTIMATED).
+Stacks with plasma: yes.
+Geography: facilities are in large metros.
+Overlap: N-02 covers online sessions. This adds in-person, but its frequency cap makes it immaterial.
+
+=====================================================================================
+5. MOCK JURIES (W3a-05) - REJECT
+=====================================================================================
+- Pay: $150-350 per in-person day (6-8 h), some $300 for 8 h, $325 for 1 day or $625 for 2 days; one
+  staffing post pays $30/h (all THIRD-PARTY: recruiter pages and blog/search excerpts).
+- About $25-45/h before travel.
+- Infrequent: venue-specific cases, recency and legal-background exclusions.
+- About 1-3 a year: $15-75/month (ESTIMATED).
+- A full day breaches 5 h in that week.
+- Stacks with plasma.
+
+=====================================================================================
+6. MYSTERY SHOPPING AND MERCHANDISING / AUDIT APPS (W3a-06) - REJECT
+=====================================================================================
+Team N rejected this as N-18 without evidence. This adds evidence, all THIRD-PARTY; no company publishes
+rates, and the Field Agent agents page returned 404.
+- BestMark: "$7 to $20 a shop" plus required-purchase reimbursement, no travel pay, paid the month after
+  (THIRD-PARTY, search excerpt).
+- Field Agent: jobs "mostly $3 to $20 each" (THIRD-PARTY, Money Crashers).
+- Market Force: pays monthly for shops approved in the prior month (company FAQ, via excerpt).
+- IntelliShop hourly: $9.81 (Indeed) and $11-12 (Glassdoor) (THIRD-PARTY).
+- Detailed bank or dealership shops: $30-100 (THIRD-PARTY).
+- Clients pay vendors about $209/shop (IBISWorld excerpt). The shopper keeps a small share.
+Realistic $/h including travel, write-up and unpaid photo/timing requirements: about $8-15/h
+(ESTIMATED). Well below plasma. Payment lag of 30-60 days. Report rejections cause non-payment.
+Verdict: REJECT. Confirms N-18 with evidence.
+
+=====================================================================================
+7. STANDARDIZED PATIENTS (W3a-07) - REJECT
+=====================================================================================
+- Postings: UNC $18-23/h; Rochester MI $15-20; Southern Indiana $13.31, capped at 18 h/week;
+  Nova Southeastern and UT Austin $25; OHSU $20.
+- ZipRecruiter: most earn $14.90-20.19/h.
+- All THIRD-PARTY via search excerpts.
+- W-2 (no self-employment tax), but unpaid or low-paid training, scheduling driven by curricula, and an
+  acting/feedback skill burden.
+- Including travel: about $12-20/h. Below the bar.
+
+=====================================================================================
+8. SENSITIVE-EXAM TEACHING ASSOCIATES (GTA / MUTA) (W3a-08) - PROMISING BUT REQUIRES ADDITIONAL EVIDENCE
+=====================================================================================
+- Medical schools pay trained lay people to teach intimate (breast, pelvic or male GU) exams on their
+  own bodies.
+- Postings (THIRD-PARTY; several dated 2021-2023):
+  - Male Urogenital Teaching Associate (mitalent posting): $75/hr; our fetch got 403;
+  - Central Michigan GTA: $75/hour;
+  - Oregon Sensitive Exam Teaching Associate: $60/h;
+  - Northwell per diem: $17-24.91/h;
+  - Johns Hopkins pays $20/h during training, with the teaching rate negotiated.
+- Hours are few and seasonal (curriculum blocks). Annual hours per associate are UNKNOWN.
+- If about 15-30 teaching hours a year at $60-75: about $75-190/month averaged (ESTIMATED). The $/h is
+  well above plasma.
+- For a male owner: MUTA roles only, and these are scarce.
+- Hiring and training: first pay is likely more than 30 days away.
+- Stacks with plasma.
+- Geography: medical schools only.
+- Experiment: check the local medical school's simulation-centre careers page for an open MUTA posting
+  with a stated rate and annual hours.
+
+=====================================================================================
+9. STOOL (MICROBIOTA) DONATION (W3a-09) - VALIDATE ONLY IF NEAR A PROGRAMME
+=====================================================================================
+- Rebiotix (Ferring), Roseville MN (OBSERVED, CBS Minnesota, 2023-11-22,
+  https://www.cbsnews.com/minnesota/news/roseville-biopharmaceutical-company-offers-money-for-stool-donations):
+  - "$30 per qualifying donation";
+  - "up to twice a day for a maximum of 14 donations per week", walk-ins accepted.
+  - Current (2026) recruiting status is UNKNOWN; no 2025-2026 notice found.
+- UMN Microbiota Therapeutics (Minneapolis) screens rigorously (OBSERVED,
+  https://microbiota-therapeutics.umn.edu/microbiota-donors/donor-overview):
+  - no GI, autoimmune, allergic, metabolic, neurological or psychiatric disorders;
+  - "Exposure to antibiotics within 6 months is disqualifying";
+  - examination and labs every 3 months;
+  - pay is not published.
+- Other programmes (GoodNature $50-100/sample; Human Microbes $500/sample for under 0.5% of applicants)
+  are THIRD-PARTY aggregator claims only.
+- $/h if the owner lives or works within about 10 min of the drop-off: $30 for about 20-30 min round
+  trip, about $60-90/h (ESTIMATED).
+- At 4-7 donations a week: about $500-900/month (ESTIMATED), if accepted.
+- Acceptance rate: UNKNOWN (strict).
+- Stacks with plasma: yes; no blood is involved (ESTIMATED; no conflicting rule found).
+- Geography: extreme, essentially one or two metros.
+- Experiment: only if the owner is in the Twin Cities. Phone or check whether Rebiotix is recruiting.
+
+=====================================================================================
+10. EGG DONATION (W3a-10) - REJECT for this owner (conditional)
+=====================================================================================
+- Clinic and agency pages give $7,500 (Duke, paid at retrieval) to $8,000-15,000 per cycle.
+- A cycle has 5-8 monitoring visits in 2-3 weeks, plus a retrieval procedure.
+- ASRM 2021 guidance sets no amount.
+- All THIRD-PARTY via search excerpts.
+- Female only. In cycle weeks it breaches 5 h/week, and matching delays push first pay well beyond 30 days.
+- Medical risk: ovarian stimulation and retrieval.
+- If the owner is female, this becomes a high-value but lumpy, medically significant option. It would
+  need its own assessment.
+
+=====================================================================================
+11. BONE MARROW / PBSC FOR TRANSPLANT (W3a-11) - REJECT
+=====================================================================================
+- NOTA bans payment for marrow.
+- Flynn v. Holder (9th Cir. 2011) held that apheresis-collected PBSCs could be paid (THIRD-PARTY,
+  Jurist / Institute for Justice).
+- NMDP reimburses expenses only and opposed payment (THIRD-PARTY, NMDP news release).
+- No paying transplant registry found.
+- Paid research PBSC collections exist (Fred Hutch "mobilized" up to $800) and are covered in W3a-02.
+
+=====================================================================================
+12. SENSORY / TASTE-TEST PANELS (W3a-12) - REJECT
+=====================================================================================
+- Cornell: typically "$5 per session".
+- Univ. of Arkansas: $20 gift card for a 20-30 min test; trained panelists $15/h.
+- A trained-panel job: $15-16/h.
+- Tasteocracy claims about $40/h.
+- PRC Corp multi-day at-home study: $400.
+- All THIRD-PARTY via search excerpts.
+- Including travel: mostly below $22/h. Sporadic.
+
+=====================================================================================
+13. OUTPATIENT INVESTIGATIONAL DRUG / VACCINE TRIALS (non-confinement) (W3a-13) - REJECT as a stack
+=====================================================================================
+- Registry examples (THIRD-PARTY, search excerpts of ClinicalTrials.gov / ANZCTR records):
+  - exclude anyone who "donated blood or plasma within 30 days prior to first study drug administration";
+  - or "> 100 mL blood or plasma within 4 weeks" with no donation for the whole study;
+  - or plasma within 7 days and whole blood within 56 days.
+- UK JPAC guidance: donors should not give blood or plasma while in any drug trial (THIRD-PARTY).
+- So these SUBSTITUTE for plasma rather than add to it.
+- Pay per visit: UNKNOWN from our sources.
+- Confinement Phase 1 was already covered and rejected (N-23).
+
+=====================================================================================
+14. CONSUMER SKIN / PATCH-TEST PANELS (HRIPT, SPF) (W3a-14) - PROMISING BUT REQUIRES ADDITIONAL EVIDENCE
+=====================================================================================
+- HRIPTs use about 100 volunteers per study with repeated short visits over several weeks
+  (THIRD-PARTY, literature).
+- One 2026 study (Mitopure patch test, Amazentis) excludes anyone with a similar patch test in the last
+  month (THIRD-PARTY, patient.info excerpt).
+- Pay: UNKNOWN. We found no published rate from testing labs.
+- Labs cluster in a few metros (NJ, CA, FL, etc.).
+- Stacks with plasma: probably (topical products; ESTIMATED).
+- Low priority.
+
+=====================================================================================
+15. CROSS-CUTTING NOTES
+=====================================================================================
+- Tax: all of it is taxable. NIH 1099-reports research payments of $2,000 or more (OBSERVED, NIH FAQ).
+  Plan on keeping 75-80% (RT3).
+- Truthfulness: every screen here (sperm-bank health history, focus-group past participation, study
+  eligibility) must be answered truthfully. We recommend nothing that depends on misstatement.
+- Haemoglobin: plasma requires 12.5/13.0 g/dL (RT3). Any whole-blood or red-cell research collection
+  costs 8 weeks of plasma (VERIFIED). Sperm, stool, behavioural/MRI studies, MUTA and focus groups
+  draw no red cells.
+- Best combined plans (ESTIMATED, pre-tax):
+  A. If the owner qualifies as a sperm donor near a bank: sperm 1.5-2/week ($650-1,700) plus optional
+     plasma 1/week ($165-180) = about $800-1,900/month at about 3-4.5 h/week.
+     This covers $250 several times over, for about 9-12 months.
+  B. If not: plasma (per RT3), plus local healthy-volunteer studies ($50-150), plus an occasional
+     in-person focus group. The supplements add about $50-200/month at about 0.5-1 h/week.
+     No new stream here replaces plasma for a generic healthy adult.
+  C. If no plasma centre is near but a Red Cross fixed site is: research blood or leukopak collections
+     every 8 weeks (about $110-190/month), plus studies. Probably short of $250.
+
+Blocked or unavailable sources (not circumvented):
+- cc.nih.gov: 403.
+- hub.jhu.edu: 403.
+- redcrossblood.org (programme and FAQ pages): 403.
+- jobs.mitalent.org: 403.
+- mayoclinic.org biospecimen page: 403.
+- fieldagent.net/agents: 404.
+- MGB Rally healthy-volunteer page: 404.
+- MGB remuneration PDF: 404.
+- The Yale study list redirected (not followed).
+Search budget used: about 40 searches and fetches.
