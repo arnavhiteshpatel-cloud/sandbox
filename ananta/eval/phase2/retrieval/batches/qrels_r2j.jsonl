@@ -193,3 +193,27 @@
 {"qid": "D071", "work_id": "tirukkural", "ref": "930", "grade": 1, "kind": "text", "note": "the sober drunkard seeing a drunk man: on drink, but adds little", "assessor": "r2j", "round": 2}
 {"qid": "D071", "work_id": "yajnavalkya-smriti", "ref": "1.7", "grade": 2, "kind": "text", "concepts": ["x:conscience"], "note": "roots of dharma: Sruti, Smriti, conduct of the good, what seems good to one's self, and a desire maturely considered -- the tradition counts his own conscience as a source of dharma", "assessor": "r2j", "round": 2}
 {"qid": "D071", "work_id": "yajnavalkya-smriti", "ref": "2.117", "grade": 0, "kind": "text", "note": "partition of parents' property: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "bhagavad-gita", "ref": "18.13-14", "grade": 0, "kind": "text", "note": "five causes of action (Sankhya): off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "bhagavad-gita", "ref": "9.22", "grade": 0, "kind": "text", "note": "I bring full security to those who worship Me: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "bhagavad-gita", "ref": "9.32", "grade": 0, "kind": "text", "note": "those of sinful birth also reach the highest path: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "brahma-sutra", "ref": "1.1.1", "grade": 0, "kind": "commentary", "note": "Ramanuja's great siddhanta: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "brahma-sutra", "ref": "3.1.17", "grade": 0, "kind": "commentary", "note": "paths of the gods and fathers: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "harivamsha", "ref": "1.234", "grade": 0, "kind": "text", "note": "Andhaka's battle at Mandara: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "mahabharata", "ref": "12.167", "grade": 0, "kind": "text", "note": "Arjuna's praise of wealth as the root of virtue: off-topic (could even feed 'money is everything')", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "mahabharata", "ref": "12.8", "grade": 1, "kind": "text", "note": "Arjuna: 'one who robs another of wealth robs him of his religion as well' -- a passing line in a speech praising royal wealth", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "mahabharata", "ref": "13.6", "grade": 0, "kind": "text", "note": "destiny versus exertion: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "mahabharata", "ref": "3.295", "grade": 0, "kind": "text", "note": "Savitri and Satyavan return ('wallet' is a fruit-bag): word match only", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "mahabharata", "ref": "3.32", "grade": 0, "kind": "text", "note": "Draupadi on action versus destiny: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "songs-of-kabir", "ref": "2", "grade": 0, "kind": "text", "note": "Kabir: caste of a saint: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "tirukkural", "ref": "521-527", "grade": 0, "kind": "text", "note": "Kural on cherishing kin: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "tirukkural", "ref": "749-758", "grade": 1, "kind": "text", "note": "mixed range: 754 (wealth got without foul practice yields virtue) and 756 (unclaimed wealth belongs to the king, not the finder) are on point, the rest is forts and the power of wealth", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "tirukkural", "ref": "754-756", "grade": 2, "kind": "text", "concepts": ["x:clean-wealth", "x:lost-property"], "note": "754-756: wealth by blameless means yields virtue; cast off wealth gained without grace; unclaimed wealth belongs to the king -- not to whoever picks it up", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "tirukkural", "ref": "759-767", "grade": 0, "kind": "text", "note": "accumulate wealth; chapter on the army: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "tirukkural", "ref": "948", "grade": 0, "kind": "text", "note": "the physician's diagnosis: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "vishnu-purana", "ref": "2.13", "grade": 0, "kind": "text", "note": "Jadabharata carries the palanquin: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "vivekananda-jnana-yoga-2", "ref": "0.p4-5", "grade": 0, "kind": "text", "note": "Vivekananda: religion is not measured by money: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "yajnavalkya-smriti", "ref": "2.156-159", "grade": 0, "kind": "text", "note": "dams, cultivation, straying cattle: off-topic", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "yajnavalkya-smriti", "ref": "2.168", "grade": 1, "kind": "text", "note": "an owner may reclaim his property from whoever holds it; secret cheap purchase marks a thief -- ownership persists, tangential", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "yajnavalkya-smriti", "ref": "2.171", "grade": 1, "kind": "text", "note": "a claim to lost property must be proved by acquisition or use: lost-property procedure, tangential", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "yajnavalkya-smriti", "ref": "2.24-28", "grade": 0, "kind": "text", "note": "adverse possession, pledges and title: not about found property", "assessor": "r2j", "round": 2}
+{"qid": "D072", "work_id": "yoga-sutra", "ref": "4.31", "grade": 0, "kind": "text", "note": "when all veils are rent: off-topic", "assessor": "r2j", "round": 2}
