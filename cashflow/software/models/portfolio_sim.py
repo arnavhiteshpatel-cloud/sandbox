@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 HORIZONS = ["d30", "d60", "d90", "d180", "d365"]
-THRESHOLDS = [250, 500, 1000]
+THRESHOLDS = [200, 250, 500, 1000]
 
 
 def tri(rng, lo, mode, hi):
@@ -65,6 +65,8 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-hours", type=float, default=5.0)
     ap.add_argument("--max-size", type=int, default=4)
+    ap.add_argument("--tax-rate", type=float, default=0.0,
+                    help="income-tax set-aside applied to positive monthly totals (e.g. 0.25 for after-tax results)")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.streams).read_text())
@@ -74,10 +76,12 @@ def main(argv=None):
             if h not in s["monthly_net"]:
                 raise SystemExit(f"{s['id']}: monthly_net missing {h}")
     draws = simulate(streams, groups, a.runs, a.seed)
+    tx = lambda x: x * (1 - a.tax_rate) if x > 0 else x
     res = {"label": "ESTIMATED (Monte Carlo over subjective inputs)", "runs": a.runs, "seed": a.seed,
+           "tax_rate": a.tax_rate,
            "single": {}, "portfolios": []}
     for s in streams:
-        res["single"][s["id"]] = {h: summarise(draws[s["id"]][h]) for h in HORIZONS}
+        res["single"][s["id"]] = {h: summarise([tx(x) for x in draws[s["id"]][h]]) for h in HORIZONS}
         res["single"][s["id"]]["hours_week"] = s["hours_week"]
         res["single"][s["id"]]["p_work"] = s["p_work"]
     ids = [s["id"] for s in streams]
@@ -85,7 +89,7 @@ def main(argv=None):
     cash = {s["id"]: s.get("cash_before_revenue", 0) for s in streams}
     for k in range(2, min(a.max_size, len(ids)) + 1):
         for combo in itertools.combinations(ids, k):
-            tot = {h: [sum(draws[i][h][r] for i in combo) for r in range(a.runs)] for h in HORIZONS}
+            tot = {h: [tx(sum(draws[i][h][r] for i in combo)) for r in range(a.runs)] for h in HORIZONS}
             hw = sum(hours[i] for i in combo)
             res["portfolios"].append({"streams": list(combo), "hours_week": hw, "within_hour_cap": hw <= a.max_hours,
                                       "cash_before_revenue": sum(cash[i] for i in combo),
@@ -94,15 +98,15 @@ def main(argv=None):
     txt = json.dumps(res, indent=1)
     if a.out:
         Path(a.out).write_text(txt)
-    print(f"{'stream / portfolio':55} {'h/wk':>5} {'P250@90d':>9} {'P250@365':>9} {'P500@365':>9} {'P1k@365':>8} {'median365':>10}")
+    print(f"{'stream / portfolio':55} {'h/wk':>5} {'P250@90d':>9} {'P200@365':>9} {'P250@365':>9} {'P500@365':>9} {'P1k@365':>8} {'median365':>10}")
     for i in ids:
         s = res["single"][i]
-        print(f"{i:55} {hours[i]:5.1f} {s['d90']['P>=250']:9.2f} {s['d365']['P>=250']:9.2f} {s['d365']['P>=500']:9.2f} "
+        print(f"{i:55} {hours[i]:5.1f} {s['d90']['P>=250']:9.2f} {s['d365']['P>=200']:9.2f} {s['d365']['P>=250']:9.2f} {s['d365']['P>=500']:9.2f} "
               f"{s['d365']['P>=1000']:8.2f} {s['d365']['median']:10}")
     for p in res["portfolios"][:12]:
         name = " + ".join(p["streams"])[:55]
         flag = "" if p["within_hour_cap"] else "  (over hour cap)"
-        print(f"{name:55} {p['hours_week']:5.1f} {p['d90']['P>=250']:9.2f} {p['d365']['P>=250']:9.2f} "
+        print(f"{name:55} {p['hours_week']:5.1f} {p['d90']['P>=250']:9.2f} {p['d365']['P>=200']:9.2f} {p['d365']['P>=250']:9.2f} "
               f"{p['d365']['P>=500']:9.2f} {p['d365']['P>=1000']:8.2f} {p['d365']['median']:10}{flag}")
     return res
 

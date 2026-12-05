@@ -1,0 +1,20 @@
+stream / portfolio                                       h/wk  P250@90d  P200@365  P250@365  P500@365  P1k@365  median365
+N-01 plasma                                               3.5      0.62      0.64      0.53      0.00     0.00        262
+N-02 user_research                                        1.0      0.03      0.11      0.03      0.00     0.00         74
+C-03 mtg_buylist                                          2.5      0.00      0.07      0.02      0.00     0.00          0
+G-01 payroll_referrals                                    0.4      0.00      0.01      0.00      0.00     0.00          0
+K-01 wordpress_care                                       1.0      0.00      0.14      0.09      0.00     0.00          0
+O-01 sniffspot                                            1.5      0.03      0.12      0.09      0.00     0.00          0
+O-02 neighbor_storage                                     0.2      0.00      0.04      0.01      0.00     0.00          0
+N-01 plasma + N-02 user_research + O-02 neighbor_storag   4.8      0.69      0.75      0.67      0.17     0.00        341
+N-01 plasma + N-02 user_research + G-01 payroll_referra   4.9      0.68      0.73      0.66      0.15     0.00        331
+N-01 plasma + K-01 wordpress_care + O-02 neighbor_stora   4.8      0.66      0.73      0.65      0.15     0.00        317
+N-01 plasma + G-01 payroll_referrals + K-01 wordpress_c   4.9      0.65      0.71      0.64      0.13     0.00        308
+N-01 plasma + N-02 user_research                          4.5      0.67      0.71      0.63      0.11     0.00        318
+N-01 plasma + K-01 wordpress_care                         4.5      0.64      0.70      0.61      0.10     0.00        294
+N-01 plasma + G-01 payroll_referrals + O-02 neighbor_st   4.2      0.64      0.68      0.60      0.07     0.00        294
+N-01 plasma + O-01 sniffspot                              5.0      0.64      0.69      0.59      0.08     0.00        286
+N-01 plasma + O-02 neighbor_storage                       3.8      0.64      0.67      0.57      0.04     0.00        281
+N-01 plasma + G-01 payroll_referrals                      3.9      0.62      0.65      0.56      0.02     0.00        274
+N-02 user_research + C-03 mtg_buylist + K-01 wordpress_   4.8      0.27      0.52      0.40      0.07     0.00        207
+N-02 user_research + K-01 wordpress_care + O-01 sniffsp   3.8      0.23      0.47      0.38      0.09     0.00        189
