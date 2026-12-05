@@ -16,13 +16,13 @@
  "script": "Latn",
  "completeness": "partial",
  "validated": false,
- "validation_notes": "sūtras found 194/195 (pāda counts {1: 51, 2: 55, 3: 54, 4: 34}); missing {3: [20]}; sūtra text echoed in Vācaspati's explanation 151/194. Numbering is Woods' (= yoga-sutra.en.johnston, 195 sūtras); yoga-sutra.sa.dcs holds 186.",
- "notes": "Uncorrected OCR (IA yogasystemofpata00wooduoft; layers assigned from the _djvu.xml line boxes, sha256 57ed970b972ba25db4ac4b76cfeac269c08e9f31c7e4b24e941ccb91ca114f27; plain text https://archive.org/download/yogasystemofpata00wooduoft/yogasystemofpata00wooduoft_djvu.txt); title page read as 'YOGA-SYSTEM OF PATANJALI ©r tbe ancient Ibinbu Doctrine of Concentration of flDtnfc EMBRACING THE MNEMONIC RULES, CALLED YOGA-SUTRAS, OF PATANJALI AND THE COMMENT, CALLED YOGA-BHASHYA, ATTRIBUTED TO VEDA-VYASA AND THE EXPLANATION, CALLED TATTVA-VAigARADI, OF VACHASPATI-MigRA TRANSLATED FROM THE ORIGINAL SANSKRIT BY JAMES HAUGHTON WOODS PROFESSOR OF PHILOSOPHY IN HARVARD UNIVERSITY V CAMBRIDGE, MASSACHUSETTS Gbe 1barvar£> ^University press 1914'. Deterministic cleanup only, counts: {'book_headings': 3, 'footnote_lines_dropped': 994, 'footnote_marks_removed': 314, 'hyphen_joined': 898, 'hyphen_kept': 407, 'paragraph_rejoins': 77, 'running_heads': 347, 'sutra_end_not_found': 5, 'sutra_not_printed_separately': 1}. Foot-notes are dropped (two-column OCR interleaved line by line). OCR errors are left as printed by the OCR; each passage carries extra.quality.gate (ananta/ingest/quality_gate.py). retrieval=study until the gate is validated for these editions.",
+ "validation_notes": "sūtras found 194/195 (pāda counts {1: 51, 2: 55, 3: 54, 4: 34}); missing {3: [20]}; sūtra text echoed in Vācaspati's explanation 148/194. Numbering is Woods' (= yoga-sutra.en.johnston, 195 sūtras); yoga-sutra.sa.dcs holds 186.",
+ "notes": "Uncorrected OCR (IA yogasystemofpata00wooduoft; layers assigned from the _djvu.xml line boxes, sha256 57ed970b972ba25db4ac4b76cfeac269c08e9f31c7e4b24e941ccb91ca114f27; plain text https://archive.org/download/yogasystemofpata00wooduoft/yogasystemofpata00wooduoft_djvu.txt); title page read as 'YOGA-SYSTEM OF PATANJALI ©r tbe ancient Ibinbu Doctrine of Concentration of flDtnfc EMBRACING THE MNEMONIC RULES, CALLED YOGA-SUTRAS, OF PATANJALI AND THE COMMENT, CALLED YOGA-BHASHYA, ATTRIBUTED TO VEDA-VYASA AND THE EXPLANATION, CALLED TATTVA-VAigARADI, OF VACHASPATI-MigRA TRANSLATED FROM THE ORIGINAL SANSKRIT BY JAMES HAUGHTON WOODS PROFESSOR OF PHILOSOPHY IN HARVARD UNIVERSITY V CAMBRIDGE, MASSACHUSETTS Gbe 1barvar£> ^University press 1914'. Deterministic cleanup only, counts: {'book_headings': 3, 'explanation_opened_by_sutra_echo': 50, 'footnote_lines_dropped': 1019, 'footnote_marks_removed': 314, 'hyphen_joined': 887, 'hyphen_kept': 406, 'layer_by_paragraph_vote': 506, 'paragraph_rejoins': 306, 'running_heads': 347, 'sheet_signatures': 28, 'sutra_not_printed_separately': 1}. Foot-notes are dropped (two-column OCR interleaved line by line). OCR errors are left as printed by the OCR; each passage carries extra.quality.gate (ananta/ingest/quality_gate.py). retrieval=study until the gate is validated for these editions.",
  "ingester": "ananta.ingest.woods_yoga",
- "ingested_at": "2026-12-05T02:43:36+00:00",
+ "ingested_at": "2026-12-05T02:49:16+00:00",
  "stats": {
   "passages": 194,
-  "chars": 23121,
+  "chars": 23075,
   "duplicate_refs": 0
  }
 }

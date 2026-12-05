@@ -563,6 +563,8 @@ def main(argv: list[str] | None = None) -> None:
         for u in units:
             seen = set()
             for cal in sorted(out.glob(f"{u}.qg*-*.json")):     # earlier calibration / validation samples
+                if cal.name.endswith(".judgments.json"):
+                    continue
                 c = json.loads(cal.read_text(encoding="utf-8"))
                 seen |= {p["pid"] for p in c["admitted"] + c["rejected"]}
             s = validation_sample(u, corpus_dir(), vocab, exclude=seen)

@@ -90,12 +90,14 @@ def speaker_line(card: dict) -> str:
     return ""
 
 
-def _card_head(c: dict, used_before: bool = False) -> str:
+def _card_head(c: dict, used_before: bool = False, curated: str | None = None) -> str:
     who = f" — {c.get('kind') or 'source'}" + (f" ({c['author']})" if c.get("author") else "")
     sp = speaker_line(c)
     extra = []
     if c.get("cited_earlier"):
         extra.append("the person cited it earlier")
+    if curated:
+        extra.append(curated)
     if used_before:
         extra.append("already used in an earlier reply")
     if c.get("commentary_on"):
@@ -104,11 +106,12 @@ def _card_head(c: dict, used_before: bool = False) -> str:
             (f" ({'; '.join(extra)})" if extra else ""))
 
 
-def card_digest(c: dict, chars: int = 560, note: str | None = None, used_before: bool = False) -> str:
+def card_digest(c: dict, chars: int = 560, note: str | None = None, used_before: bool = False,
+                curated: str | None = None) -> str:
     """A source as the planner reads it: header, the start of its text, and its reading note's plain sense."""
     body = _cap(c.get("text") or "", chars)
     note = c.get("reading_note") or note or ""
-    lines = [_card_head(c, used_before), body]
+    lines = [_card_head(c, used_before, curated), body]
     if note:
         lines.append("Reading note (Ananta's, not scripture): " + _cap(note, 320))
     return "\n".join(lines)
@@ -131,6 +134,28 @@ def situation_digest(kb_info: dict | None, budget_words: int = 110) -> str:
     return " ".join(words[:budget_words]) + (" …" if len(words) > budget_words else "")
 
 
+def curated_for(cards: list[dict], kb_info: dict | None) -> dict[int, str]:
+    """{card n: 'curated for "<situation>" (primary)'} for cards that are a matched situation's curated passage."""
+    out: dict[int, str] = {}
+    try:
+        from .kb import ranges_overlap
+    except Exception:
+        return out
+    for m in (kb_info or {}).get("situations") or []:
+        s = m.get("situation", m)
+        for lo in s.get("loci") or []:
+            if not isinstance(lo, dict) or lo.get("use") not in ("primary", "supporting"):
+                continue
+            for c in cards:
+                if c["n"] in out or c.get("work_id") != lo.get("work_id") or \
+                        (c.get("kind") or "").startswith("commentary"):
+                    continue
+                if any(ranges_overlap(pid.split(":", 1)[1], None, str(lo.get("ref")), lo.get("ref_end"))
+                       for pid in c.get("pids") or [] if ":" in pid):
+                    out[c["n"]] = f'curated for "{s.get("title", s.get("situation_id", ""))}" ({lo["use"]})'
+    return out
+
+
 def plan_messages(analysis: dict, history: list[dict], cards: list[dict], user_notes: list[str],
                   kb_info: dict | None = None, mode: str | None = None, family: str = "default",
                   message_tokens: int = 900, earlier_refs: list[str] | None = None,
@@ -151,9 +176,13 @@ def plan_messages(analysis: dict, history: list[dict], cards: list[dict], user_n
     parts.append("The person's newest message:\n" + M.fence(
         "person_message", M.fit_text(last, message_tokens, family, keep="both", what="this message")))
     if cards:
+        cur = curated_for(cards, kb_info)
+        # curated passages first (small models favour what they read first); the numbers do not change
+        order = sorted(cards, key=lambda c: (0 if c["n"] in cur and "(primary)" in cur[c["n"]] else
+                                             1 if c["n"] in cur else 2, c["n"]))
         parts.append("CANDIDATE SOURCES:\n" + M.fence("sources", "\n\n".join(
-            card_digest(c, note=(kb_plain or {}).get(c["n"]), used_before=c["n"] in (used_before or set()))
-            for c in cards)))
+            card_digest(c, note=(kb_plain or {}).get(c["n"]), used_before=c["n"] in (used_before or set()),
+                        curated=cur.get(c["n"])) for c in order)))
     else:
         parts.append("CANDIDATE SOURCES: none. Choose no passages.")
     sit = situation_digest(kb_info)

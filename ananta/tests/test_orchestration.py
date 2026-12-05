@@ -426,3 +426,19 @@ def test_stance_never_suppresses_a_crisis_reply(lib):
     assert P.CRISIS_ADDENDUM in user and "The person asked for this in this turn" not in user
     final = next(e for e in events if e["type"] == "final")
     assert final["crisis"] and final["resources"]
+
+
+@needs_library
+def test_curated_situation_passages_are_marked_and_listed_first():
+    from ananta.guide.kb import get_kb
+    s = get_kb().situation("anger-at-god")
+    if not s:
+        pytest.skip("situation not checked")
+    lo = next(l for l in s["loci"] if l.get("use") == "primary")
+    ref = str(lo["ref"]) if "." in str(lo["ref"]) and lo["work_id"] != "mahabharata" else str(lo["ref"]) + ".p1"
+    cards = [{"n": 1, "label": "other", "work_id": "yoga-sutra", "pids": ["yoga-sutra.en.johnston:1.33"], "text": "t"},
+             {"n": 2, "label": "curated", "work_id": lo["work_id"], "pids": [f"x.en.y:{ref}"], "text": "t"}]
+    kbi = {"situations": [{"situation_id": "anger-at-god", "situation": s}]}
+    assert PL.curated_for(cards, kbi) == {2: f'curated for "{s["title"]}" (primary)'}
+    body = PL.plan_messages({"summary": "s"}, [{"role": "user", "content": "q"}], cards, [], kbi)[1]["content"]
+    assert body.index("[2] curated") < body.index("[1] other") and "curated for" in body

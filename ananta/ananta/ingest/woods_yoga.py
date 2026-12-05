@@ -56,6 +56,7 @@ _NOTE_START = re.compile(r"^(?:\d{1,2}|[*†‡§])\s+\S")
 _TERMINAL = re.compile(r"[.?!:;][\]\)'\"’”»]*$")
 _GLUED_MARK = re.compile(r"(?:(?<=[a-z\]\)])|(?<=[a-z\]\)][.,;:]))([1-9])(?=[\s,.;:]|$)")
 _END = re.compile(r"^APPENDIX")
+_SIGNATURE = re.compile(r"(?i)\[\s*h\s*\.\s*o\s*\.\s*s\b")
 
 
 @dataclass
@@ -101,6 +102,10 @@ def classify_page(lines: list[Line], st: Counter) -> None:
     if _HEAD.search(lines[0].text) and lines[0].top < 420:
         lines[0].cls = "head"
         st["running_heads"] += 1
+    for ln in lines[-3:]:          # binder's sheet signature at the page foot: 'G [H.O.S. 17]'
+        if _SIGNATURE.search(ln.text) and len(ln.text) < 25 and ln.top > 2800:
+            ln.cls = "head"
+            st["sheet_signatures"] += 1
     body = [ln for ln in lines if not ln.cls]
     ln_score: dict[int, float] = {}
     # foot-notes: a tail block at the page foot set at note pitch, after a larger gap, usually opening with a mark
@@ -168,7 +173,38 @@ def _sutra_start(text: str, expect: int) -> bool:
     return bool(m) and expect in P.num_candidates(m.group(1))
 
 
-def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
+_ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4}
+
+
+def read_synopsis(text: str) -> dict[tuple[int, int], str]:
+    """Woods' introduction lists every sūtra ('i. 1 Now the exposition of yoga …, i. 2 Yoga is …'). Its opening
+    words confirm a numbered line in the body as the sūtra and not a numbered list item of the Comment."""
+    starts = [m.start() for m in re.finditer(r"translated\s+in\s+groups", text)]
+    if not starts:
+        return {}
+    region = text[starts[-1]:starts[-1] + 60000]
+    ms = list(re.finditer(r"\b(i|ii|iii|iv)\s*\.\s+(\d{1,2})\s+(?=[A-Z\[(])", region))
+    out: dict[tuple[int, int], str] = {}
+    for m, nx in zip(ms, ms[1:] + [None]):
+        body = region[m.end():nx.start() if nx else m.end() + 400]
+        out.setdefault((_ROMAN[m.group(1)], int(m.group(2))), re.sub(r"\s+", " ", body)[:120])
+    return out
+
+
+def _words(t: str) -> list[str]:
+    return re.findall(r"[a-z]{2,}", t.lower())
+
+
+def _agrees(line: str, synopsis_entry: str | None) -> bool:
+    """At least two of the line's first four words open the synopsis entry too (True when there is no entry)."""
+    if not synopsis_entry:
+        return True
+    a, b = _words(re.sub(r"^\S{1,3}?[.,]\s+", "", line))[:4], set(_words(synopsis_entry)[:10])
+    return len(set(a) & b) >= min(2, len(set(a)))
+
+
+def segment(pages: list[list[Line]], st: Counter,
+            synopsis: dict[tuple[int, int], str] | None = None) -> tuple[list[Seg], dict]:
     """Walk the body in reading order and cut it into sūtra / Comment / Explanation segments."""
     segs: list[Seg] = []
     pada, sutra, started, ended = 0, 0, False, False
@@ -187,8 +223,8 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
     for page in pages:
         if ended:
             break
-        prev_right = None
-        for ln in page:
+        for idx, ln in enumerate(page):
+            nxt = page[idx + 1] if idx + 1 < len(page) else None
             if ln.cls in ("V", "C"):
                 ln.text = strip_marks(ln.text, st)
             t = ln.text.strip()
@@ -218,6 +254,9 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
                 # the next number, or the one after it when a sūtra is not printed on its own (3.20 appears only
                 # inside Vācaspati's explanation; Woods' note says Vijñāna Bhikṣu omits it)
                 hit = next((n for n in (expect, expect + 1) if n <= COUNTS[pada] and _sutra_start(t, n)), None)
+                if hit is not None and not _agrees(t, (synopsis or {}).get((pada, hit))):
+                    st["numbered_line_not_the_sutra_per_synopsis"] += 1
+                    hit = None
             if hit is not None:
                 if hit != expect:
                     st["sutra_not_printed_separately"] += 1
@@ -231,24 +270,30 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
                 if lead is not None:          # the Comment's lead-in belongs to this sūtra
                     lead.sutra = sutra
                 num = re.match(r"^\S{1,3}?[.,]\s+", t).end()
-                rest = _after_sutra_end(t, num)
-                if rest:
+                rest = _after_sutra_end(t, num) or _sutra_stop(t, ln, nxt, num)
+                if rest is not None:
                     in_sutra = 0
-                    seg.paras[-1] = [_with_text(ln, t[:len(t) - len(rest)].rstrip())]
-                    new("vyasa", sutra).paras.append([_with_text(ln, rest)])
+                    if rest:
+                        seg.paras[-1] = [_with_text(ln, t[:len(t) - len(rest)].rstrip())]
+                        new("vyasa", sutra).paras.append([_with_text(ln, rest)])
                 continue
-            if in_sutra and ln.para == sutra_para:
-                # the sūtra is its OCR paragraph (a sūtra may have two sentences: 3.17); the Comment can run on
-                # in the same paragraph only after a 'i.'-style mark
-                rest = _after_sutra_end(t)
-                if rest:
-                    cur.paras[-1].append(_with_text(ln, t[:len(t) - len(rest)].rstrip()))
-                    new("vyasa", sutra).paras.append([_with_text(ln, rest)])
+            if in_sutra and (ln.para == sutra_para or (not _sutra_end(cur.paras[-1][-1].text) and ln.h >= 41)):
+                # The sūtra is set in its own type (pitch ~70 px, word height ~46 px) and may have two sentences
+                # (3.17). The OCR paragraph sometimes runs on into the Comment and sometimes splits the sūtra
+                # line by line, so the sūtra goes on until a stop where the line is short or the next line is in
+                # Comment type (a stop is never followed by lines in the small Explanation type: h < 41).
+                rest = _after_sutra_end(t) or _sutra_stop(t, ln, nxt)
+                if rest is not None:
                     in_sutra = 0
+                    if rest:
+                        cur.paras[-1].append(_with_text(ln, t[:len(t) - len(rest)].rstrip()))
+                        new("vyasa", sutra).paras.append([_with_text(ln, rest)])
+                    else:
+                        cur.paras[-1].append(ln)
                     continue
                 cur.paras[-1].append(ln)
                 in_sutra += 1
-                if in_sutra > 6:              # an OCR paragraph that swallowed the Comment: cut at a stop
+                if in_sutra > 6:
                     st["sutra_end_not_found"] += 1
                     in_sutra = 0
                 continue
@@ -281,7 +326,29 @@ def segment(pages: list[list[Line]], st: Counter) -> tuple[list[Seg], dict]:
 
 
 def _sutra_end(t: str) -> bool:
-    return bool(re.search(r"[.?!][\]\)'\"’”]*\s*$", t))
+    """The text ends a sentence, or ends with the dash after which Vyāsa completes the sūtra (2.47)."""
+    return bool(re.search(r"(?:[.?!][\]\)'\"’”]*|—)\s*$", t))
+
+
+_STOP = re.compile(r"[.?!][\]\)'\"’”]*(?:\s+(?=[A-Z\[(«])|\s*$)")
+
+
+_JUNK_TAIL = re.compile(r"[.?!]\s+[^A-Za-z\s]*[a-z]{0,2}[^A-Za-z\s]+$")     # 'Self. wv**"^' (scan noise after the stop)
+
+
+def _sutra_stop(t: str, ln: Line, nxt: Line | None, start: int = 0) -> str | None:
+    """Where the sūtra ends in this line: None = it goes on; '' = at the line's end; else the Comment text after it."""
+    stops = [m for m in _STOP.finditer(t, start)]
+    comment_next = (nxt is None or nxt.top - ln.top >= 75 or nxt.h >= 48.5)
+    if _JUNK_TAIL.search(t[start:]):
+        return ""
+    if not stops:                      # a short last line without a stop ('… for the sight of the self-')
+        return "" if (ln.short and comment_next) else None
+    if stops[-1].end() == len(t):
+        return "" if (ln.short or comment_next) else None
+    if comment_next:
+        return t[stops[0].end():]
+    return None
 
 
 def _after_sutra_end(t: str, start: int = 0) -> str:
@@ -305,11 +372,12 @@ def strip_marks(text: str, st: Counter) -> str:
 
 
 def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imprint: str,
-          out_dir: Path | None = None, ref_vocab: set | None = None) -> dict:
+          out_dir: Path | None = None, ref_vocab: set | None = None,
+          synopsis: dict[tuple[int, int], str] | None = None) -> dict:
     st: Counter = Counter()
     for page in pages:
         classify_page(page, st)
-    segs, found = segment(pages, st)
+    segs, found = segment(pages, st, synopsis)
     book_lines = [ln.text for pg in pages for ln in pg if ln.cls in ("V", "C")]
     vocab = ia_ocr.Vocab(book_lines, ref_vocab or set())
 
@@ -411,7 +479,8 @@ def run(offline: bool = False, out_dir: Path | None = None) -> dict:
     imprint = ia_ocr.check_imprint(text, r"YOGA-SYSTEM\s+OF\s+PATANJALI[\s\S]{0,900}?1914", window=8000)
     url_xml, _x, raw_xml = P.ia_text(IDENT, XML, offline)
     pages = read_lines(raw_xml)
-    return build(pages, url_txt, url_xml, P.sha256(raw_xml), imprint, out_dir, ia_ocr.reference_vocab())
+    return build(pages, url_txt, url_xml, P.sha256(raw_xml), imprint, out_dir, ia_ocr.reference_vocab(),
+                 read_synopsis(text))
 
 
 if __name__ == "__main__":
