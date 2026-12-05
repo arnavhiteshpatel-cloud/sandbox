@@ -1,0 +1,1 @@
+{"system": "ref-claude", "run_id": "20261205T122009Z-30106", "id": "D007", "turn": 1, "attempt": 1, "kind": "chat_json", "stage": "understand", "seconds": 92.235, "first_token_s": null, "in_chars": 8353, "out_chars": 8311, "est_out_tokens": 2078, "max_tokens": 2600, "error": null, "at": "2026-12-05T12:21:47+00:00"}
