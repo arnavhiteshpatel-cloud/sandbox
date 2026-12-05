@@ -15,8 +15,8 @@ time the case file (summary, underlying question, values in tension, the person'
 nearest situations and notes; their curated loci become retrieval candidates carrying a rationale (the curator's
 `why`), and the concepts they carry are expanded one hop through the concept graph.
 
-Only entries whose `status` is in the configured set are used (default draft+checked while the checkers work;
-ANANTA_KNOWLEDGE_STATUS=checked restricts to checked entries).
+Only entries whose `status` is in the configured set are used (default: checked only;
+ANANTA_KNOWLEDGE_STATUS=draft,checked adds drafts for experiments).
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ import numpy as np
 
 from ..paths import REPO_ROOT, vectors_dir
 
-DEFAULT_STATUS = ("draft", "checked")
+DEFAULT_STATUS = ("checked",)  # runtime uses checked entries only (LEDGER decision); ANANTA_KNOWLEDGE_STATUS=draft,checked for experiments
 USE_WEIGHT = {"primary": 1.0, "supporting": 0.8, "contrast": 0.45}
 # concept-graph edges followed from an active concept, with the weight passed on (one hop)
 EDGE_WEIGHT = {("remedy_for", "in"): 0.8,    # X remedy_for ACTIVE  → X
