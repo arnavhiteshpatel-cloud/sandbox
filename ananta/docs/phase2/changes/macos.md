@@ -84,7 +84,8 @@ Tests: `tests/test_hardware.py` (21 tests, about 5 s). Run `PYTHONPATH=. python 
     candidate won, which would have kept 24 GB Macs on the 12B forever.
   - The profile's `llm_model`, `llm_num_ctx` and `hw_profile` are saved.
   - `depth` is set only when no depth is stored yet, or when a profile is chosen explicitly.
-  - A model the person chose themselves (a tag that is not in the catalog) is kept.
+  - A model the person chose themselves (an installed tag that is not in the catalog) is kept, and nothing is
+    downloaded.
   - With Ollama older than 0.40.21, nothing is pulled.
 
   Tests: `test_setup_downloads_the_fitting_model_and_saves_the_profile`,
