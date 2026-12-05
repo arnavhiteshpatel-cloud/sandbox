@@ -248,8 +248,9 @@
           "category": "office"
         }
       ],
-      "source_page": "https://data.louisvilleky.gov/ (Active Construction Permits)",
-      "license": "Louisville Metro Open Data; license text not retrieved (verify before redistribution)."
+      "license": "Louisville Metro Open Data; license text not retrieved (verify before redistribution).",
+      "url_template": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/active_construction_permits/FeatureServer/0/query?where=PERMIT_NUMBER%3D%27{PERMIT_NUMBER}%27&outFields=*&f=html",
+      "_url_note": "Per-permit link = the public ArcGIS query page for that permit number (audit SE-06). Dataset portal: https://data.louisvilleky.gov/"
     }
   ]
 }

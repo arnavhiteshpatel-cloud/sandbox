@@ -49,9 +49,21 @@ def query_leads(con, need="equipment_finance", state=None, tier=None, min_score=
         exp = json.loads(r.pop("explanation_json"))
         r["flags"] = ",".join(exp.get("flags", []))
         r["reasons"] = " | ".join(f"{x['points']:+.0f} {x['why']}" for x in exp["parts"])
-        r["evidence_urls"] = " ".join(sorted({x["url"] for x in exp["parts"] if x.get("url")}))
+        # audit SE-05/06: only http(s) URLs without whitespace survive into reports and dashboards
+        r["evidence_urls"] = " ".join(sorted({x["url"] for x in exp["parts"] if _safe_url(x.get("url"))}))
         r["top_signal"] = next((x.get("title") for x in exp["parts"] if x.get("title")), "")
     return rows
+
+
+def _safe_url(u) -> bool:
+    return isinstance(u, str) and u.lower().startswith(("https://", "http://")) and not any(c.isspace() for c in u)
+
+
+def _cell(v):
+    """Audit SE-04: neutralise spreadsheet formulas (=, +, -, @, tab, CR) in exported text cells."""
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + v
+    return v
 
 
 EXPORT_COLS = ["entity_id", "display_name", "state", "city", "zip", "email", "phone", "need", "score", "tier",
@@ -67,7 +79,7 @@ def export(rows, path: str, fmt: str = "csv"):
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=EXPORT_COLS, extrasaction="ignore")
             w.writeheader()
-            w.writerows(rows)
+            w.writerows([{k: _cell(v) for k, v in r.items()} for r in rows])
     return path
 
 
@@ -85,15 +97,19 @@ def digest_markdown(rows, need, days, max_items=25) -> str:
 
 
 def send_email(subject: str, body: str, to: str):
-    """SMTP settings from environment: SE_SMTP_HOST, SE_SMTP_PORT, SE_SMTP_USER, SE_SMTP_PASS, SE_SMTP_FROM."""
+    """SMTP settings from environment: SE_SMTP_HOST, SE_SMTP_PORT, SE_SMTP_USER, SE_SMTP_PASS, SE_SMTP_FROM,
+    SE_SMTP_SSL=1 for implicit TLS (port 465); otherwise STARTTLS (port 587)."""
     host = os.environ.get("SE_SMTP_HOST")
     if not host:
         raise RuntimeError("SE_SMTP_HOST not set; digest written to file only")
     msg = EmailMessage()
     msg["Subject"], msg["From"], msg["To"] = subject, os.environ.get("SE_SMTP_FROM", os.environ.get("SE_SMTP_USER")), to
     msg.set_content(body)
-    with smtplib.SMTP(host, int(os.environ.get("SE_SMTP_PORT", "587"))) as s:
-        s.starttls()
+    ssl_mode = os.environ.get("SE_SMTP_SSL") == "1"
+    port = int(os.environ.get("SE_SMTP_PORT", "465" if ssl_mode else "587"))
+    with (smtplib.SMTP_SSL(host, port, timeout=60) if ssl_mode else smtplib.SMTP(host, port, timeout=60)) as s:
+        if not ssl_mode:
+            s.starttls()
         if os.environ.get("SE_SMTP_USER"):
             s.login(os.environ["SE_SMTP_USER"], os.environ["SE_SMTP_PASS"])
         s.send_message(msg)
@@ -135,19 +151,20 @@ function draw(){const q=document.getElementById('q').value.toLowerCase();
 const rows=D.filter(r=>(!st.value||r.state==st.value)&&(!tier.value||r.tier==tier.value)&&(!typ.value||(r.signal_types||'').split(',').includes(typ.value))
 &&(!q||(r.display_name+' '+r.city+' '+r.top_signal+' '+r.categories).toLowerCase().includes(q)))
 .sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
-cnt.textContent=rows.length+' shown';
+cnt.textContent=(rows.length>1500?'1500 of '+rows.length:rows.length)+' shown';
 tb.innerHTML=rows.slice(0,1500).map(r=>`<tr><td class="n"><span class="t t${r.tier}">${r.tier}</span> ${Math.round(r.score)}</td>
 <td><b>${esc(r.display_name)}</b>${r.flags?` <small>(${esc(r.flags)})</small>`:''}<br><small>${esc(r.email||'')} ${esc(r.phone||'')}</small></td>
 <td>${esc(r.city)}, ${esc(r.state)} ${esc(r.zip)}</td><td>${esc((r.signal_types||'').replaceAll(',',', '))}</td><td>${esc(r.last_signal)}</td>
 <td>${esc(r.top_signal)}<details><summary>score breakdown & sources</summary><div class="why">${esc(r.reasons.replaceAll(' | ','\\n'))}</div>
-${r.evidence_urls.split(' ').filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">source</a>`).join(' ')}</details></td></tr>`).join('');}
+${r.evidence_urls.split(' ').filter(u=>/^https?:[/][/]/i.test(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">source</a>`).join(' ')}</details></td></tr>`).join('');}
 ['q','st','tier','typ'].forEach(i=>document.getElementById(i).addEventListener('input',draw));
 document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{dir=key==th.dataset.k?-dir:-1;key=th.dataset.k;draw()});draw();
 </script></body></html>"""
 
 
 def dashboard(rows, need, path, ts):
-    data = json.dumps(rows).replace("</", "<\\/")
+    # audit SE-09: escape every '<' so no field can close the script or open an HTML comment
+    data = json.dumps(rows).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     page = (DASH.replace("__NEED__", html.escape(need)).replace("__TS__", html.escape(ts))
             .replace("__N__", str(len(rows))).replace("__DATA__", data))
     Path(path).parent.mkdir(parents=True, exist_ok=True)

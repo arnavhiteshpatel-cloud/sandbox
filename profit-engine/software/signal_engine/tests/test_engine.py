@@ -206,3 +206,95 @@ def test_pending_authority_ignored_for_equipment_finance(con, scoring):
     score_all(con, scoring)
     needs = {r[0] for r in con.execute("SELECT need FROM scores WHERE entity_id=?", (eid,))}
     assert "commercial_insurance" in needs and "equipment_finance" not in needs
+
+
+# ---- audit regressions (deliverables/09_audit_technical_raw.md) ------------------
+def test_se01_every_contact_on_a_permit_gets_a_signal(con, sources):
+    cfg = src(sources, "chi_permits")
+    row = dict(load("chi_permits.json")[0])
+    for k in list(row):
+        if k.startswith("contact_"):
+            row.pop(k)
+    row.update({"contact_1_type": "CONTRACTOR-ELECTRICAL", "contact_1_name": "SPARKY ELECTRIC INC",
+                "contact_2_type": "OWNER", "contact_2_name": "TACO PALACE LLC",
+                "contact_3_type": "CONTRACTOR-GENERAL CONTRACTOR", "contact_3_name": "BIG BUILD CORP"})
+    socrata.process_rows(con, cfg, [row])
+    names = {r[0] for r in con.execute("SELECT e.display_name FROM signals s JOIN entities e ON e.id=s.entity_id")}
+    assert {"SPARKY ELECTRIC INC", "TACO PALACE LLC", "BIG BUILD CORP"} <= names
+
+
+def test_se02_conflicting_ids_never_merge(con):
+    a = resolve(con, "Same Name Trucking LLC", state="IL", ids={"usdot": "111"})
+    b = resolve(con, "Same Name Trucking LLC", state="IL", ids={"usdot": "222"})
+    assert a != b
+    assert resolve(con, "anything", state="IL", ids={"usdot": "111"}) == a
+    assert norm_name("PA Trucking LLC") == "PA TRUCKING"
+
+
+def test_se03_abbreviations_and_ampersand_merge(con):
+    a = resolve(con, "MK CONSTRUCTION & BUILDERS, INC.", state="IL", zip_code="60601")
+    assert resolve(con, "MK CONSTRUCTION BUILDERS INC", state="IL", zip_code="60601") == a
+    assert norm_name("ACME MECH SVCS") == norm_name("Acme Mechanical Services LLC")
+
+
+def test_se04_csv_formula_injection(tmp_path):
+    p = reports.export([{"display_name": "=HYPERLINK(\"x\")", "reasons": "+40 rule", "top_signal": "@SUM(1+1)"}],
+                       str(tmp_path / "x.csv"))
+    txt = open(p).read()
+    assert "'=HYPERLINK" in txt and "'+40" in txt and "'@SUM" in txt
+
+
+def test_se05_09_dashboard_is_inert(tmp_path):
+    row = {"entity_id": 1, "display_name": "<!--<script>x</script>", "state": "IL", "city": "C", "zip": "", "email": "",
+           "phone": "", "score": 50, "tier": "B", "flags": "", "status": "new", "last_signal": "2026-12-01",
+           "signal_types": "t", "categories": "", "top_signal": "t", "reasons": "r",
+           "evidence_urls": "javascript:alert(1) https://ok.example/x"}
+    html_ = open(reports.dashboard([row], "equipment_finance", str(tmp_path / "d.html"), "now")).read()
+    data = html_.split("const D=")[1].split(";const tb")[0]
+    assert "<" not in data and "javascript:alert(1) https" in data   # data inert; JS filter drops non-http links
+    assert "filter(u=>/^https?:[/][/]/i.test(u))" in html_
+
+
+def test_se07_individuals_not_scored(con, scoring):
+    eid = resolve(con, "DOUGLAS J MININGER", state="WI", ids={"usdot": "77"}, phone="6085551234")
+    con.execute("INSERT INTO signals(entity_id, source_id, signal_type, signal_date, amount, category, title, details_json, created_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?)", (eid, "fmcsa", "authority_pending", date.today().isoformat(), 1, "trucking",
+                                                "t", json.dumps({"org": "SOLE PROPRIETORSHIP"}), "now"))
+    score_all(con, scoring)
+    assert con.execute("SELECT COUNT(*) FROM scores WHERE entity_id=?", (eid,)).fetchone()[0] == 0
+
+
+def test_se08_schema_change_fails_loudly(con, sources):
+    import pytest
+    cfg = src(sources, "chi_permits")
+    with pytest.raises(RuntimeError):
+        socrata.process_rows(con, cfg, [{"renamed_id": "1", "renamed_date": "2026-12-01"}])
+    with pytest.raises(RuntimeError):
+        usaspending.run(con, dict(src(sources, "usaspending_awards"), states=["KY"]), date(2026, 11, 1), date(2026, 12, 4),
+                        fetch=lambda *a, **k: {"data": []})
+
+
+def test_se10_suppressed_signal_adds_no_penalty(con, scoring):
+    eid = resolve(con, "Acme Fleet Inc", state="IL", ids={"usdot": "55"})
+    ins = lambda t, title, amt: con.execute(
+        "INSERT INTO signals(entity_id, source_id, signal_type, signal_date, amount, category, title, details_json, created_at)"
+        " VALUES (?,?,?,?,?,?,?,?,?)", (eid, "fmcsa", t, date.today().isoformat(), amt, "trucking", title, "{}", "now"))
+    ins("new_motor_carrier", "New USDOT 55: PRIVATE PROPERTY, 10 power unit(s)", 10)
+    score_all(con, scoring, ["equipment_finance"])
+    s1 = con.execute("SELECT score FROM scores WHERE entity_id=?", (eid,)).fetchone()[0]
+    ins("new_motor_carrier", "New USDOT 55: AUTHORIZED FOR HIRE, 10 power unit(s)", 10)   # weaker same-event signal with startup flag
+    con.execute("UPDATE signals SET record_id=id")
+    score_all(con, scoring, ["equipment_finance"])
+    assert con.execute("SELECT score FROM scores WHERE entity_id=?", (eid,)).fetchone()[0] >= s1
+
+
+def test_cli_smoke(tmp_path):
+    """Every CLI command parses and runs against an empty database (catches syntax/regression errors in cli.py)."""
+    from signalengine.cli import main
+    db = str(tmp_path / "t.db")
+    assert main(["--db", db, "status"]) == 0
+    assert main(["--db", db, "score"]) == 0
+    assert main(["--db", db, "reprocess"]) == 0
+    assert main(["--db", db, "renormalize"]) == 0
+    assert main(["--db", db, "mark", "99999", "contacted"]) == 2
+    assert main(["--db", db, "export", "--out", str(tmp_path / "x.csv")]) == 0

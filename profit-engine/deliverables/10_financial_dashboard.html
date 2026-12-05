@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit Engine: financial scenarios</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--border:#e3e3e0;--grid:#ececea;--text-primary:#191919;--text-secondary:#666666;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--target:#191919;--neg:#ec4647}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#2a2a2a;
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--target:#efefef;--neg:#eb6263}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#2a2a2a;
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--target:#efefef;--neg:#eb6263}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:20px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--text-secondary);margin:0 0 12px;max-width:980px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button,.btn{font:inherit;padding:6px 12px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:6px;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--text-primary);font-weight:600}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--border);border-radius:8px;margin:0 0 10px;padding:8px 10px}
+legend{color:var(--text-secondary);font-size:12px;padding:0 4px}
+label.in{display:grid;grid-template-columns:1fr 92px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+input[type=number]{font:inherit;width:92px;padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-primary)}
+.scen{display:flex;gap:6px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{border:1px solid var(--border);border-radius:8px;padding:10px}
+.tile .k{color:var(--text-secondary);font-size:12px}.tile .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tt{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;min-width:150px;z-index:2}
+.tt .row{display:flex;align-items:center;gap:6px}.tt .row b{font-variant-numeric:tabular-nums}.tt .key{width:12px;height:2px;display:inline-block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:14px;height:2px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;color:var(--text-secondary)}
+.note{font-size:12px;color:var(--text-secondary)}
+.badge{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:10px;padding:1px 8px;margin-left:6px;color:var(--text-secondary)}
+.neg{color:var(--neg)}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<h1>Profit Engine: financial scenarios</h1>
+<p class="sub">Every number on this page is an <b>estimate</b> computed from the inputs on the left. Defaults come from the red-team and research models
+(research/RT_redteam/RT3_category_b.md, research/E_boring_software, research/F_acquisitions, research/L_atlas). Change any input and the
+charts, tiles and tables recompute. Nothing here is observed revenue. Inputs are saved in this browser only.
+<button class="btn" id="themeBtn" type="button" style="margin-left:8px">Toggle dark/light</button>
+<button class="btn" id="resetBtn" type="button">Reset all inputs</button></p>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panel"></div>
+</div>
+<script>
+"use strict";
+const fmt = v => (v < 0 ? "−$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
+const fmtK = v => (v < 0 ? "−$" : "$") + (Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(2) + "M" : Math.round(Math.abs(v) / 1e3) + "k");
+const SC = ["conservative", "base", "optimistic"];
+const SC_LABEL = {conservative: "Conservative", base: "Base", optimistic: "Optimistic"};
+const SC_VAR = {conservative: "--series-2", base: "--series-1", optimistic: "--series-3"};
+const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+
+/* ---------------- models ---------------- */
+const MODELS = {
+atlas: {
+  title: "Atlas brokerage, 5 years (Category B)",
+  blurb: "Owner income before tax (EBITDA) for a dealer-led equipment-finance brokerage that adds 1099 reps. Target band: $300–400k/yr. " +
+         "Revenue per deal = points + spread paid by funders. Reps are hired at the start of a year, ramp for some months, then close a steady number of deals. " +
+         "A share of hires fail and cost their draw without producing.",
+  horizon: "year",
+  fields: [
+    ["Deal economics", [["rev", "Net revenue per funded deal ($)"], ["payout", "Rep commission share (%)"]]],
+    ["Owner production (deals / month)", [["o1", "Year 1"], ["o2", "Year 2"], ["o3", "Years 3–5"]]],
+    ["Reps", [["h2", "Reps hired in Y2"], ["h3", "Reps hired in Y3"], ["h4", "Reps hired in Y4"], ["h5", "Reps hired in Y5"],
+              ["fail", "Hires that fail (%)"], ["ramp", "Ramp before producing (months)"], ["rdeals", "Deals / productive rep / month"], ["draw", "Cost per failed hire ($)"]]],
+    ["Overhead", [["oh1", "Fixed overhead Y1 ($/yr)"], ["ohg", "Overhead growth per rep ($/yr)"], ["proc", "Processor cost ($/yr)"], ["procCap", "Deals/month per processor"]]],
+  ],
+  defaults: {
+    conservative: {rev: 2500, payout: 40, o1: 1.0, o2: 2.0, o3: 2.5, h2: 2, h3: 2, h4: 2, h5: 2, fail: 60, ramp: 6, rdeals: 2.5, draw: 12000, oh1: 32000, ohg: 4000, proc: 55000, procCap: 35},
+    base:         {rev: 3000, payout: 40, o1: 2.0, o2: 3.0, o3: 3.0, h2: 2, h3: 4, h4: 4, h5: 4, fail: 50, ramp: 6, rdeals: 4.0, draw: 10000, oh1: 35000, ohg: 3000, proc: 55000, procCap: 35},
+    optimistic:   {rev: 3500, payout: 40, o1: 3.5, o2: 4.0, o3: 4.0, h2: 2, h3: 4, h4: 4, h5: 4, fail: 40, ramp: 5, rdeals: 5.0, draw: 9000, oh1: 35000, ohg: 3000, proc: 55000, procCap: 35},
+  },
+  run(p) {
+    const rows = []; let survivors = [];   // survivors: list of hire year
+    for (let y = 1; y <= 5; y++) {
+      const hires = y === 1 ? 0 : p["h" + y] || 0;
+      const ok = Math.round(hires * (1 - p.fail / 100)), failed = hires - ok;
+      for (let i = 0; i < ok; i++) survivors.push(y);
+      const ownerDeals = 12 * (y === 1 ? p.o1 : y === 2 ? p.o2 : p.o3);
+      let repDeals = 0;
+      for (const hy of survivors) repDeals += p.rdeals * (hy === y ? Math.max(0, 12 - p.ramp) : 12);
+      const deals = ownerDeals + repDeals, revenue = deals * p.rev;
+      const commissions = repDeals * p.rev * p.payout / 100;
+      const processors = deals / 12 > 8 ? Math.max(0.5, Math.ceil(deals / 12 / p.procCap * 2) / 2) : 0;
+      const overhead = p.oh1 + p.ohg * survivors.length + processors * p.proc + failed * p.draw;
+      rows.push({period: "Y" + y, deals, revenue, commissions, overhead, ebitda: revenue - commissions - overhead, reps: survivors.length});
+    }
+    return rows;
+  },
+  cols: [["deals", "Funded deals", v => Math.round(v)], ["reps", "Productive reps", v => v], ["revenue", "Revenue", fmt], ["commissions", "Rep commissions", fmt], ["overhead", "Overhead + failed hires", fmt], ["ebitda", "Owner EBITDA", fmt]],
+  target: [300000, "Target $300k"],
+  tiles(r) { const y5 = r.base.at(-1).ebitda, first = r.base.findIndex(x => x.ebitda >= 300000);
+    return [["Base Y5 owner EBITDA", fmtK(y5)], ["Base: first year ≥ $300k", first < 0 ? "not reached" : "Y" + (first + 1)],
+            ["Conservative Y5", fmtK(r.conservative.at(-1).ebitda)], ["Optimistic Y5", fmtK(r.optimistic.at(-1).ebitda)],
+            ["Base 5-yr cumulative", fmtK(r.base.reduce((a, x) => a + x.ebitda, 0))]]; },
+  note: "Not modelled: taxes, owner salary, bonds/registration timing, commission clawbacks on early defaults, credit facilities. " +
+        "RT3's separate estimate: base Y5 ≈ $321k, conservative ≈ $120k, optimistic ≈ $800k. Sensitivity order (RT3): rep productivity, revenue per deal, deals per active dealer.",
+},
+ecpr: {
+  title: "Certified-payroll bridge SaaS (E02, Category A)",
+  blurb: "Monthly net profit for a self-serve tool that turns a payroll export into WH-347 PDFs and California eCPR XML. " +
+         "Customers arrive from search and the free converter; some leave every month. The owner's hours are valued at an hourly rate so 'net' means profit after your time.",
+  horizon: "month",
+  fields: [
+    ["Demand", [["start", "New customers / month at launch"], ["growth", "Monthly growth in new customers (%)"], ["cap", "Max new customers / month"], ["churn", "Monthly churn (%)"]]],
+    ["Price & cost", [["price", "Price ($/month)"], ["fees", "Payment fees (%)"], ["fixed", "Hosting + tools ($/month)"], ["hrs", "Owner support hours / week"], ["rate", "Value of owner hour ($)"], ["build", "Build cost (owner hours, one-off)"]]],
+  ],
+  defaults: {
+    conservative: {start: 0.5, growth: 5, cap: 3, churn: 6, price: 49, fees: 4, fixed: 60, hrs: 3, rate: 40, build: 240},
+    base:         {start: 1, growth: 10, cap: 6, churn: 4.5, price: 69, fees: 4, fixed: 60, hrs: 2.5, rate: 40, build: 240},
+    optimistic:   {start: 2, growth: 12, cap: 12, churn: 3.5, price: 89, fees: 4, fixed: 80, hrs: 2, rate: 40, build: 240},
+  },
+  run(p) {
+    const rows = []; let cust = 0, newc = p.start, cum = -p.build * p.rate;
+    for (let m = 1; m <= 24; m++) {
+      cust = cust * (1 - p.churn / 100) + newc;
+      newc = Math.min(p.cap, newc * (1 + p.growth / 100));
+      const revenue = cust * p.price, cost = revenue * p.fees / 100 + p.fixed + p.hrs * 4.33 * p.rate;
+      const net = revenue - cost; cum += net;
+      rows.push({period: "M" + m, customers: cust, revenue, cost, ebitda: net, cum});
+    }
+    return rows;
+  },
+  cols: [["customers", "Customers", v => v.toFixed(1)], ["revenue", "Revenue", fmt], ["cost", "Costs incl. owner time", fmt], ["ebitda", "Net / month", fmt], ["cum", "Cumulative (after build)", fmt]],
+  target: [200, "Category A floor $200/mo"],
+  tiles(r) { const b = r.base, be = b.findIndex(x => x.ebitda > 0), pb = b.findIndex(x => x.cum > 0);
+    return [["Base net, month 12", fmt(b[11].ebitda)], ["Base net, month 24", fmt(b[23].ebitda)], ["Base: first profitable month", be < 0 ? "none in 24 mo" : "M" + (be + 1)],
+            ["Base: build cost repaid", pb < 0 ? "not within 24 mo" : "M" + (pb + 1)], ["Conservative month 24", fmt(r.conservative[23].ebitda)]]; },
+  note: "Willingness to pay is observed from competitor prices ($49–400/mo); demand, growth and churn are unvalidated estimates. " +
+        "The free converter (software/ecpr_converter) exists to measure real demand before any paid build.",
+},
+acq: {
+  title: "Micro-SaaS / app acquisition (F-02, Category A)",
+  blurb: "Cash returned by buying a small verified-revenue business. Price is set from conservative seller's discretionary earnings (SDE) times a multiple, " +
+         "capped at 2.5x by the acquisition evaluator. Profit decays after the handover and a holdback protects against misrepresentation.",
+  horizon: "year",
+  fields: [
+    ["Deal", [["sde", "Conservative SDE ($/yr)"], ["mult", "Purchase multiple (x SDE)"], ["hold", "Holdback (%)"], ["costs", "Closing / escrow / DD costs ($)"]]],
+    ["After purchase", [["drop", "Year-1 drop at handover (%)"], ["decay", "Yearly change after Y1 (%)"], ["hrs", "Owner hours / week"], ["rate", "Value of owner hour ($)"], ["exit", "Exit multiple at Y5 (x SDE)"]]],
+  ],
+  defaults: {
+    conservative: {sde: 22000, mult: 2.5, hold: 20, costs: 2500, drop: 70, decay: -30, hrs: 6, rate: 40, exit: 1.0},
+    base:         {sde: 22000, mult: 2.25, hold: 20, costs: 2000, drop: 20, decay: -8, hrs: 5, rate: 40, exit: 2.0},
+    optimistic:   {sde: 22000, mult: 2.0, hold: 20, costs: 2000, drop: 0, decay: 12, hrs: 4, rate: 40, exit: 2.25},
+  },
+  run(p) {
+    const price = p.sde * p.mult, rows = []; let cum = -(price * (1 - p.hold / 100)) - p.costs, sde = p.sde * (1 - p.drop / 100);
+    for (let y = 1; y <= 5; y++) {
+      if (y > 1) sde *= 1 + p.decay / 100;
+      const own = p.hrs * 52 * p.rate;
+      let cash = sde - own;
+      if (y === 1) cash -= p.drop >= 50 ? 0 : price * p.hold / 100;   // holdback paid if no misrepresentation (drop < 50%)
+      if (y === 5) cash += Math.max(0, sde) * p.exit;
+      cum += cash;
+      rows.push({period: "Y" + y, sde, own, ebitda: cash, cum});
+    }
+    return rows;
+  },
+  cols: [["sde", "Business SDE", fmt], ["own", "Owner time cost", fmt], ["ebitda", "Cash to owner (after time)", fmt], ["cum", "Cumulative incl. price", fmt]],
+  target: null,
+  tiles(r) { return [["Purchase price (base)", fmt(MODELS.acq.params.base.sde * MODELS.acq.params.base.mult)], ["Base 5-yr cumulative", fmt(r.base.at(-1).cum)],
+                     ["Conservative 5-yr cumulative", fmt(r.conservative.at(-1).cum)], ["Optimistic 5-yr cumulative", fmt(r.optimistic.at(-1).cum)]]; },
+  note: "Cumulative = all cash after valuing owner time, minus the price (net of holdback), plus exit proceeds in Y5. In the conservative case the seller misrepresented: " +
+        "the holdback is kept by the buyer. RT3: deal flow is thin and every logged $15–100k listing carried red flags; treat this as a yield asset, not a business.",
+},
+funnel: {
+  title: "Signal Engine outreach funnel (Atlas side test)",
+  blurb: "How many funded deals a month the public-data lead feed could produce when the owner works the leads by hand. Defaults follow the RT3 red team " +
+         "(≈160 actionable leads/month after excluding start-up truckers). Compare the cost per funded deal with the dealer channel ($300–800, estimated).",
+  horizon: "month",
+  fields: [
+    ["Funnel", [["leads", "Actionable leads / month"], ["reach", "Reached (%)"], ["inmkt", "In market within 90 days (%)"], ["apply", "Apply (%)"], ["fund", "Funded (%)"]]],
+    ["Cost", [["mins", "Minutes per lead worked"], ["rate", "Value of owner hour ($)"], ["rev", "Net revenue per deal ($)"], ["tools", "Tools / data ($/month)"]]],
+  ],
+  defaults: {
+    conservative: {leads: 160, reach: 20, inmkt: 5, apply: 40, fund: 45, mins: 10, rate: 40, rev: 2500, tools: 20},
+    base:         {leads: 160, reach: 30, inmkt: 10, apply: 50, fund: 55, mins: 10, rate: 40, rev: 3000, tools: 20},
+    optimistic:   {leads: 160, reach: 40, inmkt: 15, apply: 55, fund: 60, mins: 8, rate: 40, rev: 3500, tools: 20},
+  },
+  run(p) {
+    const rows = [];
+    for (let m = 1; m <= 12; m++) {
+      const deals = p.leads * p.reach / 100 * p.inmkt / 100 * p.apply / 100 * p.fund / 100;
+      const hours = p.leads * p.mins / 60, cost = hours * p.rate + p.tools;
+      rows.push({period: "M" + m, deals, hours, cost, cac: deals ? cost / deals : Infinity, ebitda: deals * p.rev - cost});
+    }
+    return rows;
+  },
+  cols: [["deals", "Funded deals / month", v => v.toFixed(2)], ["hours", "Owner hours / month", v => v.toFixed(0)], ["cac", "Cost per funded deal", v => isFinite(v) ? fmt(v) : "n/a"], ["ebitda", "Net after time / month", fmt]],
+  target: null, flat: true,
+  tiles(r) { const b = r.base[0];
+    return [["Base funded deals / month", b.deals.toFixed(2)], ["Base cost per funded deal", isFinite(b.cac) ? fmt(b.cac) : "n/a"], ["Base owner hours / month", b.hours.toFixed(0)],
+            ["Conservative deals / month", r.conservative[0].deals.toFixed(2)], ["Optimistic deals / month", r.optimistic[0].deals.toFixed(2)]]; },
+  note: "Kill rule (RT3): stop the signal channel if 300 hand-worked leads over 90 days produce fewer than 2 funded deals. Every rate here is an estimate until " +
+        "`signalengine mark` outcomes exist.",
+},
+};
+
+/* ---------------- state ---------------- */
+const STORE = "pe-fin-v1";
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { saved = {}; }
+for (const [k, m] of Object.entries(MODELS)) m.params = JSON.parse(JSON.stringify(saved[k] || m.defaults));
+let current = "atlas", editing = "base";
+const persist = () => { const o = {}; for (const [k, m] of Object.entries(MODELS)) o[k] = m.params; try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} };
+
+/* ---------------- UI ---------------- */
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "text" ? (e.textContent = v) : e.setAttribute(k, v);
+  for (const c of kids) e.append(c); return e; };
+
+function renderTabs() {
+  const t = document.getElementById("tabs"); t.textContent = "";
+  for (const [k, m] of Object.entries(MODELS)) {
+    const b = el("button", {role: "tab", "aria-selected": String(k === current), type: "button", text: m.title.split(" (")[0]});
+    b.onclick = () => { current = k; renderTabs(); renderPanel(); }; t.append(b);
+  }
+}
+
+function renderPanel() {
+  const m = MODELS[current], panel = document.getElementById("panel"); panel.textContent = "";
+  const res = {}; for (const s of SC) res[s] = m.run(m.params[s]);
+  const head = el("div", {class: "card"}, el("h2", {text: m.title}), el("p", {class: "sub", text: m.blurb}));
+  const tiles = el("div", {class: "tiles"});
+  for (const [k, v] of m.tiles(res)) tiles.append(el("div", {class: "tile"}, el("div", {class: "k", text: k}), el("div", {class: "v", text: v})));
+  head.append(tiles); panel.append(head);
+
+  const g = el("div", {class: "grid"}); panel.append(g);
+  const form = el("div", {class: "card"});
+  const sc = el("div", {class: "scen", role: "radiogroup", "aria-label": "Scenario to edit"});
+  for (const s of SC) { const b = el("button", {class: "btn", type: "button", role: "radio", "aria-checked": String(s === editing), text: SC_LABEL[s]});
+    if (s === editing) b.style.fontWeight = "650", b.style.borderColor = css(SC_VAR[s]);
+    b.onclick = () => { editing = s; renderPanel(); }; sc.append(b); }
+  form.append(el("div", {class: "note", text: "Editing the scenario:"}), sc);
+  for (const [grp, fields] of m.fields) {
+    const fs = el("fieldset", {}, el("legend", {text: grp}));
+    for (const [key, lab] of fields) {
+      const inp = el("input", {type: "number", step: "any", value: String(m.params[editing][key]), "aria-label": lab});
+      inp.onchange = () => { const v = parseFloat(inp.value); if (isFinite(v)) { m.params[editing][key] = v; persist(); renderPanel(); } };
+      fs.append(el("label", {class: "in"}, el("span", {text: lab}), inp));
+    }
+    form.append(fs);
+  }
+  const rb = el("button", {class: "btn", type: "button", text: "Reset this model to defaults"});
+  rb.onclick = () => { m.params = JSON.parse(JSON.stringify(m.defaults)); persist(); renderPanel(); };
+  form.append(rb); g.append(form);
+
+  const right = el("div", {class: "card"});
+  const lg = el("div", {class: "legend"});
+  for (const s of SC) { const i = el("i"); i.style.background = css(SC_VAR[s]); lg.append(el("span", {}, i, SC_LABEL[s])); }
+  if (m.target) { const i = el("i"); i.style.borderTop = "1px dashed " + css("--target"); i.style.height = "0"; lg.append(el("span", {}, i, m.target[1])); }
+  right.append(el("div", {class: "note", text: (m.horizon === "year" ? "Per year" : "Per month") + ", by scenario. Hover or focus the chart for values."}), lg);
+  const ch = el("div", {class: "chart"}); right.append(ch);
+  lineChart(ch, res, m);
+  for (const s of SC) {
+    const d = el("details", s === "base" ? {open: ""} : {}); d.append(el("summary", {text: SC_LABEL[s] + " scenario table"}));
+    const t = el("table"); const hr = el("tr", {}, el("th", {text: m.horizon === "year" ? "Year" : "Month"}));
+    for (const [, lab] of m.cols) hr.append(el("th", {text: lab})); t.append(hr);
+    const rows = m.flat ? res[s].slice(0, 1) : res[s];
+    for (const r of rows) { const tr = el("tr", {}, el("td", {text: m.flat ? "Every month" : r.period}));
+      for (const [k, , f] of m.cols) { const td = el("td", {text: f(r[k])}); if (typeof r[k] === "number" && r[k] < 0 && k !== "deals") td.className = "neg"; tr.append(td); }
+      t.append(tr); }
+    d.append(t); right.append(d);
+  }
+  right.append(el("p", {class: "note", text: m.note}));
+  g.append(right);
+}
+
+/* ---------------- chart: 3-series line, one axis, crosshair tooltip ---------------- */
+function lineChart(host, res, m) {
+  const NS = "http://www.w3.org/2000/svg", W = 720, H = 300, L = 64, R = 96, T = 12, B = 28;
+  const n = res.base.length, xs = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1));
+  let vals = SC.flatMap(s => res[s].map(r => r.ebitda)); if (m.target) vals.push(m.target[0]);
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals); if (hi === lo) hi = lo + 1;
+  const step = niceStep((hi - lo) / 5); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const ys = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", m.title + ": line chart of " + (m.horizon === "year" ? "yearly" : "monthly") + " net by scenario; values are in the tables below.");
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); svg.append(e); return e; };
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    mk("line", {x1: L, x2: W - R, y1: ys(v), y2: ys(v), stroke: v === 0 ? css("--text-secondary") : css("--grid"), "stroke-width": 1});
+    const t = mk("text", {x: L - 8, y: ys(v) + 4, "text-anchor": "end", "font-size": 11, fill: css("--text-secondary")}); t.textContent = fmtK(v);
+  }
+  const every = Math.ceil(n / 12);
+  res.base.forEach((r, i) => { if (i % every === 0 || i === n - 1) { const t = mk("text", {x: xs(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: css("--text-secondary")}); t.textContent = r.period; } });
+  if (m.target) { mk("line", {x1: L, x2: W - R, y1: ys(m.target[0]), y2: ys(m.target[0]), stroke: css("--target"), "stroke-width": 1, "stroke-dasharray": "4 4", opacity: .6}); }
+  // end labels with leader-free nudging only when far apart; otherwise legend + tooltip carry identity
+  const ends = SC.map(s => ({s, y: ys(res[s].at(-1).ebitda), v: res[s].at(-1).ebitda})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  for (const s of SC) {
+    const pts = res[s].map((r, i) => `${xs(i)},${ys(r.ebitda)}`).join(" ");
+    mk("polyline", {points: pts, fill: "none", stroke: css(SC_VAR[s]), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"});
+    if (n <= 12) res[s].forEach((r, i) => mk("circle", {cx: xs(i), cy: ys(r.ebitda), r: 4, fill: css(SC_VAR[s]), stroke: css("--surface-1"), "stroke-width": 2}));
+  }
+  for (const e of ends) { const t = mk("text", {x: W - R + 8, y: e.y + 4, "font-size": 11, fill: css("--text-primary")}); t.textContent = SC_LABEL[e.s] + " " + fmtK(e.v); }
+  const hair = mk("line", {y1: T, y2: H - B, stroke: css("--text-secondary"), "stroke-width": 1, opacity: 0});
+  const hit = mk("rect", {x: L - 10, y: 0, width: W - L - R + 20, height: H, fill: "transparent", tabindex: 0, "aria-label": "Chart values; use arrow keys"});
+  host.append(svg);
+  const tt = el("div", {class: "tt", role: "status"}); host.append(tt);
+  let idx = n - 1;
+  const show = (i) => {
+    idx = Math.max(0, Math.min(n - 1, i)); hair.setAttribute("x1", xs(idx)); hair.setAttribute("x2", xs(idx)); hair.setAttribute("opacity", .5);
+    tt.textContent = ""; tt.append(el("div", {class: "note", text: res.base[idx].period}));
+    for (const s of SC) { const k = el("span", {class: "key"}); k.style.background = css(SC_VAR[s]);
+      tt.append(el("div", {class: "row"}, k, el("b", {text: fmt(res[s][idx].ebitda)}), el("span", {class: "note", text: SC_LABEL[s]}))); }
+    tt.style.display = "block"; const box = svg.getBoundingClientRect(), px = xs(idx) / W * box.width;
+    tt.style.left = Math.min(px + 12, box.width - 170) + "px"; tt.style.top = "8px";
+  };
+  hit.addEventListener("pointermove", ev => { const b = svg.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * W;
+    show(n === 1 ? 0 : Math.round((x - L) / ((W - L - R) / (n - 1)))); });
+  hit.addEventListener("pointerleave", () => { tt.style.display = "none"; hair.setAttribute("opacity", 0); });
+  hit.addEventListener("focus", () => show(idx)); hit.addEventListener("blur", () => { tt.style.display = "none"; hair.setAttribute("opacity", 0); });
+  hit.addEventListener("keydown", ev => { if (ev.key === "ArrowRight") { show(idx + 1); ev.preventDefault(); } if (ev.key === "ArrowLeft") { show(idx - 1); ev.preventDefault(); } });
+}
+function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1e-9)))), f = x / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+document.getElementById("themeBtn").onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark"; renderPanel(); };
+document.getElementById("resetBtn").onclick = () => { for (const m of Object.values(MODELS)) m.params = JSON.parse(JSON.stringify(m.defaults)); persist(); renderPanel(); };
+renderTabs(); renderPanel();
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ Works for any city/state portal on Socrata (Chicago, Kansas City, Iowa, DOT, ...
 from __future__ import annotations
 
 import re
+from urllib.parse import quote
 
 from ..db import insert_record
 from ..http import request_json
@@ -65,13 +66,16 @@ def run(con, cfg, since, until, fetch=None):
 def process_rows(con, cfg, rows):
     """Shared by every tabular adapter (Socrata, ArcGIS): one record per row, one signal per configured entity."""
     stats = {"fetched": 0, "new_records": 0, "signals": 0}
+    seen_keys = set()
     for row in rows:
         stats["fetched"] += 1
+        seen_keys.update(row)
         rid = str(row.get(cfg["id_field"]) or "")
         if not rid:
             continue
         date = (row.get(cfg["date_field"]) or "")[:10]
-        url = cfg.get("url_template", "").format(**{k: v for k, v in row.items() if isinstance(v, (str, int))}) \
+        url = cfg.get("url_template", "").format(**{k: quote(str(v), safe="") for k, v in row.items()
+                                                    if isinstance(v, (str, int, float))}) \
             if cfg.get("url_template") else cfg.get("source_page", "")
         record_id, is_new = insert_record(con, cfg["id"], rid, date, url, row)
         stats["new_records"] += int(is_new)
@@ -91,4 +95,13 @@ def process_rows(con, cfg, rows):
                           signal_date=date, state=state, city=city, zip_code=zp, amount=amount,
                           category=category, title=title, details=d, source_url=url):
                 stats["signals"] += 1
+    # audit SE-08: a renamed column must fail loudly instead of silently producing nothing
+    if stats["fetched"]:
+        need = {cfg["id_field"], cfg["date_field"]}
+        names = {spec["name_field"].format(i=(spec.get("index_range") or [1])[0]) for spec in cfg.get("entities", [])
+                 if spec.get("name_field")}
+        missing = sorted(k for k in need if k not in seen_keys)
+        if missing or (names and not names & seen_keys):
+            raise RuntimeError(f"{cfg['id']}: source fields missing from every row ({missing or sorted(names)}); "
+                               "the dataset schema probably changed - update config/sources.json")
     return stats

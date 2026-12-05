@@ -1,15 +1,19 @@
 """Entity resolution: map a (name, state, zip, ids) observation onto one business entity.
 
 Rules, in order (deterministic, explainable):
- 1. Same strong identifier (USDOT number, UEI, license account) -> same entity.
+ 1. Same strong identifier (USDOT number, UEI, license account) -> same entity (indexed table entity_ids).
  2. Same normalised name + same state -> same entity (zip may differ: HQ vs. job site).
  3. Fuzzy name (difflib ratio >= 0.93) + same state + same zip5 -> same entity.
-Otherwise a new entity is created. Names that normalise to fewer than 3 characters are never fuzzy-matched.
+ 4. Same 10-digit phone + same state + name similarity >= 0.6 -> same entity.
+Rules 2-4 never merge two observations whose strong identifiers CONFLICT (e.g. two carriers with the same name
+but different USDOT numbers stay separate - audit SE-02). Otherwise a new entity is created.
+Names that normalise to fewer than 3 characters are never fuzzy-matched.
 """
 from __future__ import annotations
 
 import difflib
 import json
+import re
 
 from .db import now_iso
 from .normalize import clean, norm_name, zip5
@@ -21,11 +25,23 @@ def _find_by_ids(con, ids: dict) -> int | None:
     for k, v in ids.items():
         if not v:
             continue
-        row = con.execute("SELECT id FROM entities WHERE json_extract(ids_json, ?) = ?",
-                          (f"$.{k}", str(v))).fetchone()
+        row = con.execute("SELECT entity_id FROM entity_ids WHERE id_key=? AND id_value=?", (k, str(v))).fetchone()
         if row:
-            return row["id"]
+            return row["entity_id"]
     return None
+
+
+def _conflicts(con, eid: int, ids: dict) -> bool:
+    """True if the candidate entity already holds a DIFFERENT value for any identifier type we carry."""
+    if not ids:
+        return False
+    have = json.loads(con.execute("SELECT ids_json FROM entities WHERE id=?", (eid,)).fetchone()["ids_json"] or "{}")
+    return any(k in have and str(have[k]) != str(v) for k, v in ids.items())
+
+
+def _digits(phone: str) -> str:
+    d = re.sub(r"\D", "", phone or "")
+    return d[-10:] if len(d) >= 10 else ""
 
 
 def resolve(con, name: str, state: str = "", city: str = "", zip_code: str = "",
@@ -38,16 +54,30 @@ def resolve(con, name: str, state: str = "", city: str = "", zip_code: str = "",
     z = zip5(zip_code)
     eid = _find_by_ids(con, ids) if ids else None
     if eid is None and nn:
-        row = con.execute("SELECT id FROM entities WHERE norm_name=? AND IFNULL(state,'')=?", (nn, state)).fetchone()
-        eid = row["id"] if row else None
+        for row in con.execute("SELECT id FROM entities WHERE norm_name=? AND IFNULL(state,'')=?", (nn, state)).fetchall():
+            if not _conflicts(con, row["id"], ids):
+                eid = row["id"]
+                break
     if eid is None and len(nn) >= 3 and z:
         first = nn.split()[0]
         cands = con.execute(
             "SELECT id, norm_name FROM entities WHERE IFNULL(state,'')=? AND zip=? AND norm_name LIKE ?",
             (state, z, first + "%")).fetchall()
-        best = max(cands, key=lambda r: difflib.SequenceMatcher(None, nn, r["norm_name"]).ratio(), default=None)
-        if best and difflib.SequenceMatcher(None, nn, best["norm_name"]).ratio() >= FUZZY_THRESHOLD:
-            eid = best["id"]
+        cands = sorted(cands, key=lambda r: -difflib.SequenceMatcher(None, nn, r["norm_name"]).ratio())
+        for c in cands:
+            if difflib.SequenceMatcher(None, nn, c["norm_name"]).ratio() < FUZZY_THRESHOLD:
+                break
+            if not _conflicts(con, c["id"], ids):
+                eid = c["id"]
+                break
+    ph = _digits(phone)
+    if eid is None and ph and len(nn) >= 3:
+        for c in con.execute("SELECT id, norm_name, phone FROM entities WHERE IFNULL(state,'')=? AND phone LIKE ?",
+                             (state, "%" + ph[-4:])).fetchall():
+            if _digits(c["phone"]) == ph and difflib.SequenceMatcher(None, nn, c["norm_name"]).ratio() >= 0.6 \
+                    and not _conflicts(con, c["id"], ids):
+                eid = c["id"]
+                break
     ts = now_iso()
     if eid is None:
         cur = con.execute(
@@ -55,17 +85,66 @@ def resolve(con, name: str, state: str = "", city: str = "", zip_code: str = "",
             " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             (nn or clean(name).upper(), clean(name), state, clean(city).upper(), z, clean(email).lower(),
              clean(phone), clean(website), ts, ts, json.dumps(ids, sort_keys=True)))
-        return cur.lastrowid
-    row = con.execute("SELECT ids_json, email, phone, website, city, zip FROM entities WHERE id=?", (eid,)).fetchone()
-    merged = json.loads(row["ids_json"] or "{}")
-    merged.update(ids)
-    con.execute(
-        "UPDATE entities SET last_seen=?, ids_json=?, email=COALESCE(NULLIF(email,''), ?), "
-        "phone=COALESCE(NULLIF(phone,''), ?), website=COALESCE(NULLIF(website,''), ?), "
-        "city=COALESCE(NULLIF(city,''), ?), zip=COALESCE(NULLIF(zip,''), ?) WHERE id=?",
-        (ts, json.dumps(merged, sort_keys=True), clean(email).lower(), clean(phone), clean(website),
-         clean(city).upper(), z, eid))
+        eid = cur.lastrowid
+    else:
+        row = con.execute("SELECT ids_json FROM entities WHERE id=?", (eid,)).fetchone()
+        merged = json.loads(row["ids_json"] or "{}")
+        for k, v in ids.items():
+            merged.setdefault(k, v)          # never overwrite an identifier already held
+        con.execute(
+            "UPDATE entities SET last_seen=?, ids_json=?, email=COALESCE(NULLIF(email,''), ?), "
+            "phone=COALESCE(NULLIF(phone,''), ?), website=COALESCE(NULLIF(website,''), ?), "
+            "city=COALESCE(NULLIF(city,''), ?), zip=COALESCE(NULLIF(zip,''), ?) WHERE id=?",
+            (ts, json.dumps(merged, sort_keys=True), clean(email).lower(), clean(phone), clean(website),
+             clean(city).upper(), z, eid))
+    for k, v in ids.items():
+        con.execute("INSERT OR IGNORE INTO entity_ids(id_key, id_value, entity_id) VALUES (?,?,?)", (k, v, eid))
     return eid
+
+
+def renormalize(con) -> dict:
+    """After a change to norm_name: recompute every entity's normalised name and merge entities that now share
+    name + state and hold no conflicting identifiers. Signals, scores and lead status move to the survivor
+    (lowest id). Idempotent."""
+    stats = {"renamed": 0, "merged": 0}
+    for e in con.execute("SELECT id, display_name, norm_name FROM entities").fetchall():
+        nn = norm_name(e["display_name"]) or e["norm_name"]
+        if nn != e["norm_name"]:
+            con.execute("UPDATE entities SET norm_name=? WHERE id=?", (nn, e["id"]))
+            stats["renamed"] += 1
+    groups = con.execute("SELECT norm_name, IFNULL(state,'') st, GROUP_CONCAT(id) ids FROM entities "
+                         "GROUP BY 1, 2 HAVING COUNT(*) > 1").fetchall()
+    for g in groups:
+        members = sorted(int(i) for i in g["ids"].split(","))
+        keep = []
+        for m in members:
+            ids_m = json.loads(con.execute("SELECT ids_json FROM entities WHERE id=?", (m,)).fetchone()["ids_json"] or "{}")
+            target = next((k for k in keep if not _conflicts(con, k, ids_m)), None)
+            if target is None:
+                keep.append(m)
+                continue
+            _merge_into(con, target, m, ids_m)
+            stats["merged"] += 1
+    con.commit()
+    return stats
+
+
+def _merge_into(con, target: int, victim: int, ids_victim: dict):
+    t = json.loads(con.execute("SELECT ids_json FROM entities WHERE id=?", (target,)).fetchone()["ids_json"] or "{}")
+    for k, v in ids_victim.items():
+        t.setdefault(k, v)
+    v = con.execute("SELECT * FROM entities WHERE id=?", (victim,)).fetchone()
+    con.execute("UPDATE entities SET ids_json=?, email=COALESCE(NULLIF(email,''), ?), phone=COALESCE(NULLIF(phone,''), ?), "
+                "first_seen=MIN(first_seen, ?), last_seen=MAX(last_seen, ?) WHERE id=?",
+                (json.dumps(t, sort_keys=True), v["email"], v["phone"], v["first_seen"], v["last_seen"], target))
+    con.execute("UPDATE OR IGNORE signals SET entity_id=? WHERE entity_id=?", (target, victim))
+    con.execute("DELETE FROM signals WHERE entity_id=?", (victim,))           # exact duplicates of target's signals
+    con.execute("UPDATE OR IGNORE lead_status SET entity_id=? WHERE entity_id=?", (target, victim))
+    con.execute("DELETE FROM lead_status WHERE entity_id=?", (victim,))
+    con.execute("DELETE FROM scores WHERE entity_id=?", (victim,))
+    con.execute("UPDATE OR IGNORE entity_ids SET entity_id=? WHERE entity_id=?", (target, victim))
+    con.execute("DELETE FROM entity_ids WHERE entity_id=?", (victim,))
+    con.execute("DELETE FROM entities WHERE id=?", (victim,))
 
 
 def add_signal(con, *, entity_id: int, record_id: int | None, source_id: str, signal_type: str,

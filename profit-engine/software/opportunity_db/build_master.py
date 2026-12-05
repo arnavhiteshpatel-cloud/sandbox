@@ -75,7 +75,11 @@ def heuristic_b(r, verdict):
 
 def load():
     recs = []
-    for f in sorted(glob.glob(str(ROOT / "research" / "*" / "opportunities.jsonl"))):
+    files = sorted(glob.glob(str(ROOT / "research" / "*" / "opportunities.jsonl")))
+    files.append(str(ROOT / "coordination" / "coordinator_records.jsonl"))   # cross-team finalists (e.g. ATLAS-CORE)
+    for f in files:
+        if not Path(f).exists():
+            continue
         team = Path(f).parent.name
         for line in open(f):
             if line.strip():
@@ -102,8 +106,9 @@ def main():
             a, a_method = man["scores"], "coordinator"
         else:
             a, a_method = heuristic_a(r, verdict), "heuristic"
-        if man and set(man["scores"]) == set(RUBRIC_B):
-            b, b_method = man["scores"], "coordinator"
+        man_b = ov.get("components_b", {}).get(vid)
+        if man_b:
+            b, b_method = man_b["scores"], "coordinator (red team RT3 rubric)"
         else:
             b, b_method = heuristic_b(r, verdict), "heuristic"
         fatal = r.get("fatal_flaw") or (vreason if verdict == "REJECT" and vreason else None)
@@ -127,7 +132,7 @@ def main():
             "build_effort_days": r.get("build_effort_days"), "key_risks": " | ".join(r.get("key_risks") or []),
             "fatal_flaw": fatal, "next_experiment": r.get("next_experiment"),
             "evidence_count": len(ev), "evidence_observed_or_verified": sum(1 for e in ev if e.get("label") in ("observed", "verified")),
-            "score_justification": man["why"] if man else "",
+            "score_justification": " | ".join(x["why"] for x in (man, man_b) if x),
         }
         rows.append(row)
         for e in ev:

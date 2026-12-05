@@ -28,6 +28,11 @@ def _cfg(args):
     return sources, scoring, connect(db)
 
 
+def _db_dir(con) -> Path:
+    f = next((r[2] for r in con.execute("PRAGMA database_list") if r[1] == "main"), "")
+    return Path(f).parent if f else ROOT / "data"
+
+
 def cmd_ingest(args, sources, con):
     until = date.fromisoformat(args.until) if args.until else date.today()
     since = date.fromisoformat(args.since) if args.since else until - timedelta(days=args.days)
@@ -88,6 +93,10 @@ def main(argv=None):
     p = sub.add_parser("daily", help="ingest (7-day overlap) + score + dashboard + digest; for cron/launchd")
     p.add_argument("--days", type=int, default=7); p.add_argument("--email-to")
     sub.add_parser("status", help="source health and table counts")
+    p = sub.add_parser("reprocess", help="rebuild signals for table sources (permits, licenses) from stored raw records "
+                                         "after a config or code change; no network")
+    p.add_argument("--source", help="comma-separated source ids (default: all socrata/arcgis sources)")
+    sub.add_parser("renormalize", help="recompute normalised names and merge duplicate entities; no network")
     args = ap.parse_args(argv)
     sources, scoring, con = _cfg(args)
 
@@ -100,7 +109,24 @@ def main(argv=None):
     if args.cmd == "score":
         print(json.dumps(score_all(con, scoring, args.need)))
         return 0
+    if args.cmd == "reprocess":
+        from .adapters.socrata import process_rows
+        for src in sources["sources"]:
+            if src["kind"] not in ("socrata", "arcgis") or (args.source and src["id"] not in args.source.split(",")):
+                continue
+            rows = (json.loads(r[0]) for r in con.execute("SELECT raw_json FROM records WHERE source_id=? ORDER BY id", (src["id"],)))
+            print(f"{src['id']}: {json.dumps(process_rows(con, src, rows))}")
+            con.commit()
+        print("re-run `signalengine score` to update scores")
+        return 0
+    if args.cmd == "renormalize":
+        from .resolve import renormalize
+        print(json.dumps(renormalize(con)))
+        return 0
     if args.cmd == "mark":
+        if not con.execute("SELECT 1 FROM entities WHERE id=?", (args.entity_id,)).fetchone():
+            print(f"no entity #{args.entity_id} (use the id shown by `signalengine leads`)", file=sys.stderr)
+            return 2
         con.execute("INSERT OR REPLACE INTO lead_status(entity_id, need, status, note, updated_at) VALUES (?,?,?,?,?)",
                     (args.entity_id, args.need, args.status, args.note, now_iso()))
         con.commit()
@@ -121,13 +147,19 @@ def main(argv=None):
         ok = cmd_ingest(ns, sources, con)
         score_all(con, scoring)
         ts = now_iso()
+        out_dir = _db_dir(con)                 # audit SE-12: outputs go next to the database in use (--db)
         for need in scoring["needs"]:
             rows = reports.query_leads(con, need=need, limit=5000)
-            reports.dashboard(rows, need, str(ROOT / "data" / f"dashboard_{need}.html"), ts)
+            reports.dashboard(rows, need, str(out_dir / f"dashboard_{need}.html"), ts)
             md = reports.digest_markdown(reports.query_leads(con, need=need, since=str(date.today() - timedelta(days=args.days)), limit=200), need, args.days)
-            Path(ROOT / "data" / f"digest_{need}.md").write_text(md)
+            (out_dir / f"digest_{need}.md").write_text(md)
             if args.email_to and need == "equipment_finance":
-                reports.send_email(f"Signal digest {date.today()} ({need})", md, args.email_to)
+                try:
+                    reports.send_email(f"Signal digest {date.today()} ({need})", md, args.email_to)
+                except Exception as e:  # email is optional: never lose the run over it
+                    ok = False
+                    print(f"[error] email not sent: {type(e).__name__}: {e}", file=sys.stderr)
+        print(f"outputs in {out_dir}")
         print("daily run complete" + ("" if ok else " (with source errors; see `signalengine status`)"))
         return 0 if ok else 1
     since = str(date.today() - timedelta(days=args.days)) if args.days else None

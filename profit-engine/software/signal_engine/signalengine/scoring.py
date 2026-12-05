@@ -11,6 +11,7 @@ import math
 import re
 from datetime import date
 
+from .adapters.common import looks_like_person
 from .db import now_iso
 
 TIERS = [(70, "A"), (50, "B"), (30, "C")]
@@ -62,6 +63,22 @@ def _rule_points(rule: dict, amount) -> tuple[float, str]:
     return pts, ", ".join(why)
 
 
+_ORG_FORMS = ("CORPORATION", "LIMITED LIABILITY", "PARTNERSHIP", "LLC", "INC")
+
+
+def flags_entity(entity, sigs=()) -> list:
+    """Audit SE-07: sole proprietors registered under a person's name are not turned into leads by default
+    (personal phone/email: TCPA, CAN-SPAM and privacy exposure). A need can opt in with "exclude_flags": [].
+    A registry-declared organisation form (FMCSA business_org_desc) overrides the name heuristic."""
+    if not looks_like_person(entity["display_name"], strict=True):
+        return []
+    for s in sigs:
+        org = str(json.loads(s["details_json"] or "{}").get("org") or "").upper()
+        if any(f in org for f in _ORG_FORMS):
+            return []
+    return ["individual"]
+
+
 def score_entity(con, entity, need_name: str, need: dict, today: date | None = None) -> tuple[float, list, list]:
     today = today or date.today()
     lookback = need.get("lookback_days", 180)
@@ -83,12 +100,9 @@ def score_entity(con, entity, need_name: str, need: dict, today: date | None = N
         repeat = need.get("repeat_factor", 0.5) ** n
         seen_types[rule["id"]] = n + 1
         val = pts * decay * repeat
-        if rule.get("flag") and rule["flag"] not in flags:
-            flags.append(rule["flag"])
-        for f in json.loads(s["details_json"] or "{}").get("flags", []):   # data-derived flags (e.g. same_address_carrier)
-            if f not in flags:
-                flags.append(f)
-        parts.append({"signal_id": s["id"], "type": s["signal_type"], "source": s["source_id"], "group": rule.get("group"), "date": s["signal_date"], "rule": rule["id"],
+        pflags = ([rule["flag"]] if rule.get("flag") else []) + \
+            list(json.loads(s["details_json"] or "{}").get("flags", []))   # data-derived flags (e.g. same_address_carrier)
+        parts.append({"_flags": pflags, "signal_id": s["id"], "type": s["signal_type"], "source": s["source_id"], "group": rule.get("group"), "date": s["signal_date"], "rule": rule["id"],
                       "points": round(val, 1), "why": f"{rule.get('label', rule['id'])}: {why}; "
                       f"recency x{decay:.2f}" + (f"; repeat x{repeat:.2f}" if n else ""),
                       "title": s["title"], "url": s["source_url"]})
@@ -106,6 +120,13 @@ def score_entity(con, entity, need_name: str, need: dict, today: date | None = N
         if g and best[g] is not p:
             p["why"] += " [same event as a stronger signal: not added]"
             p["points"] = 0.0
+    # audit SE-10: flags (and their penalties) come only from signals that actually score
+    for p in parts:
+        for f in p.pop("_flags", []):
+            if p["points"] > 0 and f not in flags:
+                flags.append(f)
+    if "individual" in flags_entity(entity, sigs) and "individual" in need.get("exclude_flags", ["individual"]):
+        return 0.0, [], ["individual"]
     total = sum(p["points"] for p in parts)
     # corroboration only counts INDEPENDENT sources (two FMCSA records about one filing are one event)
     distinct = {p["source"] for p in parts}

@@ -9,7 +9,7 @@ _SUFFIXES = {
     "LP", "LLP", "PLLC", "PC", "PA", "THE", "DBA", "SERVICES", "SERVICE", "GROUP", "HOLDINGS", "ENTERPRISES",
 }
 # Generic words are only stripped from the END of a name, and never if that would leave nothing.
-_TRAILING_GENERIC = {"SERVICES", "SERVICE", "GROUP", "HOLDINGS", "ENTERPRISES", "COMPANY", "CO"}
+_TRAILING_GENERIC = {"SERVICES", "SERVICE", "GROUP", "HOLDINGS", "ENTERPRISES", "COMPANY", "CO", "OF"}
 _LEGAL = _SUFFIXES - _TRAILING_GENERIC
 
 
@@ -18,16 +18,24 @@ def ascii_upper(s: str) -> str:
     return s.upper()
 
 
+# common abbreviations, so 'XYZ MECH SVCS' and 'XYZ MECHANICAL SERVICES' normalise alike (audit SE-03)
+_SYNONYMS = {"SVC": "SERVICES", "SVCS": "SERVICES", "SERV": "SERVICES", "SERVICE": "SERVICES", "MECH": "MECHANICAL",
+             "CONST": "CONSTRUCTION", "CONSTR": "CONSTRUCTION", "CONSTRUCTIONS": "CONSTRUCTION", "BLDRS": "BUILDERS",
+             "BUILDER": "BUILDERS", "BROS": "BROTHERS", "INTL": "INTERNATIONAL", "MFG": "MANUFACTURING",
+             "ELEC": "ELECTRIC", "ELECTRICAL": "ELECTRIC", "TRANSPORTATION": "TRANSPORT", "TRUCKING": "TRUCKING",
+             "CTR": "CENTER", "CNTR": "CENTER", "ASSOC": "ASSOCIATES", "MGMT": "MANAGEMENT", "DEV": "DEVELOPMENT"}
+
+
 def norm_name(name: str) -> str:
-    """'The O'Hare Plaza, L.L.C.' -> 'OHARE PLAZA'."""
+    """'The O'Hare Plaza, L.L.C.' -> 'OHARE PLAZA'. Legal suffixes are stripped from the END only, so
+    'PA Trucking LLC' keeps its 'PA' (audit SE-02); '&'/'AND' are dropped; common abbreviations are expanded."""
     s = ascii_upper(name)
-    s = s.replace("&", " AND ")
     s = re.sub(r"\bD/?B/?A\b.*$", "", s)          # drop 'DBA xyz' tail
     s = re.sub(r"[.'`]", "", s)                     # L.L.C. -> LLC, O'HARE -> OHARE
-    s = re.sub(r"[^A-Z0-9 ]+", " ", s)
-    toks = [t for t in s.split() if t]
-    toks = [t for t in toks if t not in _LEGAL]
-    while len(toks) > 1 and toks[-1] in _TRAILING_GENERIC:
+    s = s.replace("L L C", "LLC")
+    s = re.sub(r"[^A-Z0-9 ]+", " ", s)              # '&' and punctuation -> space
+    toks = [_SYNONYMS.get(t, t) for t in s.split() if t and t != "AND"]
+    while len(toks) > 1 and (toks[-1] in _LEGAL or toks[-1] in _TRAILING_GENERIC):
         toks.pop()
     if toks and toks[0] == "THE" and len(toks) > 1:
         toks = toks[1:]

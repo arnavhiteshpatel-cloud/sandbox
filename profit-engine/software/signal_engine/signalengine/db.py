@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY, entity_id INTEGER NOT NULL REFERENCES entities(id), record_id INTEGER REFERENCES records(id),
   source_id TEXT NOT NULL, signal_type TEXT NOT NULL, signal_date TEXT NOT NULL, state TEXT, city TEXT, zip TEXT,
   amount REAL, category TEXT, title TEXT, details_json TEXT DEFAULT '{}', source_url TEXT, created_at TEXT NOT NULL,
-  UNIQUE(source_id, record_id, signal_type));
+  UNIQUE(source_id, record_id, signal_type, entity_id));
 CREATE INDEX IF NOT EXISTS ix_signals_entity ON signals(entity_id);
 CREATE INDEX IF NOT EXISTS ix_signals_type_date ON signals(signal_type, signal_date);
 CREATE TABLE IF NOT EXISTS snapshots (
@@ -34,6 +34,9 @@ CREATE TABLE IF NOT EXISTS scores (
   entity_id INTEGER NOT NULL, need TEXT NOT NULL, score REAL NOT NULL, tier TEXT NOT NULL,
   explanation_json TEXT NOT NULL, computed_at TEXT NOT NULL, PRIMARY KEY(entity_id, need));
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS entity_ids (
+  id_key TEXT NOT NULL, id_value TEXT NOT NULL, entity_id INTEGER NOT NULL REFERENCES entities(id),
+  PRIMARY KEY(id_key, id_value));
 CREATE TABLE IF NOT EXISTS lead_status (
   entity_id INTEGER NOT NULL, need TEXT NOT NULL, status TEXT NOT NULL, note TEXT, updated_at TEXT NOT NULL,
   PRIMARY KEY(entity_id, need));
@@ -49,7 +52,35 @@ def connect(path: str | Path) -> sqlite3.Connection:
     con = sqlite3.connect(str(path), timeout=120)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    _migrate(con)
     return con
+
+
+def _migrate(con):
+    """In-place upgrades for databases created by older versions (idempotent)."""
+    sql = con.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='signals'").fetchone()[0]
+    if "signal_type, entity_id)" not in sql.replace("\n", " "):
+        # audit SE-01: one signal per (record, type) silently dropped every contact after the first on a permit
+        con.executescript("""
+        BEGIN;
+        ALTER TABLE signals RENAME TO signals_old;
+        CREATE TABLE signals (
+          id INTEGER PRIMARY KEY, entity_id INTEGER NOT NULL REFERENCES entities(id), record_id INTEGER REFERENCES records(id),
+          source_id TEXT NOT NULL, signal_type TEXT NOT NULL, signal_date TEXT NOT NULL, state TEXT, city TEXT, zip TEXT,
+          amount REAL, category TEXT, title TEXT, details_json TEXT DEFAULT '{}', source_url TEXT, created_at TEXT NOT NULL,
+          UNIQUE(source_id, record_id, signal_type, entity_id));
+        INSERT INTO signals SELECT * FROM signals_old;
+        DROP TABLE signals_old;
+        CREATE INDEX IF NOT EXISTS ix_signals_entity ON signals(entity_id);
+        CREATE INDEX IF NOT EXISTS ix_signals_type_date ON signals(signal_type, signal_date);
+        COMMIT;""")
+    if not con.execute("SELECT 1 FROM entity_ids LIMIT 1").fetchone() and \
+            con.execute("SELECT 1 FROM entities WHERE ids_json NOT IN ('{}', '') LIMIT 1").fetchone():
+        # audit SE-11: indexed identifier lookup instead of a JSON scan of every entity
+        for e in con.execute("SELECT id, ids_json FROM entities").fetchall():
+            for k, v in json.loads(e["ids_json"] or "{}").items():
+                con.execute("INSERT OR IGNORE INTO entity_ids(id_key, id_value, entity_id) VALUES (?,?,?)", (k, str(v), e["id"]))
+        con.commit()
 
 
 def insert_record(con, source_id: str, source_record_id: str, record_date: str | None,

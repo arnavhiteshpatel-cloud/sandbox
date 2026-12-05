@@ -39,11 +39,17 @@ def _int(v) -> int:
         return 0
 
 
+def _check(rows):
+    if rows and not (isinstance(rows, list) and isinstance(rows[0], dict) and "dot_number" in rows[0]):
+        raise RuntimeError("FMCSA census response shape changed (no dot_number) - check dataset az4n-8mr2")
+    return rows
+
+
 def _query(where, fetch, min_interval, max_rows=60000, order="dot_number"):
     offset = 0
     while offset < max_rows:
-        rows = fetch(BASE, params={"$select": ",".join(COLS), "$where": where, "$order": order,
-                                   "$limit": PAGE, "$offset": offset}, min_interval=min_interval)
+        rows = _check(fetch(BASE, params={"$select": ",".join(COLS), "$where": where, "$order": order,
+                                          "$limit": PAGE, "$offset": offset}, min_interval=min_interval))
         if not rows:
             return
         yield from rows
@@ -124,7 +130,7 @@ def run(con, cfg, since, until, fetch=None):
                               city=r.get("phy_city"), zip_code=r.get("phy_zip"), amount=delta, category="trucking",
                               title=f"Fleet grew {before} -> {pu} power units (MCS-150 {_iso(r.get('mcs150_date'))})",
                               details={"usdot": r["dot_number"], "before": before, "after": pu,
-                                       "baseline_date": _iso(prev["snapshot_date"]), "drivers": _int(r.get("total_drivers")),
+                                       "baseline_date": _iso(prev["snapshot_date"]), "org": r.get("business_org_desc"), "drivers": _int(r.get("total_drivers")),
                                        "cargo": _cargo(r), "has_email": bool(r.get("email_address"))},
                               source_url=url):
                     stats["signals"] += 1
@@ -250,7 +256,8 @@ def _authority(con, cfg, since, until, fetch, stats):
                                 f"{pu} power unit(s), USDOT {dot}",
                           details={"usdot": dot, "docket": a["docket_number"], "status": a["op_auth_status"],
                                    "reason": a.get("reason"), "power_units": pu, "cargo": _cargo(r),
-                                   "carrier_added": _iso(r.get("add_date")), "has_email": bool(r.get("email_address"))},
+                                   "carrier_added": _iso(r.get("add_date")), "has_email": bool(r.get("email_address")),
+                                   "org": r.get("business_org_desc")},
                           source_url=url):
                 stats["signals"] += 1
                 stats[stype] = stats.get(stype, 0) + 1

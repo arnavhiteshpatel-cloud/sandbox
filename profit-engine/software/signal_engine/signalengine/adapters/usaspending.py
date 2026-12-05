@@ -39,7 +39,9 @@ def run(con, cfg, since, until, fetch=None):
             body = {"filters": filters, "fields": FIELDS, "limit": 100, "page": page,
                     "sort": "Award Amount", "order": "desc"}
             resp = fetch(API, body=body, min_interval=cfg.get("min_interval", 1.0))
-            rows = resp.get("results", [])
+            if not isinstance(resp, dict) or not isinstance(resp.get("results"), list):
+                raise RuntimeError(f"USAspending response shape changed (keys: {sorted(resp)[:8] if isinstance(resp, dict) else type(resp).__name__})")
+            rows = resp["results"]
             for r in rows:
                 stats["fetched"] += 1
                 gid = r.get("generated_internal_id") or r.get("Award ID")

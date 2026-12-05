@@ -1,48 +1,445 @@
 {
   "_doc": "Coordinator decisions applied on top of team records. verdict_override replaces the team's prelim verdict (with reason + source). components = hand scores (rubric in software/opportunity_db/build_master.py) with a one-line justification each. Edit and re-run build_master.py.",
   "verdict_overrides": {
-    "M01": {"verdict": "REJECT", "reason": "Red team RT1: >=4 vendors (DataGrail, Mine, Ketch, OneTrust) shipped DROP before 2026-08-01; DataGrail open-sourced hashing + mock server; manual upload allowed; 68% of registry emails are privacy-intake inboxes; liability (CCPA service provider, SOC2 expectations).", "source": "research/RT_redteam/RT1_drop_benchmarking.md"},
-    "M02": {"verdict": "REJECT", "reason": "Red team RT1: Seattle publicly warns owners about soliciting third-party benchmarking vendors; free city help desk + utility auto-upload; manual, seasonal; fines small ($2-4k/yr).", "source": "research/RT_redteam/RT1_drop_benchmarking.md"},
-    "B-OPP-01": {"verdict": "REJECT", "reason": "Red team RT2: pending-authority timing already sold (New Authority Leads $79/state, $249 nationwide incl. X-dates; CarrierOk $149-499; DOT Leads 'to the minute'); ~35 Apify FMCSA actors at $0.0016-0.02/record. Keep signal for internal Atlas use only.", "source": "research/RT_redteam/RT2_trucking_permits.md"},
-    "B-OPP-02": {"verdict": "REJECT", "reason": "Red team RT2: Chicago Cityscape $75-125/mo with richer data + pre-permit Proposed Projects; ConstructConnect $129-199; permits are late signals for subs. Louisville-only untested and small.", "source": "research/RT_redteam/RT2_trucking_permits.md"},
-    "L-04": {"verdict": "SUITABLE FOR ATLAS ONLY", "reason": "Signal works internally (Signal Engine authority_pending) but start-up trucking is restricted/excluded by many funders (see funders.csv notes) and the lead-list market is saturated (RT2). Use only as an Atlas prospecting input for 2+ truck applicants.", "source": "research/RT_redteam/RT2_trucking_permits.md; research/L_atlas/funders.csv"}
+    "M01": {
+      "verdict": "REJECT",
+      "reason": "Red team RT1: >=4 vendors (DataGrail, Mine, Ketch, OneTrust) shipped DROP before 2026-08-01; DataGrail open-sourced hashing + mock server; manual upload allowed; 68% of registry emails are privacy-intake inboxes; liability (CCPA service provider, SOC2 expectations).",
+      "source": "research/RT_redteam/RT1_drop_benchmarking.md"
+    },
+    "M02": {
+      "verdict": "REJECT",
+      "reason": "Red team RT1: Seattle publicly warns owners about soliciting third-party benchmarking vendors; free city help desk + utility auto-upload; manual, seasonal; fines small ($2-4k/yr).",
+      "source": "research/RT_redteam/RT1_drop_benchmarking.md"
+    },
+    "B-OPP-01": {
+      "verdict": "REJECT",
+      "reason": "Red team RT2: pending-authority timing already sold (New Authority Leads $79/state, $249 nationwide incl. X-dates; CarrierOk $149-499; DOT Leads 'to the minute'); ~35 Apify FMCSA actors at $0.0016-0.02/record. Keep signal for internal Atlas use only.",
+      "source": "research/RT_redteam/RT2_trucking_permits.md"
+    },
+    "B-OPP-02": {
+      "verdict": "REJECT",
+      "reason": "Red team RT2: Chicago Cityscape $75-125/mo with richer data + pre-permit Proposed Projects; ConstructConnect $129-199; permits are late signals for subs. Louisville-only untested and small.",
+      "source": "research/RT_redteam/RT2_trucking_permits.md"
+    },
+    "L-04": {
+      "verdict": "SUITABLE FOR ATLAS ONLY",
+      "reason": "Signal works internally (Signal Engine authority_pending) but start-up trucking is restricted/excluded by many funders (see funders.csv notes) and the lead-list market is saturated (RT2). Use only as an Atlas prospecting input for 2+ truck applicants.",
+      "source": "research/RT_redteam/RT2_trucking_permits.md; research/L_atlas/funders.csv"
+    },
+    "D-01": {
+      "verdict": "REJECT",
+      "reason": "Red team RT3: comparables' money is in $44k+ mil-spec awards (GovParts top-100 = 68% of $19.1M) where CMMC (32 CFR 170.3) and counterfeit-part traceability (DFARS 252.246-7008) apply; 41/50 sampled micro-awards had no set-aside; margins/win rates unverified; $300-600k working capital at scale; FCA tail risk; our data pipeline gives no edge. Base Y5 EBITDA ~$220k, conservative stops in Y2.",
+      "source": "research/RT_redteam/RT3_category_b.md"
+    },
+    "D-02": {
+      "verdict": "REJECT",
+      "reason": "Red team RT3: comparables' money is in $44k+ mil-spec awards (GovParts top-100 = 68% of $19.1M) where CMMC (32 CFR 170.3) and counterfeit-part traceability (DFARS 252.246-7008) apply; 41/50 sampled micro-awards had no set-aside; margins/win rates unverified; $300-600k working capital at scale; FCA tail risk; our data pipeline gives no edge. Base Y5 EBITDA ~$220k, conservative stops in Y2.",
+      "source": "research/RT_redteam/RT3_category_b.md"
+    },
+    "D-03": {
+      "verdict": "PROMISING BUT REQUIRES MORE EVIDENCE",
+      "reason": "Parked with D-01/D-02 (RT3): no CMMC exposure for state/municipal buys, but the same thin-margin, price-won, working-capital economics and no software edge. Revisit only via a zero-registration paper trade.",
+      "source": "research/RT_redteam/RT3_category_b.md"
+    },
+    "D-04": {
+      "verdict": "REJECT",
+      "reason": "RT3: our SAM/USAspending pipeline gives no edge; HigherGov ($500-2,500/yr, observed), GovSpend, DIBBSFlow already sell alerts. Team label 'Atlas only' does not apply (not an equipment-finance input).",
+      "source": "research/RT_redteam/RT3_category_b.md"
+    },
+    "F-01": {
+      "verdict": "REJECT",
+      "reason": "Red team RT3 (as Category B): thin, red-flagged deal flow (all 30 logged listings flagged; EF 17 SaaS sales since 2023); even two $50k deals yield ~$35-45k/yr, never $300-400k; $50k into Atlas reps returns ~4-6x more by Y3 (base). Still usable as a Category A yield purchase via F-02 with acqeval (now capped at 2.5x).",
+      "source": "research/RT_redteam/RT3_category_b.md"
+    },
+    "M04": {
+      "verdict": "PROMISING BUT REQUIRES MORE EVIDENCE",
+      "reason": "Team M used 'Atlas only' to mean 'Category B budget'. Toll-booth model proven by BRYCER ($15-30/report, observed via search excerpts), but no unserved inspection stream identified yet and city sales cycles are 6-18 months.",
+      "source": "coordinator; research/M_unconventional/findings.md"
+    },
+    "M06": {
+      "verdict": "REJECT",
+      "reason": "Courts actively police third-party claim filers (payment-card MDL filer order, observed); 15-40% fees for claims merchants can file free; reputational 'scam' perception. Conflicts with the owner's rule against models that depend on unsophisticated counterparties.",
+      "source": "coordinator; research/M_unconventional/findings.md"
+    },
+    "M07": {
+      "verdict": "PROMISING BUT REQUIRES MORE EVIDENCE",
+      "reason": "Team M's 'Atlas only' label replaced. 2.56M IDR disputes in 2025 (third_party) but incumbents face RICO suits from payers (observed), HIPAA burden, needs physician-group relationships; outside the owner's network.",
+      "source": "coordinator"
+    },
+    "M05": {
+      "verdict": "PROMISING BUT REQUIRES MORE EVIDENCE",
+      "reason": "Time-boxed window (SoL from ~Feb 2027); Anti-Assignment Act, lawyer fee-sharing and customs-broker licensing blockers; capital at risk if the government appeal succeeds. Only pursue with trade counsel's written structure; not recommended for this owner now.",
+      "source": "coordinator"
+    },
+    "A-04": {
+      "verdict": "PROMISING BUT REQUIRES MORE EVIDENCE",
+      "reason": "Team A's 'Atlas only' label does not apply (not equipment finance). 300/774 Jira DC paid apps lack a Cloud listing (observed) but no specific gap verified; base profit $0; clone race.",
+      "source": "coordinator; research/A_marketplaces/findings.md"
+    },
+    "A-08": {
+      "verdict": "REJECT",
+      "reason": "A mechanism (listed-app rate-limit advantage), not an opportunity: no customer, problem or demand evidence identified; base profit $0.",
+      "source": "coordinator"
+    }
   },
   "components": {
-    "E02": {"scores": {"demand": 13, "acquisition": 9, "profit": 8, "automation": 8, "maintenance": 5, "startup": 5, "ttr": 2, "competitive": 2, "sustainability": 3},
-            "why": "Mandated XML format + 10+ paid tools at $49-400/mo prove WTP; SEO on exact regulatory terms is a real inbound channel; but crowded, support-heavy (wage rules), project-seasonal; first revenue 60-120 days. Free converter built as the validation asset."},
-    "E01": {"scores": {"demand": 9, "acquisition": 8, "profit": 6, "automation": 10, "maintenance": 7, "startup": 5, "ttr": 2, "competitive": 2, "sustainability": 2},
-            "why": "Rule in force since 2026-01-01, but the 2026 indie entrant shows no traction, FMHero is free, Hawaii publishes free templates; rollback risk."},
-    "A-01": {"scores": {"demand": 8, "acquisition": 11, "profit": 3, "automation": 12, "maintenance": 7, "startup": 5, "ttr": 1, "competitive": 2, "sustainability": 2},
-            "why": "Official app 10.9k installs at 2.3 stars = real pain + in-marketplace distribution; but paid rival took 34 months to 119 installs; base ~$200/mo at month 12."},
-    "A-07": {"scores": {"demand": 5, "acquisition": 8, "profit": 2, "automation": 11, "maintenance": 7, "startup": 5, "ttr": 1, "competitive": 4, "sustainability": 2},
-            "why": "Gap observed (no visit triggers in Jobber's Zapier app) but demand rests on one blocked forum snippet; developer terms unknown."},
-    "F-02": {"scores": {"demand": 8, "acquisition": 12, "profit": 6, "automation": 8, "maintenance": 5, "startup": 2, "ttr": 4, "competitive": 3, "sustainability": 2},
-            "why": "Buys existing revenue (acquisition channel = already acquired); evaluator screens listings; but fraud base rate high under $25k and seller figures are third_party until verified."},
-    "F-03": {"scores": {"demand": 6, "acquisition": 9, "profit": 3, "automation": 9, "maintenance": 6, "startup": 2, "ttr": 3, "competitive": 2, "sustainability": 1},
-            "why": "Users exist but no conversion benchmark; Chrome bans affiliate injection; ownership-transfer suspicion after 2026 plugin backdoor incident."},
-    "F-04": {"scores": {"demand": 5, "acquisition": 8, "profit": 2, "automation": 9, "maintenance": 6, "startup": 3, "ttr": 3, "competitive": 2, "sustainability": 2},
-            "why": "Stale popular plugins have maintained free substitutes; WP.org closes transferred plugins on abuse."},
-    "C-05": {"scores": {"demand": 8, "acquisition": 12, "profit": 2, "automation": 6, "maintenance": 4, "startup": 3, "ttr": 3, "competitive": 2, "sustainability": 2},
-            "why": "eBay demand for used industrial parts is real but per-lot outcome -$320 to +$430 with 6-12 months capital lockup; only a paper trade is justified."},
-    "D-07": {"scores": {"demand": 6, "acquisition": 10, "profit": 3, "automation": 5, "maintenance": 4, "startup": 3, "ttr": 3, "competitive": 2, "sustainability": 2},
-            "why": "GSA API is live but has no closing prices; physical pickup/transport; GovAuctions.app already provides comps."},
-    "M03": {"scores": {"demand": 6, "acquisition": 7, "profit": 6, "automation": 9, "maintenance": 6, "startup": 5, "ttr": 2, "competitive": 3, "sustainability": 3},
-            "why": "Recurring federal filings for micro VoIP/ISPs; no competitor pricing or market size found."},
-    "M08": {"scores": {"demand": 10, "acquisition": 6, "profit": 6, "automation": 5, "maintenance": 5, "startup": 5, "ttr": 3, "competitive": 1, "sustainability": 2},
-            "why": "Hard DOJ Title II deadlines (2027-04-26 / 2028-04-26) but crowded field; manual QA per document."},
-    "B-OPP-03": {"scores": {"demand": 6, "acquisition": 5, "profit": 4, "automation": 12, "maintenance": 7, "startup": 5, "ttr": 2, "competitive": 2, "sustainability": 3},
-                 "why": "Signal Engine already produces it; buyers (surety, staffing) unproven; GovSpend/HigherGov adjacent."},
-    "B-OPP-04": {"scores": {"demand": 5, "acquisition": 5, "profit": 3, "automation": 12, "maintenance": 7, "startup": 5, "ttr": 2, "competitive": 1, "sustainability": 2},
-                 "why": "New-business lists are commoditised ($1.25-4 per 1,000 on Apify)."},
-    "B-OPP-06": {"scores": {"demand": 7, "acquisition": 5, "profit": 3, "automation": 11, "maintenance": 7, "startup": 2, "ttr": 2, "competitive": 2, "sustainability": 3},
-                 "why": "UCC data sells to MCA/equipment lenders, but WI file costs $250/week and resale terms unchecked."},
-    "B-OPP-10": {"scores": {"demand": 5, "acquisition": 5, "profit": 3, "automation": 12, "maintenance": 7, "startup": 5, "ttr": 2, "competitive": 2, "sustainability": 2},
-                 "why": "Quarterly SBA data is late (1-4 months); buyers unproven."},
-    "E03": {"scores": {"demand": 8, "acquisition": 6, "profit": 6, "automation": 8, "maintenance": 6, "startup": 5, "ttr": 2, "competitive": 1, "sustainability": 3},
-            "why": "Real filing pain, but Fieldbase already claims one-click county filing at $50/mo."},
-    "E04": {"scores": {"demand": 8, "acquisition": 7, "profit": 4, "automation": 7, "maintenance": 4, "startup": 5, "ttr": 2, "competitive": 1, "sustainability": 1},
-            "why": "Double-entry pain real; only unclaimed wedge (portal autofill) depends on portal ToS."},
-    "E14": {"scores": {"demand": 5, "acquisition": 5, "profit": 3, "automation": 9, "maintenance": 6, "startup": 5, "ttr": 2, "competitive": 3, "sustainability": 3},
-            "why": "No priced product found (warning sign, not opportunity); far from owner's geography."}
+    "E02": {
+      "scores": {
+        "demand": 13,
+        "acquisition": 9,
+        "profit": 8,
+        "automation": 8,
+        "maintenance": 5,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 2,
+        "sustainability": 3
+      },
+      "why": "Mandated XML format + 10+ paid tools at $49-400/mo prove WTP; SEO on exact regulatory terms is a real inbound channel; but crowded, support-heavy (wage rules), project-seasonal; first revenue 60-120 days. Free converter built as the validation asset."
+    },
+    "E01": {
+      "scores": {
+        "demand": 9,
+        "acquisition": 8,
+        "profit": 6,
+        "automation": 10,
+        "maintenance": 7,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 2,
+        "sustainability": 2
+      },
+      "why": "Rule in force since 2026-01-01, but the 2026 indie entrant shows no traction, FMHero is free, Hawaii publishes free templates; rollback risk."
+    },
+    "A-01": {
+      "scores": {
+        "demand": 8,
+        "acquisition": 11,
+        "profit": 3,
+        "automation": 12,
+        "maintenance": 7,
+        "startup": 5,
+        "ttr": 1,
+        "competitive": 2,
+        "sustainability": 2
+      },
+      "why": "Official app 10.9k installs at 2.3 stars = real pain + in-marketplace distribution; but paid rival took 34 months to 119 installs; base ~$200/mo at month 12."
+    },
+    "A-07": {
+      "scores": {
+        "demand": 5,
+        "acquisition": 8,
+        "profit": 2,
+        "automation": 11,
+        "maintenance": 7,
+        "startup": 5,
+        "ttr": 1,
+        "competitive": 4,
+        "sustainability": 2
+      },
+      "why": "Gap observed (no visit triggers in Jobber's Zapier app) but demand rests on one blocked forum snippet; developer terms unknown."
+    },
+    "F-02": {
+      "scores": {
+        "demand": 8,
+        "acquisition": 12,
+        "profit": 6,
+        "automation": 8,
+        "maintenance": 5,
+        "startup": 2,
+        "ttr": 4,
+        "competitive": 3,
+        "sustainability": 2
+      },
+      "why": "Buys existing revenue (acquisition channel = already acquired); evaluator screens listings; but fraud base rate high under $25k and seller figures are third_party until verified."
+    },
+    "F-03": {
+      "scores": {
+        "demand": 6,
+        "acquisition": 9,
+        "profit": 3,
+        "automation": 9,
+        "maintenance": 6,
+        "startup": 2,
+        "ttr": 3,
+        "competitive": 2,
+        "sustainability": 1
+      },
+      "why": "Users exist but no conversion benchmark; Chrome bans affiliate injection; ownership-transfer suspicion after 2026 plugin backdoor incident."
+    },
+    "F-04": {
+      "scores": {
+        "demand": 5,
+        "acquisition": 8,
+        "profit": 2,
+        "automation": 9,
+        "maintenance": 6,
+        "startup": 3,
+        "ttr": 3,
+        "competitive": 2,
+        "sustainability": 2
+      },
+      "why": "Stale popular plugins have maintained free substitutes; WP.org closes transferred plugins on abuse."
+    },
+    "C-05": {
+      "scores": {
+        "demand": 8,
+        "acquisition": 12,
+        "profit": 2,
+        "automation": 6,
+        "maintenance": 4,
+        "startup": 3,
+        "ttr": 3,
+        "competitive": 2,
+        "sustainability": 2
+      },
+      "why": "eBay demand for used industrial parts is real but per-lot outcome -$320 to +$430 with 6-12 months capital lockup; only a paper trade is justified."
+    },
+    "D-07": {
+      "scores": {
+        "demand": 6,
+        "acquisition": 10,
+        "profit": 3,
+        "automation": 5,
+        "maintenance": 4,
+        "startup": 3,
+        "ttr": 3,
+        "competitive": 2,
+        "sustainability": 2
+      },
+      "why": "GSA API is live but has no closing prices; physical pickup/transport; GovAuctions.app already provides comps."
+    },
+    "M03": {
+      "scores": {
+        "demand": 6,
+        "acquisition": 7,
+        "profit": 6,
+        "automation": 9,
+        "maintenance": 6,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 3,
+        "sustainability": 3
+      },
+      "why": "Recurring federal filings for micro VoIP/ISPs; no competitor pricing or market size found."
+    },
+    "M08": {
+      "scores": {
+        "demand": 10,
+        "acquisition": 6,
+        "profit": 6,
+        "automation": 5,
+        "maintenance": 5,
+        "startup": 5,
+        "ttr": 3,
+        "competitive": 1,
+        "sustainability": 2
+      },
+      "why": "Hard DOJ Title II deadlines (2027-04-26 / 2028-04-26) but crowded field; manual QA per document."
+    },
+    "B-OPP-03": {
+      "scores": {
+        "demand": 6,
+        "acquisition": 5,
+        "profit": 4,
+        "automation": 12,
+        "maintenance": 7,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 2,
+        "sustainability": 3
+      },
+      "why": "Signal Engine already produces it; buyers (surety, staffing) unproven; GovSpend/HigherGov adjacent."
+    },
+    "B-OPP-04": {
+      "scores": {
+        "demand": 5,
+        "acquisition": 5,
+        "profit": 3,
+        "automation": 12,
+        "maintenance": 7,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 1,
+        "sustainability": 2
+      },
+      "why": "New-business lists are commoditised ($1.25-4 per 1,000 on Apify)."
+    },
+    "B-OPP-06": {
+      "scores": {
+        "demand": 7,
+        "acquisition": 5,
+        "profit": 3,
+        "automation": 11,
+        "maintenance": 7,
+        "startup": 2,
+        "ttr": 2,
+        "competitive": 2,
+        "sustainability": 3
+      },
+      "why": "UCC data sells to MCA/equipment lenders, but WI file costs $250/week and resale terms unchecked."
+    },
+    "B-OPP-10": {
+      "scores": {
+        "demand": 5,
+        "acquisition": 5,
+        "profit": 3,
+        "automation": 12,
+        "maintenance": 7,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 2,
+        "sustainability": 2
+      },
+      "why": "Quarterly SBA data is late (1-4 months); buyers unproven."
+    },
+    "E03": {
+      "scores": {
+        "demand": 8,
+        "acquisition": 6,
+        "profit": 6,
+        "automation": 8,
+        "maintenance": 6,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 1,
+        "sustainability": 3
+      },
+      "why": "Real filing pain, but Fieldbase already claims one-click county filing at $50/mo."
+    },
+    "E04": {
+      "scores": {
+        "demand": 8,
+        "acquisition": 7,
+        "profit": 4,
+        "automation": 7,
+        "maintenance": 4,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 1,
+        "sustainability": 1
+      },
+      "why": "Double-entry pain real; only unclaimed wedge (portal autofill) depends on portal ToS."
+    },
+    "E14": {
+      "scores": {
+        "demand": 5,
+        "acquisition": 5,
+        "profit": 3,
+        "automation": 9,
+        "maintenance": 6,
+        "startup": 5,
+        "ttr": 2,
+        "competitive": 3,
+        "sustainability": 3
+      },
+      "why": "No priced product found (warning sign, not opportunity); far from owner's geography."
+    }
+  },
+  "components_b": {
+    "ATLAS-CORE": {
+      "scores": {
+        "demand": 17,
+        "long_term_profit": 15,
+        "acquisition": 8,
+        "advantage": 7,
+        "unit_economics": 7,
+        "capital_efficiency": 9,
+        "scalability": 3,
+        "regulatory": 4
+      },
+      "why": "RT3 rubric. ~$3k revenue/deal, no COGS or credit risk; dealer channel unproven for us, signal channel weak; tools are efficiency not moat; <$75k capital."
+    },
+    "D-01": {
+      "scores": {
+        "demand": 18,
+        "long_term_profit": 12,
+        "acquisition": 9,
+        "advantage": 4,
+        "unit_economics": 4,
+        "capital_efficiency": 4,
+        "scalability": 3,
+        "regulatory": 1
+      },
+      "why": "RT3 rubric (procurement reseller)."
+    },
+    "D-02": {
+      "scores": {
+        "demand": 18,
+        "long_term_profit": 12,
+        "acquisition": 9,
+        "advantage": 4,
+        "unit_economics": 4,
+        "capital_efficiency": 4,
+        "scalability": 3,
+        "regulatory": 1
+      },
+      "why": "RT3 rubric (procurement reseller)."
+    },
+    "F-01": {
+      "scores": {
+        "demand": 8,
+        "long_term_profit": 6,
+        "acquisition": 6,
+        "advantage": 5,
+        "unit_economics": 7,
+        "capital_efficiency": 5,
+        "scalability": 2,
+        "regulatory": 4
+      },
+      "why": "RT3 rubric (micro-SaaS acquisition)."
+    },
+    "M04": {
+      "scores": {
+        "demand": 10,
+        "long_term_profit": 12,
+        "acquisition": 4,
+        "advantage": 6,
+        "unit_economics": 6,
+        "capital_efficiency": 6,
+        "scalability": 3,
+        "regulatory": 3
+      },
+      "why": "Toll-booth model proven elsewhere (BRYCER) but no unserved stream found; 6-18 month city sales cycles; exclusivity would be a moat if won."
+    },
+    "M07": {
+      "scores": {
+        "demand": 14,
+        "long_term_profit": 12,
+        "acquisition": 4,
+        "advantage": 3,
+        "unit_economics": 6,
+        "capital_efficiency": 6,
+        "scalability": 3,
+        "regulatory": 1
+      },
+      "why": "Huge dispute volume but litigious (RICO suits vs incumbents), HIPAA, outside owner's network."
+    },
+    "M05": {
+      "scores": {
+        "demand": 10,
+        "long_term_profit": 6,
+        "acquisition": 4,
+        "advantage": 4,
+        "unit_economics": 5,
+        "capital_efficiency": 2,
+        "scalability": 1,
+        "regulatory": 1
+      },
+      "why": "One-off window closing 2027; legal structure unresolved (Anti-Assignment Act, fee-sharing); capital at risk."
+    },
+    "D-03": {
+      "scores": {
+        "demand": 12,
+        "long_term_profit": 8,
+        "acquisition": 8,
+        "advantage": 3,
+        "unit_economics": 4,
+        "capital_efficiency": 4,
+        "scalability": 3,
+        "regulatory": 3
+      },
+      "why": "Same price-won reseller economics as D-01/02 without CMMC; registration per portal; no data edge."
+    }
   }
 }
