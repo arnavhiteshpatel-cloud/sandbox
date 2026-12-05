@@ -39,8 +39,9 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-GATE_VERSION = "qg1"
-SHORT_MIN = 5         # a word of <= 4 letters must occur this often in the reference editions
+GATE_VERSION = "qg3"
+SHORT_MIN = 40        # a word of 1-2 letters must occur this often in the reference editions
+SHORT3_MIN = 8        # a word of 3-4 letters this often (a rare short 'word' is usually OCR damage: 'arc', 'tbe')
 NAME_MIN = 3          # a capitalised unknown word is accepted if the book spells it so at least this often
 
 CLEAN_SOURCES = {"project-gutenberg", "wikisource", "wikisource-en"}
@@ -92,7 +93,31 @@ class RefVocab:
 
     def known(self, w: str) -> bool:
         # short words must be common: a rare short 'word' in the reference ('une', 'aud') is usually OCR damage
-        return self.freq.get(w, 0) >= (max(self.min_count, SHORT_MIN) if len(w) <= 4 else self.min_count)
+        need = SHORT_MIN if len(w) <= 2 else (SHORT3_MIN if len(w) <= 4 else self.min_count)
+        return self.freq.get(w, 0) >= max(need, self.min_count)
+
+    def confusion(self, w: str) -> str | None:
+        """A frequent reference word that `w` becomes by undoing one typical OCR letter confusion ('bom' -> 'born',
+        'Udgltha' -> 'udgitha', 'Brahmawas' -> 'brahmanas'), when `w` itself is rare or unknown."""
+        f = self.freq.get(w, 0)
+        if f >= 40:
+            return None
+        for a, b in _CONFUSIONS:
+            start = w.find(a)
+            while start >= 0:
+                v = w[:start] + b + w[start + len(a):]
+                if self.freq.get(v, 0) >= max(50, 200 * f):
+                    return v
+                start = w.find(a, start + 1)
+        return None
+
+    def split_join(self, w: str) -> tuple[str, str] | None:
+        """Two frequent words run together ('ofthe', 'Iam')."""
+        for k in range(1, len(w)):
+            a, b = w[:k], w[k:]
+            if self.freq.get(a, 0) >= 1000 and self.freq.get(b, 0) >= 1000 and (len(a) > 1 or a in ("a", "i")):
+                return a, b
+        return None
 
     def known_morph(self, w: str, depth: int = 2) -> bool:
         """known(), or a regular derivation of a known word (suffix/prefix stripping): 'eliminating' from
@@ -111,6 +136,8 @@ class RefVocab:
                 if len(stem) > 3 and stem[-1] == stem[-2] and self.known(stem[:-1]):       # 'travelled'
                     return True
         for pre in _PREFIXES:
+            if pre in _PREFIX_BEFORE and w[len(pre):len(pre) + 1] not in _PREFIX_BEFORE[pre]:
+                continue
             if w.startswith(pre) and len(w) - len(pre) >= 4 and self.known_morph(w[len(pre):], depth - 1):
                 return True
         return False
@@ -124,13 +151,20 @@ _SUFFIXES = [("abilities", ("able",)), ("ability", ("able",)), ("ibility", ("ibl
              ("ists", ("", "e")), ("al", ("", "e")), ("ally", ("", "al")), ("ful", ("",)), ("less", ("",)),
              ("ship", ("",)), ("able", ("", "e")), ("ion", ("", "e")), ("ions", ("", "e")), ("ive", ("", "e")),
              ("hood", ("",)), ("like", ("",)), ("wise", ("",)), ("ward", ("",)), ("wards", ("",)),
-             ("ize", ("", "e")), ("ise", ("", "e")), ("ized", ("", "e")), ("ised", ("", "e")), ("y", ("", "e"))]
+             ("ize", ("", "e")), ("ise", ("", "e")), ("ized", ("", "e")), ("ised", ("", "e"))]
+_PREFIX_BEFORE = {"im": "bmp", "il": "l", "ir": "r"}
+# typical OCR letter confusions of these scans (read -> printed)
+_CONFUSIONS = [("l", "i"), ("i", "l"), ("rn", "m"), ("m", "rn"), ("b", "h"), ("h", "b"), ("li", "h"), ("ii", "u"),
+               ("ii", "n"), ("c", "e"), ("e", "c"), ("cl", "d"), ("w", "n"), ("tl", "ti"), ("f", "t"), ("t", "f"),
+               ("o", "e"), ("e", "o"), ("a", "e"), ("u", "n"), ("n", "u"), ("s", "a"), ("a", "s"), ("d", "a"),
+               ("a", "o"), ("o", "a"), ("j", "i"), ("y", "v"), ("v", "y"), ("u", "o")]
 _PREFIXES = ("un", "in", "im", "il", "ir", "non", "re", "dis", "pre", "over", "under", "self", "mis", "out",
              "fore", "super", "inter", "counter", "sub", "co", "anti", "semi", "all", "ever", "well", "ill", "god")
 
 
 # Characters a printed English page of this period does not produce. '&' is handled separately ('&c.').
 _ODD = re.compile(r"[\^|\\{}<>~_=+@#$%*■□●♦•¥§¢£©®°±¬¦«»¤¨¯´¸·¹²³¼½¾¿×÷†‡※✓€™�]")
+_NOISE_DIACRITIC = re.compile(r"[äåëöüÿãõèéìòùçÄÅËÖÜÉ]")
 _INDIC = re.compile(r"[ऀ-෿᳐-᳿꣠-ꣿ]")
 _LETTER = r"A-Za-zÀ-ɏḀ-ỿ"
 _STRIP = ".,;:!?()[]\"'“”‘’—–-"
@@ -140,10 +174,14 @@ _OK_SINGLE = {"a", "A", "I", "O", "o"}
 _ABBREV = {"viz", "cf", "ibid", "ib", "etc", "vol", "pp", "ch", "chap", "sec", "ver", "vv", "comm", "Comm",
            "Skt", "Skr", "Sansk", "lit", "Lit", "Mr", "Dr", "St", "Bk", "Up", "Upan", "Bhag", "Brih", "Chand",
            "Mund", "Svet", "Taitt", "Kath", "Ved", "Sat", "Br", "MS", "MSS", "ed", "eds", "tr", "trans", "Bh", "Gi",
-           "Gita", "BG", "Vol", "Ch", "Chap", "No", "Nos", "Sutra", "Sutras", "Adhy", "Prof", "Ait", "Kaush", "Maitr"}
-_PUNCT_RUN = re.compile(r"(?:[!?]\.|\s[.,;:]\s*\)|,\s*,|;\s*[.,;:]|:\s*[;,]|,\s*[;:]|\.\s+[,;]|\.\.(?!\.)|\.\s*\.(?!\s*\.))")
+           "Gita", "BG", "Vol", "Ch", "Chap", "No", "Nos", "Sutra", "Sutras", "Adhy", "Prof", "Ait", "Kaush", "Maitr", "Upa", "Bri", "Bṛ", "Chh", "Mand"}
+_PUNCT_RUN = re.compile(r"(?:!!|\.[!?]|''|\s[.,](?!\.)|[.!?;:,][’'\"”]\s+[!?.;:,]|[!?]\.|\s[.,;:]\s*\)|,\s*,|;\s*[.,;:]|:\s*[;,]|,\s*[;:]|\.\s+[,;]|\.\.(?!\.)|\.\s*\.(?!\s*\.))")
 # a full stop or question mark followed by a lower-case word, or a full stop glued to the front of a word
 _MISPLACED_STOP = re.compile(r"(?:\.\s+[a-z]|\?\s+[a-z(]|(?<=\s)\.[A-Za-z])")
+# a capitalised function word straight after a lower-case word: an OCR'd capital ('which Is shot')
+_CAP_FUNCTION = re.compile(r"\b[a-z]+ (?:Is|In|At|As|On|Of|Or|And|The|To|By|For|With|From|Be|If|An)\b(?! [A-Z])")
+# 'I' where the page has '!': 'Come I Let', 'Naciketas I' at a line end, 'Brahman I "'
+_I_FOR_BANG = re.compile(r"(?<=[A-Za-z]) I(?=\s*(?:$|\n|['\"’”]|\s[A-Z][a-z]))", re.M)
 # a quotation mark standing alone between two lower-case words ("also ' find"), an OCR'd mark in the wrong place
 _STRAY_QUOTE = re.compile(r"[a-z,;]\s+['‘’\"“”]\s+[a-z]")
 _CAPS_RUN = re.compile(r"\b[A-Z]{2,}(?:[\s,.\-]+[A-Z]{2,})+\b")
@@ -188,10 +226,14 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None, kind: str |
     for m in _PUNCT_RUN.finditer(text):
         flag("punct_run", m.group(0))
     head = text.lstrip(" '\"‘“([—–-")
-    if kind in ("prose", "commentary", "note") and re.match(r"[a-z]", head):
+    if re.match(r"[!?.,;:)\]]", text.lstrip()) or (kind in ("prose", "commentary", "note") and re.match(r"[a-z]", head)):
         flag("fragment_start", toks[0])                     # begins mid-sentence: split at a page break
     if text.count("(") != text.count(")") or text.count("[") != text.count("]"):
         flag("unbalanced", "()" if text.count("(") != text.count(")") else "[]")
+    quotes = len(re.findall(r"\"", text)) + len(re.findall(rf"(?<![{_LETTER}])'|'(?![{_LETTER}])", text)) \
+        - len(re.findall(rf"[{_LETTER}]s'(?=[\s,;.:!?)])", text))
+    if quotes % 2:
+        flag("unbalanced_quote", "'")
     tail = text.rstrip()
     if tail and re.search(rf"[{_LETTER}\d]$", tail) and len(toks) > 3:
         flag("unterminated", toks[-1])                      # ends mid-word/mid-phrase: truncated or misjoined
@@ -203,6 +245,14 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None, kind: str |
                                            or before.endswith("...")):
             continue
         flag("misplaced_stop", m.group(0))
+    for line in text.split("\n"):
+        for m in re.finditer(r"\b([A-Za-z]+) \1\b", line):
+            if m.group(1).lower() not in ("that", "had", "is"):
+                flag("repeated_word", m.group(0))
+    for m in _CAP_FUNCTION.finditer(text):
+        flag("misread_capital", m.group(0))                 # 'which Is shot', 'who In like manner'
+    for m in _I_FOR_BANG.finditer(text):
+        flag("misread_capital", m.group(0))                 # 'Come I Let us', 'O Naciketas I' ('!' read as 'I')
     for m in _STRAY_QUOTE.finditer(text):
         flag("stray_quote", m.group(0))
     for m in _CAPS_RUN.finditer(text):
@@ -217,7 +267,14 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None, kind: str |
             continue
         flag("stray_number", m.group(0))
 
+    prev = ""
     for i, tok in enumerate(toks):
+        if tok == "/" or re.match(rf"[-–][{_LETTER}]", tok):
+            flag("broken_hyphen" if tok != "/" else "odd_char", tok)
+            continue
+        if _NOISE_DIACRITIC.search(tok):
+            flag("odd_char", tok)
+            continue
         if re.fullmatch(r"[-–—]+", tok):
             if tok in ("-",):
                 flag("broken_hyphen", tok)
@@ -252,6 +309,9 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None, kind: str |
             if core.isalpha() and core not in _OK_SINGLE and not re.fullmatch(rf"\(\w\)[.,;:]?|\w\)", tok):
                 flag("stray_letter", tok)
             continue
+        if re.search(rf"[{_LETTER}]{{2}}-[{_LETTER}]-|-[b-zB-Z]$", core):
+            flag("odd_char", tok)                                # 'Kui-a-grass': a garbled letter split off
+            continue
         if not re.fullmatch(rf"[{_LETTER}'’]+(?:[-–][{_LETTER}'’]+)*", core):
             flag("odd_char", tok)
             continue
@@ -261,6 +321,10 @@ def assess(text: str, vocab: RefVocab, names: Counter | None = None, kind: str |
             p = re.sub(r"'s$|'$", "", p)
             ws = [w for w in re.split(r"'", p) if w]
             for w in ws:
+                if len(w) >= 2 and vocab.freq.get(w, 0) < 40 and \
+                        (vocab.confusion(w) or (not vocab.known(w) and vocab.split_join(w))):
+                    flag("ocr_confusion", tok)                # 'bom' (born), 'Udgltha', 'Iam', 'ofthe'
+                    break
                 if len(w) < 2 or vocab.known_morph(w):
                     continue
                 if (cap or part[:1].isupper()) and names.get(w, 0) >= NAME_MIN:
@@ -299,9 +363,36 @@ UNITS: dict[str, list[str]] = {
 # precision = admitted passages judged fit to quote / admitted passages checked. An edition is passage-gated into
 # conversation scope only when its unit's precision >= TARGET_PRECISION and nothing else keeps it in study scope.
 TARGET_PRECISION = 0.97
-VALIDATION: dict[str, dict] = {}
+# Samples and judgments: logs/acq_c/<unit>.<round>.json (+ .judgments.json); the standard is in QUALITY_GATE.md.
+VALIDATION: dict[str, dict] = {
+    "manu": {"gate": "qg3", "seed": 20261208, "precision": 1.0, "n_admitted_checked": 60, "n_admitted_fit": 60,
+             "n_rejected_checked": 20, "n_rejected_fit": 4, "recall": 0.83,
+             "note": "also 58/58 under qg3 on the qg2 sample"},
+    "hume": {"gate": "qg2", "seed": 20261207, "precision": 0.85, "n_admitted_checked": 60, "n_admitted_fit": 51,
+             "n_rejected_checked": 20, "n_rejected_fit": 0, "recall": 1.0,
+             "note": "qg3 on the same sample at best 50/56 (0.89): '!' read as 'I' is caught, but full stops for "
+                     "commas at verse-line ends and garbled terms ('Hihkara') are not detectable"},
+    "vivekachudamani": {"gate": "qg2", "seed": 20261207, "precision": 0.933, "n_admitted_checked": 60,
+                        "n_admitted_fit": 56, "n_rejected_checked": 20, "n_rejected_fit": 2, "recall": 0.83,
+                        "note": "qg3 on the same sample at best 53/56 (0.946); residual: dropped words ('reflected "
+                                "a mirror'), 'to exists', stray punctuation"},
+    "narada-sturdy": {"gate": "qg2", "seed": 20261207, "precision": 0.875, "n_admitted_checked": 24,
+                      "n_admitted_fit": 21, "note": "all remaining admitted passages after hold-out; qg3 the same"},
+    "shandilya-cowell": {"gate": "qg2", "seed": 20261207, "precision": 0.909, "n_admitted_checked": 33,
+                         "n_admitted_fit": 30, "note": "all remaining admitted passages after hold-out; qg3 the same"},
+    "govindacharya-gita": {"gate": "qg1", "seed": 20261206, "precision": 0.629, "n_admitted_checked": 35,
+                           "n_admitted_fit": 22, "note": "calibration only; qg3 still leaves real-word and "
+                                                         "truncation errors (~0.87 on that sample); not validated"},
+    "ramanuja-gita-bhashya": {"gate": "qg1", "precision": None, "note": "14 of 606 passages pass; not validated"},
+    "sbe38-commentary": {"gate": "qg1", "precision": None, "note": "60 of 879 pass; >=4/16 defective in calibration"},
+    "growse": {"gate": "qg1", "precision": None, "note": "12 of 972 pass; not validated"},
+}
 # editions kept in study scope for reasons other than OCR (the gate is still recorded on their passages)
-STUDY_FOR_CONTENT: dict[str, str] = {}
+STUDY_FOR_CONTENT: dict[str, str] = {
+    "manusmriti.en.buhler": "dharmaśāstra kept out of guidance by acq-b's content decision (caste and gender "
+                            "prescriptions to be contextualised, not quoted as guidance); its passages pass the gate "
+                            "at precision 1.0 (60/60), so removing this entry admits them",
+}
 
 GATED_NOTE = "retrieval=passage-gated"
 
@@ -347,6 +438,8 @@ def decision(edition_id: str) -> tuple[bool, str]:
         return False, "no hand-checked validation sample"
     if edition_id in STUDY_FOR_CONTENT:
         return False, STUDY_FOR_CONTENT[edition_id]
+    if v.get("gate") != GATE_VERSION:
+        return False, f"validated only for gate {v.get('gate')}, precision {v.get('precision')}"
     p = v.get("precision")
     if p is None or p < TARGET_PRECISION:
         return False, f"precision of admitted passages {p} below target {TARGET_PRECISION}"
@@ -401,12 +494,19 @@ def apply(edition_ids: list[str], corpus_dirs: list[Path], vocab: RefVocab, writ
 
 # ------------------------------------------------------------------------------------------ validation samples
 
-VALIDATION_SEED = 20261206           # fresh seed: the detector was calibrated on samples drawn with seeds 1-3
+# kinds the library never puts into retrieval chunks (ananta/library.py:_chunks_for); not sampled
+NON_RETRIEVAL_KINDS = {"note", "heading", "colophon", "summary"}
+# Fresh seed for each validation round. The detector was calibrated on samples drawn with seeds 1-3, then on the
+# qg1 sample (seed 20261206, logs/acq_c/<unit>.qg1-calibration.json) and the qg2 sample (seed 20261207,
+# <unit>.qg2-validation.json); passages read in an earlier round are held out of later ones.
+VALIDATION_SEED = 20261208
 
 
 def validation_sample(unit: str, corpus: Path, vocab: RefVocab, n_admitted: int = 60, n_rejected: int = 20,
-                      seed: int = VALIDATION_SEED) -> dict:
-    """Seeded random sample of a unit's admitted and rejected passages for the hand check."""
+                      seed: int = VALIDATION_SEED, exclude: set[str] | None = None) -> dict:
+    """Seeded random sample of a unit's admitted and rejected passages for the hand check. Passages read during
+    calibration (`exclude`) are held out."""
+    exclude = exclude or set()
     adm, rej = [], []
     for eid in UNITS[unit]:
         p = corpus / f"{eid}.jsonl.gz"
@@ -414,6 +514,8 @@ def validation_sample(unit: str, corpus: Path, vocab: RefVocab, n_admitted: int 
             continue
         rows = _read(p)
         for r, a in zip(rows, assess_rows(rows, vocab)):
+            if r.get("kind") in NON_RETRIEVAL_KINDS or r["pid"] in exclude:
+                continue
             (adm if a["pass"] else rej).append({"pid": r["pid"], "kind": r.get("kind"), "text": r["text"],
                                                 "reasons": a["reasons"]})
     rnd = random.Random(f"{seed}:{unit}")
@@ -454,7 +556,12 @@ def main(argv: list[str] | None = None) -> None:
         out = logs_dir() / "acq_c"
         out.mkdir(parents=True, exist_ok=True)
         for u in units:
-            s = validation_sample(u, corpus_dir(), vocab)
+            seen = set()
+            for cal in sorted(out.glob(f"{u}.qg*-*.json")):     # earlier calibration / validation samples
+                c = json.loads(cal.read_text(encoding="utf-8"))
+                seen |= {p["pid"] for p in c["admitted"] + c["rejected"]}
+            s = validation_sample(u, corpus_dir(), vocab, exclude=seen)
+            s["held_out_calibration_passages"] = len(seen)
             (out / f"{u}.sample.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"{u}: admitted {s['n_admitted']}, rejected {s['n_rejected']} -> {out / (u + '.sample.json')}")
 
