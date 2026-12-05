@@ -236,8 +236,17 @@ def parse_plan(raw, cards: list[dict], analysis: dict | None = None, mode: str |
     return {"understanding": _cap(raw.get("understanding"), 500), "need": need,
             "direct_answer": _cap(raw.get("direct_answer"), 500), "passages": passages,
             "views": _cap(raw.get("views"), 500), "step": _cap(raw.get("step"), 500),
-            "question": _cap(raw.get("question"), 300), "cautions": cautions, "length": length,
+            "question": _one_question(raw.get("question")), "cautions": cautions, "length": length,
             "chosen_by_person": bool(cm)}
+
+
+def _one_question(q) -> str:
+    """The plan's question as one question: a model often writes a preamble and the question (found in E-orch-1); the
+    first sentence that asks something is kept."""
+    q = _cap(q, 600)
+    sents = re.split(r"(?<=[.!?])\s+", q)
+    asks = [x for x in sents if x.endswith("?")]
+    return _cap(asks[0] if asks else q, 300)
 
 
 def render_plan(plan: dict, cards: list[dict]) -> str:

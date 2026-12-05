@@ -442,3 +442,9 @@ def test_curated_situation_passages_are_marked_and_listed_first():
     assert PL.curated_for(cards, kbi) == {2: f'curated for "{s["title"]}" (primary)'}
     body = PL.plan_messages({"summary": "s"}, [{"role": "user", "content": "q"}], cards, [], kbi)[1]["content"]
     assert body.index("[2] curated") < body.index("[1] other") and "curated for" in body
+
+
+def test_plan_question_is_one_question():
+    raw = dict(GOOD_PLAN, question="Swati, you asked for honesty. The texts do not settle it. What memory of them "
+                                   "feels most real now? And what about Ved?")
+    assert PL.parse_plan(raw, _cards())["question"] == "What memory of them feels most real now?"
