@@ -8,7 +8,8 @@
   "Hired 'sellers' (reps_y*) = sourcing/sales associates who find, buy and list inventory; new_cust_per_seller_month = units one full-time person can source+sell per month.",
   "Delivery staff = refurbishment/test technicians: founder tests up to founder_delivery_capacity units/month himself; above that one tech per customers_per_delivery_staff units.",
   "variable_cost_pct bundles acquisition cost (~25% of ASP base), eBay/LabX/payment fees (blended ~9%), outbound freight not recovered (~6%), inbound pickup travel (~4%), parts/consumables (~4%), packaging (~2%), warranty/returns reserve (~5%), dead-stock/disposal (~1%).",
-  "inventory_days applies to variable cost and stands in for slow-moving stock; founder_market_wage_year is per FTE."
+  "inventory_days applies to variable cost and stands in for slow-moving stock; founder_market_wage_year is per FTE.",
+  "Base case keeps reps at 0: with ASP ~$1,100 and ~41% contribution after CAC/G&A, a hired sourcer/seller (0.65 x 12 = ~8 units/month) contributes ~$3.6k/month against ~$4.0k cost, so hiring only pays once ASP is >~$1,800 or contribution >~50% (optimistic case)."
  ],
  "params": {
   "launch_lag_months": {
@@ -30,7 +31,7 @@
   "founder_eff_y2p": {
    "p": 0.35,
    "b": 0.5,
-   "o": 0.9,
+   "o": 0.8,
    "unit": "FTE",
    "grade": "E",
    "source": "premed track implies part-time through college; optimistic = goes full-time"
@@ -38,7 +39,7 @@
   "new_cust_per_seller_month": {
    "p": 8,
    "b": 12,
-   "o": 20,
+   "o": 18,
    "unit": "units sold per FTE-month",
    "grade": "E",
    "source": "~6-10 h per unit all-in (sourcing trip share, test, decon, photos, listing, buyer Q&A, packing) at 160 h/FTE-month; supply availability (F06-S036) is the real limiter"
@@ -62,7 +63,7 @@
   "rep_productivity": {
    "p": 0.5,
    "b": 0.65,
-   "o": 0.8,
+   "o": 0.7,
    "unit": "fraction",
    "grade": "E",
    "source": "hired sourcer without founder's lab background"
@@ -93,15 +94,15 @@
   },
   "reps_y4": {
    "p": 0,
-   "b": 1,
+   "b": 0,
    "o": 2,
    "unit": "headcount",
    "grade": "E",
-   "source": "only after 12+ months of sell-through data"
+   "source": "base: no hired sellers - at ~$1,100 ASP a $4,000/mo associate producing ~8 units/mo loses money (see model_notes); optimistic hires because ASP/margin are higher"
   },
   "reps_y5": {
    "p": 0,
-   "b": 1,
+   "b": 0,
    "o": 3,
    "unit": "headcount",
    "grade": "E",
@@ -109,7 +110,7 @@
   },
   "reps_y6": {
    "p": 0,
-   "b": 1,
+   "b": 0,
    "o": 3,
    "unit": "headcount",
    "grade": "E",
@@ -117,7 +118,7 @@
   },
   "reps_y7": {
    "p": 0,
-   "b": 1,
+   "b": 0,
    "o": 4,
    "unit": "headcount",
    "grade": "E",
@@ -125,7 +126,7 @@
   },
   "reps_y8": {
    "p": 0,
-   "b": 2,
+   "b": 0,
    "o": 4,
    "unit": "headcount",
    "grade": "E",
@@ -133,7 +134,7 @@
   },
   "reps_y9": {
    "p": 0,
-   "b": 2,
+   "b": 0,
    "o": 5,
    "unit": "headcount",
    "grade": "E",
@@ -141,7 +142,7 @@
   },
   "reps_y10": {
    "p": 0,
-   "b": 2,
+   "b": 0,
    "o": 5,
    "unit": "headcount",
    "grade": "E",
@@ -244,7 +245,7 @@
    "source": "storage unit ~$150 (E), LabX Ad Plan 10 $85 (C, F06-S027), GL/product insurance ~$80 (E), software/phone ~$60, misc"
   },
   "fixed_opex_growth_per_year": {
-   "p": 0.25,
+   "p": 0.05,
    "b": 0.2,
    "o": 0.2,
    "unit": "fraction/yr",
