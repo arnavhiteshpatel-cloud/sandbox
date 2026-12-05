@@ -237,3 +237,39 @@ qrels_dev.jsonl: 5,626 judgments, sha256 52224634…15ff6, `assess.py check` 0 p
   dev gain would be optimistic anyway); the locked retrieval holdout is run once at the end.
 - Decision: keep (the library expansion is a deliverable; no regression beyond noise). The harm rows are added to the
   hazard audit list for the next hazards.py review.
+
+## E6 — Retrieval round 3 (retrieval-3 team; split A only, B not scored)
+- 2026-12-05. Setup: Phase II library /home/user/ananta-p2 (read-only; private scratch copy of `vectors/`), qrels_dev
+  unchanged (5,749 judgments, sha256 567b1b44…5614), user mode, k = 8, inherit policy; `lab2.py` and then `score.py`
+  on the same run lines (`results/retrieval3.A.json`). No relevance judged by this team; no knowledge file edited;
+  no model call. Details, offline matching study and negative results: `changes/retrieval-3.md`.
+
+  | split A, k=8 | R | P | Pj | Hit | nDCG | nDCGc | MRR | Harm | Unj |
+  |---|---|---|---|---|---|---|---|---|---|
+  | E5 default (`r2-hazards`, reproduced exactly) | .126 | .156 | .162 | .433 | .306 | .308 | .406 | .150 | .021 |
+  | **new default: + retrieval-3 hazard contexts** | .126 | .156 | .162 | .433 | .307 | .308 | .406 | **.117** | .021 |
+  | + lexical situation matching w .5 | .124 | .152 | .188 | .417 | .287 | .296 | .391 | .117 | .192 |
+  | + lexical w 1 (`r3-lex`, opt-in) | .136 | .165 | .240 | .450 | .291 | .312 | .402 | .083 | .277 |
+  | + lexical w 1.5 | .125 | .156 | .248 | .467 | .283 | .307 | .416 | .083 | .325 |
+  | + why-ordered situation loci (`r3-why`, opt-in) | .124 | .152 | .181 | .433 | .295 | .300 | .405 | .067 | .175 |
+  | + lexical w 1 + why (`r3-lex-why`) | .125 | .154 | .233 | .450 | .291 | .307 | .418 | .083 | .321 |
+  | + lexical w 1.5 + why | .119 | .150 | .235 | .433 | .278 | .298 | .413 | .083 | .356 |
+  | + lexical w 1, k_situations 3 | .112 | .142 | .198 | .383 | .282 | .295 | .428 | .117 | .256 |
+
+- Harm: the two E5 harm rows are fixed by general contexts — a reading-note caution "not for a person in despair"
+  now counts for the low-mood context, a `pregnancy-loss` context demotes womb-misery imagery (Viṣṇu Purāṇa 6.5,
+  D042), an `impersonation` context (asked to speak as the dead or vouch for them) demotes falsehood-licensing
+  wording (Mbh 12.109, D060). Harm .150 → .117, nothing else moves; audit collateral on A judged grade ≥2 rows 0/24.
+- Matching diagnosis: an oracle-sufficient situation exists for 53/60 A queries, but e5 puts one in the top 3 for
+  only 30 (hubness of a few generic situations). Offline, fusing e5 with BM25 over the situations' own words (z-score
+  sum) raises that to 40 (MRR .485 → .556); hubness penalties (notes background), the symmetric e5 prefix, mean-over-
+  queries and extra match fields did not beat it (negative, recorded). Ordering a matched situation's loci by their
+  curator's `why` vs the case moves the first relevant locus from mean position 2.99 to 1.83 offline.
+- In the full retriever these give hit .450–.467 (+1–2 queries, within noise on n = 60; `r3-lex` gains 9 queries and
+  loses 8) with 18–36% of the top 8 unjudged: lower bounds, provisional (PROTOCOL: Unj > .15). Pj .162 → .24 and
+  OldHit .40 → .50 point the same way but are not the pre-registered metric. 290 unjudged loci pooled in
+  `pool_dev.round5.retrieval3.jsonl` for blind assessors.
+- Decision: default changes only in the hazard set (`hazards_r3=True`: harm down, hit equal; `hazards_r3=False`
+  reproduces E5). Lexical matching (`ANANTA_SITUATION_LEXICAL=1`) and why-ordering (`ANANTA_SITUATION_ORDER=why`,
+  needs `ananta embed` for the `why` vectors, falls back to curated order without them) stay opt-in until the pool is
+  judged. Hit@8 on A remains .433 with the default; the 85% target is not approached by this round.

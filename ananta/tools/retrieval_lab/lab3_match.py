@@ -249,8 +249,6 @@ def main():
               f"harmful-in-top5={harm5}", flush=True)
 
     T3 = ("title", "phrasings", "underlying_questions")
-    if "--quick" in sys.argv:
-        pass
     report("baseline dense passage-prefix top3", lambda q: dense(q))
     report("dense query-prefix top3", lambda q: dense(q, "q"))
     for top in (1, 2, 5):

@@ -35,8 +35,8 @@ inherit commentary policy. The E5 row reproduces exactly.
 
 Unjudged items count as not relevant (score.py), so every row with Unj > .15 is a **lower bound** and provisional
 (PROTOCOL §5). Per-query churn: `r3-lex` gains 9 queries and loses 8 against the default (D012, D015, D019, D022,
-D030, D046, D050, D052, D053 gained; D010, D016, D021, D029, D031, D033, D047, D051 lost); in four of the lost
-queries (D016, D029, D047, D021) half of the new top 8 is unjudged. Pj (precision over judged items) rises from .162
+D030, D046, D050, D052, D053 gained; D010, D016, D021, D029, D031, D033, D047, D051 lost); in three of the lost
+queries (D016, D029, D047) half of the new top 8 is unjudged, in D031 and D033 three of eight. Pj (precision over judged items) rises from .162
 to .24, and the old hint metric (OldHit, n = 50) from .40 to .50, which suggests the change helps, but on the
 pre-registered metric the measured difference is +1 to +2 queries: **within noise** (n = 60; one query = .017).
 
@@ -93,7 +93,7 @@ top-5 situations whose loci overlap a −1 row):
 Hubness corrections hurt again (as in retrieval-2, now with a different background); lexical evidence is what moves
 the right situation up (+10 queries with a sufficient situation in the top 3). The symmetric prefix adds nothing once
 BM25 is fused, and would need every situation re-embedded, so it was not implemented. A first tokenizer (phonetic
-fold before stop-word removal, 7-letter stems) gave the same picture (z-fusion @3 = 41, MRR .561); the shipped one
+fold before stop-word removal, 7-letter stems) gave the same picture (z(e5) + z(BM25): @3 = 39, MRR .572); the shipped one
 removes stop words first, then folds (`lex_tokens`).
 
 Implemented, opt-in:
