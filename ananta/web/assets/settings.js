@@ -101,7 +101,8 @@ function memorySection(s) {
   const tg = toggle('Remember across conversations', s.memory_enabled, async (on) => { await save({ memory_enabled: on }); body.hidden = !on; if (on) draw(); },
     { hint: 'Off by default. When on, the items below are shared with Ananta at the start of each conversation (never in private sessions).' });
   if (s.memory_enabled) draw();
-  return section('memory', 'Memory', 'Ananta forgets each conversation unless you choose otherwise. Remembered items are short notes you approve, stored only on your Mac; you can edit or delete them at any time.', tg, body);
+  return section('memory', 'Memory', 'Ananta forgets each conversation unless you choose otherwise. Remembered items are short notes you approve, stored only on your Mac; you can edit or delete them at any time.', tg, body,
+    h('p', h('a.btn.btn-small', { href: '#/memory' }, icon('note', { size: 16 }), h('span', 'Open the Memory page')), ' ', h('span.small.muted', 'What is kept, notes on each conversation, export and forgetting.')));
 }
 
 // ------------------------------------------------------------------ voice

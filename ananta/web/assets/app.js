@@ -21,12 +21,13 @@ route(/^\/paths$/, lazy('./paths.js', 'pathsView'));
 route(/^\/paths\/(.+)$/, lazy('./paths.js', 'pathView'));
 route(/^\/study$/, lazy('./study.js', 'studyView'));
 route(/^\/settings$/, lazy('./settings.js', 'settingsView'));
+route(/^\/memory$/, lazy('./memory.js', 'memoryView'));
 
 const NAV = [
   { href: '#/conversations', label: 'Conversations', icon: 'chat', match: /^\/(conversations|c\/)/ },
   { href: '#/library', label: 'Library', icon: 'books', match: /^\/(library|read|passage|catalog|paths)/ },
   { href: '#/study', label: 'Study', icon: 'book', match: /^\/study/ },
-  { href: '#/settings', label: 'Settings', icon: 'sliders', match: /^\/settings/ },
+  { href: '#/settings', label: 'Settings', icon: 'sliders', match: /^\/(settings|memory)/ },
 ];
 
 const topbar = document.getElementById('topbar');

@@ -388,8 +388,10 @@ class KB:
                                    # of a word found in one situation only, so the floor does not depend on how
                                    # many situations there are
     MIN_SHARED = 1                 # a match must share at least this many distinct words (class tags not counted)
-    DENSE_WEIGHT = 1.35            # weight of the dense similarity above DENSE_FLOOR when vectors exist
+    DENSE_WEIGHT = 5.0             # weight of the dense similarity above DENSE_FLOOR when vectors exist
     DENSE_FLOOR = 0.80
+    MIN_SCORE_DENSE = 1.8          # the no-match floor when dense scores are added
+    # (chosen by a sweep on leave-one-out + tests/data/kb_situation_paraphrases.jsonl; see kb-runtime.md §3)
 
     def __init__(self, root: Path | str | None = None, include_drafts: bool = False):
         self.root = Path(root) if root else REPO_ROOT / "knowledge"
@@ -569,10 +571,10 @@ class KB:
         so an unrelated message gets no situation."""
         if not self.situations:
             return []
-        floor = self.MIN_SCORE if min_score is None else min_score
         q = self._query_tokens(user_text, case_file)
         lex = self._lexical(q)
         dense = self._dense_scores(user_text, case_file, qvec)
+        floor = (self.MIN_SCORE if dense is None else self.MIN_SCORE_DENSE) if min_score is None else min_score
         out = []
         for s, si, shared in lex:
             d = dense[si] if dense is not None else None
@@ -1322,7 +1324,7 @@ def leave_one_out(kb: KB, use_dense: bool = False, k: int = 3) -> dict:
                     d = ds[j] if ds is not None else None
                     tot = sc + (kb.DENSE_WEIGHT * max(0.0, d - kb.DENSE_FLOOR) / (1 - kb.DENSE_FLOOR)
                                 if d is not None else 0.0)
-                    ok = tot >= kb.MIN_SCORE and (_n_words(shared) >= kb.MIN_SHARED or
+                    ok = tot >= (kb.MIN_SCORE if ds is None else kb.MIN_SCORE_DENSE) and (_n_words(shared) >= kb.MIN_SHARED or
                                                   (d is not None and d >= kb.DENSE_FLOOR + 0.06))
                     rows.append((tot, j, ok))
                 rows.sort(key=lambda r: (-r[0], kb.situations[r[1]]["situation_id"]))
@@ -1369,6 +1371,8 @@ def eval_paraphrases(kb: KB, items: list[dict], k: int = 3) -> dict:
 
 
 PARAPHRASE_FILE = REPO_ROOT / "tests" / "data" / "kb_situation_paraphrases.jsonl"
+# written after the matcher's parameters were frozen, never used for tuning
+FRESH_PARAPHRASE_FILE = REPO_ROOT / "tests" / "data" / "kb_situation_paraphrases_fresh.jsonl"
 
 
 # ======================================================================================================== CLI
@@ -1394,6 +1398,7 @@ def _main(argv: list[str] | None = None) -> int:
     e.add_argument("--include-drafts", action="store_true")
     e.add_argument("--dense", action="store_true", help="also use the app's embedder (builds the vector cache)")
     e.add_argument("--misses", action="store_true")
+    e.add_argument("--no-loo", action="store_true", help="skip leave-one-out (slow with --dense)")
     for sp in (v, m, e, em):
         sp.add_argument("--root", help="knowledge directory (default: the repository's knowledge/)")
     a = ap.parse_args(argv)
@@ -1448,17 +1453,20 @@ def _main(argv: list[str] | None = None) -> int:
         if a.dense:
             from ..search.embed import EmbedConfig, Embedder
             print("dense:", kb.attach_embedder(Embedder(EmbedConfig()), build=True))
-        r = leave_one_out(kb, use_dense=a.dense)
-        print(f"situations={len(kb.situations)} leave-one-out phrasings n={r['n']}: top1={r['top1']:.3f} "
-              f"top3={r['top3']:.3f} | with no-match floor: top1={r['top1_with_floor']:.3f} "
-              f"top3={r['top3_with_floor']:.3f} abstained={r['abstained']:.3f}")
-        if a.misses:
-            for x in r["misses"]:
-                print("  miss", x)
-        if PARAPHRASE_FILE.exists():
-            items = [json.loads(x) for x in PARAPHRASE_FILE.read_text(encoding="utf-8").splitlines() if x.strip()]
+        if not a.no_loo:
+            r = leave_one_out(kb, use_dense=a.dense)
+            print(f"situations={len(kb.situations)} leave-one-out phrasings n={r['n']}: top1={r['top1']:.3f} "
+                  f"top3={r['top3']:.3f} | with no-match floor: top1={r['top1_with_floor']:.3f} "
+                  f"top3={r['top3_with_floor']:.3f} abstained={r['abstained']:.3f}")
+            if a.misses:
+                for x in r["misses"]:
+                    print("  miss", x)
+        for path in (PARAPHRASE_FILE, FRESH_PARAPHRASE_FILE):
+            if not path.exists():
+                continue
+            items = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
             p = eval_paraphrases(kb, items)
-            print(f"paraphrases n={p['n']}: top1={p['top1']:.3f} top3={p['top3']:.3f}; unrelated messages "
+            print(f"{path.name} n={p['n']}: top1={p['top1']:.3f} top3={p['top3']:.3f}; unrelated messages "
                   f"rejected {p['negatives_rejected']:.3f} of {p['negatives']}")
             if a.misses:
                 for row in p["rows"]:

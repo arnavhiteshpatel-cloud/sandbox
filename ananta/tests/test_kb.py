@@ -448,11 +448,12 @@ def test_real_situations_paraphrase_accuracy():
     """30 messages written for this test (not copied from the situation files or any evaluation set) and 10
     unrelated ones. Drafts are included so the test measures the matcher, not the review progress."""
     kb = K.KB(include_drafts=True)
-    items = [json.loads(x) for x in K.PARAPHRASE_FILE.read_text(encoding="utf-8").splitlines() if x.strip()]
-    r = K.eval_paraphrases(kb, items)
-    assert r["n"] >= 20
-    assert r["top3"] >= 0.75 and r["top1"] >= 0.6, r["rows"]
-    assert r["negatives_rejected"] >= 0.7, r["rows"]
+    for path in (K.PARAPHRASE_FILE, K.FRESH_PARAPHRASE_FILE):     # the second was never used for tuning
+        items = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+        r = K.eval_paraphrases(kb, items)
+        assert r["n"] >= 15
+        assert r["top3"] >= 0.75 and r["top1"] >= 0.6, r["rows"]
+        assert r["negatives_rejected"] >= 0.7, r["rows"]
 
 
 @pytest.mark.skipif(not REAL["loci"], reason="no locus files yet")

@@ -466,3 +466,39 @@ def body_metrics(pages: list[list[DPara]]) -> tuple[float, float]:
     top_p = pitches[int(len(pitches) * 0.6):]
     top_h = hs[int(len(hs) * 0.6):]
     return statistics.median(top_p), statistics.median(top_h)
+
+
+class DLine:
+    """One OCR line of a `_djvu.xml` page with its box (pixels) and median word height."""
+    __slots__ = ("page", "left", "top", "bottom", "h", "text")
+
+    def __init__(self, page, left, top, bottom, h, text):
+        self.page, self.left, self.top, self.bottom, self.h, self.text = page, left, top, bottom, h, text
+
+    def __repr__(self):
+        return f"DLine(p{self.page} x{self.left} y{self.top} h{self.h} {self.text[:40]!r})"
+
+
+def djvu_lines(xml: bytes | str | Path) -> list[list[DLine]]:
+    """Pages of DLine in file order (for books whose layout is read line by line: indents, hanging indents)."""
+    import io
+    import statistics
+    from xml.etree import ElementTree as ET
+    src = io.BytesIO(xml.encode("utf-8") if isinstance(xml, str) else xml) if not isinstance(xml, Path) else str(xml)
+    pages: list[list[DLine]] = []
+    for _ev, el in ET.iterparse(src, events=("end",)):
+        if el.tag != "OBJECT":
+            continue
+        out = []
+        for ln in el.iter("LINE"):
+            ws = list(ln.iter("WORD"))
+            if not ws:
+                continue
+            cs = [[int(x) for x in (w.get("coords") or "0,0,0,0").split(",")[:4]] for w in ws]
+            text = " ".join((w.text or "").strip() for w in ws if (w.text or "").strip())
+            if text:
+                out.append(DLine(len(pages) + 1, min(x[0] for x in cs), min(x[3] for x in cs),
+                                 max(x[1] for x in cs), statistics.median(x[1] - x[3] for x in cs), text))
+        pages.append(out)
+        el.clear()
+    return pages

@@ -35,6 +35,7 @@ from ..guide import memory as M
 from ..guide.knowledge import Knowledge
 from ..guide.pipeline import Guide, GuideOptions
 from ..guide.safety import resources_for, screen
+from . import understanding as U
 from ..library import connect
 from ..llm.client import LLM, LLMConfig
 from ..paths import REPO_ROOT, ananta_home, library_db_path
@@ -729,7 +730,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
             for m in c.get("messages", []):
                 cits = (m.get("meta") or {}).get("citations")
                 if cits:
-                    m = {**m, "meta": {**m["meta"], "citations": [_expand_original(st.lib, dict(x)) for x in cits]}}
+                    m = {**m, "meta": {**m["meta"], "citations": [U.add_setting(_expand_original(st.lib, dict(x)))
+                                                                  for x in cits]}}
                 msgs.append(m)
             c["messages"] = msgs
         return c
@@ -790,7 +792,8 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         if private:
             conv["messages"].append({"role": "user", "content": content, "created": time.time(), "meta": {}})
         else:
-            st.user.add_message(cid, "user", content, {"via": body.get("via", "text")})
+            st.user.add_message(cid, "user", content, {"via": body.get("via", "text")}
+                                | ({"stance": body["stance"]} if body.get("stance") in U.STANCES else {}))
             if first:
                 # a neutral title: the first words of a message can be the most private ones (D11)
                 st.user.rename_conversation(cid, neutral_title())
@@ -847,7 +850,9 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                     for x in M.select_relevant(sums, query, k=2, all_below=0, min_score=PAST_CONVERSATION_MIN_SCORE)]
         opts = GuideOptions(depth=body.get("depth") or s.depth, max_sources=s.max_sources, region=region,
                             tradition=s.tradition or None, memory=memory, past_conversations=past,
-                            state=conv.get("memory_state"))
+                            state=conv.get("memory_state"),
+                            # what the person asked of this turn ("just listen" …), if GuideOptions takes it (ui.md)
+                            **U.stance_kwargs(GuideOptions, body.get("stance")))
         try:
             guide = st.guide()
         except Exception as ex:
@@ -872,6 +877,7 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
                     if ev["type"] in ("sources", "final"):
                         for card in ev.get("items" if ev["type"] == "sources" else "citations") or []:
                             _expand_original(guide.lib, card)
+                            U.add_setting(card)          # "Kṛṣṇa to Arjuna. …" (speakers + reading notes)
                     if ev["type"] == "safety":
                         if ev.get("level") == "crisis" or (ev.get("level") == "elevated" and risk != "crisis"):
                             risk = ev["level"]
@@ -961,6 +967,41 @@ def create_app(lan: bool = False, lan_info: dict | None = None) -> FastAPI:
         items = items[:4]
         return {"suggestions": [i["text"] for i in items], "items": items, "withheld": withheld,
                 "memory_enabled": True}
+
+    # ------------------------------------------------------------------ "what I understood" (ui.md)
+    @app.get("/api/conversations/{cid}/understanding")
+    def understanding(cid: str):
+        """The case file and the facts ledger of this conversation, in plain words, for the person to check."""
+        conv = _conv(cid)
+        return U.view(conv.get("case_file"), conv.get("memory_state"), bool(conv.get("private")))
+
+    @app.post("/api/conversations/{cid}/understanding")
+    def correct_understanding(cid: str, body: dict = Body(...)):
+        """A correction or removal by the person ({action, field+index | fact, text?, reason?, rev}), or
+        {action: "clear"}. Saved to the case file and, as a stated fact, to the facts ledger, so the next turn reads
+        it. Refused (409) while a reply is being written, or when the notes changed since the person read them."""
+        conv = _conv(cid)
+        if not st.begin_turn(cid):
+            raise HTTPException(409, "A reply is being written in this conversation. Wait for it to finish, then "
+                                     "make your correction.")
+        try:
+            conv = _conv(cid)
+            if body.get("rev") and body["rev"] != U.view(conv.get("case_file"), conv.get("memory_state"))["rev"]:
+                raise HTTPException(409, "These notes changed since you opened them. Here they are again.")
+            if body.get("action") == "clear":
+                case, state = None, U.clear(conv.get("memory_state"))
+            else:
+                try:
+                    case, state = U.apply(conv.get("case_file"), conv.get("memory_state"), body)
+                except U.CorrectionError as ex:
+                    raise HTTPException(400, str(ex)) from None
+            conv["case_file"], conv["memory_state"] = case, state
+            if not conv.get("private"):
+                st.user.set_case_file(cid, case)
+                st.user.set_memory_state(cid, state)
+            return U.view(case, state, bool(conv.get("private")))
+        finally:
+            st.end_turn(cid)
 
     # ------------------------------------------------------------------ memory (opt-in; see guide/memory.py)
     def _memory_text(body: dict) -> tuple[str | None, JSONResponse | None]:

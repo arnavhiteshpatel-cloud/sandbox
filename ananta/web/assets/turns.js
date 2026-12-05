@@ -14,11 +14,11 @@ const notify = () => watchers.forEach((fn) => fn(activeTurns()));
  * Starts a turn. Listeners added with turn.listen(fn) receive (event, turn) for every server event.
  * The turn object accumulates state so a view attaching late can render everything so far.
  */
-export function startTurn(cid, content, { via = 'text', depth = null, title = '' } = {}) {
+export function startTurn(cid, content, { via = 'text', depth = null, title = '', stance = null } = {}) {
   const prev = turns.get(cid);
   if (prev && !prev.done) prev.ctrl.abort();
   const t = {
-    cid, content, via, depth, title,
+    cid, content, via, depth, title, stance, proposals: [],
     startedAt: Date.now(), stage: 'connecting', stageAt: Date.now(),
     draft: '', sources: [], notes: {}, safety: null, final: null, error: null, done: false, aborted: false,
     ctrl: new AbortController(), listeners: new Set(),
@@ -29,6 +29,7 @@ export function startTurn(cid, content, { via = 'text', depth = null, title = ''
   notify();
   const payload = { content, via };
   if (depth) payload.depth = depth;
+  if (stance) payload.stance = stance;   // what would help right now (optional; see wellbeing.js)
   streamMessage(cid, payload, (ev) => {
     switch (ev.type) {
       case 'stage': t.stage = ev.stage; t.stageAt = Date.now(); break;
@@ -36,6 +37,7 @@ export function startTurn(cid, content, { via = 'text', depth = null, title = ''
       case 'sources': t.sources = ev.items || []; t.notes = ev.notes || {}; break;
       case 'delta': t.draft += ev.text || ''; break;
       case 'final': t.final = ev; break;
+      case 'memory_proposal': t.proposals = ev.items || []; break;
       case 'error': t.error = ev.message || 'Something went wrong.'; t.errorStatus = ev.status; break;
       case 'done': t.done = true; t.aborted = !!ev.aborted; t.endedAt = Date.now(); break;
       default: break;

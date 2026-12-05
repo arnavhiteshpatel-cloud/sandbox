@@ -133,3 +133,21 @@ export function composer(opts) {
     destroy() { if (rec) rec.cancel(); rec = null; },
   };
 }
+
+/**
+ * "What would help right now?" — an optional choice for one turn (listen / think / scripture / practical). Nothing
+ * is chosen by default: then Ananta judges. Returns {el, value(), reset()}.
+ */
+export function stanceChooser({ stances }) {
+  let value = null;
+  const label = h('span.stance-label', { id: 'stance-' + Math.random().toString(36).slice(2, 7) }, 'What would help right now?');
+  const buttons = stances.map((s) => h('button.stance-chip', { type: 'button', 'aria-pressed': 'false', title: s.hint, 'data-stance': s.id,
+    onclick: () => set(value === s.id ? null : s.id) }, s.label));
+  function set(v) {
+    value = v;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stance === v)));
+  }
+  const el = h('div.stance', { role: 'group', 'aria-labelledby': label.id }, label, h('div.stance-chips', buttons),
+    h('span.sr-only', 'Optional. Leave unselected and Ananta will judge.'));
+  return { el, value: () => value, reset: () => set(null) };
+}

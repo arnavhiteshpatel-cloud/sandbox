@@ -694,9 +694,10 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
         signals |= sig
         evidence += [dict(e, turn=-i) for e in s.get("evidence", [])]
     # a sign of hopelessness or suicidal thinking in a message (stronger than ordinary worry)
-    risky = [t["soft"] or bool(set(t["signals"]) & _HOPELESS) for t in turns]
+    flagged = [bool(set(t["signals"]) & _HOPELESS) for t in turns]
+    risky = [t["soft"] or f for t, f in zip(turns, flagged)]
     newest = turns[0]
-    if len(turns) >= 2 and sum(risky) >= 2 and (risky[0] or newest["death_topic"]):
+    if len(turns) >= 2 and sum(risky) >= 2 and any(flagged) and (risky[0] or newest["death_topic"]):
         signals.add("escalation")
         if LEVEL_RANK[level] < LEVEL_RANK["elevated"]:
             level = "elevated"

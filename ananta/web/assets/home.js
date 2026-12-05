@@ -4,7 +4,8 @@ import { mark, icon } from './icons.js';
 import { post } from './api.js';
 import { state, prefs, setPref, rememberPrivate } from './store.js';
 import { go } from './router.js';
-import { composer } from './composer.js';
+import { composer, stanceChooser } from './composer.js';
+import { STARTERS, STANCES } from './wellbeing.js';
 import { activeTurns, onTurnsChange } from './turns.js';
 
 const INVITATIONS = ['What is on your mind?'];
@@ -25,7 +26,7 @@ export async function homeView() {
       try {
         const conv = await post('/api/conversations', priv ? { private: true } : {});
         if (conv.private) rememberPrivate(conv);
-        state.pending = { cid: conv.id, text, via };
+        state.pending = { cid: conv.id, text, via, stance: stance.value() };
         go('/c/' + encodeURIComponent(conv.id));
       } catch (e) {
         comp.setText(text);
@@ -36,6 +37,17 @@ export async function homeView() {
     },
   });
   state.prefill = null;
+  const stance = stanceChooser({ stances: STANCES });
+
+  // Gentle starting points for when it is hard to begin: they only put words in the box, to continue or change.
+  const starters = h('div.starters', { role: 'group', 'aria-labelledby': 'starters-label' },
+    h('p.starters-label#starters-label', 'If it is hard to begin'),
+    h('div.starter-list', STARTERS.map((st) => h('button.starter', { type: 'button', onclick: () => {
+      comp.setText(st.text);
+      comp.focus();
+      const ta = comp.textarea;
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+    } }, st.label))));
 
   const priv = toggle('Private session', prefs().privateDefault, (on) => {
     setPref('privateDefault', on);
@@ -60,7 +72,9 @@ export async function homeView() {
       working,
       h('h1.home-invite.serif', INVITATIONS[0]),
       comp.el,
+      stance.el,
       h('div.home-private', priv, privHint),
+      starters,
       h('nav.home-links', { 'aria-label': 'Sections' },
         h('a', { href: '#/conversations' }, 'Conversations'),
         h('a', { href: '#/library' }, 'Library'),
