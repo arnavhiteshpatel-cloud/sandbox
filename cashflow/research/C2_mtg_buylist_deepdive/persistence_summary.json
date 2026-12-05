@@ -1,0 +1,24 @@
+{
+ "window": [
+  "2026-09-05",
+  "2026-12-04"
+ ],
+ "n_days": 90,
+ "series_compared": 119868,
+ "episodes_total": 2086,
+ "episodes_started_after_day1": 1738,
+ "new_episodes_per_week": 136.7,
+ "closed_episode_duration_days": {
+  "n": 1778,
+  "median": 4.0,
+  "share_ge_2d": 0.775,
+  "share_ge_3d": 0.648
+ },
+ "qualifying_per_day": {
+  "median": 300.0,
+  "min": 137,
+  "max": 348
+ },
+ "median_first_day_net_per_card_new_episodes": 1.52,
+ "est_net_from_new_episodes_per_week_2_copies": 914.84
+}
