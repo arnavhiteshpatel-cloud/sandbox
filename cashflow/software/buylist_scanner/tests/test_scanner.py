@@ -11,7 +11,7 @@ from buylist import cli, core, fetch, jsonstream, report, store  # noqa: E402
 FIX = Path(__file__).resolve().parent / "fixtures"
 
 
-def ck(name="Card", sid="s1", buy="5.00", qty=4, foil="false", variation="", edition="Set", url="mtg/set/card"):
+def ck(name="Card", sid="s1", buy="6.00", qty=4, foil="false", variation="", edition="Set", url="mtg/set/card"):
     return {"name": name, "scryfall_id": sid, "price_buy": buy, "qty_buying": qty, "is_foil": foil,
             "variation": variation, "edition": edition, "url": url}
 
@@ -22,24 +22,26 @@ def mp(name="Card", sid="s1", price=300, finish="NF", lang="EN", cond="NM", qty=
             "available_quantity": qty, "promo_types": list(promos), "is_oversized": False, "url": url}
 
 
-C = core.Costs(buy_fee_rate=0.042)
+C = core.Costs()
 
 
-def expect_net(buy, ask):
-    return buy * (0.8 + 0.2 * 0.85) - (ask * (1 + 0.07 + 0.042) + 0.5)
+def expect_net(buy, ask, foil=False):
+    ex = 0.75 if foil else 0.80
+    return buy * (0.8 + 0.2 * ex) - (ask * (1 + 0.07 + 0.042) + 0.68 + 0.20)
 
 
 def test_net_formula():
     assert core.Costs().buy_fee_rate == 0.042          # Mana Pool's buyer fee is in the default model
     assert C.net(5.0, 3.0) == pytest.approx(expect_net(5.0, 3.0))
+    assert C.net(5.0, 3.0, foil=True) == pytest.approx(expect_net(5.0, 3.0, foil=True))
 
 
 def test_basic_qualifies_and_rejects():
-    opps, st = core.find_opportunities([ck(buy="5.00")], [mp(price=300)])
-    assert len(opps) == 1 and opps[0].net == pytest.approx(expect_net(5, 3), abs=0.01)
+    opps, st = core.find_opportunities([ck(buy="6.00")], [mp(price=300)])
+    assert len(opps) == 1 and opps[0].net == pytest.approx(expect_net(6, 3), abs=0.01)
     opps, _ = core.find_opportunities([ck(buy="3.70")], [mp(price=300)])        # margin too thin
     assert opps == []
-    opps, _ = core.find_opportunities([ck(buy="5.00", qty=0)], [mp(price=300)])  # CK not buying
+    opps, _ = core.find_opportunities([ck(qty=0)], [mp(price=300)])  # CK not buying
     assert opps == []
     opps, _ = core.find_opportunities([ck(buy="150")], [mp(price=300)])         # above max_ck_buy
     assert opps == []
@@ -71,6 +73,7 @@ def test_finish_matching_and_ambiguity():
     assert opps == [] and st["no_nm_ask"] == 1
     opps, _ = core.find_opportunities([ck(foil="true")], [mp(finish="NF", price=100), mp(finish="FO", price=300)])
     assert len(opps) == 1 and opps[0].ask_nm == 3.0 and opps[0].finish == "foil"
+    assert opps[0].net == pytest.approx(expect_net(6, 3, foil=True), abs=0.01)
     # raised foil shares a Scryfall id with plain foil: never compare
     opps, st = core.find_opportunities([ck(foil="true")], [mp(finish="FO", price=100, promos=["raisedfoil"])])
     assert opps == [] and st["ambiguous"] == 1
@@ -95,7 +98,7 @@ def test_scryfall_id_claimed_by_two_cards_is_skipped():
 
 def test_basket_respects_budget_and_caps():
     opps, _ = core.find_opportunities(
-        [ck(sid="a", buy="6", qty=1), ck(sid="b", buy="12", qty=5, name="B"), ck(sid="c", buy="5", qty=9, name="C")],
+        [ck(sid="a", buy="6", qty=1), ck(sid="b", buy="12", qty=5, name="B"), ck(sid="c", buy="5.5", qty=9, name="C")],
         [mp(sid="a", price=300), mp(sid="b", price=700, name="B", qty=1), mp(sid="c", price=250, name="C")])
     lines, tot = core.plan_basket(opps, budget=12.0, copies=2)
     assert tot["spend_at_ask"] <= 12.0
@@ -221,3 +224,20 @@ def test_cli_offline_end_to_end(tmp_path):
     bad.write_text(json.dumps({"costs": {"typo_rate": 1}}))
     with pytest.raises(SystemExit):
         cli.main(["--config", str(bad), "stats"])
+
+
+def test_stage_a(tmp_path):
+    con = store.connect(tmp_path / "h.sqlite")
+    mk = lambda k, net: core.Opportunity(k, "n", "e", "", "normal", 5, 1, 3, 1, net, 0.3, "https://x", "https://y")
+    stats = {"ck_rows": 1, "mp_rows": 1, "matched": 1, "ambiguous": 0, "qualifying": 1}
+    for i in range(8):
+        day = f"2026-12-{i + 1:02d}"
+        # every day 6 fresh keys clear $1.60, plus one that stays open and one below the bar
+        opps = [mk(f"d{i}k{j}", 2.0) for j in range(6)] + [mk("stay", 2.0), mk(f"low{i}", 1.2)]
+        store.record_scan(con, day, {}, stats, opps, "{}", "{}")
+        a = store.stage_a(con, 1.60, 40)
+        if i < 7:
+            assert a["status"].startswith("collecting")
+    assert a["new_last_7_days"] == 42 and a["status"] == "PASS"
+    assert store.stage_a(con, 1.60, 43)["status"] == "FAIL"
+    assert store.stage_a(con, 1.60, 40, end="2026-12-03")["scan_days"] == 3

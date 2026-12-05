@@ -19,7 +19,8 @@ from . import core, fetch, report, store
 
 HOME = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = {"costs": asdict(core.Costs()), "rules": asdict(core.Rules()), "basket_budget": 150.0,
-                  "copies_per_printing": 2, "data_dir": "data", "keep_reports_days": 60}
+                  "copies_per_printing": 2, "data_dir": "data", "keep_reports_days": 60,
+                  "stage_a": {"min_net": 1.60, "min_new_per_week": 40}}
 
 
 def load_config(path: Path):
@@ -34,6 +35,8 @@ def load_config(path: Path):
     known_c = {f.name for f in fields(core.Costs)}
     known_r = {f.name for f in fields(core.Rules)}
     bad = [k for k in cfg["costs"] if k not in known_c] + [k for k in cfg["rules"] if k not in known_r]
+    bad += [k for k in cfg["stage_a"] if k not in DEFAULT_CONFIG["stage_a"]]
+    bad += [k for k in cfg if k not in DEFAULT_CONFIG]
     if bad:
         raise SystemExit(f"config.json: unknown settings {bad}")
     return cfg
@@ -62,6 +65,7 @@ def cmd_scan(a, cfg):
     store.record_scan(con, scan_date, meta, stats, opps, json.dumps(cfg["costs"]), json.dumps(cfg["rules"]))
     basket, totals = core.plan_basket(opps, cfg["basket_budget"], cfg["copies_per_printing"])
     persist = store.persistence(con)
+    persist["stage_a"] = store.stage_a(con, **cfg["stage_a"], end=scan_date)
     out = dd / "reports"
     out.mkdir(parents=True, exist_ok=True)
     report.write_csv(out / f"spreads_{scan_date}.csv", opps, status)
@@ -73,7 +77,8 @@ def cmd_scan(a, cfg):
             p.unlink()
     print(f"{scan_date}: {stats['qualifying']} qualifying of {stats['matched']} matched "
           f"({stats['ambiguous']} skipped as ambiguous); basket {totals['cards']} cards, ${totals['spend_at_ask']:.2f} "
-          f"at ask, expected net ${totals['expected_net']:.2f}. Report: {out / 'latest.html'}")
+          f"at ask, expected net ${totals['expected_net']:.2f}. Stage A: {persist['stage_a']['new_last_7_days']} new "
+          f"printings >= ${cfg['stage_a']['min_net']:.2f} in 7 days ({persist['stage_a']['status']}). Report: {out / 'latest.html'}")
     return 0
 
 
@@ -81,6 +86,7 @@ def cmd_stats(a, cfg):
     con = store.connect(_data_dir(cfg) / "history.sqlite")
     p = store.persistence(con)
     t = store.trade_summary(con)
+    p["stage_a"] = store.stage_a(con, **cfg["stage_a"])
     print(json.dumps({k: v for k, v in p.items() if k != "per_day"}, indent=1))
     for d in p["per_day"][-14:]:
         print(f"  {d['date']}: {d['qualifying']} qualifying, new {d['new']}, still open {d['persisting']}")

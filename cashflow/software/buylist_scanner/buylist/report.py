@@ -59,8 +59,9 @@ Every figure is an estimate from public prices; check the live price, condition 
 <div class=k><b>${totals['expected_net']:.0f}</b>expected net, suggested basket</div>
 <div class=k><b>{totals['cards']}</b>cards · ${totals['spend_at_ask']:.0f} at ask</div>
 <div class=k><b>{persist.get('median_run_scans') or '–'}</b>median scans a gap lasts</div>
+<div class=k><b>{(persist.get('stage_a') or {}).get('new_last_7_days', '–')}</b>new ≥ ${(persist.get('stage_a') or {}).get('min_net', 1.6):.2f} in 7 days · {html.escape(str((persist.get('stage_a') or {}).get('status', '')))}</div>
 <p class=warn>Cost model: tax {costs['sales_tax_rate']:.0%}, inbound shipping ${costs['buy_ship_per_card']:.2f}/card, outbound ${costs['sell_ship_per_card']:.2f}/card,
-{costs['downgrade_share']:.0%} of cards paid at {costs['downgrade_factor']:.0%}. Edit <code>config.json</code> if your real costs differ.</p>
+buyer fee {costs['buy_fee_rate']:.1%}, {costs['downgrade_share']:.0%} of cards paid at {costs['downgrade_factor']:.0%} ({costs['downgrade_factor_foil']:.0%} foils). Edit <code>config.json</code> if your real costs differ.</p>
 <h2>Suggested basket (best net per dollar, ≤ 2 copies each)</h2>
 <table><tr><th>Card</th><th class=n>NM ask</th><th class=n>CK pays</th><th class=n>Net each</th><th></th></tr>{brows}</table>
 <h2>Last 14 scans</h2><table><tr><th>Date</th><th class=n>Qualifying</th><th class=n>New</th><th class=n>Still open</th></tr>{prow}</table>

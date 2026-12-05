@@ -62,6 +62,33 @@ def persistence(con):
             "open_runs": len(open_runs)}
 
 
+def stage_a(con, min_net: float = 1.60, min_new_per_week: int = 40, end: str | None = None):
+    """Red-team Stage A test: printings that newly clear `min_net` per card in the 7 days ending on `end` (default:
+    the latest scan). A printing counts as new on a scan day if it did not clear min_net on the previous scan day.
+    Needs at least 8 scan days (a baseline day plus 7) before it can pass."""
+    days = [r[0] for r in con.execute("SELECT scan_date FROM scans ORDER BY scan_date")]
+    if end:
+        days = [d for d in days if d <= end]
+    if not days:
+        return {"scan_days": 0, "new_last_7_days": 0, "status": "no data"}
+    good = {d: {r[0] for r in con.execute("SELECT key FROM sightings WHERE scan_date=? AND net>=?", (d, min_net))}
+            for d in days}
+    last = days[-1]
+    import datetime as _dt
+    lo = (_dt.date.fromisoformat(last) - _dt.timedelta(days=6)).isoformat()
+    new = 0
+    for i, d in enumerate(days):
+        if i and d >= lo:
+            new += len(good[d] - good[days[i - 1]])
+    window_days = sum(1 for d in days[1:] if d >= lo)
+    if len(days) < 8:
+        status = f"collecting ({len(days)} of 8 scan days)"
+    else:
+        status = "PASS" if new >= min_new_per_week else "FAIL"
+    return {"scan_days": len(days), "window_scan_days": window_days, "new_last_7_days": new,
+            "min_net": min_net, "needed": min_new_per_week, "status": status}
+
+
 def trade_summary(con):
     rows = con.execute("SELECT * FROM trades").fetchall()
     sold = [r for r in rows if r["sold_date"]]

@@ -1,11 +1,12 @@
 {
   "costs": {
     "sales_tax_rate": 0.07,
-    "buy_ship_per_card": 0.3,
-    "buy_fee_rate": 0.0,
+    "buy_ship_per_card": 0.68,
+    "buy_fee_rate": 0.042,
     "sell_ship_per_card": 0.2,
     "downgrade_share": 0.2,
-    "downgrade_factor": 0.85,
+    "downgrade_factor": 0.8,
+    "downgrade_factor_foil": 0.75,
     "payout_fee_rate": 0.0
   },
   "rules": {
@@ -19,5 +20,9 @@
   "basket_budget": 150.0,
   "copies_per_printing": 2,
   "data_dir": "data",
-  "keep_reports_days": 60
+  "keep_reports_days": 60,
+  "stage_a": {
+    "min_net": 1.6,
+    "min_new_per_week": 40
+  }
 }

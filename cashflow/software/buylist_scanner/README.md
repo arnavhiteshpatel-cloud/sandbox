@@ -66,30 +66,50 @@ CK price × (1 − downgrade_share × (1 − downgrade_factor)) × (1 − payout
 
 | Setting | Default | Replace with |
 |---|---|---|
-| `sales_tax_rate` | 0.07 | your state's rate on marketplace purchases |
+| `sales_tax_rate` | 0.07 | your state's rate on marketplace purchases (0 only with a valid resale certificate) |
 | `buy_fee_rate` | 0.042 | Mana Pool's buyer fee on singles; change it only if Mana Pool changes it |
-| `buy_ship_per_card` | 0.30 | real inbound shipping ÷ cards, from your first orders. **This is the biggest unknown**: Mana Pool seller shipping varies, and buying single cards from many sellers can cost more than the gap |
+| `buy_ship_per_card` | 0.68 | Mana Pool charges $1.35 per seller package under $60. Profitable copies are usually spread across sellers, about 2 per package, so this is $1.35 ÷ 2. Use your real cart: shipping ÷ cards |
 | `sell_ship_per_card` | 0.20 | postage plus packaging to CK ÷ cards |
-| `downgrade_share` / `downgrade_factor` | 0.20 / 0.85 | your actual CK grading results |
+| `downgrade_share` | 0.20 | your actual share of cards CK grades below NM |
+| `downgrade_factor` / `downgrade_factor_foil` | 0.80 / 0.75 | CK's published EX payout for non-foils and foils |
 | `min_net` / `min_margin` | $1.00 / 15% | raise these if early trades disappoint |
 | `max_ck_buy` | $100 | keep it low at first; condition disputes cost more on expensive cards |
+| `stage_a.min_net` / `stage_a.min_new_per_week` | $1.60 / 40 | the red team's free pass test (below) |
+
+With these costs the 2026-12-05 snapshot had 30 qualifying printings, 15 of them at $1.60 or more a card. A $148 basket had an expected net of $75, before your time.
 
 After your first real trades, `stats` shows realised net per card. Set the costs so the model matches what actually happened.
 
 ## Running the experiment (approval required before any purchase)
 
-1. **Weeks 1–2, no money.** Let it scan daily. On about day 10, run `stats`. Continue only if both hold:
-   - median run of at least 2 scans;
-   - at least 30 new qualifying printings a week, at the cost model above.
-2. **Week 3, one test basket** (only with your approval).
-   - Up to $50 on manapool.com, from at most 3 sellers. Build the cart by hand: Mana Pool says its cart optimizer is not meant for arbitrage at scale.
-   - Check every card's live price and the seller's shipping before checkout.
-   - Log it with `trade-add`.
-3. Ship the cards to Card Kingdom with its buylist (paid by check, PayPal or store credit; CK's own terms apply). Log the payout with `trade-sold`.
-4. **Decide.**
-   - Continue only if realised net per card is at least $1 and no card was rejected.
-   - Size later baskets so the scanner's expected monthly net, after your hours, still clears your target.
-   - Otherwise stop. Your total loss is capped at the test basket.
+Red team RT1 set these pass and kill rules. Expect Stage A to fail: one snapshot shows about 15 printings at that level in total, not 40 new ones a week. It costs nothing to find out.
+
+1. **Stage A: 14 days, $0.** Let it scan daily. The report and `stats` show "Stage A: N new printings ≥ $1.60 in 7 days".
+   - Pass only if it reaches 40 or more new printings a week, after at least 8 scan days.
+   - Otherwise stop here. Nothing was spent.
+2. **Stage B: one checkout of about $350 (your approval needed).**
+   - 30–40 cards from at most 15 sellers.
+   - Build the cart by hand on manapool.com. Check each card's live price, language, finish and the seller's shipping.
+   - Don't use the cart optimizer: Mana Pool says it is not meant for arbitrage.
+   - Log the purchase with `trade-add`.
+   - Ship the cards to Card Kingdom through its buylist; CK's own terms apply. Log the payout with `trade-sold`.
+3. **Decide.**
+   - Continue only if all hold:
+     - net at least $1.50 a card;
+     - at least 80% graded NM;
+     - at least 90% of cards arrive within 7 days;
+     - no more than 3 minutes of handling a card.
+   - Stop if any of these:
+     - net under $0.75 a card;
+     - under 70% graded NM;
+     - over 5 minutes a card.
+   - The red team puts the maximum loss at about $150.
+
+Platform risks to know:
+- Mana Pool may limit orders that look like a dealer's or reseller's.
+- Card Kingdom cuts its buy prices often; most gaps closed that way.
+- The same list is sold to others for $7.99 a month (MTGPrice ProTrader).
+- The scanner uses only Mana Pool's published price feeds; robots.txt allows `/api/`. Mana Pool's Terms also forbid automated downloading in general terms. If you want certainty, email Mana Pool and ask whether daily personal use of the price export is fine. That email is not sent by this tool.
 
 ## When it breaks
 

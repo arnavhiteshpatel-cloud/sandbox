@@ -18,23 +18,26 @@ AMBIGUOUS_NAME_RX = re.compile(r"raised|galaxy|surge|textured|serial|confetti|ha
 
 @dataclass(frozen=True)
 class Costs:
-    sales_tax_rate: float = 0.07          # tax charged on marketplace purchases
-    buy_ship_per_card: float = 0.30       # inbound shipping share per card (depends on seller consolidation)
+    sales_tax_rate: float = 0.07          # tax charged on marketplace purchases (0 if you hold a resale certificate)
+    buy_ship_per_card: float = 0.68       # Mana Pool charges $1.35 per seller package under $60; profitable copies
+    #                                       sit 1-2 per seller, so about 2 cards share each package (red team RT1)
     buy_fee_rate: float = 0.042           # Mana Pool singles buyer fee (its low_price excludes it)
     sell_ship_per_card: float = 0.20      # postage + packaging share per card to Card Kingdom
     downgrade_share: float = 0.20         # share of cards CK grades below NM
-    downgrade_factor: float = 0.85        # payout multiplier for a downgraded card (EX)
+    downgrade_factor: float = 0.80        # CK pays this share of the NM price for an EX non-foil (CK terms)
+    downgrade_factor_foil: float = 0.75   # ... and this share for an EX foil or etched card
     payout_fee_rate: float = 0.0          # e.g. PayPal fee on the payout, if any
 
-    def expected_payout(self, ck_buy: float) -> float:
-        g = (1 - self.downgrade_share) + self.downgrade_share * self.downgrade_factor
+    def expected_payout(self, ck_buy: float, foil: bool = False) -> float:
+        f = self.downgrade_factor_foil if foil else self.downgrade_factor
+        g = (1 - self.downgrade_share) + self.downgrade_share * f
         return ck_buy * g * (1 - self.payout_fee_rate)
 
     def landed_cost(self, ask: float) -> float:
         return ask * (1 + self.sales_tax_rate + self.buy_fee_rate) + self.buy_ship_per_card + self.sell_ship_per_card
 
-    def net(self, ck_buy: float, ask: float) -> float:
-        return self.expected_payout(ck_buy) - self.landed_cost(ask)
+    def net(self, ck_buy: float, ask: float, foil: bool = False) -> float:
+        return self.expected_payout(ck_buy, foil) - self.landed_cost(ask)
 
 
 @dataclass(frozen=True)
@@ -190,7 +193,7 @@ def find_opportunities(ck_rows, mp, costs: Costs = Costs(), rules: Rules = Rules
         if ask is None or ask_qty < rules.min_ask_qty:
             stats["no_nm_ask"] += 1
             continue
-        net = costs.net(buy, ask)
+        net = costs.net(buy, ask, foil=fin != "normal")
         landed = costs.landed_cost(ask)
         margin = net / landed if landed > 0 else 0.0
         if net < rules.min_net or margin < rules.min_margin:
