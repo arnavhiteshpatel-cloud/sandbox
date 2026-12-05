@@ -136,41 +136,72 @@ def _toks(text: str) -> set[str]:
     return out
 
 
+def _tf(text: str) -> Counter:
+    c = Counter()
+    for w in re.findall(r"[a-z]+", text.lower()):
+        if len(w) < 3 or w in _STOP:
+            continue
+        for suf in ("eth", "est", "ing", "ed", "es", "s"):
+            if len(w) > len(suf) + 3 and w.endswith(suf):
+                w = w[: -len(suf)]
+                break
+        c[w] += 1
+    return c
+
+
 def _align_chapter(verses: list[tuple[str, str]], paras: list[tuple[str, str]]) -> dict[str, list[str]]:
-    """Monotone assignment of every verse to one paragraph (each paragraph gets >= 1 verse) maximising the
-    IDF-weighted share of each verse's words found in its paragraph."""
+    """Split the chapter's verses into len(paras) consecutive, non-empty segments maximising the summed TF-IDF
+    cosine between each paragraph and the concatenation of its segment's verses (segment DP; cosine penalises
+    both missing and surplus text, so long paragraphs do not swallow their neighbours' verses)."""
     n, m = len(verses), len(paras)
     if not n or not m:
         return {}
     if m > n:
         return {pid: [v for v, _ in verses] for pid, _ in paras}   # cannot align: chapter-wide
-    vt = [_toks(t) for _, t in verses]
-    pt = [_toks(t) for _, t in paras]
-    df = Counter(w for s in vt for w in s)
-    idf = {w: math.log(1 + n / c) for w, c in df.items()}
-    sc = [[0.0] * m for _ in range(n)]
-    for j, s in enumerate(vt):
-        tot = sum(idf[w] for w in s) or 1.0
-        for i, p in enumerate(pt):
-            sc[j][i] = sum(idf[w] for w in s if w in p) / tot
+    vtf = [_tf(t) for _, t in verses]
+    ptf = [_tf(t) for _, t in paras]
+    docs = vtf + ptf
+    df = Counter(w for d in docs for w in d)
+    N = len(docs)
+    idf = {w: math.log(1 + N / c) for w, c in df.items()}
+    pvec = [{w: c * idf[w] for w, c in d.items()} for d in ptf]
+    pnorm = [math.sqrt(sum(x * x for x in v.values())) or 1.0 for v in pvec]
+    # cos[i][a][b]: paragraph i vs verses a..b
+    cos = [[[0.0] * n for _ in range(n)] for _ in range(m)]
+    for a in range(n):
+        seg: dict[str, float] = defaultdict(float)
+        sq = 0.0
+        for b in range(a, n):
+            for w, c in vtf[b].items():
+                old = seg[w]
+                seg[w] = old + c * idf[w]
+                sq += seg[w] ** 2 - old ** 2
+            sn = math.sqrt(sq) or 1.0
+            for i in range(m):
+                pv = pvec[i]
+                dot = sum(x * pv[w] for w, x in seg.items() if w in pv) if len(seg) < len(pv) else \
+                    sum(x * seg[w] for w, x in pv.items() if w in seg)
+                cos[i][a][b] = dot / (sn * pnorm[i])
     NEG = -1e18
-    dp = [[NEG] * m for _ in range(n)]
-    bk = [[0] * m for _ in range(n)]
-    dp[0][0] = sc[0][0]
-    for j in range(1, n):
-        for i in range(0, min(j + 1, m)):
-            stay = dp[j - 1][i]
-            adv = dp[j - 1][i - 1] if i > 0 else NEG
-            if stay >= adv:
-                dp[j][i], bk[j][i] = stay + sc[j][i], i
-            else:
-                dp[j][i], bk[j][i] = adv + sc[j][i], i - 1
-    out: dict[str, list[str]] = defaultdict(list)
-    i = m - 1
-    for j in range(n - 1, -1, -1):
-        out[paras[i][0]].append(verses[j][0])
-        i = bk[j][i]
-    return {k: sorted(v, key=lambda r: int(r.split(".")[1])) for k, v in out.items()}
+    dp = [[NEG] * n for _ in range(m)]       # dp[i][b]: paragraphs 0..i cover verses 0..b
+    bk = [[0] * n for _ in range(m)]
+    for b in range(n):
+        dp[0][b] = cos[0][0][b]
+    for i in range(1, m):
+        for b in range(i, n):
+            best, arg = NEG, i
+            for a in range(i, b + 1):
+                v = dp[i - 1][a - 1] + cos[i][a][b]
+                if v > best:
+                    best, arg = v, a
+            dp[i][b], bk[i][b] = best, arg
+    out: dict[str, list[str]] = {}
+    b = n - 1
+    for i in range(m - 1, -1, -1):
+        a = bk[i][b] if i > 0 else 0
+        out[paras[i][0]] = [verses[j][0] for j in range(a, b + 1)]
+        b = a - 1
+    return out
 
 
 def gita_alignment(db) -> dict[str, list[str]]:
