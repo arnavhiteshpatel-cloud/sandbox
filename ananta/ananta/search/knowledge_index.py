@@ -181,6 +181,12 @@ class KnowledgeIndex:
             self._in_edges[r.get("to")].append(r)
         self._docs = self._make_docs()
         self._mat: np.ndarray | None = None
+        # retrieval-3: the curators' `why` of each situation locus, embedded separately so that a cache without them
+        # (vectors built before retrieval-3) leaves the rest of the index working; see situation_candidates(order=)
+        self._wdocs = [(i, j, str(l["why"]).strip()) for i, s in enumerate(self.situations)
+                       for j, l in enumerate(s.get("loci") or []) if l.get("why") and str(l["why"]).strip()]
+        self._wmat: np.ndarray | None = None
+        self._wrow: dict[tuple[int, int], int] = {}
 
     # ---------------------------------------------------------------- documents to embed
     def _make_docs(self) -> list[tuple[str, int, str]]:
@@ -230,14 +236,19 @@ class KnowledgeIndex:
             if len(missing) > 64:
                 self._mat = None
                 return False
-        for b in range(0, len(missing), 32):
-            idx = missing[b:b + 32]
-            vecs = self.embedder.embed_docs([self._docs[i][2] for i in idx])
-            for i, v in zip(idx, vecs):
-                cache[keys[i]] = np.asarray(v, dtype=np.float16)
+        texts = [self._docs[i][2] for i in missing]
+        wkeys = [_key(d[2]) for d in self._wdocs]
+        wmissing = sorted({t for k, (_, _, t) in zip(wkeys, self._wdocs) if k not in cache})
+        if build or len(wmissing) <= 64:
+            texts += wmissing                     # else: no `why` vectors until the next build (curated order)
+        for b in range(0, len(texts), 32):
+            chunk = texts[b:b + 32]
+            vecs = self.embedder.embed_docs(chunk)
+            for t, v in zip(chunk, vecs):
+                cache[_key(t)] = np.asarray(v, dtype=np.float16)
             if progress:
-                progress(f"knowledge docs embedded {min(b + 32, len(missing))}/{len(missing)}")
-        if missing:
+                progress(f"knowledge docs embedded {min(b + 32, len(texts))}/{len(texts)}")
+        if texts:
             try:
                 p.parent.mkdir(parents=True, exist_ok=True)
                 allk = sorted(cache)
@@ -251,6 +262,11 @@ class KnowledgeIndex:
         self._mat = np.stack([cache[k] for k in keys]).astype(np.float32)
         self._kind = np.array([d[0] for d in self._docs])
         self._owner = np.array([d[1] for d in self._docs])
+        if self._wdocs and all(k in cache for k in wkeys):
+            self._wmat = np.stack([cache[k] for k in wkeys]).astype(np.float32)
+            self._wrow = {(i, j): r for r, (i, j, _) in enumerate(self._wdocs)}
+        else:
+            self._wmat, self._wrow = None, {}
         return True
 
     def situation_lexical(self, text: str) -> np.ndarray:
@@ -436,15 +452,33 @@ class KnowledgeIndex:
         return None
 
     # ---------------------------------------------------------------- candidates
-    def situation_candidates(self, situations: list[tuple[dict, float, float]]) -> list[list[Candidate]]:
-        """One ranked list per matched situation: its curated loci in curated order, weighted by use."""
+    def situation_candidates(self, situations: list[tuple[dict, float, float]], qvecs=None, order: str = "curated",
+                             use_bonus: float = 0.05) -> list[list[Candidate]]:
+        """One ranked list per matched situation: its curated loci in curated order, weighted by use.
+        order="why" (retrieval-3): ranked instead by how close the curator's `why` is to the case (best cosine over
+        the query vectors) plus `use_bonus` x the use weight, so that of a situation's ten loci the ones whose reason
+        fits this person come first; falls back to curated order when the `why` vectors are not built."""
         lists = []
+        by_why = order == "why" and self._wmat is not None and qvecs is not None and len(qvecs) > 0
+        if by_why:
+            qm = np.stack([np.asarray(q, dtype=np.float32) for q in qvecs])
+            sit_index = {id(x): i for i, x in enumerate(self.situations)}
         for s, sim, rel in situations:
             lst = []
+            wsim: dict[int, float] = {}
+            if by_why and id(s) in sit_index:
+                si = sit_index[id(s)]
+                for j in range(len(s.get("loci") or [])):
+                    r = self._wrow.get((si, j))
+                    if r is not None:
+                        wsim[j] = float(np.max(qm @ self._wmat[r]))
+            fill = float(np.mean(list(wsim.values()))) if wsim else 0.0
             for j, l in enumerate(s.get("loci") or []):
                 if not l.get("work_id") or not l.get("ref"):
                     continue
                 w = USE_WEIGHT.get(l.get("use") or "supporting", 0.7)
+                if wsim:
+                    w = wsim.get(j, fill) + use_bonus * w
                 lst.append(Candidate(l["work_id"], _norm_ref(l["ref"]), l.get("ref_end"), score=w, via=
                                      f"situation:{s['situation_id']}", why=l.get("why") or "",
                                      caution=l.get("caution") or "",

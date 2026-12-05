@@ -86,6 +86,7 @@ class RetrievalConfig:
     # retrieval-3 (docs/phase2/changes/retrieval-3.md): weight of BM25 over the situations' own words (title,
     # phrasings, underlying questions, tensions) fused with the e5 match on z-scores; 0 = e5 alone (before retrieval-3)
     situation_lexical: float = 0.0
+    situation_order: str = "curated"    # retrieval-3: "why" ranks a matched situation's loci by their `why` vs the case
     hazards_r3: bool = True             # retrieval-3 hazard contexts/cautions (hazards.R3_*); False = retrieval-2 set
     picked_situations: str = "prepend"
     k_picked: int = 3
@@ -238,7 +239,8 @@ class GuideRetriever:
         info["situation_entries"] = [s for s, _, _ in matched["situations"]]
         resolve = lambda c: self._resolve(c, case_vec, query_text)        # noqa: E731
         if cfg.use_situations:
-            for rank, lst in enumerate(self.kindex.situation_candidates(matched["situations"])):
+            for rank, lst in enumerate(self.kindex.situation_candidates(
+                    matched["situations"], qvecs=list(qv.values()), order=cfg.situation_order)):
                 items = [it for it in (resolve(c) for c in lst) if it]
                 w = cfg.weights["situation"] * (1.0 / (1.0 + 0.3 * rank))
                 if rank < len(picked):

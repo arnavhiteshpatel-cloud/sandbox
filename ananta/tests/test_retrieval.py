@@ -673,3 +673,24 @@ def test_lexical_fusion_lifts_the_situation_whose_words_the_person_uses(monkeypa
     # weight 0 is the e5-only behaviour
     assert [s["situation_id"] for s, _, _ in
             k.match(q, k_situations=3, margin=1.0, lex_text=text, lex_weight=0.0)["situations"]] == plain
+
+
+def test_situation_loci_ordered_by_why_and_fallback(monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    sit = dict(_SIT, loci=[{"work_id": "bhagavad-gita", "ref": "2.47", "why": "act without clinging to the result",
+                            "use": "primary"},
+                           {"work_id": "tirukkural", "ref": "619", "why": "effort yields its wage even when fate "
+                            "is against you", "use": "supporting"}])
+    _kindex(monkeypatch, {"situations": [sit], "loci": []})
+    k = KI.KnowledgeIndex(("checked",), embedder=FakeEmbedder())
+    assert k.attach(build=True) and k._wmat is not None
+    q = [FakeEmbedder().embed_query("fate is against me, does effort yield anything")]
+    m = [(k.situations[0], 1.0, 0.0)]
+    assert [c.ref for c in k.situation_candidates(m)[0]] == ["2.47", "619"]                    # curated order
+    assert [c.ref for c in k.situation_candidates(m, qvecs=q, order="why")[0]] == ["619", "2.47"]
+    # vectors built before retrieval-3 (no `why` rows, cold for them): matching works, order stays curated
+    k2 = KI.KnowledgeIndex(("checked",), embedder=FakeEmbedder())
+    k2._wdocs = [(0, j, f"unseen why text number {j} " * 3) for j in range(70)]
+    assert k2.attach(build=False) and k2._wmat is None
+    m2 = [(k2.situations[0], 1.0, 0.0)]
+    assert [c.ref for c in k2.situation_candidates(m2, qvecs=q, order="why")[0]] == ["2.47", "619"]
