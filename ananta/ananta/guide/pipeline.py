@@ -23,6 +23,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Iterator
 
+from ..library import passage_admitted, passage_in_conversation
 from ..llm.client import LLM, LLMError
 from ..search.core import Library, Retriever
 from ..textutil import detect_script
@@ -458,8 +459,11 @@ class Guide:
                 ps = self.lib.by_ref(r["work_id"], r["ref"]) or r["passages"]
                 eds = {p["edition_id"]: self.lib.edition(p["edition_id"]) or {} for p in ps}
                 tr = [p for p in ps if eds[p["edition_id"]].get("kind") == "translation" and p.get("lang") == "en"]
-                conv = [p for p in tr if eds[p["edition_id"]].get("retrieval") == "conversation"]
-                pinned.append((conv or tr or ps)[0])
+                conv = [p for p in tr if passage_in_conversation(eds[p["edition_id"]], p)]
+                tr = [p for p in tr if passage_admitted(p)]    # never a passage the OCR gate rejected (Q1)
+                ps = [p for p in ps if passage_admitted(p)]
+                if conv or tr or ps:
+                    pinned.append((conv or tr or ps)[0])
         # straight single quotes too, as people type them ('karmanye vadhikaraste ...'); apostrophes inside
         # words are not quotation marks (final review F3)
         quotes = [_qtext(qm) for qm in iter_quotes(text)]
@@ -496,9 +500,11 @@ class Guide:
 
     def _source_card(self, n: int, pids: list[str], text: str | None = None) -> dict | None:
         ps = [self.lib.passage(pid) for pid in pids]
-        ps = [p for p in ps if p]
+        # a passage the OCR quality gate rejected is never shown as a source, whatever path picked it (Q1)
+        ps = [p for p in ps if p and passage_admitted(p)]
         if not ps:
             return None
+        pids = [p["pid"] for p in ps] if all("pid" in p for p in ps) else pids
         first, last = ps[0], ps[-1]
         ed = self.lib.edition(first["edition_id"]) or {}
         work = self.lib.work(first["work_id"]) or {}
@@ -535,7 +541,8 @@ class Guide:
         if ed.get("kind") != "original":
             for p in self.lib.aligned(first["work_id"], first["ref"]):
                 ped = self.lib.edition(p["edition_id"]) or {}
-                if ped.get("kind") == "original" and ped.get("ref_system") == ed.get("ref_system"):
+                if ped.get("kind") == "original" and ped.get("ref_system") == ed.get("ref_system") \
+                        and passage_admitted(p):
                     card["original_text"] = p["text"]
                     card["original_translit"] = p.get("translit")
                     card["original_edition"] = ped.get("title")
@@ -566,7 +573,7 @@ class Guide:
         for ref in refs:
             for p in self.lib.aligned(wid, ref):
                 ed = self.lib.edition(p["edition_id"]) or {}
-                if ed.get("retrieval") == "conversation" and ed.get("kind") == "translation" and p.get("lang") == "en" \
+                if passage_in_conversation(ed, p) and ed.get("kind") == "translation" and p.get("lang") == "en" \
                         and edition in (None, p["edition_id"]):
                     pids.append(p["pid"] if "pid" in p else f"{p['edition_id']}:{p['ref']}")
                     edition = p["edition_id"]
@@ -585,7 +592,7 @@ class Guide:
             rows = self.lib.by_ref(p["work_id"], p["ref"])
             eds = {r["edition_id"]: self.lib.edition(r["edition_id"]) or {} for r in rows}
             comm = [r for r in rows if (eds[r["edition_id"]].get("kind") or "").startswith("commentary")]
-            english = [r for r in comm if r.get("lang") == "en"]
+            english = [r for r in comm if r.get("lang") == "en" and passage_admitted(r)]
             for r in english:
                 pid = r.get("pid") or f"{r['edition_id']}:{r['ref']}"
                 if added >= max_cards or pid in used:
@@ -670,13 +677,13 @@ class Guide:
             rows = self.lib.by_ref(c["work_id"], ref)
             eds = {r["edition_id"]: self.lib.edition(r["edition_id"]) or {} for r in rows}
             comm = [r for r in rows if (eds[r["edition_id"]].get("kind") or "").startswith("commentary")
-                    and r.get("lang") == "en" and eds[r["edition_id"]].get("retrieval") == "conversation"]
+                    and r.get("lang") == "en" and passage_in_conversation(eds[r["edition_id"]], r)]
             if not comm:
                 # commentary numbered by paragraph under the verse ("1.2.p1")
                 comm = [p for p in (self.lib.passage(r["pid"]) for r in self.lib.db.execute(
                     "SELECT p.pid FROM passages p JOIN editions e USING(edition_id) WHERE p.work_id=? AND p.ref LIKE ? "
                     "AND e.kind LIKE 'commentary%' AND e.lang='en' AND e.retrieval='conversation' ORDER BY p.seq "
-                    "LIMIT 3", (c["work_id"], ref + ".p%"))) if p]
+                    "LIMIT 3", (c["work_id"], ref + ".p%"))) if p and passage_admitted(p)]
             for r in comm[:1]:
                 pid = r.get("pid") or f"{r['edition_id']}:{r['ref']}"
                 if pid in used or len((r.get("text") or "").strip()) < 200:     # a heading or a lead-in line only

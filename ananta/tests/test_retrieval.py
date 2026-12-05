@@ -512,6 +512,13 @@ def test_retriever_uses_situation_ids_from_the_case(lib, monkeypatch, tmp_home):
     gr.cfg.picked_situations = "only"
     _, info = gr.retrieve(dict(an), an["summary"], k=4)
     assert [s for s, _ in info["situations"]] == ["grief"]
+    gr.cfg.picked_situations = "prepend"
+    gr.cfg.k_situations_picked = 0              # the nearest situations kept after the picks: none
+    _, info = gr.retrieve(dict(an), an["summary"], k=4)
+    assert [s for s, _ in info["situations"]] == ["grief"]
+    gr.cfg.k_situations_picked = 3
+    _, info = gr.retrieve(dict(an), an["summary"], k=4)
+    assert [s for s, _ in info["situations"]] == ["grief", "exam-anxiety"]
     gr.cfg.picked_situations = "off"
     _, info = gr.retrieve(dict(an), an["summary"], k=4)
     assert info["situations"][0][0] == "exam-anxiety" and "picked" not in info

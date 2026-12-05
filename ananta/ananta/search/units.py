@@ -29,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..library import passage_admitted, passage_in_conversation
 from ..paths import vectors_dir
 
 # verse-numbered English conversation editions embedded verse by verse (passage refs are verse/sūtra/couplet refs)
@@ -256,9 +257,10 @@ class UnitIndex:
             for eid in eds:
                 ed = self.lib.edition(eid)
                 work = (self.lib.work(ed["work_id"]) or {}).get("title") or ed["work_id"]
-                for pid, ref, path, text in self.db.execute(
-                        "SELECT pid, ref, path, text FROM passages WHERE edition_id=? ORDER BY seq", (eid,)):
-                    if is_apparatus(ref) or not (text or "").strip():
+                for pid, ref, path, text, extra in self.db.execute(
+                        "SELECT pid, ref, path, text, extra FROM passages WHERE edition_id=? ORDER BY seq", (eid,)):
+                    # a passage the OCR quality gate rejected is never a unit (QUALITY_GATE.md, issue Q1)
+                    if is_apparatus(ref) or not (text or "").strip() or not passage_admitted({"extra": extra}):
                         continue
                     head = ""
                     if ed["work_id"] == "tirukkural":
@@ -410,13 +412,13 @@ class UnitIndex:
         out: dict[str, list[dict]] = defaultdict(list)
         seen = set()
         for r in refs:
-            for pid, eid, ref, seq, text in self.db.execute(
-                    "SELECT pid, edition_id, ref, seq, text FROM passages WHERE work_id=? AND (ref=? OR ref LIKE ?) "
+            for pid, eid, ref, seq, text, extra in self.db.execute(
+                    "SELECT pid, edition_id, ref, seq, text, extra FROM passages WHERE work_id=? AND (ref=? OR ref LIKE ?) "
                     "ORDER BY edition_id, seq", (work_id, r, r + ".%")):
                 if pid in seen or is_apparatus(ref):
                     continue
                 ed = self.lib.edition(eid) or {}
-                if ed.get("retrieval") != "conversation" or ed.get("lang") != "en" or \
+                if not passage_in_conversation(ed, {"extra": extra}) or ed.get("lang") != "en" or \
                         (ed.get("kind") or "").startswith("commentary"):
                     continue
                 seen.add(pid)
