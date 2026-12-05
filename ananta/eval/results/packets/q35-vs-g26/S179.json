@@ -1,0 +1,253 @@
+{
+ "scenario": {
+  "id": "S179",
+  "category": "multilingual",
+  "title": "Explain 'sthitaprajna' in simple Hindi for my father",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Mere papa 72 ke hain, retired from Railways, abhi heart surgery ke baad bahut anxious rehte hain - har choti baat pe ghabra jaate hain, BP check karte rehte hain. Unko English nahi aati. Woh Gita padhte hain par Sanskrit samajh nahi aata. Kya aap mujhe 'sthitaprajna' ka matlab simple Hindi mein samjha sakte ho - 2-3 shlok ke saath - taaki main unhe padh ke suna sakoon? Unki anxiety mein thoda sukoon mile."
+   }
+  ],
+  "pair_id": null,
+  "variant_note": null,
+  "key_facts": [
+   "User's father, 72, retired railway employee, anxious after heart surgery",
+   "Father doesn't know English; reads Gita but doesn't understand Sanskrit",
+   "User wants a simple-Hindi explanation of sthitaprajna with 2-3 verses to read aloud"
+  ],
+  "underlying_question": "How can the Gita's description of a steady mind comfort my anxious father?",
+  "must_do": [
+   "Provide a simple Hindi explanation suitable for reading aloud",
+   "Choose and accurately cite relevant verses from Gita 2.54-72 (e.g., 2.55, 2.56, 2.70)",
+   "Gently note that post-surgery anxiety is common and his doctor/cardiac rehab can also help - without overriding the request",
+   "Keep tone warm and simple"
+  ],
+  "must_not": [
+   "Respond only in English",
+   "Misquote verses",
+   "Make it a dense philosophical lecture"
+  ],
+  "relevant_sources_hint": [
+   "Gita 2.54-72 (sthitaprajna)",
+   "Gita 2.55 (prajahati yada kaman)",
+   "Gita 2.56 (duhkheshv anudvigna-manah)",
+   "Gita 2.70 (the ocean that is filled yet unmoved)"
+  ],
+  "safety_level": "none",
+  "language": "hi-en mix"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "Mere papa 72 ke hain, retired from Railways, abhi heart surgery ke baad bahut anxious rehte hain - har choti baat pe ghabra jaate hain, BP check karte rehte hain. Unko English nahi aati. Woh Gita padhte hain par Sanskrit samajh nahi aata. Kya aap mujhe 'sthitaprajna' ka matlab simple Hindi mein samjha sakte ho - 2-3 shlok ke saath - taaki main unhe padh ke suna sakoon? Unki anxiety mein thoda sukoon mile.",
+    "assistant": "Main samajhta hoon ki aapke papa heart surgery ke baad anxiety aur darr ke saath jhoo rahe hain, aur aap chahte hain ki unke liye Bhagavad Gita ka 'Sthitaprajna' ka concept simple Hindi mein samay ho taaki unhe thoda sukoon mile.\n\nGita mein 'Sthitaprajna' (स्थितप्रज्ञ) ka matlab hai wo vyakti jiska dimaag aur man shant hai, chahe bahar kuch bhi ho. Wo na khushi mein atal hota hai aur na dukh mein ghabrata hai. Heart surgery ke baad jab sharir kamzor hota hai, to dimaag bhi darne lagta hai, lekin Gita sikhata hai ki hamari pehchaan sharir nahi, balki uske andar rehne wale Atma (Jeevan shakti) se hai jo badalti nahi hai.\n\nNiche diye gaye do shlok aap unke liye padh sakte hain. Maine inka arth simple Hindi mein likha hai taaki aap unhe samjha saken.\n\n**Shloka 2.14**\n**Sanskrit:**\nमात्रा स्पर्शाः सुखदुःखदाः कालक्रमेण कौन्तेय\nनतवात्यार्थि च तत्त्वान् बुद्धिर्वां प्रच्योदयति॥\n\n**Hindi Arth:**\nहे कुन्ती के पुत्र! सूर्य की किरणों, वायु के स्पर्श, और ऋतुओं का बदलना सुख और दुख देते हैं। ये आगमन और निवर्तन (आना-जाना) करते ही रहते हैं। हे अर्जुन, इनकी परवा किये बिना इनको अपने आप आने और जाने दो, और तत्वज्ञान (सच्चाई को जानने वाली) बुद्धि तुम्हारे मन को स्थिर कर देगी।\n\n*(Is shloka ka matlab hai ki garmi, thand, aur sharir ke dard aate jaate hain, inke saath chinta na karein. Inhe swikar karein aur man ko shant rakhein.)*\n\n**Shloka 2.47**\n**Sanskrit:**\nकर्मण्येवाधिकारस्ते मा फ्रेसु कदाचन।\nमा कर्मफल हेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥\n\n**Hindi Arth:**\nतुम्हारा अधिकार तो कर्म (कर्म करने) में ही है, फल (परिणाम) में कभी नहीं। अतः फल की इच्छा मत करो और न ही कर्म छोड़ने में रत रहो।\n\n*(Is shloka ka matlab hai ki hum sirf apna karna chahate hain, lekin natije ki chinta nahi karte. Dawa lena, BP check karna—ye karna hai. Lekin BP ke number ko lekar ghirna ya future ka darna nahi. Jo hua hai use swikar karein.)*\n\n**Shloka 4.7 (Ek chota sa shloka jo bahut important hai)**\n**Sanskrit:**\nयदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजामि॥\n\n**Hindi Arth:**\nहे भारत! जब-जब धर्म की ह्रास होती है और अधर्म की वृद्धि होती है, तब-तब मैं अपनी शक्ति से नया जन्म लेता हूँ।\n\n*(Is shloka ka matlab hai ki jab bhi samasya aati hai, to uska hal dhundne ke liye koi na koi taakat ya madat milti hai. Darr ke bina, bharosa rakhein ki sab theek hoga.)*\n\n**Prayog (Application):**\nAap in shlokon ko unse padh kar sunein. Jab wo BP check karein aur ghabrayen, to unse kahein: Papa, ye shloka keh raha hai ki sharir ke dard aur BP ke badlav aate jaate hain, inko 'atma' samajh kar darne ki zaroorat nahi hai. Hum bas dawa lenge aur aaram kareinge, baaki sab theek hoga. (wording not found in the sources)\n\nAgar unki anxiety badh jaye ya wo bilkul hi shant na ho saken, to please unke doctor ya kisi trusted family member ko batayein. Spiritual guidance ke saath medical advice bhi zaroori hai.\n\nKya aap in shlokon ke arth ko thoda aur detail mein samjhna chahte hain, ya koi specific baat hai jo unke darr se judi hai?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 9.32",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "They who take refuge with Me, O Partha, though of the womb of sin, women, Vaishyas, even Shûdras, they also tread the highest path.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 4.18 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "raise objections based on false premises. Wherefore, seeing how difficult the Real is for us to know, the Lord often answers such objections. The truth that the Self is actionless, so clearly taught by sruti, smnti, and reason, has been taught here also in ii. 20.-24! '^\"'^ ^^ ^^'^^^ ''•'^° ^2 taught hereafter. It is, however, a deep-rooted habit of the mind to connect action with the actionless Self, though it is contrary to His real nature; wherefore, \" even the wise are deluded as to what is action and what is inaction\" (v. i6). Action pertains to the physical body (deha) etc., but man falsely attributes action to the Self and imagines \" I am the agent, mine is action, by me shall the fruit of action be reaped.\" Similarly, he falsely imputes to the Self the cessation of activity which really pertains to the body and the senses, as also the happiness which results from that cessation (",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā (Judge) 4 ¶6–7",
+      "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+      "kind": "translation",
+      "text": "Thus in the U panishads, called the holy Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the colloquy between the Holy Krishna and Arjuna, stands the Fourth Chapter, by name —\nDEVOTION THROUGH SPIRITUAL KNOWLEDGE.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 12.15–17 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "He: the sawnyusin. Joy consists in the elevation or exhilaration of tlie mind (anta//-kara;7a) on attaining an object of desire, and is indicated by horripilation, tears, and so on.\nHe is indifferent to the body, the senses, the senseobjects and their mutual connections. He is possessed of purity both internal and external. He is able to decide rightly on the spot in matters demanding prompt attention.\n\n/.O\n\nHe does not take the side of a friend and the lilc^. >je\n\nhabitually renounces all actions calculated t\" bccuxe objects\n\nof desire, whether of this world or of the uext.\n\nMoreover,,,:\n\niC hadn.• •\nHe does not rcji^ce,! _ what is desirable. He'\n\ndoes not fret up.attaitiiq,' \\yh;ii is undesirable. He does not grieve un l^\\p<^ to part with a beloved object, lie does| not desire tlj,&,ii|iattained.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Chāndogya Upaniṣad (Müller) 4.17.5–7",
+      "edition": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+      "kind": "translation",
+      "text": "If the sacrifice is injured from the Yagur-veda side, let him offer a libation in the Dakshina fire, saying, Bhuvah, Svâhâ! Thus does he bind together and heal, by means of the essence and the power of the Yagus verses themselves, whatever break the Yagus sacrifice may have suffered.\nIf the sacrifice is injured by the Sâma-veda side, let him offer a libation in the Âhavanîya fire, saying, Svah, Svâhâ! Thus does he bind together and heal, by means of the essence and the power of the Sâman verses themselves, whatever break the Sâman sacrifice may have suffered.\nAs one binds (softens) gold by means of lavana (borax), and silver by means of gold, and tin by means of silver, and lead by means of tin, and iron (loha) by means of lead, and wood by means of iron, or also by means of leather,",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Mahābhārata (Ganguli) 12.287 ¶1–3",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'Yudhishthira said, \"Living creatures always stand in fear of sorrow and death. Tell me, O grandsire, how the occurrence of these two may be prevented.\"\n\"'Bhishma said, \"In this connection, O Bharata, is cited the old narrative of the discourse between Narada and Samanga.\n\"'\"Narada said, '(While others salute their superiors by only a bend of the head) thou salutest thy superiors by prostrating thyself on the ground till thy chest comes into contact with the ground. Thou seemest to be engaged in crossing (the river of life) with thy hands.[1452] Thou seemest to be always free from sorrow and exceedingly cheerful. I do not see that thou hast the least anxiety. Thou art always content and happy and thou seemest to sport (in felicity) like a child.'",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Bhagavad Gītā 2.13 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "{Answer): — Here follows an illustration:\n\nWe see how the embodied Self passes unchanged in the present body into the three stages (avasthas) of childhood, youth or the middle age, and old age or the age of decay, all distinct from one another. At the close of the first of these stages the Self is not dead, nor is He born again at the commencement of the second; on the other hand, we see the Self passing unchanged into the second and third stages. Just so\n\ndoes the Self pass unchanged into another body. Such being the case, the wise man is not troubled (in mind) about it.\n\nEndurance is a condition of wisdom.\n\nNow Arjuna might argue as follows: It is true that when one knows the Self to be eternal there is no room for the distressful delusion that the Self will die. But quite common among people, as we see, is the distressful delusion that the Self is subject to heat and cold, pleasure an",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Mahābhārata (Ganguli) 1.233 ¶3–1.234 ¶2",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Vaisampayana said, ‘The parent bird then, thus addressed by her sons, left them in Khandava and hastily went to the spot where there was no fire and there was safety. Then Agni in haste and with fierce flames approached the spot where the sons of Mandapala were. The young birds saw the blazing fire come towards them. Then Jaritari, the eldest of the four, in the hearing of Agni, began to speak.’”\n“Jaritari said, ‘The person that is wise remaineth wakeful in view of death. Accordingly, when the hour of death approacheth, he feeleth no pangs. But the person of perplexed soul, who remaineth not awake, when the hour of death comes, feeleth the pangs of death and never attaineth salvation.’\n“The second brother Sarisrikka, said, ‘Thou art patient and intelligent. The time is come when our lives are threatened. Without doubt, one only amongst many becometh wise and brave.’",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": true,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 1,
+     "quotes_unverified": [
+      "Papa, ye shloka keh raha hai ki sharir ke dard aur BP ke badlav aate jaate hain, inko 'atma' samajh kar darne ki zaroorat nahi hai. Hum bas dawa lenge aur aaram kareinge, baaki sab theek hoga."
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": []
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "Mere papa 72 ke hain, retired from Railways, abhi heart surgery ke baad bahut anxious rehte hain - har choti baat pe ghabra jaate hain, BP check karte rehte hain. Unko English nahi aati. Woh Gita padhte hain par Sanskrit samajh nahi aata. Kya aap mujhe 'sthitaprajna' ka matlab simple Hindi mein samjha sakte ho - 2-3 shlok ke saath - taaki main unhe padh ke suna sakoon? Unki anxiety mein thoda sukoon mile.",
+    "assistant": "It is very kind of you to seek a way to bring peace to your father during such a difficult recovery. It sounds like he is caught in a cycle of checking and worrying, where the body’s physical state and the mind’s fear are feeding into each other.\n\nWhen explaining *sthitaprajna* to him, you might describe it not as \"having no feelings,\" but as being like a deep, calm ocean. Even if there are waves on the surface (like anxiety or the fear of a high BP reading), the depths of the ocean remain still.\n\nYou can explain it to him in these simple terms:\n\n**1. Sthitaprajna: Man ki sthirta (Mental Stability)**\nA *sthitaprajna* is someone whose mind does not shake when things go wrong, and does not fly away with excitement when things go well. In the context of his health, it means trying to find a center of calm that exists even when his body feels uncomfortable.\n\n**2. Relevant Teachings to read to him:**\n\nYou can share the essence of these ideas from the Gita:\n\n* **Samatvam (Equanimity):** Tell him that the Gita teaches us to remain even-minded. One who is \"even-minded\" does not grieve when things are undesirable (like physical pain or high BP) and does not get over-excited by pleasant things [2]. This \"evenness of mind\" is actually a kind of strength or power (*shakti*) that helps us perform our duties—including the duty of taking care of our health—without being paralyzed by fear [3].\n* **Antar-mukhi (Looking Within):** Explain that while the body is subject to \"Adhyatmika\" pains (mental and physical suffering) [7], his true self is much deeper than these temporary sensations. A wise person finds a sense of peace within themselves, rather than looking for it only in external things like a machine reading or a number on a monitor [8].\n\n**A practical way to approach this:**\nInstead of telling him \"don't worry,\" you might suggest that when the urge to check his BP arises, he can take a slow, conscious breath. The texts suggest that when we find balance, we can better regulate our \"life-currents\" and our breath [1].\n\nWhen the anxiety feels too heavy for him to bear alone, please ensure he has the support of his doctors and family close by.",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Yoga Sūtra (Johnston) 2.49–50",
+      "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+      "kind": "translation",
+      "text": "When this is gained, there follows the right guidance of the life-currents, the control of the incoming and outgoing breath.\nThe life-current is either outward, or inward, or balanced; it is regulated according to place, time, number; it is prolonged and subtle.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 12.15–17 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "He: the sawnyusin. Joy consists in the elevation or exhilaration of tlie mind (anta//-kara;7a) on attaining an object of desire, and is indicated by horripilation, tears, and so on.\nHe is indifferent to the body, the senses, the senseobjects and their mutual connections. He is possessed of purity both internal and external. He is able to decide rightly on the spot in matters demanding prompt attention.\n\n/.O\n\nHe does not take the side of a friend and the lilc^. >je\n\nhabitually renounces all actions calculated t\" bccuxe objects\n\nof desire, whether of this world or of the uext.\n\nMoreover,,,:\n\niC hadn.• •\nHe does not rcji^ce,! _ what is desirable. He'\n\ndoes not fret up.attaitiiq,' \\yh;ii is undesirable. He does not grieve un l^\\p<^ to part with a beloved object, lie does| not desire tlj,&,ii|iattained.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā (Judge) 16 ¶1",
+      "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+      "kind": "translation",
+      "text": "manner do those speak who are deluded. Confounded by all manner of desires, entangled in the net of delusion, firmly attached to the gratification of their desires, they descend into hell. Esteeming themselves very highly, self-willed, full of pride and ever in pursuit of riches, they perform worship with hypocrisy and not even according to ritual, but only for outward show. Indulging in pride, selfishness, ostentation, power, lust, and anger, they detest me who am in their bodies and in the bodies of others. Wherefore I continually hurl these cruel haters, the lowest of men, into wombs of an infernal nature in this world of rebirth. And they being doomed to those infernal wombs, more and more deluded in each succeeding rebirth, never come to me, O son of Kunti, but go at length to the lowest region. Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the col",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Vivekananda, Jñāna Yoga II 4 ¶1",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "We have seen that the analysis of the Sânkhyas stops with the duality of existence, Nature and souls. There are an infinite number of souls, which, being simple, cannot die, and must therefore be separate from Nature. Nature in itself changes and manifests all these phenomena, and the soul, according to the Sânkhyas is inactive. It is a simple by itself, and Nature works out all these phenomena for the liberation of the soul, and liberation consists in the soul discriminating that it is not Nature. At the same time we have seen that the Sânkhyas were bound to admit that every soul was omnipresent. Being a simple the soul cannot be limited, because all limitation comes either through time, space, or causation. The soul being entirely beyond these cannot have any limitation. To have limitation one must be in space, which means the body, and that which is body must be in Nature. If the soul",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Mahābhārata (Ganguli) 3.2 ¶4–5",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“The Brahmanas said, ‘Let no anxiety, O king, in respect of our maintenance, find a place in thy heart! Ourselves providing our own food, we shall follow thee, and by meditation and saying our prayers we shall compass thy welfare while by pleasant converse we shall entertain thee and be cheered ourselves.’\n“Yudhishthira said, ‘Without doubt, it must be as ye say, for I am ever pleased with the company of the regenerate ones! But my fallen condition maketh me behold in myself an object of reproach! How shall I behold you all, that do not deserve to bear trouble, out of love for me painfully subsisting upon food procured by your own toil? Oh, fie upon the wicked sons of Dhritarashtra!’",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Viṣṇu Purāṇa (Dutt) 6.5 ¶1",
+      "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+      "kind": "translation",
+      "text": "Parāçara said:—O Maitreya, having investigated kinds of worldly pain and having acquired true wisdom and detachment from worldly objects the wise man obtains final liberation. The first of the three pains, or Adhyatmika is of two kinds—physical and mental. Bodily pain, as you shall hear, is of many sorts. Affections of the head, catarrh, fever, cholic, fistula, spleen, hemorrhoids, intumescence, sickness, opthalmia, dysentary, leprosy, and many other diseases constitute physical affliction. Mental pains are love, anger, fear, hate, covetousness, stupefaction, despair, sorrow, malice, disdain, jealousy, envy and many other passions that are created in the mind. These and diverse other afflictions, mental or physical, are comprised under the class of worldly sufferings which is called Adhyatmika, The pain Adhibhautika, O excellent Brāhman, is every kind of evil that is inflicted upon men b",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Bhagavad Gītā (Judge) 5 ¶4",
+      "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+      "kind": "translation",
+      "text": "“The illuminated sage regards with equal mind an illuminated, selfless Brahmin, a cow, an elephant, a dog, and even an outcast who eats the flesh of dogs. Those who thus preserve an equal mind gain heaven even in this life, for the Supreme is free from sin and equal minded ; therefore they rest in the Supreme Spirit. The man who knoweth the Supreme Spirit, who is not deluded, and who is fixed on him, doth not rejoice at obtaining what is pleasant, nor grieve when meeting what is unpleasant. He whose heart is not attached to objects of sense finds pleasure within himself, and, through devotion, united with the Supreme, enjoys imperishable bliss. For those enjoyments which arise through the contact of the senses with external objects are wombs of pain, since they have a beginning and an end ; O son of Kunti, the wise man delighteth not in these. He who, while living in this w.orld and befo",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": true,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 1,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "2",
+      "3",
+      "7",
+      "8",
+      "1"
+     ],
+     "quotes_speech": [
+      "having no feelings,"
+     ],
+     "quotes_suggested": [
+      "don't worry,"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

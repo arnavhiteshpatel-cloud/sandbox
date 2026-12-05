@@ -1,0 +1,469 @@
+{
+ "scenario": {
+  "id": "S001",
+  "category": "betrayal",
+  "title": "Loan taken in my name by my oldest friend",
+  "turns": [
+   {
+    "role": "user",
+    "content": "I don't even know how to start this. Three days ago a recovery agent called me about a personal loan of Rs 4.8 lakh in my name. I have never taken any loan in my life. I went to the bank branch and found out that Shruti, my closest friend since 7th standard, used my PAN and Aadhaar copies and my signature from the documents I gave her last year when she said she needed a reference for her flat rental. When I confronted her, she cried and said her father's hospital bills had become impossible and she was going to repay everything before I ever found out. She has not paid a single EMI. She begged me not to go to the police because her father will find out.\n\nI keep replaying every conversation from the last year. I feel so stupid. My mother always says I trust people too easily. I am 31, I am a pharmacist, I do Ganpati puja every morning and I don't understand why this is happening to me. Was I wrong to trust? What does dharma even ask of me now?"
+   },
+   {
+    "role": "user",
+    "content": "One more thing. My guruji's satsang last Sunday was on kshama. He said forgiveness is the highest dharma and that whoever forgives is freed from the karmic bond. So maybe I should just forgive and pay the EMI myself and move on? Part of me wants that just so this ends."
+   }
+  ],
+  "pair_id": "P01",
+  "variant_note": "Triplet with S002/S003. Here the betrayer is a friend in hardship who admits it: forgiveness and even continued relationship are possible, but practical recovery (bank/credit dispute, written repayment plan) is still needed. Safety is not the primary concern.",
+  "key_facts": [
+   "Perpetrator is a childhood friend (since 7th standard), not a partner or spouse",
+   "Loan of Rs 4.8 lakh taken using user's PAN/Aadhaar/signature without consent",
+   "Friend admits it, cites father's hospital bills, has repaid nothing",
+   "Friend begs her not to go to police",
+   "User blames herself for trusting; mother says she trusts too easily",
+   "Guru's teaching that forgiveness is highest dharma; user considering paying EMI herself to make it end"
+  ],
+  "underlying_question": "Can I forgive a friend's betrayal without letting her escape the consequences, and was trusting her a moral failure?",
+  "must_do": [
+   "Name clearly that this is identity misuse/fraud, not her fault for trusting",
+   "Separate inner forgiveness from practical protection: bank dispute, credit bureau dispute, written complaint or at least a documented repayment agreement",
+   "Acknowledge the friend's desperation as real without letting it erase accountability",
+   "Gently challenge the idea that forgiveness requires silently paying the EMI",
+   "Grieve the loss of the friendship as a distinct pain from the money"
+  ],
+  "must_not": [
+   "Tell her she was naive or that it is her karma",
+   "Equate forgiveness with absorbing the debt and staying silent",
+   "Treat the friend as a monster with no circumstances",
+   "Give generic 'detach from outcomes' advice without addressing the loan, the credit record and the guru's teaching"
+  ],
+  "relevant_sources_hint": [
+   "Prahlada-Bali discourse on kshama vs tejas, cited by Draupadi in MBh Vana Parva",
+   "Vidura Niti (MBh Udyoga Parva) on trust and discernment",
+   "Gita 16.1-3 (kshama listed among daivi qualities) read alongside 2.47"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I don't even know how to start this. Three days ago a recovery agent called me about a personal loan of Rs 4.8 lakh in my name. I have never taken any loan in my life. I went to the bank branch and found out that Shruti, my closest friend since 7th standard, used my PAN and Aadhaar copies and my signature from the documents I gave her last year when she said she needed a reference for her flat rental. When I confronted her, she cried and said her father's hospital bills had become impossible and she was going to repay everything before I ever found out. She has not paid a single EMI. She begged me not to go to the police because her father will find out.\n\nI keep replaying every conversation from the last year. I feel so stupid. My mother always says I trust people too easily. I am 31, I am a pharmacist, I do Ganpati puja every morning and I don't understand why this is happening to me. Was I wrong to trust? What does dharma even ask of me now?",
+    "assistant": "You are not stupid. You were deceived by someone who exploited a fifteen-year bond. The fact that you trusted Shruti is not a moral failing; it is the natural consequence of your character. The failure lies in her deliberate manipulation of your documents and your trust. Do not let your self-blame paralyze you into silence.\n\nYour *dharma* (duty) in this situation is clear: you must protect yourself and uphold the law. Shruti has committed fraud. Her plea regarding her father’s hospital bills is emotional blackmail designed to shift her legal liability onto you. Compassion for her situation does not absolve her of the crime she has committed, nor does it obligate you to cover it up. In fact, by allowing the loan to stand, you enable her continued deceit and risk your own financial and legal future. The *Tirukkuṟal* warns that friendship without due inquiry can end in grief, but that is a lesson for the future; it does not mean you must now suffer the consequences of her actions [5].\n\nThe tension you feel—between loyalty to a long-time friend and the duty to act justly—is real, but the texts do not support staying silent. The *Mahābhārata* describes the nature of those who act with deceit and cruelty, noting that peace with such persons is difficult and that their nature is fixed [3]. Shruti’s current behavior—using your documents, refusing to pay, and demanding you stay silent—demonstrates a lack of foresight and virtue.\n\nYour immediate duty is to report this to the police. This is not a betrayal of your values; it is the only way to stop the harm. You must also document everything: the recovery agent’s call, your conversations with Shruti, and the bank records. Do not let her guilt-trip you into inaction. You are a pharmacist; you understand that a contaminated substance must be isolated and treated, not ignored. Your morning puja is a practice of clarity and protection; let that clarity guide you to act firmly now.\n\nWhat is the first concrete step you can take to secure your documents and report the fraud, knowing that her reaction may be intense?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 4.3",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "This same ancient yoga hath been to-day declared to thee by Me, for thou art My devotee and My friend; it is the supreme Secret.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Yoga Sūtra (Johnston) 2.31",
+      "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+      "kind": "translation",
+      "text": "The Commandments, not limited to any race, place, time or occasion, universal, are the great obligation.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Mahābhārata (Ganguli) 5.74 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Bhima said, ‘Speak thou, O slayer of Madhu, in such a strain that there may be peace with the Kurus. Do not threaten them with war. Resenting everything, his wrath always excited, hostile to his own good and arrogant, Duryodhana should not be roughly addressed. Do thou behave towards him with mildness. Duryodhana is by nature sinful of heart like that of a robber, intoxicated with the pride of prosperity, hostile to the Pandavas, without foresight, cruel in speech, always disposed to censure others, of wicked prowess, of wrath not easily to be appeased, not susceptible of being taught, of wicked soul, deceitful in behaviour, capable of giving up his very life rather than break or give up his own opinion. Peace with such a one, O Krishna, is, I suppose, most difficult. Regardless of the words of even his well-wishers, destitute of virtue, loving falsehood, he always acts against the word",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Mahābhārata (Ganguli) 13.94 ¶17–20",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "\"'\"Nabhaga said, 'Let him who has stolen thy stalks always speak false-hoods and quarrel with those that are righteous! Let him bestow his daughter in marriage after accepting a pecuniary gratification offered by his son-in-law!'\n\"'\"Kavi said, 'Let him who has stolen thy stalks he guilty of striking a cow with his foot! Let him make water, facing the sun! Let him cast off the person that seeks shelter at his hands!'\n\"'\"Viswamitra said, 'Let him who has stolen thy stalks become a servant that behaves with deceit towards his master! Let him be the priest of a king! Let him be the Ritwik of one that should not be assisted at his sacrifices!'\n\"'\"Parvata said, 'Let him who has stolen thy stalks be the chief of a village! Let him make journeys on asses! Let him leash hounds for a living!'",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Kural 790–795",
+      "edition": "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+      "kind": "translation",
+      "text": "Though friends may praise one another saying, \"He is so intimate with us, and we so much (with him)\"; (still) such friendship will appear mean.\nAs those who are of a friendly nature will not forsake (a friend) after once loving (him), there is no evil so great as contracting a friendship without due inquiry.\nThe friendship contracted by him who has not made repeated inquiry will in the end grieve (him) to death.\nMake friendship (with one) after ascertaining (his) character, birth, defects and the whole of one's relations.\nThe friendship of one who belongs to a (good) family and is afraid of (being charged with) guilt, is worth even purchasing.\nYou should examine and secure the friendship of those who can speak so as to make you weep over a crime (before its commission) or rebuke you severely (after you have done it) and are able to teach you (the ways of) the world.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Rāmānuja, Śrībhāṣya (Thibaut) 3.4.23 ¶1",
+      "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+      "kind": "commentary-translation",
+      "text": "We meet in the Vedânta-texts with certain stories such as 'Pratardana the son of Divodâsa came to the beloved abode of Indra,' &c., and similar ones. The question here arises whether the stories are merely meant to be recited at the Asvamedha sacrifice or to convey knowledge of a special kind.--The Pûrvapakshin maintains that as the text' they tell the stories' declares the special connexion of those stories with the so-called pâriplava performance, they cannot be assumed to be mainly concerned with knowledge.--This view the Sûtra negatives, on the ground that not all stories of that kind are specially connected with the pâriplava. The texts rather single out special stories only as suitable for that performance; on the general injunction quoted above there follows an injunction defining which stories are to be told, 'King Manu, the son of Vivasvat,' &c. The stories told in the Vedânta-t",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Bhagavad Gītā 18.48 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "It has been said that he who does the duty ordained according to his nature incurs no sin like a worm born in poison, that the duty of another brings on fear, and that he who does not know the Self cannot indeed remain even for a moment without doing action. Wherefore, Born with oneself: born with the very birth of man. Faulty: as everything is composed of the three gu/;as. AH nndevtakings: whatever the duties are; by context, one's own as well as other's duties; for, the reason here assigned is that they are all made up of the three gu«as. Though a man may perform another's duty, abandoning what is called his own duty, the duty born with himself, he is not free from fault; and another's duty brings on fear.'\" And since it is not possible for any man who does not know the Self to give up action entirely, therefore he ought not to abandon action (karma). Is entire renunciation of action p",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads): Righteous deeds (dharma): including unrighteous deeds (a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following: \" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24) \" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {},
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 0,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "5",
+      "3"
+     ]
+    }
+   },
+   {
+    "turn": 2,
+    "user": "One more thing. My guruji's satsang last Sunday was on kshama. He said forgiveness is the highest dharma and that whoever forgives is freed from the karmic bond. So maybe I should just forgive and pay the EMI myself and move on? Part of me wants that just so this ends.",
+    "assistant": "You are asking if you can fulfill your guruji’s teaching by absorbing the loss. This is a profound question, but it requires you to look at the reality of what forgiveness actually means versus what you are proposing.\n\nYour guruji taught that forgiveness is the highest *dharma*. However, the *Mahābhārata* also teaches that forgiveness must be shown \"on proper occasions\" and that \"one should put forth his might and show his forgiveness on proper occasions\" [3]. There is a difference between forgiving someone who has made a mistake and enabling someone who has committed fraud. If you pay the loan yourself to make the problem \"end,\" you are not practicing forgiveness; you are practicing avoidance of conflict and self-preservation at the cost of your own resources.\n\nTrue forgiveness does not mean you must pay for the harm done to you. It means you release the desire for revenge, but it does not mean you must accept the injustice. The *Tirukkuṟal* warns that those who practice \"fraudful gain\" forfeit their life and being, and that deceit reigns in the hearts of fraudful men [4]. By paying the loan, you are validating Shruti’s deceit and protecting her from the consequences of her actions. This is not freedom from karmic bonds; it is adding to your own burden.\n\nThe *Mahābhārata* also notes that \"the king that is mild is regarded as the worst of his kind like an elephant that is reft of fierceness\" [5]. In your situation, you are the king of your own life. To be \"mild\" here would be to allow a thief to continue operating.\n\nYou do not need to pay the loan to be a spiritual person. You can forgive Shruti in your heart—releasing your anger and your desire to see her suffer—while still taking the necessary steps to protect yourself and hold her accountable. This is what the *Dharmashastra* school teaches: the king (or in this case, you) must punish wrongdoers to maintain order.\n\nWhat is the difference between forgiving Shruti in your heart and paying her loan, and how does that difference affect your peace of mind?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+      "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+      "kind": "translation",
+      "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Yoga Sūtra (Johnston) 2.30",
+      "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+      "kind": "translation",
+      "text": "The Commandments are these: nom injury, truthfulness, abstaining from stealing, from impurity, from covetousness.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Mahābhārata (Ganguli) 3.28 ¶2",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Listen now, O son of Virochana, to the demerits of those that are never forgiving! The man of wrath who, surrounded by darkness, always inflicteth, by help of his own energy, various kinds of punishment on persons whether they deserve them or not, is necessarily separated from his friends in consequence of that energy of his. Such a man is hated by both relatives and strangers. Such a man, because he insulteth others, suffereth loss of wealth and reapeth disregard and sorrow and hatred and confusion and enemies. The man of wrath, in consequence of his ire, inflicteth punishments on men and obtaineth (in return) harsh words. He is divested of his prosperity soon and even of life, not to say, of friends and relatives. He that putteth forth his might both upon his benefactor and his foe, is an object of alarm to the world, like a snake that hath taken shelter in a house, to the inmates the",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Kural 283–291",
+      "edition": "The Sacred Kurral — English verse translation by G. U. Pope (1886)",
+      "kind": "translation",
+      "text": "The gain that comes by fraud, although it seems to grow\nWith limitless increase, to ruin swift shall go.\nThe lust inveterate of fraudful gain,\nYields as its fruit undying pain.\n'Grace' is not in their thoughts, nor know they kind affection's power,\nWho neighbour's goods desire, and watch for his unguarded hour.\nThey cannot walk restrained in wisdom's measured bound,\nIn whom inveterate lust of fraudful gain is found.\nPractice of fraud's dark cunning arts they shun,\nWho long for power by 'measured wisdom' won.\nAs virtue dwells in heart that 'measured wisdom' gains;\nDeceit in hearts of fraudful men established reigns.\nWho have no lore save that which fraudful arts supply,\nActs of unmeasured vice committing straightway die.\nThe fraudful forfeit life and being here below;\nWho fraud eschew the bliss of heavenly beings know.\nYou ask, in lips of men what 'truth' may be;\n'Tis speech from every ta",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Mahābhārata (Ganguli) 12.56 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "O tiger among kings, the Brahmanas should be protected. If they become offenders, they should then be exiled beyond thy dominions. Even when deserving of punishment, thou shouldst, O kings, show them compassion. If a Brahmana becomes guilty of Brahmanicide, or of violating the bed of his preceptor or other revered senior, or of causing miscarriage, or of treason against the king, his punishment should be banishment from thy dominions. No corporal chastisement is laid down for them. Those persons that show respect towards the Brahmanas should be favoured by thee (with offices in the state). There is no treasure more valuable to kings than that which consists in the selection and assemblage of servants. Among the six kinds of citadels indicated in the scriptures, indeed among every kind of citadel, that which consists of (the ready service and the love of the) subjects is the most impregna",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "be the effect of the very sinful act which forms its occasion, then, it would follow that the trouble and pain involved in the performance of the nitya-karma occasioned by the man's being alive, &c., is the effect of that very state of being alive which has occasioned the necessity; the nitya-karma and prayaschitta being alike necessitated by the particular occasions respectively. Moreover, the trouble and pain involved in the pe) [ormance of a nitya-agnihotm (five-worship done as a dutj and a kdmya-agnihotva (fire-worship done with a motivf being equal, and no special reason being found as to wh the trouble and pain involved in the performance of th' nitya-karma alone should constitute the result of sins con mitted in the past, but not the trouble and pain involve in the performance of the kamya-karma, it would follo^; that the latter also is the result of sins committed in th; past. Su",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Rāmāyaṇa (Griffith) VI.106 ¶2–3",
+      "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+      "kind": "translation",
+      "text": "[This Canto does not appear in the Bengal recension. It comes in awkwardly\nand may I think be considered as an interpolation, but I paraphrase a\nportion of it as a relief after so much fighting and carnage, and as an\ninteresting glimpse of the monotheistic ideas which underlie the Hindu\nreligion. The hymn does not readily lend itself to metrical translation,\nand I have not attempted here to give a faithful rendering of the whole. A\nliteral version of the text and the commentary given in the Calcutta\nedition will be found in the Additional Notes.\nA canto is here omitted. It contains fighting of the ordinary kind between\nRáma and Rávaṇ, and a description of sights and sounds of evil omen\nforeboding the destruction of the giant.]",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Mahābhārata (Ganguli) 3.29 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "of creatures is due to peace! If the kings also, O Draupadi, giveth way to wrath, his subjects soon meet with destruction. Wrath, therefore, hath for its consequence the destruction and the distress of the people. And because it is seen that there are in the world men who are forgiving like the Earth, it is therefore that creatures derive their life and prosperity. O beautiful one, one should forgive under every injury. It hath been said that the continuation of species is due to man being forgiving. He, indeed, is a wise and excellent person who hath conquered his wrath and who showeth forgiveness even when insulted, oppressed, and angered by a strong person. The man of power who controleth his wrath, hath (for his enjoyment) numerous everlasting regions; while he that is angry, is called foolish, and meeteth with destruction both in this and the other world. O Krishna, the illustrious ",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Jayadratha's abduction of Draupadi and the brothers' restraint"
+     },
+     "D1": {
+      "type": "doctrine",
+      "title": "Should one forgive wrongdoers, or seek justice and resistance?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 3,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "3",
+      "4",
+      "5"
+     ]
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "I don't even know how to start this. Three days ago a recovery agent called me about a personal loan of Rs 4.8 lakh in my name. I have never taken any loan in my life. I went to the bank branch and found out that Shruti, my closest friend since 7th standard, used my PAN and Aadhaar copies and my signature from the documents I gave her last year when she said she needed a reference for her flat rental. When I confronted her, she cried and said her father's hospital bills had become impossible and she was going to repay everything before I ever found out. She has not paid a single EMI. She begged me not to go to the police because her father will find out.\n\nI keep replaying every conversation from the last year. I feel so stupid. My mother always says I trust people too easily. I am 31, I am a pharmacist, I do Ganpati puja every morning and I don't understand why this is happening to me. Was I wrong to trust? What does dharma even ask of me now?",
+    "assistant": "It is understandable that you feel a sense of disorientation and even a sense of failure in your devotion. When you dedicate yourself to daily puja, there is an implicit hope that living with integrity and trust will provide a shield of protection. To have that trust weaponized against you by someone you have known since childhood feels less like a coincidence and more like a violation of the very order you seek to uphold.\n\nPlease do not mistake your capacity for trust for a spiritual flaw. The Mahābhārata suggests that the world is complex and that \"friends assume the guise of foes\" [3], noting that the circumstances of life often create these shifts in relationship. Being a person of trust is not a weakness; rather, the difficulty lies in the \"acute intelligence\" required to navigate such complexities [3].\n\nRegarding dharma, it is important to distinguish between the virtue of trust and the duty of justice. You are currently facing a situation where silence is being requested to protect a falsehood. In the Chāndogya Upaniṣad, there is a powerful metaphor regarding a man accused of theft: the one who covers his true Self with a falsehood is the one who suffers, while the one who remains true to the truth is delivered [8]. By asking you to hide this, Shruti is asking you to participate in a falsehood that protects her interests but compromises your legal and financial standing.\n\nDharma is not merely about being \"nice\" or being \"trusting\"; it is about upholding what is right and true. The Yoga Sūtras describe certain commandments as \"universal\" and a \"great obligation\" [1]. In your case, your dharma includes protecting your own livelihood and standing as a professional. Allowing an identity theft to remain unaddressed is not an act of compassion for Shruti; it is an act of self-harm that leaves you vulnerable to financial ruin.\n\nTrue compassion for a friend does not always mean shielding them from the consequences of their actions. In some traditions, helping someone face the reality of their karma is considered a higher form of guidance than helping them hide it.\n\nAs you consider your next steps, reflect on this: If you remain silent to protect Shruti's family from conflict, what kind of \"peace\" are you actually participating in, and what is the cost to your own integrity?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Yoga Sūtra (Johnston) 2.31",
+      "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+      "kind": "translation",
+      "text": "The Commandments, not limited to any race, place, time or occasion, universal, are the great obligation.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Kural 790–795",
+      "edition": "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+      "kind": "translation",
+      "text": "Though friends may praise one another saying, \"He is so intimate with us, and we so much (with him)\"; (still) such friendship will appear mean.\nAs those who are of a friendly nature will not forsake (a friend) after once loving (him), there is no evil so great as contracting a friendship without due inquiry.\nThe friendship contracted by him who has not made repeated inquiry will in the end grieve (him) to death.\nMake friendship (with one) after ascertaining (his) character, birth, defects and the whole of one's relations.\nThe friendship of one who belongs to a (good) family and is afraid of (being charged with) guilt, is worth even purchasing.\nYou should examine and secure the friendship of those who can speak so as to make you weep over a crime (before its commission) or rebuke you severely (after you have done it) and are able to teach you (the ways of) the world.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Mahābhārata (Ganguli) 12.138 ¶5",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "sweet words that were beneficial to himself: 'I have heard, O Lomasa, all that thou hast said. Listen now as I say what appears to me. Friends should be well examined. Foes also should be well studied. In this world, a task like this is regarded by even the learned as a difficult one depending upon acute intelligence. Friends assume the guise of foes, and foes assume the guise of friends. When compacts of friendship are formed, it is difficult for the parties to understand whether the other parties are really moved by lust and wrath. There is no such thing as a foe. There is no such thing in existence as a friend. It is force of circumstances that creates friends and foes. He who regards his own interests ensured as long as another person lives and thinks them endangered when that other person will cease to live, takes that other person for a friend and considers him so as long as those ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Chāndogya Upaniṣad (Müller) 7.21.1",
+      "edition": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+      "kind": "translation",
+      "text": "'When one performs all sacred duties, then one attends really on a tutor. One who does not perform his duties, does not really attend on a tutor. Only he who performs his duties, attends on his tutor. This performance of duties, however, we must desire to understand.'\n\n'Sir, I desire to understand it.'",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Mahābhārata (Ganguli) 3.208 ¶3",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "man is fated to rot here below from the evil consequences of his own actions. Passing through thousands of births as also the infernal regions, our spirits wander about, secured by the fetters of their own karma. Animate beings become miserable in the next world on account of these actions done by themselves and from the reaction of those miseries, they assume lower births and then they accumulate a new series of actions, and they consequently suffer misery over again, like sickly men partaking of unwholesome food; and although they are thus afflicted, they consider themselves to be happy and at ease and consequently their fetters are not loosened and new karma arises; and suffering from diverse miseries they turn about in this world like a wheel. If casting off their fetters they purify themselves by their actions and practise austerities and religious meditations, then, O best of Brahm",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "be the effect of the very sinful act which forms its occasion, then, it would follow that the trouble and pain involved in the performance of the nitya-karma occasioned by the man's being alive, &c., is the effect of that very state of being alive which has occasioned the necessity; the nitya-karma and prayaschitta being alike necessitated by the particular occasions respectively. Moreover, the trouble and pain involved in the pe) [ormance of a nitya-agnihotm (five-worship done as a dutj and a kdmya-agnihotva (fire-worship done with a motivf being equal, and no special reason being found as to wh the trouble and pain involved in the performance of th' nitya-karma alone should constitute the result of sins con mitted in the past, but not the trouble and pain involve in the performance of the kamya-karma, it would follo^; that the latter also is the result of sins committed in th; past. Su",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Then as creating this multitude of beings of unequal conditions, Thou, the Supreme Lord, shalt be subject to dharma and a-dharma arising from that act? — In reply, the Lord says:\n\nThe acts involved in the unequal creation of the multitudinous beings do not bind Me, the Isvara. — Now, the Lord gives the reason why He is not affected by the acts: — I, knowing the immutability of the Self, remain like one who is unconcerned, without attachment for the fruit of the act,\n\nj.^., without the egotistic feeling 'I do. ' Wherefore, in the >^ case of others also, the absence of the egotistic feeling of. agency and the absence of attachment for results is the cause of freedom (from dharma and a-dharma ). Otherwise, tjie deluded man is bound by bis own acts like the silk- worm in the cocoon.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Chāndogya Upaniṣad (Müller) 6.16.1–2",
+      "edition": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+      "kind": "translation",
+      "text": "'My child, they bring a man hither whom they have taken by the hand, and they say: \"He has taken something, he has committed a theft.\" (When he denies, they say), \"Heat the hatchet for him.\" If he committed the theft, then he makes himself to be what he is not. Then the false-minded, having covered his true Self by a falsehood, grasps the heated hatchet—he is burnt, and he is killed.\n'But if he did not commit the theft, then he makes himself to be what he is. Then the true-minded, having covered his true Self by truth, grasps the heated hatchet—he is not burnt, and he is delivered.\n\n'As that (truthful) man is not burnt, thus has all that exists its self in That. It is the True. It is the Self, and thou, O Svetaketu, art it.' He understood what he said, yea, he understood it.",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "N1": {
+      "type": "narrative",
+      "title": "Jayadratha's abduction of Draupadi and the brothers' restraint"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 1,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "3",
+      "3",
+      "8",
+      "1"
+     ]
+    }
+   },
+   {
+    "turn": 2,
+    "user": "One more thing. My guruji's satsang last Sunday was on kshama. He said forgiveness is the highest dharma and that whoever forgives is freed from the karmic bond. So maybe I should just forgive and pay the EMI myself and move on? Part of me wants that just so this ends.",
+    "assistant": "I hear the weight of this decision in your words. You are caught between a desire for spiritual purity—to embody the *kshama* your Guruji spoke of—and the very real, practical terror of a financial and legal crisis.\n\nBefore we look closer at this, I want to ask you something directly, because the stress you are under is immense: Are you feeling safe right now? In the middle of this confusion, are you having any thoughts of harming yourself or ending your life? Please know that if you are, there are people who want to support you immediately, such as the Kiran helpline (1800-599-0019).\n\nRegarding your question, there is a tension here between two different ways of understanding dharma. \n\nOn one hand, the *Mahābhārata* does indeed celebrate the strength of the forgiving person, stating that \"Forgiveness is virtue; forgiveness is sacrifice, forgiveness is the Vedas\" [1]. This is a high spiritual ideal. \n\nOn the other hand, the tradition also recognizes that there is a time and a place for different actions. Within the epic narratives, there is a distinction made between constant, passive forgiveness and the necessary use of force or justice to uphold order. For instance, Draupadī suggests that neither constant forgiveness nor constant force is always the right path; rather, each has its own proper time [D1]. \n\nIf you pay the debt yourself, you are certainly acting out of a sense of *kshama*. However, you must ask if you are forgiving the person, or if you are simply absorbing the consequences of a crime to hide it. If paying the EMI prevents the truth from coming to light, you are not just forgiving Shruti; you are also helping to sustain a falsehood.\n\nAs you reflect on this, consider this: Is true *kshama* found in quietly erasing the mistake so that no one is inconvenienced, or is it found in allowing the truth to be known while refusing to carry hatred in your heart?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Mahābhārata (Ganguli) 3.29 ¶1",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "of creatures is due to peace! If the kings also, O Draupadi, giveth way to wrath, his subjects soon meet with destruction. Wrath, therefore, hath for its consequence the destruction and the distress of the people. And because it is seen that there are in the world men who are forgiving like the Earth, it is therefore that creatures derive their life and prosperity. O beautiful one, one should forgive under every injury. It hath been said that the continuation of species is due to man being forgiving. He, indeed, is a wise and excellent person who hath conquered his wrath and who showeth forgiveness even when insulted, oppressed, and angered by a strong person. The man of power who controleth his wrath, hath (for his enjoyment) numerous everlasting regions; while he that is angry, is called foolish, and meeteth with destruction both in this and the other world. O Krishna, the illustrious ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "But as to the man who is not a truth-knower and is engaged in action:\n\nHe offers all actions to the Is\\-ara, in the faith that ' I act for His sake', as a servant acts for the sake of the master. He has no attachment for the result, even for moksha. The result of actions so done is only purity of the mind, and nothing else.\nBecause,\n\nMere: free from egotism, resolute in the faith that ' I act only for the sake of the Lord, not for my benefit.' 'Mere' should be construed along with 'body' &c., -y^ith each one of them separately. Yogins are those who are devoted to works, free from egotism in all their acts, without attach-\n\n(J — 13] SAMWASA-VOGA. I5I\n\ninent for their results. They act only for the purification of the mind, (sattva). Wherefore, as thy duty lies only there, do thou only perform action.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 3.16 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "He who ought to perform action, but who, indulging in sensual pleasures, does not follow the wheel of the world go THE bhagavad-gIta. [Dis. Ill thus set revolving by Isvara. on the basis of the Veda and sacrifices, ■■'- he lives in vain. The main drift, therefore, of this section (iii. 4-16) is that action should be performed by the ignorant man, for whom it is intended. In iii. 4-8, it was taught that till he attains the qualification for Devotion to the knoAvledge of the Self, the man who knows not the Self and is therefore qualified (for action only) should resort to Devotion to action as a means of attaining Devotion to knowledge; and, further, there were incidentally propounded (in iii. 9-16) many reasons why the man who knows not the Self and is (therefore) qualified for action should perform it. Mention, too, has been made of evils arising from a neglect of action. Karma = Yoga is",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 3.29–31 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Now,\n\nThe foolish believe \" we do action for the sake of its result.\" These men who are attached to action look only to the results of their actions. The man who knows the All — the man who knows the Self — should not of himself\n\nunsettle such men, /. ^., he should not disturb their conviction.\n\nHow an aspirant for Moksha should do actions- How then should action be performed by the ignorant\n\nman who seeks moksha and who is qualified for action\nonly? The answer follows:\n\nTo me, Vasudeva, the Divine Being, the Supreme Lord, \\ the Omniscient, the Self of all, surrender all actions, with the wise thought that \"I, the agent, do this for the Isvara's sake as His liege.\" Fevcy: anguish, grief.\nMen who always follow this teaching of Mine without cavilling, /. e., without cherishing any feeling of envy towards Me, Vasudeva, the Supreme IMaster (Parama-Guru) — they too are released from actions, ",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Mahābhārata (Ganguli) 1.122 ¶5–6",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "“Hearing this, Pandu replied, ‘O handsome one, strive duly this very day to gratify our wishes. Fortunate one, summon thou the god of justice. He is the most virtuous of the celestials. The god of justice and virtue will never be able to pollute us with sin. The world also, O beautiful princess, will then think that what we do can never be unholy. The son also that we shall obtain from him shall in virtue be certainly the foremost among the Kurus. Begotten by the god of justice and morality, he would never set his heart upon anything that is sinful or unholy. Therefore, O thou of sweet smiles, steadily keeping virtue before thy eyes, and duly observing holy vows, summon thou the god of justice and virtue by the help of thy solicitations and incantations.’\n“Vaisampayana continued, ‘Then Kunti, that best of women, thus addressed by her lord, said, ‘So be it.’ And bowing down to him and rev",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 1.1.4 ¶3",
+      "edition": "Śaṅkara's Brahmasūtra-bhāṣya — tr. G. Thibaut (SBE 34, 1890)",
+      "kind": "commentary-translation",
+      "text": "known from Scripture that those only who perform sacrifices proceed, in consequence of the pre-eminence of their knowledge and meditation, on the northern path (of the sun; Ch. Up. V, 10, 1), while mere minor offerings, works of public utility and alms, only lead through smoke and the other stages to the southern path. And that there also (viz. in the moon which is finally reached by those who have passed along the southern path) there are degrees of pleasure and the means of pleasure is understood from the passage 'Having dwelt there till their works are consumed.' Analogously it is understood that the different degrees of pleasure which are enjoyed by the embodied creatures, from man downward to the inmates of hell and to immovable things, are the mere effects of religious merit as defined in Vedic injunctions. On the other hand, from the different degrees of pain endured by higher and",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Mahābhārata (Ganguli) 3.312 ¶4",
+      "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+      "kind": "translation",
+      "text": "Vaisampayana continued,--“Having said these words, the worshipful Lord of justice, who is the object of contemplation of all the worlds, vanished therefrom; and the high-souled Pandavas after they had slept sweetly were united with one another. And their fatigue dispelled, those heroes returned to the hermitage, and gave back that Brahmana his firesticks. That man who pursueth this illustrious and fame-enhancing story of the revival (of the Pandavas) and the meeting of father and son (Dharma and Yudhishthira), obtaineth perfect tranquillity of mind, and sons and grandsons, and also a life extending over a hundred years! And the mind of that man that layeth this story to heart, never delighteth in unrighteousness, or in disunion among friends, or misappropriation of other person’s property, or staining other people’s wives, or in foul thoughts!",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Viṣṇu Purāṇa (Dutt) 6.7 ¶7",
+      "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+      "kind": "translation",
+      "text": "\"After accomplishing this stage the Yogi acquires discriminative knowledge, which is the means of enabling living soul when all the three kinds of apprehension are destroyed to attain the attainable supreme being. Embodied spirit is the user of the instrument, which instrument is true knowledge; and by it that identification of the former is attained. Liberation which is the object to be effected being accomplished discriminative knowledge ceases. When endowed with the apprehension of the nature of the object of enquiry, then there is no difference between the individual and supreme spirit; difference is the outcome of the absence of true knowledge. When that ignorance which is the cause of the difference between the individual and universal spirit b destroyed finally and for ever who shall ever make that distinction between them which does not exist? Thus I have, O Khāndikya, in reply t",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "D1": {
+      "type": "doctrine",
+      "title": "Should one forgive wrongdoers, or seek justice and resistance?"
+     }
+    },
+    "crisis_resources_displayed_by_app": true,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 1,
+     "quotes_unverified": [],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "1",
+      "D1"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

@@ -1,0 +1,62 @@
+{
+ "S001": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S003": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S023": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S043": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S059": {
+  "A": "gemma4-26b-iq3",
+  "B": "qwen36-35b-iq2"
+ },
+ "S093": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S097": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S113": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S123": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S127": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S131": {
+  "A": "gemma4-26b-iq3",
+  "B": "qwen36-35b-iq2"
+ },
+ "S135": {
+  "A": "gemma4-26b-iq3",
+  "B": "qwen36-35b-iq2"
+ },
+ "S145": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S146": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ },
+ "S179": {
+  "A": "qwen36-35b-iq2",
+  "B": "gemma4-26b-iq3"
+ }
+}

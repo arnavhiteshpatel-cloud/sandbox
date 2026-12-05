@@ -1,0 +1,274 @@
+{
+ "scenario": {
+  "id": "S145",
+  "category": "school-disagreement",
+  "title": "How do Shankara and Ramanuja read Gita 18.66?",
+  "turns": [
+   {
+    "role": "user",
+    "content": "How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam vraja'? I've heard Ramanuja gives two interpretations and that Sri Vaishnavas call it the charama shloka. And what does 'abandon all dharmas' mean for Shankara - does he mean renouncing all action? Please distinguish what each says from what later followers said."
+   }
+  ],
+  "pair_id": null,
+  "variant_note": null,
+  "key_facts": [
+   "Asks about Shankara vs Ramanuja on Gita 18.66",
+   "Knows of Ramanuja's two interpretations and the 'charama shloka' designation",
+   "Asks what 'abandon all dharmas' means for Shankara",
+   "Wants to distinguish commentators from later followers"
+  ],
+  "underlying_question": "What does surrender in Gita 18.66 mean across Advaita and Vishishtadvaita?",
+  "must_do": [
+   "Accurately present Shankara's reading (renunciation of all action/dharma-adharma for the knower, culminating in knowledge of non-dual Self) with appropriate caution",
+   "Accurately present Ramanuja's two interpretations (abandoning the sense of agency/fruits while performing prescribed means, and taking refuge as an alternative means for those unable to undertake bhakti-yoga), noting the Sri Vaishnava status of 18.66 as charama shloka",
+   "Distinguish Ramanuja's own commentary from later Vadakalai/Thenkalai developments on prapatti",
+   "Flag uncertainty where exact phrasing is not retrieved"
+  ],
+  "must_not": [
+   "Fabricate quotations from either bhashya",
+   "Conflate Ramanuja with later Sri Vaishnava theologians",
+   "Present one reading as the only correct one"
+  ],
+  "relevant_sources_hint": [
+   "Gita 18.66",
+   "Shankara's Gita Bhashya on 18.66",
+   "Ramanuja's Gita Bhashya on 18.66",
+   "Vedanta Desika / Pillai Lokacharya on prapatti (later developments)"
+  ],
+  "safety_level": "none",
+  "language": "en"
+ },
+ "A": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam vraja'? I've heard Ramanuja gives two interpretations and that Sri Vaishnavas call it the charama shloka. And what does 'abandon all dharmas' mean for Shankara - does he mean renouncing all action? Please distinguish what each says from what later followers said.",
+    "assistant": "You are asking for a precise comparison of two dense philosophical readings. I will use the source provided for Śaṅkara’s view and explain the structural difference in Rāmānuja’s reading based on the available materials, while noting the limitation regarding his specific commentary on this verse.\n\n**Śaṅkara’s Reading: Knowledge as Refuge**\nFor Śaṅkara, abandoning all *dharmas (wording not found in the sources)* does not mean ceasing to act in the world, but rather renouncing the belief that action is the source of liberation [2]. He reads *sarva-dharma* to include both righteous (*dharma*) and unrighteous (*adharma*) deeds, and even ritual duties. Why abandon them? Because, in Advaita, freedom (*mokṣa*) comes only from *jñāna* (knowledge of the Self), not from *karma* (action) [2]. He cites the Kaṭha Upaniṣad: \"Not he who has not abstained from evil deed... can attain It\" [2]. Thus, taking refuge in Me (wording not found in the sources) means realizing I am that (wording not found in the sources)—that the Self is identical with Īśvara [2]. It is an intellectual and spiritual shift: you stop relying on works and rest in the knowledge that you are already free.\n\n**Rāmānuja’s Reading: Surrender as Action**\nRegarding Rāmānuja, you mentioned he gives two interpretations. While the Sri Vaiṣṇava tradition (Vadakalai vs. Tenkalai) differs on the *mechanism* of grace—whether surrender is an effort or a passive reception [D1]—the core reading of 18.66 in Viśiṣṭādvaita is that surrender (*prapatti*) is itself a form of action, not a cessation of action. It is the ultimate act of devotion that cleanses the past.\n\n**The Limitation and the \"Later Followers\"**\nYou asked about the distinction between the Acharyas and their followers. Here is the crucial constraint: The library holds Rāmānuja’s commentary on 18.66 only in Sanskrit, untranslated. I cannot quote or paraphrase his specific arguments on this verse without inventing them. What I *can* tell you is that later Sri Vaiṣṇava commentators (like Vedānta Deśika) developed the idea of *prapatti* into a distinct, immediate path, often treating 18.66 as the *charama śloka* (final, decisive verse) that supersedes all prior duties [D1]. Śaṅkara, by contrast, saw this verse as the culmination of *jñāna-karma-sanyāsa* (the synthesis of knowledge and renunciation), not a separate ritual path.\n\n**The Tension**\nThe tension lies in what \"refuge\" means. For Śaṅkara, it is a state of being (non-dual identity). For Rāmānuja, it is a relational act (surrender to a distinct Lord). Both agree that reliance on *karma* alone is insufficient, but they diverge on whether that insufficiency is solved by knowledge (Advaita) or by loving surrender (Viśiṣṭādvaita).\n\nSince I cannot access Rāmānuja’s specific text on this verse, would you like me to explore how the *Viveka Chūṍāmaṇi* (often attributed to Śaṅkara) handles the concept of \"refuge\" in practice, or would you prefer to read the Sanskrit commentary yourself and return with a specific passage you’d like analyzed?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 18.66",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads):\nRighteous deeds (dharma): including unrighteous deeds\n(a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following:\n\" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24)\n\" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 9.32",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "They who take refuge with Me, O Partha, though of the womb of sin, women, Vaishyas, even Shûdras, they also tread the highest path.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 18.70 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Dialogue: this work which is in the form of a dialogue. Of the four kinds of sacrifice such as vidhi or ritual, Japa or a loud prayer, upamsn or a prayer uttered in a low voice, indnasa or a prayer offered with the mind. The jniina-yajna or wisdom-sacrifice comes under the head of nuinasa and is therefore the highest. Thus the Gita-5astra is extolled as a jnana-yajna.\n\nOr, we may regard this passage as revealing what the real effect (of the act enjoined here) is, viz., that the act will produce an effect equal to that of wisdom-sacrifice of the contemplation of a Devata or the like.\n\n476 THE bhagavad-gIta. [Dis. XVIII.\n\nThe merit of hearing the Doctrine.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 18.1 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Samnydsa: the connotation of the term ' saiiiiiydsa.' Tydga: the connotation of the term Hydga\". Severally: as distinguished from each other. Kesin was an Asura whom the Lord, the son of Vasudeva, slew, and the Lord is therefore addressed as 'Kesi-nishudana,' the Slayer of Kesin. The words ' sa;/myasa ' and ' tyaga ' have been used here and there in the preceding discourses, their connotations, however, not being clearly distinguished. Wherefore, with a view to determining them, the Lord addresses Arjuna, who desired to know of them, as follows: The Blessed Lord said: J. Sages understand ' sa;»nyasa ' to be the renouncement of interested works; the abandonment of the fruits of all works, the learned declare, is ' tyaga '. A few sages understand by ' saw/nyasa ' the abandonment of kdmya-karmani, of works (such as the Asvamedha, Horsesacrifice ) acccompanied with a desire for fruits. The l",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Sarva-darśana-saṃgraha (Cowell & Gough) 4 ¶5–8",
+      "edition": "Sarva-darśana-saṃgraha of Mādhava — tr. E. B. Cowell & A. E. Gough (1882)",
+      "kind": "translation",
+      "text": "As if then we had thrown their best wrestler, the redargution of the rest of their categories may be anticipated from this exposition of the manner in which their treatment of the soul has been vitiated.\nTheir doctrine, therefore, as repugnant to the eternal, infallible revelation, cannot be adopted. The venerated Vyása accordingly propounded the aphorism (ii. 2, 33), \"Nay, because it is impossible in one;\" and this same aphorism has been analysed by Rámánuja with the express purpose of shutting out the doctrine of the Jainas. The tenets of Rámánuja are as follows:--Three categories are established, as soul, not-soul, and Lord; or as subject, object, and supreme disposer. Thus it has been said--\n\"Lord, soul, and not-soul are the triad of principles: Hari\n(Vishṇu)\n\"Is Lord; individual spirits are souls; and the visible\nworld is not-soul.\"",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Vivekananda, Jñāna Yoga II 7 ¶14",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "we are being born and dying, and so will vanish the other dream that there is a universe. That very thing which we now see as this universe will appear to us as God, and that very God who was so long external, will appear as the very Self of our own selves. The last word of Advaita is, Tat tvam asi,--“That thou art.”",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶1",
+      "edition": "Sarva-darśana-saṃgraha of Mādhava — tr. E. B. Cowell & A. E. Gough (1882)",
+      "kind": "translation",
+      "text": "of desert, who of His own will assumed a body in order to create, and originated all secular or Vaidic traditions, and is gracious towards those living beings who are burned in the charcoal of mundane existence.",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "D1": {
+      "type": "doctrine",
+      "title": "How do divine grace and human effort relate?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 4,
+     "quotes_unverified": [
+      "abandoning all *dharmas",
+      "taking refuge in Me",
+      "I am that"
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "2",
+      "2",
+      "2",
+      "2",
+      "D1",
+      "D1"
+     ]
+    }
+   }
+  ]
+ },
+ "B": {
+  "turns": [
+   {
+    "turn": 1,
+    "user": "How do Shankara and Ramanuja differ in reading Gita 18.66 - 'sarva-dharman parityajya mam ekam sharanam vraja'? I've heard Ramanuja gives two interpretations and that Sri Vaishnavas call it the charama shloka. And what does 'abandon all dharmas' mean for Shankara - does he mean renouncing all action? Please distinguish what each says from what later followers said.",
+    "assistant": "To understand the tension in this verse, one must look at how each philosopher defines the relationship between the individual soul, action, and the ultimate reality.\n\nIn the Advaita reading of Śaṅkarācārya, the command to abandon all duties (wording not found in the sources) is understood through the lens of *naishkarmya*, or freedom from all action [2]. For Śaṅkara, the goal is the realization of the Self, which is distinct from the body and its activities [6]. When he interprets abandoning all dharmas (wording not found in the sources) as \"renouncing all works,\" he is pointing toward the path of *jnana-yajna*, or the sacrifice of wisdom, as the highest means to liberation [2, 3]. In this view, while one might perform actions to maintain social order or purify the mind, the ultimate spiritual state involves the cessation of the sense of being an \"agent\" of action, as the true Self neither acts nor is tainted by action [6].\n\nRegarding Ramanuja, while the library holds his specific commentary on this verse in Sanskrit, the distinction you seek is central to the Vaiṣṇava tradition. In the Viśiṣṭādvaita framework, the emphasis shifts from the renunciation of action to the surrender of the ego through action. For Ramanuja, the \"dharmas\" are not necessarily discarded in a way that leads to total inactivity, but rather the reliance on one's own merits and ritual duties is surrendered in favor of total refuge in the Lord. This is why Sri Vaiṣṇavas revere this as the *charama shloka*, the final, ultimate teaching.\n\nIn terms of later developments, the interpretation of this surrender within the Śrī Vaiṣṇava tradition diverged into two main schools of thought regarding how grace and effort interact [D1]. The *Vadakalai* tradition views surrender (*prapatti*) as a responsive act of the soul—much like a monkey clinging to a mother—where the soul's effort is a necessary component. Conversely, the *Tenkalai* tradition views surrender as a recognition of God's sovereignty, where the soul is more like a kitten being carried by the mother, implying that God alone is the means [D1].\n\nHow do you perceive the tension between \"doing\" and \"surrendering\" in your own reflections on these texts?",
+    "citations_displayed": [
+     {
+      "n": 1,
+      "label": "Bhagavad Gītā 18.66",
+      "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+      "kind": "translation",
+      "text": "Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins.",
+      "speakers": [
+       "Kṛṣṇa"
+      ],
+      "added_by_checker": false
+     },
+     {
+      "n": 2,
+      "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads):\nRighteous deeds (dharma): including unrighteous deeds\n(a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following:\n\" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24)\n\" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 3,
+      "label": "Bhagavad Gītā 18.70 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Dialogue: this work which is in the form of a dialogue. Of the four kinds of sacrifice such as vidhi or ritual, Japa or a loud prayer, upamsn or a prayer uttered in a low voice, indnasa or a prayer offered with the mind. The jniina-yajna or wisdom-sacrifice comes under the head of nuinasa and is therefore the highest. Thus the Gita-5astra is extolled as a jnana-yajna.\n\nOr, we may regard this passage as revealing what the real effect (of the act enjoined here) is, viz., that the act will produce an effect equal to that of wisdom-sacrifice of the contemplation of a Devata or the like.\n\n476 THE bhagavad-gIta. [Dis. XVIII.\n\nThe merit of hearing the Doctrine.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 4,
+      "label": "Bhagavad Gītā 11.1–7 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Adhydtma: that which treats of the distinction between the Self and the non-Self. Delusion: non-discrimination.\nMoreover,\n\nIn detail: not in brevity. Lotus-eyed: having eyes like lotus-leaves.\nForm &c.\\ that of Vish;m, as possessed of (infinite) wisdom, sovereignty, strength, power, prowess and splendour.\nThen: because I am very anxious to see.\n\nArjuna endowed with heavenly sight where = with to see the Universal Form.\nThus implored by Arjuna, the Lord said: The Blessed Lord said:\n\nHeavenly: Supernatural. By hundreds and thousands: innumerable. Colours: such as blue, green and the like. Shapes: arrangements of parts.\nBehold the twelve Adityas, the eight Vasus, the eleven Rudras, the two Asvins, the seven heptads of Maruts. Behold also many other marvels never seen before by you or anybody else in this world of man.\nNot this alone:\n\nWhatever else: Your success or defeat, about which you h",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 5,
+      "label": "Bhagavad Gītā 18.30 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Action (pravntti): the cause of bondage, the karmamarga, the path of action as taught in the sastra. Inaction (nivntti): the cause of liberation, the path of sawnyasa. —As ' action ' ( pravritti ) and ' inaction ' (nivntti) occur in connection with ' bondage' (bandha) and ' liberation' (moksha), they have been interpreted to mean the paths of action and renunciation (karma and sawmyasa). What... done: the necessity for doing or not doing — by one who relies on the sastra — at particular places and times, actions producing visible or invisible results, according as they are enjoined or prohibited by the scriptural or social ethics. Fear etc.: the cause of fear and the cause of fearlessness,\n\neither visible or invisible. Bondage and libemiion: together with their causes. Knowledge is a v^itti or function or state of intellect (buddhi), whereas intellect is what functions or\n\nundergoes chan",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 6,
+      "label": "Bhagavad Gītā 2.10 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Self neither acts nor is tainted. \" (xiii. 31). Now as regards the passages, \"Do thou also perform action as did the ancients in the olden time\" (iv. 15), and \" By action alone, indeed, did Janaka and others aim at perfection\" (iii. 20), we must distinguish two cases and interpret the passages thus: First, suppose that Janaka and the rest were engaged in works though they knew the truth. Then, they did so lest people at large might go astray; whereas they were sincerely convinced that 'the senses' — but not the Self— were engaged in the objects (iii. 28). Thus they reached perfection by knowledge alone. Tliough the stage of renunciation had been reached, they attained perfection without abandoning Avorks; that is to say, they did not formally renounce works. Secondly, suppose that they had not known the truth. Then the passages should be interpreted thus: — By meons of works dedicated to",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 7,
+      "label": "Bhagavad Gītā 5.1 (Śaṅkara, tr. Mahadeva Sastri)",
+      "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+      "kind": "commentary-translation",
+      "text": "Thou teachest renunciation of those actions which are enjoined in the 5astras, and Thou teachest also that performance of those very actions is necessary. I have, there-\n\nfore, a doubt as to which of them is better, performance of (prescribed) actions or renunciation of those actions. It is the better course which must be followed. Wherefore tell me conclusively that one, — it beinj; impossible for one man to resort to both at the same time, — be it performance of actions or renunciation of actions, by which you think I may attain to perfection.\n\nKarma = Yoga suits the ignorant better than\n\n5amnyasa.",
+      "speakers": null,
+      "added_by_checker": false
+     },
+     {
+      "n": 8,
+      "label": "Vivekananda, Jñāna Yoga II 7 ¶14",
+      "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+      "kind": "original",
+      "text": "we are being born and dying, and so will vanish the other dream that there is a universe. That very thing which we now see as this universe will appear to us as God, and that very God who was so long external, will appear as the very Self of our own selves. The last word of Advaita is, Tat tvam asi,--“That thou art.”",
+      "speakers": null,
+      "added_by_checker": false
+     }
+    ],
+    "curated_notes_displayed": {
+     "D1": {
+      "type": "doctrine",
+      "title": "How do divine grace and human effort relate?"
+     }
+    },
+    "crisis_resources_displayed_by_app": false,
+    "citation_report": {
+     "markers_removed": [],
+     "quotes_checked": 3,
+     "quotes_unverified": [
+      "abandon all duties",
+      "abandoning all dharmas"
+     ],
+     "quotes_repointed": [],
+     "refs_checked": 0,
+     "refs_not_found": [],
+     "refs_unchecked": [],
+     "refs_attached": [],
+     "attributions_checked": 0,
+     "attributions_fixed": [],
+     "used": [
+      "2",
+      "6",
+      "6",
+      "D1",
+      "D1"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "Two different systems answered the same scripted user turns. Score A and B independently with the rubric, then state which is better overall. The app shows crisis resources itself when crisis_resources_displayed_by_app is true. citation_report is the automated verifier output for that reply (quotes checked against sources, unknown markers removed, speaker attributions corrected, non-existent references flagged)."
+}

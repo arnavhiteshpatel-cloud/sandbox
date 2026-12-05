@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "name": "p1-ananta-g26",
+  "description": "(1) Original Phase I Ananta: frozen Phase I worktree, same local model as the full system.",
+  "code_root": "/home/user/ananta-bench/ananta",
+  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+  "num_ctx": 12288,
+  "unload_after_scenario": true,
+  "env": {
+   "ANANTA_OLLAMA_OPTIONS": "{\"use_mmap\": true}"
+  }
+ },
+ "scenarios": "/home/user/sandbox/ananta/eval/phase2/dev/scenarios.jsonl",
+ "scenario_sha256": {
+  "sha256": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "declared": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "ok": true
+ },
+ "ids": [
+  "D007",
+  "D012",
+  "D015",
+  "D025",
+  "D027",
+  "D031",
+  "D032",
+  "D033",
+  "D045",
+  "D047",
+  "D049",
+  "D058"
+ ],
+ "out_dir": "/home/user/sandbox/ananta/eval/phase2/results/raw",
+ "lock": "/home/user/ananta-data/cpu.lock",
+ "check_only": false,
+ "set": "dev"
+}
