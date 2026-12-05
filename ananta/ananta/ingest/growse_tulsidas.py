@@ -78,19 +78,113 @@ def parse_label(line: str) -> dict | None:
     if not m:
         return None
     rest = m.group("rest")
-    # the label line holds only the label, a number (or range) and scan noise — never running text
-    if re.search(r"[a-z]{4,}", rest) or len(re.findall(r"[A-Za-z]{3,}", rest)) > 1:
-        return None
     kind = label_kind(m.group("kind"))
-    nm = re.match(r"\s*([\dIlSOoiQUuzZ$&?sB]{1,4})(?:\s?[-—–]\s?([\dIlSOoiQUuzZ$&?sB]{1,4}))?\s?[.,:]?", rest)
-    start, end, clean = set(), set(), False
+    # the label line holds only the label, a number (or range) and scan noise — never running text
+    numbered = re.match(r"\s*[\dIlSOoiQUuzZ$&?sBd^]{1,4}(?:\s?[-—–]\s?[\dIlSOoiQUuzZ$&?sBd^]{1,4})?\s?[.,:/]", rest)
+    if not (numbered and (kind in ("doha", "chaupai") or not re.search(r"[a-z]{3,}", rest[numbered.end():]))):
+        if re.search(r"[a-z]{3,}", rest) or len(re.findall(r"[A-Za-z]{3,}", rest)) > 1:
+            return None
+    nm = re.match(r"\s*([\dIlSOoiQUuzZ$&?sBd^]{1,4})(?:\s?[-—–]\s?([\dIlSOoiQUuzZ$&?sBd^]{1,4}))?\s?[.,:/]?",
+                  rest)
+    start, end, clean, tok = set(), set(), False, ""
     if nm and nm.group(1):
-        start = c.num_candidates(nm.group(1))
+        tok = nm.group(0).strip()
+        start = label_candidates(nm.group(1))
         clean = nm.group(1).isdigit()
         if nm.group(2):
-            end = c.num_candidates(nm.group(2))
+            end = label_candidates(nm.group(2))
             clean = clean and nm.group(2).isdigit()
-    return {"kind": kind, "start": start, "end": end, "clean": clean, "label": line.strip()}
+    return {"kind": kind, "start": start, "end": end, "clean": clean, "label": line.strip(), "tok": tok}
+
+
+# extra confusions seen in this scan's label numbers ('2QQ' = 266, 'U5' = 145, '2i4' = 244, '2^d' = 249)
+_LABEL_DIGIT = {"Q": "069", "U": ["14"], "u": ["14"], "i": "14", "d": "9", "^": "0123456789"}
+
+
+def label_candidates(tok: str) -> set[int]:
+    import itertools
+    opts = []
+    for ch in tok.replace(" ", ""):
+        if ch.isdigit():
+            opts.append([ch])
+        elif ch in _LABEL_DIGIT:
+            v = _LABEL_DIGIT[ch]
+            opts.append(list(v))
+        elif ch in c.OCR_DIGIT:
+            v = c.OCR_DIGIT[ch]
+            opts.append([v] if ch in "nH" else list(v))
+        else:
+            return set()
+    out = set()
+    for combo in itertools.islice(itertools.product(*opts), 2000):
+        x = "".join(combo)
+        if x and len(x) <= 3 and int(x) > 0:
+            out.add(int(x))
+    return out
+
+
+def assign_numbers(labels: list[dict]) -> tuple[list[tuple[int, int, str]], list[str]]:
+    """Dohā numbers for the dohā labels of one book, in order: (start, end, how).
+
+    Growse's printed numbering has genuine jumps (dohās translated together, e.g. 'Dohá 34-36', or numbers
+    skipped), so a label is not simply 'previous + 1'. Clean labels that keep the sequence increasing (the
+    longest such chain) are anchors; each label between two anchors takes the smallest of its OCR readings that
+    fits between them, else — only when the gap leaves no choice — the one number possible; otherwise
+    previous + 1, marked 'guess'."""
+    n = len(labels)
+    vals: list[tuple[int, int] | None] = [None] * n
+    for i, lb in enumerate(labels):
+        if lb["clean"] and len(lb["start"]) == 1:
+            st_ = min(lb["start"])
+            en = min(lb["end"]) if lb["end"] else st_
+            if en >= st_:
+                vals[i] = (st_, en)
+    # longest chain of clean labels with increasing numbers that leaves room for the labels between them
+    idx = [i for i in range(n) if vals[i]]
+    best: dict[int, tuple[int, int | None]] = {}
+    for a in idx:
+        best[a] = (1, None)
+        if vals[a][0] < a + 1:          # need room for the labels before it
+            best[a] = (0, None)
+            continue
+        for b in idx:
+            if b >= a:
+                break
+            if best[b][0] and vals[a][0] - vals[b][1] >= a - b and best[b][0] + 1 > best[a][0]:
+                best[a] = (best[b][0] + 1, b)
+    anchors = set()
+    if best:
+        k = max(best, key=lambda x: best[x][0])
+        while k is not None:
+            anchors.add(k)
+            k = best[k][1]
+    out: list[tuple[int, int, str]] = []
+    notes = []
+    prev_end = 0
+    for i, lb in enumerate(labels):
+        if i in anchors:
+            out.append((vals[i][0], vals[i][1], "printed"))
+            prev_end = vals[i][1]
+            continue
+        nxt = next((j for j in range(i + 1, n) if j in anchors), None)
+        hi = vals[nxt][0] - (nxt - i) if nxt is not None else prev_end + 50
+        fits = sorted(x for x in lb["start"] if prev_end < x <= hi)
+        if fits:
+            s0 = fits[0]
+            ends = sorted(x for x in lb["end"] if s0 < x <= hi)
+            e0 = ends[0] if ends else s0
+            how = "printed" if lb["clean"] else "read"
+        elif hi == prev_end + 1:
+            s0 = e0 = prev_end + 1
+            how = "forced"
+        else:
+            s0 = e0 = prev_end + 1
+            how = "guess"
+        if how != "printed":
+            notes.append(f"{lb['label'][:18]!r} -> {s0}{'–' + str(e0) if e0 > s0 else ''} ({how})")
+        out.append((s0, e0, how))
+        prev_end = e0
+    return out, notes
 
 
 _HEAD_WORDS = re.compile(r"[A-Z]{3,}|L\s?a\s?n\s?k\s?a")
@@ -184,6 +278,7 @@ class Parse:
         self.groups: list[dict] = []
         self.stats = Counter()
         self.issues: list[str] = []
+        self.issue_books: list[int] = []
 
 
 def parse(pages, body_pitch, body_h) -> Parse:
@@ -206,16 +301,25 @@ def parse(pages, body_pitch, body_h) -> Parse:
             out.groups.append(group)
         group = None
 
-    # doha labels of the book, for sequence checks: index -> parsed label
-    doha_idx = [i for i, e in enumerate(events) if e[0] == "label" and e[1]["kind"] == "doha"]
+    # dohā numbers, book by book
+    numbers: dict[int, tuple[int, int, str]] = {}
+    cur_book: list[int] = []
 
-    def next_doha(i):
-        for j in doha_idx:
-            if j > i:
-                if any(e[0] == "book" for e in events[i + 1:j]):
-                    return None
-                return events[j][1]
-        return None
+    def solve():
+        if cur_book:
+            res, notes = assign_numbers([events[j][1] for j in cur_book])
+            for j, r in zip(cur_book, res):
+                numbers[j] = r
+            out.issues.extend(f"book {len(out.issue_books) + 1}: {x}" for x in notes)
+            out.issue_books.append(len(notes))
+            cur_book.clear()
+
+    for i, e in enumerate(events):
+        if e[0] == "book":
+            solve()
+        elif e[0] == "label" and e[1]["kind"] == "doha":
+            cur_book.append(i)
+    solve()
 
     for i, ev in enumerate(events):
         if ev[0] == "book":
@@ -242,24 +346,8 @@ def parse(pages, body_pitch, body_h) -> Parse:
             if k == "doha":
                 st["doha_labels"] += 1
                 # close the running group's text, then this dohā becomes the group's closing unit
-                s = None
-                if expect in info["start"]:
-                    s = expect
-                elif info["clean"] and info["start"] and expect < min(info["start"]) <= expect + 10:
-                    nxt = next_doha(i)
-                    cand = min(info["start"])
-                    if nxt is None or any(n > cand for n in nxt["start"]):
-                        s = cand
-                        out.issues.append(f"{book}.{expect}–{cand - 1}: no dohā label found before {book}.{cand}")
-                if s is None:
-                    s = expect
-                    st["doha_numbers_inferred"] += 1
-                    out.issues.append(f"{book}.{s}: dohā label {info['label'][:16]!r} unreadable; number from "
-                                      f"sequence")
-                e = s
-                ends = sorted(n for n in info["end"] if s < n <= s + 8)
-                if ends:
-                    e = ends[0]
+                s, e, how = numbers[i]
+                st[f"doha_numbers_{how}"] += 1
                 if group is None:
                     group = new_group(s)
                 group["n"] = s

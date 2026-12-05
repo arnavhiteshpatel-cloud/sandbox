@@ -471,11 +471,6 @@ def cmd_cert(a) -> None:
          f"Server certificate for: {', '.join(names + ips)}")
 
 
-def ram_gb_() -> float:
-    from .config import ram_gb
-    return ram_gb()
-
-
 def cmd_setup(a) -> None:
     t0 = time.time()
     _say(f"Ananta data folder: {ananta_home()}")

@@ -44,7 +44,7 @@ Mac or an iPhone.** In particular:
    downloaded from the internet and is not from the App Store:
    - **macOS 15 (Sequoia) or later:** click **Done**, then open **System Settings › Privacy & Security**, scroll
      down to the message about "Install Ananta.command", click **Open Anyway** and confirm with your password.
-   - **macOS 13–14:** right-click the file, choose **Open**, then choose **Open** again.
+   - **macOS 14:** right-click the file, choose **Open**, then choose **Open** again.
 3. Wait. The installer downloads free components (Python tools, the Ollama AI runtime, a language model sized to
    your Mac's memory, speech models) and prepares the library. The first run takes roughly 15–60 minutes,
    depending on your internet connection. When it finishes, Ananta opens in your browser.
@@ -57,8 +57,11 @@ Mac or an iPhone.** In particular:
 Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type "Ananta"), or in Safari choose
 **File › Add to Dock**.
 
-**Requirements:** macOS 13 or later; Apple Silicon (M1 or newer) strongly recommended; 8 GB memory minimum (16 GB
-or more gives much better conversations); 10–45 GB free disk space, depending on the model.
+**Requirements:** macOS 14 (Sonoma) or later (Ollama needs it); Apple Silicon (M1 or newer) strongly recommended;
+8 GB memory minimum, 24–36 GB recommended; about 15–27 GB free disk space, depending on the model. The installer
+checks the chip, memory, disk and Ollama version first, and never downloads a model that would not fit. Step-by-step
+guide (double-click and Terminal routes): [docs/INSTALL.md](docs/INSTALL.md); problems:
+[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 **Uninstall:** double-click **Uninstall Ananta.command** in the folder. It stops Ananta and removes it from
 login items and Applications, then asks before deleting your data (conversations and notes, and a saved API key in
@@ -79,11 +82,14 @@ In Ananta on your Mac, open **Settings › Use on iPhone** and follow the steps:
 4. In Safari, choose **Share › Add to Home Screen**.
 
 Only devices you pair this way can connect. The Mac must be awake and on the same Wi-Fi. Before you trust the
-certificate on the iPhone, check that its fingerprint matches the one Settings shows on the Mac.
+certificate on the iPhone, check that its fingerprint matches the one Settings shows on the Mac. Exact steps,
+offline behaviour and an optional away-from-home route: [docs/IPHONE.md](docs/IPHONE.md).
 
 ## Choosing the language model
 
-Ananta picks a model that fits your Mac's memory (see `config/model_tiers.json`). Larger models give noticeably
+Ananta picks a model that fits your Mac's memory (see `config/model_tiers.json`; on 24–36 GB Macs, Gemma 4
+26B-A4B). `ananta profile quality|balanced|fast` trades speed for depth, and `ananta validate-hardware` measures
+your Mac (see [docs/phase2/HARDWARE_REPORT.md](docs/phase2/HARDWARE_REPORT.md)). Larger models give noticeably
 better conversations: read `docs/AI_REPORT.md` §5 and `eval/results/` for what was measured, and its limits. You
 can change the model in Settings.
 

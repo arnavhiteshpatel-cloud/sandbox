@@ -658,7 +658,7 @@ def test_a_guide_turn_runs_with_the_network_blocked(tmp_path, monkeypatch, no_ne
     finally:
         srv.shutdown()
     types = [e.get("type") for e in events]
-    assert "final" in types and "error" not in types, types
+    assert {"sources", "delta", "final"} <= set(types) and "error" not in types, types
     assert any(k == "chat" for k, _ in calls)
     assert not [a for a in no_network if a[0] != "dns" or "huggingface" in str(a)], no_network
 
