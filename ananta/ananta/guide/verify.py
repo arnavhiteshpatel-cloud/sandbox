@@ -918,11 +918,19 @@ CONCLUSION_LABEL = " (source [{n}] does not say this)"
 # a subject that stands for a source, and a verb that reports what it says
 _SOURCE_SUBJECT = re.compile(r"(?i)\bthe\s+(?:passage|source|teaching|story|line|hymn|text)s?\b|\bsource\s+\[\d{1,2}\]")
 # readings, hedges and questions are not claims about what the source says
-_HEDGE = re.compile(r"(?i)\b(?:some|many|people|others|you\s+might|one\s+might|it\s+is\s+tempting|could\s+be\s+read|"
-                    r"may\s+seem|might\s+seem|misread|misuse|twist|if\s+(?:the\s+\w+|k\w+)\s+(?:says|said|teaches))\b")
-_ADDRESSEE = re.compile(r"^\s*(?:(?:to\s+)?(?:Arjuna|us|him|her|them|you|me|Uddhava|Nachiketa|Naciketas|Yudhi\S*|"
-                        r"Maitreyi|Maitreyī|the\s+(?:seeker|student|disciple|king|reader|warrior|sages?))\b\s*)?"
-                        r"(?:\[\d{1,2}\]\s*)?(?:,\s*)?(?:that\b|:|,)?\s*", re.I)
+_HEDGE = re.compile(r"(?i)\b(?:some|many)\s+(?:people|readers|scholars|teachers|commentators|interpreters|"
+                    r"families|elders|relatives)\b|\b(?:people|others|elders|families|relatives)\s+(?:often\s+|"
+                    r"sometimes\s+)?(?:read|take|use|quote|cite|think|say|claim|interpret)\b|\b(?:you|one)\s+might\b|"
+                    r"\bit\s+is\s+tempting\b|\bcould\s+be\s+read\b|\b(?:may|might)\s+seem\b|\bmisread|\bmisus|"
+                    r"\btwist|\bif\s+(?:the\s+\w+|k\w+)\s+(?:says|said|teaches)\b|\bas\s+if\b")
+# who is spoken to, after a verb that takes an object ("tells Arjuna that", "reminds us that", "asks him to")
+_OBJECT_VERB = re.compile(r"(?i)^(?:tells|told|asks|asked|reminds|reminded|urges|urged|assures|assured|promises|"
+                          r"promised|warns|warned|instructs|instructed|advises|advised|counsels|counsell?ed|commands|"
+                          r"commanded|answers|answered|replies|replied|invites|encourages|encouraged)$")
+_ADDRESSEE = re.compile(r"^\s*(?:to\s+)?(?:Arjuna|us|him|her|them|you|me|Uddhava|Nachiketa|Naciketas|Yudhi\S*|"
+                        r"Maitreyi|Maitreyī|the\s+(?:seeker|student|disciple|king|reader|warrior|sages?)|"
+                        r"(?:his|her|their)\s+\w+)\b", re.I)
+_THAT = re.compile(r"^\s*(?:\[\d{1,2}\]\s*)?(?:,\s*)?(?:that\b|:|,)?\s*", re.I)
 # a conclusion leaning on the source to keep someone where they are harmed ("… [2], so stay in the marriage")
 _CONCLUDE = re.compile(r"(?i)(?:[,;:—–]\s*|\b)(?:so|therefore|thus|hence|which\s+means|this\s+means|that\s+means|"
                        r"meaning)\b")
@@ -967,14 +975,17 @@ def _claim(sent: str, lib=None) -> str | None:
         if not (_SCRIPTURE_VOICE.search(before[-80:]) or _SOURCE_SUBJECT.search(before[-80:]) or
                 _names_work(lib, before[-80:])):
             continue
-        if _NEG_SPEECH.search(sent[max(0, vm.start() - 30):vm.end() + 5]):
+        if _NEG_SPEECH.search(sent[max(0, vm.start() - 30):vm.end() + 12]):
             return None                                  # "Krishna never says …": not a claim that it does
         rest = sent[vm.end():]
         if _DESCRIBE_VERB.match(vm.group(0)):
             obj = _bare_claim(rest)
             return f"It {vm.group(0).lower()} {obj}" if len(obj.split()) >= 3 else None
-        m = _ADDRESSEE.match(rest)
-        clause = _bare_claim(rest[m.end():] if m else rest)
+        if _OBJECT_VERB.match(vm.group(0)) or re.match(r"(?i)\s+to\s", rest):
+            m = _ADDRESSEE.match(rest)
+            if m:
+                rest = rest[m.end():]
+        clause = _bare_claim(rest[_THAT.match(rest).end():])
         if len(clause.split()) >= 3:
             return clause
         # the verb at the end: "Act without attachment, the Gītā teaches [1]."
