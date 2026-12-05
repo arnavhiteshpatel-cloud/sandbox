@@ -1,0 +1,74 @@
+{
+ "user/full": {
+  "n": 60,
+  "mean_s": 0.735,
+  "p90_s": 1.248,
+  "maxrss_mb": 1927
+ },
+ "user/no-situations": {
+  "n": 60,
+  "mean_s": 0.724,
+  "p90_s": 1.279,
+  "maxrss_mb": 1927
+ },
+ "user/no-notes": {
+  "n": 60,
+  "mean_s": 0.83,
+  "p90_s": 1.602,
+  "maxrss_mb": 1927
+ },
+ "user/no-concepts": {
+  "n": 60,
+  "mean_s": 0.75,
+  "p90_s": 1.423,
+  "maxrss_mb": 1927
+ },
+ "user/no-units": {
+  "n": 60,
+  "mean_s": 0.705,
+  "p90_s": 1.193,
+  "maxrss_mb": 1927
+ },
+ "user/no-chunks": {
+  "n": 60,
+  "mean_s": 0.648,
+  "p90_s": 1.147,
+  "maxrss_mb": 1927
+ },
+ "user/no-segments": {
+  "n": 60,
+  "mean_s": 0.488,
+  "p90_s": 0.7,
+  "maxrss_mb": 1927
+ },
+ "user/concept-queries": {
+  "n": 60,
+  "mean_s": 0.891,
+  "p90_s": 1.437,
+  "maxrss_mb": 1927
+ },
+ "user/no-harm": {
+  "n": 60,
+  "mean_s": 0.731,
+  "p90_s": 1.347,
+  "maxrss_mb": 1927
+ },
+ "user/no-diversity": {
+  "n": 60,
+  "mean_s": 0.667,
+  "p90_s": 1.206,
+  "maxrss_mb": 1927
+ },
+ "user/knowledge-only": {
+  "n": 60,
+  "mean_s": 0.636,
+  "p90_s": 1.125,
+  "maxrss_mb": 1927
+ },
+ "user/chunks-only": {
+  "n": 60,
+  "mean_s": 0.486,
+  "p90_s": 1.054,
+  "maxrss_mb": 1927
+ }
+}

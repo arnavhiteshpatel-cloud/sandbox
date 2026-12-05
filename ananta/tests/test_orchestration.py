@@ -240,7 +240,8 @@ def test_plan_runs_between_retrieve_and_compose_and_shapes_the_context(lib):
     # the plan follows the person's message; chosen sources in full, the rest (3: commentary on [1] is kept) one line
     assert user.index("The person's latest message:") < user.index("PLAN FOR THIS REPLY")
     assert "[3] Bhagavad Gītā 2.47 (Śaṅkara" in user.split("OTHER SOURCES")[0]
-    assert "OTHER SOURCES" not in user or "[2]" not in user.split("OTHER SOURCES")[1]
+    others = user.split("OTHER SOURCES FOUND")[1].split("\n\n")[0] if "OTHER SOURCES FOUND" in user else ""
+    assert not re.search(r"^\[(?:1|2|3|4)\] ", others, re.M)                # chosen ones are not "other"
 
 
 @needs_library
@@ -364,8 +365,9 @@ def test_orchestration_phase1_restores_the_phase1_compose(lib):
     assert not any(s == "plan" for s, _ in llm.calls)
     msgs = llm.last("compose")
     assert msgs[0]["content"] == P.compose_system(orchestration="phase1")
-    assert len(msgs) == 1 + 20 and msgs[1]["content"] == "message 4"       # last 10 exchanges, as in Phase I
-    assert "[2]" not in msgs[2]["content"]                                  # old markers stripped
+    # the last 10 exchanges (20 messages) exactly as Phase I sliced them, including its leading assistant message
+    assert len(msgs) == 1 + 20 and msgs[1]["content"] == "reply 4" and msgs[2]["content"] == "message 5"
+    assert "[2]" not in msgs[1]["content"]                                  # old markers stripped
     user = msgs[-1]["content"]
     assert "ANANTA'S READING NOTES" not in user and "PLAN FOR THIS REPLY" not in user
     final = next(e for e in events if e["type"] == "final")
