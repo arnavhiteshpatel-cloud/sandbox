@@ -14,15 +14,7 @@ function inline(s) {
   out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(^|[\s(])\*(?!\s)([^*]+?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
   out = out.replace(/(^|[\s(])_(?!\s)([^_]+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
-  out = out.replace(/\s?\((wording not found in the sources)\)/g,
-    ' <span class="annot warn" title="These words were presented as a quotation, but they are not in the cited source, so the quotation marks and the citation were removed.">($1)</span>');
-  // replies saved before December 2026 marked unverified quotations this way
-  out = out.replace(/\s?\((paraphrase)\)/g,
-    ' <span class="annot" title="This quotation could not be verified word for word in the sources, so it is shown as a paraphrase.">(paraphrase)</span>');
-  out = out.replace(/\s?\((this reference could not be verified in the library)\)/g,
-    ' <span class="annot warn" title="Ananta checked this reference against the library and could not find it.">($1)</span>');
-  out = out.replace(/\s?\((not verified: this work is not in the library)\)/g,
-    ' <span class="annot warn" title="This work is not in your library, so Ananta could not check the reference.">($1)</span>');
+  out = annotate(out);
   // citation markers → chips; runs of adjacent markers sit together
   out = out.replace(/\s*((?:\[(?:N|C|D)?\d{1,2}\])+)/g, (all, run) => {
     const chips = [...run.matchAll(MARKER)].map((m) => {
@@ -34,6 +26,58 @@ function inline(s) {
     return `<sup class="cites">${chips}</sup>`;
   });
   return out;
+}
+
+// ------------------------------------------------------------------ the checker's notes, rendered gently
+// The verifier (ananta/guide/verify.py) writes short notes into the reply in brackets. They are shown as quiet,
+// tappable notes — not alarms — each with a plain explanation. Markers inside them ("source [2]") are kept as text,
+// never turned into chips.
+export const ANNOTATIONS = [
+  { kind: 'unverified', re: /\((wording not found in the sources)\)/,
+    explain: 'These words were written as a quotation, but they are not in the cited source, so the quotation marks and the citation were taken away. The thought may still be worth weighing — just not as the text’s own words.' },
+  { kind: 'mismatch', re: /\((this does not match source \[(\d{1,2})\])\)/,
+    explain: 'A small checker on your Mac compared this sentence with the source it cites and found that the source seems to say something different. Open the source and read it for yourself.' },
+  { kind: 'conclusion', re: /\((source \[(\d{1,2})\] does not say this)\)/,
+    explain: 'The passage is real, but it does not draw this conclusion — the reply did. Read the source itself before giving the conclusion any weight.' },
+  { kind: 'commentary', re: /\(((?:[^()]{1,80}?&#39;s|[^()]{1,80}?’s|a) commentary on [^()]{1,80}?, not the [^()]{1,60}? itself)\)/,
+    explain: 'These words come from a commentator explaining the text, not from the text itself.' },
+  { kind: 'repointed', re: /\((these words are from [^()]{1,160}?, not [^()]{1,80}?)\)/,
+    explain: 'The quotation was credited to the wrong source; the citation now points to the passage that contains the words.' },
+  { kind: 'yours', re: /\((these are your words, not the scripture(?:&#39;|’)s)\)/,
+    explain: 'Here the reply is quoting you back, not scripture.' },
+  { kind: 'abridged', re: /\((abridged: the words left out include a negation)\)/,
+    explain: 'Some words were left out of this quotation, including a “not” or “never”. Open the source to read the whole sentence.' },
+  { kind: 'ref', re: /\((this reference could not be verified in the library)\)/,
+    explain: 'Ananta looked for this reference in your library and could not find it, so treat it with care.' },
+  { kind: 'ref', re: /\((not verified: this work is not in the library)\)/,
+    explain: 'This work is not in your library, so the reference could not be checked.' },
+  // replies saved before December 2026 marked unverified quotations this way
+  { kind: 'unverified', re: /\((paraphrase)\)/,
+    explain: 'This could not be found word for word in the sources, so it is shown as a paraphrase.' },
+];
+
+/** Escaped HTML → the same with the checker's notes wrapped as gentle, explainable annotations. */
+export function annotate(html) {
+  let out = html;
+  for (const a of ANNOTATIONS) {
+    const re = new RegExp('\\s?' + a.re.source, 'g');
+    out = out.replace(re, (all, text) => {
+      const shown = String(text).replace(/\[(\d{1,2})\]/g, '&#91;$1&#93;');
+      return ` <span class="annot annot-${a.kind}" role="button" tabindex="0" aria-expanded="false" data-explain="${escapeHtml(a.explain)}">(${shown})</span>`;
+    });
+  }
+  return out;
+}
+
+function toggleExplain(el) {
+  const next = el.nextElementSibling;
+  if (next && next.classList.contains('annot-explain')) {
+    next.remove();
+    el.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  el.after(h('span.annot-explain', { role: 'note' }, el.dataset.explain || ''));
+  el.setAttribute('aria-expanded', 'true');
 }
 
 /** Renders reply text (light markdown + citation markers) into a container element. */
@@ -90,6 +134,31 @@ function speakerLine(item) {
   return null;
 }
 
+/** Whose words these are: the text itself, a commentator's reading, or Ananta's own note. */
+export function voiceOf(item) {
+  if (item._note || item.kind === 'note') return { cls: 'ananta', label: 'Ananta’s own note', detail: 'not scripture' };
+  const k = String(item.kind || '');
+  if (k.startsWith('commentary') || k === 'summary') {
+    const who = String(item.author || '').split(';')[0].trim();
+    return { cls: 'commentary', label: 'A commentator’s reading', detail: who || null };
+  }
+  return { cls: 'scripture', label: 'Scripture', detail: k === 'original' ? 'the original text' : 'in translation' };
+}
+
+/** One line on where the passage sits: who speaks to whom, and the moment (from Ananta's checked reading notes).
+ *  `setting` comes from the server (ananta/server/understanding.py card_setting); nothing is made up here. */
+function settingLine(item) {
+  const st = item.setting;
+  if (!st || !(st.who || st.moment)) return null;
+  const line = h('p.source-setting', st.who ? h('span.setting-who', st.who) : null,
+    st.who && st.moment ? h('span.setting-sep', { 'aria-hidden': 'true' }, ' · ') : null,
+    st.moment ? h('span.setting-moment', st.moment) : null);
+  if (!st.context || st.context === st.moment) return st.moment ? h('div.source-setting-wrap', line, h('p.setting-src', 'Setting from Ananta’s reading notes — not scripture')) : line;
+  return h('details.source-setting-wrap', h('summary', line),
+    h('p.setting-context', st.context),
+    h('p.setting-src', `From Ananta’s reading notes${st.locus ? ` on ${st.locus}` : ''} — not scripture`));
+}
+
 export function sourceCard(item, { onAsk = null, onClose = null, compact = false, isPrivate = false } = {}) {
   if (item._note) return noteCard(item, { onAsk, onClose });
   const k = kindInfo(item.kind);
@@ -105,16 +174,19 @@ export function sourceCard(item, { onAsk = null, onClose = null, compact = false
     scriptText(item.original_text, 'sa', { cls: 'original-text' }),
     item.original_translit ? scriptText(item.original_translit, 'sa', { cls: 'iast' }) : null) : null;
   const folded = [longText ? text : null, longOrig ? original : null].filter(Boolean);
-  const card = h('article.source-card.kind-' + k.cls, { 'aria-label': `Source ${item._ref || item.n}: ${item.label}` },
+  const v = voiceOf(item);
+  const card = h('article.source-card.kind-' + k.cls + '.voice-' + v.cls, { 'aria-label': `Source ${item._ref || item.n}: ${item.label} — ${v.label}` },
     h('header.source-head',
       h('div.source-meta',
+        h('span.voice-tag.voice-' + v.cls, v.label, v.detail ? h('span.voice-detail', ` · ${v.detail}`) : null),
         h('span.badge.kind-' + k.cls, k.long),
         item.mentioned_only ? h('span.badge.badge-quiet', 'Mentioned') : null,
         h('span.source-n', `[${item._ref || item.n}]`)),
       onClose ? iconButton('close', 'Close source', onClose, { cls: 'source-close' }) : null),
     h('h3.source-label.serif', item.label || item.work_title || 'Source'),
+    settingLine(item),
     h('p.source-edition', [item.edition_title, item.author && !(item.edition_title || '').includes(item.author) ? item.author : null].filter(Boolean).join(' · ')),
-    speakerLine(item),
+    item.setting && item.setting.who ? null : speakerLine(item),
     text,
     longText ? moreButton(folded) : null,
     item.translit && !item.original_text ? h('div.source-translit', scriptText(item.translit, 'sa', { cls: 'iast' })) : null,
@@ -155,7 +227,7 @@ function noteCard(item, { onAsk, onClose }) {
     : 'An AI-curated summary written for Ananta — not scripture, and never quoted as such. Check the text locations it lists.';
   return h('article.source-card.kind-note', { 'aria-label': `${sub} ${item._ref}: ${item.title}` },
     h('header.source-head',
-      h('div.source-meta', h('span.badge.kind-note', 'Ananta note'), h('span.badge.badge-quiet', sub), h('span.source-n', `[${item._ref}]`)),
+      h('div.source-meta', h('span.voice-tag.voice-ananta', 'Ananta’s own note', h('span.voice-detail', ' · not scripture')), h('span.badge.badge-quiet', sub), h('span.source-n', `[${item._ref}]`)),
       onClose ? iconButton('close', 'Close note', onClose, { cls: 'source-close' }) : null),
     h('h3.source-label.serif', item.title || 'Note'),
     body,
@@ -196,7 +268,13 @@ export function wireCitations(root, getData, { onAsk = null, isPrivate = false }
     setTimeout(() => card.remove(), 220);
     chip && chip.isConnected && chip.focus({ preventScroll: true });
   }
+  root.addEventListener('keydown', (e) => {
+    const a = e.target.closest && e.target.closest('.annot');
+    if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleExplain(a); }
+  });
   root.addEventListener('click', (e) => {
+    const annot = e.target.closest('.annot');
+    if (annot && root.contains(annot)) { toggleExplain(annot); return; }
     const chip = e.target.closest('.cite, [data-open-ref]');
     if (!chip || !root.contains(chip)) return;
     e.preventDefault();
@@ -241,10 +319,13 @@ export function sourcesList(data) {
   const isUsed = (ref) => !used || used.has(ref);
   const citRow = (c) => {
     const k = kindInfo(c.kind);
+    const v = voiceOf(c);
     return h('li', h('button.source-row', { type: 'button', 'data-open-ref': String(c.n) },
-      h('span.source-row-n', String(c.n)),
-      h('span.source-row-main', h('span.source-row-label', c.label), h('span.source-row-ed', c.edition_title || '')),
-      h('span.badge.kind-' + k.cls, k.short)));
+      h('span.source-row-n.voice-' + v.cls, String(c.n)),
+      h('span.source-row-main', h('span.source-row-label', c.label),
+        c.setting && (c.setting.who || c.setting.moment) ? h('span.source-row-setting', [c.setting.who, c.setting.moment].filter(Boolean).join(' · ')) : null,
+        h('span.source-row-ed', c.edition_title || '')),
+      h('span.badge.kind-' + k.cls, v.cls === 'commentary' ? 'Commentary' : k.short)));
   };
   const noteRow = ([ref, n]) => h('li', h('button.source-row', { type: 'button', 'data-open-ref': ref },
     h('span.source-row-n.note', ref),

@@ -1,0 +1,28 @@
+{
+ "edition_id": "shandilya-bhakti-sutra.cm.en.svapneshvara-cowell",
+ "work_id": "shandilya-bhakti-sutra",
+ "title": "Svapneśvara's commentary on the Śāṇḍilya Bhakti-sūtra — tr. E. B. Cowell (1878)",
+ "lang": "en",
+ "kind": "commentary-translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/details/aphorismsilyawi00svapgoog",
+ "license": "Public domain: published Calcutta (Asiatic Society of Bengal, Bibliotheca Indica) 1878 — public domain in the US (before 1931); E. B. Cowell died 1903 — public domain in India and in life + 70 countries. Scan: Internet Archive aphorismsilyawi00svapgoog (Google Books copy), marked NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "E. B. Cowell (tr.), The Aphorisms of Śáṇḍilya, with the Commentary of Swapneśwara, or, The Hindu Doctrine of Faith, Bibliotheca Indica, Asiatic Society of Bengal, Calcutta, 1878; OCR text: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt",
+ "ref_system": "<aphorism>.p<n> (paragraphs of the commentary following aphorism N; 0.p<n> = before aphorism 1)",
+ "author": "Svapneśvara; tr. E. B. Cowell (1826–1903)",
+ "year": "1878",
+ "commentary_on": "shandilya-bhakti-sutra",
+ "script": null,
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "525 paragraphs; 224 foot-note paragraphs (Cowell's) kept in extra.footnotes. Verbatim check: 30/30 found word-for-word in the raw OCR. OCR: 1061 suspect tokens in 30538 (3.47%). Hand spot check: 22/30 random passages with visible OCR damage (e.g. 'becatise', 'iminterrupted', 'Yishnu', 'haying', 'accompKshed', '^' and '»' marks). Not marked validated: uncorrected OCR.",
+ "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 22 (73%) showed OCR damage a reader would notice (e.g. 'becatise', 'iminterrupted', 'Yishnu', 'haying', 'accompKshed', '^' and '»' marks), so the English is not clean enough to quote. | Source: Internet Archive item aphorismsilyawi00svapgoog (IA date 1878); title page read: APHORISMS; COWELL; ASIATIC SOCIETY OF BENGAL; 1878. Raw files: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt (sha256 b080f3d1e213c7ca50d4a40ca7c0e8eb667482c9f1d690ccac0c56e14c78a366), https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.xml (sha256 8d548ad586f0a08227cf507a65447118583a8ff2faef3deb197758ec29750dcb). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Method: body text and foot-notes told apart by type size (pd_scan_common.classify_page); running heads (114) and 'Digitized by Google' stamps (134) removed; hyphenation joined. Devanagari in the foot-notes is OCR garbage and stays as it is inside the notes (not in the commentary text). Cowell's Preface is not included.",
+ "ingester": "ananta.ingest.bhakti_sutras",
+ "ingested_at": "2026-12-05T01:53:29+00:00",
+ "stats": {
+  "passages": 525,
+  "chars": 172006,
+  "duplicate_refs": 0
+ }
+}

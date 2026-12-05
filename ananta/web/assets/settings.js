@@ -2,7 +2,7 @@
 import { h, toggle, segmented, button, iconButton, toast, confirmDialog, spinner, copyText } from './ui.js';
 import { icon } from './icons.js';
 import { get, post, patch, del } from './api.js';
-import { state, saveSettings, loadStatus, voiceStatus, prefs, setPref } from './store.js';
+import { state, saveSettings, loadStatus, voiceStatus, prefs, setPref, applyTextSize } from './store.js';
 import { REGIONS, TRADITIONS, langName, STT_LANGUAGE_HINT } from './names.js';
 import { player, micSupport, languageSelect } from './audio.js';
 
@@ -174,7 +174,9 @@ function voiceSection(s) {
 function appearanceSection(s) {
   return section('appearance', 'Appearance', null,
     field('Theme', segmented('theme', [{ value: 'light', label: 'Light', icon: 'sun' }, { value: 'dark', label: 'Dark', icon: 'moon' }, { value: 'auto', label: 'Automatic' }],
-      s.theme || 'auto', (v) => save({ theme: v }, 'Theme changed'), { label: 'Theme' }), 'Automatic follows your device’s light or dark setting.'));
+      s.theme || 'auto', (v) => save({ theme: v }, 'Theme changed'), { label: 'Theme' }), 'Automatic follows your device’s light or dark setting.'),
+    field('Text size', segmented('textsize', [{ value: 'normal', label: 'Standard' }, { value: 'large', label: 'Large' }, { value: 'larger', label: 'Larger' }],
+      prefs().textSize || 'normal', (v) => { setPref('textSize', v); applyTextSize(v); }, { label: 'Text size' }), 'Makes all of Ananta’s text larger on this and your other devices. Your browser’s own zoom works as well.'));
 }
 
 // ------------------------------------------------------------------ model

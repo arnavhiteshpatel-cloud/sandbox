@@ -60,6 +60,7 @@ const PREF_DEFAULTS = {
   privateDefault: false,
   sttLanguage: '',            // '' = detect automatically; else a language code (see STT_LANGUAGES)
   readerSize: 1,              // reader text scale
+  textSize: 'normal',         // normal | large | larger (whole app; base.css html[data-text])
 };
 const CACHE_KEY = 'ananta.prefs';
 
@@ -135,6 +136,13 @@ export function rememberPrivate(conv) {
 }
 export function forgetPrivate(id) {
   sessionStorage.setItem('ananta.private', JSON.stringify(privateConversations().filter((c) => c.id !== id)));
+}
+
+// ------------------------------------------------------------------ text size
+export function applyTextSize(size) {
+  const v = ['large', 'larger'].includes(size) ? size : 'normal';
+  if (v === 'normal') delete document.documentElement.dataset.text;
+  else document.documentElement.dataset.text = v;
 }
 
 // ------------------------------------------------------------------ theme

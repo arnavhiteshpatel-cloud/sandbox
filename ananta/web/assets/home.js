@@ -47,6 +47,7 @@ export async function homeView() {
       comp.focus();
       const ta = comp.textarea;
       ta.setSelectionRange(ta.value.length, ta.value.length);
+      syncHome();
     } }, st.label))));
 
   const priv = toggle('Private session', prefs().privateDefault, (on) => {
@@ -80,6 +81,15 @@ export async function homeView() {
         h('a', { href: '#/library' }, 'Library'),
         h('a', { href: '#/study' }, 'Study'),
         h('a', { href: '#/settings' }, 'Settings'))));
+
+  // Calm first screen: the stance choice appears once there is something to send; starting points step aside.
+  const syncHome = () => {
+    const typed = !!comp.textarea.value.trim();
+    stance.el.hidden = !typed;
+    starters.hidden = typed;
+  };
+  comp.textarea.addEventListener('input', syncHome);
+  syncHome();
 
   requestAnimationFrame(() => { if (window.matchMedia('(pointer: fine)').matches) comp.focus(); });
 

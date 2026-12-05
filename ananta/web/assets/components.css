@@ -205,8 +205,18 @@ body.has-sheet { overflow: hidden; }
 .cite:hover, .cite[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
 .cite-note { background: var(--k-note-bg); color: var(--k-note); }
 .cite-note:hover, .cite-note[aria-expanded="true"] { background: var(--k-note); color: var(--surface); }
-.annot { font-family: var(--font-ui); font-size: .78em; color: var(--muted); font-style: italic; border-bottom: 1px dotted var(--line-strong); cursor: help; }
-.annot.warn { color: var(--k-original); }
+/* the checker's notes: quiet, tappable, explained in plain words (render.js annotate) */
+.annot {
+  font-family: var(--font-ui); font-size: .8em; color: var(--muted); font-style: normal;
+  padding: 0 .3em; border-radius: 6px; background: var(--bg-sunk);
+  border-bottom: 1px dotted var(--line-strong); cursor: pointer; white-space: normal;
+}
+.annot:hover, .annot[aria-expanded="true"] { color: var(--ink-2); border-bottom-color: var(--muted); }
+.annot-explain {
+  display: block; margin: .35rem 0 .2rem; padding: .5rem .75rem; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-family: var(--font-ui); font-size: .86rem; line-height: 1.5; color: var(--ink-2);
+}
 
 /* ------------------------------------------------------------------ source cards */
 .source-card {

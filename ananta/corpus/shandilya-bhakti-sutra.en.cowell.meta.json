@@ -1,0 +1,28 @@
+{
+ "edition_id": "shandilya-bhakti-sutra.en.cowell",
+ "work_id": "shandilya-bhakti-sutra",
+ "title": "Śāṇḍilya Bhakti-sūtra — tr. E. B. Cowell (The Aphorisms of Śáṇḍilya, 1878)",
+ "lang": "en",
+ "kind": "translation",
+ "source_id": "internet-archive",
+ "source_url": "https://archive.org/details/aphorismsilyawi00svapgoog",
+ "license": "Public domain: published Calcutta (Asiatic Society of Bengal, Bibliotheca Indica) 1878 — public domain in the US (before 1931); E. B. Cowell died 1903 — public domain in India and in life + 70 countries. Scan: Internet Archive aphorismsilyawi00svapgoog (Google Books copy), marked NOT_IN_COPYRIGHT.",
+ "rights_class": "redistributable",
+ "attribution": "E. B. Cowell (tr.), The Aphorisms of Śáṇḍilya, with the Commentary of Swapneśwara, or, The Hindu Doctrine of Faith, Bibliotheca Indica, Asiatic Society of Bengal, Calcutta, 1878; OCR text: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt",
+ "ref_system": "aphorism number 1–100 (Cowell / Ballantyne's edition)",
+ "author": "Edward Byles Cowell (1826–1903), tr.",
+ "year": "1878",
+ "commentary_on": null,
+ "script": null,
+ "completeness": "partial",
+ "validated": false,
+ "validation_notes": "98/100 aphorisms found; missing [26, 76]. Each aphorism is the sentence Cowell ends with its number '(N).'; where it starts is taken from the preceding sentence end, so an aphorism can include a short introductory clause of the commentary. Verbatim check: 30/30 passages found word-for-word in the raw OCR. OCR: 108 suspect tokens in 1648 (6.55%). Hand spot check: 25/30 random passages with visible OCR damage (the aphorisms are printed in italics and the OCR damaged most of them: 'Ifow' for 'Now', 'Ood (liwara)' for 'God (Íswara)', 'became' for 'because', 'Sim' for 'Him'). Issues: aphorism 15: printed number read as (16); aphorism 35: printed number read as (36); aphorism 45: printed number read as (46); aphorism 55: printed number read as (56). Not marked validated: uncorrected OCR.",
+ "notes": "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 random passages 25 (83%) showed OCR damage a reader would notice (the aphorisms are printed in italics and the OCR damaged most of them: 'Ifow' for 'Now', 'Ood (liwara)' for 'God (Íswara)', 'became' for 'because', 'Sim' for 'Him'), so the English is not clean enough to quote. | Source: Internet Archive item aphorismsilyawi00svapgoog (IA date 1878); title page read: APHORISMS; COWELL; ASIATIC SOCIETY OF BENGAL; 1878. Raw files: https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.txt (sha256 b080f3d1e213c7ca50d4a40ca7c0e8eb667482c9f1d690ccac0c56e14c78a366), https://archive.org/download/aphorismsilyawi00svapgoog/aphorismsilyawi00svapgoog_djvu.xml (sha256 8d548ad586f0a08227cf507a65447118583a8ff2faef3deb197758ec29750dcb). The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for non-commercial use and no automated querying of Google's own system — a request, not a licence condition on a public-domain text; the text here was read from the Internet Archive, not Google. The Google front page and 'Digitized by Google' stamps are not included. Cowell's square brackets (words he supplies) are part of his translation and kept.",
+ "ingester": "ananta.ingest.bhakti_sutras",
+ "ingested_at": "2026-12-05T01:53:29+00:00",
+ "stats": {
+  "passages": 98,
+  "chars": 9225,
+  "duplicate_refs": 0
+ }
+}

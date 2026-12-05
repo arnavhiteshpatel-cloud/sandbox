@@ -11,6 +11,7 @@ Verse numbers are accepted when they form the best increasing chain (ia_ocr.numb
 """
 from __future__ import annotations
 
+import difflib
 import re
 from collections import Counter
 from pathlib import Path
@@ -31,6 +32,25 @@ LICENSE = ("Public domain. Swami Madhavananda (1888–1965), Vivekachudamani of 
 ATTRIBUTION = ("Swami Madhavananda (tr.), Vivekachudamani of Sri Sankaracharya (Mayavati: Advaita Ashrama, 1921); OCR "
                "text from the Internet Archive scan vivekachudamanio00sankrich (University of California Libraries).")
 _HEAD = re.compile(r"(?i)^(?:\d{1,3}\s+)?V\W?I\W?V\W?E\W?K\W?A\W?\s*-?\s*C\W?H\W?U\W?D\W?A\W?M\W?A\W?[NW]\W?I\W?\s*\d{0,3}\W?$")
+
+
+def _is_head(s: str) -> bool:
+    """Running head 'VIVEKACHUDAMANI 23' / '20 VlVEKACmJDAMANI' as the OCR spells it (fuzzy, short lines only)."""
+    if _HEAD.match(s):
+        return True
+    if len(s) > 35:
+        return False
+    toks = s.split()
+    best = max(toks, key=lambda t: len(re.sub(r"[^A-Za-z]", "", t)), default="")
+    rest = [t for t in toks if t is not best]
+    core = re.sub(r"[^A-Za-z]", "", best).upper()
+    if len(core) < 10 or any(len(re.sub(r"[^A-Za-z]", "", t)) >= 4 for t in rest):
+        return False
+    if len(rest) > 2:   # 'VIVEKACHUDAM ANS' split in two
+        return False
+    return difflib.SequenceMatcher(None, core, "VIVEKACHUDAMANI").ratio() >= 0.7
+
+
 _PAGE = re.compile(r"^[\[(]?\s*[\dIlivx]{1,4}\s*[\])]?\.?$")
 # verse number: optional one/two-letter debris ('V 26.'), the number (OCR letter forms allowed), an optional range
 # ('198-9.' = verses 198 and 199), the period; '20  A firm' (period lost) is read only as the very next number
@@ -39,9 +59,33 @@ _NUM = re.compile(r"^(?:[^\s\d\[{]{1,2}\s)?([0-9IlOoSi]{1,3})(?:\s?[-—–]\s?(
 _NUM_NOPERIOD = re.compile(r"^(\d{1,3})\s+(?=[A-Z][a-z]*\s)")
 _LOOSE = re.compile(r"^\S{1,6}\s?[.,]\s+(?=[A-Z(])")
 # a note may begin after a stray OCR mark: 'r  [The idea is ...'
-_NOTE = re.compile(r"^(?:[^\s\[{]{1,2}\s+)?[\[{]")
+_NOTE = re.compile(r"^(?:[^\s\[{\\]{1,2}\s+)?(?:[\[{]|\\_?\s?(?=[A-Z]))")   # '[', '{' or '\' / '\_' for '['
+
+_MARGIN = re.compile(r"^\s*(?!\d+\s)([^\s.,]{1,3})\s{3,}(?=\S)")
+_JUNK_TOKEN = re.compile(r"[\^%$#@*■•<>|»«\\]|[a-z][A-Z]|^(?:rv|rs|fv)_?\W*$")
+_MARKS = {"rv", "rs", "fv", "fN", "rN"}   # margin ornaments the OCR read as two letters on a line of their own
+_GARBLED_LEAD = re.compile(r"^(?:\S*[^\sA-Za-z]\S*\s+){1,3}(?=[A-Z][a-z])")   # '\'\' *i(il"  Work is ...'
+_CLOSE = re.compile(r"[\]}](?:\s*\S{0,3})?$")   # ']' closing a note, perhaps followed by a stray mark ('] vX')
+
+
+def _bracket(line: str) -> bool:
+    """A note's opening or closing line ('{Resiraini^t^ centres—', 'happiness. ] vX'); never dropped as debris."""
+    return bool(_NOTE.match(line) or _CLOSE.search(line))
+
+
+def _debris(line: str, vocab: ia_ocr.Vocab) -> bool:
+    """Devanagari/ornament debris: ia_ocr.deva_garbage, or a line mostly made of junk tokens ('sr^m^TCR^^Tnr^TTg')."""
+    if ia_ocr.deva_garbage(line, vocab):
+        return True
+    toks = line.split()
+    junk = sum(len(t) for t in toks if _JUNK_TOKEN.search(t))
+    return junk >= 0.5 * max(1, sum(len(t) for t in toks))
 _TERMINAL = re.compile(r"[.?!;:'’\"”)\]]\s*$")
-SPOT_CHECK = ""
+SPOT_CHECK = ("Spot check (2026-12-05, 30 random passages, ia_ocr.sample seed 20261206): 3/30 (10%) serious "
+              "defects (a verse with several garbled words: 401 'hi the One Entity perfectly hill ... Jiikc'; 566 'As "
+              "riiilk pomed into milk'; one verse cut short by a false note opener, since fixed), 12/30 minor OCR "
+              "errors (a stray letter or '^' in a word), 15/30 clean. Not clean enough to quote to a person without "
+              "the page in hand: retrieval=study.")
 
 
 def _vals(tok: str) -> set[int]:
@@ -59,8 +103,15 @@ def _range_end(start: int, tail: str | None) -> int:
 
 
 def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
-    L = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines()]
     st: Counter = Counter()
+    L = []
+    for x in text.splitlines():
+        # a margin mark the OCR read before a line ('*2_     the aversion'): short non-word token + wide gap
+        m = _MARGIN.match(x)
+        if m and m.group(1) not in ("a", "A", "I", "O"):
+            x = x[m.end():]
+            st["margin_marks_dropped"] += 1
+        L.append(re.sub(r"\s+", " ", x).strip())
     start = next(i for i, s in enumerate(L) if re.match(r"^[I1l]\.\s+I bow to Govinda", s))
     end = next(i for i in range(start, len(L)) if re.fullmatch(r"INDEX\.?", L[i]))
     blocks: list[dict] = []
@@ -80,8 +131,8 @@ def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
         if not s:
             flush()
             continue
-        if _HEAD.match(s) or (_PAGE.match(s) and not L[i - 1] and not L[min(i + 1, end)]):
-            st["running_heads" if _HEAD.match(s) else "page_numbers"] += 1
+        if _is_head(s) or (_PAGE.match(s) and not L[i - 1] and not L[min(i + 1, end)]):
+            st["running_heads" if _is_head(s) else "page_numbers"] += 1
             flush()
             page_break = True
             continue
@@ -93,16 +144,30 @@ def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
     kept = []
     for b in blocks:
         ls = b["lines"]
-        while ls and ia_ocr.deva_garbage(ls[0], vocab) and not _NUM.match(ls[0]) and not ls[0].startswith("["):
+        while ls and _debris(ls[0], vocab) and not _NUM.match(ls[0]) and not _bracket(ls[0]):
             ls = ls[1:]
             st["devanagari_debris_lines_dropped"] += 1
-        while ls and ia_ocr.deva_garbage(ls[-1], vocab) and not ls[-1].rstrip().endswith("]"):
+        while ls and _debris(ls[-1], vocab) and not _bracket(ls[-1]):
             ls = ls[:-1]
             st["devanagari_debris_lines_dropped"] += 1
+        mark = " ".join(ls).strip("■• ")
+        if ls and (mark in _MARKS or (len(mark) <= 3 and not mark.isalnum())):
+            st["stray_marks_dropped"] += 1
+            continue
         if ls:
             b["lines"] = ls
             kept.append(b)
-    blocks = kept
+    # a note printed directly under the verse (no blank line) starts its own block
+    split = []
+    for b in kept:
+        ls, cut = b["lines"], 0
+        for x in range(1, len(ls)):
+            if _NOTE.match(ls[x]):
+                split.append({**b, "lines": ls[cut:x]} if cut == 0 else {**b, "lines": ls[cut:x], "after_break": False})
+                cut = x
+                st["notes_split_from_verse_block"] += 1
+        split.append(b if cut == 0 else {**b, "lines": ls[cut:], "after_break": False})
+    blocks = split
     # verse numbers
     for b in blocks:
         b["n"], b["how"], b["m"], b["end"] = None, "", None, None
@@ -126,11 +191,28 @@ def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
         vb = blocks[j]["n"]
         between = [b for b in blocks[i + 1:j]
                    if not _NOTE.match(b["lines"][0]) and (b["m"] or _LOOSE.match(b["lines"][0]))]
+        if vb - va > 1 and not between:
+            # a number lost entirely: the one paragraph that follows a closed note and starts a new sentence
+            between = [b for p, b in zip(blocks[i:j], blocks[i + 1:j])
+                       if _CLOSE.search(p["lines"][-1]) and not _NOTE.match(b["lines"][0])
+                       and not _CLOSE.search(b["lines"][-1]) and _GARBLED_LEAD.match(b["lines"][0])]
         if vb - va > 1 and len(between) == vb - va - 1:
             for x, b in enumerate(between, start=va + 1):
-                b["m"] = b["m"] or _LOOSE.match(b["lines"][0])
+                b["m"] = b["m"] or _LOOSE.match(b["lines"][0]) or _GARBLED_LEAD.match(b["lines"][0])
                 b["n"], b["end"], b["how"] = x, x, "by sequence"
                 st["verse_numbers_by_sequence"] += 1
+    # after the last accepted number: a verse-like paragraph whose garbled number is one digit from the next
+    # number ('.530.' for 580)
+    while acc := [i for i, b in enumerate(blocks) if b["n"] is not None]:
+        k = acc[-1]
+        nxt = blocks[k]["end"] + 1
+        tail = [b for b in blocks[k + 1:] if not _NOTE.match(b["lines"][0]) and (m := _LOOSE.match(b["lines"][0]))
+                and (d := re.sub(r"\D", "", m.group(0))) and int(d) in ({nxt} | ia_ocr.one_digit_variants(nxt))]
+        if not tail:
+            break
+        b = tail[0]
+        b["m"] = _LOOSE.match(b["lines"][0])
+        b["n"], b["end"], b["how"] = nxt, nxt, "misread digit"
     verses: dict[int, dict] = {}
     issues: list[str] = []
     cur_v = None
@@ -147,12 +229,23 @@ def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
         if cur_v is None:
             st["lines_before_verse_1"] += len(ls)
             continue
-        if _NOTE.match(ls[0]) or in_note:
+        lost_bracket = (not in_note and bool(_CLOSE.search(ls[-1])) and not any("[" in x for x in ls)
+                        and not (b["after_break"] and ls[0][:1].islower()))
+        if lost_bracket:
+            st["notes_with_lost_opening_bracket"] += 1
+        # '[i^ense^ helps ...' continuing an unfinished verse sentence with no ']' anywhere: an OCR '[' for a letter
+        false_open = (not in_note and not cur_v["notes"] and re.match(r"^\[[a-z]", ls[0])
+                      and not any(_CLOSE.search(x) for x in ls) and not _TERMINAL.search(cur_v["text"][-1][-1]))
+        if false_open:
+            cur_v["text"][-1].extend(ls)
+            st["false_note_openers_rejoined"] += 1
+            continue
+        if _NOTE.match(ls[0]) or in_note or lost_bracket:
             if in_note and cur_v["notes"]:
                 cur_v["notes"][-1].extend(ls)
             else:
                 cur_v["notes"].append(list(ls))
-            in_note = not re.search(r"[\]}]\W{0,3}$", ls[-1])
+            in_note = not _CLOSE.search(ls[-1])
             continue
         if b["m"] and b["strict"]:
             st["numbers_out_of_sequence"] += 1
@@ -165,6 +258,8 @@ def parse(text: str, vocab: ia_ocr.Vocab) -> dict:
         elif cur_v["notes"]:
             # unbracketed text after a note: continuation of the verse or a stray paragraph; keep with the notes
             cur_v["notes"][-1].extend(ls)
+            issues.append(f"unbracketed paragraph at line {b['line'] + 1} kept with note {len(cur_v['notes'])} of "
+                          f"the preceding verse: {' '.join(ls)[:60]!r}")
             st["unbracketed_lines_after_note"] += len(ls)
         else:
             cur_v["text"].append(list(ls))
@@ -202,7 +297,16 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
     passages = []
     for v in sorted(verses):
         r = verses[v]
-        txt = "\n".join(ia_ocr.join_lines(p, vocab, st) for p in r["text"] if p)
+        # Madhavananda's verses are single prose paragraphs: blocks split by the scan's spacing are re-joined;
+        # Devanagari debris lines inside a verse (not at its first line) are dropped
+        lines = [x for p in r["text"] for x in p]
+        keep = lines[:1]
+        for x in lines[1:]:
+            if _debris(x, vocab):
+                st["devanagari_debris_lines_dropped"] += 1
+            else:
+                keep.append(x)
+        txt = ia_ocr.join_lines(keep, vocab, st)
         if not txt.strip():
             continue
         q = ia_ocr.suspect_tokens(txt, vocab)
@@ -217,8 +321,13 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
             ex["covers"] = [str(x) for x in range(v, r["end"] + 1)]
         passages.append(Passage(ref=str(v), text=txt, path=["Vivekacūḍāmaṇi (Madhavananda)", f"Verse {lab}"],
                                 kind="verse", ref_label=f"Vivekacūḍāmaṇi {lab} (Madhavananda)", extra=ex))
-        for k, nt in enumerate(r["notes"], start=1):
-            t = ia_ocr.join_lines(nt, vocab, st)
+        k = 0
+        for nt in r["notes"]:
+            t = ia_ocr.join_lines([x for x in nt if not _debris(x, vocab) or _bracket(x)], vocab, st)
+            if not re.search(r"[A-Za-z]{3}", t):
+                st["empty_notes_dropped"] += 1
+                continue
+            k += 1
             passages.append(Passage(ref=f"{v}.n{k}", text=t, path=["Vivekacūḍāmaṇi (Madhavananda)", f"Verse {v}",
                                                                    f"Note {k}"],
                                     kind="note", ref_label=f"Vivekacūḍāmaṇi {v}, note (Madhavananda)",

@@ -62,6 +62,13 @@ REPLY = (
     "What part of this feels most out of your hands right now?"
 )
 
+# a reply carrying the verifier's inline notes (guide/verify.py), to check how they are shown
+LABELLED = (
+    "Krishna tells Arjuna that results do not matter at all [1] (this does not match source [1]). It is sometimes "
+    "said that the fruit binds us to anxiety (wording not found in the sources). Śaṅkara speaks of \u201cno desire "
+    "for the results of works\u201d [2].\n\nWhat feels heaviest?"
+)
+
 CRISIS_WORDS = ("kill myself", "end my life", "suicide")
 
 
@@ -94,7 +101,8 @@ class ScriptedGuide:
                                       ("Their sister Meera has been supportive", "person", last[:80])):
                 M._append_fact(state, {"text": text, "kind": kind, "turn": 1, "quote": quote})
         state["turns_seen"] = n_turn
-        yield {"type": "state", "state": state, "proposals": []}
+        proposals = M.remember_requests(last) if "remember" in last.lower() else []
+        yield {"type": "state", "state": state, "proposals": [{"text": t, "turn": n_turn} for t in proposals]}
         prior = prior_case or {}
         analysis = {
             "summary": prior.get("summary") or "You have worked on a project for two years and are now waiting "
@@ -116,7 +124,7 @@ class ScriptedGuide:
         yield {"type": "sources", "items": cards, "notes": {}}
         yield {"type": "stage", "stage": "writing"}
         text = ("I am really glad you told me. Please reach out to one of the people listed above now; you do not "
-                "need the right words. Are you safe at this moment?") if crisis else REPLY
+                "need the right words. Are you safe at this moment?") if crisis else (LABELLED if "labels" in last else REPLY)
         for word in text.split(" "):
             yield {"type": "delta", "text": word + " "}
             if self.pace:

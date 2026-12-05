@@ -5,7 +5,9 @@ import { icon } from './icons.js';
 import { get, post, patch, del } from './api.js';
 import { state, forgetPrivate, rememberPrivate, voiceStatus } from './store.js';
 import { go } from './router.js';
-import { composer } from './composer.js';
+import { composer, stanceChooser } from './composer.js';
+import { STANCES, findPractice, restNote, nextSession } from './wellbeing.js';
+import { openUnderstanding } from './understanding.js';
 import { getTurn, startTurn } from './turns.js';
 import { renderText, wireCitations, sourcesList, verificationPanel, crisisCard, careNote, plainText, explainError } from './render.js';
 import { STAGES } from './names.js';
@@ -43,8 +45,11 @@ export function replyView(text, meta = {}, { onAsk = null, draftChanged = false,
   const art = h('article.reply' + (animate ? '.fade-in' : ''), { 'aria-label': 'Ananta’s reply' });
   const care = careFor(meta);
   if (care) art.append(care);
+  art.append(h('p.reply-voice', h('span', 'Ananta’s reflection'), h('span.reply-voice-note', ' — in its own words; scripture and commentary are in the sources')));
   const body = renderText(text, h('div.reply-text.serif'));
   art.append(body);
+  const practice = meta.fallback ? null : findPractice(text, { crisis: isCrisis(meta) });
+  if (practice) art.append(practiceCard(practice, { isPrivate }));
   wireCitations(art, () => data, { onAsk, isPrivate });
 
   const verify = h('div.reply-verify', { hidden: true }, verificationPanel(meta.verification, { draftChanged }),
@@ -68,6 +73,23 @@ export function replyView(text, meta = {}, { onAsk = null, draftChanged = false,
   const foot = h('footer.reply-foot', tools, speechSlot(art), verify, sourcesList(data));
   art.append(foot);
   return art;
+}
+
+// ------------------------------------------------------------------ one practice, surfaced
+/** The one concrete step the reply suggests, set apart so it is easy to find again. Only the reply's own words. */
+function practiceCard(textOfPractice, { isPrivate }) {
+  const save = isPrivate ? null : button('Keep in my journal', async (e) => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    try {
+      await post('/api/journal', { title: 'A practice to try', text: textOfPractice });
+      b.replaceChildren(icon('check', { size: 16 }), h('span', 'Kept in your journal'));
+    } catch (err) { b.disabled = false; toast('Could not save: ' + err.message); }
+  }, { cls: 'btn btn-small btn-quiet', icon: 'journal' });
+  return h('aside.practice-card', { 'aria-label': 'One thing you could try' },
+    h('p.practice-head', icon('flame', { size: 16 }), h('span', 'One thing you could try')),
+    h('p.practice-text.serif', textOfPractice),
+    h('div.row.tight', save, h('span.small.muted', 'Only if it feels right. There is no schedule to keep.')));
 }
 
 // ------------------------------------------------------------------ speech
@@ -281,7 +303,52 @@ function errorBox(message, retry, status) {
 }
 
 function userMessage(m) {
-  return h('div.msg-user', h('div.msg-user-text', m.content), m.meta && m.meta.via === 'voice' ? h('span.msg-via', icon('mic', { size: 13 }), 'spoken') : null);
+  const stance = m.meta && STANCES.find((x) => x.id === m.meta.stance);
+  return h('div.msg-user', h('div.msg-user-text', m.content),
+    (m.meta && m.meta.via === 'voice') || stance ? h('span.msg-via',
+      m.meta.via === 'voice' ? [icon('mic', { size: 13 }), 'spoken'] : null,
+      m.meta.via === 'voice' && stance ? ' · ' : null,
+      stance ? `asked: ${stance.label.toLowerCase()}` : null) : null);
+}
+
+// ------------------------------------------------------------------ healthy use
+// A quiet note after a very long (or late) session — once per session, never a count, never a nudge to return.
+const SESSION_KEY = 'ananta.session';
+function noteSessionTurn() {
+  let prev = null;
+  try { prev = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { /* ignore */ }
+  const now = Date.now();
+  const s = nextSession(prev, now);
+  const text = s.noted ? null : restNote({ startedAt: s.startedAt, now, turns: s.turns, hour: new Date(now).getHours() });
+  if (text) s.noted = true;
+  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch { /* ignore */ }
+  return text;
+}
+function restNoteEl(text) {
+  return h('aside.rest-note', { role: 'note' }, icon('moon', { size: 16 }), h('p', text));
+}
+
+// ------------------------------------------------------------------ "remember that …" proposals
+function proposalCard(items, cid) {
+  const card = h('aside.proposal-card', { 'aria-label': 'Something you asked me to remember' },
+    h('p.practice-head', icon('note', { size: 16 }), h('span', 'You asked me to remember')));
+  for (const it of items) {
+    const row = h('div.proposal-row', h('p.serif', it.text),
+      h('div.row.tight',
+        button('Remember this', async () => {
+          try {
+            await post('/api/memory', { text: it.text, kind: 'note', source_conversation: cid });
+            row.replaceChildren(h('p.small.muted', 'Remembered. You can see and change it on the Memory page.'));
+          } catch (e) {
+            if (e.status === 422) row.replaceChildren(h('p.small.muted', e.message + ' You can add it yourself on the Memory page.'));
+            else toast(e.message);
+          }
+        }, { cls: 'btn btn-small' }),
+        button('Not now', () => row.remove(), { cls: 'btn btn-small btn-quiet' })));
+    card.append(row);
+  }
+  card.append(h('p.small.muted', 'Nothing is kept unless you choose it. ', h('a', { href: '#/memory' }, 'Memory')));
+  return card;
 }
 
 // ------------------------------------------------------------------ the view
@@ -310,8 +377,18 @@ export async function chatView(ctx) {
   const comp = composer({
     placeholder: isPrivate ? 'Reply privately…' : 'Reply…',
     label: 'Your reply',
-    onSend: (text, via) => send(text, via),
+    onSend: (text, via) => send(text, via, stance.value()),
   });
+  const stance = stanceChooser({ stances: STANCES });
+
+  // "What I understood": a quiet way in, under the newest reply
+  function placeUnderstoodHint() {
+    thread.querySelectorAll('.understood-hint').forEach((x) => x.remove());
+    const last = [...thread.querySelectorAll('article.reply:not(.pending)')].pop();
+    if (!last) return;
+    last.append(h('p.understood-hint', h('button.link-btn', { type: 'button', onclick: () => openUnderstanding(cid, { isPrivate }) },
+      'What I understood so far'), h('span.small.muted', ' — check it, and correct anything I got wrong')));
+  }
 
   function attach(t) {
     const p = pendingReply(t, {
@@ -319,7 +396,13 @@ export async function chatView(ctx) {
       isPrivate,
       onDone: ({ retry }) => {
         comp.setBusy(false);
-        if (retry) { comp.setText(retry); comp.focus(); }
+        if (retry) { comp.setText(retry); comp.focus(); return; }
+        if (t.final) {
+          placeUnderstoodHint();
+          if (t.proposals && t.proposals.length && !isPrivate) thread.append(proposalCard(t.proposals, cid));
+          const note = noteSessionTurn();
+          if (note) thread.append(restNoteEl(note));
+        }
       },
     });
     pending.add(p);
@@ -327,11 +410,12 @@ export async function chatView(ctx) {
     comp.setBusy(true, () => t.abort());
   }
 
-  function send(text, via) {
+  function send(text, via, chosen = null) {
     thread.querySelector('.empty')?.remove();
-    thread.append(userMessage({ content: text, meta: { via } }));
+    thread.append(userMessage({ content: text, meta: { via, stance: chosen } }));
     userScrolledUp = false;
-    const t = startTurn(cid, text, { via, title: conv.title });
+    stance.reset();
+    const t = startTurn(cid, text, { via, title: conv.title, stance: chosen });
     attach(t);
     requestAnimationFrame(() => stickToBottom());
   }
@@ -353,7 +437,7 @@ export async function chatView(ctx) {
   if (state.pending && state.pending.cid === cid) {
     const p = state.pending;
     state.pending = null;
-    send(p.text, p.via);
+    send(p.text, p.via, p.stance || null);
   } else if (!msgs.length && !t) {
     thread.append(emptyState('What is on your mind?', isPrivate ? 'This conversation is private: nothing is saved, and it is forgotten when Ananta restarts.' : null));
   }
@@ -362,7 +446,7 @@ export async function chatView(ctx) {
   const page = h('div.chat-page',
     isPrivate ? h('div.private-banner', icon('lock', { size: 15 }), h('span', 'Private conversation — nothing is saved to disk, and memory is not used.')) : null,
     h('div.thread-wrap', thread),
-    h('div.composer-dock', comp.el),
+    h('div.composer-dock', stance.el, comp.el),
     live);
 
   window.addEventListener('scroll', trackScroll, { passive: true });
@@ -372,10 +456,14 @@ export async function chatView(ctx) {
   });
 
   // ---------------------------------------------------------------- top bar actions
+  placeUnderstoodHint();
+  const understoodBtn = iconButton('note', 'What I understood', () => openUnderstanding(cid, { isPrivate }));
   const voiceBtn = iconButton('wave', 'Voice mode', () => { player().unlock(); go(`/voice?c=${encodeURIComponent(cid)}`); });
   const moreBtn = iconButton('more', 'Conversation options', () => openMenu());
   function openMenu() {
     const items = h('div.menu-list',
+      button('What I understood', () => { s.close(); openUnderstanding(cid, { isPrivate }); }, { cls: 'menu-item', icon: 'note' }),
+      isPrivate ? null : button('Memory and privacy', () => { s.close(); go(`/memory?c=${encodeURIComponent(cid)}`); }, { cls: 'menu-item', icon: 'lock' }),
       isPrivate ? null : button('Rename', () => { s.close(); rename(); }, { cls: 'menu-item', icon: 'edit' }),
       (!isPrivate && state.settings && state.settings.memory_enabled) ? button('Suggest things to remember…', () => { s.close(); suggestMemory(); }, { cls: 'menu-item', icon: 'note' }) : null,
       button('New conversation', () => { s.close(); go('/'); }, { cls: 'menu-item', icon: 'plus' }),
@@ -430,7 +518,7 @@ export async function chatView(ctx) {
   return {
     el: page,
     title: conv.title || 'Conversation',
-    topbar: { title: conv.title || 'Conversation', back: '/conversations', private: isPrivate, actions: [voiceBtn, moreBtn] },
+    topbar: { title: conv.title || 'Conversation', back: '/conversations', private: isPrivate, actions: [understoodBtn, voiceBtn, moreBtn] },
     bodyClass: 'is-chat',
     destroy() {
       window.removeEventListener('scroll', trackScroll);

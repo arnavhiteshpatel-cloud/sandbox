@@ -40,10 +40,20 @@ COWELL_N = 100
 
 # hand spot checks (see logs/acq_b/*.spotcheck.txt); filled in after reading the sheets
 SPOT = {
-    "narada-bhakti-sutra.en.sturdy": {"checked": 0, "defective": 0, "note": ""},
-    "narada-bhakti-sutra.cm.en.sturdy": {"checked": 0, "defective": 0, "note": ""},
-    "shandilya-bhakti-sutra.en.cowell": {"checked": 0, "defective": 0, "note": ""},
-    "shandilya-bhakti-sutra.cm.en.svapneshvara-cowell": {"checked": 0, "defective": 0, "note": ""},
+    "narada-bhakti-sutra.en.sturdy": {
+        "checked": 30, "defective": 11,
+        "note": "e.g. 'caimot', 'ftilfil', 'Becanse', 'wbo', 'tmths', 'Vyftsa', 'Nftrada', 'Mend' for 'Friend'"},
+    "narada-bhakti-sutra.cm.en.sturdy": {
+        "checked": 30, "defective": 19,
+        "note": "e.g. 'imiverse', 'diflferent', 'aflTairs', 'Stltras', stray quote marks '**', residual "
+                "transliteration garbage in quotations"},
+    "shandilya-bhakti-sutra.en.cowell": {
+        "checked": 30, "defective": 25,
+        "note": "the aphorisms are printed in italics and the OCR damaged most of them: 'Ifow' for 'Now', "
+                "'Ood (liwara)' for 'God (Íswara)', 'became' for 'because', 'Sim' for 'Him'"},
+    "shandilya-bhakti-sutra.cm.en.svapneshvara-cowell": {
+        "checked": 30, "defective": 22,
+        "note": "e.g. 'becatise', 'iminterrupted', 'Yishnu', 'haying', 'accompKshed', '^' and '»' marks"},
 }
 GOOGLE_NOTE = ("The scan is a Google Books copy deposited at the Internet Archive; Google's front page asks for "
                "non-commercial use and no automated querying of Google's own system — a request, not a licence "
@@ -68,6 +78,13 @@ def _garbled(text: str, vocab: c.Vocabulary) -> bool:
         return False
     bad = len(c.suspect_tokens(text, vocab))
     return bad / len(words) >= 0.5
+
+
+def _garbled_line(line: str, vocab: c.Vocabulary) -> bool:
+    words = [w for w in re.findall(r"[^\W\d_]+", line) if len(w) > 1]
+    if len(words) < 2:
+        return False
+    return len(c.suspect_tokens(line, vocab)) / len(words) >= 0.5
 
 
 # ------------------------------------------------------------------------------------------ Sturdy
@@ -117,6 +134,12 @@ def parse_sturdy(pages: list[list[c.DLine]], vocab: c.Vocabulary) -> SutraParse:
 
     def flush():
         nonlocal para
+        if para and para_kind == "quote":
+            # Sturdy prints the Sanskrit of a quotation in italic transliteration above its English; the OCR made
+            # garbage of it: drop those lines (most words not words), keep the English
+            keep = [ln for ln in para if not _garbled_line(ln, vocab)]
+            st["garbled_transliteration_lines_dropped"] += len(para) - len(keep)
+            para = keep
         if para:
             text = c.join_lines(para, st)
             ref = group[0] if group else "intro"
@@ -189,6 +212,8 @@ def parse_sturdy(pages: list[list[c.DLine]], vocab: c.Vocabulary) -> SutraParse:
                     and ((prev is None and small) or (prev is not None and ln.top - prev.bottom < 60
                                                       and ln.left >= cur_sutra["left"] + 60))):
                 cur_sutra["lines"].append(t)            # hanging-indent continuation (also across a page)
+                if prev is None:
+                    cur_sutra["left"] = ln.left - 100     # coordinates of the new page
                 prev = ln
                 continue
             # commentary / introduction line
@@ -213,21 +238,69 @@ def parse_sturdy(pages: list[list[c.DLine]], vocab: c.Vocabulary) -> SutraParse:
 
 _COWELL_HEAD = re.compile(r"Aphoris|of\s+S\S{0,3}n\S{0,2}dil|^\W*\d{1,3}\W*$|PREFACE", re.I)
 _DIGITIZED = re.compile(r"Digiti[sz]ed\s+by|V3OOQ|Googl", re.I)
+# running heads the layout classifier missed because they were merged into a paragraph ('28 The Aphomma',
+# 'ofSdndilya. 53')
+_COWELL_INLINE_HEAD = re.compile(r"^\W*(?:\d{1,3}\s+The\s+Aph\w*|of\s*S\S{1,8}\.?\s*\d{1,3})\W*$")
 _APH_END = re.compile(r"\((\S{1,4})\)\s*[.,]?\s*$")
 
 
+_DIGIT_CONFUSION = {"5": "56", "6": "65", "3": "38", "8": "83", "1": "17", "7": "71", "0": "09", "9": "90"}
+
+
+def marker_candidates(tok: str) -> set[int]:
+    """Readings of an OCR'd aphorism number: OCR letter-for-digit confusions and the digit confusions
+    seen in this scan ('(16)' printed for 15, '(36)' for 35)."""
+    import itertools
+    out = set(c.num_candidates(tok))
+    if tok.isdigit():
+        for combo in itertools.product(*[_DIGIT_CONFUSION.get(ch, ch) for ch in tok]):
+            out.add(int("".join(combo)))
+    return {n for n in out if n > 0}
+
+
+def choose_markers(markers: list[tuple[int, int, str]], total: int) -> dict[tuple[int, int], tuple[int, str]]:
+    """Pick, in order, the marker for each aphorism 1..total: the first later marker that can be read as the
+    expected number and is confirmed — it reads exactly so, or one of the next three markers reads as the
+    number after it. Returns {(item, line): (number, how)}."""
+    chosen: dict[tuple[int, int], tuple[int, str]] = {}
+    expect, i = 1, 0
+    while expect <= total and i < len(markers):
+        found = None
+        for k in range(i, len(markers)):
+            it, ln, tok = markers[k]
+            if expect not in marker_candidates(tok):
+                continue
+            exact = tok.isdigit() and int(tok) == expect
+            nxt = [m for m in markers[k + 1:k + 4]]
+            confirmed = exact or expect == total or any(expect + 1 in marker_candidates(t) for _a, _b, t in nxt)
+            if confirmed:
+                found = (k, "printed" if exact else "read")
+                break
+        if found is None:
+            expect += 1                 # no marker for this number (damaged page): reported as missing
+            continue
+        k, how = found
+        it, ln, tok = markers[k]
+        chosen[(it, ln)] = (expect, how)
+        expect += 1
+        i = k + 1
+    return chosen
+
+
 def parse_cowell(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -> tuple[list[dict], Counter, list]:
-    """→ ordered units: {"kind": "aphorism"|"comment"|"note", "n": int, "text": ..., "page": int}"""
+    """→ ordered units: {"kind": "aphorism"|"comment"|"note", "n": int, "lines": [...], "page": int}"""
     st = Counter()
     issues = []
-    units: list[dict] = []
+    items: list[dict] = []
     started = False
-    expect = 1
 
     def is_head(ln: str) -> bool:
         return len(ln) < 45 and bool(_COWELL_HEAD.search(ln) or _DIGITIZED.search(ln))
 
+    done = False
     for page in pages:
+        if done:
+            break
         c.classify_page(page, body_pitch, body_h, is_head)
         for p in page:
             if p.cls in ("head", "junk"):
@@ -236,6 +309,10 @@ def parse_cowell(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -
             lines = [ln for ln in p.lines if not _DIGITIZED.search(ln)]
             if len(lines) != len(p.lines):
                 st["scan_stamps_removed"] += len(p.lines) - len(lines)
+            kept = [ln for ln in lines if not _COWELL_INLINE_HEAD.match(ln)]
+            if len(kept) != len(lines):
+                st["running_heads_removed"] += len(lines) - len(kept)
+                lines = kept
             if not lines:
                 continue
             text = " ".join(lines)
@@ -244,34 +321,52 @@ def parse_cowell(pages: list[list[c.DPara]], body_pitch: float, body_h: float) -
                     started = True
                 continue
             if re.match(r"^\W*(INDEX|ERRATA|CORRIGENDA)\b", text):
-                return units, st, issues
-            if p.cls == "note":
-                units.append({"kind": "note", "n": expect - 1, "lines": lines, "page": p.page})
-                continue
-            # split the paragraph at an aphorism: the sentence that ends "(N)." at the end of a line
-            buf: list[str] = []
-            for ln in lines:
+                done = True
+                break
+            items.append({"kind": "note" if p.cls == "note" else "body", "lines": lines, "page": p.page})
+    markers = [(i, j, m.group(1)) for i, it in enumerate(items) if it["kind"] == "body"
+               for j, ln in enumerate(it["lines"]) for m in [_APH_END.search(ln)] if m]
+    chosen = choose_markers(markers, COWELL_N)
+    units: list[dict] = []
+    cur_n = 0
+    for i, it in enumerate(items):
+        if it["kind"] == "note":
+            units.append({"kind": "note", "n": cur_n, "lines": it["lines"], "page": it["page"]})
+            continue
+        buf: list[str] = []
+        for j, ln in enumerate(it["lines"]):
+            if (i, j) in chosen:
+                n, how = chosen[(i, j)]
                 m = _APH_END.search(ln)
-                if m and expect in (c.num_candidates(m.group(1)) | {int(m.group(1))} if m.group(1).isdigit()
-                                    else c.num_candidates(m.group(1))):
-                    # the aphorism begins after the last sentence end in buf (or at the paragraph start)
-                    joined = buf + [ln[:m.start()].rstrip()]
-                    k = len(joined) - 1
-                    while k > 0 and not re.search(r"[:.]\s*$", joined[k - 1]):
-                        k -= 1
-                    if buf[:k]:
-                        units.append({"kind": "comment", "n": expect - 1, "lines": buf[:k], "page": p.page})
-                    units.append({"kind": "aphorism", "n": expect, "lines": joined[k:], "page": p.page})
-                    if not m.group(1).isdigit() or int(m.group(1)) != expect:
-                        st["aphorism_numbers_read_from_ocr_variants"] += 1
-                    expect += 1
-                    buf = []
-                else:
-                    buf.append(ln)
-            if buf:
-                units.append({"kind": "comment", "n": expect - 1, "lines": buf, "page": p.page})
-    if expect <= COWELL_N:
-        issues.append(f"aphorisms found up to {expect - 1}")
+                # the aphorism begins after the last sentence end before it (or at the paragraph start)
+                joined = buf + [ln[:m.start()].rstrip()]
+                k = len(joined) - 1
+                while k > 0 and not re.search(r"[:.]\s*$", joined[k - 1]):
+                    k -= 1
+                lead: list[str] = []
+                if k == 0:
+                    # the OCR makes each line of an (italic) aphorism its own paragraph: take back the preceding
+                    # one-line paragraphs that do not end a sentence
+                    while (units and units[-1]["kind"] == "comment" and units[-1].get("single")
+                           and not re.search(r"[.:;!?][\"'\u2019\u201d]?\s*$", units[-1]["lines"][-1])):
+                        lead = units.pop()["lines"] + lead
+                        st["aphorism_lines_rejoined"] += 1
+                if joined[:k]:
+                    units.append({"kind": "comment", "n": cur_n, "lines": joined[:k], "page": it["page"]})
+                units.append({"kind": "aphorism", "n": n, "lines": lead + joined[k:], "page": it["page"],
+                              "how": how})
+                if how != "printed":
+                    st["aphorism_numbers_read_from_ocr_variants"] += 1
+                    issues.append(f"aphorism {n}: printed number read as ({m.group(1)})")
+                cur_n = n
+                buf = []
+            else:
+                buf.append(ln)
+        if buf:
+            units.append({"kind": "comment", "n": cur_n, "lines": buf, "page": it["page"],
+                          "single": len(it["lines"]) == 1})
+    if cur_n < COWELL_N:
+        issues.append(f"aphorisms found up to {cur_n}")
     return units, st, issues
 
 

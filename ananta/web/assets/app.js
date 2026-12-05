@@ -2,7 +2,7 @@
 import { h, iconButton, closeTopOverlay, closeAllOverlays, fmtElapsed, toast } from './ui.js';
 import { icon, mark } from './icons.js';
 import { route, start, back as goBack } from './router.js';
-import { state, loadSettings, applyTheme, onSettings } from './store.js';
+import { state, loadSettings, applyTheme, applyTextSize, onSettings, prefs } from './store.js';
 import { onApiProblem, MOCK } from './api.js';
 import { activeTurns, onTurnsChange } from './turns.js';
 
@@ -119,6 +119,7 @@ async function boot() {
   try {
     await loadSettings();
     applyTheme(state.settings.theme);
+    applyTextSize(prefs().textSize);
   } catch (e) {
     viewRoot.replaceChildren(h('div.page.narrow', h('div.empty', mark({ size: 40 }),
       h('p.empty-title.serif', 'Ananta isn’t answering'),
@@ -127,7 +128,7 @@ async function boot() {
       h('button.btn.btn-quiet', { type: 'button', onclick: () => location.reload() }, 'Reload'))));
     return;
   }
-  onSettings((s) => applyTheme(s.theme));
+  onSettings((s) => { applyTheme(s.theme); applyTextSize(prefs().textSize); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(state.settings && state.settings.theme));
   start(mount);
   if (!state.settings.onboarded) {
