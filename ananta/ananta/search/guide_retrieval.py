@@ -54,14 +54,15 @@ class RetrievalConfig:
     rerank_query_chars: int = 1500
     diversity: bool = True
     rrf_k: float = 10.0
-    weights: dict = field(default_factory=lambda: {"situation": 1.0, "note": 0.8, "concept": 0.45,
-                                                   "unit": 0.6, "chunk": 0.5})
-    k_situations: int = 3
-    situation_margin: float = 0.035
+    # defaults = variant "v3" of tools/retrieval_lab/run_dev.py (docs/phase2/changes/retrieval.md, experiment rt4)
+    weights: dict = field(default_factory=lambda: {"situation": 1.0, "note": 0.8, "concept": 0.3,
+                                                   "unit": 0.5, "chunk": 0.25})
+    k_situations: int = 5
+    situation_margin: float = 0.05
     k_notes: int = 12
-    per_work: dict = field(default_factory=lambda: {"bhagavad-gita": 3})
-    per_work_default: int = 2
-    repeat_penalty: float = 0.8
+    per_work: dict = field(default_factory=lambda: {"bhagavad-gita": 5})
+    per_work_default: int = 3
+    repeat_penalty: float = 0.95
     max_verses: int = 3
     chunk_k: int = 8
     unit_k: int = 15

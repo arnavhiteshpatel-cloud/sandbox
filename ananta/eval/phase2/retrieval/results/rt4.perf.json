@@ -1,0 +1,26 @@
+{
+ "user/v3": {
+  "n": 60,
+  "mean_s": 0.8,
+  "p90_s": 1.338,
+  "maxrss_mb": 1927
+ },
+ "user/v3-nodiv": {
+  "n": 60,
+  "mean_s": 0.749,
+  "p90_s": 1.348,
+  "maxrss_mb": 1927
+ },
+ "user/v3-rr": {
+  "n": 60,
+  "mean_s": 10.549,
+  "p90_s": 14.864,
+  "maxrss_mb": 6494
+ },
+ "user/v3-rsit": {
+  "n": 60,
+  "mean_s": 3.915,
+  "p90_s": 6.556,
+  "maxrss_mb": 6495
+ }
+}

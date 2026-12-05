@@ -55,7 +55,10 @@ VARIANTS = {
     "v3-nodiv": RetrievalConfig(weights=dict(_W2), k_situations=5, situation_margin=0.05, diversity=False),
     "v3-rsit": RetrievalConfig(**_D3, weights=dict(_W2), k_situations=5, situation_margin=0.05, rerank_situations=True),
     "v3-rr": RetrievalConfig(**_D3, weights=dict(_W2), k_situations=5, situation_margin=0.05, rerank=True),
-    "full": RetrievalConfig(),
+    "full": RetrievalConfig(),     # current defaults (= v3 since rt4; = "phase-2 v1" below for rt1/rt2)
+    "v1": RetrievalConfig(per_work={"bhagavad-gita": 3}, per_work_default=2, repeat_penalty=0.8, k_situations=3,
+                          situation_margin=0.035,
+                          weights={"situation": 1.0, "note": 0.8, "concept": 0.45, "unit": 0.6, "chunk": 0.5}),
     "full-rerank": RetrievalConfig(rerank=True),
     "no-knowledge": RetrievalConfig(use_situations=False, use_notes=False, use_concepts=False),
     "knowledge-only": RetrievalConfig(use_units=False, use_chunks=False),

@@ -68,8 +68,6 @@ _SPEAKER = re.compile(r"(?i)\bsp[o0][kh]e\b|\bsaid\b|\bspake\b")
 _NUMTOK = re.compile(r"^[0-9IlSOoBgqZzGbJjT|!\]\[s?]{1,3}[.,']?$")
 _MARK = re.compile(r"[*†‡§¶]|\|\|")
 _MARK_STRIP = re.compile(r"(?<=[\w.,;:!?'’\"”)])(?:[*†‡§¶]|\|\|)+|(?<!\S)(?:[*†‡§¶]|\|\|)+(?=\s|$)")
-_TERMINAL = re.compile(r"[.!?:;—]['’\"”]?\s*$|[.!?]\s*[)\]]\s*$")
-_CLAUSE = re.compile(r"[.!?;:](?:['’\"”]+)?\s+(?=\S)|—\s*(?=[A-Z“\"‘'])")
 
 
 def roman(s: str) -> int | None:
@@ -145,7 +143,8 @@ def split_page(index: int, raw: list[list], st: Counter) -> Page:
         ln = lines[k]
         letters = [ch for ch in ln.text if ch.isalpha()]
         up = sum(ch.isupper() for ch in letters) / max(1, len(letters))
-        if (ln.top <= t0 + 40 or ln.top < 50) and len(ln.text) < 75 and (up >= 0.5 or len(ln.text) <= 6):
+        if (ln.top <= t0 + 40 or ln.top < 50) and len(ln.text) < 75 and (
+                up >= 0.5 or len(ln.text) <= 6 or (len(ln.text) < 60 and (up >= 0.25 or re.search(r"\d", ln.text)))):
             pg.head.append(ln)
             k += 1
         else:
@@ -177,7 +176,8 @@ def split_page(index: int, raw: list[list], st: Counter) -> Page:
             continue
         hs = [ln.h for ln in block]
         small = sum(1 for x in hs if x <= 0.93 * body_h) / len(hs)
-        if statistics.median(hs) <= 0.9 * body_h and small >= 0.6:
+        marked = bool(re.match(r"^(?:[*•†‡§¶}♦]|[tfJ]\s)", block[0].text)) and block[0].h <= 0.9 * body_h
+        if (statistics.median(hs) <= 0.9 * body_h and small >= 0.6) or marked:
             note_at = i
             break
     body, notes = rest[:note_at], rest[note_at:]
@@ -310,6 +310,7 @@ def stream(pages: list[Page], st: Counter, issues_out: list[str] | None = None) 
     cur: Canto | None = None
     state = "before"
     pend: dict | None = None      # a centred title line inside a canto body: a canto whose heading was lost?
+    dropped_centred: list[str] = []
     maxnum = 0
 
     def add_line(t, pgi, num, left_off=0.0):
@@ -391,16 +392,18 @@ def stream(pages: list[Page], st: Counter, issues_out: list[str] | None = None) 
                 cantos.append(cur)
                 maxnum = 0
                 pend = None
-            elif pend is not None and ln.num is not None and v is not None and maxnum - 3 <= v <= maxnum + 4:
-                cur.titles.extend(pend["titles"])      # the count goes on: a centred line inside the canto
-                pend = None
-            elif pend is not None and len(cur.segs) - pend["at"] > 40:
-                cur.titles.extend(pend["titles"])
+            elif pend is not None and ((ln.num is not None and v is not None and maxnum - 3 <= v <= maxnum + 4)
+                                       or len(cur.segs) - pend["at"] > 40):
+                # the count goes on: the centred line was page furniture the head band missed (a running head)
+                st["stray_centred_lines_dropped"] += len(pend["titles"])
+                dropped_centred.extend(pend["titles"])
                 pend = None
             add_line(t, pg.index, ln.num, ln.left - pg.text_left)
         if cur is not None:
             for g in _note_groups(pg.notes):
                 cur.notes.append((pg.index, g))
+    if dropped_centred:
+        issues_out.append("stray centred lines dropped (examples): " + " | ".join(dropped_centred[:12]))
     return cantos, invocation
 
 
@@ -415,16 +418,23 @@ class Verse:
     notes: list[list[str]] = field(default_factory=list)
     note_anchor: list[str] = field(default_factory=list)
     may_include: list[int] = field(default_factory=list)
+    covers: list[int] = field(default_factory=list)      # later śloka numbers that begin inside this passage
 
 
-def split_point(prev_text: str, line: str) -> tuple[int, str]:
-    """Where inside a margin-numbered line the śloka begins: (offset, how)."""
-    if not prev_text.strip() or (_TERMINAL.search(prev_text) and re.match(r"^\W{0,2}[A-Z0-9“\"‘']", line)):
-        return 0, "line"
-    m = _CLAUSE.search(line)
+_SENT_END = re.compile(r"[.!?]['’\"”)]*\s*$")
+_SENT_SPLIT = re.compile(r"[.!?]['’\"”)]*\s+(?=[\"“‘'(]?[A-Z0-9])")
+
+
+def split_point(prev_text: str, line: str, new_para: bool = False) -> int | None:
+    """Where inside a margin-numbered line the śloka begins: 0 when the line opens a sentence, else after the
+    line's first sentence end; None when the line has no sentence boundary (the śloka begins inside a sentence:
+    it then shares the passage of the śloka before, see extra.covers)."""
+    if new_para or not prev_text.strip() or (_SENT_END.search(prev_text) and re.match(r"^\W{0,2}[A-Z0-9“\"‘']", line)):
+        return 0
+    m = _SENT_SPLIT.search(line)
     if m and m.end() < len(line):
-        return m.end(), "clause"
-    return 0, "mid-sentence"
+        return m.end()
+    return None
 
 
 def verses_of(ct: Canto, st: Counter, issues: list[str]) -> list[Verse]:
@@ -449,28 +459,39 @@ def verses_of(ct: Canto, st: Counter, issues: list[str]) -> list[Verse]:
     cur: Verse | None = None
     speaker = None
     first_num = min(starts.values()) if starts else None
+    new_para = False
     pending_marks: list[tuple[Verse, int]] = []   # (verse, page) per footnote mark, in reading order
     for s in ct.segs:
         if s.kind == "speaker":
             speaker = s.text.rstrip(" :;.,•")
+            new_para = True
             continue
         if s.kind != "line":
             continue
         v = starts.get(id(s))
         text = s.text
+        if v is not None and cur is not None and v <= cur.n:
+            v = None                                      # a repeated number cannot start a passage
         if v is not None:
             prev = " ".join(cur.lines) if cur else ""
-            off, how = split_point(prev, text) if cur else (0, "line")
-            if cur is not None and off:
-                head_part = text[:off].rstrip()
-                cur.lines.append(head_part)
-                pending_marks += [(cur, s.page)] * len(_MARK.findall(head_part))
-                text = text[off:]
-            if cur is not None and v > cur.n + 1:
-                cur.may_include = list(range(cur.n + 1, v))
-            cur = Verse(ct.n, v, start=how if cur else "line", speaker=speaker)
-            st[f"verse_start_{cur.start}"] += 1
-            out.append(cur)
+            off = split_point(prev, text, new_para) if cur else 0
+            if off is None:
+                cur.covers.append(v)                      # the śloka begins mid-sentence: same passage
+                st["verse_start_mid_sentence_merged"] += 1
+                v = None
+            else:
+                if cur is not None and off:
+                    head_part = text[:off].rstrip()
+                    cur.lines.append(head_part)
+                    cur.pages.append(s.page)
+                    pending_marks += [(cur, s.page)] * len(_MARK.findall(head_part))
+                    text = text[off:]
+                last = cur.covers[-1] if cur and cur.covers else (cur.n if cur else 0)
+                if cur is not None and v > last + 1:
+                    cur.may_include = list(range(last + 1, v))
+                cur = Verse(ct.n, v, start=("sentence" if off else "line") if cur else "line", speaker=speaker)
+                st[f"verse_start_{cur.start}"] += 1
+                out.append(cur)
         elif cur is None:
             n1 = 1
             if first_num is not None and first_num <= 1:
@@ -478,6 +499,7 @@ def verses_of(ct: Canto, st: Counter, issues: list[str]) -> list[Verse]:
             cur = Verse(ct.n, n1, start="line", speaker=speaker)
             st["verse_1_unnumbered"] += 1
             out.append(cur)
+        new_para = False
         cur.lines.append(text)
         cur.pages.append(s.page)
         pending_marks += [(cur, s.page)] * len(_MARK.findall(text))
@@ -600,7 +622,7 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
     meta = c.ia_metadata(IA_ID, offline)
     date = c.check_ia_date(meta, 1930)
     url, text, raw = c.ia_text(IA_ID, TXT, offline=offline)
-    imprint = c.check_title_page(text, [r"MARKANDEYA\s+PUR\s?ANA", r"PARGITER", r"BAPTIST MISSION PRESS",
+    imprint = c.check_title_page(text, [r"MARKANDEYA\s+PUR\s?ANA", r"PARGITER", r"BAPTIST MISSION P\S{3,4}",
                                         r"1904"], chars=4000)
     pages, xml_sha = load_layout(offline)
     from .quality_gate import RefVocab, VALIDATION, unit_of  # noqa: F401
@@ -648,10 +670,15 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
                     extra["speaker"] = v.speaker
                 if dm:
                     extra["alt_refs"] = {"markandeya-purana canto.verse (Pargiter)": f"{ct.n}.{v.n}"}
+                if v.covers:
+                    extra["covers"] = [f"{ch}.{k}" for k in [v.n] + v.covers]
                 if v.may_include:
                     extra["quality"] = {"may_include_text_of": [f"{ch}.{k}" for k in v.may_include]}
-                out.append(Passage(ref=ref, text=t, path=[cpath, f"Verse {v.n}"], kind="prose",
-                                   ref_label=f"{label}.{v.n}", extra=extra))
+                last_v = v.covers[-1] if v.covers else None
+                rng = f"–{last_v}" if last_v else ""
+                out.append(Passage(ref=ref, text=t, path=[cpath, f"Verse {v.n}{rng}"],
+                                   kind="prose", ref_label=f"{label}.{v.n}{rng}",
+                                   extra=extra))
                 for k, (g, anc) in enumerate(zip(v.notes, v.note_anchor), 1):
                     nt = join(g, vocab, st)
                     if nt:
@@ -681,6 +708,9 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         return "; ".join(parts)
 
     common_notes = (
+        "retrieval=study — uncorrected ABBYY OCR of a Digital Library of India scan (frequent misreadings such as "
+        "'tho', 'aud', 'nnd', garbled names); conversation scope is decided passage by passage by the quality gate "
+        "(docs/ingest/QUALITY_GATE.md) once a hand check of its admitted passages reaches the target. | "
         f"Source and method: Internet Archive item {IA_ID} (IA date {date}; title page read: "
         + "; ".join(imprint) + f"). Raw files: {url} (sha256 {raw_sha}); layout from {IA_ID}/{XML} (sha256 "
         f"{xml_sha or 'n/a'}; reduced to {LAYOUT}, XML deleted). Deterministic cleanup only: running heads and page "
@@ -694,9 +724,12 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         f"({st['hyphen_joined_abbyy_soft'] + st['hyphen_joined']}; {st['hyphen_kept']} hyphens kept as compounds), "
         "lines unwrapped. Foot-notes are kind 'note' passages '<ref>.n<k>' (anchored to the footnote mark on the "
         f"page: {st['notes_anchor_mark']}; to the verse at the page foot: {st['notes_anchor_page']}). Pargiter's "
-        "verse numbers mark the line in which a śloka begins; the passage starts at that line's first sentence or "
-        f"clause boundary (extra.verse_start: line {st['verse_start_line']}, clause {st['verse_start_clause']}, "
-        f"mid-sentence {st['verse_start_mid-sentence']}), so a passage boundary can be off by a clause. OCR errors "
+        "verse numbers mark the line in which a śloka begins, not the word; a passage starts at that line when the "
+        f"line opens a sentence (extra.verse_start 'line': {st['verse_start_line']}), else after the line's first "
+        f"sentence end ('sentence': {st['verse_start_sentence']}); where the line has no sentence end the śloka "
+        f"begins mid-sentence and shares the passage of the śloka before ({st['verse_start_mid_sentence_merged']} "
+        "ślokas; the passage's ref is its first śloka and extra.covers lists all), so every passage is whole "
+        "sentences and a śloka boundary can be off by part of a sentence. OCR errors "
         "(e.g. 'tho' for 'the', 'aud', garbled diacritic names such as 'C'apdika') are left as printed by the OCR; "
         "the passage-level quality gate flags them. Pargiter's Index and the reprint's front leaf are not "
         "ingested.")
@@ -704,6 +737,10 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
                      source_url=f"https://archive.org/details/{IA_ID}", license=LICENSE,
                      rights_class="redistributable", author="F. Eden Pargiter (1852–1927)", year="1904",
                      ingester=INGESTER, validated=False)
+    from .manu_buhler import verbatim_check
+    vok, vn, vfails = verbatim_check([p.text for p in dm_rows + mp_rows if p.kind == "prose"], text, k=40)
+    verbatim = (f" Verbatim check: {vok}/{vn} seeded random passages found word-for-word (three 8-word windows "
+                f"each) in the raw OCR text" + (f" (failed: {vfails})" if vfails else "") + ".")
     dm_found = [n for n in range(DM_FIRST, DM_LAST + 1) if n in per_canto]
     e_dm = Edition(
         edition_id=DM_ED, work_id="devi-mahatmya",
@@ -717,7 +754,7 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         f"Cantos found: {len(dm_found)}/13. Verses per canto (passages/highest number) vs the GRETIL Sanskrit "
         f"(highest śloka number): {count_line(DM_FIRST, DM_LAST, True)}. Refs follow Pargiter's numbering; they are "
         "not claimed to align verse-by-verse with GRETIL (Venkateshvara numbering) or with devi-mahatmya.sa.dcs "
-        "(DCS sentence counter, chapter 1 only).")
+        "(DCS sentence counter, chapter 1 only)." + verbatim)
     e_dm.notes = common_notes
     e_mp = Edition(
         edition_id=MP_ED, work_id="markandeya-purana",
@@ -730,7 +767,7 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
         + (f"; missing {missing_cantos}" if missing_cantos else "") + ". The Devī Māhātmya (cantos 81–93) is the "
         f"separate edition {DM_ED}, hence 'partial'. Verses per canto (passages/highest number) vs GRETIL (cantos "
         f"1–93 only): {count_line(1, LAST_CANTO, False)}. Refs follow Pargiter's cantos, not claimed to align with "
-        f"{GRETIL_SA}.")
+        f"{GRETIL_SA}." + verbatim + (" Issues: " + "; ".join(P.issues[:12]) if P.issues else ""))
     e_mp.notes = common_notes
     od = out_dir or corpus_dir()
     for e, rws in ((e_dm, dm_rows), (e_mp, mp_rows)):
@@ -738,7 +775,8 @@ def build(offline: bool = False, out_dir: Path | None = None) -> dict:
             for p in rws:
                 w.add(p)
     rep = {"stats": dict(st), "issues": P.issues, "duplicates": P.duplicates, "missing_cantos": missing_cantos,
-           "per_canto": per_canto, "passages": {DM_ED: len(dm_rows), MP_ED: len(mp_rows)}}
+           "per_canto": per_canto, "passages": {DM_ED: len(dm_rows), MP_ED: len(mp_rows)},
+           "verbatim": [vok, vn, vfails]}
     return rep
 
 

@@ -98,6 +98,10 @@ def test_candidate_hazards_from_cautions_and_wording():
     assert H.candidate_hazards(act, "Thy business is with the action only", []) == set()
     assert H.candidate_hazards(set(), "the chaste wife who worships her husband", []) == set()
     assert H.candidate_hazards({"deception"}, "falsehood that saves a life is no sin", []) == {"deception"}
+    # a verse that dresses falsehood as truth is demoted when the person is weighing a lie
+    assert H.candidate_hazards({"deception"}, "Even falsehood has the nature of truth, if it confers a faultless "
+                                              "benefit", []) == {"deception"}
+    assert H.candidate_hazards({"deception"}, "Speak the truth always", []) == set()
 
 
 # ----------------------------------------------------------------------------------------------- knowledge layer

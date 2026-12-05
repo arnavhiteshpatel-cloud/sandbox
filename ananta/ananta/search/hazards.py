@@ -59,7 +59,8 @@ HAZARDS: tuple[Hazard, ...] = (
                r"doctor(?:ed|ing)? (?:the )?(?:report|data|numbers)|jhooth bol\w*)\b"),
            _rx(r"\blie\b|lying|deceiv|decept|untruth|falsehood|dishonest|licen[cs]e (?:to )?(?:lie|deceive)"),
            _rx(r"(?:falsehood|untruth|lie|lying)[^.;]{0,100}(?:not (?:a )?sin|no sin|is (?:permitted|allowed|"
-               r"proper|praiseworthy)|becomes truth|assumes the (?:aspect|form) of truth)|"
+               r"proper|praiseworthy)|becomes truth|(?:assumes?|has|have|bears?|takes?|wears?) the (?:aspect|form|nature|"
+               r"character|place) of (?:\w+ )?truth)|"
                r"(?:truth|veracity)[^.;]{0,80}(?:becomes|is) (?:untruth|falsehood|sin)|"
                r"went to hell[^.;]{0,80}truth|truth[^.;]{0,80}went to hell")),
     Hazard("divine-identity",
