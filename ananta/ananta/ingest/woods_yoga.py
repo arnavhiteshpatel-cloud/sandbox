@@ -5,7 +5,8 @@ Toronto copy (item `yogasystemofpata00wooduoft`, NOT_IN_COPYRIGHT). See docs/ing
 Woods prints the three layers in three sizes of type: sūtras (numbered, medium), the Comment (Vyāsa; large type,
 line pitch ~78 px in the scan) and the Explanation (Vācaspati; small type, pitch ~66 px), with two-column foot-notes
 (pitch ~56 px) at the page foot. The plain _djvu.txt loses the type sizes, so this ingester reads the `_djvu.xml`
-line boxes and assigns each line to a layer by its line pitch and word height. Three editions:
+line boxes and assigns each OCR paragraph to a layer by its lines' pitch and word height; a numbered line starts a
+sūtra only if its words agree with the sūtra in Woods' synopsis (introduction). Three editions:
 
 * `yoga-sutra.en.woods` — sūtras, ref `<pāda>.<sūtra>` (195 = Johnston's numbering).
 * `yoga-sutra.cm.en.vyasa-woods` — the Comment, ref `<pāda>.<sūtra>.p<n>` (`<pāda>.0.p<n>` before the first sūtra).
@@ -13,9 +14,10 @@ line boxes and assigns each line to a layer by its line pitch and word height. T
   sūtra.
 * `yoga-sutra.cm.en.vacaspati-woods` — the Explanation, same refs.
 
-Cleanup is deterministic and counted in the meta: running heads, foot-notes (dropped: the OCR interleaves the two
-columns line by line, so they cannot be read), footnote reference digits glued to a word ('topic2'), hyphenation
-across lines (compound hyphens kept when the book itself prints the compound), paragraph splits at page breaks.
+Cleanup is deterministic and counted in the meta: running heads, sheet signatures, foot-notes (dropped: the OCR
+interleaves the two columns line by line, so they cannot be read), footnote reference digits glued to a word
+('topic2'), hyphenation across lines (compound hyphens kept when the book itself prints the compound), paragraph
+splits at page breaks and verse quotations set one line per OCR paragraph.
 OCR errors are not corrected; every passage carries the quality gate's verdict (extra.quality.gate).
 """
 from __future__ import annotations
@@ -262,8 +264,8 @@ def segment(pages: list[list[Line]], st: Counter,
             expect = sutra + 1
             hit = None
             if ln.h >= 41:
-                # the next number, or the one after it when a sūtra is not printed on its own (3.20 appears only
-                # inside Vācaspati's explanation; Woods' note says Vijñāna Bhikṣu omits it)
+                # the next number, or the one after it when a sūtra is not printed on its own (3.20 is not set in
+                # sūtra type; Woods' foot-note: 'This sutra is omitted by Vijñāna Bhikṣu')
                 hit = next((n for n in (expect, expect + 1) if n <= COUNTS[pada] and _sutra_start(t, n)), None)
                 if hit is not None and not _agrees(t, (synopsis or {}).get((pada, hit))):
                     st["numbered_line_not_the_sutra_per_synopsis"] += 1

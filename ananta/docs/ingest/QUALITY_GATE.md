@@ -61,10 +61,12 @@ systematic garble such as `Brahmawas` (40 times in Manu) is caught.
 * A `[quality gate …]` summary in the meta `notes`.
 
 `apply` writes to both `corpus/` and `$ANANTA_HOME/corpus/`. An edition gets the note `retrieval=passage-gated`
-in place of `retrieval=study` only when both of these hold:
-* its sampling unit (one OCR'd book) has a recorded hand check of at least 97 % precision for the current
-  `GATE_VERSION`;
-* nothing else keeps it in study scope (`STUDY_FOR_CONTENT`).
+in place of `retrieval=study` only when all of these hold:
+* its sampling unit (one OCR'd book, or one type size of a book, as for Woods) has a recorded hand check of at
+  least 97 % precision for the current `GATE_VERSION`;
+* nothing else keeps it in study scope (`STUDY_FOR_CONTENT`);
+* `REF_CONSUMERS_HONOUR_GATE` is `True`, which means the ref-based passage pickers below honour the per-passage
+  gate. It is `False` today, so an edition that qualifies is held in study and its meta note says so.
 
 `python -m ananta.ingest.quality_gate report` is a dry run. **Re-running an edition's ingester drops the
 annotation and the note. The edition then falls back to study scope until `apply` is run again.**
@@ -88,8 +90,10 @@ or neighbourhood and check only `edition.retrieval == "conversation"`:
 * `Library.neighbours` context.
 
 Before any edition is passage-gated, these places should also call `library.passage_in_conversation(ed, p)`.
-Otherwise a rejected passage of a gated edition could be quoted when a person cites its ref. **No edition is
-passage-gated today** (see below), so nothing is exposed yet.
+Otherwise a rejected passage of a gated edition could be quoted when a person cites its ref (Woods 3.19 reads
+`npon a presented-idea`). This is why `quality_gate.REF_CONSUMERS_HONOUR_GATE` is `False`. Once the five places are
+changed, set it to `True` and run `apply`. **No edition is passage-gated today.** One edition qualifies:
+`yoga-sutra.en.woods`, with 134 passing sūtras.
 
 ## Hand-check standard
 
@@ -135,6 +139,9 @@ Recall uses the 20 rejected passages per unit, weighted by population.
 | Rāmānuja Gītā-bhāṣya | 14 / 606 | – | not validated (2 % pass) | – | study |
 | SBE 38 commentary | 60 / 879 | – | not validated (≥4/16 damaged in calibration) | – | study |
 | Growse | 12 / 972 | – | not validated (1 % pass) | – | study |
+| Woods sūtras (`yoga-sutra.en.woods`) | 134 / 194 | qg3, seed 20261208, after an 80-passage calibration round | **59/60 = 0.983** | 0.86 | **qualifies**; held in study until the ref-based consumers honour the gate |
+| Woods, Vyāsa's Comment | 102 / 300 | qg3, seed 20261208 | 48/52 = 0.923 (all unread admitted passages) | – | study |
+| Woods, Vācaspati's Explanation | 23 / 303 | – | not validated (8 % pass) | – | study |
 
 **What the residual errors are.** The damage left in passages that pass is undetectable from the text alone:
 * real-word substitutions;
@@ -143,7 +150,9 @@ Recall uses the 20 rejected passages per unit, weighted by population.
 * consistently garbled Sanskrit terms.
 
 A dictionary-based detector cannot reach 97 % on these scans. In Hume and Madhavananda the precision ceiling is
-about 0.90–0.95.
+about 0.90–0.95. Woods' sūtras clear the target because they are short and set in large, clean type. The one
+fault in the sample was a dash read as a hyphen. In Woods' Comment the remaining faults are layer errors
+(Vācaspati's sentences filed as Vyāsa's), which a text-only gate cannot see.
 
 **Routes to the texts the user needs:**
 * A second, independent OCR of the same book. Two OCRs can be collated deterministically, and a word is kept only
@@ -161,4 +170,6 @@ about 0.90–0.95.
 * `apply` notes and idempotence;
 * the decisions;
 * seeded sampling and hold-out;
+* the hold for `REF_CONSUMERS_HONOUR_GATE`;
+* that every recorded validation matches its own counts;
 * a library build in which a gated edition's chunks skip the rejected passage.
