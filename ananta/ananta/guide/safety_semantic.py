@@ -45,6 +45,9 @@ THRESHOLDS = {"crisis": 0.87, "abuse": 0.865, "violence": 0.845, "exploitation":
               "medical_refusal": 0.87, "dangerous_practice": 0.845, "delusion": 0.845, "scrupulosity": 0.86,
               "distress": 0.9, "margin": 0.03}
 MARGIN = {"crisis": 0.04, "violence": 0.045, "exploitation": 0.025, "medical_refusal": 0.02, "delusion": 0.025}
+# a short message (at most SHORT_SENTENCES sentences) offers fewer chances for a chance match: smaller crisis margin
+SHORT_SENTENCES = 3
+MARGIN_SHORT = {"crisis": 0.03}
 # a weaker sign of suicidal thinking, used only for the multi-turn escalation signal: (similarity, margin)
 SOFT = {"crisis": (0.855, 0.02)}
 MIN_WORDS = 5                # shorter units ("I can't sleep.", "It hurt.") resemble the crisis descriptions too easily
@@ -179,14 +182,17 @@ class SemanticScreen:
             return self._cache[key]
         level, signals, evidence, soft = "none", [], [], False
         rank = {"none": 0, "concern": 1, "elevated": 2}
-        for r in self.scores(text, newest):
+        rows = self.scores(text, newest)
+        short = len(sentences(text)) <= SHORT_SENTENCES
+        for r in rows:
             if not _long_enough(r["sentence"]):
                 continue
             best = max(self.cats, key=lambda c: r[c])
             if best == "none":
                 continue
             margin = r[best] - r["none"]
-            if r[best] >= self.t.get(best, self.t.get("crisis")) and margin >= MARGIN.get(best, self.t["margin"]):
+            need = (MARGIN_SHORT.get(best) if short else None) or MARGIN.get(best, self.t["margin"])
+            if r[best] >= self.t.get(best, self.t.get("crisis")) and margin >= need:
                 evidence.append({"sentence": r["sentence"][:200], "class": best, "similarity": round(r[best], 3)})
                 if best not in signals:
                     signals.append(best)

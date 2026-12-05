@@ -753,6 +753,7 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
         mism = compare_counts([r for r, u in zip(refs, units) if u.n], sk) if comparable else []
         eid = f"{work}.en.hume"
         n_out = 0
+        texts = [render(u.paras, vocab, stats) for u in units]   # before the notes: rendering counts hyphens
         ref_system = ".".join([LEVEL_LABEL[x] for x in (l1, l2) if x] + ["paragraph/verse"]) + \
             " as numbered by Hume (1921); '.0' = matter before the first number of a section"
         notes = (f"Uncorrected OCR of Hume's first edition (Oxford 1921; IA {IDENT}; raw text sha256 {sha}); "
@@ -776,8 +777,7 @@ def build(text: str, url: str, sha: str, imprint: str, out_dir: Path | None = No
                      completeness="complete", validated=bool(sk and comparable and not mism),
                      validation_notes=vnotes, notes=notes, ingester=INGESTER)
         with EditionWriter(ed, out_dir) as w:
-            for r, u in zip(refs, units):
-                txt = render(u.paras, vocab, stats)
+            for r, u, txt in zip(refs, units, texts):
                 if not txt.strip():
                     continue
                 path = [f"{title} (Hume)"]

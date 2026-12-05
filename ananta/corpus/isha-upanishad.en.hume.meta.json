@@ -17,9 +17,9 @@
  "completeness": "complete",
  "validated": true,
  "validation_notes": "18 units; numbered sections compared with isha-upanishad.sa.gretil (comparable); all section counts agree; numbering issues 0: ",
- "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 1 and running heads 3 removed; 4 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (10) moved to extra.topic; hyphenation joined 0, compound hyphens kept 0; verse line breaks kept 0; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
+ "notes": "Uncorrected OCR of Hume's first edition (Oxford 1921; IA thirteenprincip00humegoog; raw text sha256 881e55030dc1f45e90000755a5b85faa83bcd4f97bf40f2714a7df23a677a712); title page read as 'OXFORD UNIVERSITY PRESS LONDON EDINBURGH GLASGOW NEW YORK TORONTO MELBOURNE CAPE TOWN BOMBAY 1921'. Mechanical cleanup only: page numbers 1 and running heads 3 removed; 4 page-foot footnote blocks moved to extra.footnotes; Hume's topic headings (10) moved to extra.topic; hyphenation joined 1, compound hyphens kept 1; verse line breaks kept 34; inline [n] paragraph markers split 0. Inline footnote marks and OCR errors (e.g. diacritics lost, 'I' for '!') are left as printed by the OCR. retrieval=study: uncorrected 1921 OCR; spot check of 30 random passages across the 13 Hume editions: 4/30 (13%) seriously defective (footnote or topic heading run into the text, garbled key words), 17/30 minor OCR damage (mostly in parenthesised Sanskrit terms), 9/30 clean.",
  "ingester": "ananta.ingest.hume_upanishads",
- "ingested_at": "2026-12-05T01:43:23+00:00",
+ "ingested_at": "2026-12-05T02:01:17+00:00",
  "stats": {
   "passages": 18,
   "chars": 5535,
