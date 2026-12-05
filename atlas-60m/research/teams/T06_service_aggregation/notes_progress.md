@@ -9,3 +9,5 @@ Findings so far:
 - KBS: Cerberus-backed, acquisitions (American Maintenance, Capital Contractors), 75,000 client locations (C/D)
 - Jan-Pro Vazquez 9th Cir 2019/2021 ABC test applies to franchisor; Coverall Awuah (D. Mass 2010) franchisees misclassified; CleanNet $7.5M settlement 2013 (B/C)
 - IL 225 ILCS 447/25-10 private security contractor: age 21 + 3 yrs managerial experience; agency needs licensee-in-charge (A)
+- sources.jsonl written (38). Next: opportunities.jsonl (19 records), REPORT.md.
+- Top 3 planned: T06-001 small-commercial janitorial (sub->W2), T06-002 student-housing turnover + common-area cleaning, T06-003 storefront window/pressure-wash route.

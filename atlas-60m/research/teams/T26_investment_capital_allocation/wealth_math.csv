@@ -1,0 +1,116 @@
+section,scenario,rate_pct,years,target_usd,value,unit,grade,notes
+1_constant_annual_contribution,"Level end-of-year contribution, age 19->50, target $60M nominal",5.0,31,60000000.0,847927.22,USD/yr,E,PMT = FV*r/((1+r)^31-1); returns are after all fees and taxes (net)
+1_constant_annual_contribution,"Level end-of-year contribution, age 19->50, target $60M nominal",7.0,31,60000000.0,587814.37,USD/yr,E,PMT = FV*r/((1+r)^31-1); returns are after all fees and taxes (net)
+1_constant_annual_contribution,"Level end-of-year contribution, age 19->50, target $60M nominal",10.0,31,60000000.0,329772.84,USD/yr,E,PMT = FV*r/((1+r)^31-1); returns are after all fees and taxes (net)
+1_constant_annual_contribution,"Level end-of-year contribution, age 19->50, target $60M nominal",15.0,31,60000000.0,119770.78,USD/yr,E,PMT = FV*r/((1+r)^31-1); returns are after all fees and taxes (net)
+1_constant_annual_contribution,"Level end-of-year contribution, age 19->50, target $60M nominal",20.0,31,60000000.0,42275.62,USD/yr,E,PMT = FV*r/((1+r)^31-1); returns are after all fees and taxes (net)
+1_constant_annual_contribution,"Level end-of-year contribution, target $60M in 2026 dollars (=129M nominal at 2.5% CPI)",5.0,31,129000406.11352985,1823049.27,USD/yr,E,Nominal return; inflation 2.5%/yr assumed (1996-2025 CPI CAGR 2.52%)
+1_constant_annual_contribution,"Level end-of-year contribution, target $60M in 2026 dollars (=129M nominal at 2.5% CPI)",7.0,31,129000406.11352985,1263804.86,USD/yr,E,Nominal return; inflation 2.5%/yr assumed (1996-2025 CPI CAGR 2.52%)
+1_constant_annual_contribution,"Level end-of-year contribution, target $60M in 2026 dollars (=129M nominal at 2.5% CPI)",10.0,31,129000406.11352985,709013.84,USD/yr,E,Nominal return; inflation 2.5%/yr assumed (1996-2025 CPI CAGR 2.52%)
+1_constant_annual_contribution,"Level end-of-year contribution, target $60M in 2026 dollars (=129M nominal at 2.5% CPI)",15.0,31,129000406.11352985,257507.98,USD/yr,E,Nominal return; inflation 2.5%/yr assumed (1996-2025 CPI CAGR 2.52%)
+1_constant_annual_contribution,"Level end-of-year contribution, target $60M in 2026 dollars (=129M nominal at 2.5% CPI)",20.0,31,129000406.11352985,90892.86,USD/yr,E,Nominal return; inflation 2.5%/yr assumed (1996-2025 CPI CAGR 2.52%)
+2_growing_contribution,"Year-1 contribution if contributions grow 10%/yr (rising owner earnings), $60M nominal",5.0,31,60000000.0,204690.09,USD in year 1,E,Contribution in year 31 = year1 x 1.1^30 = 17.4x year 1
+2_growing_contribution,Year-31 contribution under same 10%/yr growth path,5.0,31,60000000.0,3571719.74,USD in year 31,E,
+2_growing_contribution,"Year-1 contribution if contributions grow 10%/yr (rising owner earnings), $60M nominal",7.0,31,60000000.0,162907.29,USD in year 1,E,Contribution in year 31 = year1 x 1.1^30 = 17.4x year 1
+2_growing_contribution,Year-31 contribution under same 10%/yr growth path,7.0,31,60000000.0,2842634.76,USD in year 31,E,
+2_growing_contribution,"Year-1 contribution if contributions grow 10%/yr (rising owner earnings), $60M nominal",10.0,31,60000000.0,110919.78,USD in year 1,E,Contribution in year 31 = year1 x 1.1^30 = 17.4x year 1
+2_growing_contribution,Year-31 contribution under same 10%/yr growth path,10.0,31,60000000.0,1935483.87,USD in year 31,E,
+2_growing_contribution,"Year-1 contribution if contributions grow 10%/yr (rising owner earnings), $60M nominal",15.0,31,60000000.0,52678.53,USD in year 1,E,Contribution in year 31 = year1 x 1.1^30 = 17.4x year 1
+2_growing_contribution,Year-31 contribution under same 10%/yr growth path,15.0,31,60000000.0,919208.89,USD in year 31,E,
+2_growing_contribution,"Year-1 contribution if contributions grow 10%/yr (rising owner earnings), $60M nominal",20.0,31,60000000.0,22585.49,USD in year 1,E,Contribution in year 31 = year1 x 1.1^30 = 17.4x year 1
+2_growing_contribution,Year-31 contribution under same 10%/yr growth path,20.0,31,60000000.0,394103.38,USD in year 31,E,
+3_lump_sum_today,Single investment today that compounds to $60M at 50,5.0,31,60000000.0,13221568.49,USD,E,No further contributions
+3_lump_sum_today,Single investment today that compounds to $60M at 50,7.0,31,60000000.0,7366380.4,USD,E,No further contributions
+3_lump_sum_today,Single investment today that compounds to $60M at 50,10.0,31,60000000.0,3125921.09,USD,E,No further contributions
+3_lump_sum_today,Single investment today that compounds to $60M at 50,15.0,31,60000000.0,787985.45,USD,E,No further contributions
+3_lump_sum_today,Single investment today that compounds to $60M at 50,20.0,31,60000000.0,210636.01,USD,E,No further contributions
+4_late_start,Level contribution needed if saving/investing only from age 30 to 50 (20 yrs),5.0,20,60000000.0,1814555.23,USD/yr,E,Shows cost of delay; business-building years 19-30 produce no investable surplus
+4_late_start,Level contribution needed if saving/investing only from age 30 to 50 (20 yrs),7.0,20,60000000.0,1463575.54,USD/yr,E,Shows cost of delay; business-building years 19-30 produce no investable surplus
+4_late_start,Level contribution needed if saving/investing only from age 30 to 50 (20 yrs),10.0,20,60000000.0,1047577.49,USD/yr,E,Shows cost of delay; business-building years 19-30 produce no investable surplus
+4_late_start,Level contribution needed if saving/investing only from age 30 to 50 (20 yrs),15.0,20,60000000.0,585688.22,USD/yr,E,Shows cost of delay; business-building years 19-30 produce no investable surplus
+4_late_start,Level contribution needed if saving/investing only from age 30 to 50 (20 yrs),20.0,20,60000000.0,321391.84,USD/yr,E,Shows cost of delay; business-building years 19-30 produce no investable surplus
+5_savings_outcome,"Ending wealth at 50 from saving $25,000/yr for 31 yrs",5.0,31,,1769019.75,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $25,000/yr for 31 yrs",7.0,31,,2551826.03,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $25,000/yr for 31 yrs",10.0,31,,4548585.62,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $100,000/yr for 31 yrs",5.0,31,,7076078.99,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $100,000/yr for 31 yrs",7.0,31,,10207304.14,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $100,000/yr for 31 yrs",10.0,31,,18194342.5,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $250,000/yr for 31 yrs",5.0,31,,17690197.47,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $250,000/yr for 31 yrs",7.0,31,,25518260.34,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $250,000/yr for 31 yrs",10.0,31,,45485856.24,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $500,000/yr for 31 yrs",5.0,31,,35380394.94,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $500,000/yr for 31 yrs",7.0,31,,51036520.68,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $500,000/yr for 31 yrs",10.0,31,,90971712.48,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $1,000,000/yr for 31 yrs",5.0,31,,70760789.88,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $1,000,000/yr for 31 yrs",7.0,31,,102073041.37,USD,E,Level contributions; net return
+5_savings_outcome,"Ending wealth at 50 from saving $1,000,000/yr for 31 yrs",10.0,31,,181943424.96,USD,E,Level contributions; net return
+6_tax_drag,Roth/tax-free wrapper (0% tax),7.0,31,,8.15,ending multiple of $1,E,effective after-tax CAGR = 7.00%
+6_tax_drag,"Taxable index buy-and-hold: 1.5% dividend taxed yearly at 28.75% (20% LTCG+3.8% NIIT+4.95% IL), gains taxed at end at 28.75%",7.0,31,,5.7,ending multiple of $1,E,effective after-tax CAGR = 5.77%
+6_tax_drag,"Same buy-and-hold but held until death: step-up in basis (section 1014) wipes embedded gain (benefits heirs, not the founder at 50)",7.0,31,,7.19,ending multiple of $1,E,effective after-tax CAGR = 6.57%
+6_tax_drag,Active/short-term strategy: all return taxed yearly at 45.75% (37%+3.8%+4.95%),7.0,31,,3.18,ending multiple of $1,E,effective after-tax CAGR = 3.80%
+6_tax_drag,Roth/tax-free wrapper (0% tax),10.0,31,,19.19,ending multiple of $1,E,effective after-tax CAGR = 10.00%
+6_tax_drag,"Taxable index buy-and-hold: 1.5% dividend taxed yearly at 28.75% (20% LTCG+3.8% NIIT+4.95% IL), gains taxed at end at 28.75%",10.0,31,,12.91,ending multiple of $1,E,effective after-tax CAGR = 8.60%
+6_tax_drag,"Same buy-and-hold but held until death: step-up in basis (section 1014) wipes embedded gain (benefits heirs, not the founder at 50)",10.0,31,,16.99,ending multiple of $1,E,effective after-tax CAGR = 9.57%
+6_tax_drag,Active/short-term strategy: all return taxed yearly at 45.75% (37%+3.8%+4.95%),10.0,31,,5.14,ending multiple of $1,E,effective after-tax CAGR = 5.42%
+7_exit_value_needed,"Equity value at exit (100% owned, no other assets), exit at age 35, no QSBS",6.0,15,60000000.0,35138110.38,USD pre-tax equity,E,After-tax proceeds compound at 6%/yr to 50; exit tax 28.75%; after-tax needed = 25.0M
+7_exit_value_needed,"Equity value at exit, exit at age 35, with QSBS 100% exclusion on first $15M gain",6.0,15,60000000.0,29085478.8,USD pre-tax equity,E,"Requires qualifying C-corp stock held 5+ yrs, not an excluded service field (health, consulting, financial services etc.)"
+7_exit_EBITDA_needed,"EBITDA needed at exit age 35 (no QSBS, debt-free sale) at 3x EV/EBITDA",6.0,15,60000000.0,11712703.46,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 35 (no QSBS, debt-free sale) at 4x EV/EBITDA",6.0,15,60000000.0,8784527.59,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 35 (no QSBS, debt-free sale) at 6x EV/EBITDA",6.0,15,60000000.0,5856351.73,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 35 (no QSBS, debt-free sale) at 8x EV/EBITDA",6.0,15,60000000.0,4392263.8,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 35 (no QSBS, debt-free sale) at 12x EV/EBITDA",6.0,15,60000000.0,2928175.86,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_value_needed,"Equity value at exit (100% owned, no other assets), exit at age 40, no QSBS",6.0,10,60000000.0,47022718.06,USD pre-tax equity,E,After-tax proceeds compound at 6%/yr to 50; exit tax 28.75%; after-tax needed = 33.5M
+7_exit_value_needed,"Equity value at exit, exit at age 40, with QSBS 100% exclusion on first $15M gain",6.0,10,60000000.0,40970086.48,USD pre-tax equity,E,"Requires qualifying C-corp stock held 5+ yrs, not an excluded service field (health, consulting, financial services etc.)"
+7_exit_EBITDA_needed,"EBITDA needed at exit age 40 (no QSBS, debt-free sale) at 3x EV/EBITDA",6.0,10,60000000.0,15674239.35,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 40 (no QSBS, debt-free sale) at 4x EV/EBITDA",6.0,10,60000000.0,11755679.51,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 40 (no QSBS, debt-free sale) at 6x EV/EBITDA",6.0,10,60000000.0,7837119.68,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 40 (no QSBS, debt-free sale) at 8x EV/EBITDA",6.0,10,60000000.0,5877839.76,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 40 (no QSBS, debt-free sale) at 12x EV/EBITDA",6.0,10,60000000.0,3918559.84,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_value_needed,"Equity value at exit (100% owned, no other assets), exit at age 45, no QSBS",6.0,5,60000000.0,62927004.03,USD pre-tax equity,E,After-tax proceeds compound at 6%/yr to 50; exit tax 28.75%; after-tax needed = 44.8M
+7_exit_value_needed,"Equity value at exit, exit at age 45, with QSBS 100% exclusion on first $15M gain",6.0,5,60000000.0,56874372.45,USD pre-tax equity,E,"Requires qualifying C-corp stock held 5+ yrs, not an excluded service field (health, consulting, financial services etc.)"
+7_exit_EBITDA_needed,"EBITDA needed at exit age 45 (no QSBS, debt-free sale) at 3x EV/EBITDA",6.0,5,60000000.0,20975668.01,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 45 (no QSBS, debt-free sale) at 4x EV/EBITDA",6.0,5,60000000.0,15731751.01,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 45 (no QSBS, debt-free sale) at 6x EV/EBITDA",6.0,5,60000000.0,10487834.01,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 45 (no QSBS, debt-free sale) at 8x EV/EBITDA",6.0,5,60000000.0,7865875.5,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 45 (no QSBS, debt-free sale) at 12x EV/EBITDA",6.0,5,60000000.0,5243917.0,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_value_needed,"Equity value at exit (100% owned, no other assets), exit at age 50, no QSBS",6.0,0,60000000.0,84210526.32,USD pre-tax equity,E,After-tax proceeds compound at 6%/yr to 50; exit tax 28.75%; after-tax needed = 60.0M
+7_exit_value_needed,"Equity value at exit, exit at age 50, with QSBS 100% exclusion on first $15M gain",6.0,0,60000000.0,78157894.74,USD pre-tax equity,E,"Requires qualifying C-corp stock held 5+ yrs, not an excluded service field (health, consulting, financial services etc.)"
+7_exit_EBITDA_needed,"EBITDA needed at exit age 50 (no QSBS, debt-free sale) at 3x EV/EBITDA",6.0,0,60000000.0,28070175.44,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 50 (no QSBS, debt-free sale) at 4x EV/EBITDA",6.0,0,60000000.0,21052631.58,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 50 (no QSBS, debt-free sale) at 6x EV/EBITDA",6.0,0,60000000.0,14035087.72,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 50 (no QSBS, debt-free sale) at 8x EV/EBITDA",6.0,0,60000000.0,10526315.79,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+7_exit_EBITDA_needed,"EBITDA needed at exit age 50 (no QSBS, debt-free sale) at 12x EV/EBITDA",6.0,0,60000000.0,7017543.86,USD EBITDA,E,3-4x: small owner-operated firms; 5-7x: lower middle market (search-fund median 5.7x); 8-12x: scaled platforms / strategic buyers
+8_ownership_dilution,Enterprise value needed at age-40 exit if founder owns 100% (no debt),6.0,10,60000000.0,47022718.06,USD enterprise value,E,"Outside equity (backers, partners, search-fund style) dilutes; search funds typically give searcher ~20-30% (E)"
+8_ownership_dilution,Enterprise value needed at age-40 exit if founder owns 60% (no debt),6.0,10,60000000.0,78371196.76,USD enterprise value,E,"Outside equity (backers, partners, search-fund style) dilutes; search funds typically give searcher ~20-30% (E)"
+8_ownership_dilution,Enterprise value needed at age-40 exit if founder owns 30% (no debt),6.0,10,60000000.0,156742393.52,USD enterprise value,E,"Outside equity (backers, partners, search-fund style) dilutes; search funds typically give searcher ~20-30% (E)"
+8_ownership_dilution,Enterprise value needed at age-40 exit if founder owns 15% (no debt),6.0,10,60000000.0,313484787.04,USD enterprise value,E,"Outside equity (backers, partners, search-fund style) dilutes; search funds typically give searcher ~20-30% (E)"
+9_paths,Path A 'high earner saver': saves $150k/yr ages 26-50 at 7% net,7,25,60000000.0,9487355.66,USD at 50,E,Typical well-paid professional; falls far short
+9_paths,Path B 'owner-operator': saves $400k/yr ages 28-50 at 7% net (owner earnings ~$800k pre-tax),7,23,60000000.0,21374456.36,USD at 50,E,Still short: savings alone rarely reach $60M
+9_paths,"Path C 'build-and-sell': $5M EBITDA business sold at 40 for 6x ($30M), QSBS on $15M, plus $250k/yr savings ages 28-40",6,31,60000000.0,55019606.17,USD at 50,E,After-tax proceeds 25.7M; compounding 6% after tax post-exit
+9_paths,"Path D 'hold-and-compound': $1M EBITDA at 30 growing 15%/yr to 50, valued 6x (unsold, 100% owned)",15,20,60000000.0,98199224.36,USD equity value at 50,E,"EBITDA at 50 = 16.4M; value pre-tax, illiquid; step-up at death avoids gain tax"
+9_paths,Path D' same but 10%/yr EBITDA growth,10,20,60000000.0,40364999.7,USD equity value at 50,E,EBITDA at 50 = 6.7M
+10_DFA_2026Q2_asset_mix,Top 0.1%: corp equities & MF % of assets,,,,57.3,% of assets,A,Includes closely held private C/S-corp shares (not separable)
+10_DFA_2026Q2_asset_mix,Top 0.1%: unincorporated (private) business % of assets,,,,17.0,% of assets,A,LLCs/partnerships/sole props incl. rental RE held in businesses
+10_DFA_2026Q2_asset_mix,Top 0.1%: real estate (owner-occupied) % of assets,,,,7.0,% of assets,A,
+10_DFA_2026Q2_asset_mix,Top 0.1%: DC pensions (401k/IRA-type) % of assets,,,,0.8,% of assets,A,Retirement accounts are trivial at the top
+10_DFA_2026Q2_asset_mix,Top 0.1%: net worth ($ trillion),,,,27.87,USD trillion,A,
+10_DFA_2026Q2_asset_mix,Next 0.9% (99-99.9): corp equities & MF % of assets,,,,50.2,% of assets,A,Includes closely held private C/S-corp shares (not separable)
+10_DFA_2026Q2_asset_mix,Next 0.9% (99-99.9): unincorporated (private) business % of assets,,,,12.3,% of assets,A,LLCs/partnerships/sole props incl. rental RE held in businesses
+10_DFA_2026Q2_asset_mix,Next 0.9% (99-99.9): real estate (owner-occupied) % of assets,,,,14.1,% of assets,A,
+10_DFA_2026Q2_asset_mix,Next 0.9% (99-99.9): DC pensions (401k/IRA-type) % of assets,,,,5.2,% of assets,A,Retirement accounts are trivial at the top
+10_DFA_2026Q2_asset_mix,Next 0.9% (99-99.9): net worth ($ trillion),,,,32.45,USD trillion,A,
+10_DFA_2026Q2_asset_mix,Next 9%: corp equities & MF % of assets,,,,33.4,% of assets,A,Includes closely held private C/S-corp shares (not separable)
+10_DFA_2026Q2_asset_mix,Next 9%: unincorporated (private) business % of assets,,,,7.4,% of assets,A,LLCs/partnerships/sole props incl. rental RE held in businesses
+10_DFA_2026Q2_asset_mix,Next 9%: real estate (owner-occupied) % of assets,,,,21.0,% of assets,A,
+10_DFA_2026Q2_asset_mix,Next 9%: DC pensions (401k/IRA-type) % of assets,,,,10.6,% of assets,A,Retirement accounts are trivial at the top
+10_DFA_2026Q2_asset_mix,Next 9%: net worth ($ trillion),,,,67.63,USD trillion,A,
+10_DFA_2026Q2_asset_mix,Next 40%: corp equities & MF % of assets,,,,11.8,% of assets,A,Includes closely held private C/S-corp shares (not separable)
+10_DFA_2026Q2_asset_mix,Next 40%: unincorporated (private) business % of assets,,,,3.8,% of assets,A,LLCs/partnerships/sole props incl. rental RE held in businesses
+10_DFA_2026Q2_asset_mix,Next 40%: real estate (owner-occupied) % of assets,,,,37.3,% of assets,A,
+10_DFA_2026Q2_asset_mix,Next 40%: DC pensions (401k/IRA-type) % of assets,,,,10.9,% of assets,A,Retirement accounts are trivial at the top
+10_DFA_2026Q2_asset_mix,Next 40%: net worth ($ trillion),,,,53.43,USD trillion,A,
+10_DFA_2026Q2_asset_mix,Bottom 50%: corp equities & MF % of assets,,,,3.6,% of assets,A,Includes closely held private C/S-corp shares (not separable)
+10_DFA_2026Q2_asset_mix,Bottom 50%: unincorporated (private) business % of assets,,,,1.6,% of assets,A,LLCs/partnerships/sole props incl. rental RE held in businesses
+10_DFA_2026Q2_asset_mix,Bottom 50%: real estate (owner-occupied) % of assets,,,,46.9,% of assets,A,
+10_DFA_2026Q2_asset_mix,Bottom 50%: DC pensions (401k/IRA-type) % of assets,,,,8.0,% of assets,A,Retirement accounts are trivial at the top
+10_DFA_2026Q2_asset_mix,Bottom 50%: net worth ($ trillion),,,,4.28,USD trillion,A,

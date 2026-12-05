@@ -1,0 +1,42 @@
+== Single SBA acquisitions ==
+{'name': 'Tiny route biz (no SBA logic; illustrative)', 'sde': 60000, 'price': 120000, 'project': 129800, 'buyer_cash': 6490, 'seller_standby': 6490, 'sba_loan': 116820, 'annual_debt_service': 18332, 'ebitda_after_owner_pay': 20000, 'DSC': 1.09, 'approx_free_cash_after_tax': -1040, 'owner_total_take_yr1': 38960}
+{'name': 'Sub-$1M median (BizBuySell <$1M: SDE $123k @2.3x)', 'sde': 123000, 'price': 282900, 'project': 319216, 'buyer_cash': 15961, 'seller_standby': 15961, 'sba_loan': 287294, 'annual_debt_service': 45083, 'ebitda_after_owner_pay': 63000, 'DSC': 1.4, 'approx_free_cash_after_tax': 7802, 'owner_total_take_yr1': 67802}
+{'name': 'Service median (SDE $157k @2.5x)', 'sde': 157000, 'price': 392500, 'project': 438200, 'buyer_cash': 21910, 'seller_standby': 21910, 'sba_loan': 394380, 'annual_debt_service': 61888, 'ebitda_after_owner_pay': 87000, 'DSC': 1.41, 'approx_free_cash_after_tax': 11098, 'owner_total_take_yr1': 81098}
+{'name': 'Target platform (SDE $400k @3.0x)', 'sde': 400000, 'price': 1200000, 'project': 1348000, 'buyer_cash': 67400, 'seller_standby': 67400, 'sba_loan': 1213200, 'annual_debt_service': 190381, 'ebitda_after_owner_pay': 290000, 'DSC': 1.52, 'approx_free_cash_after_tax': 50917, 'owner_total_take_yr1': 160917}
+{'name': 'Target platform (SDE $400k @3.5x)', 'sde': 400000, 'price': 1400000, 'project': 1556000, 'buyer_cash': 77800, 'seller_standby': 77800, 'sba_loan': 1400400, 'annual_debt_service': 219757, 'ebitda_after_owner_pay': 290000, 'DSC': 1.32, 'approx_free_cash_after_tax': 25213, 'owner_total_take_yr1': 135213}
+{'name': 'Larger (SDE $900k @3.7x, QoE)', 'sde': 900000, 'price': 3330000, 'project': 3663200, 'buyer_cash': 183160, 'seller_standby': 183160, 'sba_loan': 3296880, 'annual_debt_service': 517361, 'ebitda_after_owner_pay': 750000, 'DSC': 1.45, 'approx_free_cash_after_tax': 109810, 'owner_total_take_yr1': 259810}
+
+== Roll-up: platform + add-ons (Business Expansion DSC 1.15, equity waivable) ==
+yr1: EBITDA $307,400  debt $1,200,642
+yr2: EBITDA $505,844  debt $1,484,651
+yr3: EBITDA $716,195  debt $1,668,196
+yr4: EBITDA $939,166  debt $1,738,949
+yr5: EBITDA $1,175,516  debt $1,683,504
+yr6: EBITDA $1,426,047  debt $1,487,294
+yr7: EBITDA $1,691,610  debt $1,134,502
+yr8: EBITDA $1,793,107  debt $209,131
+yr9: EBITDA $1,900,693  debt $0
+yr10: EBITDA $2,014,735  debt $0
+Exit at 4.0x EBITDA: EV $8,058,939, equity $8,058,939; founder @100% $8,058,939, @70% $5,641,257
+Exit at 6.0x EBITDA: EV $12,088,408, equity $12,088,408; founder @100% $12,088,408, @70% $8,461,886
+Exit at 8.0x EBITDA: EV $16,117,878, equity $16,117,878; founder @100% $16,117,878, @70% $11,282,514
+
+== Search-fund economics to searcher (Yale T22-S004 framing) ==
+equity $5M, MOIC 1.6x, searcher 25%: ~$0.75M (pre-tax, ignoring prefs)
+equity $5M, MOIC 3.0x, searcher 25%: ~$2.50M (pre-tax, ignoring prefs)
+equity $10M, MOIC 3.0x, searcher 25%: ~$5.00M (pre-tax, ignoring prefs)
+equity $10M, MOIC 4.75x, searcher 25%: ~$9.38M (pre-tax, ignoring prefs)
+
+== Independent-sponsor style split (E) ==
+$3M equity, 1.5x over 6 yrs -> sponsor, investors: (225000, 4275000)
+$3M equity, 3.0x over 6 yrs -> sponsor, investors: (1255482, 7744518)
+$3M equity, 5.0x over 6 yrs -> sponsor, investors: (2695482, 12304518)
+
+== Compounding needed to reach $60M by age 50 ==
+start age 24 with $100,000: required after-tax CAGR 27.9% over 26 yrs
+start age 26 with $250,000: required after-tax CAGR 25.7% over 24 yrs
+start age 30 with $1,000,000: required after-tax CAGR 22.7% over 20 yrs
+$100k at 24 compounding 15%: $3.8M at 50
+$100k at 24 compounding 20%: $11.4M at 50
+$100k at 24 compounding 25%: $33.1M at 50
+$100k at 24 compounding 30%: $91.7M at 50
