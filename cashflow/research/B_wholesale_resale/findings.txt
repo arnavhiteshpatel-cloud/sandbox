@@ -1,0 +1,122 @@
+TEAM B - WHOLESALE AND RESALE (authorized suppliers, drop ship, NOS, B2B parts)
+Retrieved 2026-12-05. Read-only: nothing bought, listed, applied for or contacted. Labels per coordination/EVIDENCE_STANDARD.md.
+Raw evidence: evidence_log.csv (24 items). Model: dropship_unit_economics_model.csv. All 20 ideas: opportunities.jsonl.
+(findings.md write was refused by the tool layer; per protocol this is findings.txt.)
+Budget: ~19 web searches, ~15 fetches. The shared web-search cap was hit before a Zoro-marketplace check (UNKNOWN).
+
+VERDICT
+No resale idea survives the owner's gates. 20 ideas, 20 REJECT. The one structurally new lead the brief asked for -
+an authorized-distributor drop-ship programme for a part-numbered B2B consumable (Pentair Everpure) - removes the
+policy objections that killed prior work (written online-reseller agreement naming eBay/Amazon, MAP, distributor
+blind drop ship) but fails on price and discovery:
+ 1. Authorized price floor > marketplace clearing price: Everpure MC2 advertised at $104.26 by authorized sellers
+    (OBSERVED WebstaurantStore; THIRD-PARTY Fresh Water Systems) while the family cleared on eBay at ~$75 each
+    (EV9612-22 x6 sold $450, THIRD-PARTY snippet). Same pattern as prior team C's Allen-Bradley finding (eBay 68-87%
+    below distributor). Grey/surplus supply sets eBay price; authorized sellers cannot follow it.
+ 2. At MAP a newcomer is identical to WebstaurantStore, Fresh Water Systems, Ferguson, Zoro, RestaurantSupply.com,
+    Kitchen Restock (same price, free shipping, reviews), which already capture the demand ("400+ / 350+ bought in
+    past months", THIRD-PARTY).
+ 3. OEMs increasingly forbid what a part-number reseller needs: GE Appliances bans online/marketplace parts resale
+    without written consent (OBSERVED); Nivel bans a third party running a dealer's internet sales (OBSERVED);
+    Pentair requires per-URL/storefront approval (OBSERVED).
+Where drop ship is easy and policy-light (CWR marine: no fee, no minimum, blind, OBSERVED), the same feed is sold as
+a turnkey integration via Inventory Source and Flxpoint (OBSERVED) -> the generic dropship model the owner already
+failed with.
+
+1. SURVEY - 20 MECHANISMS AND KILL REASONS
+B-01 Pentair Everpure authorized online reseller, distributor drop ship - MAP (~$104) above eBay clearing (~$75); incumbents at identical MAP. Deep dive s3.
+B-02 CWR marine blind drop ship -> eBay/own site - commodity feed; $9.95/order shipping kills <~$100 tickets. Deep dive s4.
+B-03 OEM appliance parts (GE, Samsung) via Marcone/Encompass/Reliable - GE bans websites/marketplaces without consent (OBSERVED).
+B-04 Golf-car parts via Nivel - IMAP bans third-party internet sales for a dealer (OBSERVED); accounts gated.
+B-05 MSC ResaleLink blind-ship MRO - industrial-distributor status + resale cert + >=$10k/yr (THIRD-PARTY; 403); buyers can buy from MSC.
+B-06 Parts Town Marketplace seller - approved suppliers/distributors only; no supply advantage.
+B-07 Industrial NOS lots -> surplus buyers (Radwell Sell Us Your Parts) - undisclosed offers; physical handling; overlaps prior C-05.
+B-08 Dead-stock listing service for small distributors - 10-15 min/SKU listing + messages; cold acquisition; slow sell-through.
+B-09 High-ticket MAP equipment (Manitowoc ice machines) - warranty labour by contracted service only; freight damage/returns; incumbents.
+B-10 Vestil/material-handling drop ship - Zoro alone lists 23,000+ Vestil results; no published drop-ship terms.
+B-11 A&I tractor parts dealer -> eBay - vendor-only with credit check; no drop-ship terms found.
+B-12 Franklin Machine Products foodservice parts - no dealer drop-ship programme found.
+B-13 Fresh Water Systems dealer drop ship - supplier sells retail at the same price.
+B-14 EOL electronic components brokering - counterfeit liability, testing, expertise.
+B-15 Classic/aftermarket auto drop ship ($4/order) - prior C-02 unchanged.
+B-16 Coastal Pet drop ship ($150 min) - generic consumer dropship.
+B-17 Faire wholesale -> marketplaces - generic consumer resale.
+B-18 Marketplace operator for a small manufacturer - no evidence; cold outreach then new-seller discovery.
+B-19 Amazon/Keepa consumables - FBA/OA already rejected; Keepa licensed third-party (EUR 49+/mo).
+B-20 Distributor-vs-eBay MRO gap scanner - prior C-01: gap negative.
+
+2. SOLD-PRICE EVIDENCE WITHIN PLATFORM TERMS
+- eBay Product Research: "Sellers with access to Seller Hub can use Product research", "the last 3 years of eBay
+  sales data" (OBSERVED, ebay.com help id=4853). Free, manual only; owner's eBay seller account qualifies.
+- eBay robots.txt prohibits automated access; Jan-2026 User Agreement bans scraping bots; Marketplace Insights API
+  is limited release (prior team C, OBSERVED/THIRD-PARTY). => manual sampling only (~20-50 part numbers/hour).
+- Amazon "bought in past month" badges: manual. Keepa: licensed API, price/rank not unit sales (THIRD-PARTY).
+- Retailer counters (RestaurantSupply.com, Kitchen Restock) usable as THIRD-PARTY demand signals (direct fetch 403).
+- We did not fetch eBay pages (robots.txt); every eBay figure here is a search snippet labelled THIRD-PARTY.
+
+3. DEEP DIVE B-01 PENTAIR EVERPURE
+Programme (OBSERVED, PDFs downloaded and read): Online Reseller = approved to resell "through an online website or
+third-party marketplace (such as Amazon or eBay)"; approval per URL/storefront; buy only from Pentair or a Pentair
+distributor; end users only; sell-through data on request; penalties written warning (24h) -> 30-day -> 90-day
+suspension -> 1-year termination. MAP Policy effective 2026-01-01 covers Everpure, OptiPure, Manitowoc, Koolaire;
+bans auctions without MAP reserve; bans below-MAP login prices incl. Amazon Business; holds the distributor liable
+for unauthorized resellers (makes distributors cautious about newcomers).
+Prices: EV961256 2023 list $165.90 (OBSERVED, 2023 Everpure & Shurflo price list PDF); MSRP now $185.95
+(THIRD-PARTY FreshWater); WebstaurantStore $104.26 each, $96.54 in 6-case, free shipping w/ Plus, 6 reviews
+(OBSERVED); FreshWater $104.26 (THIRD-PARTY) -> MAP ~ $104.26 (ESTIMATED; MAP list page 403); eBay EV9612-22 x6 sold
+$450 = $75 each (THIRD-PARTY). Dealer cost UNKNOWN (FreshWater: pricing by volume, no price sheets published).
+Unit economics (ESTIMATED; dealer cost 40/45/50% of MSRP = $74.38/$83.68/$92.97; ship $10; eBay 13.6%+$0.40+3%
+promo; card 2.9%+$0.30; returns 4% with half resalable less 15% restock, half written off; disputes 0.3%):
+  eBay @ $104.26: -$0.25 / -$9.76 / -$19.27 per order. eBay @ $75: -$25 to -$44.
+  Own site @ $104.26: +$14.13 / +$4.62 / -$4.88 per order BEFORE any traffic cost -> 18-54 orders/mo needed
+  against same-price, free-shipping incumbents; no evidenced traffic route.
+REJECT (medium confidence). Would change only if a dealer price <= 55% of MAP (~$57) on fast SKUs existed; nothing suggests it.
+
+4. DEEP DIVE B-02 CWR WHOLESALE DISTRIBUTION
+Terms (OBSERVED cwrdistribution.com/faq): no reseller fee, no minimum; blind ship with dealer name/return address,
+no price on slip; ground $9.95/shipment (also $13.95/$24.95/$49.95); signature $6.35; 30-day RMA returns, resalable,
+non-stock non-returnable, restocking up to 15%; requires business licence, personal guarantee, ST-3/ST-3NR; "no
+limitation on eBay or Amazon" but "some manufacturers... have policies against internet auction sites"
+(manufacturer policy URL tried: 404). Dealer pricing behind login: UNKNOWN. Feed sold turnkey via Inventory Source and
+Flxpoint (OBSERVED) -> every dropshipper lists the same SKUs.
+eBay net per order with $9.95 shipping (ESTIMATED), dealer cost as % of sale price 60/70/75/80:
+  $25:  -5.32 / -7.88 / -9.16 / -10.43
+  $50:  +0.11 / -5.01 / -7.56 / -10.12
+  $100: +10.97 (23 orders/mo for $250) / +0.74 / -4.37 / -9.49
+  $250: +43.55 (6/mo) / +17.98 (14/mo) / +5.19 (48/mo) / -7.60
+  $500: +97.85 / +46.70 / +21.12 / -4.45
+Distributor-to-dealer margins on marine accessories/electronics typically 20-35% (ESTIMATED, unverified) => dealer
+cost 65-80% of sale price => only $250+ tickets clear, which is marine electronics where Garmin/Raymarine/Furuno
+carry internet restrictions and installer certification (CWR FAQ mentions CMET/NMEA/ABYC). REJECT - structurally the
+owner's earlier eBay wholesale dropship.
+Optional free check (owner, ~2 h, needs business licence): open CWR dealer account, download price file, compare 50
+SKUs to eBay Product Research. Pass = >=20 SKUs with dealer cost <=65% of median sold price and <=3 competing
+sellers. Not recommended as a priority.
+
+5. POLICY FINDINGS THAT GENERALISE
+- GE Appliances Authorized Parts Reseller Policy (PDF 2023-08-30, OBSERVED): "Parts Reseller shall not offer for sale
+  or sell Parts on or through any website, online marketplace (including... Amazon, Walmart, eBay...)... without the
+  prior written consent of Company"; end users only; prior online authorizations revoked.
+- Nivel IMAP (effective 2017-08-01, OBSERVED): violation = "Any arrangement whereby a non-authorized third-party will
+  conduct the internet/marketplace sales for a dealer without Nivel's prior written consent".
+- Pentair (2026, OBSERVED): formal online-reseller approval path, MAP enforced, distributors liable.
+- Manitowoc: warranty labour only by contracted service (THIRD-PARTY).
+- Implication: in part-number B2B categories brands either ban online resale or fix the advertised floor, and
+  grey/surplus clears below it on eBay. An authorized newcomer is squeezed both ways; the only resale gap is
+  non-authorized surplus, which needs physical handling (prior C-05).
+
+6. LABOUR AND RISK MODEL (ESTIMATED; any drop-ship variant)
+~12 min per order (relay, tracking, one message) + ~1 h/week fixed (feed errors, MAP/price checks, OOS cancels).
+Returns 3-5% at ~30 min each; CWR 15% restock and non-returnable non-stock fall on the reseller. Damage claims handled
+by reseller as seller of record. Chargebacks 0.3% of revenue. At $10-20 net/order, $250/mo = 13-25 orders =
+~1.5-2.5 h/week: hours are feasible. The binding constraint is demand capture at a positive margin, not labour.
+
+7. GAPS / UNKNOWNS
+Dealer cost for Everpure and CWR (behind login / needs contact); Pentair MAP list (403); MSC ResaleLink (403); SCN
+Industrial drop ship (403); Fresh Water Systems wholesale page (404); Samsung reseller packet (not read); Zoro
+marketplace seller terms (search cap); exact-SKU eBay sold counts (snippets only by policy).
+
+RANKED RECOMMENDATIONS
+None for build/launch. If a resale stream is needed in the portfolio, the only defensible next step is the free CWR
+price-file vs eBay Product Research comparison (s4): $0, ~2 owner-hours, pass threshold above, expected to fail.
+Otherwise close the wholesale/resale lane.
