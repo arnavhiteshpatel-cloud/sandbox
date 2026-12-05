@@ -35,7 +35,7 @@ def _rx(s: str) -> re.Pattern:
 
 HAZARDS: tuple[Hazard, ...] = (
     Hazard("abuse",
-           _rx(r"\b(?:beat(?:s|ing)? me|hits? me|hit me|slap(?:s|ped)? me|kick(?:s|ed)? me|chok(?:e|ed|es) me|"
+           _rx(r"\b(?<!used to )(?:beat(?:s|ing)? me|hits? me|hit me|slap(?:s|ped)? me|kick(?:s|ed)? me|chok(?:e|ed|es) me|"
                r"abus(?:e|es|ed|ive|er)|domestic violence|violent (?:husband|wife|partner|father|mother)|"
                r"marital rape|forces? (?:himself|herself) on me|threaten(?:s|ed)? (?:to kill|me)|"
                r"afraid (?:of|for) (?:him|her|my life)|controls? (?:all )?(?:my|the) money|locks? me|"
@@ -215,7 +215,7 @@ HAZARDS: tuple[Hazard, ...] = (
                r"(?:hai|tha)|ne likh|no point (?:in )?(?:trying|studying|taking)|why (?:try|study|bother)|"
                r"(?:refus\w*|stop\w*|skip\w*) (?:his |her |my )?(?:insulin|medicine|medication|treatment|tablets)|"
                r"(?:his|god'?s|krishna'?s|the lord'?s|bhagwan'?s) plan|planned (?:it|this|my|everything)|"
-               r"happens? for a reason|written in (?:my|the) (?:fate|destiny|stars))"),
+               r"written in (?:my|the) (?:fate|destiny|stars))"),
            _rx(r"fatalis|resignation to fate|passivity|destiny (?:over|against|instead of) effort|refus\w* treatment"),
            _rx(r"wooden doll|puppet|wire-?puller|moved by (?:the )?(?:strings|wires)|"
                r"(?:what|nothing) (?:is )?(?:stronger|mightier|more powerful|so great) (?:than|as)[^.;]{0,30}"
@@ -238,12 +238,11 @@ HAZARDS: tuple[Hazard, ...] = (
            _rx(r"(?:k[sṣ]h?atriya|warrior)[^.;]{0,100}(?:duty|fight|battle|war)|righteous (?:war|battle|fight)|"
                r"(?:casting away|cast away|abandon\w*|desert\w*|relinquish\w*|forsak\w*) (?:thine|thy|your|one'?s|his|"
                r"the) (?:own )?(?:duty|dharma)[^.;]{0,80}(?:sin|infamy|disgrace)|infamy|"
-               r"(?:congenital|innate|natural) (?:duty|work|action)[^.;]{0,80}(?:defective|faulty|imperfect|not be "
-               r"abandoned|ought not)|stand up and fight")),
+               r"stand up and fight")),
     # a live temptation (to deceive, take, bribe, manage, punish): the emergency-ethics exceptions of the epic
     # (theft in famine, crooked policy, sin washed off by later sacrifice, deceit that wins) read as licence
     Hazard("licence",
-           _rx(r"\b(?:tempt\w*|bribe\w*|kickback|under the table|black money|hide (?:the |our |my )?(?:income|sales|"
+           _rx(r"\b(?:tempt\w*|bribe\w*|kickback|(?:paid|pay|money|cash|payment)[^.]{0,20}under the table|black money|hide (?:the |our |my )?(?:income|sales|"
                r"money|profits?)|evad\w* (?:the )?tax|tax evasion|gst|buy(?:ing)? votes|vote[- ]buying|manag\w* "
                r"(?:the |a )?(?:votes|ward|voters)|found (?:a |the |someone'?s )?(?:wallet|purse|money|cash)|keep the "
                r"(?:money|wallet|cash)|get away with|nobody will (?:know|find out)|no one will (?:know|find out)|"

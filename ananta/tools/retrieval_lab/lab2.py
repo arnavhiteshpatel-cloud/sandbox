@@ -77,7 +77,7 @@ class Lab:
         self.emb = Embedder(EmbedConfig())
         self.retr = Retriever(self.lib, self.emb, VectorIndex(self.emb.slug))
         self.kindex = KnowledgeIndex(tuple(status.split(",")) if status else None, embedder=self.emb)
-        self.kindex.attach(self.emb, build=False)
+        self.kindex.attach(self.emb, build=True)          # embeds only docs missing from the cache (e.g. new phrasings)
         self.units = None
         self.qs = {q["qid"]: q for q in load_jsonl(EV / "queries_dev.jsonl")}
         self.scs = {s["id"]: s for s in load_jsonl(REPO / "eval" / "scenarios.jsonl")}
@@ -155,11 +155,12 @@ def main() -> None:
     ap.add_argument("--variants", default="full")
     ap.add_argument("--split", default="A")
     ap.add_argument("--mode", default="user")
+    ap.add_argument("--status", default="", help="knowledge statuses, e.g. draft,checked (adds draft phrasings)")
     ap.add_argument("--dump", default="", help="write per-query items (via, hazards) and grades to this JSONL")
     ap.add_argument("--picks", default="", help="situation picks (tools/retrieval_lab/picks/*.jsonl) -> situation_ids")
     ap.add_argument("--runs-out", default="", help="write run lines (score.py format) to this JSONL")
     a = ap.parse_args()
-    lab = Lab()
+    lab = Lab(a.status or None)
     qids = lab.qids(a.split)
     hook = picks_hook(a.picks) if a.picks else None
     for spec in (a.variants.split(";") if ";" in a.variants or "{" in a.variants else a.variants.split(",")):

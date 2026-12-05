@@ -97,6 +97,13 @@ class KnowledgeIndex:
         self.situations = [s for s in _load_jsonl("situations*.jsonl") if ok(s) and s.get("situation_id")]
         self.relations = [r for r in _load_jsonl("concept_relations*.jsonl") if ok(r)]
         self.concepts = {c["concept_id"]: c for c in _load_jsonl("concepts*.jsonl") if c.get("concept_id")}
+        # extra phrasings for existing situations (knowledge/phrasings*.jsonl: {situation_id, phrasings, status}),
+        # e.g. retrieval-2's narrative-register phrasings; like every entry, used only when their status is allowed
+        # (the runtime default, checked, ignores drafts until independently checked)
+        self.extra_phrasings: dict[str, list[str]] = defaultdict(list)
+        for r in _load_jsonl("phrasings*.jsonl"):
+            if ok(r) and r.get("situation_id"):
+                self.extra_phrasings[r["situation_id"]] += [str(x) for x in r.get("phrasings") or [] if x]
         self.embedder = embedder
         self._note_at: dict[tuple[str, str], list[int]] = defaultdict(list)
         for i, n in enumerate(self.notes):
@@ -117,7 +124,8 @@ class KnowledgeIndex:
     def _make_docs(self) -> list[tuple[str, int, str]]:
         docs: list[tuple[str, int, str]] = []
         for i, s in enumerate(self.situations):
-            for t in [s.get("title")] + list(s.get("phrasings") or []) + list(s.get("underlying_questions") or []):
+            for t in ([s.get("title")] + list(s.get("phrasings") or []) + list(s.get("underlying_questions") or []) +
+                      self.extra_phrasings.get(s["situation_id"], [])):
                 if t and str(t).strip():
                     docs.append(("S", i, str(t).strip()))
         for i, n in enumerate(self.notes):
@@ -212,8 +220,36 @@ class KnowledgeIndex:
             best[so[a]] = float(ss[a:min(b, a + top)].mean())
         return best
 
+    def situation_hubness(self, k: int = 0, top: int = 3) -> np.ndarray:
+        """Per situation: how close it sits to everything (hubness). The background is the knowledge layer's own
+        situation phrasings (never evaluation queries): for each situation, its score (mean of its `top` best docs)
+        against every phrasing of the *other* situations, averaged over all of them (k=0) or over its k nearest
+        (CSLS-style). A situation whose phrasings are generic scores high on any person's words; subtracting
+        lambda times this from its match score counters that (docs/phase2/changes/retrieval-2.md)."""
+        key = (k, top)
+        cache = getattr(self, "_hub_cache", {})
+        if key in cache:
+            return cache[key]
+        n = len(self.situations)
+        out = np.zeros(n, dtype=np.float32)
+        if self._mat is None or not n:
+            return out
+        sel = np.flatnonzero(self._kind == "S")
+        mat, own = self._mat[sel], self._owner[sel]
+        sims = mat @ mat.T                                    # docs x docs (a few thousand: small)
+        for s_i in range(n):
+            rows = np.flatnonzero(own == s_i)
+            if not len(rows):
+                continue
+            sub = np.sort(sims[rows], axis=0)[::-1][:top].mean(axis=0)     # this situation's score per doc
+            bg = sub[own != s_i]
+            out[s_i] = float(np.sort(bg)[::-1][:k].mean()) if k else float(bg.mean())
+        cache[key] = out
+        self._hub_cache = cache
+        return out
+
     def match(self, qvecs: list[np.ndarray], k_situations: int = 3, k_notes: int = 12, k_concepts: int = 4,
-              margin: float = 0.035, situation_top: int = 3) -> dict:
+              margin: float = 0.035, situation_top: int = 3, hub_penalty: float = 0.0, hub_k: int = 0) -> dict:
         """Situations, locus notes and concepts nearest to the case. A match is kept only within `margin` cosine of
         the best of its kind (e5 cosines are compressed into ~0.75–0.92, so relative closeness is what tells).
         Situations score by the mean of their `situation_top` best-matching phrasings."""
@@ -226,6 +262,8 @@ class KnowledgeIndex:
             if not len(items):
                 continue
             best = self._best_per_owner(qvecs, kind, len(items), top=top_n)
+            if kind == "S" and hub_penalty:
+                best = best - hub_penalty * self.situation_hubness(hub_k, top_n)
             order = np.argsort(-best)[:k]
             top = float(best[order[0]]) if len(order) else 0.0
             out[key] = [(items[i], float(best[i]), float(best[i]) - top) for i in order
