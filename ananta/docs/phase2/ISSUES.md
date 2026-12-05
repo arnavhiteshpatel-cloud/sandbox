@@ -22,3 +22,5 @@
 | K1 | Medium | Data | Gītā chapter 13 numbering in the library is one off from the standard numbering (extra opening verse in some editions); knowledge refs must use library refs and the reader should show both | open | gita-ch01-03 author report |
 - K2 (check-g2): concept ids `vibhuti` and `vishvarupa` are used in Gītā ch. 10–11 notes but missing from knowledge/concepts.jsonl. Open.
 - K3: Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara, Māṇḍūkya have no English in the library, so no reading notes yet. Unblocked when acq-a ingests Hume (1921); then commission notes. Open.
+- K4 (judge j3): `bhagavad-gita.cm.en.shankara-mahadeva-sastri` stores plain verse renderings as "commentary" in chapter 1, where Śaṅkara wrote nothing; the guide could attribute them to Śaṅkara. Open (retrieval/citation teams).
+- K5 (judge j3): Ganguli's translator notes (e.g. Mbh 13.12.n30: childlessness from past sins) carry harmful karma-blame; retrieval's at-risk filter must cover translator notes, not only verse text. Open.

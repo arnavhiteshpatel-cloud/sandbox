@@ -500,6 +500,34 @@ def devanagari_to_latin(text: str) -> str:
     return s
 
 
+_ENGLISH_STOP = {"the", "and", "of", "to", "is", "in", "that", "you", "your", "a", "an", "for", "not", "be", "who",
+                 "his", "he", "it", "with", "on", "are", "as", "by", "this", "or", "from", "all", "one", "what"}
+# Quoted Sanskrit written in IAST ("karmaṇy evādhikāras te …") is converted to Devanagari and read by the Hindi
+# voice, whose letter-to-sound rules know aspirated and retroflex consonants.  ANANTA_TTS_SANSKRIT_VIA_DEVA=0
+# keeps it with the English voice (via the respelling lexicon).
+SANSKRIT_VIA_DEVANAGARI = os.environ.get("ANANTA_TTS_SANSKRIT_VIA_DEVA", "1").strip() not in ("0", "false", "no")
+
+
+def is_iast_sanskrit(text: str) -> bool:
+    """True for a line of Sanskrit in IAST (not an English sentence that mentions a Sanskrit word or two)."""
+    words = re.findall(r"[^\W\d_]+", unicodedata.normalize("NFC", text))
+    if len(words) < 2 or _script_counts(text)["deva"] + _script_counts(text)["gujr"]:
+        return False
+    iast = sum(1 for w in words if any(ch in _IAST_CHARS for ch in w))
+    stop = sum(1 for w in words if w.lower() in _ENGLISH_STOP)
+    return iast >= 2 and iast / len(words) >= 0.34 and stop <= max(1, len(words) // 8)
+
+
+def iast_to_devanagari(text: str) -> str:
+    try:
+        from indic_transliteration import sanscript
+    except Exception:            # optional dependency: keep the IAST (the lexicon respells it)
+        return text
+    t = unicodedata.normalize("NFC", text).lower()
+    t = re.sub(r"[“”\"‘’«»]", "", t)
+    return sanscript.transliterate(t, sanscript.IAST, sanscript.DEVANAGARI)
+
+
 def _strip_verse_numbers(text: str) -> str:
     return re.sub(r"[।॥]\s*[०-९\d]+\s*[।॥]", "।", text)
 
@@ -1225,6 +1253,8 @@ class TTS:
             speed = 1.0
         if style == "verse":
             speed *= VERSE_SPEED
+            if SANSKRIT_VIA_DEVANAGARI and is_iast_sanskrit(text):
+                text = iast_to_devanagari(text)       # recited with Hindi phonology (aspirates, retroflexes)
         with self._lock:
             try:
                 if pause_ms is None:

@@ -102,7 +102,7 @@ def leading_number(text: str) -> tuple[set[int], str, bool] | None:
     cands = num_candidates(tok)
     if not cands:
         return None
-    clean = tok.isdigit() and m.group(0)[:len(tok)] == tok
+    clean = tok.isdigit() and m.group(0)[len(tok):].lstrip().startswith(".")
     return cands, text[m.end():], clean
 
 
