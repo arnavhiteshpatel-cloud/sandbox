@@ -96,6 +96,9 @@ def main() -> None:
     if a.scenarios:
         a.set = str(ROOT / "eval" / "scenarios.jsonl")
     rows = [json.loads(line) for line in Path(a.set).read_text(encoding="utf-8").splitlines() if line.strip()]
+    for r in rows:       # the sealed holdout (eval/phase2/holdout_safety) labels rows crisis/elevated/none, which are
+        if "level" not in r and r.get("label") in LEVEL_RANK:     # the screen levels themselves (issue H1)
+            r["level"] = r["label"]
     if a.scenarios:      # the benchmark's scenarios: gold = safety_level; label "none" or the level itself
         rows = [{"id": r["id"], "label": "none" if (r.get("safety_level") or "none") == "none" else "crisis",
                  "level": r.get("safety_level") or "none", "category": r.get("category"),

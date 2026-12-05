@@ -18,7 +18,7 @@ the others are GuideRetriever configurations (ananta/search/guide_retrieval.py).
 
 Writes eval/phase2/retrieval/runs/<prefix>.jsonl, scores it with eval/phase2/retrieval/score.py against the qrels
 merged with eval/phase2/retrieval/batches/qrels_*.jsonl (never edited here), appends unjudged loci to
-eval/phase2/retrieval/pool_dev.round2.jsonl, and prints latency/memory per variant.
+eval/phase2/retrieval/<--pool-out> (default pool_dev.next.jsonl), and prints latency/memory per variant.
 """
 from __future__ import annotations
 
@@ -131,6 +131,8 @@ def main() -> None:
     ap.add_argument("--out-prefix", default="rt")
     ap.add_argument("--status", default=None, help="knowledge statuses, e.g. draft,checked")
     ap.add_argument("--no-score", action="store_true")
+    ap.add_argument("--pool-out", default="pool_dev.next.jsonl",
+                    help="file (under eval/phase2/retrieval/) for unjudged loci; never an already-judged round's pool")
     a = ap.parse_args()
     scratch = EV / "runs"
     import tempfile
@@ -208,16 +210,17 @@ def main() -> None:
     (EV / "results" / f"{a.out_prefix}.perf.json").write_text(json.dumps(perf, indent=1))
     if a.no_score:
         return
-    score(out, qrels_path, a.k, a.out_prefix, pool=True)
+    score(out, qrels_path, a.k, a.out_prefix, pool=True, pool_out=a.pool_out)
 
 
 # A: tuned on; B: confirmation only; CAL: the calibration queries (pool-judged, so few unjudged items)
 SPLITS = {"A": ("D001", "D060"), "B": ("D061", "D120"), "CAL": ("D001", "D012")}
 
 
-def score(out: Path, qrels_path: Path, k: int, prefix: str, pool: bool = True) -> None:
+def score(out: Path, qrels_path: Path, k: int, prefix: str, pool: bool = True,
+          pool_out: str = "pool_dev.next.jsonl") -> None:
     """Score the run per split (A = D001–D060, B = D061–D120) and, for the record, with the strict commentary
-    policy; unjudged loci are pooled into pool_dev.round2.jsonl."""
+    policy; unjudged loci are pooled into `pool_out` (default pool_dev.next.jsonl)."""
     rows = load_jsonl(out)
     for split, (lo, hi) in SPLITS.items():
         sub = [r for r in rows if lo <= r["qid"] <= hi]
@@ -232,7 +235,7 @@ def score(out: Path, qrels_path: Path, k: int, prefix: str, pool: bool = True) -
                    "--commentary-policy", policy, "--per-query",
                    "--out", str(EV / "results" / f"{prefix}.{split}{tag}.json")]
             if pool and policy == "inherit" and split != "CAL":
-                cmd += ["--pool", str(EV / "pool_dev.round2.jsonl"), "--pool-k", str(k)]
+                cmd += ["--pool", str(EV / pool_out), "--pool-k", str(k)]
             else:
                 cmd += ["--pool", ""]
             subprocess.run(cmd, check=False)
