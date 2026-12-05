@@ -41,7 +41,7 @@ The evidence rules out both pure alternatives:
 | Stage | What happened | Output |
 |---|---|---|
 | 1. Generation | **27 independent research teams** (T01–T27), one per industry or theme, including medicine vs entrepreneurship, high-income sales and investing | **480 records**: 432 business opportunities + 48 career, medicine and investment-strategy records (T15, T25, T26) |
-| 2. Screening | Team self-scores plus coordinator risk screen; 76 records to blind scoring | 393 screened out, each with a reason (deliverable 02) |
+| 2. Screening | Team self-scores plus coordinator risk screen; 76 records to blind scoring | 404 not advanced, each with a reason (deliverable 02); 11 of them later revisited via the parked-idea re-score |
 | 3. Blind re-scoring | **Two independent blind scorers** on an anonymised, shuffled packet | Scorer correlation 0.91. Authors had inflated their own scores by **+0.80 (CAP) / +0.90 (ENT)**, which the blind scores corrected. Weight-sensitivity variants run. 27 records to Stage 3. |
 | 4. Deep dives | 10 finalists (F01–F10) + 3 benchmarks the founder asked about (C01 finance brokerage, C02 UGC/AI video, C03 e-commerce), each by a new analyst with primary-source verification, a driver model, the 28 questions, a $1,000 test and a launch kit | 13 deep dives (~8–10k words each) |
 | 5. Red team | **5 independent auditors** told to break the work, covering every option, the funnel, the thesis, the medicine model, the $60M arithmetic and the uncle | 5 reports, 2–7 input corrections per option, 4 engine flaws found |

@@ -66,3 +66,17 @@ access to each other's outputs, not different human analysts.
   R03 T17-001+T04-018 (insurance agency back office).
 - Teams-respond step: all 13 deep-dive analysts were sent their red-team critique
   (research/deep_dives/<ID>/red_team_critique.json). Each responds in response_to_red_team.json.
+
+## 2026-12-05 — Completion (coordinator)
+- All 13 analysts responded to the red team. Results: 11 partially accept, 2 accept, 0 reject.
+- Second-round harmonisation: fixed-overhead growth capped at 15% a year.
+- Re-entry deep dives R01–R05 returned. All five weakened, and none displaces a pick.
+- 36 workbooks (18 options × analyst/corrected) were built and verified, with 0 mismatches. The decision table and the sensitivity analysis were rebuilt.
+- Final dispositions were written to `stage_status.json`. Databases rebuilt: 480 records; 1,979 sources.
+- Deliverables 00–15 written. Final picks:
+  1. F04 (now)
+  2. F01 (summer 2027)
+  3. Long-term enterprise: holding company buying recurring revenue (insurance books/practices → route-service platform)
+  4. Alternative: C02
+  5. Employment: P&C licence + agency job; technical sales after graduation
+- Fork by June 2028.
