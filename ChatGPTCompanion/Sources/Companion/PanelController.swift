@@ -53,6 +53,8 @@ final class PanelController: NSObject, NSWindowDelegate {
     private var saveWork: DispatchWorkItem?
     private var lastHiddenAt: Date?
     private var unfocusWork: DispatchWorkItem?
+    private var shownTarget: NSRect?
+    private var shownAt = Date.distantPast
 
     /// Set by the app delegate.
     var openSettings: (() -> Void)?
@@ -174,6 +176,8 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     func show(focus: Bool = true) {
+        // A hidden app cannot show windows; un-hide without activating (keeps the previous app frontmost).
+        if NSApp.isHidden { NSApp.unhideWithoutActivation() }
         if isShown && panel.isVisible {
             if focus { self.focus() }
             return
@@ -187,11 +191,13 @@ final class PanelController: NSObject, NSWindowDelegate {
            Date().timeIntervalSince(t) > Double(settings.newChatAfterMinutes) * 60 {
             web.newChat()
         }
-        if web.lastLoadFailed { web.reload() }
+        if web.lastLoadFailed || web.view.url?.scheme == "about" { web.reload() }
         temporarilyExpanded = false
         applyWindowSettings()
 
         let target = targetFrame()
+        shownTarget = target
+        shownAt = Date()
         let animate = settings.animations && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         programmaticResize = true
         panel.setFrame(animate ? target.offsetBy(dx: 0, dy: -10) : target, display: false)
@@ -240,7 +246,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         if let p = previousApp, !p.isTerminated {
             p.activate(options: [])
         } else {
-            NSApp.hide(nil)
+            // Never NSApp.hide(): a hidden accessory app could not show the panel again.
+            NSApp.deactivate()
         }
     }
 
@@ -254,10 +261,23 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     func toggleCompact() {
-        settings.compactMode.toggle()
         temporarilyExpanded = false
-        resize(toHeight: settings.compactMode ? settings.compactHeight : settings.height, animate: true)
+        settings.compactMode.toggle()   // the settings observer calls applySizeFromSettings()
+    }
+
+    /// Re-applies width / height / compact mode from settings to a visible window.
+    func applySizeFromSettings() {
         header.setCompact(settings.compactMode)
+        guard isShown else { return }
+        let wantH = CGFloat(isCompactNow ? settings.compactHeight : settings.height)
+        let wantW = CGFloat(max(settings.width, Double(PanelController.minWidth)))
+        let f = panel.frame
+        guard abs(f.height - wantH) > 1 || abs(f.width - wantW) > 1 else { return }
+        if abs(f.width - wantW) > 1 {
+            var nf = f; nf.size.width = wantW
+            programmaticResize = true; panel.setFrame(nf, display: true); programmaticResize = false
+        }
+        resize(toHeight: Double(wantH), animate: true)
     }
 
     private func assistantActivity() {
@@ -343,13 +363,16 @@ final class PanelController: NSObject, NSWindowDelegate {
 
     private func screenWithMouse() -> NSScreen? {
         let p = NSEvent.mouseLocation
-        return NSScreen.screens.first { NSMouseInRect(p, $0.frame, false) }
+        // insetBy(dy: -1) so the very top pixel row (menu bar edge) counts as on that screen.
+        return NSScreen.screens.first { $0.frame.insetBy(dx: 0, dy: -1).contains(p) }
     }
 
     func targetFrame() -> NSRect {
         let saved = settings.placement
         let savedScreen = NSScreen.screens.first { PanelController.displayUUID($0) == (saved?["screen"] as? String) }
-        let screen = (settings.openOnMouseScreen ? screenWithMouse() : savedScreen) ?? savedScreen ?? NSScreen.main ?? NSScreen.screens[0]
+        guard let screen = (settings.openOnMouseScreen ? screenWithMouse() : savedScreen) ?? savedScreen ?? NSScreen.main ?? NSScreen.screens.first else {
+            return panel.frame
+        }
         let vf = screen.visibleFrame
         let w = min(max(CGFloat(settings.width), PanelController.minWidth), vf.width)
         let h = min(max(CGFloat(isCompactNow ? settings.compactHeight : settings.height), PanelController.minHeight), vf.height)
@@ -378,8 +401,10 @@ final class PanelController: NSObject, NSWindowDelegate {
 
     private func saveFrameNow() {
         saveWork?.cancel()
-        guard let screen = panel.screen ?? NSScreen.main else { return }
-        let f = panel.frame, vf = screen.visibleFrame
+        guard let screen = panel.screen ?? NSScreen.main ?? NSScreen.screens.first else { return }
+        // While the opening animation is still running, panel.frame is not the real position.
+        let f = (Date().timeIntervalSince(shownAt) < 0.3 ? shownTarget : nil) ?? panel.frame
+        let vf = screen.visibleFrame
         settings.placement = [
             "screen": PanelController.displayUUID(screen),
             "x": Double(f.minX), "top": Double(f.maxY),
@@ -398,7 +423,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     @objc private func screensChanged() {
         guard isShown else { return }
         let f = panel.frame
-        if !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(f) }) {
+        if !NSScreen.screens.isEmpty, !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(f) }) {
             panel.setFrame(targetFrame(), display: true)
         }
     }
@@ -406,10 +431,11 @@ final class PanelController: NSObject, NSWindowDelegate {
     // MARK: NSWindowDelegate
 
     func windowDidMove(_ notification: Notification) {
-        if isShown && !programmaticResize { scheduleSave() }
+        if isShown && !programmaticResize && Date().timeIntervalSince(shownAt) > 0.3 { shownTarget = nil; scheduleSave() }
     }
 
     func windowDidEndLiveResize(_ notification: Notification) {
+        shownTarget = nil
         let f = panel.frame
         settings.width = Double(f.width)
         if isCompactNow { settings.compactHeight = Double(f.height) } else { settings.height = Double(f.height) }

@@ -110,6 +110,13 @@ open -g "chatgpt-companion://show"; sleep 3; shot 08-relaunched
 check_front "after relaunch" relaunch
 osascript -e 'tell application id "local.companion.chatgpt" to quit' >/dev/null 2>&1; sleep 1; pkill -x Companion
 
+# Cold launch straight from a URL (Raycast/Shortcuts case): must not crash, must show.
+sleep 1
+open -g "chatgpt-companion://show"; sleep 7
+PID="$(pgrep -x Companion | head -1)"
+if [ -n "$PID" ]; then check_front "cold launch from chatgpt-companion://show" coldurl; else fail "cold launch from URL: app not running (crash?)"; fi
+osascript -e 'tell application id "local.companion.chatgpt" to quit' >/dev/null 2>&1; sleep 1; pkill -x Companion
+
 log ""
 log "### Live chatgpt.com probe (informational)"
 runfor 120 "$BIN" --selftest "$OUT/live.json" --probe-live > "$OUT/live.log" 2>&1

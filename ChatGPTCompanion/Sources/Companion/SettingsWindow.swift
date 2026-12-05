@@ -170,7 +170,7 @@ struct SettingsView: View {
                     }
                 }
             } footer: {
-                Text("Click a field and press the new shortcut. ⌫ clears it, ⎋ cancels. The ChatGPT app also uses ⌥Space by default: quit it or change its shortcut to avoid a clash.").font(.caption)
+                Text("Click a field and press the new shortcut (must include ⌘ or ⌃, except ⌥Space). ⌫ clears it, ⎋ cancels. The ChatGPT app also uses ⌥Space by default: quit it or change its shortcut to avoid a clash.").font(.caption)
             }
             Section("In the window") {
                 Text("⌘N new chat · ⌘R reload · ⌘[ ⌘] back/forward · ⌘= ⌘- text size · ⌘W or ⎋ hide · ⌘, settings")
@@ -252,6 +252,20 @@ final class ShortcutRecorderView: NSView {
         recording = true
     }
 
+    // Never leave global hotkeys suspended: stop recording when the window loses focus or goes away.
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        NotificationCenter.default.removeObserver(self)
+        if let w = window {
+            NotificationCenter.default.addObserver(self, selector: #selector(stopRecording), name: NSWindow.didResignKeyNotification, object: w)
+        }
+    }
+    override func viewWillMove(toWindow newWindow: NSWindow?) {
+        if newWindow == nil, recording { recording = false }
+        super.viewWillMove(toWindow: newWindow)
+    }
+    @objc private func stopRecording() { if recording { recording = false } }
+
     override func resignFirstResponder() -> Bool {
         if recording { recording = false }
         return true
@@ -270,7 +284,10 @@ final class ShortcutRecorderView: NSView {
             recording = false
             shortcut = nil; onChange?(nil); return
         }
-        if mods.isEmpty && !Shortcut.isFunctionKey(e.keyCode) { NSSound.beep(); return }
+        // Require ⌘ or ⌃ (or a Space/function key) so the shortcut can't swallow typed characters.
+        let strong = mods.contains(.command) || mods.contains(.control)
+        let special = (e.keyCode == UInt16(kVK_Space) && !mods.isEmpty) || Shortcut.isFunctionKey(e.keyCode)
+        if !strong && !special { NSSound.beep(); return }
         let s = Shortcut(keyCode: UInt32(e.keyCode), modifiers: mods.rawValue)
         recording = false          // re-registers hotkeys first …
         shortcut = s

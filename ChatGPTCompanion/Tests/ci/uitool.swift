@@ -36,7 +36,17 @@ case "windows":
         if owner == pid { if ours == nil { ours = (i, layer, r) } }
         else if layer == 0 { appWindows.append((i, name, r)) }
     }
-    let behind = appWindows.filter { ours != nil && $0.0 < ours!.0 }.map { $0.1 }
+    // Anything from another app, at our layer or above, listed before us and overlapping us, covers us.
+    let ignore: Set<String> = ["Window Server", "Dock", "Control Center", "SystemUIServer", "Notification Center", "Spotlight", "screencaptureui"]
+    var behind: [String] = []
+    if let o = ours {
+        for (i, w) in ws.enumerated() where i < o.0 {
+            let owner = w[kCGWindowOwnerPID as String] as? Int32 ?? -1
+            let layer = w[kCGWindowLayer as String] as? Int ?? -1
+            let name = w[kCGWindowOwnerName as String] as? String ?? "?"
+            if owner != pid, layer >= o.1, layer < 20, !ignore.contains(name), bounds(w).intersects(o.2) { behind.append(name) }
+        }
+    }
     out(["onScreen": ours != nil, "layer": ours?.1 ?? -1, "frame": ours.map { NSStringFromRect($0.2) } ?? "",
          "appsOnScreen": Array(Set(appWindows.map { $0.1 })).sorted(),
          "appsInFrontOfUs": behind, "inFront": ours != nil && behind.isEmpty])

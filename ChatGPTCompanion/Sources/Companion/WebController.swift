@@ -23,12 +23,13 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     private var observations: [NSKeyValueObservation] = []
     private var popups: [PopupWindow] = []
     private var downloadDestinations: [ObjectIdentifier: URL] = [:]
+    private var crashTimes: [Date] = []
 
     init(settings: Settings, dataStore: WKWebsiteDataStore = .default()) {
         self.settings = settings
         let cfg = WKWebViewConfiguration()
         cfg.websiteDataStore = dataStore
-        cfg.preferences.javaScriptCanOpenWindowsAutomatically = true
+        cfg.preferences.javaScriptCanOpenWindowsAutomatically = false   // popups only from a user click
         cfg.preferences.isElementFullscreenEnabled = true
         cfg.mediaTypesRequiringUserActionForPlayback = []
         cfg.applicationNameForUserAgent = "Version/\(WebController.safariVersion()) Safari/605.1.15"
@@ -44,7 +45,9 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         view.allowsMagnification = true
         view.pageZoom = CGFloat(max(0.5, min(3, settings.pageZoom)))
         view.underPageBackgroundColor = .windowBackgroundColor
-        if #available(macOS 13.3, *) { view.isInspectable = true }  // Safari ▸ Develop menu, for maintenance
+        // Web Inspector (Safari ▸ Develop) for maintenance; off unless enabled with
+        //   defaults write local.companion.chatgpt developerMode -bool true
+        if #available(macOS 13.3, *) { view.isInspectable = settings.defaults.bool(forKey: "developerMode") }
 
         observations.append(view.observe(\.url, options: [.new]) { [weak self] wv, _ in self?.urlChanged(wv.url) })
         observations.append(view.observe(\.title, options: [.new]) { [weak self] wv, _ in
@@ -122,6 +125,7 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         item.setData(pngData, forType: .png)
         if let img = NSImage(data: pngData), let tiff = img.tiffRepresentation { item.setData(tiff, forType: .tiff) }
         pb.writeObjects([item])
+        let ours = pb.changeCount
         focusComposer()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
             guard let self else { return }
@@ -129,7 +133,8 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
             // Same path as ⌘V: the web view is first responder, so paste: goes to the page.
             NSApp.sendAction(#selector(NSText.paste(_:)), to: nil, from: self.view)
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                saved.restore(to: pb)
+                // Restore only if nothing else was copied in the meantime.
+                if pb.changeCount == ours { saved.restore(to: pb) }
                 completion?()
             }
         }
@@ -138,8 +143,19 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     // MARK: Recents / state
 
     static func isChatGPT(_ u: URL?) -> Bool {
-        guard let h = u?.host?.lowercased() else { return false }
+        guard let h = u?.host else { return false }
+        return isChatGPTHost(h)
+    }
+
+    static func isChatGPTHost(_ host: String) -> Bool {
+        let h = host.lowercased()
         return h == "chatgpt.com" || h.hasSuffix(".chatgpt.com") || h == "chat.openai.com"
+    }
+
+    /// Hosts ChatGPT serves downloads from (generated files, images).
+    static func isTrustedDownloadHost(_ u: URL?) -> Bool {
+        guard let h = u?.host?.lowercased() else { return false }
+        return isChatGPTHost(h) || h == "openai.com" || h.hasSuffix(".openai.com") || h.hasSuffix(".oaiusercontent.com")
     }
 
     private func urlChanged(_ u: URL?) {
@@ -160,14 +176,15 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     // MARK: WKScriptMessageHandler
 
     func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
+        // Only the main ChatGPT view (not sign-in popups) may drive the window.
+        guard message.webView === view, message.frameInfo.isMainFrame, let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
         switch type {
         case "escape": onEscape?()
         case "ready":
             bridgeReady = true
             onBridgeReady?()
         case "assistant":
-            if WebController.isChatGPT(message.frameInfo.request.url) || message.frameInfo.securityOrigin.host.hasSuffix("chatgpt.com") {
+            if WebController.isChatGPT(message.frameInfo.request.url) || WebController.isChatGPTHost(message.frameInfo.securityOrigin.host) {
                 onAssistantActivity?()
             }
         default: break
@@ -188,8 +205,12 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         if action.shouldPerformDownload { decisionHandler(.download); return }
         guard let url = action.request.url, let scheme = url.scheme?.lowercased() else { decisionHandler(.allow); return }
-        if !["http", "https", "about", "blob", "data", "file"].contains(scheme) {
-            NSWorkspace.shared.open(url)            // mailto:, tel:, app links …
+        if !["http", "https", "about", "blob", "data"].contains(scheme) {
+            // mailto:, tel:, app links: only when you click a link in ChatGPT itself, never our own scheme.
+            if action.navigationType == .linkActivated, action.sourceFrame.isMainFrame, webView === view,
+               scheme != "chatgpt-companion", scheme != "file" {
+                NSWorkspace.shared.open(url)
+            }
             decisionHandler(.cancel); return
         }
         // A link the user clicks that leads away from ChatGPT/sign-in opens in the default browser.
@@ -210,20 +231,26 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         decisionHandler(.allow)
     }
 
+    // Sign-in popups share this navigation delegate; only the main view's events count below.
+
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        guard webView === view else { return }
         bridgeReady = false
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        lastLoadFailed = false
+        guard webView === view else { return }
+        if webView.url?.scheme != "about" { lastLoadFailed = false }   // the offline page keeps the flag
         onNavigationFinished?()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        guard webView === view else { return }
         handleLoadError(error)
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        guard webView === view else { return }
         handleLoadError(error)
     }
 
@@ -244,9 +271,17 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        // The page process crashed or was reclaimed under memory pressure: recover silently.
+        guard webView === view else { return }
+        // The page process crashed or was reclaimed under memory pressure: recover silently,
+        // but stop after 3 crashes in a minute so a crashing page can't loop forever.
         bridgeReady = false
-        loadInitial(restore: true)
+        let now = Date()
+        crashTimes = crashTimes.filter { now.timeIntervalSince($0) < 60 } + [now]
+        if crashTimes.count > 3 {
+            handleLoadError(NSError(domain: "Companion", code: 1, userInfo: [NSLocalizedDescriptionKey: "The page stopped responding repeatedly."]))
+        } else {
+            loadInitial(restore: true)
+        }
     }
 
     func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
@@ -257,7 +292,13 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
     func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
         let dir = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Downloads")
-        let name = suggestedFilename.isEmpty ? "download" : suggestedFilename
+        // Only save files that ChatGPT itself offers (no drive-by downloads from other pages).
+        guard download.webView === view, WebController.isTrustedDownloadHost(download.originatingFrame.request.url)
+                || WebController.isChatGPTHost(download.originatingFrame.securityOrigin.host) else {
+            completionHandler(nil); return
+        }
+        let clean = (suggestedFilename as NSString).lastPathComponent
+        let name = clean.isEmpty || clean.hasPrefix(".") ? "download" : clean
         var dest = dir.appendingPathComponent(name)
         let base = dest.deletingPathExtension().lastPathComponent, ext = dest.pathExtension
         var i = 2
@@ -270,8 +311,8 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
 
     func downloadDidFinish(_ download: WKDownload) {
         if let dest = downloadDestinations.removeValue(forKey: ObjectIdentifier(download)) {
+            // Bounces the Downloads stack in the Dock; doesn't steal focus or switch Spaces.
             DistributedNotificationCenter.default().post(name: Notification.Name("com.apple.DownloadFileFinished"), object: dest.path)
-            NSWorkspace.shared.activateFileViewerSelecting([dest])
         }
     }
 
@@ -319,18 +360,25 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
 
     /// Microphone / camera for ChatGPT's dictation and voice features (macOS still asks you once).
     func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
-        let h = origin.host.lowercased()
-        decisionHandler(h == "chatgpt.com" || h.hasSuffix(".chatgpt.com") || h.hasSuffix(".openai.com") ? .grant : .prompt)
+        let trusted = webView === view && frame.isMainFrame && origin.protocol == "https" && origin.host.lowercased() == "chatgpt.com"
+        decisionHandler(trusted ? .grant : .prompt)
     }
 
     /// window.open / target=_blank. Sign-in popups stay in the app (sharing the session);
     /// everything else (sources, citations, links) opens in your default browser.
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         let url = action.request.url
+        let scheme = url?.scheme?.lowercased() ?? ""
         let isBlank = url == nil || url?.absoluteString == "" || url?.absoluteString == "about:blank"
-        if let url, !isBlank, !WebController.isAllowedInApp(url) || (WebController.isChatGPT(url) && action.navigationType == .linkActivated) {
-            if WebController.isChatGPT(url) { webView.load(URLRequest(url: url)) } else { NSWorkspace.shared.open(url) }
-            return nil
+        if let url, !isBlank {
+            if scheme != "http" && scheme != "https" { return nil }               // never hand odd schemes to other apps
+            if WebController.isChatGPT(url) && action.navigationType == .linkActivated {
+                view.load(URLRequest(url: url)); return nil                        // ChatGPT link → same window
+            }
+            // Clicked links and any non-sign-in page → your default browser.
+            if action.navigationType == .linkActivated || !WebController.isAllowedInApp(url) {
+                NSWorkspace.shared.open(url); return nil
+            }
         }
         let popup = PopupWindow(configuration: configuration, parent: webView.window, controller: self)
         popups.append(popup)
@@ -343,7 +391,10 @@ final class WebController: NSObject, WKNavigationDelegate, WKUIDelegate, WKScrip
         }
     }
 
-    fileprivate func popupClosed(_ p: PopupWindow) { popups.removeAll { $0 === p } }
+    fileprivate func popupClosed(_ p: PopupWindow) {
+        // Release on the next turn: we may be inside the popup's own close callback.
+        DispatchQueue.main.async { self.popups.removeAll { $0 === p } }
+    }
 }
 
 /// The web view subclass: accepts the first mouse click even when the panel isn't key,

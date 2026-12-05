@@ -15,6 +15,7 @@ final class SelfTest {
     private var panel: PanelController { app.panel }
     private var web: WebController { app.panel.web }
     private let started = Date()
+    private let savedClipboard = PasteboardSnapshot(NSPasteboard.general)
 
     init(app: AppDelegate, reportPath: String) {
         self.app = app
@@ -76,6 +77,7 @@ final class SelfTest {
             "failed": failed,
             "results": results,
         ]
+        savedClipboard.restore(to: NSPasteboard.general)
         if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {
             try? data.write(to: URL(fileURLWithPath: reportPath))
         }
@@ -339,6 +341,34 @@ final class SelfTest {
                 self.check("header button '\(b.toolTip ?? "?")' receives clicks", ok, "hit: \(hit.map { String(describing: type(of: $0)) } ?? "nil")")
             }
             done()
+        }
+
+        step("never hides the app (hotkey keeps working after the app was active)") { done in
+            activateApp()          // e.g. after signing in through a popup or using Settings
+            self.panel.show()
+            self.wait(0.6) {
+                self.panel.hide()
+                self.wait(0.6) {
+                    self.check("app is not hidden after dismissing", !NSApp.isHidden)
+                    HotKeyCenter.shared.simulateFire(HotKeyAction.toggle.rawValue)
+                    self.wait(0.8) {
+                        self.check("shortcut still shows the window afterwards", self.panel.panel.isVisible)
+                        done()
+                    }
+                }
+            }
+        }
+
+        step("web content cannot launch other apps") { done in
+            let before = NSWorkspace.shared.runningApplications.count
+            self.js("try { window.open('x-apple.systempreferences:com.apple.preference.security'); location.href = 'chatgpt-companion://hide'; } catch (e) {} ; true") { _ in
+                self.wait(1.5) {
+                    self.check("script-opened custom URL schemes are blocked", self.panel.panel.isVisible
+                               && NSWorkspace.shared.frontmostApplication?.bundleIdentifier != "com.apple.systempreferences",
+                               "apps \(before) → \(NSWorkspace.shared.runningApplications.count)")
+                    done()
+                }
+            }
         }
 
         step("automation URL scheme") { done in

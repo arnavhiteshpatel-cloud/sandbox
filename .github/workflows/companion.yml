@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: companion-${{ github.ref }}
+  group: companion-release
   cancel-in-progress: true
 
 jobs:
@@ -25,6 +25,8 @@ jobs:
         working-directory: ChatGPTCompanion
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: sw_vers && uname -m && swift --version
       - name: Build
         run: scripts/build.sh
@@ -46,6 +48,10 @@ jobs:
 
   release:
     needs: build-test
+    # Only the release branch publishes the build that install.sh downloads.
+    if: github.ref == 'refs/heads/claude/charming-davinci-03qzh9'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

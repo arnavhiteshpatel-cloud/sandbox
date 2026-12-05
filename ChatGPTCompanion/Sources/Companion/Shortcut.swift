@@ -7,9 +7,10 @@ struct Shortcut: Equatable {
     var modifiers: UInt  // NSEvent.ModifierFlags raw value (command/option/control/shift only)
 
     static let toggleDefault = Shortcut(keyCode: UInt32(kVK_Space), modifiers: NSEvent.ModifierFlags.option.rawValue)
-    static let screenshotDefault = Shortcut(keyCode: UInt32(kVK_ANSI_S), modifiers: NSEvent.ModifierFlags([.option, .shift]).rawValue)
-    static let dictationDefault = Shortcut(keyCode: UInt32(kVK_ANSI_D), modifiers: NSEvent.ModifierFlags([.option, .shift]).rawValue)
-    static let newChatDefault = Shortcut(keyCode: UInt32(kVK_ANSI_N), modifiers: NSEvent.ModifierFlags([.option, .shift]).rawValue)
+    // ⌃⌥ combinations: they never type a character, so they don't steal letters in other apps.
+    static let screenshotDefault = Shortcut(keyCode: UInt32(kVK_ANSI_S), modifiers: NSEvent.ModifierFlags([.control, .option]).rawValue)
+    static let dictationDefault = Shortcut(keyCode: UInt32(kVK_ANSI_D), modifiers: NSEvent.ModifierFlags([.control, .option]).rawValue)
+    static let newChatDefault = Shortcut(keyCode: UInt32(kVK_ANSI_N), modifiers: NSEvent.ModifierFlags([.control, .option]).rawValue)
 
     var flags: NSEvent.ModifierFlags { NSEvent.ModifierFlags(rawValue: modifiers) }
 

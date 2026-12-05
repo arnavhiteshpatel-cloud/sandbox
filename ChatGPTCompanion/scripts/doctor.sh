@@ -13,4 +13,10 @@ for a in /Applications/ChatGPT*.app ~/Applications/ChatGPT*.app; do
 done
 echo; echo "== Settings"; defaults read local.companion.chatgpt 2>/dev/null | grep -vE "recents|lastURL" | head -40
 echo; echo "== Self-test (runs in a sandboxed settings domain; your real settings are untouched)"
-if [ -d "$APP" ]; then "$APP/Contents/MacOS/Companion" --selftest /tmp/companion-selftest.json | grep -E "PASS|FAIL|INFO|SELFTEST"; fi
+if [ -d "$APP" ]; then
+  if pgrep -x Companion >/dev/null; then
+    echo "Skipped: quit ChatGPT Companion first (menu bar icon ▸ Quit), then run this again."
+  else
+    "$APP/Contents/MacOS/Companion" --selftest /tmp/companion-selftest.json | grep -E "PASS|FAIL|INFO|SELFTEST"
+  fi
+fi

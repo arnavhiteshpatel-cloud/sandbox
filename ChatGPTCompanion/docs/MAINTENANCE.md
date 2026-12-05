@@ -37,12 +37,17 @@ Symptoms and where to look. All page selectors are in `Sources/Companion/Bridge.
 
 To find the new selector:
 
-1. In Safari: *Settings ▸ Advanced ▸ Show features for web developers*.
-2. With the Companion window open, choose *Develop ▸ [your Mac] ▸ ChatGPT Companion*. That's
+1. Turn on the app's developer mode (it's off by default, so nothing can inspect your signed-in
+   session). Run this in Terminal, then quit and reopen the app:
+   ```bash
+   defaults write local.companion.chatgpt developerMode -bool true
+   ```
+2. In Safari: *Settings ▸ Advanced ▸ Show features for web developers*.
+3. With the Companion window open, choose *Develop ▸ [your Mac] ▸ ChatGPT Companion*. That's
    a full Web Inspector for the window.
-3. Right-click the element ▸ *Inspect Element*, and copy an attribute that looks stable
+4. Right-click the element ▸ *Inspect Element*, and copy an attribute that looks stable
    (`data-testid`, `aria-label`, `id`).
-4. Add it **at the top** of the relevant list, keeping the old ones as fallbacks. Rebuild.
+5. Add it **at the top** of the relevant list, keeping the old ones as fallbacks. Rebuild.
 
 You can also run `Companion --selftest /tmp/live.json --probe-live`. It loads the real
 chatgpt.com and reports whether the composer is found, and saves a screenshot next to the

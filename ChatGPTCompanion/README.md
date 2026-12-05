@@ -39,9 +39,9 @@ cd ChatGPTCompanion && scripts/build.sh --install
 |---|---|
 | ⌥Space | Show / focus / hide the window (configurable) |
 | Esc, ⌘W | Hide (Esc still closes ChatGPT's own menus and dialogs first) |
-| ⌥⇧S | Screenshot to chat: drag over an area (Space = pick a window) and it's attached |
-| ⌥⇧D | Dictate (ChatGPT's dictation button; falls back to macOS Dictation) |
-| ⌥⇧N | New chat |
+| ⌃⌥S | Screenshot to chat: drag over an area (Space = pick a window) and it's attached |
+| ⌃⌥D | Dictate (ChatGPT's dictation button; falls back to macOS Dictation) |
+| ⌃⌥N | New chat |
 | ⌘N, ⌘R, ⌘[ ⌘], ⌘= ⌘- ⌘0 | New chat, reload, back/forward, text size (inside the window) |
 
 - **Window behavior:**

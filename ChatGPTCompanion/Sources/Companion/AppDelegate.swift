@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var selfTest: SelfTest?
     private var warnedHotKeyConflict = false
     private var capturing = false
+    private var pendingURLs: [URL] = []
     let isSelfTest = CommandLine.arguments.contains("--selftest")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -20,7 +21,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         settings = Settings.shared
         MainMenu.install(target: self)
-        panel = PanelController(settings: settings)
+        // The self-test uses a throw-away website data store so it never touches your sign-in.
+        panel = isSelfTest ? PanelController(settings: settings, web: WebController(settings: settings, dataStore: .nonPersistent()))
+                           : PanelController(settings: settings)
         panel.openSettings = { [weak self] in self?.openSettings(nil) }
         panel.buildMoreMenu = { [weak self] in self?.buildMoreMenu() ?? NSMenu() }
 
@@ -46,6 +49,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             // First launch: show the window so you can sign in to ChatGPT.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self.panel.show() }
         }
+        // URLs that arrived before launch finished (e.g. a script opened chatgpt-companion://toggle).
+        if !pendingURLs.isEmpty { let u = pendingURLs; pendingURLs = []; application(NSApp, open: u) }
     }
 
     // Launching the app again (Finder, Spotlight, Dock) shows the window.
@@ -58,6 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     // chatgpt-companion://toggle | show | hide | new | screenshot | dictate | settings
     func application(_ application: NSApplication, open urls: [URL]) {
+        guard panel != nil else { pendingURLs += urls; return }
         for u in urls where u.scheme == "chatgpt-companion" {
             switch (u.host ?? u.path).lowercased() {
             case "toggle": panel.toggle()
@@ -81,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             }
         }
         let st = HotKeyCenter.shared.status[HotKeyAction.toggle.rawValue] ?? noErr
-        if st != noErr && !warnedHotKeyConflict && !isSelfTest {
+        if st != noErr && !warnedHotKeyConflict && !isSelfTest && !settings.defaults.bool(forKey: "hotKeyWarningSuppressed") {
             warnedHotKeyConflict = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.showHotKeyConflict(st) }
         }
@@ -111,8 +117,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         a.addButton(withTitle: "Try Again")
         a.addButton(withTitle: "Choose Shortcut…")
         a.addButton(withTitle: "Later")
+        a.showsSuppressionButton = true
+        a.suppressionButton?.title = "Don’t warn me again at launch"
         activateApp()
-        switch a.runModal() {
+        let response = a.runModal()
+        if a.suppressionButton?.state == .on { settings.defaults.set(true, forKey: "hotKeyWarningSuppressed") }
+        switch response {
         case .alertFirstButtonReturn:
             warnedHotKeyConflict = false
             registerHotKeys()
@@ -130,6 +140,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         case "shortcuts": registerHotKeys()
         case "showMenuBarIcon": updateStatusItem()
         case "pageZoom": break
+        case "compactMode", "width", "height", "compactHeight":
+            panel.applySizeFromSettings()
+            panel.applyWindowSettings()
+            statusItem?.rebuildMenu()
         default:
             panel.applyWindowSettings()
             statusItem?.rebuildMenu()
@@ -207,6 +221,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     @objc func togglePanel(_ sender: Any?) { panel.toggle() }
     @objc func showPanel(_ sender: Any?) { panel.show() }
     @objc func hidePanel(_ sender: Any?) { panel.hide() }
+    /// ⌘W: hide the companion window, or close whichever other window (Settings, sign-in) is in front.
+    @objc func closeKeyWindow(_ sender: Any?) {
+        if let w = NSApp.keyWindow, w !== panel.panel { w.performClose(sender) } else { panel.hide() }
+    }
     @objc func newChat(_ sender: Any?) { panel.newChat() }
     @objc func reloadPage(_ sender: Any?) { panel.web.reload() }
     @objc func goBack(_ sender: Any?) { panel.web.view.goBack() }
@@ -331,7 +349,7 @@ enum MainMenu {
         view.addItem(item("Bigger", #selector(AppDelegate.zoomInPage(_:)), "+", target: target))
         view.addItem(item("Smaller", #selector(AppDelegate.zoomOutPage(_:)), "-", target: target))
         view.addItem(item("Actual Size", #selector(AppDelegate.actualSizePage(_:)), "0", target: target))
-        view.addItem(item("Close Window", #selector(AppDelegate.hidePanel(_:)), "w", target: target))
+        view.addItem(item("Close Window", #selector(AppDelegate.closeKeyWindow(_:)), "w", target: target))
         viewItem.submenu = view
 
         NSApp.mainMenu = main
