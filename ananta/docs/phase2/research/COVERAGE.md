@@ -1,12 +1,227 @@
 # Scripture coverage matrix
 
-*Phase II, wave 0. Measured on 2026-12-05 against `/home/user/ananta-data/library.db` (built 2026-12-04T03:44:37,
-build id `2270f47c…`), the 397 `corpus/*.meta.json` files beside it, and `catalog/` as committed. Every number
-below was produced by the queries in §6 and can be re-run. Nothing was modified.*
+*Phase II, wave 0. Two measurements are recorded here. **Phase I**: measured on 2026-12-05 against
+`/home/user/ananta-data/library.db` (built 2026-12-04T03:44:37, build id `2270f47c…`), the 397 `corpus/*.meta.json`
+files then beside it, and `catalog/` as committed (§1–§6 as first written). **Phase II**: measured on 2026-12-05
+13:10 UTC against `/home/user/ananta-p2/library.db` (built 2026-12-05T11:54:28, build id `a8cbc043…`), its 431
+`corpus/*.meta.json` files and the updated `catalog/` (§0, plus cells and sentences marked "(Phase II)" in §2–§5;
+the Phase I values of every changed number are kept in §0). Every number below was produced by the queries in §6
+and can be re-run. Nothing was modified.*
 
 Companion: `ACQUISITION_PLAN.md` (what to fetch next, with licence reasoning).
 
+## 0. Phase II update (measured 2026-12-05 13:10 UTC, library.db built 2026-12-05T11:54:28)
+
+Measured against `/home/user/ananta-p2/library.db` (build id `a8cbc043…`; `meta.stats`: 714,197 passages,
+72,254 chunks, 318 works), the 431 `corpus/*.meta.json` files beside it and `catalog/` as it stands now, by
+re-running every query of §6 with `ANANTA_HOME=/home/user/ananta-p2 PYTHONPATH=.` (databases opened read-only).
+The Phase I column is the record of §1–§3. The same queries re-run today on `/home/user/ananta-data/library.db`
+reproduce every Phase I number (the catalog statuses too, with today's `catalog/`), except one slip in §2
+(see 0.3, item 4).
+
+**Headline counts (§1) and retrieval scope (§2)**
+
+| Quantity | Phase I | Phase II | Change |
+|---|---|---|---|
+| Works in the master catalog | 1,905 (75 exact-id merges, 62 `same_as` folds, 0 corpus-only) | 1,905 (75 / 62 / 0) | none |
+| Works in the library | 314 | 318 | +4 |
+| … complete and validated | 138 | 138 | 0 |
+| … unvalidated | 146 | 145 | −1 |
+| … partial | 30 | 35 | +5 |
+| Catalogued, not acquired | 1,422 | 1,418 | −4 |
+| … uncertain / attested-unavailable | 112 / 57 | 112 / 57 | 0 |
+| Editions (= `.meta.json` files, set-equal, no orphan either way) | 397 | 431 | +34 |
+| Passages (`count(*)` = `sum(n_passages)`) | 663,049 | 714,197 | +51,148 |
+| Redistributable (bundled) editions / works / passages | 80 / 47 / 82,634 | 114 / 64 / 133,782 | +34 / +17 / +51,148 |
+| Licence/source records in `catalog/sources.json` | 58 | 58 | 0 |
+| Editions by completeness/validated: complete/1, complete/0, partial/1, partial/0, unknown/0 | 172, 14, 27, 20, 164 | 175, 30, 26, 36, 164 | +3, +16, −1, +16, 0 |
+| Chunks (all languages) / English chunks / Sanskrit chunks | 57,211 / 29,781 / 0 | 72,254 / 44,824 / 0 | +15,043 / +15,043 / 0 |
+| conversation · en: editions / passages | 39 / 32,083 | 42 / 61,013 | +3 / +28,930 |
+| conversation · sa: editions / passages | 172 (155 originals, 17 commentaries) / 397,310 | 172 (155, 17) / 397,310 | 0 |
+| study · en: editions / passages | 6 / 18,413 | 37 / 40,631 | +31 / +22,218 |
+| study · ta, gu, mr, kn, te, awa: editions / passages | 58 / 57,096 (printed as 57,146 in §2; see 0.3) | 58 / 57,096 | 0 |
+| study · sa: editions / passages | 122 / 158,147 | 122 / 158,147 | 0 |
+| English conversation works / editions / chunk words (§6.2) | 21 / 39 / 5,065,131 | 23 / 42 / 6,156,986 | +2 / +3 / +1,091,855 |
+| Share of English conversation words: Mahābhārata / Rāmāyaṇa / Brahmasūtra | 52.9 % / 19.6 % / 9.1 % | 43.5 % / 16.1 % / 7.6 % | −9.4 / −3.5 / −1.5 pt |
+| Share: Yoga Vāsiṣṭha (Mitra) | 0 % | 17.5 % | +17.5 pt |
+| Share: Harivaṃśa / Bhagavad Gītā / Viṣṇu Purāṇa | 6.2 % / 3.4 % / 3.0 % | 5.1 % / 2.8 % / 2.5 % | −1.1 / −0.6 / −0.5 pt |
+| Share: 7 Upaniṣads + Aitareya Āraṇyaka / everything else | 1.4 % / 4.4 % | 1.2 % / 3.8 % | −0.3 / −0.6 pt |
+
+(Share changes are computed from unrounded shares.)
+
+**Matrix totals of §3 per branch** (same columns and branch rules as §3; one row per column that changed,
+one row per branch whose columns are all unchanged)
+
+| Quantity | Phase I | Phase II | Change |
+|---|---|---|---|
+| Vedic Saṃhitās (+ padapāṭhas): all §3 columns | unchanged | unchanged | none |
+| Brāhmaṇas: all §3 columns | unchanged | unchanged | none |
+| Āraṇyakas: all §3 columns | unchanged | unchanged | none |
+| Upaniṣads — principal: in library (valid./unval./partial) | 12 (10/2/0) | 13 (10/3/0) | held +1, unval. +1 |
+| Upaniṣads — principal: not acquired | 1 | 0 | −1 |
+| Upaniṣads — principal: editions | 36 | 49 | +13 |
+| Upaniṣads — principal: passages | 7,652 | 9,314 | +1,662 |
+| Upaniṣads — principal: edition languages | sa 23, en 13 | en 26, sa 23 | en +13 |
+| Upaniṣads — minor: all §3 columns | unchanged | unchanged | none |
+| Vedāṅgas, kalpa-sūtras, ancillary: all §3 columns | unchanged | unchanged | none |
+| Vedic bhāṣyas (Sāyaṇa etc.): all §3 columns | unchanged | unchanged | none |
+| Itihāsa (MBh, Rām, Harivaṃśa, sections): all §3 columns | unchanged | unchanged | none |
+| Gītās (Bhagavad Gītā and other Gītās): editions | 23 | 26 | +3 |
+| Gītās (Bhagavad Gītā and other Gītās): passages | 13,725 | 15,344 | +1,619 |
+| Gītās (Bhagavad Gītā and other Gītās): edition languages | sa 16, en 7 | sa 16, en 10 | en +3 |
+| Gītās (Bhagavad Gītā and other Gītās): English works usable in conversation (eds / passages) | 1 (5 / 1,792) | 2 (6 / 2,091) | works +1, eds +1, passages +299 |
+| Mahāpurāṇas: editions | 21 | 22 | +1 |
+| Mahāpurāṇas: passages | 140,822 | 145,733 | +4,911 |
+| Mahāpurāṇas: edition languages | sa 19, en 2 | sa 19, en 3 | en +1 |
+| Upapurāṇas & māhātmyas: all §3 columns | unchanged | unchanged | none |
+| Dharmasūtras / Dharmaśāstra (+ Arthaśāstra): in library (valid./unval./partial) | 16 (1/14/1) | 16 (1/10/5) | unval. −4, partial +4 |
+| Dharmasūtras / Dharmaśāstra (+ Arthaśāstra): editions | 17 | 22 | +5 |
+| Dharmasūtras / Dharmaśāstra (+ Arthaśāstra): passages | 19,329 | 28,797 | +9,468 |
+| Dharmasūtras / Dharmaśāstra (+ Arthaśāstra): edition languages | sa 16, en 1 | sa 16, en 6 | en +5 |
+| Śaiva Āgama / Tantra: all §3 columns | unchanged | unchanged | none |
+| Vaiṣṇava Āgama (Pāñcarātra, Vaikhānasa): all §3 columns | unchanged | unchanged | none |
+| Śākta Tantra / Śrīvidyā: all §3 columns | unchanged | unchanged | none |
+| Yoga texts & Nātha/haṭha (incl. Mokṣopāya): all §3 columns | unchanged | unchanged | none |
+| Darśana — Śaiva philosophy (Pratyabhijñā, Siddhānta): all §3 columns | unchanged | unchanged | none |
+| Darśana — Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā: editions | 18 | 21 | +3 |
+| Darśana — Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā: passages | 9,166 | 9,963 | +797 |
+| Darśana — Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā: edition languages | sa 16, en 2 | sa 16, en 5 | en +3 |
+| Darśana — Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā: English works usable in conversation (eds / passages) | 1 (2 / 525) | 1 (3 / 719) | works +0, eds +1, passages +194 |
+| Vedānta (sūtra, bhāṣyas, prakaraṇas, doxography): editions | 27 | 29 | +2 |
+| Vedānta (sūtra, bhāṣyas, prakaraṇas, doxography): passages | 27,973 | 30,200 | +2,227 |
+| Vedānta (sūtra, bhāṣyas, prakaraṇas, doxography): edition languages | sa 21, en 6 | sa 21, en 8 | en +2 |
+| Vedānta (sūtra, bhāṣyas, prakaraṇas, doxography): English works usable in conversation (eds / passages) | 3 (6 / 4,488) | 3 (6 / 4,824) | works +0, eds +0, passages +336 |
+| Stotra / sahasranāma / embedded hymns (incl. Devī Māhātmya): editions | 25 | 26 | +1 |
+| Stotra / sahasranāma / embedded hymns (incl. Devī Māhātmya): passages | 1,458 | 2,019 | +561 |
+| Stotra / sahasranāma / embedded hymns (incl. Devī Māhātmya): edition languages | sa 25 | sa 25, en 1 | en +1 |
+| Bhakti, sectarian & regional literature: in library (valid./unval./partial) | 68 (44/5/19) | 71 (44/7/20) | held +3, unval. +2, partial +1 |
+| Bhakti, sectarian & regional literature: not acquired | 257 | 254 | −3 |
+| Bhakti, sectarian & regional literature: editions | 71 | 77 | +6 |
+| Bhakti, sectarian & regional literature: passages | 66,622 | 96,525 | +29,903 |
+| Bhakti, sectarian & regional literature: edition languages | ta 34, gu 12, sa 11, mr 5, kn 3, en 3, te 2, awa 1 | ta 34, gu 12, sa 11, en 9, mr 5, kn 3, te 2, awa 1 | en +6 |
+| Bhakti, sectarian & regional literature: English works usable in conversation (eds / passages) | 2 (3 / 2,740) | 3 (4 / 30,841) | works +1, eds +1, passages +28,101 |
+| Kāvya, kathā, subhāṣita, drama, other: all §3 columns | unchanged | unchanged | none |
+| **Total**: catalogued | 1,905 | 1,905 | none |
+| **Total**: in library (valid./unval./partial) | 314 (138/146/30) | 318 (138/145/35) | held +4, unval. −1, partial +5 |
+| **Total**: not acquired | 1,422 | 1,418 | −4 |
+| **Total**: uncertain / unavailable | 112 / 57 | 112 / 57 | none |
+| **Total**: editions / passages | 397 / 663,049 | 431 / 714,197 | +34 / +51,148 |
+| **Total**: English works usable in conversation (eds / passages) | 21 (39 / 32,083) | 23 (42 / 61,013) | works +2, eds +3, passages +28,930 |
+
+### 0.1 Editions added in Phase II
+
+The 34 editions in `ananta-p2/library.db` that are not in the Phase I `library.db` `editions` table (none was
+removed). All 34 are English, all have `rights_class = redistributable` in their `meta.json` (and all 34 are in
+the repo's `corpus/` bundle, which now holds exactly the 114 redistributable editions); 33 come from Internet
+Archive scans, 1 from Project Gutenberg. Only 3 are in conversation scope; the other 31 are `study` (uncorrected
+OCR below the quality gate's target, or, for the dharma texts, kept out of guidance by a content decision).
+Together they add 50,812 passages; the other +336 is the one changed edition (below).
+
+| Branch (§3 row) | Edition | Passages | Completeness / validated | Retrieval | Licence basis (from `meta.json`; all `redistributable`) |
+|---|---|---|---|---|---|
+| Upaniṣads — principal | `isha-upanishad.en.hume` | 18 | complete / 1 | study | Public domain: R. E. Hume (1877–1948), *The Thirteen Principal Upanishads*, Oxford 1921 (US: pre-1930; India: author died 1948) |
+| | `kena-upanishad.en.hume` | 34 | complete / 0 | study | same |
+| | `katha-upanishad.en.hume` | 119 | complete / 0 | study | same |
+| | `prashna-upanishad.en.hume` | 67 | complete / 1 | study | same |
+| | `mundaka-upanishad.en.hume` | 63 | complete / 0 | study | same |
+| | `mandukya-upanishad.en.hume` | 12 | complete / 1 | study | same |
+| | `taittiriya-upanishad.en.hume` | 38 | complete / 0 | study | same |
+| | `aitareya-upanishad.en.hume` | 32 | complete / 0 | study | same |
+| | `chandogya-upanishad.en.hume` | 619 | complete / 0 | study | same |
+| | `brihadaranyaka-upanishad.en.hume` | 429 | complete / 0 | study | same |
+| | `shvetashvatara-upanishad.en.hume` | 112 | complete / 0 | study | same |
+| | `kaushitaki-upanishad.en.hume` | 47 | complete / 0 | study | same |
+| | `maitrayaniya-upanishad.en.hume` | 72 | complete / 0 | study | same (first edition of this work in the library) |
+| Gītās | `ashtavakra-gita.en.richards` | 299 | complete / 0 | **conversation** | Public domain *by the translator's dedication* (J. Richards, 1996), not by age |
+| | `bhagavad-gita.en.govindacharya` | 697 | partial / 0 | study | PD in the US (Madras 1898); India status unverified (translator's death date not verified) |
+| | `bhagavad-gita.cm.en.ramanuja-govindacharya` | 623 | partial / 0 | study | same (Rāmānuja's Gītā-bhāṣya in English) |
+| Mahāpurāṇas | `markandeya-purana.en.pargiter` | 4,911 | partial / 0 | study | PD: F. E. Pargiter (1852–1927), Bibliotheca Indica 1888–1904 (US, India, life+70) |
+| Dharma | `manusmriti.en.buhler` | 2,649 | partial / 0 | study | PD: G. Bühler (d. 1898), SBE 25, Oxford 1886 (US, India, life+70) |
+| | `apastamba-dharmasutra.en.buhler` | 1,917 | partial / 0 | study | PD: Bühler, SBE 2/14, American ed. 1898 (US, India, life+70) |
+| | `gautama-dharmasutra.en.buhler` | 1,564 | partial / 0 | study | same |
+| | `baudhayana-dharmasutra.en.buhler` | 1,830 | partial / 0 | study | same |
+| | `vasishtha-dharmasutra.en.buhler` | 1,508 | partial / 0 | study | same |
+| Darśana — other | `yoga-sutra.en.woods` | 194 | partial / 0 | **conversation** (passage-gated: 134 of 194 passages admitted to chunks) | PD: J. H. Woods (1864–1935), HOS 17, 1914 (US, India) |
+| | `yoga-sutra.cm.en.vyasa-woods` | 300 | partial / 0 | study | same |
+| | `yoga-sutra.cm.en.vacaspati-woods` | 303 | partial / 0 | study | same |
+| Vedānta | `brahma-sutra.cm.en.thibaut-shankara-sbe38` | 991 | partial / 0 | study | PD: G. Thibaut (d. 1914), SBE 38, Oxford 1896 (US, India) |
+| | `vivekachudamani.en.madhavananda` | 900 | complete / 0 | study | PD: Madhavananda (1888–1965), Mayavati 1921 (US: pre-1930; India: PD since 2026-01-01) |
+| Stotra (Devī Māhātmya) | `devi-mahatmya.en.pargiter` | 561 | complete / 0 | study | PD: Pargiter, as above |
+| Bhakti, sectarian & regional | `yoga-vasishtha.en.mitra` | 28,101 | complete / 0 | **conversation** | PD in the US (Calcutta 1891–99); translator's death year not verified (India/EU "likely PD"); Project Gutenberg e-texts, PG header/licence removed |
+| | `narada-bhakti-sutra.en.sturdy` | 84 | complete / 0 | study | PD in the US (London 1896) and India; **not** PD in life+70 countries until 2028 (Sturdy d. 1957) |
+| | `narada-bhakti-sutra.cm.en.sturdy` | 118 | complete / 0 | study | same |
+| | `shandilya-bhakti-sutra.en.cowell` | 98 | partial / 0 | study | PD: E. B. Cowell (d. 1903), Bibliotheca Indica 1878 (US, India, life+70) |
+| | `shandilya-bhakti-sutra.cm.en.svapneshvara-cowell` | 525 | partial / 0 | study | same (Svapneśvara's commentary) |
+| | `ramcharitmanas.en.growse` | 977 | partial / 0 | study | PD: F. S. Growse (d. 1893), Allahabad 1914 printing (US, India, UK/EU) |
+
+By branch: principal Upaniṣads 13 editions / 1,662 passages; Gītās 3 / 1,619; Mahāpurāṇas 1 / 4,911; Dharma
+5 / 9,468; Darśana — other 3 / 797; Vedānta 2 / 1,891; Stotra 1 / 561; Bhakti 6 / 29,903. No edition was added
+to the Vedic rows (Saṃhitās to Vedic bhāṣyas), minor Upaniṣads, Itihāsa, Upapurāṇas, the four Āgama/Tantra/Yoga
+rows, Śaiva darśana or Kāvya, and none in a language other than English.
+
+**One Phase I edition changed:** `brahma-sutra.en.thibaut-shankara` (the sūtra text of Thibaut's Śaṅkara
+volumes, conversation scope) grew from 216 to 552 passages (the sūtras of 2.3–4.4 appended from the SBE 38
+OCR), and its `validated` flag went from 1 to 0. This is the +336 passages in the Vedānta row's
+conversation column. Every other Phase I edition is identical in all `editions` columns and in its chunks.
+
+**Works newly in the library (4):** `maitrayaniya-upanishad` (Hume's English only, no Sanskrit),
+`narada-bhakti-sutra`, `shandilya-bhakti-sutra` (status `partial`), `yoga-vasishtha` (catalogued as
+`ramayana-retelling`, so it falls in the Bhakti row, not the Yoga/Mokṣopāya row). **Status changes without
+a new work:** `apastamba-`, `baudhayana-`, `gautama-` and `vasishtha-dharmasutra` went from
+`acquired-unvalidated` to `partial`. Nothing was lost: the status rule returns `partial` when a work has a
+partial main edition and no complete one, and Bühler's partial English now sits beside DCS Sanskrit of
+`unknown` completeness. So 4 of the 5 extra "partial" works are this rule artefact.
+
+### 0.2 What changed, in short
+
+* **Breadth barely moved, depth in English did.** +4 works held (314 → 318), +34 editions, +51,148 passages.
+  English editions rose from 45 to 79, but 31 of the 34 new ones are study scope, so conversation-usable
+  English grew by only 3 editions and 2 works (Aṣṭāvakra Gītā, Yoga Vāsiṣṭha).
+* **The conversational corpus is now 23 works / 42 editions / ~6.16 M words, and still lopsided.** Mitra's
+  Yoga Vāsiṣṭha alone is 17.5 % of conversation words, second only to the Mahābhārata (43.5 %). Mahābhārata,
+  Rāmāyaṇa and Harivaṃśa plus Yoga Vāsiṣṭha are 82.2 % (Phase I: the three epics, 78.6 %).
+* **Study-scope English now exists for most Phase I "no English" gaps:** all 13 principal Upaniṣads (Hume),
+  Manu and four dharmasūtras (Bühler), Devī Māhātmya and the rest of the Mārkaṇḍeya (Pargiter), Rāmcaritmānas
+  (Growse), Rāmānuja's Gītā-bhāṣya (Govindacharya), Śaṅkara's Brahmasūtra-bhāṣya 2.3–4.4 (Thibaut SBE 38),
+  Vyāsa and Vācaspati on the Yoga-sūtra (Woods), Vivekacūḍāmaṇi (Madhavananda), the Nārada and Śāṇḍilya
+  bhakti-sūtras. None of these reaches the guide; they are readable and searchable only.
+* **Unchanged:** the Vedic, Āgama/Tantra, Yoga/Nātha, Śaiva-darśana, Upapurāṇa, Itihāsa, Kāvya and minor-Upaniṣad rows; all
+  non-English holdings; catalogued and uncertain/unavailable counts; `catalog/sources.json` (the two sources
+  used, `internet-archive` and `project-gutenberg`, were already listed).
+
+### 0.3 The §1 discrepancies, rechecked
+
+1. **Still holds, and the gap widened.** `catalog/CATALOG_REPORT.md` line 3 still says "400 editions under 314
+   corpus work_ids"; Phase II has 431 editions under 318. New in the same vein: `/home/user/ananta-data/corpus`
+   now holds the same 431 `.meta.json` files as `ananta-p2/corpus` (identical set, e.g. the 552-passage
+   `brahma-sutra.en.thibaut-shankara` meta), while `ananta-data/library.db` still has 397 editions. So §1's
+   "397 = 397 `.meta.json` files; no orphan either way" is no longer true of the Phase I data directory (34 meta
+   files without an edition); it was true when measured. The Phase II data directory is consistent (431 = 431).
+2. **Still holds.** All 16 commentary works listed in §1 are still `cataloged-not-acquired`. Phase II adds
+   English for two of them, again stored under the root work: Śaṅkara's Brahmasūtra-bhāṣya 2.3–4.4
+   (`brahma-sutra.cm.en.thibaut-shankara-sbe38`) and Rāmānuja's Gītā-bhāṣya
+   (`bhagavad-gita.cm.en.ramanuja-govindacharya`). Woods' Vyāsa and Vācaspati do not add to the count, because
+   `yoga-sutra-vyasa-bhashya` and `tattvavaisharadi` were already credited through DCS Sanskrit; Svapneśvara's
+   and Sturdy's commentaries have no catalog entry of their own. Under-count still "at least 16".
+3. **Still holds, partly eased, with new cases.** `skanda-purana`, `shiva-purana` and `tukaram-gatha` are
+   unchanged. `devi-mahatmya` still has only the 15 DCS verses in Sanskrit, but now also a complete English
+   translation (Pargiter, 13 cantos, 561 passages, study scope). `ramcharitmanas` now has Growse's English for
+   all seven kāṇḍas (977 passages, partial, study scope) beside the 443-passage Awadhi. New works that count as
+   held on study-only uncorrected OCR: `maitrayaniya-upanishad` (no Sanskrit), `narada-bhakti-sutra`,
+   `shandilya-bhakti-sutra` (both no Sanskrit). And the partial count (30 → 35) is inflated by the four
+   dharmasūtras' rule artefact described in 0.1.
+4. **New (a Phase I slip):** §2 printed 57,146 passages for the study editions in ta/gu/mr/kn/te/awa. The query
+   gives 57,096 on both databases (32,094 + 10,367 + 10,342 + 3,257 + 593 + 443), and only 57,096 makes the five
+   §2 rows add up to the 663,049 total. Corrected in §2; nothing else in §1–§3 changes.
+
+**§4 (five biggest gaps):** the same five gaps, in the same order, for *conversation*. What changed is that
+three of them (Upaniṣads, dharma/Yoga-bhāṣya, Śākta/devotional English) and part of the first (Śaṅkara BS
+2.3–4.4, Rāmānuja Gītā) are now held as study-scope OCR, so for those the next step is cleaning or a cleaner
+edition rather than acquisition. Marked "(Phase II)" in §4.
+
 ## 1. Headline counts: reproduced
+
+*Phase I record (397 editions). Phase II values and changes: §0.*
 
 | Quantity | EXECUTIVE_SUMMARY.md | Measured today | Match |
 |---|---|---|---|
@@ -26,7 +241,8 @@ Companion: `ACQUISITION_PLAN.md` (what to fetch next, with licence reasoning).
 1. `catalog/CATALOG_REPORT.md` line 3 says "The corpus has **400** editions". The corpus and `library.db` hold
    **397**. (The four files in `ananta-data/excluded-modern/` — Sivananda ×2, Purohit, chapter summaries — are
    not in the library; 400 is probably a pre-exclusion count.) `docs/AUDIT.md` also quotes "400 editions,
-   654,637 passages" for an earlier build; that is historical and labelled as such.
+   654,637 passages" for an earlier build; that is historical and labelled as such. (Phase II: still holds,
+   431 editions vs "400"; see §0.3.)
 2. **Commentary works are under-credited by the catalog.** The status rule (`ananta/catalog.py:Catalog.status`)
    looks only at a work's own *original/translation* editions. Commentary editions are stored under the root
    work's id (`work_id = bhagavad-gita`, `kind = commentary`), so the catalog's separate commentary entries stay
@@ -40,11 +256,14 @@ Companion: `ACQUISITION_PLAN.md` (what to fetch next, with licence reasoning).
 
    The headline "314 in the library" is therefore an *under*-count of roughly 16 works by the catalog's own
    counting rules. This is a bookkeeping bug, not a data gap; fixing it needs a `commentary_on`/author mapping
-   from commentary editions to commentary work ids (a crosswalk entry per edition), not new text.
+   from commentary editions to commentary work ids (a crosswalk entry per edition), not new text. (Phase II:
+   still holds, still at least 16; two of them now also have English editions filed under the root work; see §0.3.)
 3. **"In the library" overstates some works.** `devi-mahatmya` counts as acquired on 15 DCS verses (one chapter
    fragment); `skanda-purana` on 25 DCS chapters; `shiva-purana` on books 1 and 7 only; `ramcharitmanas` on
    Bālakāṇḍa + part of Ayodhyākāṇḍa (443 passages); `tukaram-gatha` on abhaṅgas 1–600 of ~4,600. The status
-   rules call these "unvalidated" or "partial", which is correct but easy to misread as coverage.
+   rules call these "unvalidated" or "partial", which is correct but easy to misread as coverage. (Phase II:
+   still holds; Devī Māhātmya and Rāmcaritmānas now also have study-scope English, and three new works are held
+   only through study-scope OCR English; see §0.3.)
 
 ## 2. What "usable in conversation" means here
 
@@ -52,39 +271,46 @@ Companion: `ACQUISITION_PLAN.md` (what to fetch next, with licence reasoning).
 
 | retrieval | lang | editions | passages |
 |---|---|---|---|
-| conversation | en | 39 | 32,083 |
+| conversation | en | 42 (Phase II: + Richards' Aṣṭāvakra, Woods' Yoga-sūtra, Mitra's Yoga Vāsiṣṭha) | 61,013 (Phase II) |
 | conversation | sa | 172 (155 originals, 17 commentaries) | 397,310 |
-| study | en | 6 (Griffith ṚV, Swarupananda, Mahadeva Sastri verses, Tawney, Arnold Hitopadeśa, Ryder) | 18,413 |
-| study | all other languages (ta, gu, mr, kn, te, awa) | 58 | 57,146 |
+| study | en | 37 (Phase II: the 6 of Phase I, i.e. Griffith ṚV, Swarupananda, Mahadeva Sastri verses, Tawney, Arnold Hitopadeśa, Ryder, + 31 Phase II editions, §0.1) | 40,631 (Phase II) |
+| study | all other languages (ta, gu, mr, kn, te, awa) | 58 | 57,096 (corrected: Phase I text printed 57,146; the query gives 57,096 on both builds, §0.3) |
 | study | sa | 122 | 158,147 |
 
 The 172 Sanskrit "conversation" editions carry an explicit `retrieval=conversation` note from their ingesters,
 which overrides the language rule. In practice they do not reach the model through dense/BM25 chunk retrieval:
-`chunks` holds **no Sanskrit rows** (chunk languages: en 29,781, ta 16,205, te 4,636, kn 3,237, mr 2,281,
-gu 619, awa 452). So the effective conversational corpus is the **21 works / 39 English editions / ~5.07 M
-words** in English chunks — and it is lopsided:
+`chunks` holds **no Sanskrit rows** (chunk languages: en 44,824 (Phase II), ta 16,205, te 4,636, kn 3,237,
+mr 2,281, gu 619, awa 452). So the effective conversational corpus is the **23 works / 42 English editions /
+~6.16 M words (Phase II)** in English conversation chunks — and it is lopsided. (Phase II: `yoga-sutra.en.woods`
+is passage-gated, so only 134 of its 194 passages are in chunks; the edition-level counts include all 194.)
 
 | Work | share of English conversation-chunk words |
 |---|---|
-| Mahābhārata (Ganguli, Milman) | 52.9 % |
-| Rāmāyaṇa (Dutt, Griffith, Milman) | 19.6 % |
-| Brahmasūtra (Thibaut: Śaṅkara 1.1–2.2, Rāmānuja complete) | 9.1 % |
-| Harivaṃśa (Dutt) | 6.2 % |
-| Bhagavad Gītā (Besant, Telang, Judge, Arnold, Śaṅkara/Mahadeva Sastri) | 3.4 % |
-| Viṣṇu Purāṇa (Dutt) | 3.0 % |
-| all 7 Upaniṣads + Aitareya Āraṇyaka together | 1.4 % |
-| everything else (Sarvadarśana, Kural, Vivekananda, Yoga-sūtra, Yājñavalkya, Kabīr, Mārkaṇḍeya 7–8) | 4.4 % |
+| Mahābhārata (Ganguli, Milman) | 43.5 % (Phase II) |
+| Yoga Vāsiṣṭha (Mitra) (Phase II) | 17.5 % (Phase II) |
+| Rāmāyaṇa (Dutt, Griffith, Milman) | 16.1 % (Phase II) |
+| Brahmasūtra (Thibaut: Śaṅkara commentary 1.1–2.2 and sūtras 1.1–4.4 (Phase II), Rāmānuja complete) | 7.6 % (Phase II) |
+| Harivaṃśa (Dutt) | 5.1 % (Phase II) |
+| Bhagavad Gītā (Besant, Telang, Judge, Arnold, Śaṅkara/Mahadeva Sastri) | 2.8 % (Phase II) |
+| Viṣṇu Purāṇa (Dutt) | 2.5 % (Phase II) |
+| all 7 Upaniṣads + Aitareya Āraṇyaka together | 1.2 % (Phase II) |
+| everything else (Sarvadarśana, Kural, Yoga-sūtra (Johnston; Woods, Phase II), Vivekananda, Yājñavalkya, Kabīr, Mārkaṇḍeya 7–8, Aṣṭāvakra Gītā (Richards, Phase II)) | 3.8 % (Phase II) |
 
-The 21 works: aitareya-aranyaka, aitareya-upanishad, bhagavad-gita, brahma-sutra, chandogya-upanishad,
-harivamsha, isha-upanishad, katha-upanishad, kena-upanishad, mahabharata, markandeya-purana (Wortham, 9
-passages), mundaka-upanishad, prashna-upanishad, ramayana-valmiki, sarvadarshana-sangraha, songs-of-kabir,
-tirukkural, vishnu-purana, vivekananda-jnana-yoga-2, yajnavalkya-smriti, yoga-sutra.
+The 23 works (Phase II: + ashtavakra-gita, yoga-vasishtha): aitareya-aranyaka, aitareya-upanishad,
+ashtavakra-gita, bhagavad-gita, brahma-sutra, chandogya-upanishad, harivamsha, isha-upanishad, katha-upanishad,
+kena-upanishad, mahabharata, markandeya-purana (Wortham, 9 passages), mundaka-upanishad, prashna-upanishad,
+ramayana-valmiki, sarvadarshana-sangraha, songs-of-kabir, tirukkural, vishnu-purana, vivekananda-jnana-yoga-2,
+yajnavalkya-smriti, yoga-sutra, yoga-vasishtha.
 
 **No English in conversation scope at all for:** the Bhāgavata Purāṇa, any Śākta text (Devī Māhātmya, Lalitā,
 Devī Bhāgavata, Saundaryalaharī), Manusmṛti and the dharmasūtras, any Āgama/Tantra, any Nyāya/Vaiśeṣika/
 Mīmāṃsā/Sāṃkhya text, the Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara and Māṇḍūkya Upaniṣads, any Dvaita,
-Śuddhādvaita, Dvaitādvaita or Gauḍīya text, the Yoga Vāsiṣṭha, the Rāmcaritmānas, the Ālvārs, Nāyanmārs,
-Vacanas, and the Marathi and Gujarati saints. Kabīr (Tagore) and the Kural are the only bhakti/regional English.
+Śuddhādvaita, Dvaitādvaita or Gauḍīya text, the Rāmcaritmānas, the Ālvārs, Nāyanmārs, Vacanas, and the Marathi
+and Gujarati saints. Kabīr (Tagore) and the Kural are the only bhakti/regional English. (Phase II: the Yoga
+Vāsiṣṭha left this list — Mitra's translation is in conversation scope. Study-scope English, not usable in
+conversation, now exists for the Devī Māhātmya, Manusmṛti and four dharmasūtras, the Bṛhadāraṇyaka, Taittirīya,
+Śvetāśvatara and Māṇḍūkya, the Rāmcaritmānas, Rāmānuja's Gītā-bhāṣya and the Nārada/Śāṇḍilya bhakti-sūtras;
+see §0.1.)
 
 ## 3. The matrix
 
@@ -97,26 +323,26 @@ English edition whose `retrieval='conversation'` (number of such editions / thei
 | Vedic Saṃhitās (+ padapāṭhas) | 32 | 9 (2/7/0) | 10 | 4 / 9 | 10 | 63,358 | sa 9, en 1 | 0 (0 / 0) |
 | Brāhmaṇas | 47 | 10 (0/10/0) | 11 | 0 / 26 | 10 | 29,727 | sa 10 | 0 (0 / 0) |
 | Āraṇyakas | 5 | 4 (0/3/1) | 0 | 1 / 0 | 5 | 4,506 | sa 4, en 1 | 1 (1 / 556) |
-| Upaniṣads — principal | 13 | 12 (10/2/0) | 1 | 0 / 0 | 36 | 7,652 | sa 23, en 13 | 7 (13 / 1,762) |
+| Upaniṣads — principal | 13 | 13 (10/3/0) (Phase II) | 0 (Phase II) | 0 / 0 | 49 (Phase II) | 9,314 (Phase II) | en 26, sa 23 (Phase II) | 7 (13 / 1,762) |
 | Upaniṣads — minor | 167 | 8 (3/5/0) | 159 | 0 / 0 | 8 | 800 | sa 8 | 0 (0 / 0) |
 | Vedāṅgas, kalpa-sūtras, ancillary | 123 | 37 (0/37/0) | 82 | 2 / 2 | 37 | 43,048 | sa 37 | 0 (0 / 0) |
 | Vedic bhāṣyas (Sāyaṇa etc.) | 34 | 2 (0/2/0) | 32 | 0 / 0 | 2 | 133 | sa 2 | 0 (0 / 0) |
 | Itihāsa (MBh, Rām, Harivaṃśa, sections) | 46 | 3 (3/0/0) | 43 | 0 / 0 | 9 | 117,033 | en 6, sa 3 | 3 (6 / 18,538) |
-| Gītās (Bhagavad Gītā and other Gītās) | 54 | 3 (2/1/0) | 51 | 0 / 0 | 23 | 13,725 | sa 16, en 7 | 1 (5 / 1,792) |
-| Mahāpurāṇas | 66 | 15 (7/5/3) | 51 | 0 / 0 | 21 | 140,822 | sa 19, en 2 | 2 (2 / 980) |
+| Gītās (Bhagavad Gītā and other Gītās) | 54 | 3 (2/1/0) | 51 | 0 / 0 | 26 (Phase II) | 15,344 (Phase II) | sa 16, en 10 (Phase II) | 2 (6 / 2,091) (Phase II) |
+| Mahāpurāṇas | 66 | 15 (7/5/3) | 51 | 0 / 0 | 22 (Phase II) | 145,733 (Phase II) | sa 19, en 3 (Phase II) | 2 (2 / 980) |
 | Upapurāṇas & māhātmyas | 80 | 5 (2/3/0) | 45 | 30 / 0 | 6 | 13,984 | sa 6 | 0 (0 / 0) |
-| Dharmasūtras / Dharmaśāstra (+ Arthaśāstra) | 75 | 16 (1/14/1) | 39 | 17 / 3 | 17 | 19,329 | sa 16, en 1 | 1 (1 / 702) |
+| Dharmasūtras / Dharmaśāstra (+ Arthaśāstra) | 75 | 16 (1/10/5) (Phase II) | 39 | 17 / 3 | 22 (Phase II) | 28,797 (Phase II) | sa 16, en 6 (Phase II) | 1 (1 / 702) |
 | Śaiva Āgama / Tantra | 88 | 17 (7/8/2) | 53 | 18 / 0 | 18 | 16,312 | sa 17, ta 1 | 0 (0 / 0) |
 | Vaiṣṇava Āgama (Pāñcarātra, Vaikhānasa) | 75 | 7 (4/1/2) | 51 | 17 / 0 | 8 | 16,966 | sa 8 | 0 (0 / 0) |
 | Śākta Tantra / Śrīvidyā | 77 | 4 (0/4/0) | 56 | 17 / 0 | 4 | 1,073 | sa 4 | 0 (0 / 0) |
 | Yoga texts & Nātha/haṭha (incl. Mokṣopāya) | 34 | 6 (1/5/0) | 24 | 3 / 1 | 6 | 28,044 | sa 6 | 0 (0 / 0) |
 | Darśana — Śaiva philosophy (Pratyabhijñā, Siddhānta) | 67 | 14 (8/6/0) | 45 | 2 / 6 | 17 | 4,078 | sa 17 | 0 (0 / 0) |
-| Darśana — Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā | 97 | 16 (4/12/0) | 78 | 0 / 3 | 18 | 9,166 | sa 16, en 2 | 1 (2 / 525) |
-| Vedānta (sūtra, bhāṣyas, prakaraṇas, doxography) | 205 | 19 (17/2/0) | 181 | 0 / 5 | 27 | 27,973 | sa 21, en 6 | 3 (6 / 4,488) |
-| Stotra / sahasranāma / embedded hymns (incl. Devī Māhātmya) | 113 | 23 (19/4/0) | 89 | 0 / 1 | 25 | 1,458 | sa 25 | 0 (0 / 0) |
-| Bhakti, sectarian & regional literature | 326 | 68 (44/5/19) | 257 | 1 / 0 | 71 | 66,622 | ta 34, gu 12, sa 11, mr 5, en 3, kn 3, te 2, awa 1 | 2 (3 / 2,740) |
+| Darśana — Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā | 97 | 16 (4/12/0) | 78 | 0 / 3 | 21 (Phase II) | 9,963 (Phase II) | sa 16, en 5 (Phase II) | 1 (3 / 719) (Phase II) |
+| Vedānta (sūtra, bhāṣyas, prakaraṇas, doxography) | 205 | 19 (17/2/0) | 181 | 0 / 5 | 29 (Phase II) | 30,200 (Phase II) | sa 21, en 8 (Phase II) | 3 (6 / 4,824) (Phase II) |
+| Stotra / sahasranāma / embedded hymns (incl. Devī Māhātmya) | 113 | 23 (19/4/0) | 89 | 0 / 1 | 26 (Phase II) | 2,019 (Phase II) | sa 25, en 1 (Phase II) | 0 (0 / 0) |
+| Bhakti, sectarian & regional literature | 326 | 71 (44/7/20) (Phase II) | 254 (Phase II) | 1 / 0 | 77 (Phase II) | 96,525 (Phase II) | ta 34, gu 12, sa 11, en 9 (Phase II), mr 5, kn 3, te 2, awa 1 | 3 (4 / 30,841) (Phase II) |
 | Kāvya, kathā, subhāṣita, drama, other | 81 | 16 (4/10/2) | 64 | 0 / 1 | 19 | 37,240 | sa 16, en 3 | 0 (0 / 0) |
-| **Total** | **1,905** | **314** (138/146/30) | 1,422 | 112 / 57 | 397 | 663,049 | | 21 (39 / 32,083) |
+| **Total** | **1,905** | **318** (138/145/35) (Phase II) | 1,418 (Phase II) | 112 / 57 | 431 (Phase II) | 714,197 (Phase II) | | 23 (42 / 61,013) (Phase II) |
 
 ### 3.1 Notes per branch (what is held, how good, biggest gaps)
 
