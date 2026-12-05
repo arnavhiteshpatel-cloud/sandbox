@@ -27,3 +27,5 @@
 - R1 (judge j9): qrels dedupe key (qid, work_id, ref, kind) ignores `edition`; commentary rows that differ only by edition (e.g. Śaṅkara vs Rāmānuja on the same Brahmasūtra ref) collide. Resolved 2026-12-05: the merge keys on edition; `tools/relevance/locus.py` Qrels.match already filters on `edition`.
 - M1 (macos team): on a 24 GB Mac the 26B-A4B default at 16k context leaves only an estimated 0.4–0.8 GiB headroom under macOS's default GPU wired-memory limit. Estimate only (no Mac). Decide the 24 GB default (26B at 8–12k, or 12B) from the benchmark results and the user's first hardware-validation report. Open.
 - M2: installer/validation shell scripts pass `bash -n` only; shellcheck not run (no binary here). Open.
+- C1 (acq-b): `ananta/validate.py` would have marked `manusmriti.en.buhler` (2,649/2,684 ślokas) complete because the Manu outline counts adhyāyas only; fixed 2026-12-05 by restricting the outline to the DCS source (other editions are "not assessed"). Resolved.
+- C2: acq-b left #15 dharmasūtras, #5 Subba Rau Bhāgavata and Sinha's Nārada not done (time). Open.

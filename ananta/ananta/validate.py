@@ -30,7 +30,7 @@ OUTLINES: dict[str, dict] = {
                 "source": "Śākala saṃhitā: 10 maṇḍalas, 1028 sūktas (incl. 11 Vālakhilya)"},
     "vishnu-purana": {"unit": "adhyāya", "depth": 2, "expected": 126,
                       "source": "Vulgate: 6 aṃśas, 126 adhyāyas"},
-    "manusmriti": {"unit": "adhyāya", "depth": 1, "expected": 12, "source": "12 adhyāyas"},
+    "manusmriti": {"unit": "adhyāya", "depth": 1, "expected": 12, "sources": {"dcs"}, "source": "12 adhyāyas"},
     "bhagavad-gita": {"unit": "adhyāya", "depth": 1, "expected": 18, "source": "18 adhyāyas",
                       "verses": 701, "verse_source": "701-verse recension used by this library (ch. 13 has 35)"},
     "yoga-sutra": {"unit": "pāda", "depth": 1, "expected": 4, "source": "4 pādas"},
