@@ -1,0 +1,382 @@
+# RT3 red-team report: personal participation and owned-asset income
+Red team RT3, Operation Cashflow, 2026-12-05. Read-only: no sign-ups, messages or listings.
+
+Scope: N-01 plasma, N-02 paid user research, O-01 Sniffspot, O-02/N-22 Neighbor.com, N-21 (= O-18) car-wrap advertising.
+
+## 0. Honest framing
+
+None of these is a system or a business, and none runs without the owner:
+- Plasma and user research are paid personal labour. Plasma also uses his body.
+- Sniffspot and Neighbor rent out property he may not have.
+- A car wrap is idle income only if a campaign exists in his metro and he drives a lot.
+
+They need no Claude, no software, no customer acquisition and no capital. That is why they pass gates that killed earlier ideas. They also cannot scale, cannot be automated, and stop the day he stops.
+
+All dollar figures are pre-income-tax unless stated. Every item here is taxable income.
+- Plan on keeping roughly 75-80% after federal and state tax.
+- Self-employment tax may also apply to user-research incentives.
+- So $200/month of spendable cash needs roughly $250-270/month gross.
+
+## 1. Claim re-verification (each marked CONFIRMED / CONTRADICTED / UNVERIFIABLE)
+
+### N-01 Plasma
+
+**1. Federal frequency limit. CONFIRMED.**
+- 21 CFR 640.65(b)(8): "collection shall not occur less than 2 days apart or more frequently than twice in a 7-day period."
+- Source: https://www.law.cornell.edu/cfr/text/21/640.65 (retrieved 2026-12-05).
+- The last amendment listed is 80 FR 29905 (2015-05-22).
+- The same section sets volume limits that rise when the donor weighs 175 lb or more.
+- CSL's FAQ repeats the limit: https://www.cslplasma.com/faq/plasma
+
+**2. Any 2024-2026 FDA change to frequency. UNVERIFIABLE (none found).**
+- One search found no rule change.
+- ecfr.gov redirected to an unblock page, and the FDA guidance page returned 401.
+- The CFR text as published by Cornell still shows the 2015 version.
+
+**3. Octapharma new-donor offer, "up to $750" in the first 35 days. CONFIRMED.**
+- Source: https://www.octapharmaplasma.com/donor-compensation
+- The page says it "may vary by location and change without notice".
+- Payment is to a prepaid card, usually within 24 h.
+- No returning-donor rate is published, only "Most regular donors earn hundreds a month".
+
+**4. CSL new-donor offer. CONFIRMED and sharpened.** Team N had marked this THIRD-PARTY.
+- Source: https://www.cslplasma.com/be-rewarded
+- "up to $100* on every one of your first 5 donations", and the "First 5 donations must be completed within 30 days".
+- Also "Earn Up to $800* your first month".
+- No returning-donor fee is published. The return-donor page shows only a $50 "Welcome Back Bonus" for donors who have lapsed 180+ days, and a $100 referral bonus.
+  - Source: https://www.cslplasma.com/return-donors
+
+**5. Returning-donor pay of $40-70 per visit. Broadly CONFIRMED by journalism, but no operator publishes it.**
+- BioLife, Grifols and KEDPlasma pages show no dollar amounts. KEDPlasma returned 403.
+- NBC/Telemundo, February 2026: a BioLife donor gets "$45 for the first donation of the week, $65 for the second"; a Philadelphia-area centre pays $65.
+  - Twice-weekly donors there report about $400/month.
+  - Sellers say pay falls in December, when more people want holiday money, and rises in early-year tax-refund season.
+  - Source: https://www.telemundo.com/noticias/noticias-telemundo/salud/muchos-estadounidenses-de-clase-media-estan-vendiendo-su-plasma-para-l-rcna258767
+- Texas Public Radio, 2025-12-01: donating twice a week for a year earns about $6,000, roughly $500/month.
+  - Source: https://www.tpr.org/text/public-health/2025-12-01/blood-work-the-economic-impact-of-selling-plasma
+- How pay drops after the first month:
+  - New donors get about $100/visit (CSL) for the first 5 visits within 30 days.
+  - Returning donors get about $45-65/visit, with the second visit of the week paid more.
+  - That is a fall of roughly 35-55% per visit after month 1.
+
+**6. Visit duration.**
+- BioLife: "First-time donations usually take around two hours while repeat donations are usually around one hour" (OBSERVED, https://www.biolifeplasma.com/).
+- Grifols: first visit "a few hours".
+- One hour is the chair-and-processing time. Door to door with check-in, a queue and a 15-35 min drive each way, a visit realistically takes 1.5-2.5 h (ESTIMATED; NBC cites a 35-minute drive each way).
+
+**7. Eligibility.**
+- 21 CFR 630.10 (OBSERVED, https://www.law.cornell.edu/cfr/text/21/630.10):
+  - weight of at least 110 lb;
+  - temperature no higher than 99.5 F;
+  - systolic blood pressure no higher than 180, diastolic 50-100;
+  - haemoglobin of at least 12.5 g/dL (women) or 13.0 g/dL (men);
+  - a medical-history interview.
+- Centres also defer for low protein or haematocrit (CSL FAQ cites low iron as the usual cause), certain medications, recent tattoos, travel and infection-risk factors. The detailed lists are centre-specific and were not fetched (404s).
+
+**8. Health.**
+- Common effects are bruising, fatigue, dizziness and occasional citrate reactions.
+- A former FDA official is quoted: "Personally, I wouldn't be too enthusiastic about donating twice a week" (NBC/Telemundo).
+- Grifols paused Canadian collections after two donor deaths in Oct 2025 and Jan 2026 (THIRD-PARTY, CTV search result, not fetched).
+
+**9. Tax treatment. CONFIRMED as taxable (THIRD-PARTY legal summaries).**
+- Green v. Commissioner, 74 T.C. 1229 (1980), treated plasma sales as income.
+- Whether a centre issues a 1099 is inconsistent, and the 2026 threshold is reportedly $2,000. Either way the income is reportable.
+- Frequent donation could arguably be trade or business income. Ask a tax preparer.
+
+### N-02 Paid user research
+
+**1. Respondent terms. CONFIRMED.**
+- Source: http://help.respondent.io/en/articles/12552545-earning-with-respondent-what-to-expect
+- Fee is "minus 5% (or $1 minimum)".
+- Paid "~7-10 business days" after the researcher confirms attendance, via Tremendous.
+- Remote interviews of 30-90 min pay about $40-150. "$100 is more typical for a 60-minute interview or a specialized audience (e.g., certain professions)".
+- Screeners are unpaid. "Respondent should not be treated as a dependable daily income stream."
+
+**2. User Interviews incentive data. CONFIRMED with a CONTRADICTION in detail.**
+- Source: https://www.userinterviews.com/blog/the-ultimate-guide-to-user-research-incentives (last updated 2025-01-02, so the data are about 2024).
+- Basis: 25,000+ US/Canada sessions.
+- Moderated professional: most common $100/h (29%).
+- Moderated consumer: most common is now $100/h (25%), then $60 (24%). Team N's "$60 (33%)" no longer matches the page.
+- Unmoderated: most common $40/h (29%).
+- Average professional 30-minute session: about $77; average remote consumer: about $1.39/min.
+
+**3. Invitation frequency ("1-3 invitations a month"). UNVERIFIABLE.** The sidehustlenation page served a bot wall.
+- New supply-side evidence (OBSERVED) shows a very large participant pool for a modest payout pool:
+  - User Interviews: "$60 million" paid to "6 million" / "7.6 million participants" (the page gives both). That is about $8-10 lifetime per registered participant (ESTIMATED arithmetic). Source: https://www.userinterviews.com/participants
+  - Respondent claims a "5M+ verified" panel. Source: https://www.respondent.io/fraud-prevention
+- Most registrants evidently earn little. Selection, not willingness, is the binding constraint.
+
+**4. Professional profiles earn more. CONFIRMED.**
+- User Interviews' professional rates sit above its consumer rates.
+- Respondent names "job role, industry, region, company size, tools you use" as fit factors.
+
+**5. Truthfulness. CONFIRMED.**
+- Respondent verifies identity: government ID plus a live selfie for high-risk applicants, work email on 90-day cycles, LinkedIn matching, and a SIM-issued phone (fraud-prevention page).
+- Help-centre results say a researcher can pay no or partial incentive for misrepresentation (search excerpt; the page itself returned 404).
+- The owner must answer screeners truthfully. That caps his invitations at whatever his real profile supports.
+
+**6. New platform risk (OBSERVED via search).**
+- UserTesting acquired User Interviews; announced 2026-01-07 (businesswire.com/news/home/20260107716032).
+- User Interviews' fraud page now redirects to help.usertesting.com.
+
+### O-01 Sniffspot
+
+All of the following are THIRD-PARTY: we read search excerpts of help.sniffspot.com, because sniffspot.com and the help centre return 403 (Cloudflare) and we did not try to get around that.
+
+**1. Fees. CONFIRMED in substance, with a fee Team O missed.**
+- 22% Sniffspot fee, plus 2.37% + $0.22 per charge for processing.
+- A monthly payout fee of $2.25 + 0.25%, which Team O did not include.
+
+**2. Insurance. CONFLICTING.**
+- One version of the help page says "$2,000,000 aggregate ($1,000,000 per occurrence)" of liability cover for bodily injury.
+- Another version says "this is not an insurance policy, but rather a guarantee provided directly by Sniffspot".
+- Host dogs are excluded; property damage falls under a separate guarantee; the host must comply with the Terms of Service.
+
+**3. Zoning.**
+- Sniffspot's own position is that a spot is generally "not to be considered a home occupation", and that hosts must comply with local zoning.
+- It concedes local governments "may be more negative on a new thing".
+- No municipal ruling either way was found.
+
+**4. Demand: local review counts and booking volume. UNVERIFIABLE.**
+- The marketing earnings figures ($150-600, "$3,000+") remain anecdote.
+
+### O-02 / N-22 Neighbor.com
+
+**1. Fee 4.9% + $0.30 per monthly payout. CONFIRMED (OBSERVED).** This upgrades Team N's THIRD-PARTY label and Team O's UNKNOWN.
+- Source: https://help.neighbor.com/en_us/host-processing-fee-Hy5fDRLC_.md (last updated 2023-08-03).
+
+**2. "$1 Million Host Guarantee" of "up to $1 million of personal liability protection". OBSERVED, same page.**
+- It is a guarantee, not a named insurance policy. Its exclusions are in the Terms of Service, which we did not read.
+
+**3. Payout mechanics. OBSERVED.**
+- Paid through Stripe at the end of each rental period, arriving in 2-3 business days.
+- Source: https://help.neighbor.com/en_us/how-do-payouts-work-as-a-host-HJkBDAICu.md (2024-10-15).
+
+**4. Typical earnings and local demand. UNVERIFIABLE.**
+- www.neighbor.com is behind a Cloudflare challenge.
+- A November 2026 third-party guide states "Neighbor doesn't publish a standard host income" (https://www.lilachbullock.com/how-much-neighbor-hosts-earn/).
+- The "$100-400/month" figure is company marketing.
+
+### N-21 / O-18 Car wrap
+
+**1. Team N's requirements ("30+ mi/day, 2009+ car, $100-200 flat"). CONTRADICTED / out of date.**
+- Carvertise now requires "2015 or newer", and says it "typically partner[s] with rideshare and delivery drivers" (OBSERVED, https://www.carvertise.com/drivers).
+- Base campaign pay is "$100 per month".
+- Campaign "availability varies by location and advertiser needs", and Carvertise contacts drivers only when a campaign opens.
+- The site's claim that most drivers earn "$450-1,500" is company marketing aimed at high-mileage gig drivers.
+
+**2. Scam prevalence. CONFIRMED (OBSERVED, FTC).**
+- FTC alerts in 2016, 2019, 2020 and 2024-04-01 describe the same scam: a promise of "$600-700 a week", a fake check, and a request to pay an "installer" by money order, payment app, cryptocurrency or wire.
+- Source: https://consumer.ftc.gov/consumer-alerts/2024/03/how-avoid-getting-wrapped-car-wrap-scam
+- The FTC's fake-check guide lists car-wrap decals as a standard type.
+- Rule: any unsolicited wrap offer, or any offer involving a check you forward money from, is a scam.
+
+## 2. Unit economics (recalculated)
+
+### Plasma
+**Twice weekly, after month 1:**
+- Visits: 8.6 possible per month; assume 7-8 actual, allowing for missed weeks and deferrals.
+- Pay: $45 + $65 per week (BioLife structure) works out to about $55/visit.
+- Gross: $385-440/month.
+- Costs:
+  - travel about $4-8/visit (10-20 mi round trip at about $0.35/mi marginal);
+  - snacks and iron about $10/month.
+- Net before tax: about $340-400/month. After about 22% tax: about $265-310.
+- Time: 7.5 visits x 1.5-2.5 h = 11-19 h/month, which is 2.6-4.4 h/week.
+- Effective rate: about $22-32/h.
+
+**Once weekly:**
+- Under the BioLife structure the single visit is the lower-paid one: about 4.3 x $45 = $195/month gross.
+- Net before tax about $165-180. Time 1.5-2.5 h/week.
+
+**Month 1 (new donor):**
+- CSL: 5 x $100 = $500 within 30 days, plus up to 3-4 more visits at returning rates, giving about $650-800 gross ("up to $800" is OBSERVED).
+- The first visit takes about 2-3 h.
+
+**Break-even:** none; there is no capital. First cash comes within 24 h of the first visit.
+
+### User research
+**Per completed 60-minute session at $100:**
+- Respondent pays $95 after its 5% fee.
+- The owner's time per session:
+  - 15 min setup and tech check;
+  - 60 min session;
+  - about 8-20 screeners at about 5 min each, 40-100 min, assuming a 5-12% selection rate (ESTIMATED; not verified).
+- Total 2-3 h per paid session, so about $32-48/h.
+- At $60 consumer sessions this falls to about $20-30/h.
+
+**Monthly:**
+- Conservative: $0-50, the likely outcome for a profile with no in-demand professional role.
+- Base: 1-2 sessions, $95-190.
+- Optimistic: $300+, which needs a real IT, finance, software-buyer, healthcare or small-business-owner profile.
+- Time: about 3-5 h/month.
+
+### Sniffspot
+**Per booking-hour:**
+- One dog at $10/h, plus a second dog half the time at $5, averages $12.50 per booking.
+- Fees take about 24.4% + $0.22. Add the $2.25 + 0.25% monthly payout fee.
+- The host keeps about $9.20 per booking-hour.
+
+**Monthly, for a qualifying fenced space in a populated area:**
+- Conservative: 5 booking-hours, about $45.
+- Base: 20 booking-hours, about $175.
+- Optimistic: 60 booking-hours, about $550.
+- Team O's base of 35 booking-hours has no local evidence behind it. I cut it to 20 for a new listing with no reviews.
+- Supplies about $10/month.
+
+**Owner labour:**
+- About 10 min per booking: messages, a yard and fence check, waste pickup.
+- That is about 1-2 h/week at the base case, or roughly $35-50 per owner-hour.
+- The hidden cost is that the yard is unavailable to the household during bookings.
+
+### Neighbor
+- One garage bay or RV/boat pad at an unverified $75-200/month.
+- Less 4.9% + $0.30, giving about $71-190/month.
+- Labour: about 1 h to set up access, then about 0.25 h/month.
+- That makes it the best $/h if a renter appears.
+- Time to first renter: UNKNOWN. Assume 30-90 days.
+
+### Car wrap
+- $100/month base if a campaign is offered (OBSERVED).
+- $0 otherwise, which is the default for a non-gig driver.
+- Installation and removal take about 2-4 h each, unpaid.
+
+## 3. Ranking
+
+| Rank | Effective net $ per owner-hour | Reliability that cash actually arrives |
+|---|---|---|
+| 1 | Neighbor: very high, if rented (~$100+/h of owner time); demand unverified | Plasma: high, if eligible and a centre is close; payer is waiting |
+| 2 | Car wrap: high if a campaign exists; usually none | User research: low-medium; selection-limited, lumpy |
+| 3 | Sniffspot: ~$35-50/h; asset-gated | Neighbor: unknown; depends on asset and local demand |
+| 4 | User research: ~$30-48/h ($20-30/h for consumer studies) | Sniffspot: unknown; asset, zoning and demand |
+| 5 | Plasma: ~$22-32/h including travel | Car wrap: very low; campaign lottery, scam-dense category |
+
+## 4. What can actually cover $200-250/month
+
+### A. Without special assets (most likely case)
+
+**Option A1: plasma twice weekly alone.**
+- About $340-400/month net before tax, roughly $265-310 after.
+- About 3-4.5 h/week.
+- Clears $250 gross with margin, but sits at or above the 3 h ideal and near the 5 h maximum.
+- Health and logistics are the risk.
+
+**Option A2: plasma once weekly plus user research. This is the best fit to "3 h/week".**
+- Plasma: about $165-180/month.
+- User research: about $50-150/month, lumpy.
+- Total about $215-330/month before tax, about $170-260 after.
+- About 2-3 h/week.
+- It covers $200 after tax only in the better half of outcomes.
+
+**Option A3: plasma 1.5x/week on average (alternate one and two visits a week) plus user research.**
+- About $280-380/month before tax.
+- About 3-4 h/week.
+- This is the most robust way to hold $200 after tax.
+
+**Month 1 is the easiest.** New-donor offers ($500-800) alone cover the first month, possibly two months' subscription.
+
+### B. With assets
+- A spare garage bay or driveway pad rented on Neighbor ($70-190/month at about 0 h/week) plus plasma once weekly (about $170) would reach about $240-360 at about 2 h/week. Both the space and the local demand are unverified.
+- A suitable fenced yard on Sniffspot could replace user research in option A2, at 1-2 h/week.
+
+### C. Conditions
+**Conditional on health:**
+- Plasma requires 110 lb or more and passing the vitals, haemoglobin and protein screens.
+- It also requires tolerating twice-weekly collection; fatigue or low iron forces a step down to once weekly.
+- If he cannot donate, nothing here reliably reaches $200.
+- User research plus Neighbor/Sniffspot is the only fallback, and it is unverified.
+
+**Conditional on location:**
+- Plasma needs a centre within about 15-20 min; centres cluster in mid-size cities and suburbs.
+- Sniffspot and Neighbor need local demand.
+- Car-wrap campaigns are metro-limited.
+
+**Conditional on property:**
+- Sniffspot needs a securely fenced space of about 0.25 acre or more, no HOA or lease prohibition, and a homeowner policy that does not exclude the use.
+- Neighbor needs a spare garage, pad or room, plus lease and HOA permission, and must comply with local vehicle-storage ordinances.
+
+## 5. Legal, liability and hidden burden
+
+**Plasma:**
+- It is lawful, but personal medical risk is real.
+- Missed weeks pay $0, and pay changes "without notice".
+- Hidden burden: queues, deferrals and iron management.
+
+**User research:**
+- Screeners must be answered truthfully; ID, LinkedIn and work-email checks exist.
+- NDAs are common.
+- Hidden burden: unpaid screeners, scheduling, no-shows by researchers, and a 7-10 business-day payout lag.
+
+**Sniffspot:**
+- Strangers and their dogs come onto the property.
+- Possible bites, injury and neighbour noise complaints.
+- Insurance status is conflicting (guarantee or policy).
+- Homeowner-policy business-use exclusions.
+- Zoning is ambiguous.
+- Hidden burden: waste and fence maintenance, and the household losing the yard.
+
+**Neighbor:**
+- A renter has access to his garage or driveway.
+- Disputes over stored goods and prohibited items.
+- HOA rules on RVs and boats, and lease terms.
+- Insurance is a "guarantee", not a policy.
+
+**Car wrap:**
+- Lease and insurance permission.
+- Paint risk on removal.
+- Scam exposure from unsolicited offers.
+
+## 6. Verdicts (summary; details in verdicts.json)
+
+**N-01 Plasma: VALIDATE WITH A LOW-COST EXPERIMENT. Score 74.**
+- Reason: the only mechanism with a waiting payer that alone clears $250/month, but it depends on health and location and costs 3-4.5 h/week at full rate.
+- Experiment ($0, 1 week):
+  - Confirm that a centre is within 20 min.
+  - Do the screening visit.
+  - Pass:
+    - accepted as a donor;
+    - the second visit takes 2.0 h or less door to door;
+    - returning pay is at least $45/visit, or at least $100/week at 2 visits.
+  - Day 30 pass: $350 or more received with no adverse reaction.
+  - Kill:
+    - deferral;
+    - a significant reaction;
+    - visits longer than 2.5 h;
+    - returning pay below $35.
+
+**N-02 User research: VALIDATE WITH A LOW-COST EXPERIMENT, as a supplement only. Score 60.**
+- Reason: published rates are real, but supply is selection-limited (about 6-7.6M registrants for $60M lifetime payouts), so it cannot be relied on for $200 alone.
+- Experiment:
+  - 2 h building truthful profiles on Respondent and User Interviews.
+  - Then 3 x 20 min/week applying, for 45 days.
+- Pass: $150 or more paid or confirmed with 8 h or less in total.
+- Kill: less than $50, or zero sessions from 25 or more applications.
+
+**O-01 Sniffspot: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. Score 47.**
+- Reason: it depends on a fenced 0.25+ acre space whose existence is unknown, and local demand could not be observed (site 403).
+- The owner's free 15-minute check:
+  - Does he have the space, and do his HOA, lease and insurance allow it?
+  - Are there 2 or more Sniffspot spots within 20 min with 20+ reviews each?
+- Only then a 30-day listing. Pass: 4 or more bookings and $100 or more. Kill: fewer than 2 bookings.
+
+**O-02/N-22 Neighbor: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. Score 48.**
+- Reason: fee and payout terms are confirmed, but the asset is unknown and local prices and occupancy were unobservable (Cloudflare).
+- Check: 10 min of comparable local listings and prices. List only if there is spare space and HOA/lease permission.
+- Kill: no inquiry within 60 days.
+
+**N-21/O-18 Car wrap: REJECT. Score 33.**
+- Reason: $100/month base only when an advertiser campaign happens to target his metro and the operator prefers rideshare and delivery drivers. The category is the subject of repeated FTC scam alerts.
+- At most, a passive application directly on carvertise.com, never in reply to an unsolicited offer.
+
+## 7. Blocked or unavailable sources
+- ecfr.gov: redirected to an unblock page.
+- FDA guidance page: 401.
+- kedplasma.us: 403.
+- BioLife and Octapharma eligibility and compensation detail pages: 404 or no figures.
+- CSL rewards-and-promotions page: 404.
+- sniffspot.com and help.sniffspot.com: 403 (Cloudflare).
+- www.neighbor.com: Cloudflare challenge, 403.
+- sidehustlenation.com: bot wall.
+- NPR and AOL/NBC: 503 and 404 respectively.
+- Respondent's misrepresentation article: 404.
+- None of these access controls was circumvented.
