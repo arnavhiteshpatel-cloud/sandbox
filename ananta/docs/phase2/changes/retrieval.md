@@ -79,7 +79,7 @@ Stage 2 of the guide (`Guide.retrieve`) now runs the Phase II retriever, `GuideR
 ## Evaluation (DEV only; no LLM)
 
 Scored with `eval/phase2/retrieval/score.py` at k=8 on the merged qrels (`qrels_dev.jsonl` + `batches/`; never
-edited). Modes: **user** = the person's words only (the case-file fields absent); **stored** = the stored UNDERSTAND
+edited). Modes: **user** = the person's words only (summary = their messages, no underlying question, no themes); **stored** = the stored UNDERSTAND
 outputs in `eval/results/raw/*.jsonl` (only 8 DEV scenarios have one: n=3 in A, 5 in B); **oracle** = the scenario's
 underlying_question added (upper-bound, labelled). Splits: A = D001–D060 (tuning), B = D061–D120 (confirmation),
 CAL = D001–D012 (the calibration queries, the only ones with a low unjudged fraction). Columns: R recall of grade≥2
@@ -89,8 +89,9 @@ query for the retrieve stage, warm, CPU, under the shared lock; RSS = peak proce
 
 **Caveat.** Unjudged fractions are 0.80–0.90 outside CAL: most of what the new retriever returns has not been judged,
 so R/P/Hit are lower bounds and comparisons between variants that return different things are noisy. All unjudged
-loci are written to `eval/phase2/retrieval/pool_dev.round2.jsonl` for the next judging round. Tuning was by variant
-families on split A only (no per-query rules); B was not looked at until the configuration was fixed.
+loci are written to `eval/phase2/retrieval/pool_dev.round2.jsonl` for the next judging round. Variants were chosen on split A
+only (no per-query rules); B was scored once for v1 (rt1) and then not again until v3 was fixed (rt5). The hazard
+pattern extension after rt5 did use failures from both splits (see below).
 
 ### Main comparison (final default = `full`, run rt6; legacy and v1 from rt5, same code and qrels)
 
