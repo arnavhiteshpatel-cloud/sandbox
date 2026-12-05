@@ -16,8 +16,9 @@ Measured against `/home/user/ananta-p2/library.db` (build id `a8cbc043…`; `met
 72,254 chunks, 318 works), the 431 `corpus/*.meta.json` files beside it and `catalog/` as it stands now, by
 re-running every query of §6 with `ANANTA_HOME=/home/user/ananta-p2 PYTHONPATH=.` (databases opened read-only).
 The Phase I column is the record of §1–§3. The same queries re-run today on `/home/user/ananta-data/library.db`
-reproduce every Phase I number (the catalog statuses too, with today's `catalog/`), except one slip in §2
-(see 0.3, item 4).
+reproduce every Phase I number of §1–§3 (the catalog statuses too, with today's `catalog/`), except one slip in
+§2 (0.3, item 4) and the Advaita catalogued count of the §3.1 school table, which a re-derived rule puts at 72
+against the printed 73 (§6.4).
 
 **Headline counts (§1) and retrieval scope (§2)**
 
@@ -162,12 +163,13 @@ rows, Śaiva darśana or Kāvya, and none in a language other than English.
 **One Phase I edition changed:** `brahma-sutra.en.thibaut-shankara` (the sūtra text of Thibaut's Śaṅkara
 volumes, conversation scope) grew from 216 to 552 passages (the sūtras of 2.3–4.4 appended from the SBE 38
 OCR), and its `validated` flag went from 1 to 0. This is the +336 passages in the Vedānta row's
-conversation column. Every other Phase I edition is identical in all `editions` columns and in its chunks.
+conversation column. Every other Phase I edition is identical in the compared `editions` columns (work, language, kind, rights
+class, licence, completeness, validated, retrieval, passages, title) and in its chunk count and chunk words.
 
 **Works newly in the library (4):** `maitrayaniya-upanishad` (Hume's English only, no Sanskrit),
 `narada-bhakti-sutra`, `shandilya-bhakti-sutra` (status `partial`), `yoga-vasishtha` (catalogued as
-`ramayana-retelling`, so it falls in the Bhakti row, not the Yoga/Mokṣopāya row). **Status changes without
-a new work:** `apastamba-`, `baudhayana-`, `gautama-` and `vasishtha-dharmasutra` went from
+`ramayana-retelling`, so it falls in the Bhakti row, not the Yoga/Mokṣopāya row). **Status changes among works
+already held:** `apastamba-`, `baudhayana-`, `gautama-` and `vasishtha-dharmasutra` went from
 `acquired-unvalidated` to `partial`. Nothing was lost: the status rule returns `partial` when a work has a
 partial main edition and no complete one, and Bühler's partial English now sits beside DCS Sanskrit of
 `unknown` completeness. So 4 of the 5 extra "partial" works are this rule artefact.
@@ -191,7 +193,7 @@ partial main edition and no complete one, and Bühler's partial English now sits
 
 ### 0.3 The §1 discrepancies, rechecked
 
-1. **Still holds, and the gap widened.** `catalog/CATALOG_REPORT.md` line 3 still says "400 editions under 314
+1. **Still holds, and the gap widened.** `catalog/CATALOG_REPORT.md` line 3 still says "The corpus has 400 editions under 314
    corpus work_ids"; Phase II has 431 editions under 318. New in the same vein: `/home/user/ananta-data/corpus`
    now holds the same 431 `.meta.json` files as `ananta-p2/corpus` (identical set, e.g. the 552-passage
    `brahma-sutra.en.thibaut-shankara` meta), while `ananta-data/library.db` still has 397 editions. So §1's
@@ -357,9 +359,12 @@ study-only; Griffith AV/SV/YV, Whitney AV, Keith TS absent). Recitation/accent i
 Müller's Aitareya Āraṇyaka (partial). Gap: Eggeling's Śatapatha (SBE 12–44), Keith's Aitareya/Kauṣītaki
 (HOS 25). 26 Brāhmaṇas are catalogued as lost/fragmentary.
 
-**Principal Upaniṣads.** 12 of 13 held (Maitrāyaṇīya not held; Kena held only in English, no Sanskrit edition). English (Müller SBE 1/15 and
-Paramananda 1919) for Īśā, Kena, Kaṭha, Praśna, Muṇḍaka, Chāndogya, Aitareya. **Missing English:
-Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara, Māṇḍūkya (+Kārikā), Kauṣītaki, Maitrī.** Śaṅkara's Sanskrit
+**Principal Upaniṣads.** 13 of 13 held (Phase II: Maitrāyaṇīya now held, in Hume's English only; Kena still
+held only in English, no Sanskrit edition). Conversation English (Müller SBE 1/15 and
+Paramananda 1919) for Īśā, Kena, Kaṭha, Praśna, Muṇḍaka, Chāndogya, Aitareya. **Missing English in conversation:
+Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara, Māṇḍūkya (+Kārikā), Kauṣītaki, Maitrī.** (Phase II: Hume's 1921
+translation of all 13 is now held, 1,662 passages, but every Hume edition is study scope — uncorrected OCR, 4 of
+30 sampled passages seriously defective — so these six still have no conversation English; no English Kārikā.) Śaṅkara's Sanskrit
 bhāṣyas held for 8 Upaniṣads (GRETIL; several marked "not proofread" by GRETIL); none in English except
 Paramananda's own comments. No Madhva or Rāmānuja-school Upaniṣad commentary in any language.
 
@@ -379,14 +384,16 @@ CE adhyāyas is not built, so a section cannot be cited in both.
 
 **Gītās.** Bhagavad Gītā: Sanskrit + 13 Sanskrit commentaries (gita/gita, study scope, not validated) + 6
 English translations (Besant complete/validated; Telang, Judge, Arnold, Mahadeva Sastri, Swarupananda partial or
-OCR) + Śaṅkara's bhāṣya in English (Mahadeva Sastri 1901, uncorrected OCR). Devī Gītā (GRETIL) and Aṣṭāvakra
-Gītā (DCS) Sanskrit only. 51 other Gītās (Uddhava, Anu, Avadhūta, Ribhu, Śiva, Gaṇeśa …) not held.
+OCR) + Śaṅkara's bhāṣya in English (Mahadeva Sastri 1901, uncorrected OCR). (Phase II: + Govindacharya's 1898
+English translation and his English of Rāmānuja's bhāṣya, both partial, study-scope OCR.) Devī Gītā (GRETIL)
+Sanskrit only; Aṣṭāvakra Gītā DCS Sanskrit (Phase II: + Richards' English, 299 passages, conversation scope). 51 other Gītās (Uddhava, Anu, Avadhūta, Ribhu, Śiva, Gaṇeśa …) not held.
 
 **Mahāpurāṇas.** 15 of 18 held in Sanskrit, with real gaps: Śiva (books 1, 7 only), Skanda (25 chapters),
 Vāmana (partial), Mārkaṇḍeya (chs. 1–93), Varāha (39 passages), Liṅga (DCS only; GRETIL file not fetched).
 Not held: Padma, Brahmavaivarta, Bhaviṣya, Vāyu and the Nepalese-recension Skandapurāṇa (as catalogued). **English: only Viṣṇu
 (Dutt) and 9 passages of Mārkaṇḍeya (Wortham). No English Bhāgavata** — the most-quoted Purāṇa in living
-practice.
+practice. (Phase II: Pargiter's Mārkaṇḍeya (123 of the 124 cantos outside the Devī Māhātmya, 4,911 passages) is now
+held but study scope; conversation English unchanged; still no Bhāgavata.)
 
 **Upapurāṇas / māhātmyas.** Revākhaṇḍa, Saromāhātmya, Narasiṃha, Kālikā, Gokarṇa — Sanskrit only. Devī
 Bhāgavata (Vijñānānanda English 1921–22 exists, PD) absent; 30 upapurāṇas are "uncertain".
@@ -394,7 +401,9 @@ Bhāgavata (Vijñānānanda English 1921–22 exists, PD) absent; 30 upapurāṇ
 **Dharma.** Manusmṛti (DCS, complete, validated) and 4 dharmasūtras, Yājñavalkya, Nārada, Parāśara, Viṣṇu,
 Kātyāyana smṛtis (DCS, unvalidated) in Sanskrit. English: only Röer & Montriou's Yājñavalkya (Book II +
 selections, 1859). **Bühler's Manu (SBE 25) and dharmasūtras (SBE 2, 14), Jolly's Viṣṇu/Nārada (SBE 7, 33)
-absent.** Commentaries (Medhātithi, Kullūka, Mitākṣarā) absent except Parāśara-Mādhavīya (DCS).
+absent.** (Phase II: Bühler's Manu, 2,649 passages, and Āpastamba, Gautama, Baudhāyana, Vasiṣṭha, 6,819
+passages, are now held — partial, study scope by content decision and OCR quality; their four dharmasūtra works
+moved from unvalidated to partial, see §0.1. Jolly still absent.) Commentaries (Medhātithi, Kullūka, Mitākṣarā) absent except Parāśara-Mādhavīya (DCS).
 
 **Āgamas/Tantras.** Śaiva: 17 works (Svacchanda, Mālinīvijayottara, Kubjikāmata, Vijñānabhairava,
 Parātrīśikā, Kiraṇa (partial), Mṛgendra, Tantrāloka (DCS excerpt, 2,726 passages), Tantrasāra …), plus
@@ -408,23 +417,24 @@ Vaiśeṣika-sūtra, Mīmāṃsā-sūtra, Brahma-sūtra), with Vyāsa, Vātsyāy
 Gauḍapāda, Tattvakaumudī (20), Vācaspati (17), Bhoja (75) as DCS excerpts. English only for Yoga-sūtra
 (Johnston 1912, a theosophical rendering) and the Sarvadarśana-saṃgraha (Cowell & Gough). Gaps: Woods (HOS 17,
 Yoga with Vyāsa and Vācaspati), Jha's Nyāya-sūtra with Vātsyāyana, Sinha's Vaiśeṣika, Colebrooke/Wilson
-Sāṃkhya-kārikā — all PD.
+Sāṃkhya-kārikā — all PD. (Phase II: Woods is now held — the sūtras, 194 passages, in conversation scope,
+passage-gated with 134 admitted; Vyāsa and Vācaspati, 603 passages, study scope. The other gaps remain.)
 
 **Vedānta by school** (overlay; counts by catalog `tradition`, then commentary editions added by hand because
 of discrepancy 2):
 
 | School | Catalogued | In library (catalog) | Also held as commentary editions under root works | English usable in conversation |
 |---|---|---|---|---|
-| Advaita | 73 | 10 (Māṇḍūkya-kārikā, Upadeśasāhasrī, Vivekacūḍāmaṇi, Brahmasiddhi, Siddhāntabindu, Bodhasāra, Paramārthasāra (Ādiśeṣa), Aṣṭāvakra Gītā, Sarvadarśana, Vivekananda) | Śaṅkara BSBh (sa complete; en 1.1–2.2), Śaṅkara on 8 Upaniṣads (sa), on the Gītā (sa; en Mahadeva Sastri OCR), Ānandagiri, Madhusūdana, Śrīdhara, Nīlakaṇṭha, Dhanapati on the Gītā (sa) | Thibaut/Śaṅkara BS 1.1–2.2; Mahadeva Sastri Gītā-bhāṣya; Sarvadarśana; Vivekananda |
-| Viśiṣṭādvaita / Śrīvaiṣṇava | 59 | 8 (Yāmuna's Ātmasiddhi, Īśvarasiddhi, Saṃvitsiddhi, Gītārthasaṃgraha, Stotraratna, Catuḥślokī; Vedārthasaṃgraha; Haṃsasandeśa) + 24 Divya Prabandham works (Tamil, study) | Rāmānuja's Śrībhāṣya (en, Thibaut, complete), Rāmānuja and Vedānta Deśika on the Gītā (sa) | Śrībhāṣya (Thibaut) only |
+| Advaita | 73 | 11 (Phase II) (Māṇḍūkya-kārikā, Upadeśasāhasrī, Vivekacūḍāmaṇi, Brahmasiddhi, Siddhāntabindu, Bodhasāra, Paramārthasāra (Ādiśeṣa), Aṣṭāvakra Gītā, Sarvadarśana, Vivekananda; Phase II: + Yoga Vāsiṣṭha) | Śaṅkara BSBh (sa complete; en 1.1–2.2; Phase II: + en 2.3–4.4, Thibaut SBE 38, study-scope OCR), Śaṅkara on 8 Upaniṣads (sa), on the Gītā (sa; en Mahadeva Sastri OCR), Ānandagiri, Madhusūdana, Śrīdhara, Nīlakaṇṭha, Dhanapati on the Gītā (sa) | Thibaut/Śaṅkara BS 1.1–2.2 (sūtras alone 1.1–4.4, Phase II); Mahadeva Sastri Gītā-bhāṣya; Sarvadarśana; Vivekananda; Phase II: + Yoga Vāsiṣṭha (Mitra), Aṣṭāvakra Gītā (Richards). Madhavananda's Vivekacūḍāmaṇi (Phase II) is study scope |
+| Viśiṣṭādvaita / Śrīvaiṣṇava | 59 | 8 (Yāmuna's Ātmasiddhi, Īśvarasiddhi, Saṃvitsiddhi, Gītārthasaṃgraha, Stotraratna, Catuḥślokī; Vedārthasaṃgraha; Haṃsasandeśa) + 24 Divya Prabandham works (Tamil, study) | Rāmānuja's Śrībhāṣya (en, Thibaut, complete), Rāmānuja and Vedānta Deśika on the Gītā (sa; Phase II: + Rāmānuja in English, Govindacharya 1898, study-scope OCR) | Śrībhāṣya (Thibaut) only |
 | Dvaita (Mādhva) | 55 | 3 (Anuvyākhyāna, MBh-tātparya-nirṇaya, Kṛṣṇāmṛta-mahārṇava) | Madhva and Jayatīrtha on the Gītā (sa) | **none** |
 | Śuddhādvaita (Puṣṭimārga) | 24 | 0 | "Vallabha" and Puruṣottama's Amṛtataraṅgiṇī on the Gītā (sa) | **none** |
 | Dvaitādvaita (Nimbārka) | 14 | 1 (Kramadīpikā) | — | **none** |
 | Acintya-bhedābheda (Gauḍīya) | 41 | 5 (Ṣaṭ-sandarbha, Bhakti-rasāmṛta-sindhu, Laghu-bhāgavatāmṛta, Rādhākṛṣṇārcana-dīpikā, Caitanya-candrāmṛta) | Jīva on the Brahma-saṃhitā (sa) | **none** |
 | Bhedābheda (Bhāskara) / Śivādvaita / Vīraśaiva | 4 / 8 | 0 / 0 | — | none |
 
-Biggest Vedānta gaps: Śaṅkara BSBh 2.3–4.4 in English (Thibaut SBE 38); Śaṅkara's Upaniṣad bhāṣyas in English;
-Rāmānuja's Gītā-bhāṣya in English; anything Mādhva, Vallabha, Nimbārka or Gauḍīya in English; Sanskrit
+Biggest Vedānta gaps: Śaṅkara BSBh 2.3–4.4 in English (Thibaut SBE 38; Phase II: held, study-scope OCR only);
+Śaṅkara's Upaniṣad bhāṣyas in English; Rāmānuja's Gītā-bhāṣya in English (Phase II: held, study-scope OCR only); anything Mādhva, Vallabha, Nimbārka or Gauḍīya in English; Sanskrit
 Śrībhāṣya (GRETIL file 404), Madhva's BS-bhāṣya, Vallabha's Aṇubhāṣya, Nimbārka's Vedānta-pārijāta-saurabha,
 Baladeva's Govinda-bhāṣya, Śrīkaṇṭha's bhāṣya.
 
@@ -438,7 +448,7 @@ English works in conversation):
 | Kannada | 20 | 3 (0/0/3) | 3,257 | 0 |
 | Telugu | 20 | 2 (0/0/2) | 10,342 | 0 |
 | Gujarati | 19 | 12 (9/0/3) | 593 | 0 |
-| Awadhi | 9 | 1 (0/0/1) | 443 | 0 |
+| Awadhi | 9 | 1 (0/0/1) | 1,420 (Phase II: + Growse's English, 977, study) | 0 |
 | Hindi (Kabīr, via Tagore's English) | 7 | 1 | 100 | 1 |
 | Braj, Bengali, Maṇipravāḷam, Malayalam, Oriya, Assamese, others | 75 | 0 | 0 | 0 |
 
@@ -446,15 +456,20 @@ Held: 24 Divya Prabandham compositions incl. Tiruvāymoḻi (complete, validated
 Tiruvācakam, Tiruppukaḻ, Periya Purāṇam (partial), Kamba Rāmāyaṇam (partial), Tirumantiram (partial),
 Tirukkuṟaḷ; Jñāneśvarī (unchecked), Tukārām 1–600, Manāce Ślok, Karuṇāṣṭake, Cāṅgdev Pāsaṣṭī; Basavaṇṇa,
 Akka Mahādevī, Allama vacanas (partial); Pōtana Bhāgavatamu (partial), Vēmana; Narsinh Mehtā, Premānand,
-Akho, Dayārām (small); Rāmcaritmānas (first 1½ kāṇḍas). **All regional originals are study scope (no English),**
+Akho, Dayārām (small); Rāmcaritmānas (first 1½ kāṇḍas in Awadhi; Phase II: + Growse's English of all seven
+kāṇḍas, study scope). **All regional originals are study scope (no English in conversation),**
 so the guide cannot cite the Ālvārs, Nāyanmārs, Vacanakāras, Jñāneśvar, Tukārām, Tulsīdās, Narsinh Mehtā or
 Mīrābāī (Mīrā: nothing held at all) in conversation. Braj (Sūrdās), Bengali (Caitanya-caritāmṛta,
-Rāmprasād), Assamese (Śaṅkaradeva) are entirely absent.
+Rāmprasād), Assamese (Śaṅkaradeva) are entirely absent. (Phase II: the branch row also gained three Sanskrit
+works held only in English — the Yoga Vāsiṣṭha (Mitra, conversation scope, 28,101 passages; catalogued as a
+Rāmāyaṇa retelling, hence in this row) and the Nārada and Śāṇḍilya bhakti-sūtras (Sturdy, Cowell/Svapneśvara;
+study scope).)
 
 **Śākta** (overlay: tradition contains `shakta`/`sri-vidya`, or category `tantra-shakta`/`sri-vidya`):
 137 catalogued, 10 in library (Devī Gītā, Devī Māhātmya [15-verse fragment], Kālikā Purāṇa, Saundaryalaharī,
-Śyāmalā-daṇḍaka, Abhirāmi Antāti [Tamil], Mātṛkābheda, Toḍala, Paraśurāma-kalpasūtra, Mahācīna), 2,131
-passages, **0 English**. The Sanskrit Devī Māhātmya is in fact present inside `markandeya-purana.sa.gretil`
+Śyāmalā-daṇḍaka, Abhirāmi Antāti [Tamil], Mātṛkābheda, Toḍala, Paraśurāma-kalpasūtra, Mahācīna), 2,692
+passages (Phase II), **0 English in conversation** (Phase II: Pargiter's complete Devī Māhātmya English, 561
+passages, is held in study scope). The Sanskrit Devī Māhātmya is in fact present inside `markandeya-purana.sa.gretil`
 (chs. 1–93) but not carved out as the `devi-mahatmya` work. Not held: Lalitā Sahasranāma (+Bhāskararāya),
 Lalitopākhyāna, Devī Bhāgavata, Tripurā-rahasya, Kulārṇava, Mahānirvāṇa, Śākta Upaniṣads.
 
@@ -463,25 +478,46 @@ Lalitopākhyāna, Devī Bhāgavata, Tripurā-rahasya, Kulārṇava, Mahānirvā�
 1. **English for the core Vedānta commentaries.** Only Thibaut's two Brahmasūtra volumes (Śaṅkara half-done)
    and a garbled OCR of Śaṅkara's Gītā-bhāṣya. Nothing in English from Mādhva, Vallabha, Nimbārka or Gauḍīya
    schools, and nothing of Śaṅkara on the Upaniṣads — yet the guide's stated aim is to show schools side by
-   side.
+   side. (Phase II: Śaṅkara BS 2.3–4.4 (SBE 38) and Rāmānuja's Gītā-bhāṣya (Govindacharya) are now held, but
+   only as study-scope OCR; in conversation Śaṅkara's commentary is still 1.1–2.2. The rest is unchanged.)
 2. **The Bhāgavata Purāṇa (and Purāṇas generally) in English.** 0 English passages for the Bhāgavata; Purāṇic
-   English is Dutt's Viṣṇu Purāṇa and 9 passages of Mārkaṇḍeya.
+   English is Dutt's Viṣṇu Purāṇa and 9 passages of Mārkaṇḍeya. (Phase II: still 0 for the Bhāgavata; Pargiter's
+   Mārkaṇḍeya, 4,911 passages, and Devī Māhātmya, 561, were added in study scope only.)
 3. **Upaniṣads in English beyond Müller's seven.** Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara, Māṇḍūkya, Kauṣītaki,
-   Maitrī have no English; the Upaniṣads are 1.4 % of conversational words.
+   Maitrī have no English; the Upaniṣads are 1.4 % of conversational words. (Phase II: Hume's English of all 13
+   is held but study scope, so these six still have no conversation English; the Upaniṣads are now 1.2 % of
+   conversational words.)
 4. **Śākta and devotional/regional literature in English.** Devī Māhātmya, Lalitā, Rāmcaritmānas, Ālvārs,
-   Nāyanmārs, Marathi/Gujarati/Hindi saints: none usable in conversation.
+   Nāyanmārs, Marathi/Gujarati/Hindi saints: none usable in conversation. (Phase II: still none in conversation;
+   Devī Māhātmya (Pargiter), Rāmcaritmānas (Growse) and the Nārada/Śāṇḍilya bhakti-sūtras are now held as
+   study-scope English.)
 5. **Dharma and darśana in English with classical commentary.** No Manu (Bühler), no dharmasūtras, no Woods
    Yoga-bhāṣya, no Nyāya/Vaiśeṣika/Mīmāṃsā — and most Sanskrit darśana commentaries are short DCS excerpts.
+   (Phase II: Bühler's Manu and four dharmasūtras and Woods' Vyāsa/Vācaspati are held, study scope only — the
+   dharma texts by content decision as well as OCR; Woods' bare sūtras are in conversation. Nyāya/Vaiśeṣika/
+   Mīmāṃsā English: still none.)
+
+The list and its order are unchanged in Phase II (§0.3): every gap is still a gap for conversation, but for 3, 4,
+5 and half of 1 the text is now in the library, so the remedy is a clean e-text or OCR correction rather than a
+new acquisition.
 
 ## 5. Quality caveats on what is held
 
-* 164 editions have `completeness = unknown` and `validated = 0` — almost all DCS. DCS files are lemmatised
+* 164 editions have `completeness = unknown` and `validated = 0` — almost all DCS (Phase II: still 164). DCS files are lemmatised
   excerpts chosen for the treebank; "unknown" frequently means "a few chapters".
 * Sanskrit commentaries from gita/gita (13) are study scope and unvalidated; several GRETIL Śaṅkara
   commentaries carry GRETIL's own "not proofread" warning.
 * Known e-text defects: Ganguli (4 missing headings, Ādi 175–177 scrambled), Mahadeva Sastri OCR, Griffith ṚV
   (1,023 hymn pages are an older plain e-text without notes; I.179 absent), Tirukkuṟaḷ Pope (671–680 missing),
   Tukārām 601+ refused as garbled.
+* (Phase II) 33 of the 34 Phase II editions are text layers of Internet Archive scans (Richards' Aṣṭāvakra from a
+  born-digital PDF, the other 32 uncorrected OCR of printed books); only Mitra's Yoga Vāsiṣṭha is a hand-made
+  transcription (Project Gutenberg; 0/30 defects in the ingester's spot check). 31 are study scope because of OCR
+  damage found in the ingesters' 30-passage hand checks or the quality gate (e.g. Hume 4/30 seriously defective,
+  Govindacharya 6/30, Sturdy 11/30, Growse 25/30, Cowell 25/30 with visible damage) or by content decision
+  (Bühler's dharma texts). Only Woods' Yoga-sūtra is passage-gated (134/194 admitted).
+* (Phase II) `brahma-sutra.en.thibaut-shankara`, in conversation scope, now joins the proofread Project Gutenberg
+  e-text (1.1–2.2) to uncorrected SBE 38 OCR sūtras (2.3–4.4), and lost its `validated` flag.
 
 ## 6. Queries and method
 
@@ -536,7 +572,7 @@ with `Catalog.resolve`, and assigns each catalog work by `category` (then `tradi
 | Mahāpurāṇas / Upapurāṇas | `purana-maha`, `purana-maha-section` / `purana-upa`, `mahatmya`, `purana-sthala` |
 | Dharma | `dharmasutra`, `dharma-sutra`, `smriti`, `dharma-commentary`, `dharma-digest`, `arthashastra` |
 | Āgama/Tantra | Śaiva `agama-shaiva`, `tantra-shaiva`, `agama-shaiva-tamil-shastra`; Vaiṣṇava `pancharatra-samhita`, `vaikhanasa`; Śākta `tantra-shakta`, `sri-vidya`; Yoga/Nātha `nath`, `yoga-text` |
-| Darśana | `darshana-*`, `vedanta-*`, or `other`/`vedic-commentary` with a Vedānta tradition; split into Śaiva (tradition kashmir/krama/shaiva/pashupata/virashaiva), Vedānta (vedanta/dvaita/madhva/vaishnava/gaudiya/pushti/nimbarka/bhedabheda/shakta or category `vedanta-*`), else the other darśanas |
+| Darśana | `darshana-*`, `vedanta-*`, or `other`/`vedic-commentary` with a Vedānta tradition (= tradition contains `vedanta`, `dvaita` (so also `advaita`) or `madhva`; made explicit in Phase II, §6.4); split into Śaiva (tradition kashmir/krama/shaiva/pashupata/virashaiva), Vedānta (vedanta/dvaita/madhva/vaishnava/gaudiya/pushti/nimbarka/bhedabheda/shakta or category `vedanta-*`), else the other darśanas |
 | Stotra | `stotra`, `ashtakam`, `sahasranama`, `embedded-text` |
 | Bhakti & regional | devotional/kirtana/abhang/vachana/akhyana/philosophical-poem/hagiography/ramayana-retelling/regional-epic/regional-purana/bhakti-sutra/niti, and remaining `other` |
 | Kāvya etc. | everything else (`kavya`, `drama`, `katha`, `subhashita`, `adjacent-literature`) |
@@ -545,3 +581,66 @@ Overlays (§3.1) are not exclusive: Vedānta schools by `tradition` substring, �
 regional by `original_language`. Category labels are inherited from the catalog with its known
 inconsistencies (CATALOG_REPORT "Labels are inconsistent"), so row boundaries are approximate by a few works;
 totals are exact.
+
+### 6.4 Phase II re-run (2026-12-05 13:10 UTC)
+
+All SQL of §6.1 and §6.2 ran unchanged against `/home/user/ananta-p2/library.db` (opened with `?mode=ro`); no query
+needed fixing. Results:
+
+```sql
+SELECT count(*) FROM editions;                                   -- 431
+SELECT count(*) FROM passages;                                   -- 714197
+SELECT sum(n_passages) FROM editions;                            -- 714197
+SELECT count(DISTINCT work_id) FROM editions;                    -- 318
+SELECT count(*), count(DISTINCT work_id), sum(n_passages)
+  FROM editions WHERE rights_class='redistributable';            -- 114 | 64 | 133782 (= the 114 editions in repo corpus/)
+SELECT completeness, validated, count(*) FROM editions GROUP BY 1,2;
+  -- complete/1 175, complete/0 30, partial/1 26, partial/0 36, unknown/0 164
+SELECT retrieval, lang, count(*), sum(n_passages) FROM editions GROUP BY 1,2;
+  -- conversation en 42/61013, sa 172/397310; study en 37/40631, sa 122/158147, ta 35/32094, mr 5/10367,
+  -- te 2/10342, kn 3/3257, gu 12/593, awa 1/443 (the last six: 58/57096, also on the Phase I database)
+SELECT lang, count(*) FROM chunks GROUP BY 1;                    -- en 44824, ta 16205, te 4636, kn 3237, mr 2281, gu 619, awa 452; no 'sa'
+SELECT * FROM meta;                                              -- built_at 2026-12-05T11:54:28, build_id a8cbc043…
+-- §6.2: 23 works, total 6,156,986 words (yoga-vasishtha 1,074,497; brahma-sutra 466,832; yoga-sutra 32,854;
+--       ashtavakra-gita 8,032; all other works as in Phase I)
+
+-- Phase II additions and changes (run on the Phase II db with the Phase I db attached read-only)
+ATTACH 'file:/home/user/ananta-data/library.db?mode=ro' AS p1;
+SELECT edition_id, work_id, n_passages, completeness, validated, retrieval, rights_class FROM editions
+ WHERE edition_id NOT IN (SELECT edition_id FROM p1.editions);   -- 34 rows, 50,812 passages (§0.1)
+SELECT count(*) FROM p1.editions WHERE edition_id NOT IN (SELECT edition_id FROM main.editions);   -- 0
+SELECT e.edition_id FROM editions e JOIN p1.editions o USING(edition_id)
+ WHERE e.n_passages<>o.n_passages OR e.validated<>o.validated OR e.retrieval<>o.retrieval
+    OR e.completeness<>o.completeness OR e.rights_class<>o.rights_class OR e.work_id<>o.work_id;
+  -- brahma-sutra.en.thibaut-shankara only (216 -> 552 passages, validated 1 -> 0)
+```
+
+```python
+# ANANTA_HOME=/home/user/ananta-p2 PYTHONPATH=. python3 -c "from ananta.catalog import Catalog; print(Catalog().summary())"
+# -> works 1905, by_status {acquired-validated 138, acquired-unvalidated 145, partial 35,
+#    cataloged-not-acquired 1418, uncertain 112, attested-unavailable 57}, duplicate_ids_merged 75, duplicates_folded 62
+# The same call with ANANTA_HOME=/home/user/ananta-data still gives the Phase I figures (138/146/30/1422/112/57).
+```
+
+Meta files: `glob('/home/user/ananta-p2/corpus/*.meta.json')` = 431, set-equal to `editions.edition_id`, and each
+file's `rights_class`, `completeness`, `validated`, `work_id`, `kind` and `stats.passages` agree with its row.
+`/home/user/ananta-data/corpus` now holds the same 431 files (so it no longer matches its own 397-edition
+`library.db`; §0.3). Per-edition licence text was read from `ananta-p2/corpus/<edition_id>.meta.json` (`license`).
+
+**Branch script (§6.3).** The Phase I script was kept outside the repository and is no longer available, so it was
+re-created from the rule table (about 80 lines, run from the repo root with `PYTHONPATH=.`; outside the repo
+again). Checked by running it against the Phase I data directory first: it reproduces every cell of the Phase I §3
+matrix exactly, provided the darśana catch for `other`/`vedic-commentary` reads "tradition contains `vedanta`,
+`dvaita` or `madhva`" (now written into the rule table). Run against the Phase II data directory, it gives the
+"(Phase II)" cells of §3 and the per-branch rows of §0.
+
+**Overlays (§3.1).** Śākta (tradition contains `shakta`/`sri-vidya`, or category `tantra-shakta`/`sri-vidya`) and
+the Tamil-to-Hindi rows of the regional-language table (catalog `original_language`; passages = all editions of
+those works, English included) reproduce Phase I's catalogued, held and passage counts exactly (the "others" row
+was not re-derived; no Phase II edition is in those languages). Phase II changes there: Śākta passages 2,131 → 2,692, Awadhi 443 → 1,420.
+For the Vedānta-school table, Advaita was re-derived as "tradition contains `advaita`, excluding Viśiṣṭādvaita and
+traditions mixed with shaiva/kashmir/natha/shakta/yoga": that gives exactly the 10 Phase I works in the library
+(11 in Phase II, + `yoga-vasishtha`, tradition `advaita vedanta`) but 72 catalogued against the 73 printed; since
+the catalog still has 1,905 works and no new Advaita entry, 73 is left as printed. No Phase II work or edition carries a Viśiṣṭādvaita,
+Dvaita, Śuddhādvaita, Dvaitādvaita, Gauḍīya, Bhedābheda, Śivādvaita or Vīraśaiva tradition, so those rows'
+counts were not re-derived; only the commentary and English columns were updated from the edition list.
