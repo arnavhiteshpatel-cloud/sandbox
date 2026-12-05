@@ -1,0 +1,66 @@
+records=480 malformed_lines=0 disqualified=16
+teams: 27
+
+TOP 30 CAP
+  1 7.45 T15-005   Enterprise software SDR -> Account Executive (Chicago/remote SaaS: Salesforce, O
+  2 7.30 T14-001   Pay-per-held-meeting B2B appointment setting for high-LTV B2B services (MSP/IT, 
+  3 7.15 T22-006   Employee-to-owner path: work 24+ months at a retiring owner's business, then SBA
+  4 7.10 T11-001   Refurbished & tested used lab/scientific equipment reseller (university/biotech 
+  5 7.05 T15-019   Student-now sales stack: part-time inside-sales/SDR role + one paid corporate sa
+  6 7.00 T15-014   Industrial/B2B distribution sales trainee (Uline, Grainger, Fastenal, Cintas rou
+  7 7.00 T18-001   August-turn make-ready crews + year-round maintenance coordination for small Cha
+  8 7.00 T24-004   Commission sponsorship-sales rep for independent B2B newsletters/podcasts
+  9 6.95 T22-005   Acquisition deal-sourcing service: proprietary owner-succession leads for search
+ 10 6.90 T10-001   Compliance-first hybrid (AI + real-human) creative-testing studio for DTC/e-com/
+ 11 6.90 T13-001   Flat-fee Google Local Services Ads + Google Ads management for home-service cont
+ 12 6.85 T09-006   TikTok Shop affiliate & creator-program management for consumer brands (retainer
+ 13 6.85 T14-002   Appointment setting for independent commercial P&C agencies (trucking, contracto
+ 14 6.85 T23-001   Niche bookkeeping + payroll-admin + tax firm for owner-operated trades/service S
+ 15 6.85 T26-001   Reinvest owner earnings into own operating business (organic growth at high marg
+ 16 6.85 T27-009   Organic chemistry / MCAT small-group tutoring for premeds, scaled into a boutiqu
+ 17 6.80 T06-001   Small-commercial janitorial in Champaign-Urbana: sell contracts, subcontract to 
+ 18 6.80 T14-009   Public-records-derived niche B2B datasets (new business filings, building permit
+ 19 6.80 T14-010   Outbound infrastructure / 'GTM engineering' service (domains, inboxes, Clay enri
+ 20 6.75 T06-003   Storefront window-cleaning and pressure-washing route for C-U restaurants and re
+ 21 6.75 T08-001   Credentialing & payer-enrollment service for newly independent outpatient clinic
+ 22 6.75 T09-003   Managed UGC ad-creative studio for DTC health/beauty brands (monthly creative re
+ 23 6.75 T11-003   Recurring HVAC filter + MRO consumables delivery programme for property managers
+ 24 6.75 T26-003   Tax-advantaged wrapper stack: Roth IRA (incl. backdoor), Solo 401(k)/SEP, HSA
+ 25 6.70 T04-018   Outsourced agency operations service: renewal remarketing, certificates, AMS dat
+ 26 6.70 T14-004   Google LSA + search-ads management for home-service contractors (performance-til
+ 27 6.70 T23-003   SBIR/STTR proposal-development service for university spin-outs and deep-tech st
+ 28 6.65 T23-002   Fixed-fee R&D tax-credit studies for Illinois manufacturers, biotech and softwar
+ 29 6.65 T25-008   Dual track with explicit decision gates: keep premed while testing a business fo
+ 30 6.65 T26-006   QSBS-eligible C-corporation structuring for a scalable non-service business (§12
+
+TOP 30 ENT
+  1 8.35 T26-002   Low-cost diversified public equity index portfolio (US + global total-market fun
+  2 7.50 T26-009   Listed REITs (FTSE Nareit All Equity REITs index funds)
+  3 7.35 T26-001   Reinvest owner earnings into own operating business (organic growth at high marg
+  4 7.20 T25-008   Dual track with explicit decision gates: keep premed while testing a business fo
+  5 7.05 T26-003   Tax-advantaged wrapper stack: Roth IRA (incl. backdoor), Solo 401(k)/SEP, HSA
+  6 6.95 T04-012   Acquire retiring owners' small commercial books/agencies (SBA/seller-financed) a
+  7 6.80 T15-009   Personal & commercial lines insurance: corporate agent (e.g., Goosehead) -> fran
+  8 6.80 T22-003   Independent P&C insurance agency: get licensed now, produce, then buy retiring a
+  9 6.70 T11-002   Authorised marketplace reseller ('mini-Pattern') for small US brands on Amazon/W
+ 10 6.70 T22-017   Holdco 'permanent owner' strategy (Constellation/Berkshire-style) in one vertica
+ 11 6.70 T26-004   Acquire an existing small private business (self-funded / SBA 7(a) search, 'ETA'
+ 12 6.45 T11-001   Refurbished & tested used lab/scientific equipment reseller (university/biotech 
+ 13 6.45 T11-008   Exclusive US marketplace/online distribution of a foreign (EU/Japan/Korea) niche
+ 14 6.35 T11-003   Recurring HVAC filter + MRO consumables delivery programme for property managers
+ 15 6.35 T21-004   Portable fire-extinguisher inspection & service route (Illinois Class A distribu
+ 16 6.25 T05-001   Used/refurbished lab & analytical equipment brokerage (consignment-first, then b
+ 17 6.25 T14-009   Public-records-derived niche B2B datasets (new business filings, building permit
+ 18 6.25 T22-001   Residential/commercial pest-control platform acquisition (Central IL/Midwest) + 
+ 19 6.25 T23-001   Niche bookkeeping + payroll-admin + tax firm for owner-operated trades/service S
+ 20 6.20 T04-003   Healthcare-practice niche brokerage: med spas, dental, PT/chiro and small physic
+ 21 6.20 T24-001   Vertical B2B trade newsletter for an unglamorous Midwest industry (ads + jobs + 
+ 22 6.20 T26-006   QSBS-eligible C-corporation structuring for a scalable non-service business (§12
+ 23 6.10 T19-001   DLA DIBBS bid-and-source distributor for small NSN parts (commercial/COTS, under
+ 24 6.10 T21-001   Biosafety cabinet / fume hood / cleanroom certification for central-Illinois lab
+ 25 6.10 T23-004   Buy-and-build of retiring tax/bookkeeping practices in downstate Illinois (non-a
+ 26 6.10 T25-006   Leave premed now: full-time entrepreneurship from 19
+ 27 6.10 T25-007   High-income sales career (med-device/B2B/tech) 22–28, then start or acquire a bu
+ 28 6.05 T18-002   Third-party property management for small (1-30 unit) Champaign-Urbana student l
+ 29 6.05 T22-002   Fire & life-safety inspection/testing company (extinguisher, sprinkler, alarm) a
+ 30 6.00 T06-001   Small-commercial janitorial in Champaign-Urbana: sell contracts, subcontract to 

@@ -23,3 +23,14 @@ access to each other's outputs, not different human analysts.
 - W2: ~10 finalist deep dives (agents) -> model inputs JSON, acquisition plan, $1k validation, capital ladder.
 - W3: independent red team (agents that did not write recommendations); W3b teams respond.
 - W4: coordinator builds xlsx models, deliverables 00–15, launch kits; publish exec report; commit+push.
+
+## Status 2026-12-05 (wave 1 complete)
+- All 27 teams finished: 480 records (432 business, 32 employment/career, 16 investment), 16 disqualified on risk.
+- Environment limits (disclosed): subagents could not write .md files -> coordinator compiled TEAM_REPORT.md from each
+  team's final hand-back (tools/extract_handback.py). Shared WebSearch budget exhausted early (most teams 4–20 searches,
+  T26/T27 zero); teams substituted direct WebFetch of primary sources (SEC EDGAR, eCFR, statutes, APIs).
+- Upwork connector: T09 and T10 ran read-only Upwork searches via the user's connected account before being told to
+  stop; nothing was sent. T10 withdrew its Upwork-derived figures (addendum). T09's Upwork observations remain, labelled.
+- Stage 2: 76 ADVANCE business records selected (tools/stage2_select.py); rest logged with reasons in
+  research/screening/stage2_not_selected.csv. Blind packet (team ids removed, shuffled) sent to 2 independent scorers
+  (A: operator/lender view; B: PE/growth investor view). tools/stage3_combine.py merges them.

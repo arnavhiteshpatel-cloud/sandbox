@@ -1,0 +1,77 @@
+id,blind_key,team,name,team_verdict,CAP,ENT,selection_reason
+T01-001,B057,T01_commercial_lending,"Success-fee-only commercial loan brokerage for Central Illinois/Chicago SMBs (term loans, LOCs, SBA, equipment) sourced via CPA/banker referral partners",ADVANCE,5.8,4.85,team ADVANCE
+T01-002,B036,T01_commercial_lending,SBA 7(a) business-acquisition financing referral/packaging desk for first-time buyers (ETA/searchers) and Midwest business brokers,ADVANCE,5.65,4.4,team ADVANCE
+T01-005,B062,T01_commercial_lending,Invoice factoring brokerage with residual commissions for new trucking carriers and small staffing agencies,ADVANCE,6.05,5.4,team ADVANCE
+T02-001,B042,T02_equipment_financing,"Dealer-referral equipment-finance broker for independent used construction, vocational-truck and shortline-ag dealers within ~150 miles of Champaign",ADVANCE,5.6,4.75,team ADVANCE
+T02-014,B029,T02_equipment_financing,Associate/sub-broker seat under an established broker or broker-support house (commission split) as the entry route,ADVANCE,5.2,3.5,team ADVANCE
+T03-001,B067,T03_mortgage_re_finance,"Licensed residential MLO at an Illinois mortgage broker, purchase-focused (realtor/builder referral model), Champaign then Chicago",ADVANCE,5.85,4.8,team ADVANCE
+T03-002,B039,T03_mortgage_re_finance,"Investor business-purpose loan brokerage (DSCR rental, fix-and-flip, bridge) for small landlords and out-of-state buyers of Midwest/Champaign rentals",ADVANCE,6.3,5.65,team ADVANCE
+T03-003,B030,T03_mortgage_re_finance,"Real-estate transaction coordination (contract-to-close admin) for Champaign/Chicago realtors, per-file pricing",ADVANCE,6.6,4.55,team ADVANCE
+T04-001,B052,T04_insurance,"Licensed producer-employee at an independent commercial agency (salary + split), building a healthcare-practice niche",ADVANCE,6.15,5.4,team ADVANCE
+T04-002,B047,T04_insurance,"Start-up independent small-commercial agency via an aggregator/network (Smart Choice, SIAA Agency FOUNDATION, Renaissance Launch)",ADVANCE,5.55,5.9,team ADVANCE
+T04-003,B053,T04_insurance,"Healthcare-practice niche brokerage: med spas, dental, PT/chiro and small physician groups (P&C, professional liability, cyber, WC, small-group benefits)",ADVANCE,6.1,6.2,team ADVANCE
+T04-012,B066,T04_insurance,Acquire retiring owners' small commercial books/agencies (SBA/seller-financed) and consolidate into a platform,ADVANCE,4.4,6.95,team ADVANCE
+T05-001,B016,T05_b2b_procurement,"Used/refurbished lab & analytical equipment brokerage (consignment-first, then buy-test-resell), Midwest university/biotech surplus",ADVANCE,6.6,6.25,team ADVANCE
+T05-002,B014,T05_b2b_procurement,Commission-only US rep for foreign lab-consumable/small-instrument makers lacking US representation (Midwest academic & biotech territory),ADVANCE,5.9,4.45,team ADVANCE
+T05-003,B035,T05_b2b_procurement,"Custom printed packaging broker for Central-Illinois/Chicago food producers, cafes and DTC brands (deposit-funded)",ADVANCE,5.7,5.4,team ADVANCE
+T06-001,B061,T06_service_aggregation,"Small-commercial janitorial in Champaign-Urbana: sell contracts, subcontract to vetted owner-operator cleaners, convert to W-2 student crews",ADVANCE,6.8,6.0,team ADVANCE
+T06-002,B020,T06_service_aggregation,Student-housing turnover and common-area cleaning for Champaign-Urbana property managers,ADVANCE,6.45,5.0,team ADVANCE
+T06-003,B032,T06_service_aggregation,"Storefront window-cleaning and pressure-washing route for C-U restaurants and retail (self-perform, then crews)",ADVANCE,6.75,5.1,team ADVANCE
+T07-001,B034,T07_staffing,"Contingency perm recruiting of lab, QC/QA and chemistry staff for Midwest pharma, food, chemical and contract-testing manufacturers",ADVANCE,6.45,4.85,team ADVANCE
+T07-002,B073,T07_staffing,Payroll-funded contract and contract-to-hire staffing of lab/QC technicians and scientists (W-2 via back-office/funding partner),ADVANCE,5.5,5.95,team ADVANCE
+T08-001,B022,T08_healthcare,"Credentialing & payer-enrollment service for newly independent outpatient clinicians (IL first: counselors, social workers, PT/SLP, NPs)",ADVANCE,6.75,5.2,team ADVANCE
+T08-002,B005,T08_healthcare,"Specialty billing/RCM for small outpatient practices (PT/OT/SLP, behavioral health, chiropractic) on Illinois-compliant % of collections",ADVANCE,6.2,5.65,team ADVANCE
+T08-003,B028,T08_healthcare,Clinical-trial patient pre-screening & recruitment for community research sites in Central/Northern Illinois,ADVANCE,5.95,5.65,team ADVANCE
+T09-003,B065,T09_ugc_creator,"Managed UGC ad-creative studio for DTC health/beauty brands (monthly creative retainer, creator network + offshore editors)",ADVANCE,6.75,5.2,team ADVANCE
+T09-006,B063,T09_ugc_creator,TikTok Shop affiliate & creator-program management for consumer brands (retainer + GMV bonus),ADVANCE,6.85,4.6,team ADVANCE
+T09-014,B024,T09_ugc_creator,"Local-business short-form content service (on-site filming, monthly reels) in Champaign-Urbana and Chicago",ADVANCE,6.45,4.9,team ADVANCE
+T10-001,B056,T10_ai_video_advertising,Compliance-first hybrid (AI + real-human) creative-testing studio for DTC/e-com/app brands spending $20k-$300k/mo on Meta/TikTok,ADVANCE,6.9,5.45,team ADVANCE
+T10-002,B012,T10_ai_video_advertising,White-label AI ad production pod for marketing/performance agencies,ADVANCE,6.1,4.6,team ADVANCE
+T10-014,B003,T10_ai_video_advertising,"Compliance-led video marketing for aesthetic, dental and elective-medical practices",ADVANCE,6.35,5.4,team ADVANCE
+T11-001,B071,T11_ecommerce,"Refurbished & tested used lab/scientific equipment reseller (university/biotech surplus -> eBay, LabX, own site, Amazon Business)",ADVANCE,7.1,6.45,team ADVANCE
+T11-002,B004,T11_ecommerce,Authorised marketplace reseller ('mini-Pattern') for small US brands on Amazon/Walmart/TikTok,ADVANCE,6.1,6.7,team ADVANCE
+T11-003,B007,T11_ecommerce,Recurring HVAC filter + MRO consumables delivery programme for property managers and facilities (Champaign/Chicago),ADVANCE,6.75,6.35,team ADVANCE
+T12-001,B046,T12_consumer_brands,"Own-made pH/EC calibration & reference solutions for hydroponics, aquarium, brewing, schools and small labs",ADVANCE,6.55,5.25,team ADVANCE
+T12-003,B072,T12_consumer_brands,"Practitioner-channel, third-party-tested supplement line (wholesale to PTs, chiropractors, dietitians, gyms)",ADVANCE,5.55,5.8,team ADVANCE
+T13-001,B011,T13_ad_agencies,"Flat-fee Google Local Services Ads + Google Ads management for home-service contractors (HVAC, plumbing, roofing, electrical) in Central Illinois / Chicago suburbs",ADVANCE,6.9,5.25,team ADVANCE
+T13-002,B044,T13_ad_agencies,"Pay-per-booked-appointment lead programme for high-ticket home services (roof replacement, HVAC replacement, bath remodel), one exclusive contractor per territory",ADVANCE,6.2,5.35,team ADVANCE
+T13-004,B075,T13_ad_agencies,B2B appointment-setting / outsourced SDR for scientific & lab-equipment vendors and specialty service firms (pay-per-qualified-meeting hybrid),ADVANCE,6.45,5.45,team ADVANCE
+T13-010,B043,T13_ad_agencies,"Clinical-trial patient-recruitment advertising for research sites (IRB-approved ads, pre-screening)",ADVANCE,5.25,5.2,team ADVANCE
+T14-001,B045,T14_lead_generation,"Pay-per-held-meeting B2B appointment setting for high-LTV B2B services (MSP/IT, commercial janitorial, industrial services)",ADVANCE,7.3,5.7,team ADVANCE
+T14-002,B076,T14_lead_generation,"Appointment setting for independent commercial P&C agencies (trucking, contractors, restaurants) timed to policy renewals",ADVANCE,6.85,5.9,team ADVANCE
+T14-003,B060,T14_lead_generation,Owned local lead-gen sites for high-ticket home services in Midwest mid-size metros (honest rank-and-rent / pay-per-call),ADVANCE,6.5,5.1,team ADVANCE
+T14-009,B021,T14_lead_generation,"Public-records-derived niche B2B datasets (new business filings, building permits, licences) sold as weekly lead lists to Illinois/Midwest B2B sellers",ADVANCE,6.8,6.25,team ADVANCE
+T16-001,B068,T16_vertical_saas,"Research-site revenue recovery & study-finance desk for independent clinical research sites (services-first, then invoiceables-tracking software)",ADVANCE,6.15,5.55,team ADVANCE
+T16-002,B048,T16_vertical_saas,"Outsourced regulatory & study start-up desk for independent research sites (eISF maintenance, IRB submissions, feasibility questionnaires)",ADVANCE,5.75,5.05,team ADVANCE
+T16-003,B041,T16_vertical_saas,"FSMA 204 food-traceability compliance: traceability plan + KDE/CTE implementation for small/mid food distributors and processors (Chicago region), then managed traceability records service",ADVANCE,5.6,5.2,team ADVANCE
+T17-001,B018,T17_ai_implementation,"AI-augmented back-office service desk for independent P&C insurance agencies (COIs, endorsements, loss-run requests, renewal/ACORD prep)",ADVANCE,6.55,5.4,team ADVANCE
+T17-005,B054,T17_ai_implementation,Client-document intake and prep automation for small CPA/tax and bookkeeping firms (3-30 staff),ADVANCE,6.0,4.5,team ADVANCE
+T17-019,B015,T17_ai_implementation,White-label AI/workflow-automation delivery partner for MSPs,ADVANCE,6.3,4.8,team ADVANCE
+T18-001,B026,T18_real_estate_services,August-turn make-ready crews + year-round maintenance coordination for small Champaign-Urbana student landlords,ADVANCE,7.0,5.6,team ADVANCE
+T18-002,B009,T18_real_estate_services,Third-party property management for small (1-30 unit) Champaign-Urbana student landlords,ADVANCE,5.9,6.05,team ADVANCE
+T18-003,B059,T18_real_estate_services,Leasing-only / tenant-placement service for small campus landlords (licensed broker under sponsor),ADVANCE,5.85,4.15,team ADVANCE
+T19-001,B027,T19_government_contracting,"DLA DIBBS bid-and-source distributor for small NSN parts (commercial/COTS, under SAT)",ADVANCE,6.0,6.1,team ADVANCE
+T19-002,B019,T19_government_contracting,"Local federal commercial-item RFQ reseller (SAM.gov combined synopsis/solicitations under $350k, Central Illinois buyers)",ADVANCE,5.2,5.0,team ADVANCE
+T19-003,B037,T19_government_contracting,Research-lab equipment & consumables sourcing for UIUC labs and DOE national labs (small-purchase tier),ADVANCE,5.85,4.85,team ADVANCE
+T20-001,B038,T20_logistics_freight,"Independent freight agent under a host brokerage: truckload/LTL for Central Illinois manufacturers, ag-processors and distributors",ADVANCE,6.4,5.6,team ADVANCE
+T20-002,B013,T20_logistics_freight,"Own-authority niche freight brokerage (graduation path from agent book; e.g., Midwest food/ag + LTL for SMB shippers)",ADVANCE,4.55,5.3,team ADVANCE
+T20-003,B010,T20_logistics_freight,"Scheduled and STAT medical courier for independent labs, clinics, pharmacies, vet and dental labs in Champaign-Urbana / Central Illinois",ADVANCE,5.9,5.6,team ADVANCE
+T21-001,B058,T21_unsexy_businesses,Biosafety cabinet / fume hood / cleanroom certification for central-Illinois labs (broker-to-certifier path),ADVANCE,5.5,6.1,team ADVANCE
+T21-002,B055,T21_unsexy_businesses,"On-site pipette & balance calibration service for university, hospital and biotech labs (Champaign → Chicago/Indy corridor)",ADVANCE,6.35,5.7,team ADVANCE
+T21-004,B069,T21_unsexy_businesses,"Portable fire-extinguisher inspection & service route (Illinois Class A distributor) for restaurants/small commercial, expanding to kitchen-suppression (Class B/2K)",ADVANCE,6.05,6.35,team ADVANCE
+T22-001,B033,T22_acquisition_rollups,Residential/commercial pest-control platform acquisition (Central IL/Midwest) + route-density tuck-ins,ADVANCE,5.65,6.25,team ADVANCE
+T22-003,B070,T22_acquisition_rollups,"Independent P&C insurance agency: get licensed now, produce, then buy retiring agents' books",ADVANCE,6.25,6.8,team ADVANCE
+T22-004,B001,T22_acquisition_rollups,Buy a sub-$100k residential service route now (lawn/pest/pool/window/pressure-wash) with seller financing,ADVANCE,5.6,4.6,team ADVANCE
+T22-005,B051,T22_acquisition_rollups,"Acquisition deal-sourcing service: proprietary owner-succession leads for searchers, independent sponsors and PE add-on teams",ADVANCE,6.95,5.1,team ADVANCE
+T22-006,B025,T22_acquisition_rollups,"Employee-to-owner path: work 24+ months at a retiring owner's business, then SBA 'Owner Buyout'",ADVANCE,7.15,5.95,team ADVANCE
+T22-017,B017,T22_acquisition_rollups,Holdco 'permanent owner' strategy (Constellation/Berkshire-style) in one vertical,ADVANCE,5.0,6.7,team ADVANCE
+T23-001,B002,T23_professional_services,"Niche bookkeeping + payroll-admin + tax firm for owner-operated trades/service SMBs (non-CPA firm, founder becomes Enrolled Agent)",ADVANCE,6.85,6.25,team ADVANCE
+T23-002,B008,T23_professional_services,"Fixed-fee R&D tax-credit studies for Illinois manufacturers, biotech and software SMBs",ADVANCE,6.65,5.45,team ADVANCE
+T23-003,B049,T23_professional_services,SBIR/STTR proposal-development service for university spin-outs and deep-tech startups (fixed fee),ADVANCE,6.7,4.7,team ADVANCE
+T24-001,B031,T24_media_ip,"Vertical B2B trade newsletter for an unglamorous Midwest industry (ads + jobs + events), media-first then product",ADVANCE,6.5,6.2,team ADVANCE
+T24-002,B006,T24_media_ip,"Life-science lab operations newsletter (lab managers, core facilities, biotech ops) → vendor sponsorship, then equipment/reagent marketplace or data product",ADVANCE,6.15,5.8,team ADVANCE
+T24-004,B023,T24_media_ip,Commission sponsorship-sales rep for independent B2B newsletters/podcasts,ADVANCE,7.0,5.1,team ADVANCE
+T27-001,B064,T27_unrestricted,"Commercial/institutional water treatment service (cooling towers, boilers, closed loops) + ASHRAE 188 Legionella water management programs, Central Illinois",ADVANCE,6.2,6.0,team ADVANCE
+T27-002,B074,T27_unrestricted,Agricultural drone spraying and cover-crop seeding service for Central Illinois corn/soy farms and ag retailers,ADVANCE,5.7,5.4,team ADVANCE
+T27-003,B040,T27_unrestricted,Buy-test-recertify-resell used laboratory equipment (university/biotech surplus to labs worldwide),ADVANCE,6.65,5.85,team ADVANCE
+T27-004,B050,T27_unrestricted,Lead service line material identification & inventory field services for small Illinois water systems,ADVANCE,5.4,4.7,team ADVANCE
