@@ -3,9 +3,11 @@
 # Usage, from the cashflow_ledger folder:   bash deploy/install_mac.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DIR="$(pwd)"
-case "$DIR" in
-  "$HOME/Documents"*|"$HOME/Desktop"*|"$HOME/Downloads"*|"$HOME/Library/Mobile Documents"*)
+DIR="$(pwd -P)"   # the real path: a symlink into Documents would still be blocked
+LDIR="$(printf '%s' "$DIR" | tr '[:upper:]' '[:lower:]')"
+LHOME="$(cd "$HOME" && pwd -P | tr '[:upper:]' '[:lower:]')"
+case "$LDIR" in   # macOS folders are case-insensitive, so compare in lower case
+  "$LHOME/documents"*|"$LHOME/desktop"*|"$LHOME/downloads"*|"$LHOME/library/mobile documents"*)
     echo "This folder is inside Documents, Desktop, Downloads or iCloud Drive. macOS blocks scheduled background" >&2
     echo "jobs from reading those folders, so the nightly dashboard would fail silently. Move the folder, e.g.:" >&2
     echo "  mv \"$DIR\" ~/cashflow_ledger && cd ~/cashflow_ledger && bash deploy/install_mac.sh" >&2

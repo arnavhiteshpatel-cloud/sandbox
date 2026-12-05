@@ -63,8 +63,23 @@ def monthly(entries, tax_rate=0.25, hour_value=0.0):
     return out
 
 
+def ytd_reserve(entries, day, tax_rate=0.25):
+    """Tax set-aside held at the end of `day`: rate x positive net from 1 January of that year through `day`."""
+    day = _d(day)
+    lo = date(day.year, 1, 1)
+    net = 0.0
+    for e in entries:
+        d = _d(e["day"])
+        if lo <= d <= day:
+            net += e["amount"] if e["kind"] == "income" else -e["amount"] if e["kind"] == "expense" else 0.0
+    return tax_rate * max(net, 0.0)
+
+
 def window(entries, end, days=30, tax_rate=0.25, hour_value=0.0):
-    """Summary of the `days` days ending on `end` (inclusive), per stream and total."""
+    """Summary of the `days` days ending on `end` (inclusive), per stream and total.
+
+    The total's tax set-aside is the change in the year-to-date set-aside over the window (the same rule as the
+    months table), so a cost bought before the window still reduces the tax on income received inside it."""
     end = _d(end)
     start = end - timedelta(days=days - 1)
     per, tot = defaultdict(_blank), _blank()
@@ -72,9 +87,18 @@ def window(entries, end, days=30, tax_rate=0.25, hour_value=0.0):
         if start <= _d(e["day"]) <= end:
             _fold(per[e["stream"]], e)
             _fold(tot, e)
+    total = _finish(tot, tax_rate, hour_value)
+    before = start - timedelta(days=1)
+    if before.year == end.year:
+        tax = ytd_reserve(entries, end, tax_rate) - ytd_reserve(entries, before, tax_rate)
+    else:   # the window crosses 1 January: last year's increase up to 31 December, plus this year's reserve
+        tax = (ytd_reserve(entries, date(before.year, 12, 31), tax_rate) - ytd_reserve(entries, before, tax_rate)
+               + ytd_reserve(entries, end, tax_rate))
+    total["tax_set_aside"] = round(tax, 2)
+    total["after_tax"] = round(total["net"] - total["tax_set_aside"], 2)
     return {"start": start.isoformat(), "end": end.isoformat(),
             "streams": {s: _finish(v, tax_rate, hour_value) for s, v in sorted(per.items())},
-            "total": _finish(tot, tax_rate, hour_value)}
+            "total": total}
 
 
 def metric_value(entries, stream, metric, start, today):

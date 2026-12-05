@@ -30,8 +30,20 @@ def connect(path):
     return con
 
 
+def check_date(day: str) -> str:
+    """Accept only YYYY-MM-DD. (Python 3.11+ also accepts forms like 20270104 or 2027-W02-1, which would break
+    month grouping and make the ledger unreadable under the macOS system Python 3.9.)"""
+    try:
+        ok = date.fromisoformat(day).isoformat() == day
+    except (TypeError, ValueError):
+        ok = False
+    if not ok:
+        raise ValueError(f"dates must look like 2027-01-04, got {day!r}")
+    return day
+
+
 def _check(day: str, kind: str, amount: float):
-    date.fromisoformat(day)                     # raises ValueError on a bad date
+    check_date(day)
     if not math.isfinite(amount):
         raise ValueError(f"amount must be a normal number, got {amount}")
     if kind in ("income", "expense", "hours", "visit") and amount < 0:
@@ -66,9 +78,10 @@ def entries(con, stream: str | None = None):
     return [dict(r) for r in con.execute(q + " ORDER BY day, id", args)]
 
 
-def backup(db_path, keep: int = 30, stamp: str | None = None) -> Path:
+def backup(db_path, keep: int = 30, stamp: str | None = None, keep_latest: int = 5) -> Path:
     """Consistent copy via SQLite's backup API into backups/ledger_YYYY-MM-DD_HHMMSS.sqlite (the real time it was
-    taken); keeps the newest `keep`."""
+    taken). Keeps the last backup of each of the newest `keep` days, plus the newest `keep_latest` backups, so a
+    burst of manual runs can't push out last week's copies."""
     from datetime import datetime
     db_path = Path(db_path)
     bdir = db_path.parent / "backups"
@@ -80,8 +93,14 @@ def backup(db_path, keep: int = 30, stamp: str | None = None) -> Path:
         src.backup(dst)
     src.close()
     dst.close()
-    for old in sorted(bdir.glob("ledger_*.sqlite"))[:-keep]:
-        old.unlink()
+    files = sorted(bdir.glob("ledger_*.sqlite"))
+    last_of_day = {}
+    for f in files:                                   # sorted, so the last file seen for a day is its latest
+        last_of_day[f.stem[7:17]] = f
+    keepers = {last_of_day[d] for d in sorted(last_of_day)[-keep:]} | set(files[-keep_latest:])
+    for f in files:
+        if f not in keepers:
+            f.unlink()
     return dest
 
 

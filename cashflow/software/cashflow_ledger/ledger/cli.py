@@ -32,26 +32,29 @@ def load_config(path: Path):
         user = json.loads(path.read_text(encoding="utf-8"))
         unknown = [k for k in user if k not in DEFAULTS]
         if unknown:
-            raise SystemExit(f"{path}: unknown settings {unknown}")
+            raise ValueError(f"unknown settings {unknown}")
         for k, v in user.items():
             if isinstance(v, dict) and k == "plasma":
                 bad = [x for x in v if x not in DEFAULTS["plasma"]]
                 if bad:
-                    raise SystemExit(f"{path}: unknown plasma settings {bad}")
+                    raise ValueError(f"unknown plasma settings {bad}")
                 cfg[k].update(v)
             else:
                 cfg[k] = v
     for sid, s in cfg["streams"].items():
         bad = [k for k in s if k not in STREAM_KEYS]
         if bad:
-            raise SystemExit(f"{path}: stream {sid!r} has unknown settings {bad}")
+            raise ValueError(f"stream {sid!r} has unknown settings {bad}")
         if s.get("start"):
-            dt.date.fromisoformat(s["start"])
+            try:
+                db.check_date(s["start"])
+            except ValueError:
+                raise ValueError(f"stream {sid!r} start date must look like 2027-01-04, got {s['start']!r}")
         for r in s.get("stop_rules", []):
             bad = [k for k in r if k not in RULE_KEYS]
             missing = [k for k in ("metric", "min", "by_day") if k not in r]
             if bad or missing:
-                raise SystemExit(f"{path}: stream {sid!r} stop rule {r}: unknown {bad} / missing {missing}")
+                raise ValueError(f"stream {sid!r} stop rule {r}: unknown {bad} / missing {missing}")
             calc.metric_value([], sid, r["metric"], "2000-01-01", "2000-01-01")   # validates the metric name
     return cfg
 
@@ -62,7 +65,7 @@ def _db_path(cfg):
 
 
 def _today(a):
-    return a.date or dt.date.today().isoformat()
+    return db.check_date(a.date) if a.date else dt.date.today().isoformat()
 
 
 def _check_stream(cfg, stream):
@@ -140,14 +143,30 @@ def _summaries(cfg, con, today):
     return months, last30, rules, (nxt.isoformat() if nxt else None)
 
 
+def target_line(cfg, con, today, t30):
+    """Judge the target on after-tax net. With 90+ days of history, use the 90-day monthly average, so a month
+    whose income was paid for by an earlier month's costs doesn't count as 'met' on its own."""
+    goal = cfg["target_monthly_net"]
+    es = db.entries(con)
+    first = min((e["day"] for e in es), default=None)
+    span = (dt.date.fromisoformat(today) - dt.date.fromisoformat(first)).days + 1 if first else 0
+    if span >= 90:
+        w = calc.window(es, today, 90, cfg["tax_set_aside_rate"], cfg["hour_value"])["total"]
+        avg = w["after_tax"] / 3
+        return (f"Target ${goal:.0f} net/month after tax: {'met' if avg >= goal else 'not yet'} "
+                f"(90-day average ${avg:.2f}/month; last 30 days ${t30['after_tax']:.2f})")
+    return (f"Target ${goal:.0f} net/month after tax, last 30 days: {'met' if t30['after_tax'] >= goal else 'not yet'} "
+            f"(only {span} days of history; judged on the 90-day average from day 90)")
+
+
 def cmd_status(a, cfg, con):
     today = _today(a)
     months, last30, rules, nxt = _summaries(cfg, con, today)
     t = last30["total"]
     print(f"Last 30 days to {today}: income ${t['income']:.2f}, costs ${t['expense']:.2f}, net ${t['net']:.2f}, "
-          f"after {cfg['tax_set_aside_rate']:.0%} tax set-aside ${t['after_tax']:.2f}, {t['hours']:g} h"
+          f"after year-to-date tax set-aside ${t['after_tax']:.2f}, {t['hours']:g} h"
           + (f", ${t['per_hour']:.2f}/h" if t["per_hour"] is not None else ""))
-    print(f"Target ${cfg['target_monthly_net']:.0f} net/month: {'met' if t['net'] >= cfg['target_monthly_net'] else 'not yet'}")
+    print(target_line(cfg, con, today, t))
     for s, v in last30["streams"].items():
         print(f"  {s:<20} net ${v['net']:>8.2f}  {v['hours']:>5g} h")
     for r in rules:
@@ -214,7 +233,11 @@ def main(argv=None):
     s.add_argument("file")
     sub.add_parser("backup")
     a = ap.parse_args(argv)
-    cfg = load_config(Path(a.config))
+    try:
+        cfg = load_config(Path(a.config))
+    except (ValueError, OSError) as e:     # includes broken JSON (JSONDecodeError is a ValueError)
+        print(f"[error] config file {a.config}: {e}", file=sys.stderr)
+        return 6
     con = db.connect(_db_path(cfg))
     fn = {"add": cmd_add, "count": cmd_count, "visit": cmd_visit, "next-visit": cmd_next, "list": cmd_list,
           "delete": cmd_delete, "status": cmd_status, "report": cmd_report, "export": cmd_export,

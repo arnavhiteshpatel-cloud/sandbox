@@ -10,7 +10,7 @@ A small local record of what each income stream really earns. It tracks:
 
 It has no network access, uses no accounts and needs no AI. It needs only Python 3.9 or newer; the macOS system `python3` is fine.
 
-Everything lives in `data/ledger.sqlite`. Each evening a dashboard is written to `data/reports/dashboard.html`, along with a backup named with the real date and time in `data/backups/`; the newest 30 are kept.
+Everything lives in `data/ledger.sqlite`. Each evening a dashboard is written to `data/reports/dashboard.html`, along with a backup named with the real date and time in `data/backups/`. The last backup of each of the newest 30 days is kept, plus the 5 most recent, so running `report` many times in one day can't push out last week's copies.
 
 Keep the folder in your home folder. macOS blocks scheduled jobs from reading Documents, Desktop, Downloads and iCloud Drive, so the installer refuses those.
 
@@ -54,7 +54,10 @@ Add `--date YYYY-MM-DD` to any entry to back-date it.
 - **Tax set-aside** is your rate × positive net for the year to date. Each month shows the change.
   - If you buy cards in January and are paid in February, only the profit is taxed.
   - A loss month releases part of the earlier set-aside, shown as a negative amount.
+  - The status line and the dashboard's "last 30 days" figure use the same year-to-date rule.
   - Move the money to savings. Plasma, research pay and resale profit are all taxable income.
+- **Target** is judged on net after the tax set-aside. From day 90 it uses the average of the last 90 days, so a month that only looks good because an earlier month paid its costs doesn't count as "met".
+- **Dates** must be written 2027-01-04. Other forms are refused, because they would break the month totals.
 - **Net per hour** = net ÷ hours you logged. Log travel and waiting time too, or the figure flatters the stream.
 - **Stop rules** come from each stream's red-team report and are in `config.json`.
   - A rule with a deadline (`net`, `count:`) is judged on what had happened by that date.
@@ -67,3 +70,5 @@ Add `--date YYYY-MM-DD` to any entry to back-date it.
 - **Back up:** copy `data/` anywhere. To restore, copy a file from `data/backups/` over `data/ledger.sqlite`.
 - **Remove the schedule:** `launchctl unload ~/Library/LaunchAgents/com.cashflow.ledger.plist`.
 - **Tests:** `python3 -m pytest -q tests`.
+- **`[error] config file ...` and exit code 6:** `config.json` has a typo, broken JSON or a badly written date. The message names the problem.
+- **The nightly job never runs:** the folder is probably inside Documents, Desktop, Downloads or iCloud Drive, or reached through a link into one. Move it to your home folder and re-run the installer.

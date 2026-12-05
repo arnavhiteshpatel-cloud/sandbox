@@ -93,7 +93,7 @@ def write_html(path, today, cfg, months, last30, rules, plasma_next):
 <h1>Cashflow ledger</h1><p class=s>As of {today}. Net = income − costs. Tax set-aside {cfg['tax_set_aside_rate']:.0%} of positive year-to-date net (a loss month releases earlier set-aside). Target {_money(target)} net a month.</p>
 <div class=tiles>
 <div class=tile><b>{_money(t30['net'])}</b>net, last 30 days</div>
-<div class=tile><b>{_money(t30['after_tax'])}</b>after tax set-aside</div>
+<div class=tile><b>{_money(t30['after_tax'])}</b>after year-to-date tax set-aside, last 30 days</div>
 <div class=tile><b>{t30['hours']:g} h</b>owner hours, last 30 days</div>
 <div class=tile><b>{'–' if t30['per_hour'] is None else '$%.2f' % t30['per_hour']}</b>net per hour</div>
 <div class=tile><b>{stops}</b>stop rules triggered</div></div>

@@ -91,7 +91,7 @@ def test_db_and_backup(tmp_path):
     assert len(db.entries(con)) == 1 and db.delete(con, i) and not db.delete(con, i)
     db.add(con, "2026-12-02", "p", "income", 5)
     for k in range(3):
-        b = db.backup(p, keep=2, stamp=f"2026-12-0{k + 1}_120000")
+        b = db.backup(p, keep=2, stamp=f"2026-12-0{k + 1}_120000", keep_latest=1)
     assert b.exists() and len(list(b.parent.glob("*.sqlite"))) == 2
 
 
@@ -132,8 +132,50 @@ def test_cli_end_to_end(tmp_path, capsys):
     assert run("export", str(tmp_path / "x.csv")) == 0
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps({"streams": {"x": {"stop_rules": [{"metric": "nett", "min": 1, "by_day": 1}]}}}))
-    with pytest.raises(ValueError):
-        cli.main(["--config", str(bad), "status"])
+    assert cli.main(["--config", str(bad), "status"]) == 6           # misspelt metric: one line, exit 6
     bad.write_text(json.dumps({"targett": 1}))
-    with pytest.raises(SystemExit):
-        cli.main(["--config", str(bad), "status"])
+    assert cli.main(["--config", str(bad), "status"]) == 6
+    bad.write_text("{broken")
+    assert cli.main(["--config", str(bad), "status"]) == 6
+    bad.write_text(json.dumps({"streams": {"x": {"start": "2027-1-1"}}}))
+    assert cli.main(["--config", str(bad), "status"]) == 6
+    # Python 3.11 accepts these ISO forms; the ledger must not (audit B-06)
+    assert run("add", "income", "plasma", "10", "--date", "20270104") == 2
+    assert run("visit", "--date", "2027-W02-3") == 2
+    with pytest.raises(ValueError):
+        db.add(db.connect(tmp_path / "x.sqlite"), "20270104", "p", "income", 1)
+
+
+def test_after_tax_is_year_to_date_everywhere(tmp_path, capsys):
+    # audit A-25: buy $350 in January, get $400 in February -> $12.50 tax, not $100, in every view
+    es = [E("2027-01-02", "c", "expense", 350), E("2027-02-10", "c", "income", 400)]
+    w = calc.window(es, "2027-02-10", 30)["total"]
+    assert w["net"] == 400 and w["tax_set_aside"] == 12.5 and w["after_tax"] == 387.5
+    assert calc.monthly(es)["2027-02"]["total"]["after_tax"] == 387.5
+    # across new year: December profit, January window
+    es2 = [E("2026-12-20", "c", "income", 100), E("2027-01-05", "c", "income", 100)]
+    assert calc.window(es2, "2027-01-10", 30)["total"]["tax_set_aside"] == 50.0
+    cfg = {"data_dir": str(tmp_path / "d"), "streams": {}}
+    c = tmp_path / "c.json"
+    c.write_text(json.dumps(cfg))
+    run = lambda *a: cli.main(["--config", str(c), *a])
+    assert run("add", "expense", "c", "350", "--date", "2027-01-02") == 0
+    assert run("add", "income", "c", "400", "--date", "2027-02-10") == 0
+    capsys.readouterr()
+    run("status", "--date", "2027-02-10")
+    out = capsys.readouterr().out
+    assert "$387.50" in out and "only 40 days of history" in out
+    run("status", "--date", "2027-04-10")                      # 90-day average: (400 - 350 - 12.5) / 3 < 250
+    assert "not yet (90-day average" in capsys.readouterr().out
+
+
+def test_backups_keep_one_per_day(tmp_path):
+    p = tmp_path / "ledger.sqlite"
+    db.connect(p)
+    for day in range(1, 8):
+        db.backup(p, keep=5, stamp=f"2027-01-0{day}_090000")
+    for k in range(10):                                      # a burst of manual runs on one day
+        db.backup(p, keep=5, stamp=f"2027-01-07_1{k}0000")
+    names = sorted(f.stem for f in (tmp_path / "backups").glob("*.sqlite"))
+    days = {n[7:17] for n in names}
+    assert days == {f"2027-01-0{d}" for d in range(3, 8)}       # the newest 5 days are still covered
