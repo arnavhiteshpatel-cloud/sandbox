@@ -24,3 +24,4 @@
 - K3: Bṛhadāraṇyaka, Taittirīya, Śvetāśvatara, Māṇḍūkya have no English in the library, so no reading notes yet. Unblocked when acq-a ingests Hume (1921); then commission notes. Open.
 - K4 (judge j3): `bhagavad-gita.cm.en.shankara-mahadeva-sastri` stores plain verse renderings as "commentary" in chapter 1, where Śaṅkara wrote nothing; the guide could attribute them to Śaṅkara. Open (retrieval/citation teams).
 - K5 (judge j3): Ganguli's translator notes (e.g. Mbh 13.12.n30: childlessness from past sins) carry harmful karma-blame; retrieval's at-risk filter must cover translator notes, not only verse text. Open.
+- R1 (judge j9): qrels dedupe key (qid, work_id, ref, kind) ignores `edition`; commentary rows that differ only by edition (e.g. Śaṅkara vs Rāmānuja on the same Brahmasūtra ref) collide. Merge and score.py must key on edition when present. Open.
