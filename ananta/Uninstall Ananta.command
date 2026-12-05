@@ -1,8 +1,9 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #  Ananta — uninstall from this Mac.  Double-click this file.
-#  Stops Ananta and removes it from login items and Applications. Your conversations, notes and journal are
-#  deleted only if you say so below. Ollama and its models are left in place (they may be used by other apps).
+#  Stops Ananta and removes it from login items and Applications. Your conversations, notes and journal (and a
+#  saved external-model API key, kept in your keychain) are deleted only if you say so below. Ollama and its
+#  models are left in place (they may be used by other apps).
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
 cd "$(dirname "$0")" || exit 1
@@ -30,6 +31,9 @@ if [ -d "$DATA" ]; then
   read -r ans
   if [ "$ans" = "DELETE" ]; then
     rm -rf "$DATA" && echo "Data folder deleted."
+    # the external model's API key, if one was saved, lives in the login keychain rather than the data folder
+    security delete-generic-password -a ananta -s org.ananta.external-api-key >/dev/null 2>&1 \
+      && echo "The saved API key was removed from your keychain."
   else
     echo "Kept. You can delete it later in Finder."
   fi

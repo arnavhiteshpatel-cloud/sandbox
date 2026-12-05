@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
 import re
 import sys
 import textwrap
@@ -364,6 +365,28 @@ class Bench:
                 print(f"  {r['grade']:>2}  {r['work_id']} {r['ref']}" + (" [commentary]" if r["kind"] == "commentary" else "")
                       + f"  {','.join(r.get('concepts') or [])}  — {r.get('note', '')[:90]}")
 
+    # ------------------------------------------------------------------ pool
+    def pool(self, qid: str, path: Path, chars: int, limit: int) -> None:
+        """Unjudged loci that systems retrieved for this query (written by score.py), best-ranked first."""
+        rows = [r for r in load_jsonl(path) if r["qid"] == qid]
+        rows.sort(key=lambda r: (r["best_rank"], -len(r["runs"])))
+        print(f"{len(rows)} unjudged loci for {qid} (judge each, e.g. with `judge {qid} <work_id> <ref> <grade> --round 2`)")
+        for i, r in enumerate(rows[:limit], 1):
+            print(f"{i:>3}. {r['work_id']} {r['ref']}" + (" [commentary]" if r["kind"] == "commentary" else "")
+                  + f"   best rank {r['best_rank']}, {len(r['runs'])} run(s)")
+            p = self.passages_by_pids([r["example"]]) if r.get("example") else []
+            if r["work_id"] == "bhagavad-gita" and re.match(r"^\d+\.\d+", r["ref"]) and not r["ref"].count(".p"):
+                found = self.matching_passages("bhagavad-gita", r["ref"].split("..")[0])
+                p = found.get("bhagavad-gita.en.besant") or p
+                text = " ".join(x["text"] for x in p)
+            else:
+                text = p[0]["text"] if p else ""
+            if r.get("chunk_id"):
+                c = self.db.execute("SELECT text FROM chunks WHERE id=?", (r["chunk_id"],)).fetchone()
+                if c:
+                    text = c[0]     # what the system actually retrieved
+            print(textwrap.indent(textwrap.fill(self.excerpt(text, chars), 110), "     "))
+
     # ------------------------------------------------------------------ judge / check
     def locus_exists(self, work_id: str, ref: str, kind: str) -> bool:
         found = self.matching_passages(work_id, ref)
@@ -393,6 +416,7 @@ def validate_row(b: Bench, r: dict, concepts_vocab: set[str]) -> list[str]:
 
 
 def main() -> None:
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)     # allow `| head`
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--qrels", default=str(DEFAULT_QRELS))
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -434,6 +458,11 @@ def main() -> None:
     j.add_argument("--round", type=int, default=1)
     j.add_argument("--edition", help="restrict to one edition's numbering (e.g. thibaut-ramanuja)")
     sub.add_parser("check")
+    po = sub.add_parser("pool")
+    po.add_argument("qid")
+    po.add_argument("--file", default=str(P2 / "pool_dev.jsonl"))
+    po.add_argument("--chars", type=int, default=400)
+    po.add_argument("--limit", type=int, default=200)
     a = ap.parse_args()
     b = Bench(Path(a.qrels))
     if a.cmd == "search":
@@ -457,6 +486,8 @@ def main() -> None:
         with open(a.qrels, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         print("recorded:", json.dumps(row, ensure_ascii=False))
+    elif a.cmd == "pool":
+        b.pool(a.qid, Path(a.file), a.chars, a.limit)
     elif a.cmd == "check":
         vocab = {c["concept_id"] for c in load_jsonl(REPO / "knowledge" / "concepts.jsonl")}
         rows = load_jsonl(a.qrels)

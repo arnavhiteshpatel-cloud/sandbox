@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -168,6 +169,42 @@ def score_query(t: Topic, items: list[list[tuple]], k: int, qrels: Qrels, policy
     return res, unjudged_idx
 
 
+def pool_keys(atoms: list[tuple[str, str, str]]) -> list[tuple[str, str, str]]:
+    """Judging units for an unjudged item: Gita verses aligned from paragraph editions become one verse range;
+    other atoms are coarsened (LocusMapper.pool_ref) and consecutive numbered refs merged into ranges
+    ("tirukkural 371-380", "brahma-sutra 2.4.1-2")."""
+    gita = [x[1] for x in atoms[1:] if x[0] == "bhagavad-gita" and x[2] == "text"]
+    if gita and not atoms[0][1].replace(".", "").isdigit():
+        return [("bhagavad-gita", verse_span(gita), "text")]
+    keys = []
+    for w, r, kd in atoms:
+        k = (w, LocusMapper.pool_ref(w, r, kd), kd)
+        if k not in keys:
+            keys.append(k)
+    out, run = [], []
+
+    def flush():
+        if not run:
+            return
+        w, kd, head, a, b = run[0][0], run[0][2], run[0][3], run[0][4], run[-1][4]
+        out.append((w, f"{head}{a}" + (f"-{b}" if b != a else ""), kd))
+        run.clear()
+    for w, r, kd in keys:
+        m = re.match(r"^(.*?)(\d+)$", r)
+        if not m:
+            flush()
+            out.append((w, r, kd))
+            continue
+        head, n = m.group(1), int(m.group(2))
+        if run and run[-1][0] == w and run[-1][2] == kd and run[-1][3] == head and run[-1][4] + 1 == n:
+            run.append((w, r, kd, head, n))
+        else:
+            flush()
+            run.append((w, r, kd, head, n))
+    flush()
+    return out
+
+
 def mean(xs):
     xs = [x for x in xs if x is not None]
     return round(sum(xs) / len(xs), 4) if xs else None
@@ -247,17 +284,12 @@ def main() -> None:
                     for i in unj:
                         if i >= a.pool_k:
                             continue
-                        atoms = items[i]
-                        gita = [x[1] for x in atoms[1:] if x[0] == "bhagavad-gita"]
-                        if gita:
-                            keys = [("bhagavad-gita", verse_span(gita), "text")]
-                        else:
-                            keys = [(w, LocusMapper.pool_ref(w, r, kd), kd) for w, r, kd in atoms[:3]]
-                        for key in keys:
+                        it = run["ranked"][i]
+                        for key in pool_keys(items[i]):
                             e = pool.setdefault((qid,) + key, {"qid": qid, "work_id": key[0], "ref": key[1],
                                                                 "kind": key[2], "runs": [], "best_rank": 99,
-                                                                "example": (run["ranked"][i].get("pids") or
-                                                                            [run["ranked"][i].get("pid", "")])[0]})
+                                                                "example": (it.get("pids") or [it.get("pid", "")])[0],
+                                                                "chunk_id": it.get("chunk_id") if trust else None})
                             e["runs"].append(rname)
                             e["best_rank"] = min(e["best_rank"], i + 1)
             if not agg:
@@ -294,6 +326,7 @@ def main() -> None:
         pp.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in keep), encoding="utf-8")
         print(f"unjudged pool: {len(keep)} loci in {pp} (judge them in the next round)")
     if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps({"library_build_id": lib_build, "commentary_policy": a.commentary_policy,
                                            "qrels": a.qrels, "summary": report,
                                            "per_query": per_query if a.per_query else None},

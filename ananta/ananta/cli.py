@@ -12,6 +12,8 @@ background service runs `ananta serve`. It is here for maintenance and troublesh
     ananta ingest NAME…                                    re-run ingesters from original sources (needs network)
     ananta catalog-export PATH                             write the master bibliographic catalog as JSONL
     ananta service install|uninstall|status                macOS login item (launchd) for the server
+    ananta verify-models                                   check downloaded models against config/model_pins.json
+    ananta verify-install [--record]                       check the program files against the installer's record
 """
 from __future__ import annotations
 
@@ -123,7 +125,22 @@ def ollama_pull(tag: str) -> bool:
 def tls_dir() -> Path:
     p = ananta_home() / "tls"
     p.mkdir(parents=True, exist_ok=True)
+    try:
+        p.chmod(0o700)
+    except OSError:
+        pass
     return p
+
+
+def _write_private(path: Path, data: bytes) -> None:
+    """Write a file that only this account may read, without a moment in which it is world-readable."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.unlink(missing_ok=True)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as fh:
+        fh.write(data)
+    os.replace(tmp, path)
+    path.chmod(0o600)
 
 
 def lan_names() -> tuple[list[str], list[str]]:
@@ -152,26 +169,76 @@ def lan_names() -> tuple[list[str], list[str]]:
     return names, ips
 
 
-def _name_constraints():
-    """Limit what this private CA can vouch for to local names and private addresses, so that even if its key leaked
-    it could not be used to impersonate a public website on a phone that trusts it."""
+def _name_constraints(names: list[str] | None = None, ips: list[str] | None = None):
+    """Limit what this private CA can vouch for to this Mac's own names and its current addresses (D15). Even if its
+    key leaked, it could not be used to impersonate a public website, the router, a NAS or any other device on the
+    network to a phone that trusts it. A name constraint "mac.local" covers that name (and names under it) only.
+
+    Trade-off: when the Mac's network address changes, the new address is not covered, so the server certificate
+    leaves it out and the phone uses the .local name (which keeps working). `ananta cert --force` makes a new CA
+    for the new address (the phone must then install it again)."""
     import ipaddress
 
     from cryptography import x509
-    names, ips = lan_names()
-    # the Mac's own names only, never their parent domain: on a managed network "host.corp.example.com" must not
-    # let this CA vouch for all of corp.example.com (final review F22)
-    dns = {"local", "localhost"} | {n for n in names if n and not n.endswith(".local") and "." in n}
-    nets = {ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16",
-                                              "127.0.0.0/8", "100.64.0.0/10", "fc00::/7", "fe80::/10", "::1/128")}
-    for ip in ips:                      # a network that uses non-private addresses: allow its current /24 too
-        a = ipaddress.ip_address(ip)
-        if not any(a in n for n in nets if n.version == a.version):
-            nets.add(ipaddress.ip_network(f"{ip}/{24 if a.version == 4 else 64}", strict=False))
+    if names is None or ips is None:
+        names, ips = lan_names()
+    dns = {n.strip().rstrip(".").lower() for n in names if n and n.strip()}
+    nets = set()
+    for ip in ips:
+        try:
+            a = ipaddress.ip_address(ip)
+        except ValueError:
+            continue
+        nets.add(ipaddress.ip_network(f"{a}/{32 if a.version == 4 else 128}"))
     return x509.NameConstraints(
         permitted_subtrees=[x509.DNSName(d) for d in sorted(dns)] +
                            [x509.IPAddress(n) for n in sorted(nets, key=lambda n: (n.version, str(n)))],
         excluded_subtrees=None)
+
+
+def ca_permits(ca, name_or_ip: str) -> bool:
+    """Whether the CA certificate's name constraints allow this DNS name or IP address."""
+    import ipaddress
+
+    from cryptography import x509
+    try:
+        nc = ca.extensions.get_extension_for_class(x509.NameConstraints).value
+    except x509.ExtensionNotFound:
+        return True
+    permitted = nc.permitted_subtrees or []
+    try:
+        a = ipaddress.ip_address(name_or_ip)
+    except ValueError:
+        a = None
+    if a is not None:
+        nets = [p.value for p in permitted if isinstance(p, x509.IPAddress)]
+        return any(a.version == n.version and a in n for n in nets)
+    n = name_or_ip.rstrip(".").lower()
+    doms = [p.value.lower() for p in permitted if isinstance(p, x509.DNSName)]
+    return any(n == d or n.endswith("." + d) for d in doms)
+
+
+def ca_scope_too_broad(ca_crt_p: Path | None = None) -> bool:
+    """True for a CA made by an older version, whose constraints allowed whole private networks (10/8, 192.168/16,
+    …) and every .local name (D15)."""
+    import ipaddress
+
+    from cryptography import x509
+    p = ca_crt_p or (tls_dir() / "ca.crt")
+    if not p.exists():
+        return False
+    ca = x509.load_pem_x509_certificate(p.read_bytes())
+    try:
+        nc = ca.extensions.get_extension_for_class(x509.NameConstraints).value
+    except x509.ExtensionNotFound:
+        return True
+    for t in nc.permitted_subtrees or []:
+        if isinstance(t, x509.IPAddress) and isinstance(t.value, (ipaddress.IPv4Network, ipaddress.IPv6Network)):
+            if t.value.num_addresses > 1:
+                return True
+        if isinstance(t, x509.DNSName) and t.value.lower() in ("local", "lan", "home", "home.arpa"):
+            return True
+    return False
 
 
 def ca_fingerprint(ca_crt_p: Path | None = None) -> str | None:
@@ -217,14 +284,21 @@ def make_cert(force: bool = False) -> tuple[Path, Path, Path]:
                                            data_encipherment=False, key_agreement=False, encipher_only=False,
                                            decipher_only=False), critical=True)
               .sign(ca_key, hashes.SHA256()))
-        ca_key_p.write_bytes(ca_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
-                                                  serialization.NoEncryption()))
-        ca_key_p.chmod(0o600)
+        _write_private(ca_key_p, ca_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                      serialization.NoEncryption()))
         ca_crt_p.write_bytes(ca.public_bytes(serialization.Encoding.PEM))
         force = True
     ca_key = serialization.load_pem_private_key(ca_key_p.read_bytes(), None)
     ca = x509.load_pem_x509_certificate(ca_crt_p.read_bytes())
-    names, ips = lan_names()
+    all_names, all_ips = lan_names()
+    # only names the CA may vouch for: a certificate with any name outside the CA's constraints is rejected whole
+    names = [n for n in all_names if ca_permits(ca, n)] or all_names[:1]
+    ips = [i for i in all_ips if ca_permits(ca, i)]
+    left_out = [x for x in all_names + all_ips if x not in names + ips]
+    if left_out:
+        _say(f"Note: {', '.join(left_out)} is not covered by the iPhone certificate made earlier (this Mac's name or "
+             "address changed). Use the .local address, or run `ananta cert --force` and install the new "
+             "certificate on the iPhone.")
     want = sorted(names) + sorted(ips)
     if not force and crt_p.exists():
         cur = x509.load_pem_x509_certificate(crt_p.read_bytes())
@@ -253,9 +327,8 @@ def make_cert(force: bool = False) -> tuple[Path, Path, Path]:
            .add_extension(x509.SubjectKeyIdentifier.from_public_key(key.public_key()), critical=False)
            .add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(ca.public_key()), critical=False)
            .sign(ca_key, hashes.SHA256()))
-    key_p.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
-                                        serialization.NoEncryption()))
-    key_p.chmod(0o600)
+    _write_private(key_p, key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                            serialization.NoEncryption()))
     crt_p.write_bytes(crt.public_bytes(serialization.Encoding.PEM))
     return ca_crt_p, crt_p, key_p
 
@@ -437,11 +510,85 @@ def cmd_doctor(_a=None) -> int:
         line(None, "voice modules", f"unavailable ({e.__class__.__name__}) — text conversation still works")
     ca = tls_dir() / "ca.crt"
     line(None, "iPhone access (HTTPS)", "certificate ready" if ca.exists() else "not set up (ananta cert)")
+    if ca.exists():
+        _say(f"        certificate fingerprint (SHA-256): {ca_fingerprint(ca)}")
+        if ca_scope_too_broad(ca):
+            line(False, "iPhone certificate scope",
+                 "made by an older version: it could vouch for any device on a private network. Run "
+                 "`ananta cert --force`, then remove the old certificate from the iPhone and install the new one")
+    _doctor_privacy(line)
+    _doctor_supply_chain(line)
     if platform.system() == "Darwin":
         plist = Path.home() / "Library" / "LaunchAgents" / f"{LAUNCHD_LABEL}.plist"
         line(plist.exists() or None, "starts automatically at login", "yes" if plist.exists() else "no")
     _say("All essential checks passed." if ok else "Some checks failed — see the lines marked !!")
     return 0 if ok else 1
+
+
+def _mode(p: Path) -> int | None:
+    try:
+        return p.stat().st_mode & 0o777
+    except OSError:
+        return None
+
+
+def _doctor_privacy(line) -> None:
+    """Data at rest (D11): owner-only files, where the API key is kept."""
+    from .paths import user_db_path
+    from .userdata import UserData
+    db = user_db_path()
+    loose = [p for p in [db.parent, db, db.with_name(db.name + "-wal"), logs_dir(), *logs_dir().glob("*.log"),
+                         tls_dir() / "ca.key", tls_dir() / "server.key"]
+             if p.exists() and (_mode(p) or 0) & 0o077]
+    line(not loose, "private files readable only by you",
+         "yes" if not loose else "readable by other accounts: " + ", ".join(str(p) for p in loose)
+         + f" (restarting Ananta fixes this, or run: chmod -R go-rwx '{ananta_home()}')")
+    where = UserData().secret_storage()
+    if where != "none":
+        from . import keychain
+        line(where == "keychain" or not keychain.available() or None, "external model API key",
+             {"keychain": "in the macOS Keychain", "user.db": "in user.db (owner-only file)"}[where])
+
+
+def _doctor_supply_chain(line) -> None:
+    """Pinned models and the installed program (D13)."""
+    from .integrity import check_install, verify_models
+    from .config import VERSION
+    for m in verify_models():
+        if m["status"] == "not downloaded":
+            continue
+        line(True if m["status"] == "ok" else (None if m["status"] == "other revision" else False),
+             f"model files: {m['repo']}", m["status"] + (f" ({m['detail']})" if m["detail"] else ""))
+    rec = check_install()
+    if rec is None:
+        line(None, "program files", f"version {VERSION}; no install record (not installed by the installer)")
+    else:
+        bad = rec["changed"] + rec["removed"]
+        line(not bad, "program files", f"version {VERSION}, as installed on {rec['recorded_at']}" if not bad else
+             f"{len(bad)} changed or missing since installation (e.g. {', '.join(bad[:3])}); re-run the installer")
+
+
+def cmd_verify_models(a) -> None:
+    from .integrity import verify_models
+    bad = 0
+    for m in verify_models(force=True):
+        _say(f"  {m['status']:15} {m['repo']}" + (f" — {m['detail']}" if m["detail"] else ""))
+        bad += m["status"] in ("modified", "incomplete")
+    sys.exit(1 if bad else 0)
+
+
+def cmd_verify_install(a) -> None:
+    from .integrity import check_install, write_install_record
+    if a.record:
+        _say(f"Recorded the installed program files in {write_install_record()}")
+        return
+    rec = check_install()
+    if rec is None:
+        sys.exit("No install record (this copy was not installed by the installer).")
+    for k in ("changed", "added", "removed"):
+        for f in rec[k]:
+            _say(f"  {k:8} {f}")
+    sys.exit(1 if rec["changed"] or rec["removed"] else 0)
 
 
 def cmd_serve(a) -> None:
@@ -452,6 +599,8 @@ def cmd_serve(a) -> None:
     from .server.app import create_app
     from .config import Settings
     from .userdata import UserData
+    os.umask(0o077)          # every file the server creates (logs, user data, certificates) is owner-only
+    _secure_logs()
     a.lan = a.lan or Settings.load(UserData().get_settings()).lan_enabled
     lan_info = None
     if a.lan:
@@ -466,9 +615,10 @@ def cmd_serve(a) -> None:
         ca, crt, key = make_cert()
         servers.append(uvicorn.Server(uvicorn.Config(app, host="0.0.0.0", port=a.lan_port, log_level="warning",
                                                      ssl_certfile=str(crt), ssl_keyfile=str(key))))
-        tok = app.state.ananta.token
-        _say(f"iPhone: first install the certificate from {lan_info['ca_url']}, then open "
-             f"{lan_info['app_url']}/pair?token={tok}  (Settings › Use on iPhone shows a QR code)")
+        # the pairing link is not printed: this output goes to the server log. It is shown on the Mac only, in
+        # Settings › Use on iPhone (as a QR code).
+        _say(f"iPhone: first install the certificate from {lan_info['ca_url']} (fingerprint {ca_fingerprint(ca)}), "
+             "then scan the pairing code in Ananta's Settings › Use on iPhone on this Mac.")
         # The certificate must be downloadable over plain http before the phone trusts our CA. Serve ONLY that
         # public file (and its instruction page) on the LAN, from a tiny separate listener.
         servers.append(uvicorn.Server(uvicorn.Config(_ca_app(ca), host="0.0.0.0", port=a.ca_port,
@@ -480,15 +630,45 @@ def cmd_serve(a) -> None:
     asyncio.run(run())
 
 
+def _secure_logs() -> None:
+    """Logs can hold error details from a conversation: owner-only, like user.db."""
+    d = logs_dir()
+    try:
+        d.chmod(0o700)
+        for p in d.iterdir():
+            if p.is_file():
+                p.chmod(0o600)
+    except OSError:
+        pass
+
+
 def _ca_app(ca_path: Path):
-    """Minimal app that serves only the public CA certificate (and a short instruction page)."""
+    """Minimal app that serves only the public CA certificate (and a short instruction page).
+
+    This listener is plain http (the phone does not trust anything yet), so someone on the same network could swap
+    the certificate on the way. The page therefore shows the fingerprint, to compare with the one shown on the Mac
+    (Settings › Use on iPhone) and on the iPhone (Settings › General › About › Certificate Trust Settings › the
+    certificate › More Details › SHA-256) before turning trust on (D15)."""
+    import html as _html
+
     from fastapi import FastAPI
     from fastapi.responses import HTMLResponse, Response
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
+    @app.middleware("http")
+    async def headers(request, call_next):
+        resp = await call_next(request)
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
+        resp.headers["Referrer-Policy"] = "no-referrer"
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
     @app.get("/")
     @app.get("/ca")
     def page():
+        fp = _html.escape(ca_fingerprint(ca_path) or "")
         return HTMLResponse("""<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Ananta — trust this computer</title><body style="font:17px -apple-system,sans-serif;max-width:34em;margin:2em auto;padding:0 1em;line-height:1.5">
 <h2 style="font-weight:500">Use Ananta on this iPhone</h2>
@@ -496,6 +676,10 @@ def _ca_app(ca_path: Path):
 <li>Open <b>Settings › General › VPN &amp; Device Management</b>, tap <b>Ananta local CA</b>, then <b>Install</b>.</li>
 <li>Open <b>Settings › General › About › Certificate Trust Settings</b> and turn on <b>Ananta local CA</b>.</li>
 <li>Go back to your Mac's Ananta Settings › Use on iPhone and scan or open the pairing link.</li></ol>
+<p><b>Before step 3</b>, check that the certificate's SHA-256 fingerprint (on the iPhone: tap the certificate, then
+<b>More Details</b>) matches the one shown in Ananta on your Mac. It should be:</p>
+<p style="font:13px ui-monospace,monospace;word-break:break-all">""" + fp + """</p>
+<p style="color:#666">If they differ, do not trust it: someone on this network may have replaced it.</p>
 <p style="color:#666">This certificate only lets your phone recognise your own Mac on your home network. It is not sent anywhere.</p></body>""")
 
     @app.get("/ca.crt")
@@ -526,6 +710,9 @@ def cmd_service(a) -> None:
     if a.lan:
         args.append("--lan")
     log = logs_dir() / "server.log"
+    if not log.exists():
+        os.close(os.open(log, os.O_CREAT | os.O_WRONLY, 0o600))
+    _secure_logs()
     env = {"PYTHONPATH": str(REPO_ROOT), "ANANTA_HOME": str(ananta_home()),
            "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"}
     # the service never downloads anything by itself: models are fetched only by explicit commands
@@ -537,7 +724,9 @@ def cmd_service(a) -> None:
         plistlib.dump({
             "Label": LAUNCHD_LABEL, "ProgramArguments": [str(x) for x in args], "EnvironmentVariables": env,
             "WorkingDirectory": str(REPO_ROOT), "RunAtLoad": True, "KeepAlive": {"SuccessfulExit": False},
-            "ProcessType": "Interactive", "StandardOutPath": str(log), "StandardErrorPath": str(log)}, f)
+            "ProcessType": "Interactive", "StandardOutPath": str(log), "StandardErrorPath": str(log),
+            # owner-only files (user.db, logs, certificates): 0o077 masks group and other permissions
+            "Umask": 0o077}, f)
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LAUNCHD_LABEL}"], capture_output=True)
     # bootout returns before the old job is gone; bootstrapping too early fails with "5: Input/output error"
     for _ in range(40):
@@ -707,6 +896,11 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("catalog-export")
     s.add_argument("path")
     s.set_defaults(fn=cmd_catalog_export)
+    sub.add_parser("verify-models", help="check downloaded models against the pinned hashes").set_defaults(
+        fn=cmd_verify_models)
+    s = sub.add_parser("verify-install", help="check the program files against the installer's record")
+    s.add_argument("--record", action="store_true", help="(installer) record the files as installed")
+    s.set_defaults(fn=cmd_verify_install)
     s = sub.add_parser("service")
     s.add_argument("action", choices=["install", "uninstall", "status"])
     s.add_argument("--port", type=int, default=8765)

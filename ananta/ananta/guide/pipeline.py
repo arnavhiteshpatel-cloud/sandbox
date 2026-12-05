@@ -26,6 +26,7 @@ from typing import Iterator
 from ..llm.client import LLM, LLMError
 from ..search.core import Library, Retriever
 from ..textutil import detect_script
+from . import memory as M
 from . import prompts as P
 from .knowledge import Knowledge, concept_note, doctrine_note, narrative_note
 from .safety import resources_for, screen, unsafe_for_person_at_risk
@@ -72,6 +73,9 @@ def _best_window(text: str, query: str, size: int = 1300) -> str:
     out = "\n".join(best or [text[:size]])
     return ("… " if not text.startswith(out[:40]) else "") + out + (" …" if not text.rstrip().endswith(out[-40:]) else "")
 
+# The conversation is no longer cut to a fixed window of exchanges (audit D1): each stage gets the recent turns
+# verbatim as far as its token budget allows (memory.budgets), plus the facts ledger and summaries of older turns.
+# This is now only a floor: COMPOSE always keeps at least the last few exchanges that fit.
 MAX_HISTORY_TURNS = 10
 
 
@@ -81,26 +85,74 @@ class GuideOptions:
     max_sources: int = 8
     region: str | None = None        # for crisis resources (IN, US, UK, CA, AU)
     tradition: str | None = None     # user-selected tradition, if any
-    memory: list[str] = field(default_factory=list)   # user-approved memory items to include
+    memory: list[str] = field(default_factory=list)   # user-approved memory items to include (the relevant ones)
+    past_conversations: list[str] = field(default_factory=list)   # summaries of relevant earlier conversations
+    state: dict | None = None        # the conversation state (memory.py) stored with this conversation
     concept_verses: int = 2          # at most this many source cards from matched concepts' key verses
 
 
-def _fmt_case(a: dict) -> str:
+def _fmt_case(a: dict, memory: bool = True) -> str:
+    """The case file as the model reads it. When the analysis carries this turn's conversation memory (`_memory`, set
+    by `Guide.commit_memory`), the facts ledger, the summaries of older turns, verses cited in earlier turns and
+    earlier risk disclosures follow it, fenced as data: COMPOSE (and the deep-mode critique) see them too."""
     keep = ["summary", "key_facts", "people", "feelings", "underlying_question", "values_in_tension", "options",
             "uncertainties", "blind_spots", "need", "ask_first", "clarifying_question"]
-    return json.dumps({k: a.get(k) for k in keep if a.get(k) not in (None, "", [])}, ensure_ascii=False, indent=1)
+    out = json.dumps({k: a.get(k) for k in keep if a.get(k) not in (None, "", [])}, ensure_ascii=False, indent=1)
+    mem = a.get("_memory") if memory else None
+    if isinstance(mem, dict) and mem.get("compose_memory"):
+        out += "\n\n" + mem["compose_memory"]
+    return out
 
 
 _OLD_MARKER = re.compile(r"\s?\[(?:N|C|D)?\d{1,2}\]")
 
 
-def _transcript(history: list[dict], limit_chars: int = 24000) -> str:
-    lines = []
-    for m in history:
-        who = "Person" if m["role"] == "user" else "Ananta"
-        lines.append(f"{who}: {m['content']}")
-    s = "\n\n".join(lines)
-    return s[-limit_chars:]
+def _transcript(history: list[dict], budget_tokens: int = 6000, family: str = "default",
+                turns: list[int] | None = None, reply_tokens: int = 220) -> str:
+    """The conversation for UNDERSTAND, each message fenced as data (audit D9), within `budget_tokens`.
+
+    The newest message comes first in the budget: it is shown whole when it fits, otherwise its beginning and end
+    with a marker (its middle reached the facts ledger through chunked extraction). Ananta's replies are shortened to
+    their beginning and end; older messages are added newest first while they fit, and a marker says when older
+    ones are left out (they are in the summaries and the ledger). Nothing is cut mid-word without a marker."""
+    if not history:
+        return ""
+    turns = turns or M.turn_numbers(history)
+    n = len(history)
+
+    def render(i: int, text: str) -> str:
+        m = history[i]
+        if m["role"] == "user":
+            return M.fence("person_message", text, turn=turns[i])
+        return M.fence("ananta_reply", text, after_turn=turns[i])
+
+    def reply_text(i: int) -> str:
+        return M.fit_text(_OLD_MARKER.sub("", history[i]["content"]), reply_tokens, family, keep="both",
+                          what="this reply")
+
+    prev = reply_text(n - 2) if n >= 2 and history[n - 2]["role"] == "assistant" else None
+    prev_cost = M.estimate_tokens(render(n - 2, prev), family) if prev is not None else 0
+    room = budget_tokens - 60
+    latest_room = room - prev_cost if room - prev_cost >= room * 0.5 else int(room * 0.5)
+    latest = M.fit_text(history[-1]["content"], max(200, latest_room - 20), family, keep="both", what="this message")
+    blocks = {n - 1: render(n - 1, latest)}
+    used = M.estimate_tokens(blocks[n - 1], family) + 10
+    i = n - 2
+    while i >= 0:
+        m = history[i]
+        text = reply_text(i) if m["role"] == "assistant" else M.fit_text(
+            m["content"], max(150, int(room * 0.35)), family, keep="both", what="this message")
+        b = render(i, text)
+        cost = M.estimate_tokens(b, family) + 10
+        if used + cost > room:
+            break
+        blocks[i] = b
+        used += cost
+        i -= 1
+    out = [blocks[j] for j in sorted(blocks)]
+    if i >= 0:
+        out.insert(0, "[…earlier messages are not shown here; see the summaries and the facts ledger…]")
+    return "\n\n".join(out)
 
 
 class Guide:
@@ -142,28 +194,231 @@ class Guide:
             scr = dict(scr, signals=sorted(set(scr["signals"]) | set(sem["signals"])), evidence=sem["evidence"])
         return scr
 
+    # ------------------------------------------------------------------ conversation memory (memory.py)
+    def _budgets(self, opts: GuideOptions) -> dict:
+        cfg = getattr(getattr(self, "llm", None), "cfg", None)
+        fam = M.model_family(getattr(cfg, "model", ""))
+        return M.budgets(getattr(cfg, "num_ctx", None) or 16384, fam, opts.max_sources,
+                         understand_system=M.estimate_tokens(P.UNDERSTAND_INSTRUCTIONS, fam),
+                         compose_system=M.estimate_tokens(P.compose_system(), fam))
+
+    def _extract_facts(self, chunk: str, turn: int, part: int, parts: int) -> list | None:
+        """Facts from one slice of a long message (a smaller call than UNDERSTAND); None when the call fails twice."""
+        msgs = [{"role": "system", "content": M.EXTRACT_INSTRUCTIONS},
+                {"role": "user", "content": f"Part {part} of {parts} of the person's message (turn {turn}):\n"
+                                            + M.fence("message_part", chunk, turn=turn)}]
+        for attempt in range(2):
+            try:
+                out = self.llm.chat_json(msgs if attempt == 0 else msgs + [{"role": "user", "content": M.REPAIR_INSTRUCTIONS}],
+                                         M.EXTRACT_SCHEMA, temperature=0.1, max_tokens=M.EXTRACT_MAX_TOKENS)
+                if isinstance(out, dict) and isinstance(out.get("facts"), list):
+                    return out["facts"]
+            except Exception:
+                pass
+        return None
+
+    def _summarize(self, seg_text: str) -> str | None:
+        try:
+            out = self.llm.chat([{"role": "system", "content": M.SUMMARY_INSTRUCTIONS},
+                                 {"role": "user", "content": seg_text}], temperature=0.2,
+                                max_tokens=M.SUMMARY_MAX_TOKENS)
+        except Exception:
+            return None
+        out = re.sub(r"(?is)<think>.*?</think>", "", out or "").strip()
+        return M.fit_text(out, 300, keep="head", what="this summary") if 20 <= len(out) else None
+
+    def prepare_memory(self, history: list[dict], prior_case: dict | None, opts: GuideOptions,
+                       allow_llm: bool = True) -> tuple[dict, dict]:
+        """Bring the conversation state up to date with the newest message, before UNDERSTAND: a long message is read
+        in chunks into the facts ledger; verses it cites are recorded; turns that no longer fit the stages' budgets
+        verbatim are summarized. Returns (state, view); the view carries the budgets and what each stage shows."""
+        B = self._budgets(opts)
+        fam = B["family"]
+        raw = opts.state if opts.state is not None else (prior_case or {}).get("_state")
+        st = M.load_state(raw, prior_case)
+        turns = M.turn_numbers(history)
+        turn = turns[-1] if turns else 0
+        last = history[-1]["content"] if history and history[-1]["role"] == "user" else ""
+        use_llm = allow_llm and getattr(self, "llm", None) is not None
+        calls = {"extract": 0, "summarize": 0}
+        # (1) a message too long for UNDERSTAND to read whole: smaller calls read it chunk by chunk
+        if last and M.estimate_tokens(last, fam) > B["extract_threshold"] and M.digest(last) not in st["extracted"]:
+            chunks = M.split_chunks(last, B["chunk"], fam)
+            for k, chunk in enumerate(chunks, 1):
+                facts = self._extract_facts(chunk, turn, k, len(chunks)) if use_llm else None
+                calls["extract"] += 1 if use_llm else 0
+                if facts is None:
+                    facts = M.salient_sentences(chunk)     # never lose a part of what they wrote
+                M.add_facts(st, facts, history, default_turn=turn, chunk=chunk)
+            if use_llm:
+                st["extracted"] = (list(st.get("extracted") or []) + [M.digest(last)])[-50:]
+        # (2) verses the person cited, kept for every later turn (audit D14)
+        if last and getattr(self, "lib", None) is not None:
+            try:
+                pinned, _ = self.pinned_from_user(last)
+                M.add_citations(st, pinned, turn)
+            except Exception:
+                pass
+        # (3) the turns shown verbatim; older ones summarized (rolling segments)
+        start = min(int(st.get("summarized_upto") or 0), max(0, len(history) - 2))
+        if start < int(st.get("summarized_upto") or 0):          # the stored conversation got shorter: start over
+            st["summaries"], start = [], 0
+        case_tok = min(B["u_case"], M.estimate_tokens(_fmt_case(prior_case or {}, memory=False), fam))
+        ledger_tok = M.estimate_tokens(M.render_ledger(st, B["c_ledger"], fam), fam)
+        budget = max(1200, min(B["compose_input"] - case_tok - ledger_tok - B["c_summaries"] - B["c_sources_plan"],
+                               B["u_transcript_min"]))
+        user_cap = int(budget * 0.35)
+        w = M.window_start(history, start, budget, fam, user_cap)
+        if w > start:
+            # summarize down to 60% of the budget, so that this does not happen at every turn
+            w = min(max(w, M.window_start(history, start, int(budget * 0.6), fam, user_cap)), len(history) - 2)
+            for a, b, seg in M.segments_to_summarize(history, start, w, fam, B["summary_input"]):
+                seg_text = M.segment_text(seg, turns)
+                text = self._summarize(seg_text) if use_llm else None
+                calls["summarize"] += 1 if use_llm else 0
+                st["summaries"].append({"from": a, "to": b, "turns": [turns[a], turns[b - 1]],
+                                        "text": text or M.extractive_summary(seg, turns), "extractive": text is None})
+            st["summarized_upto"] = w
+        self._compact_summaries(st, B, use_llm)
+        proposals = [{"text": t, "turn": turn} for t in M.remember_requests(last) if M.sensitive_reason(t) is None]
+        view = {"family": fam, "budgets": B, "turn": turn, "window_start": int(st["summarized_upto"]), "state": st,
+                "proposals": proposals, "calls": calls, "window_budget": budget}
+        return st, view
+
+    def _compact_summaries(self, st: dict, B: dict, use_llm: bool) -> None:
+        """When the summaries outgrow their budget, the two oldest are condensed into one."""
+        fam = B["family"]
+        cap = min(B["u_summaries"], B["c_summaries"])
+        while len(st["summaries"]) > 1 and M.estimate_tokens(M.render_summaries(st, 10 ** 6, fam), fam) > cap:
+            a, b = st["summaries"][0], st["summaries"][1]
+            joined = f"Turns {a['turns'][0]}–{a['turns'][1]}: {a['text']}\nTurns {b['turns'][0]}–{b['turns'][1]}: {b['text']}"
+            text = self._summarize(M.fence("earlier_summaries", joined)) if use_llm else None
+            if not text:
+                text = M.fit_text(a["text"], max(60, cap // 6), fam, keep="head", what="this summary") + " " + \
+                    M.fit_text(b["text"], max(60, cap // 6), fam, keep="head", what="this summary")
+            st["summaries"][:2] = [{"from": a["from"], "to": b["to"], "turns": [a["turns"][0], b["turns"][1]],
+                                    "text": text, "extractive": bool(a.get("extractive") and b.get("extractive"))}]
+
+    def commit_memory(self, st: dict, view: dict, analysis: dict, history: list[dict]) -> dict:
+        """After UNDERSTAND: merge its new facts into the ledger, record a risk disclosure made in this turn, and
+        render the memory COMPOSE will see (through the case file, `_fmt_case`)."""
+        fam, B, turn = view["family"], view["budgets"], view["turn"]
+        new_facts = analysis.pop("new_facts", None) or []
+        if not analysis.get("_fallback"):
+            M.add_facts(st, new_facts, history, default_turn=turn)
+        last = history[-1]["content"] if history and history[-1]["role"] == "user" else ""
+        try:
+            own = screen(last) if last else {"level": "none", "signals": []}
+        except Exception:
+            own = {"level": "none", "signals": []}
+        if not analysis.get("_fallback"):
+            M.add_disclosure(st, turn, analysis.get("risk") or "none", analysis.get("risk_kind"), [],
+                             analysis.get("risk_reason") or "")
+        M.add_disclosure(st, turn, own.get("level", "none"), None, own.get("signals"))
+        st["turns_seen"] = max(int(st.get("turns_seen") or 0), turn)
+        st["updated"] = M.now()
+        parts = []
+        ledger = M.render_ledger(st, B["c_ledger"], fam)
+        if ledger:
+            parts.append("FACTS THE PERSON HAS STATED (from their own messages; use them, and notice changes):\n"
+                         + M.fence("facts_ledger", ledger))
+        summ = M.render_summaries(st, B["c_summaries"], fam)
+        if summ:
+            parts.append("EARLIER IN THIS CONVERSATION (summaries of turns no longer shown in full):\n"
+                         + M.fence("earlier_summaries", summ))
+        cites = M.render_citations(st, before_turn=turn)
+        if cites:
+            parts.append(f"Verses the person cited in earlier turns: {cites}.")
+        disc = M.render_disclosures(st)
+        if disc:
+            parts.append("Risk noted earlier in this conversation (keep it in mind):\n" + disc)
+        view["compose_memory"] = "\n\n".join(parts)
+        analysis["_memory"] = view
+        analysis["_state"] = st
+        analysis["_cited_earlier"] = [c for c in st.get("citations", []) if (c.get("turn") or 0) < turn]
+        return st
+
     # ------------------------------------------------------------------ stage 1
-    def understand(self, history: list[dict], prior_case: dict | None, opts: GuideOptions) -> dict:
+    def understand(self, history: list[dict], prior_case: dict | None, opts: GuideOptions,
+                   view: dict | None = None) -> dict:
+        if view is None:
+            _, view = self.prepare_memory(history, prior_case, opts, allow_llm=False)
+        st, B, fam = view["state"], view["budgets"], view["family"]
         ctx = []
         if prior_case:
-            ctx.append("Case file from earlier in this conversation (update it; keep still-relevant facts):\n"
-                       + _fmt_case(prior_case))
+            ctx.append("Case file from earlier in this conversation (update it; keep still-relevant facts):\n" +
+                       M.fence("case_file", M.fit_text(_fmt_case(prior_case, memory=False), B["u_case"], fam,
+                                                       keep="head", what="the case file")))
         if opts.memory:
-            ctx.append("Things the person has asked Ananta to remember from earlier conversations:\n- "
-                       + "\n- ".join(opts.memory))
-        ctx.append("Conversation (most recent last):\n" + _transcript(history[-MAX_HISTORY_TURNS * 2:]))
+            ctx.append("Things the person has asked Ananta to remember from earlier conversations:\n" +
+                       M.fence("remembered", M.fit_text("- " + "\n- ".join(opts.memory), B["u_memory"] // 2, fam,
+                                                        keep="head", what="the remembered items")))
+        if opts.past_conversations:
+            ctx.append("Earlier conversations that may be relevant (short summaries; mention them only if they help):\n"
+                       + M.fence("past_conversations", M.fit_text("- " + "\n- ".join(opts.past_conversations),
+                                                                  B["u_memory"] // 2, fam, keep="head",
+                                                                  what="the summaries")))
+        ledger = M.render_ledger(st, B["u_ledger"], fam)
+        if ledger:
+            ctx.append("Facts the person has stated so far (the facts ledger):\n" + M.fence("facts_ledger", ledger))
+        summ = M.render_summaries(st, B["u_summaries"], fam)
+        if summ:
+            ctx.append("Earlier turns, summarized:\n" + M.fence("earlier_summaries", summ))
+        cites = M.render_citations(st, before_turn=view["turn"])
+        if cites:
+            ctx.append(f"Verses the person cited in earlier turns: {cites}.")
+        disc = M.render_disclosures(st)
+        if disc:
+            ctx.append("Risk noted in earlier turns (keep it in mind; assess the newest message afresh):\n" + disc)
+        head = "\n\n".join(ctx)
+        room = B["understand_input"] - M.estimate_tokens(head, fam) - 40
+        ws = min(view["window_start"], max(0, len(history) - 1))
+        turns = M.turn_numbers(history)
+        ctx.append(f"Conversation (most recent last; the newest message is turn {view['turn']}):\n" +
+                   _transcript(history[ws:], room, fam, turns=turns[ws:]))
         msgs = [{"role": "system", "content": P.UNDERSTAND_INSTRUCTIONS},
                 {"role": "user", "content": "\n\n".join(ctx)}]
-        try:
-            a = self.llm.chat_json(msgs, P.UNDERSTAND_SCHEMA, temperature=0.2, max_tokens=1800)
-        except (LLMError, Exception):
-            last = history[-1]["content"]
-            a = {"summary": last[:400], "key_facts": [], "underlying_question": last[:200], "need": "mixed",
-                 "risk": "none", "risk_kind": "none", "ask_first": False, "themes": [], "search_queries": [last[:300]],
-                 "scripture_question": False, "_fallback": True}
+        view["understand_tokens"] = M.estimate_messages(msgs, fam)
+        a = None
+        for attempt in range(2):
+            # one retry with a repair prompt: a cut-off or malformed JSON must not cost the case file (audit D2)
+            req = msgs if attempt == 0 else msgs + [{"role": "user", "content": M.REPAIR_INSTRUCTIONS}]
+            try:
+                out = self.llm.chat_json(req, P.UNDERSTAND_SCHEMA, temperature=0.2 if attempt == 0 else 0.1,
+                                         max_tokens=M.UNDERSTAND_MAX_TOKENS)
+            except (LLMError, Exception):
+                continue
+            if isinstance(out, dict) and (out.get("summary") or out.get("search_queries")):
+                a = out
+                if attempt:
+                    a["_repaired"] = True
+                break
+        last = history[-1]["content"]
+        if a is None:
+            a = self._fallback_case(last, prior_case)
+        else:
+            for k, v in (prior_case or {}).items():
+                # a field the model left empty keeps its earlier value
+                if not str(k).startswith("_") and k not in ("search_queries", "new_facts") and a.get(k) in (None, "", []) \
+                        and v not in (None, "", []):
+                    a[k] = v
         a.setdefault("search_queries", [])
         if not a["search_queries"]:
-            a["search_queries"] = [history[-1]["content"][:300]]
+            a["search_queries"] = [last[:300]]
+        return a
+
+    @staticmethod
+    def _fallback_case(last: str, prior_case: dict | None) -> dict:
+        """UNDERSTAND failed twice: keep the accumulated case file (never a stub in its place), marked as not updated;
+        the risk is left to `respond`, which never reports "none" on the strength of a failed call."""
+        prior = {k: v for k, v in (prior_case or {}).items() if not str(k).startswith("_")}
+        a = dict(prior)
+        a.update({"summary": prior.get("summary") or last[:400], "key_facts": prior.get("key_facts") or [],
+                  "underlying_question": prior.get("underlying_question") or last[:200],
+                  "need": prior.get("need") or "mixed", "risk": "none", "risk_kind": "none",
+                  "ask_first": False, "themes": prior.get("themes") or [], "search_queries": [last[:300]],
+                  "scripture_question": bool(prior.get("scripture_question")), "_fallback": True,
+                  "_prior_risk": prior.get("risk"), "_prior_risk_kind": prior.get("risk_kind")})
         return a
 
     # ------------------------------------------------------------------ stage 2
@@ -510,17 +765,43 @@ class Guide:
         return "\n\n".join(parts)
 
     def _compose_messages(self, history, context: str) -> list[dict]:
-        msgs = [{"role": "system", "content": P.compose_system()}]
-        recent = history[-MAX_HISTORY_TURNS * 2:]
-        for m in recent[:-1]:
+        """The reply request: system prompt, as many earlier turns verbatim as the token budget leaves room for
+        (newest first; older turns reach the model through the summaries and the facts ledger in the case file), and
+        the context with the newest message — shortened with a marker only when it alone would overflow (its facts are
+        in the ledger)."""
+        system = P.compose_system()
+        cfg = getattr(getattr(self, "llm", None), "cfg", None)
+        fam = M.model_family(getattr(cfg, "model", ""))
+        B = M.budgets(getattr(cfg, "num_ctx", None) or 16384, fam, compose_system=M.estimate_tokens(system, fam))
+        frame = f"<context>\n{context}\n</context>\n\nThe person's latest message:\n"
+        room = B["compose_input"] - M.estimate_tokens(frame, fam) - 12
+        last = history[-1]["content"]
+        prev_cost = M.estimate_tokens(history[-2]["content"], fam) + 6 if len(history) >= 2 else 0
+        latest_room = room - prev_cost if room - prev_cost >= room * 0.5 else int(room * 0.5)
+        latest = M.fit_text(last, max(300, latest_room), fam, keep="both", what="this message")
+        room -= M.estimate_tokens(latest, fam) + 6
+        earlier: list[dict] = []
+        for m in reversed(history[:-1]):
             content = m["content"]
             if m["role"] == "assistant":
                 # source numbers start again at 1 each turn: an earlier reply's [2] is not this turn's [2] (benchmark
                 # S043, Gemma: a phrase from the first turn's source [2] was quoted under the second turn's [2])
                 content = _OLD_MARKER.sub("", content)
-            msgs.append({"role": m["role"], "content": content})
-        msgs.append({"role": "user", "content": f"<context>\n{context}\n</context>\n\nThe person's latest message:\n"
-                                                f"{recent[-1]['content']}"})
+            elif M.estimate_tokens(content, fam) > room * 0.35 and earlier:
+                content = M.fit_text(content, max(150, int(room * 0.35)), fam, keep="both", what="this message")
+            cost = M.estimate_tokens(content, fam) + 6
+            if cost > room:
+                if not earlier and m["role"] == "assistant":      # the reply just before: its beginning and end
+                    content = M.fit_text(content, max(100, room - 6), fam, keep="both", what="this reply")
+                    earlier.append({"role": m["role"], "content": content})
+                break
+            earlier.append({"role": m["role"], "content": content})
+            room -= cost
+        earlier.reverse()
+        while earlier and earlier[0]["role"] != "user":        # chat turns start with the person
+            earlier.pop(0)
+        msgs = [{"role": "system", "content": system}] + earlier
+        msgs.append({"role": "user", "content": frame + latest})
         return msgs
 
     # ------------------------------------------------------------------ main
@@ -538,12 +819,21 @@ class Guide:
                    "resources": resources_for(opts.region)}
 
         yield {"type": "stage", "stage": "listening"}
-        analysis = self.understand(history, prior_case, opts)
+        # the conversation state (facts ledger, summaries, citations, disclosures): brought up to date, read by
+        # UNDERSTAND, then saved by the server whatever happens to the reply (memory.py; audit D1, D2, D14)
+        state, view = self.prepare_memory(history, prior_case, opts)
+        analysis = self.understand(history, prior_case, opts, view=view)
+        state = self.commit_memory(state, view, analysis, history)
+        yield {"type": "state", "state": state, "proposals": view.get("proposals") or []}
         analysis["_last_user"] = last_user
         timing["understand"] = round(time.time() - t0, 1)
         if analysis.get("_fallback"):
-            # the model could not assess risk: never report "none" on the strength of a failed call
-            analysis["risk"] = scr["level"] if scr["level"] != "none" else "unknown"
+            # the model could not assess risk: never report "none" on the strength of a failed call; a risk assessed
+            # in an earlier turn stands (audit D2)
+            prior_risk = analysis.get("_prior_risk") if analysis.get("_prior_risk") in ("elevated", "crisis") else None
+            analysis["risk"] = scr["level"] if scr["level"] != "none" else (prior_risk or "unknown")
+            if prior_risk and scr["level"] == "none":
+                analysis["risk_kind"] = analysis.get("_prior_risk_kind") or "unspecified"
             analysis["risk_reason"] = "not assessed by the model (it failed); deterministic screen only"
             if scr["level"] == "none":
                 # nothing has assessed this message: the interface shows a quiet "help is available" link

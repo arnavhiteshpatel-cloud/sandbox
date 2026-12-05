@@ -3,7 +3,7 @@ name = "ananta"
 version = "0.1.0"
 description = "Ananta — a private, local-first scripture library and reflective companion grounded in Sanatana Dharma texts"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "Code: MIT. Texts: see each edition's meta.json (rights_class, license, attribution)." }
 dependencies = [
   "fastapi>=0.110",
@@ -33,3 +33,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["ananta*"]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]

@@ -4,16 +4,20 @@
 #  or later allow it in System Settings › Privacy & Security › Open Anyway; on macOS 13–14 right-click › Open.
 #
 #  What it does, in order (nothing is sent anywhere except the downloads listed):
-#   1. installs "uv" (a small, free Python manager from astral.sh) into ~/.local/bin, if missing
+#   1. downloads "uv" (a small, free Python manager from astral.sh), a fixed version whose SHA-256 checksum is
+#      written below, into ~/Library/Application Support/Ananta/tools
 #   2. copies the program to ~/Library/Application Support/Ananta/app (so it keeps working wherever this
 #      download folder is, and outside the privacy-protected Documents/Downloads/Desktop folders), creates a
-#      private Python environment there (.venv) and installs Ananta's free libraries
-#   3. installs/starts Ollama (free, local AI runtime from ollama.com) if it is not already running
+#      private Python environment there (.venv) and installs Ananta's free libraries at the exact versions and
+#      checksums recorded in uv.lock
+#   3. installs/starts Ollama (free, local AI runtime from ollama.com) if it is not already running: a fixed
+#      version, checked against its SHA-256 checksum, Apple's notarization and Ollama's developer ID (Team ID)
 #   4. installs the scripture library, builds its search index, downloads the language model chosen for this
 #      Mac's memory, and the voice models (all stored in ~/Library/Application Support/Ananta)
 #   5. makes Ananta start automatically when you log in, adds "Ananta" to your Applications, and opens it
 #   6. downloads the texts licensed for personal use only (GRETIL, DCS, Project Madurai) from their publishers
-#  Re-running it is safe: it only updates what changed.
+#  Re-running it is safe: it only updates what changed. To update Ananta, run the installer of the new version
+#  (see docs/MAINTENANCE.md › Updating); your conversations and settings are kept.
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 set -u
 set -o pipefail
@@ -43,15 +47,32 @@ if [ "${FREE_GB:-99}" -lt 25 ]; then
   echo "Warning: only ${FREE_GB} GB free disk space. The language model alone needs 3–40 GB depending on the Mac."
 fi
 
+# Pinned downloads (D13). To update one: download the new file, check it, and replace the version and checksum here.
+UV_VERSION="0.11.32"
+UV_SHA256_ARM64="ed336d0ba49db8ef89b2b41fffa372ce63bd032f22a56f001c265891aec32829"   # uv-aarch64-apple-darwin.tar.gz
+UV_SHA256_X86_64="77f5ca26c0de20e992a3677a174fe1121ee25c36f9b1434a863f75bf077a05eb"  # uv-x86_64-apple-darwin.tar.gz
+OLLAMA_VERSION="v0.40.21"
+OLLAMA_SHA256="b5e12ce96e2d391271a1561d03a486b91691e96fd32d232c20d638fcdb509077"     # Ollama-darwin.zip
+OLLAMA_TEAM_ID="3MU9H2V9Y9"                     # Developer ID Application: Infra Technologies, Inc (Ollama)
+sha256_of() { shasum -a 256 "$1" | awk '{print $1}'; }
+
 # 1. uv ────────────────────────────────────────────────────────────────────────────────────────────────────────
-UV="$(command -v uv || true)"
-[ -z "$UV" ] && [ -x "$HOME/.local/bin/uv" ] && UV="$HOME/.local/bin/uv"
-if [ -z "$UV" ]; then
-  bold "1/5  Installing uv (Python manager)…"
-  curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh || fail "could not install uv"
-  UV="$HOME/.local/bin/uv"
+UV_DIR="$DATA_DIR/tools/uv-$UV_VERSION"
+UV="$UV_DIR/uv"
+if [ -x "$UV" ] && [ "$("$UV" --version 2>/dev/null | awk '{print $2}')" = "$UV_VERSION" ]; then
+  bold "1/5  uv $UV_VERSION is installed."
 else
-  bold "1/5  uv is installed."
+  bold "1/5  Installing uv $UV_VERSION (Python manager)…"
+  if [ "$ARCH" = "arm64" ]; then UV_TRIPLE="aarch64-apple-darwin"; UV_SHA="$UV_SHA256_ARM64"
+  else UV_TRIPLE="x86_64-apple-darwin"; UV_SHA="$UV_SHA256_X86_64"; fi
+  TMPU="$(mktemp -d)"
+  curl -L --fail --proto '=https' --tlsv1.2 -o "$TMPU/uv.tar.gz" \
+    "https://github.com/astral-sh/uv/releases/download/$UV_VERSION/uv-$UV_TRIPLE.tar.gz" || fail "could not download uv"
+  [ "$(sha256_of "$TMPU/uv.tar.gz")" = "$UV_SHA" ] || fail "the downloaded uv does not match its expected checksum, so it was not installed"
+  tar -xzf "$TMPU/uv.tar.gz" -C "$TMPU" || fail "could not unpack uv"
+  mkdir -p "$UV_DIR"
+  mv "$TMPU/uv-$UV_TRIPLE/uv" "$UV" && chmod 755 "$UV" || fail "could not install uv"
+  rm -rf "$TMPU"
 fi
 
 # 2. Program files and Python environment ──────────────────────────────────────────────────────────────────────
@@ -62,36 +83,47 @@ if [ "$SRC_DIR" != "$APP_DIR" ]; then
   rsync -a --delete --exclude ".venv" --exclude ".git" --exclude "__pycache__" "$SRC_DIR/" "$APP_DIR/" \
     || fail "could not copy the program to $APP_DIR"
 fi
-if [ ! -x "$APP_DIR/.venv/bin/python" ]; then
-  "$UV" venv --python 3.12 "$APP_DIR/.venv" || fail "could not create the Python environment"
-fi
+[ -f "$APP_DIR/uv.lock" ] || fail "uv.lock is missing from the program folder; re-download Ananta"
 PY="$APP_DIR/.venv/bin/python"
-EXTRAS="voice,ingest"
-[ "$ARCH" = "arm64" ] && EXTRAS="voice-mac,ingest"
-"$UV" pip install --python "$PY" -e "$APP_DIR[$EXTRAS]" || {
+VOICE_EXTRA="voice"
+[ "$ARCH" = "arm64" ] && VOICE_EXTRA="voice-mac"
+# --locked: install exactly the versions in uv.lock, each checked against its recorded SHA-256, and stop if uv.lock
+# does not match pyproject.toml. Python itself is fetched by uv, which checks it against checksums built into uv.
+uv_sync() { ( cd "$APP_DIR" && UV_PROJECT_ENVIRONMENT="$APP_DIR/.venv" "$UV" sync --locked --python 3.12 "$@" ); }
+uv_sync --extra "$VOICE_EXTRA" --extra ingest || {
   echo "Voice libraries could not be installed; continuing without voice (text conversation still works)."
-  "$UV" pip install --python "$PY" -e "$APP_DIR[ingest]" || fail "could not install Ananta's libraries"
+  uv_sync --extra ingest || fail "could not install Ananta's libraries"
 }
+"$PY" -m ananta.cli verify-install --record >/dev/null || echo "Note: could not record the installed program files."
 
 # 3. Ollama ────────────────────────────────────────────────────────────────────────────────────────────────────
 bold "3/5  Local AI runtime (Ollama)…"
 ollama_up() { curl -s --max-time 2 http://127.0.0.1:11434/api/version >/dev/null 2>&1; }
+team_id() { codesign -dv --verbose=2 "$1" 2>&1 | awk -F= '/^TeamIdentifier=/{print $2}'; }
 if ! ollama_up; then
   OLLAMA_APP=""
   for d in "/Applications/Ollama.app" "$HOME/Applications/Ollama.app"; do [ -d "$d" ] && OLLAMA_APP="$d"; done
+  if [ -n "$OLLAMA_APP" ] && [ "$(team_id "$OLLAMA_APP")" != "$OLLAMA_TEAM_ID" ]; then
+    echo "Warning: $OLLAMA_APP is not signed by Ollama's developer ID ($OLLAMA_TEAM_ID). Ananta will use it, but"
+    echo "consider deleting it and running this installer again to get the official app."
+  fi
   if [ -z "$OLLAMA_APP" ]; then
-    echo "Downloading Ollama (free) from ollama.com…"
+    echo "Downloading Ollama $OLLAMA_VERSION (free) from github.com/ollama…"
     mkdir -p "$HOME/Applications"
     TMPD="$(mktemp -d)"
     TMPZ="$TMPD/Ollama.zip"
-    curl -L --fail -o "$TMPZ" "https://ollama.com/download/Ollama-darwin.zip" || fail "could not download Ollama"
+    curl -L --fail --proto '=https' --tlsv1.2 -o "$TMPZ" \
+      "https://github.com/ollama/ollama/releases/download/$OLLAMA_VERSION/Ollama-darwin.zip" || fail "could not download Ollama"
+    [ "$(sha256_of "$TMPZ")" = "$OLLAMA_SHA256" ] || fail "the downloaded Ollama does not match its expected checksum, so it was not installed. Install Ollama from ollama.com by hand, then run this installer again."
     ditto -x -k "$TMPZ" "$TMPD/x" || fail "could not unpack Ollama"
-    # install it only if it carries a valid Apple Developer ID signature and passes Gatekeeper's notarization check
+    # install it only if it carries a valid Apple Developer ID signature from Ollama's own developer account (Team
+    # ID) and passes Gatekeeper's notarization check
     if ! codesign --verify --deep --strict "$TMPD/x/Ollama.app" >/dev/null 2>&1 \
-       || ! spctl --assess --type execute "$TMPD/x/Ollama.app" >/dev/null 2>&1; then
-      fail "the downloaded Ollama app is not signed and notarized as expected, so it was not installed. Install Ollama from ollama.com by hand, then run this installer again."
+       || ! spctl --assess --type execute "$TMPD/x/Ollama.app" >/dev/null 2>&1 \
+       || [ "$(team_id "$TMPD/x/Ollama.app")" != "$OLLAMA_TEAM_ID" ]; then
+      fail "the downloaded Ollama app is not signed and notarized by Ollama as expected, so it was not installed. Install Ollama from ollama.com by hand, then run this installer again."
     fi
-    echo "Ollama signature: $(codesign -dv --verbose=2 "$TMPD/x/Ollama.app" 2>&1 | grep '^Authority=' | head -1 | cut -d= -f2-)"
+    echo "Ollama signature: $(codesign -dv --verbose=2 "$TMPD/x/Ollama.app" 2>&1 | grep '^Authority=' | head -1 | cut -d= -f2-) (Team ID $OLLAMA_TEAM_ID)"
     rm -rf "$HOME/Applications/Ollama.app"
     mv "$TMPD/x/Ollama.app" "$HOME/Applications/" || fail "could not install Ollama"
     rm -rf "$TMPD"
@@ -108,6 +140,7 @@ echo "Ollama is running."
 bold "4/5  Scripture library, search index and language model…"
 "$PY" -m ananta.cli setup || fail "setup did not finish (see messages above)"
 "$PY" -m ananta.cli voice-setup || echo "Voice models could not be prepared now; run Install Ananta.command again to retry."
+"$PY" -m ananta.cli verify-models || echo "Warning: some downloaded model files do not match their pinned checksums (see above)."
 
 # 5. Start at login + app icon ─────────────────────────────────────────────────────────────────────────────────
 bold "5/5  Making Ananta start automatically…"

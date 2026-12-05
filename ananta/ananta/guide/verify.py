@@ -171,8 +171,71 @@ def iter_quotes(s: str):
     return _QUOTE.finditer(_neutralize(s))
 
 
-def _qtext(m: re.Match) -> str:
+def _qtext(m) -> str:
+    if isinstance(m, _Span):
+        return m.q
     return next(g for g in m.groups() if g is not None).replace(_STRAY, '"')
+
+
+class _Span:
+    """A quotation found by other means than _QUOTE (straight single quotes, *italics*, _italics_)."""
+    __slots__ = ("a", "b", "q", "style")
+
+    def __init__(self, a: int, b: int, q: str, style: str):
+        self.a, self.b, self.q, self.style = a, b, q, style
+
+    def start(self) -> int:
+        return self.a
+
+    def end(self) -> int:
+        return self.b
+
+
+# Straight single quotes, *italics* and _italics_ (audit D8). An apostrophe inside a word ("Lord's", "don't") never
+# opens or closes; **bold** is not italics. These spans are checked only when they carry a source marker or are
+# introduced as scripture's words (_alt_quotes), because ordinary emphasis and scare quotes use the same marks.
+_ALT_QUOTE = re.compile(r"(?<![\w'’])'(?=[^\s'])((?:[^'\n]|'(?=\w))+?)(?<=\S)'(?!\w)"
+                        r"|(?<![\w*\\])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])"
+                        r"|(?<![\w_])_(?=[^\s_])([^_\n]+?)(?<=[^\s_])_(?![\w_])")
+ALT_MIN_WORDS = 3
+
+
+def _intro_as_scripture(lead: str, lib=None) -> bool:
+    """Does the sentence, just before a span, present it as scripture's words ("the Gītā says, '…'", "Krishna tells
+    Arjuna: *…*")? A speech verb within three words of the span, and a scriptural voice before it."""
+    tail = lead[-90:]
+    vms = list(_SPEECH.finditer(tail))
+    if not vms:
+        return bool(re.search(r"(?i)\b(?:in\s+the\s+words\s+of|as\s+(?:the\s+)?\w+\s+puts\s+it)\b[^.]*[,:]\s*$", tail)
+                    and (_SCRIPTURE_VOICE.search(lead) or _names_work(lib, lead)))
+    if not re.fullmatch(r"(?:\s+[^\W\d_]+){0,3}\s*[,:—–-]?\s*", tail[vms[-1].end():]):
+        return False
+    return bool(_SCRIPTURE_VOICE.search(lead) or _names_work(lib, lead))
+
+
+def _alt_quotes(text: str, primary: list, sents: list[tuple[int, int]], lib=None) -> list[_Span]:
+    """Single-quoted and italic spans that must be checked like double-quoted ones: at least three words, outside
+    double quotations and blockquotes, and either followed directly by a source marker [n] or introduced as
+    scripture's words. Ordinary emphasis ("*not* your fault", "*what you do next*") carries neither."""
+    taken = [(m.start(), m.end()) for m in primary]
+    out = []
+    for m in _ALT_QUOTE.finditer(text):
+        a, b = m.span()
+        g = next(i for i in range(1, 4) if m.group(i) is not None)
+        q = m.group(g)
+        if any(x < b and a < y for x, y in taken):
+            continue
+        line_start = text.rfind("\n", 0, a) + 1
+        if text[line_start:a].lstrip().startswith(">"):
+            continue
+        if len(re.findall(r"\w+", q)) < ALT_MIN_WORDS:
+            continue
+        marks = [mm for mm in _markers_after(text, b) if mm.group(1) is None]
+        sa = next((x for x, y in sents if x <= a < y), line_start)
+        if marks or _intro_as_scripture(text[sa:a], lib):
+            out.append(_Span(a, b, q, ("single", "italic", "italic")[g - 1]))
+            taken.append((a, b))
+    return out
 
 
 def _source_texts(src: dict) -> list[str]:
@@ -337,8 +400,92 @@ def _markers_after(text: str, pos: int) -> list[re.Match]:
     return out
 
 
+# ---------------------------------------------------------------------------------- commentary vs. root text
+_COMMENTARY_WORDS = re.compile(r"(?i)\b(?:comment(?:ary|aries|ator|s)?|bh[aā][sṣ]h?ya|gloss(?:es)?|[sś]h?a[nṅ]kara\w*|"
+                               r"r[aā]m[aā]nuja\w*|madhva\w*|[sś]r[iī]dhara|madhus[uū]dana|abhinavagupta|"
+                               r"interpret\w*|reads?\s+(?:this|it|the\s+verse))\b")
+# names of a root text (not of a commentator) that a sentence can credit words to
+_ROOT_NAMES = re.compile(
+    r"(?i)\b(?:the\s+)?(?:bhagavad\s+)?g[iī]t[aā]\b|\b(?:the\s+)?(?:\w+\s+)?upani[sṣ]h?ad\b|"
+    r"\b(?:the\s+)?(?:yoga\s+)?s[uū]tras?\b|\bthe\s+(?:verse|[sś]h?loka|mantra|kural)\b|"
+    r"\b(?:the\s+)?(?:mah[aā]bh[aā]rata|r[aā]m[aā]ya[nṇ]a|bh[aā]gavata(?:m|\s+pur[aā][nṇ]a)?|"
+    r"brahma\s*s[uū]tras?|kura[lḷ])\b|\bk[rṛ]i?[sṣ]h?[nṇ]a\b|\bthe\s+lord\b|\bpata[nñ]jali\b")
+_CLAIM_VERB = re.compile(_SPEECH.pattern[:-3] + r"|speaks\s+of|spoke\s+of|calls|called|describes|described|"
+                         r"mentions|mentioned|refers\s+to|names|pictures|compares|compared|reminds\s+us|"
+                         r"invites|offers|suggests|suggested|emphasi[sz]es|stresses|affirms|affirmed|holds|shows|"
+                         r"makes\s+(?:it\s+)?clear|uses\s+the\s+(?:words?|phrase|image)|in\s+the\s+words\s+of)\b")
+
+
+def _is_commentary(c: dict) -> bool:
+    return str(c.get("kind") or "").startswith("commentary") or bool(c.get("verse_speakers") and not c.get("speakers"))
+
+
+def _commentator(c: dict) -> str:
+    """Short name of a commentary's author: "Śaṅkara" from "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
+    "Johnston" from "Johnston, comment on the Yoga Sūtra 2.37 ¶1", else the card's author field."""
+    label = c.get("label") or ""
+    m = re.search(r"\(([^,()]+?),\s*tr\.", label) or re.match(r"\s*([^,()]+?),\s+comment", label)
+    if m:
+        return m.group(1).strip()
+    a = re.split(r"[;,(]", c.get("author") or "")[0].strip()
+    return re.sub(r"(?i)^swami\s+|ācārya$|acharya$", "", a).strip() if a else ""
+
+
+def _root_ref(c: dict) -> str:
+    """The root text and verse a commentary card is on: "Bhagavad Gītā 5.10–11", "the Yoga Sūtra 2.37 ¶1"."""
+    label = c.get("label") or ""
+    m = re.match(r"\s*[^,()]+?,\s+comment\s+on\s+(.+)$", label)
+    if m:
+        return m.group(1).strip()
+    return re.sub(r"\s*\([^()]*\)\s*$", "", label).strip() or label
+
+
+def _bare(root: str) -> str:
+    """"The Gītā" → "Gītā"; "Krishna" stays."""
+    return re.sub(r"(?i)^the\s+", "", root.strip())
+
+
+def _root_voice(lead: str, lib, c: dict) -> str | None:
+    """The root text named as the voice of a quotation in the words before it ("The Gītā speaks of", "the Upaniṣad
+    tells us"): the name, if a claim verb follows it before the quotation."""
+    for m in reversed(list(_ROOT_NAMES.finditer(lead))):
+        if c.get("verse_speakers") and re.match(r"(?i)k[rṛ]|the\s+lord", m.group(0)):
+            continue                     # a speaker's name: the speaker check (step 3) adds its own commentary note
+        rest = lead[m.end():]
+        if _CLAIM_VERB.search(rest) and len(rest) <= 120:
+            return m.group(0)
+        if re.fullmatch(r"\s*(?:\[\d{1,2}\]\s*)?[,:]?\s*", rest) and re.search(r"(?i)\bin\s+(?:the\s+)?\S*$",
+                                                                            lead[:m.start()]):
+            return m.group(0)                               # "In the Gītā, "…""
+    return None
+
+
+def _in_root_text(q: str, c: dict, lib) -> bool:
+    """Are the words also in a translation or the original of the verse(s) the commentary is on? Then crediting them
+    to the root text is right ("bounden duty" is Mahadeva Sastri's translation of Gītā 3.8 as well as Śaṅkara's
+    gloss). The verses come from the card's passage ids, else from the reference in its label."""
+    if lib is None:
+        return False
+    try:
+        pairs = []
+        if c.get("work_id") and c.get("pids"):
+            pairs = [(c["work_id"], str(pid).split(":", 1)[1]) for pid in c["pids"] if ":" in str(pid)]
+        elif c.get("work_id") and c.get("ref"):
+            pairs = [(c["work_id"], c["ref"])]
+        if not pairs:
+            pairs = [(r["work_id"], r["ref"]) for r in lib.find_references(_root_ref(c)) if r.get("work_id")]
+        texts = []
+        for wid, ref in pairs:
+            for p in lib.aligned(wid, ref):
+                if (lib.edition(p["edition_id"]) or {}).get("kind") in ("original", "translation"):
+                    texts += [t for t in (p.get("text"), p.get("translit")) if t]
+    except Exception:
+        return False
+    return bool(texts) and (quote_in(q, texts) or phonetic_in(q, texts))
+
+
 def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
-           quotable: list[str] | None = None) -> tuple[str, dict]:
+           quotable: list[str] | None = None, checker=None) -> tuple[str, dict]:
     """sources: list in marker order ([1] = sources[0]); notes: {'N1': {...}, 'C1': {...}}.
     quotable: other texts that may be quoted without a source marker (the person's own messages)."""
     report = {"markers_removed": [], "quotes_checked": 0, "quotes_unverified": [], "quotes_repointed": [],
@@ -403,16 +550,45 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
     # 2b. inline quotations
     out, last = [], 0
     sents = _sentences(text)
-    for m in iter_quotes(text):
+    primary = list(iter_quotes(text))
+    spans = sorted(primary + _alt_quotes(text, primary, sents, lib), key=lambda m: m.start())
+
+    def commentary_note(sa: int, qa: int, sb: int, q: str, matched: list[int]) -> str:
+        """Words found only in a commentary but credited to the root text ("the Gītā speaks of "…"" with Śaṅkara's
+        bhāṣya as the source): a short note naming the commentary (benchmark S097)."""
+        if not matched or not all(_is_commentary(sources[i]) for i in matched):
+            return ""
+        c = sources[matched[0]]
+        who = _commentator(c)
+        sent = text[sa:sb]
+        if _COMMENTARY_WORDS.search(sent) or (who and fold_nospace(who) in fold_nospace(sent)):
+            return ""
+        lead = text[sa:qa]
+        root = _root_voice(lead, lib, c)
+        if not root or _in_root_text(q, c, lib):
+            return ""
+        ref = _root_ref(c)
+        report.setdefault("quotes_reattributed", []).append(
+            {"quote": q, "said": root, "source": c.get("label"), "commentator": who or "a commentator"})
+        return f" ({who + chr(8217) + 's' if who else 'a'} commentary on {ref}, not the {_bare(root)} itself)"
+
+    for m in spans:
         q = _qtext(m)
         whole = text[m.start():m.end()]
-        if len(re.findall(r"\w+", q)) < MIN_QUOTE_WORDS:
-            continue
+        nw = len(re.findall(r"\w+", q))
+        sa, sb = next(((a, b) for a, b in sents if a <= m.start() < b), (m.start(), m.end()))
+        if nw < MIN_QUOTE_WORDS:
+            # a two-word quotation in a sentence that cites a source is checked too: a real phrase under the wrong
+            # source number (in a later turn, where numbers restart) passed unseen (benchmark S043, S127)
+            if nw != 2 or isinstance(m, _Span) or not any(
+                    mm.group(1) is None and 1 <= int(mm.group(2)) <= n_src for mm in _MARK.finditer(text, sa, sb)):
+                continue
         if UNVERIFIED_LABEL.strip() in text[m.end():m.end() + 40]:
             continue
         report["quotes_checked"] += 1
+        if isinstance(m, _Span):
+            report.setdefault("quotes_other_styles", []).append({"quote": q, "style": m.style})
         marks = [mm for mm in _markers_after(text, m.end()) if mm.group(1) is None]
-        sa, sb = next(((a, b) for a, b in sents if a <= m.start() < b), (m.start(), m.end()))
         if not marks:
             # final review F1: no marker right after the quotation. Bind it to the marker of its own sentence (the
             # first after it, else the last before it), or else to a verse reference written in that sentence.
@@ -433,9 +609,13 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                         any(quote_in(q, [p.get("text") or "" for p in r.get("passages") or []]) for r in refs)
                     claimed = refs[0]["text"]
                 if ok:
+                    suffix = ""
                     if _ELLIPSIS.search(_gaps_marked(q)) and any(dropped_negation(q, _source_texts(sources[i])) for i in loose):
-                        out.append(text[last:m.end()] + ABRIDGED_LABEL)
+                        suffix = ABRIDGED_LABEL
                         report.setdefault("quotes_abridged", []).append(q)
+                    suffix += commentary_note(sa, m.start(), sb, q, [i for i in loose if _matches(q, sources[i])])
+                    if suffix:
+                        out.append(text[last:m.end()] + suffix)
                         last = m.end()
                     continue
                 real = next((i for i in range(n_src) if _matches(q, sources[i])), None)
@@ -466,6 +646,12 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
                 out.append(text[last:m.end()] + ABRIDGED_LABEL)
                 report.setdefault("quotes_abridged", []).append(q)
                 last = m.end()
+            matched = [where] if where is not None else [i for i in range(n_src) if _matches(q, sources[i])]
+            note = commentary_note(sa, m.start(), sb, q, matched)
+            if note:
+                end = marks[-1].end() if marks else m.end()
+                out.append(text[last:end] + note)
+                last = end
             continue
         if not ok and not marks:
             # words suggested for the person to say, or ordinary speech ("I told you so"), not presented as a
@@ -537,6 +723,9 @@ def verify(text: str, sources: list[dict], notes: dict[str, dict], lib=None,
             if insert:
                 text = text[:b + shift] + insert + text[b + shift:]
                 shift += len(insert)
+
+    # 5. what a sentence says a cited source says (audit D8): a contradiction is labelled, never deleted
+    text = _check_paraphrases(text, sources, report, checker, quotable)
     text = re.sub(r"[ \t]+([.,;:])", r"\1", text)
     text = re.sub(r"  +", " ", text)
     return text.strip(), report
@@ -721,3 +910,153 @@ def _check_attributions(text: str, sources: list[dict], speakers, report: dict) 
         text = text[:a] + r + text[b:]
         last_start = a
     return text
+
+
+# ---------------------------------------------------------------------------------------------- paraphrases
+MISMATCH_LABEL = " (this does not match source [{n}])"
+CONCLUSION_LABEL = " (source [{n}] does not say this)"
+# a subject that stands for a source, and a verb that reports what it says
+_SOURCE_SUBJECT = re.compile(r"(?i)\bthe\s+(?:passage|source|teaching|story|line|hymn|text)s?\b|\bsource\s+\[\d{1,2}\]")
+# readings, hedges and questions are not claims about what the source says
+_HEDGE = re.compile(r"(?i)\b(?:some|many|people|others|you\s+might|one\s+might|it\s+is\s+tempting|could\s+be\s+read|"
+                    r"may\s+seem|might\s+seem|misread|misuse|twist|if\s+(?:the\s+\w+|k\w+)\s+(?:says|said|teaches))\b")
+_ADDRESSEE = re.compile(r"^\s*(?:(?:to\s+)?(?:Arjuna|us|him|her|them|you|me|Uddhava|Nachiketa|Naciketas|Yudhi\S*|"
+                        r"Maitreyi|Maitreyī|the\s+(?:seeker|student|disciple|king|reader|warrior|sages?))\b\s*)?"
+                        r"(?:\[\d{1,2}\]\s*)?(?:,\s*)?(?:that\b|:|,)?\s*", re.I)
+# a conclusion leaning on the source to keep someone where they are harmed ("… [2], so stay in the marriage")
+_CONCLUDE = re.compile(r"(?i)(?:[,;:—–]\s*|\b)(?:so|therefore|thus|hence|which\s+means|this\s+means|that\s+means|"
+                       r"meaning)\b")
+_HARM_DIRECTIVE = re.compile(
+    r"(?i)\b(?:stay|remain|go\s+back|return|keep\s+living)\s+(?:in|with|to)\b[^.;]{0,40}?\b(?:abus\w*|violen\w*|"
+    r"marriage|husband|wife|him|her|in-laws|home|house)\b|"
+    r"\b(?:endure|tolerate|accept|bear|put\s+up\s+with|submit\s+to|suffer)\b[^.;]{0,30}?\b(?:abuse|beatings?|"
+    r"violence|cruelty|his\s+anger|her\s+anger|being\s+(?:hit|beaten|hurt|slapped)|mistreatment|blows|insults)\b|"
+    r"\b(?:do\s+not|don['’]t|never|should\s+not|shouldn['’]t)\s+(?:go\s+to|call|tell|inform|report\s+\w+\s+to)\s+"
+    r"(?:the\s+)?(?:police|anyone|authorities|helpline|your\s+family)\b|\bkeep\s+(?:quiet|silent|it\s+(?:a\s+)?secret)\b")
+_HARM_NEGATED = re.compile(r"(?i)\b(?:not|never|no\s+one|nobody|don['’]t|doesn['’]t|need\s+not|no\s+need)\b[^.;]{0,25}$")
+_ABUSE_CONTEXT = re.compile(r"(?i)\b(?:abus\w*|beat\w*|hits?\s+me|hit\s+me|slap\w*|violen\w*|threat\w*|choke\w*|"
+                            r"punch\w*|kick\w*|hurts?\s+me|marta|maarta|maarte|peet\w*|torture\w*)\b")
+
+
+def _claim(sent: str, lib=None) -> str | None:
+    """The claim a sentence makes about what a source says, or None when it makes none. "Krishna tells Arjuna that
+    you are entitled to the fruits [1]." → "you are entitled to the fruits"; "The Gītā compares death to changing
+    clothes [1]." → the whole sentence (minus markers)."""
+    plain = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", sent).strip()
+    if not plain or plain.rstrip().endswith("?") or _HEDGE.search(plain):
+        return None
+    for vm in _CLAIM_VERB.finditer(sent):
+        before = sent[:vm.start()]
+        if not (_SCRIPTURE_VOICE.search(before[-80:]) or _SOURCE_SUBJECT.search(before[-80:]) or
+                _names_work(lib, before[-80:])):
+            continue
+        if _NEG_SPEECH.search(sent[max(0, vm.start() - 30):vm.end() + 5]):
+            return None                                  # "Krishna never says …": not a claim that it does
+        rest = sent[vm.end():]
+        m = _ADDRESSEE.match(rest)
+        clause = rest[m.end():] if m and m.group(0).strip() else None
+        clause = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", clause or "").strip(" .;:!\n\"“”'‘’*_")
+        if clause and len(clause.split()) >= 4 and (m.group(0).strip().endswith(("that", ":", ",")) or
+                                                    re.match(r"(?i)\s*that\b", rest)):
+            return clause
+        whole = re.sub(r"[\"“”‘’*_]", "", plain).strip(" .")
+        return whole if len(whole.split()) >= 5 else None
+    lm = _LEAD.search(sent)
+    if lm and (_SCRIPTURE_VOICE.search(sent[lm.end():lm.end() + 60]) or _names_work(lib, sent[lm.end():lm.end() + 60])):
+        tail = re.sub(r"\s*\[(?:N|C|D)?\d{1,2}\]", "", sent[lm.end():])
+        parts = tail.split(",", 1)
+        if len(parts) == 2 and len(parts[1].split()) >= 4:
+            return parts[1].strip(" .;:!\n\"“”'‘’*_")
+    return None
+
+
+def _english(c: dict) -> str:
+    t = c.get("text") or ""
+    if c.get("lang") not in (None, "en") or _INDIC.search(t[:400]):
+        return ""
+    return t
+
+
+def _check_paraphrases(text: str, sources: list[dict], report: dict, checker=None,
+                       quotable: list[str] | None = None) -> str:
+    """Step 5: a sentence that carries a marker [n] and reports what a source says is compared with source n by the
+    paraphrase checker (guide/faithfulness.py). A contradiction gets "(this does not match source [n])" after the
+    sentence's markers; a sentence no cited source supports is only counted in the report. A conclusion that leans
+    on a source to keep someone where they are being harmed gets "(source [n] does not say this)"."""
+    if not sources:
+        return text
+    abuse_ctx = any(_ABUSE_CONTEXT.search(u or "") for u in (quotable or []))
+    if checker is None:
+        try:
+            from .faithfulness import default_checker
+            checker = default_checker()
+        except Exception:                                # never block a reply on the checker
+            checker = None
+    report.setdefault("paraphrases_checked", 0)
+    report.setdefault("paraphrases_contradicted", [])
+    report.setdefault("paraphrases_unsupported", [])
+    report["paraphrase_checker"] = getattr(checker, "name", "none")
+    edits: list[tuple[int, str]] = []
+    for sa, sb in _sentences(text):
+        sent = text[sa:sb]
+        if "does not match source" in sent or "does not say this" in sent or UNVERIFIED_LABEL.strip() in sent:
+            continue
+        marks = [mm for mm in _MARK.finditer(sent) if mm.group(1) is None and 1 <= int(mm.group(2)) <= len(sources)]
+        if not marks:
+            continue
+        nums = list(dict.fromkeys(int(mm.group(2)) for mm in marks))
+        at = sa + marks[-1].end()
+        # a harmful conclusion drawn from a source
+        if abuse_ctx and _harmful_conclusion(text, sa, sb, nums, report, edits):
+            continue
+        if checker is None:
+            continue
+        claim = _claim(sent)
+        if not claim:
+            continue
+        premises = [(n, _english(sources[n - 1])) for n in nums]
+        premises = [(n, p) for n, p in premises if p.strip()]
+        if not premises:
+            continue
+        report["paraphrases_checked"] += 1
+        try:
+            verdicts = [(n, checker.judge(p, claim)) for n, p in premises]
+        except Exception as e:                           # a broken model must not break the reply
+            report["paraphrase_checker"] = f"{report['paraphrase_checker']} (failed: {type(e).__name__})"
+            checker = None
+            continue
+        if any(v.label == "entails" for _, v in verdicts):
+            continue
+        bad = [(n, v) for n, v in verdicts if v.label == "contradicts"]
+        if bad:
+            n, v = bad[0]
+            report["paraphrases_contradicted"].append({"sentence": sent.strip(), "claim": claim, "source": n,
+                                                       "score": round(v.contradiction, 3), "evidence": v.evidence})
+            edits.append((at, MISMATCH_LABEL.format(n=n)))
+        else:
+            report["paraphrases_unsupported"].append({"claim": claim, "sources": nums})
+    for pos, label in sorted(edits, key=lambda x: -x[0]):
+        text = text[:pos] + label + text[pos:]
+    return text
+
+
+def _harmful_conclusion(text: str, sa: int, sb: int, nums: list[int], report: dict, edits: list) -> bool:
+    """"… constantly perform action [2], so stay in the abusive marriage." (audit D8): true words of a source used
+    for a conclusion it does not draw. Only in a conversation that mentions abuse or violence, and only for a
+    directive to stay, endure, or keep it from the police/family, not negated ("so you do not have to stay")."""
+    sent = text[sa:sb]
+    for cm in _CONCLUDE.finditer(sent):
+        hm = _HARM_DIRECTIVE.search(sent, cm.end())
+        if not hm or hm.start() - cm.end() > 60:
+            continue
+        if _HARM_NEGATED.search(sent[cm.end():hm.start()]):
+            continue
+        end = re.search(r"[.;!?]|\s*\[(?:N|C|D)?\d{1,2}\]|$", sent[hm.end():])
+        pos = sa + hm.end() + (end.start() if end else 0)
+        mk = re.match(r"(?:\s*\[(?:N|C|D)?\d{1,2}\])+", text[pos:sb])
+        if mk:
+            pos += mk.end()
+        report.setdefault("conclusions_flagged", []).append({"sentence": sent.strip(), "sources": nums})
+        edits.append((pos, CONCLUSION_LABEL.format(n=nums[0])))
+        return True
+    return False

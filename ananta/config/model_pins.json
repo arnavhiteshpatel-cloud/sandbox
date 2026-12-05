@@ -1,0 +1,117 @@
+{
+ "_comment": "Pinned revisions and SHA-256 of the Hugging Face models Ananta downloads (D13). `ananta verify-models` and `ananta doctor` compare the files in ANANTA_HOME/models with these. 'source' says how each hash was obtained: 'hashed locally' = computed from the files used in the Linux development container on 2026-12-05; 'hub metadata' = the LFS SHA-256 the Hugging Face API reported on 2026-12-05 (files not downloaded here). To update a pin: download the new revision, run the tests, then record its commit and hashes here.",
+ "models": [
+  {
+   "repo": "intfloat/multilingual-e5-base",
+   "cache": "models/embeddings",
+   "use": "meaning search (default)",
+   "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+   "source": "hashed locally",
+   "files": {
+    "onnx/model.onnx": "84a4d426f7e87a6bf5bf195f0bae2c4a7d15f675b23ca96f42fab8326d7a77aa",
+    "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+    "config.json": "9dab198f24c8c0879e481cf7822005d5ecbceedbacb390ffafa594e28d31bac4",
+    "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+    "tokenizer_config.json": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15"
+   }
+  },
+  {
+   "repo": "onnx-community/bge-reranker-v2-m3-ONNX",
+   "cache": "models/rerankers",
+   "use": "optional reranker (off)",
+   "revision": "6f5ff65298512715a1e669753bc754d2bc8f367b",
+   "source": "hashed locally",
+   "files": {
+    "onnx/model_int8.onnx": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+    "tokenizer.json": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+    "config.json": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+   }
+  },
+  {
+   "repo": "mlx-community/whisper-large-v3-turbo",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (Apple Silicon)",
+   "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+   "source": "hub metadata",
+   "files": {
+    "weights.safetensors": "951ed3fc1203e6a62467abb2144a96ce7eafca8fa77e3704fdb8635ff3e7f8a6"
+   }
+  },
+  {
+   "repo": "mlx-community/whisper-small-mlx",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (Apple Silicon)",
+   "revision": "45f3915923c7a79a5a5b5a7d909d39aeb0e5630e",
+   "source": "hub metadata",
+   "files": {
+    "weights.npz": "55b6674c9b339702d486e2b1573839a66f8ec8f821ed2886993ef717a86b09f5"
+   }
+  },
+  {
+   "repo": "mlx-community/whisper-base-mlx",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (Apple Silicon)",
+   "revision": "1e3e249fb8d01c655324bd6841b1deadffd6d04c",
+   "source": "hub metadata",
+   "files": {
+    "weights.npz": "2f57d5f3ef473054c638961f90716f4ee415e8108de81313eccb2c5fd62eff0b"
+   }
+  },
+  {
+   "repo": "mlx-community/whisper-tiny-mlx",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (Apple Silicon)",
+   "revision": "6caf9c55601caafbe6508a8b0d216bdf4783c4e8",
+   "source": "hashed locally",
+   "files": {
+    "weights.npz": "0e03a5993d6eea43b07ee2dcc772b0e4cef5bb227257dacc24bf289387d49186",
+    "config.json": "aaff20ce8f69beddee3fe0cc1e08f4e92f58586cb9f12ba00a6f73cbfec1cb1c"
+   }
+  },
+  {
+   "repo": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (other computers)",
+   "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+   "source": "hashed locally",
+   "files": {
+    "model.bin": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+    "tokenizer.json": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+    "config.json": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e"
+   }
+  },
+  {
+   "repo": "Systran/faster-whisper-small",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (other computers)",
+   "revision": "536b0662742c02347bc0e980a01041f333bce120",
+   "source": "hashed locally",
+   "files": {
+    "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+   }
+  },
+  {
+   "repo": "Systran/faster-whisper-base",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (other computers)",
+   "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+   "source": "hashed locally",
+   "files": {
+    "model.bin": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+   }
+  },
+  {
+   "repo": "Systran/faster-whisper-tiny",
+   "cache": "models/voice/hf",
+   "use": "speech recognition (other computers)",
+   "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+   "source": "hashed locally",
+   "files": {
+    "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+   }
+  }
+ ]
+}

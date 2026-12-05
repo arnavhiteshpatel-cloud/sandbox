@@ -6,18 +6,28 @@
   * anthropic — OPTIONAL external model. Only used when the user has explicitly enabled it in Settings and
                 accepted the disclosure of exactly what is sent. Never a default; never silently used.
 
+Defence in depth: an LLM whose requests would leave this computer (the anthropic provider, or any host that is not
+loopback) refuses to send anything unless it was built with `LLMConfig(external_consented=True)`. The server sets
+that only after checking the consent record (server/app.py `State.llm`); scripts that build an LLM by hand get the
+local-only behaviour unless they say otherwise. Requests never follow redirects (a consented host cannot bounce the
+conversation elsewhere), and error messages never repeat model output, which can quote the person.
+
 All providers expose:
     chat(messages, json_schema=None, temperature, max_tokens) -> str
     stream(messages, temperature, max_tokens) -> iterator of text deltas
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
 from dataclasses import dataclass
 from typing import Iterator
+from urllib.parse import urlsplit
 
 import httpx
+
+ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 
 _THINK = re.compile(r"<think>.*?</think>\s*", re.S)
 
@@ -36,16 +46,46 @@ class LLMConfig:
     keep_alive: str = "30m"
     think: bool = False                      # reasoning models: hidden reasoning off by default (latency)
     timeout: float = 900.0
+    external_consented: bool = False         # set by the server only after checking the person's consent
 
 
 class LLMError(RuntimeError):
     pass
 
 
+class ExternalNotAllowed(LLMError):
+    """A request would leave this computer without the person's recorded consent."""
+
+
+def _loopback_host(host: str) -> bool:
+    h = (host or "").strip("[]").rstrip(".").lower()
+    if h == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(h).is_loopback
+    except ValueError:
+        return False
+
+
+def leaves_this_computer(cfg: LLMConfig) -> bool:
+    """True when requests for this configuration go anywhere but this computer."""
+    if cfg.provider == "anthropic":
+        return True
+    try:
+        parts = urlsplit(str(cfg.host or ""))
+    except ValueError:
+        return True
+    return parts.scheme not in ("http", "https") or not _loopback_host(parts.hostname or "")
+
+
 class LLM:
     def __init__(self, cfg: LLMConfig):
         self.cfg = cfg
-        self.http = httpx.Client(timeout=httpx.Timeout(cfg.timeout, connect=10))
+        if leaves_this_computer(cfg) and not cfg.external_consented:
+            raise ExternalNotAllowed("This model would send the conversation off this computer, and that has not "
+                                     "been consented to (Settings › External model, on the Mac).")
+        # never follow redirects: the consented destination must not be able to send the conversation elsewhere
+        self.http = httpx.Client(timeout=httpx.Timeout(cfg.timeout, connect=10), follow_redirects=False)
 
     # ------------------------------------------------------------------ public
     def chat(self, messages: list[dict], json_schema: dict | None = None, temperature: float = 0.4,
@@ -181,7 +221,7 @@ class LLM:
         if schema:
             system += ("\n\nRespond with ONLY a JSON object matching this JSON Schema, no prose:\n"
                        + json.dumps(schema))
-        r = self.http.post("https://api.anthropic.com/v1/messages", headers={
+        r = self.http.post(ANTHROPIC_URL, headers={
             "x-api-key": self.cfg.api_key or "", "anthropic-version": "2023-06-01", "content-type": "application/json"},
             json={"model": self.cfg.model, "system": system, "messages": msgs, "max_tokens": max_tokens,
                   "temperature": temperature})
@@ -191,7 +231,7 @@ class LLM:
 
     def _anthropic_stream(self, messages, temperature, max_tokens) -> Iterator[str]:
         system, msgs = self._anthropic_split(messages)
-        with self.http.stream("POST", "https://api.anthropic.com/v1/messages", headers={
+        with self.http.stream("POST", ANTHROPIC_URL, headers={
             "x-api-key": self.cfg.api_key or "", "anthropic-version": "2023-06-01", "content-type": "application/json"},
             json={"model": self.cfg.model, "system": system, "messages": msgs, "max_tokens": max_tokens,
                   "temperature": temperature, "stream": True}) as r:
@@ -221,4 +261,5 @@ def parse_json_loose(raw: str) -> dict:
             return json.loads(s[start:end + 1])
         except json.JSONDecodeError:
             pass
-    raise LLMError(f"could not parse JSON from model output: {s[:200]!r}")
+    # the output is not repeated here: this message reaches logs and the UI, and model output can quote the person
+    raise LLMError(f"could not parse JSON from model output ({len(s)} characters)")

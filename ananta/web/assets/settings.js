@@ -249,6 +249,7 @@ function iphoneSection() {
           lu && lu.ca_url ? h('li', h('strong', 'Trust this Mac (once). '), 'Scan this code with the iPhone camera (it opens in Safari), or type the address into Safari, then install the certificate profile:',
             h('div.pair-qr', h('img', { src: '/api/ca-qr.svg', alt: 'QR code for the certificate address', width: 176, height: 176, onerror: (e) => e.target.parentElement.remove() })),
             h('p.big-url.mono', lu.ca_url),
+            lu.ca_fingerprint ? h('p.small', 'Before you turn on trust, tap the certificate on the iPhone, then More Details, and check that its SHA-256 fingerprint is exactly: ', h('code.mono', lu.ca_fingerprint), '. If it differs, do not trust it.') : null,
             'Then go to Settings › General › About › Certificate Trust Settings and turn on “Ananta local CA”.') : null,
           h('li', h('strong', 'Pair. '), 'Scan this code with the iPhone camera, or open the link on the phone. Each link pairs one device, once, and stops working after 15 minutes.',
             pair ? h('div.pair-qr', h('img', { src: `/api/pair-qr.svg?v=${encodeURIComponent(String(expires || Date.now()))}`, alt: 'QR code for the pairing link', width: 196, height: 196, onerror: (e) => e.target.parentElement.remove() })) : null,
@@ -306,10 +307,10 @@ function iphoneSection() {
 function privacySection() {
   const confirmInput = h('input.text-input.mono', { placeholder: 'Type ERASE', 'aria-label': 'Type ERASE to confirm', autocapitalize: 'characters', spellcheck: 'false' });
   const eraseBtn = button('Erase everything', async () => {
-    const ok = await confirmDialog('Erase all your conversations, memory, bookmarks, notes, journal and reading history?', { confirmLabel: 'Erase', danger: true, detail: 'The scripture library and your settings stay. This cannot be undone.' });
+    const ok = await confirmDialog('Erase all your conversations, memory, bookmarks, notes, journal and reading history?', { confirmLabel: 'Erase', danger: true, detail: 'Your settings, a saved API key and every paired iPhone are removed too. The scripture library stays. This cannot be undone.' });
     if (!ok) return;
     try {
-      await post('/api/erase', { confirm: 'ERASE' });
+      await post('/api/erase', { confirm: 'ERASE', scope: 'everything' });
       sessionStorage.removeItem('ananta.private');
       confirmInput.value = '';
       eraseBtn.disabled = true;
@@ -319,7 +320,7 @@ function privacySection() {
   confirmInput.addEventListener('input', () => { eraseBtn.disabled = confirmInput.value.trim() !== 'ERASE'; });
   return section('privacy', 'Privacy & data', 'Your conversations, memory, notes and journal are stored only on your Mac, in Ananta’s own folder. Nothing is sent over the internet unless you turn on an external model below.',
     field('Export', h('div', h('a.btn', { href: '/api/export', download: 'ananta-export.json' }, icon('download', { size: 18 }), h('span', 'Export all my data'))), 'A single JSON file with your conversations, memory, bookmarks, notes, journal, reading history and settings. A saved API key is not included.'),
-    field('Erase', h('div.row.nowrap', confirmInput, eraseBtn), 'Type ERASE to enable the button.'));
+    field('Erase', h('div.row.nowrap', confirmInput, eraseBtn), 'Type ERASE to enable the button. Export and erase work only on the Mac itself, not from a paired iPhone.'));
 }
 
 // ------------------------------------------------------------------ external model
