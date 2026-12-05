@@ -1,0 +1,10 @@
+{
+ "name": "orch-only-g26",
+ "description": "(5) Orchestration-only improvement: Phase II conversation memory, prompts, safety and verifier with Phase I retrieval.",
+ "code_root": "/home/user/sandbox/ananta",
+ "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+ "num_ctx": 12288,
+ "options": {},
+ "env": {},
+ "TODO": "Fill options/env with the switch that selects the legacy (Phase I) retrieval path, then delete this key. The spec is rejected until then."
+}

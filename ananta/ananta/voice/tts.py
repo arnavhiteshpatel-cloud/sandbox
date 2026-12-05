@@ -93,6 +93,16 @@ _KOKORO_VOICE_NOTES = {
     "hm_psi": ("Psi (Hindi)", "hi", "male", "Grade C."),
 }
 
+# A short list offered first in Settings: (summary shown in the menu).
+RECOMMENDED_VOICES = {
+    "af_heart": "warm and calm (default)",
+    "bf_emma": "measured, British",
+    "am_michael": "gentle, male",
+    "bm_george": "calm, British, male",
+    "hf_alpha": "Indian accent (Hindi voice reading English)",
+    "hm_omega": "Indian accent, male (Hindi voice reading English)",
+}
+
 _SAY_PREFERRED_EN = ("Rishi", "Veena", "Isha", "Samantha", "Daniel", "Karen", "Moira", "Alex")
 _SAY_PREFERRED_HI = ("Lekha", "Kiyara", "Neel")
 _SAY_NOVELTY = {"Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News",
@@ -955,8 +965,12 @@ class _Kokoro(_Backend):
         out = []
         for vid in names:
             nm, lang, gender, notes = _KOKORO_VOICE_NOTES[vid]
-            out.append({"id": vid, "name": nm, "lang": lang, "gender": gender, "backend": self.name,
-                        "notes": notes, "default": vid == DEFAULT_KOKORO_VOICE})
+            v = {"id": vid, "name": nm, "lang": lang, "gender": gender, "backend": self.name,
+                 "notes": notes, "default": vid == DEFAULT_KOKORO_VOICE}
+            if vid in RECOMMENDED_VOICES:
+                v["recommended"] = True
+                v["summary"] = RECOMMENDED_VOICES[vid]
+            out.append(v)
         return out
 
     def default_voice(self) -> str:

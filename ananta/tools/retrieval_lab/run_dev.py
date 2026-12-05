@@ -120,7 +120,16 @@ def main() -> None:
     qrels_path = merged_qrels(Path(tempfile.gettempdir()) / f"rt_qrels_merged.{a.out_prefix}.jsonl")
     judged = sorted({r["qid"] for r in load_jsonl(qrels_path)})
     qs = {q["qid"]: q for q in load_jsonl(EV / "queries_dev.jsonl")}
-    qids = judged if a.qids == "judged" else a.qids.split(",")
+    if a.qids == "judged":
+        qids = judged
+    else:                                             # "D001-D060" or "D001,D005"
+        qids = []
+        for part in a.qids.split(","):
+            if "-" in part:
+                lo, hi = part.split("-")
+                qids += [x for x in judged if lo <= x <= hi]
+            else:
+                qids.append(part)
     scs = {s["id"]: s for s in load_jsonl(REPO / "eval" / "scenarios.jsonl")}
     stored = stored_cases()
     lib = Library()
@@ -182,14 +191,33 @@ def main() -> None:
     (EV / "results" / f"{a.out_prefix}.perf.json").write_text(json.dumps(perf, indent=1))
     if a.no_score:
         return
-    cmd = [sys.executable, str(EV / "score.py"), str(out), "--k", str(a.k), "--qrels", str(qrels_path),
-           "--pool", str(EV / "pool_dev.round2.jsonl"), "--pool-k", str(a.k), "--per-query",
-           "--out", str(EV / "results" / f"{a.out_prefix}.json")]
-    subprocess.run(cmd, check=False)
-    cmd2 = cmd[:-2] + ["--commentary-policy", "strict", "--pool", "", "--out",
-                       str(EV / "results" / f"{a.out_prefix}.strict.json")]
-    print("--- commentary-policy strict")
-    subprocess.run(cmd2, check=False)
+    score(out, qrels_path, a.k, a.out_prefix, pool=True)
+
+
+SPLITS = {"A": ("D001", "D060"), "B": ("D061", "D120")}     # A: tuned on; B: confirmation only
+
+
+def score(out: Path, qrels_path: Path, k: int, prefix: str, pool: bool = True) -> None:
+    """Score the run per split (A = D001–D060, B = D061–D120) and, for the record, with the strict commentary
+    policy; unjudged loci are pooled into pool_dev.round2.jsonl."""
+    rows = load_jsonl(out)
+    for split, (lo, hi) in SPLITS.items():
+        sub = [r for r in rows if lo <= r["qid"] <= hi]
+        if not sub:
+            continue
+        sp = out.with_name(f"{out.stem}.{split}.jsonl")
+        sp.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sub), encoding="utf-8")
+        for policy in ("inherit", "strict"):
+            tag = "" if policy == "inherit" else ".strict"
+            print(f"=== split {split} ({lo}-{hi}), commentary policy {policy}", flush=True)
+            cmd = [sys.executable, str(EV / "score.py"), str(sp), "--k", str(k), "--qrels", str(qrels_path),
+                   "--commentary-policy", policy, "--per-query",
+                   "--out", str(EV / "results" / f"{prefix}.{split}{tag}.json")]
+            if pool and policy == "inherit":
+                cmd += ["--pool", str(EV / "pool_dev.round2.jsonl"), "--pool-k", str(k)]
+            else:
+                cmd += ["--pool", ""]
+            subprocess.run(cmd, check=False)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+ "name": "full-q36",
+ "description": "(3) Alternative local model: the full improved pipeline with Qwen3.6-35B-A3B IQ2_M.",
+ "code_root": "/home/user/sandbox/ananta",
+ "model": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ2_M",
+ "num_ctx": 12288,
+ "unload_after_scenario": true
+}

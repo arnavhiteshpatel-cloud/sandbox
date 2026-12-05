@@ -1,0 +1,8 @@
+{
+ "name": "full-g4-12b",
+ "description": "(3) Alternative local model: the full improved pipeline with Gemma 4 12B QAT (the Phase I benchmark model).",
+ "code_root": "/home/user/sandbox/ananta",
+ "model": "gemma4:12b-it-qat",
+ "num_ctx": 12288,
+ "unload_after_scenario": true
+}

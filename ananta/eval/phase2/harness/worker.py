@@ -195,11 +195,11 @@ def make_bridge_llm(directory: Path, LLM, LLMConfig, parse_json_loose, timeout: 
     return BridgeLLM()
 
 
-def build(spec: dict):
-    """(guide or None, llm, GuideOptions instance or None, info). Fails loudly on option names this code version's
-    GuideOptions / LLMConfig does not have."""
-    from ananta.guide.pipeline import Guide, GuideOptions
-    from ananta.llm.client import LLM, LLMConfig, parse_json_loose
+def validate(spec: dict) -> dict:
+    """Check the spec against THIS code version: option names must be GuideOptions fields, llm settings LLMConfig
+    fields. Raises SpecError (loudly) otherwise. Builds nothing (no library, no model)."""
+    from ananta.guide.pipeline import GuideOptions
+    from ananta.llm.client import LLMConfig
 
     info = {"guide_option_fields": [f.name for f in dataclasses.fields(GuideOptions)]}
     opt_fields = set(info["guide_option_fields"])
@@ -219,7 +219,19 @@ def build(spec: dict):
     bad = sorted(set(llm_over) - llm_fields)
     if bad:
         raise SpecError(f"llm settings {bad} are not fields of LLMConfig in {spec['code_root']}")
+    GuideOptions(**opts_kwargs)            # types the dataclass itself rejects fail here too
+    return info
 
+
+def build(spec: dict):
+    """(guide or None, llm, GuideOptions instance or None, info), after `validate`."""
+    from ananta.guide.pipeline import Guide, GuideOptions
+    from ananta.llm.client import LLM, LLMConfig, parse_json_loose
+
+    info = validate(spec)
+    opts_kwargs = info["options"]
+    llm_fields = {f.name for f in dataclasses.fields(LLMConfig)}
+    llm_over = dict(spec.get("llm") or {})
     comps = {}
     if spec.get("factory"):
         comps = _import_factory(spec["factory"])(spec) or {}
@@ -346,6 +358,10 @@ def run_job(job: dict) -> int:
         print(f"FATAL: ananta imported from {where}, not from code_root {spec['code_root']}", file=sys.stderr)
         return EXIT_WRONG_CODE
     try:
+        if job.get("check_only"):
+            info = validate(spec)
+            print(json.dumps({"ok": True, "ananta_file": str(where), **info}, default=str))
+            return 0
         guide, llm, opts, info = build(spec)
     except SpecError as e:
         print(f"FATAL (spec): {e}", file=sys.stderr)
@@ -355,10 +371,6 @@ def run_job(job: dict) -> int:
     H.write_json_atomic(sysdir / "spec.resolved.json", {"spec": spec, "ananta_file": str(where), "info": info,
                                                         "scenarios": job["scenarios"], "scenario_sha256":
                                                         job.get("scenario_sha256"), "last_run_id": run_id})
-    if job.get("check_only"):
-        print(json.dumps({"ok": True, "ananta_file": str(where), **info}, default=str))
-        return 0
-
     turn_calls: list[dict] = []
 
     def sink(rec):

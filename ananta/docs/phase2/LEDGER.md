@@ -63,3 +63,4 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
   Each: 25 single-turn, 20 with 3–6 turns, 10 with 8–15, 5 with 16–30 turns; ~18% Hindi/Gujarati/Hinglish. Turns are
   stored as plain strings; the Phase II runner converts them to {role, content} in memory (RUBRIC_ADDENDUM.md).
 - 2026-12-05: Retrieval dev set complete: 120 queries, 2,435 graded judgments (9 assessor batches + calibration), `assess.py check` 0 problems. Holdout retrieval set (45 queries) being judged by 4 further assessors.
+- 2026-12-05: Holdout retrieval qrels have no pool round yet. Plan: when final systems are scored on the holdout, their unjudged top-20 items are pooled and judged by an independent assessor before the score is reported (recorded with the result).

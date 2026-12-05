@@ -46,7 +46,14 @@ BOOKS = ["Childhood (Bāla-kāṇḍa)", "Ayodhyā (Ayodhyā-kāṇḍa)", "The 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"]
 GITA_PRESS = [361, 326, 46, 30, 60, 121, 130]    # dohā counts of the Gītā Press text (as in the Belvedere meta)
 
-SCOPE_NOTE = ""   # set from the hand spot check (see build)
+# Result of reading the 30 seeded random passages of logs/acq_b/ramcharitmanas.en.growse.spotcheck.txt (seed 1914)
+# by hand, 2026-12-05. Re-read and update if the parser changes.
+SCOPE_NOTE = (
+    "retrieval=study — kept out of the guide's conversation retrieval: in a hand check of 30 seeded random passages, "
+    "25 (83%) showed OCR damage a reader would notice, mostly in names with accented vowels ('Rdma', 'R^ma', "
+    "'Kd,kabhusundi', 'Girijd' for Ráma, Kákabhusundi, Girijá) and stray marks ('/', '■', 'assembl}^'), so the "
+    "English is not clean enough to quote to a person. The translation itself is readable and useful for study."
+)
 
 # ------------------------------------------------------------------------------------------ labels
 
@@ -228,7 +235,7 @@ class Unit:
 
 def walk(pages: list[list[c.DPara]], body_pitch: float, body_h: float, stats: Counter):
     """Yield events in reading order: ('book', n) ('label', info) ('text', lines) ('pagenotes', [texts], page)."""
-    started = False
+    started = after_book = False
     for page in pages:
         c.classify_page(page, body_pitch, body_h, is_running_head)
         notes = []
@@ -243,8 +250,13 @@ def walk(pages: list[list[c.DPara]], body_pitch: float, body_h: float, stats: Co
             mb = _BOOK.match(first)
             if mb:
                 started = True
+                after_book = True
                 yield ("book", mb.group(1))
                 continue
+            if after_book and len(p.lines) <= 2 and not re.search(r"[a-z]{3,}", p.text):
+                stats["book_titles_removed"] += 1      # 'AYODHYA.' / 'THE SEQUEL' under the book heading
+                continue
+            after_book = False
             if not started:
                 continue
             if p.cls == "note":
@@ -351,8 +363,9 @@ def parse(pages, body_pitch, body_h) -> Parse:
                 # close the running group's text, then this dohā becomes the group's closing unit
                 s, e, how = numbers[i]
                 st[f"doha_numbers_{how}"] += 1
-                if group is not None and group.get("closing"):
-                    close()                       # consecutive dohās: one passage each
+                if group is not None and (group.get("closing") or (group["n"] == 0 and all(
+                        u.kind in ("invocation", "soratha", "sloka") for u in group["units"]))):
+                    close()                       # consecutive dohās, or the opening invocation, stay apart
                 if group is None:
                     group = new_group(s)
                 group["n"] = s
@@ -427,7 +440,7 @@ def verbatim_check(texts: list[str], raw_text: str, k: int = 40, seed: int = 13)
     return ok, len(picks), fails
 
 
-SPOT_CHECK = {"checked": 0, "defective": 0, "note": ""}   # filled in from the hand reading (see docs)
+SPOT_CHECK = {"checked": 30, "defective": 25, "note": "mostly accented vowels in names and stray marks"}
 
 
 def build(offline: bool = False, out_dir: Path | None = None) -> dict:

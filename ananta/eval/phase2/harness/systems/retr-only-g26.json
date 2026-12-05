@@ -1,0 +1,10 @@
+{
+ "name": "retr-only-g26",
+ "description": "(4) Retrieval-only improvement: Phase II retrieval with Phase I orchestration (conversation memory, prompts, safety, verifier as in Phase I).",
+ "code_root": "/home/user/sandbox/ananta",
+ "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+ "num_ctx": 12288,
+ "options": {},
+ "env": {},
+ "TODO": "Fill options/env with the switches the retrieval and conversation teams provide to turn OFF the orchestration changes, then delete this key. The spec is rejected until then, so it cannot run mislabelled."
+}

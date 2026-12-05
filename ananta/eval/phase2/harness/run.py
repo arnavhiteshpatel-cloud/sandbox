@@ -134,7 +134,12 @@ def main(argv=None) -> int:
     out = Path(a.out).resolve()
     job = {"spec": spec, "scenarios": str(path), "scenario_sha256": integ, "ids": ids, "out_dir": str(out),
            "lock": a.lock or None, "check_only": a.check, "set": a.set}
-    jobfile = out / spec["name"] / "job.json"
+    if a.check:
+        import tempfile
+        jobfile = Path(tempfile.mkdtemp(prefix="p2-check-")) / "job.json"
+        job["out_dir"] = str(jobfile.parent)
+    else:
+        jobfile = out / spec["name"] / "job.json"
     H.write_json_atomic(jobfile, job)
     py = spec.get("python") or sys.executable or "python3"
     print(f"{spec['name']}: {len(ids)} scenarios from {path.name} (code root {spec['code_root']})", flush=True)

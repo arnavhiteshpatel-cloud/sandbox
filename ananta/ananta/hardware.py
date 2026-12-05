@@ -361,9 +361,14 @@ def plan(hw: dict, profile: str | None = None, cfg: dict | None = None, model: s
     return out
 
 
-def recommended_llm(ram: float | None = None, cfg: dict | None = None) -> dict:
+def _apple_silicon() -> bool:
+    return platform.system() == "Darwin" and platform.machine() == "arm64"
+
+
+def recommended_llm(ram: float | None = None, cfg: dict | None = None, apple_silicon: bool | None = None) -> dict:
     """The tier default for this RAM, in the shape config.recommended_llm has always returned
-    ({ollama_tag, alternates, tier_min_ram_gb, params, approx_ram_gb, …})."""
+    ({ollama_tag, alternates, tier_min_ram_gb, params, approx_ram_gb, …}). Without Apple Silicon, MLX-format tags
+    are skipped in favour of the first GGUF entry of the fallback chain."""
     cfg = cfg if cfg is not None else tiers_config()
     if ram is None:
         from .config import ram_gb
@@ -372,6 +377,9 @@ def recommended_llm(ram: float | None = None, cfg: dict | None = None) -> dict:
     if not tier:
         return {"ollama_tag": "qwen3:8b", "notes": "fallback"}
     tag = tier.get("default_model", "")
+    if not (_apple_silicon() if apple_silicon is None else apple_silicon):
+        tag = next((t for t in [tag, *(tier.get("fallback_chain") or [])]
+                    if not (model_info(t, cfg) or {}).get("apple_silicon_only")), tag)
     out = dict(model_info(tag, cfg) or {"ollama_tag": tag})
     out["alternates"] = [t for t in tier.get("fallback_chain") or [] if t != tag]
     out["tier_min_ram_gb"] = tier.get("min_ram_gb")
@@ -542,7 +550,7 @@ def bench_llm(model: str, num_ctx: int, sizes=(1000, 4000, 8000), url: str | Non
         out["errors"].append(f"load: {ex.__class__.__name__}: {ex}")
         return out
     for n in sizes:
-        if n + 256 > num_ctx:
+        if n > num_ctx * 0.85:          # leave room: the word-based token estimate may be low
             continue
         progress(f"  prompt of about {n} tokens…")
         body = {"model": model, "prompt": synthetic_prompt(n, f"{time.time_ns()}"), "stream": False,

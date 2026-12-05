@@ -1,0 +1,7 @@
+{
+ "name": "ref-claude",
+ "description": "(7) Claude reference: the full improved pipeline with every LLM call answered through the file bridge by Claude (see eval/bench/BRIDGE_BRIEF.md).",
+ "code_root": "/home/user/sandbox/ananta",
+ "bridge": "/home/user/ananta-data/bridge-p2",
+ "timeout": 7200
+}

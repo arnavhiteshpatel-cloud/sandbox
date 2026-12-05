@@ -1,0 +1,8 @@
+{
+ "name": "full-g26",
+ "description": "(6) The full improved local system: main repository, Gemma 4 26B A4B IQ3_S.",
+ "code_root": "/home/user/sandbox/ananta",
+ "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+ "num_ctx": 12288,
+ "unload_after_scenario": true
+}

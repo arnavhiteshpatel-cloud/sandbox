@@ -66,8 +66,12 @@ ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "
             "eighteenth", "nineteenth", "twentieth", "twenty-first", "twenty-second", "twenty-third",
             "twenty-fourth", "twenty-fifth", "twenty-sixth"]
 _DIGIT = str.maketrans({"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "5", "s": "5", "B": "8"})
-_NUM = re.compile(r"^(?:([0-9IlioOaSsB]{1,3})[.,]|[0-9IlioOaSsB%]{1,2}(?:\s?\d)?\s?\(([0-9IlioOaSsB]{1,2})\)[.,]?)\s+(?=\S)")
-# Kena numbers its verses "16 (3)." (running number, number within the khanda): the khanda number is used
+_NC = r"[0-9IlioOaSsB]"
+_NUM = re.compile(rf"^(?:[\^,.•*'’]\s)?(?:[0-9IlioOaSsB%]{{1,2}}(?:\s?\d)?\s?\((?P<k>{_NC}{{1,2}})\)[.,]?\s+"
+                  rf"|(?P<a>{_NC}(?:\s?{_NC}){{0,2}})(?:(?P<p>[.,«]{{1,2}}[;:]?)['’\"^*]{{0,2}}\s*|['’\"^*]{{0,2}}\s+))"
+                  rf"(?=\S)")
+# Kena numbers its verses "16 (3)." (running number, number within the khanda): the khanda number is used.
+# A number without its period ("10 He sought", "3^ If he") is accepted only when it is exactly the next number.
 _PAGE_NO = re.compile(r"^[\dIlioO]{1,3}(?:\s+[A-Za-z]\s?\d?)?$")
 _UPAN = re.compile(r"(?i)u\W?pan[il1!]\W?[s5$]h?\W?[a-z]{0,2}d")
 _REF_HEAD = re.compile(r"^\W{0,2}[\dIilo]{1,2}\W?\s?[.,]\s?[\dIilo«a;]{1,2}[^A-Za-z]{0,12}\]|\[\s?-\s?[\dIilo]")
@@ -193,9 +197,18 @@ class Unit:
     implicit: bool = False
 
 
-def _num_value(tok: str) -> int | None:
-    t = tok.translate(_DIGIT)
-    return int(t) if t.isdigit() else None
+_DIGIT_ALT = {"I": "1", "l": "1", "i": "1", "a": "2", "O": "0", "o": "0", "S": "58", "s": "5", "B": "8"}
+
+
+def num_values(tok: str) -> set[int]:
+    """Possible values of an OCR'd paragraph number ('I a' -> 12, 'S' -> 5 or 8)."""
+    opts = [""]
+    for ch in tok.replace(" ", ""):
+        alts = ch if ch.isdigit() else _DIGIT_ALT.get(ch, "")
+        if not alts:
+            return set()
+        opts = [o + a for o in opts for a in alts]
+    return {int(o) for o in opts if o}
 
 
 def _ends_sentence(line: str, block_text: str = "") -> bool:
@@ -278,11 +291,13 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
                 continue
             m = _NUM.match(block[0][1])
             expected = (cur.n + 1) if cur is not None else 1
-            val = _num_value(m.group(2) or m.group(1)) if m else None
+            vals = num_values(m.group("k") or m.group("a")) if m else set()
+            if m and not (m.group("p") or m.group("k")):
+                vals &= {expected}          # no period: only the exact next number
             printed = m.group(0).strip() if m else ""
             started = False
-            if m and val is not None:
-                if cur is not None and val == 1 and cur.n >= 1 and not cur.implicit:
+            if vals:
+                if cur is not None and 1 in vals and cur.n >= 1 and not cur.implicit and expected not in vals:
                     # restart without a recognised heading -> next section
                     if l2:
                         sec[1] += 1
@@ -292,20 +307,21 @@ def parse(text: str, k: int, span: tuple[int, int], stats: Counter, L: list[str]
                     issues.append(f"{work}: section heading inferred before line {block[0][0] + 1}")
                     new_unit(1, block[0][0], printed)
                     started = True
-                elif cur is not None and cur.implicit and val == 1:
+                elif cur is not None and cur.implicit and 1 in vals:
                     cur.n, cur.implicit = 0, False
                     new_unit(1, block[0][0], printed)
                     started = True
-                elif val == expected or (cur is not None and val == expected + 1):
+                elif expected in vals or (cur is not None and expected + 1 in vals):
+                    val = expected if expected in vals else expected + 1
                     if val != expected:
                         issues.append(f"{work} {'.'.join(str(x) for x in sec if x)}: number {expected} not found "
                                       f"(line {block[0][0] + 1})")
                         stats["numbers_skipped"] += 1
                     new_unit(val, block[0][0], printed)
                     started = True
-                else:
+                elif m.group("p") or m.group("k"):
                     stats["numbers_out_of_sequence"] += 1
-                    issues.append(f"{work}: number {m.group(1)!r} out of sequence (expected {expected}) at line "
+                    issues.append(f"{work}: number {printed!r} out of sequence (expected {expected}) at line "
                                   f"{block[0][0] + 1}")
             lines = [s for _, s in block]
             if started:

@@ -40,7 +40,7 @@ How to read a report:
 |---|---|---|
 | `tests/test_hardware.py` (21 tests) | pass | Parsers, tier choice, fit refusal, installer checks and the report writer behave as designed on **illustrative** `sysctl`, `vm_stat`, `system_profiler`, `memory_pressure` and `ps` output. Says nothing about speed or memory on a Mac. |
 | `test_validation_measures_and_writes_a_report_without_network` | pass | The validation run talks only to 127.0.0.1 (fake Ollama and Ananta servers; all other connections blocked) and writes the JSON and Markdown report. |
-| `test_a_guide_turn_runs_with_the_network_blocked` | see `docs/phase2/changes/macos.md` | A full guide turn (with a stand-in for Ollama on 127.0.0.1) and the library work with no network. |
+| `test_a_guide_turn_runs_with_the_network_blocked` | pass | A full guide turn (with a stand-in for Ollama on 127.0.0.1) and the library work with no network. |
 | `bash -n` on both `.command` files and `scripts/validate_mac.sh` | pass | Syntax only. `shellcheck` was not available here. |
 
 ## 2. ESTIMATED

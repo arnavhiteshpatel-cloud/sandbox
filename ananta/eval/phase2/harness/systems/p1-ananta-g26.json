@@ -1,0 +1,8 @@
+{
+ "name": "p1-ananta-g26",
+ "description": "(1) Original Phase I Ananta: frozen Phase I worktree, same local model as the full system.",
+ "code_root": "/home/user/ananta-bench/ananta",
+ "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+ "num_ctx": 12288,
+ "unload_after_scenario": true
+}

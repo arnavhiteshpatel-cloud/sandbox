@@ -279,7 +279,8 @@ def test_the_default_model_is_one_field(cfg):
     t = next(t for t in c["llm_tiers"] if t["name"] == "24-31 GB")
     t["default_model"] = "gemma4:12b-nvfp4"
     assert H.plan(mac(24), cfg=c)["model"] == "gemma4:12b-nvfp4"
-    assert H.recommended_llm(24.0, c)["ollama_tag"] == "gemma4:12b-nvfp4"
+    assert H.recommended_llm(24.0, c, apple_silicon=True)["ollama_tag"] == "gemma4:12b-nvfp4"
+    assert H.recommended_llm(24.0, c, apple_silicon=False)["ollama_tag"] == "gemma4:12b-it-qat"   # GGUF build
     rec = H.recommended_llm(24.0, cfg)
     assert rec["ollama_tag"] == "gemma4:26b-a4b-it-qat" and rec["approx_ram_gb"] == 16
     assert rec["alternates"] == ["gemma4:12b-nvfp4", "gemma4:12b-it-qat"]

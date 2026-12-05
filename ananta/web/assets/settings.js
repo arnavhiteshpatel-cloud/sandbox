@@ -110,6 +110,9 @@ function voiceSection(s) {
   const status = h('div.voice-status', spinner());
   const voiceSel = h('select.select', { 'aria-label': 'Voice', disabled: true }, h('option', { value: '' }, 'Default voice'));
   voiceSel.addEventListener('change', () => save({ tts_voice: voiceSel.value }));
+  // quoted scripture can be read in a second voice, so it is heard as a quotation (saved with the UI preferences)
+  const verseSel = h('select.select', { 'aria-label': 'Voice for quoted scripture', disabled: true }, h('option', { value: '' }, 'Same voice, a little slower'));
+  verseSel.addEventListener('change', () => setPref('verseVoice', verseSel.value));
   const speedOut = h('output.range-out', `${Number(s.tts_speed || 1).toFixed(2)}×`);
   const speed = h('input', { type: 'range', min: '0.8', max: '1.3', step: '0.05', value: String(s.tts_speed || 1), 'aria-label': 'Speaking speed' });
   speed.addEventListener('input', () => { speedOut.textContent = `${Number(speed.value).toFixed(2)}×`; });
@@ -140,8 +143,15 @@ function voiceSection(s) {
       voiceSel.disabled = false;
       const groups = {};
       for (const v of vs2) { const l = (v.lang || '').split('-')[0]; (groups[l] = groups[l] || []).push(v); }
-      voiceSel.replaceChildren(h('option', { value: '' }, 'Default voice'), ...Object.entries(groups).map(([l, list]) => h('optgroup', { label: langName(l) || l },
-        list.map((v) => h('option', { value: v.id, selected: s.tts_voice === v.id }, `${v.name || v.id}${v.gender ? ` · ${v.gender}` : ''}${v.lang ? ` · ${v.lang}` : ''}`)))));
+      const label = (v) => `${v.name || v.id}${v.gender ? ` · ${v.gender}` : ''}${v.lang ? ` · ${v.lang}` : ''}`;
+      const recommended = vs2.filter((v) => v.recommended);
+      const options = (sel, current) => [
+        recommended.length ? h('optgroup', { label: 'Recommended' }, recommended.map((v) => h('option', { value: v.id, selected: current === v.id, title: v.notes || '' }, `${v.name || v.id} — ${v.summary || label(v)}`))) : null,
+        ...Object.entries(groups).map(([l, list]) => h('optgroup', { label: langName(l) || l },
+          list.filter((v) => !v.recommended).map((v) => h('option', { value: v.id, selected: current === v.id, title: v.notes || '' }, label(v)))))].filter(Boolean);
+      voiceSel.replaceChildren(h('option', { value: '' }, 'Default voice'), ...options(voiceSel, s.tts_voice));
+      verseSel.disabled = false;
+      verseSel.replaceChildren(h('option', { value: '' }, 'Same voice, a little slower'), ...options(verseSel, p.verseVoice || ''));
     }
     preview.disabled = !(vs.tts && vs.tts.ok);
   });
@@ -150,10 +160,12 @@ function voiceSection(s) {
     status,
     field('Voice', h('div.row.nowrap', voiceSel, preview)),
     field('Speaking speed', h('div.range-row', speed, speedOut)),
+    field('Voice for quoted scripture', verseSel, 'Verses Ananta quotes are read a little slower, with a pause before and after. Sanskrit is recited by a Hindi voice.'),
     toggle('Speak replies automatically', s.auto_speak, (on) => save({ auto_speak: on }), { hint: 'In conversations, read each reply aloud when it is ready. Voice mode always speaks.' }),
     toggle('Review the transcript before sending', p.reviewTranscript, (on) => setPref('reviewTranscript', on), { hint: 'Recommended: lets you correct misheard names and Sanskrit terms.' }),
     toggle('Finish listening when I stop speaking', p.autoEnd, (on) => { setPref('autoEnd', on); thrField.hidden = !on; }, { hint: 'Off by default: tap once to start and once to finish, however long you pause.' }),
     thrField,
+    toggle('Let me interrupt by speaking', p.bargeIn !== false, (on) => setPref('bargeIn', on), { hint: 'In a hands-free conversation, Ananta stops talking when you start. Turn off if Ananta’s own voice keeps interrupting it (no headphones, a loud room).' }),
     field('Language you speak', lang, STT_LANGUAGE_HINT));
 }
 
