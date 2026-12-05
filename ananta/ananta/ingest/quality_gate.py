@@ -390,6 +390,16 @@ VALIDATION: dict[str, dict] = {
     "ramanuja-gita-bhashya": {"gate": "qg1", "precision": None, "note": "14 of 606 passages pass; not validated"},
     "sbe38-commentary": {"gate": "qg1", "precision": None, "note": "60 of 879 pass; >=4/16 defective in calibration"},
     "growse": {"gate": "qg1", "precision": None, "note": "12 of 972 pass; not validated"},
+    "woods-sutra": {"gate": "qg3", "seed": 20261208, "precision": 0.983, "n_admitted_checked": 60,
+                    "n_admitted_fit": 59, "n_rejected_checked": 20, "n_rejected_fit": 7, "recall": 0.86,
+                    "note": "after a calibration round of 80 (held out); the one unfit passage is 2.41 ending "
+                            "'self-' (a dash read as a hyphen)"},
+    "woods-vyasa": {"gate": "qg3", "seed": 20261208, "precision": 0.923, "n_admitted_checked": 52,
+                    "n_admitted_fit": 48, "note": "all admitted passages not read in calibration; 3 of the 4 faults "
+                                                  "were segmentation errors fixed afterwards, one is Vācaspati's text "
+                                                  "filed as Vyāsa (a layer error the gate cannot see)"},
+    "woods-vacaspati": {"gate": "qg3", "precision": None,
+                        "note": "23 of 303 pass (spaced full stops, « » marks, foot-notes interleaved); not validated"},
 }
 # editions kept in study scope for reasons other than OCR (the gate is still recorded on their passages)
 STUDY_FOR_CONTENT: dict[str, str] = {
@@ -399,6 +409,13 @@ STUDY_FOR_CONTENT: dict[str, str] = {
 }
 
 GATED_NOTE = "retrieval=passage-gated"
+
+# library.build honours the gate for retrieval chunks, but five places pick passages by ref and check only the
+# edition's scope (search/units.py units() and _english_passages; guide/pipeline.py ~459, ~567, ~671 — owned by the
+# retrieval and guide teams). Until they call library.passage_in_conversation, an edition that qualifies is held in
+# study scope, because a rejected passage could otherwise be quoted when a person cites its ref. Set True once they do
+# and re-run `python -m ananta.ingest.quality_gate apply`.
+REF_CONSUMERS_HONOUR_GATE = False
 
 
 def unit_of(edition_id: str) -> str | None:
@@ -448,6 +465,9 @@ def decision(edition_id: str) -> tuple[bool, str]:
                        f"n={v.get('n_admitted_checked')}) below target {TARGET_PRECISION}")
     if v.get("gate") != GATE_VERSION:
         return False, f"validated only for gate {v.get('gate')}"
+    if not REF_CONSUMERS_HONOUR_GATE:
+        return False, (f"qualifies (precision {p}, n={v.get('n_admitted_checked')}, >= {TARGET_PRECISION}) but held in "
+                       f"study until the ref-based consumers honour passage_in_conversation (QUALITY_GATE.md)")
     return True, f"precision {p} (n={v.get('n_admitted_checked')}) >= {TARGET_PRECISION}"
 
 

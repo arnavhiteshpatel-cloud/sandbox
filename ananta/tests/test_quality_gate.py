@@ -126,6 +126,7 @@ def _write_edition(d, eid, rows, notes):
 
 
 def test_apply_admits_only_validated_units(tmp_path, monkeypatch):
+    monkeypatch.setattr(Q, "REF_CONSUMERS_HONOUR_GATE", True)
     monkeypatch.setattr(Q, "UNITS", {"good": ["good-work.en.t"], "bad": ["bad-work.en.t"]})
     monkeypatch.setattr(Q, "VALIDATION", {
         "good": {"gate": Q.GATE_VERSION, "precision": 0.983, "n_admitted_checked": 60},
@@ -153,6 +154,29 @@ def test_unvalidated_or_content_held_editions_stay_study(monkeypatch):
     monkeypatch.setattr(Q, "VALIDATION", {"v": {"gate": "qg0", "precision": 1.0}})
     monkeypatch.setattr(Q, "STUDY_FOR_CONTENT", {})
     assert Q.decision("f.en.t")[0] is False            # validated for an older detector
+
+
+def test_qualified_edition_held_until_ref_consumers_honour_the_gate(tmp_path, monkeypatch):
+    monkeypatch.setattr(Q, "UNITS", {"good": ["good-work.en.t"]})
+    monkeypatch.setattr(Q, "VALIDATION", {"good": {"gate": Q.GATE_VERSION, "precision": 0.983,
+                                                   "n_admitted_checked": 60}})
+    monkeypatch.setattr(Q, "STUDY_FOR_CONTENT", {})
+    monkeypatch.setattr(Q, "REF_CONSUMERS_HONOUR_GATE", False)
+    admit, why = Q.decision("good-work.en.t")
+    assert admit is False and "qualifies" in why and "passage_in_conversation" in why
+    _write_edition(tmp_path, "good-work.en.t", _rows(), "Uncorrected OCR. retrieval=study")
+    Q.apply(["good-work.en.t"], [tmp_path], VOCAB)
+    notes = json.loads((tmp_path / "good-work.en.t.meta.json").read_text())["notes"]
+    assert "retrieval=study" in notes and "passage-gated" not in notes
+    monkeypatch.setattr(Q, "REF_CONSUMERS_HONOUR_GATE", True)
+    assert Q.decision("good-work.en.t")[0] is True
+
+
+def test_recorded_validations_meet_their_own_numbers():
+    for unit, v in Q.VALIDATION.items():
+        assert unit in Q.UNITS
+        if v.get("n_admitted_fit") is not None:
+            assert round(v["n_admitted_fit"] / v["n_admitted_checked"], 3) == round(v["precision"], 3)
 
 
 def test_estimate_precision_and_recall():

@@ -20,6 +20,7 @@ OCR errors are not corrected; every passage carries the quality gate's verdict (
 """
 from __future__ import annotations
 
+import difflib
 import re
 import statistics
 from collections import Counter, defaultdict
@@ -70,6 +71,8 @@ class Line:
     cls: str = ""          # head | note | V (sūtra/Comment) | C (Explanation) | book
     short: bool = False    # ends well short of the measure (last line of a paragraph)
     para: int = 0          # the OCR's PARAGRAPH element (numbered through the book)
+    base: float = 0        # median bottom of the words (brackets and capitals do not move it as they move top)
+    indent: int = 0        # left edge minus the page's text margin (verse quotations are indented 250+ px)
 
 
 def read_lines(xml: Path | bytes) -> list[list[Line]]:
@@ -89,7 +92,8 @@ def read_lines(xml: Path | bytes) -> list[list[Line]]:
                 cs = [[int(x) for x in (w.get("coords") or "0,0,0,0").split(",")[:4]] for w in ws]
                 text = " ".join(w.text.strip() for w in ws)
                 out.append(Line(len(pages), min(c[0] for c in cs), max(c[2] for c in cs), min(c[3] for c in cs),
-                                statistics.median(c[1] - c[3] for c in cs), text, para=npara))
+                                statistics.median(c[1] - c[3] for c in cs), text, para=npara,
+                                base=statistics.median(c[1] for c in cs)))
         pages.append(out)
         el.clear()
     return pages
@@ -151,6 +155,11 @@ def classify_page(lines: list[Line], st: Counter) -> None:
             if x.cls != cls:
                 st["layer_by_paragraph_vote"] += 1
                 x.cls = cls
+    text_lines = [x for x in body if x.cls in ("V", "C")]
+    if text_lines:
+        margin = min(x.left for x in text_lines)
+        for x in text_lines:
+            x.indent = x.left - margin
     for cls in ("V", "C"):
         rights = sorted(x.right for x in body if x.cls == cls)
         if rights:
@@ -186,8 +195,8 @@ def read_synopsis(text: str) -> dict[tuple[int, int], str]:
     ms = list(re.finditer(r"\b(i|ii|iii|iv)\s*\.\s+(\d{1,2})\s+(?=[A-Z\[(])", region))
     out: dict[tuple[int, int], str] = {}
     for m, nx in zip(ms, ms[1:] + [None]):
-        body = region[m.end():nx.start() if nx else m.end() + 400]
-        out.setdefault((_ROMAN[m.group(1)], int(m.group(2))), re.sub(r"\s+", " ", body)[:120])
+        body = re.split(r"\n\s*\n", region[m.end():nx.start() if nx else m.end() + 400])[0]
+        out.setdefault((_ROMAN[m.group(1)], int(m.group(2))), re.sub(r"\s+", " ", body).strip())
     return out
 
 
@@ -196,11 +205,13 @@ def _words(t: str) -> list[str]:
 
 
 def _agrees(line: str, synopsis_entry: str | None) -> bool:
-    """At least two of the line's first four words open the synopsis entry too (True when there is no entry)."""
+    """The line shares at least two words of four or more letters with the synopsis entry (which sometimes
+    paraphrases the bracketed supplements). True when there is no entry."""
     if not synopsis_entry:
         return True
-    a, b = _words(re.sub(r"^\S{1,3}?[.,]\s+", "", line))[:4], set(_words(synopsis_entry)[:10])
-    return len(set(a) & b) >= min(2, len(set(a)))
+    a = {w for w in _words(re.sub(r"^\S{1,3}?[.,]\s+", "", line)) if len(w) >= 4}
+    b = {w for w in _words(synopsis_entry) if len(w) >= 4}
+    return len(a & b) >= min(2, len(a), len(b))
 
 
 def segment(pages: list[list[Line]], st: Counter,
@@ -316,9 +327,11 @@ def segment(pages: list[list[Line]], st: Counter,
                 continue
             # paragraph break: the previous line ended a sentence well short of the measure
             last = cur.paras[-1][-1] if cur.paras and cur.paras[-1] else None
-            if last is None or last.para != ln.para:
+            # a quoted verse: indented lines, one OCR paragraph each, kept together
+            verse = last is not None and last.indent >= 150 and ln.indent >= 150 and last.page == ln.page
+            if last is None or (last.para != ln.para and not verse):
                 cur.paras.append([ln])
-            elif _TERMINAL.search(last.text) and last.short:
+            elif _TERMINAL.search(last.text) and last.short and not verse:
                 cur.paras.append([ln])
             else:
                 cur.paras[-1].append(ln)
@@ -339,7 +352,9 @@ _JUNK_TAIL = re.compile(r"[.?!]\s+[^A-Za-z\s]*[a-z]{0,2}[^A-Za-z\s]+$")     # 'S
 def _sutra_stop(t: str, ln: Line, nxt: Line | None, start: int = 0) -> str | None:
     """Where the sūtra ends in this line: None = it goes on; '' = at the line's end; else the Comment text after it."""
     stops = [m for m in _STOP.finditer(t, start)]
-    comment_next = (nxt is None or nxt.top - ln.top >= 75 or nxt.h >= 48.5)
+    # Comment type: pitch ~78 px against the sūtra's ~70 (brackets shift a line's top, descenders its base, so
+    # the smaller of the two gaps is used), or word height >= 48.5 px against ~46
+    comment_next = (nxt is None or min(nxt.base - ln.base, nxt.top - ln.top) >= 75 or nxt.h >= 48.5)
     if _JUNK_TAIL.search(t[start:]):
         return ""
     if not stops:                      # a short last line without a stop ('… for the sight of the self-')
@@ -361,7 +376,7 @@ def _after_sutra_end(t: str, start: int = 0) -> str:
 
 
 def _with_text(ln: Line, text: str) -> Line:
-    return Line(ln.page, ln.left, ln.right, ln.top, ln.h, text, ln.cls)
+    return Line(ln.page, ln.left, ln.right, ln.top, ln.h, text, ln.cls, ln.short, ln.para, ln.base, ln.indent)
 
 
 def strip_marks(text: str, st: Counter) -> str:
@@ -386,9 +401,11 @@ def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imp
 
     sutras: dict[str, str] = {}
     printed: dict[str, str] = {}
-    comm: dict[str, dict[str, list[str]]] = {"vyasa": defaultdict(list), "vacaspati": defaultdict(list)}
+    comm: dict[str, dict[str, list]] = {"vyasa": defaultdict(list), "vacaspati": defaultdict(list)}
     order: list[str] = []
-    for s in segs:
+    n_sutra_segs = 0
+    for si, s in enumerate(segs):
+        n_sutra_segs += s.layer == "sutra"
         ref = f"{s.pada}.{s.sutra}"
         if ref not in order:
             order.append(ref)
@@ -401,17 +418,23 @@ def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imp
             for p in s.paras:
                 t = para_text(p)
                 if re.search(r"[A-Za-z]{3}", t):
-                    comm[s.layer][ref].append(t)
-    # page-break splits: a paragraph that ends without a stop continues in the next one of the same layer
+                    comm[s.layer][ref].append((si, n_sutra_segs, t))
+    # A paragraph that ends without a stop goes on in the next one: within one segment (page breaks, the OCR's
+    # one-paragraph-per-line verse) whatever the next one starts with; across segments of the layer (an
+    # Explanation block wrongly cut into the Comment) only with a lower-case start and never across a sūtra (a
+    # lead-in such as 'Now, among those who follow the vehement method,' is not continued by the comment after it).
     for layer in comm:
         for ref, ps in comm[layer].items():
             merged: list[str] = []
-            for t in ps:
-                if merged and not _TERMINAL.search(merged[-1]) and re.match(r"[a-z(\[]", t):
+            prev = None
+            for si, ns, t in ps:
+                if merged and not _TERMINAL.search(merged[-1]) and (
+                        si == prev[0] or (ns == prev[1] and re.match(r"[a-z]", t))):
                     merged[-1] = (merged[-1][:-1] + t) if merged[-1].endswith("-") else merged[-1] + " " + t
                     st["paragraph_rejoins"] += 1
                 else:
                     merged.append(t)
+                prev = (si, ns)
             comm[layer][ref] = merged
     missing = {p: sorted(set(range(1, COUNTS[p] + 1)) - set(found.get(p, []))) for p in COUNTS}
     n_found = sum(len(set(v)) for v in found.values())
@@ -422,13 +445,21 @@ def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imp
         if words and any(" ".join(words) in x for x in comm["vacaspati"].get(ref, [])):
             echo += 1
 
+    # cross-check: the introduction's synopsis prints every sūtra again (a second OCR reading, sometimes paraphrased)
+    agree = 0
+    for ref, t in sutras.items():
+        e = (synopsis or {}).get(tuple(int(x) for x in ref.split(".")))
+        if e and difflib.SequenceMatcher(None, _words(t.replace("-", "")), _words(e.replace("-", ""))).ratio() >= 0.8:
+            agree += 1
+
     def ref_sort(r: str):
         a, b = r.split(".")
         return int(a), int(b)
 
     vnote = (f"sūtras found {n_found}/195 (pāda counts {dict((p, len(set(v))) for p, v in found.items())}); missing "
              f"{ {p: m for p, m in missing.items() if m} or 'none'}; sūtra text echoed in Vācaspati's explanation "
-             f"{echo}/{len(sutras)}. Numbering is Woods' (= yoga-sutra.en.johnston, 195 sūtras); yoga-sutra.sa.dcs "
+             f"{echo}/{len(sutras)}; sūtra wording agrees (word similarity >= 0.8) with the introduction's synopsis for "
+             f"{agree}/{len(sutras)} (the synopsis sometimes paraphrases or breaks off). Numbering is Woods' (= yoga-sutra.en.johnston, 195 sūtras); yoga-sutra.sa.dcs "
              f"holds 186.")
     common = dict(lang="en", source_id="internet-archive", source_url=url_xml, license=LICENSE,
                   rights_class="redistributable", attribution=ATTRIBUTION, author="J. H. Woods", year="1914",
@@ -467,7 +498,8 @@ def build(pages: list[list[Line]], url_txt: str, url_xml: str, sha_xml: str, imp
                               extra={"quality": {"ocr": "uncorrected OCR (IA scan of the 1914 edition)"},
                                      **({"printed_number": printed.get(ref, "")} if kind == "verse" else {})}))
         out[ed.edition_id] = len(items)
-    return {"passages": out, "found": n_found, "missing": missing, "echo": echo, "stats": dict(st)}
+    return {"passages": out, "found": n_found, "missing": missing, "echo": echo, "synopsis_agree": agree,
+            "stats": dict(st)}
 
 
 def run(offline: bool = False, out_dir: Path | None = None) -> dict:
