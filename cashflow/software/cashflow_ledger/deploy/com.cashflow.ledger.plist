@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Rebuilds the dashboard and takes a dated backup every evening at 20:07. install_mac.sh fills in the paths. -->
+<!-- Reference copy only: install_mac.sh writes the real file with your folder and python3 path.
+     Rebuilds the dashboard and takes a dated backup every evening at 20:07. -->
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.cashflow.ledger</string>

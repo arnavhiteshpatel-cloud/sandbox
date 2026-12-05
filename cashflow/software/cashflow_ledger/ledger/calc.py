@@ -43,14 +43,23 @@ def monthly(entries, tax_rate=0.25, hour_value=0.0):
     acc = defaultdict(lambda: defaultdict(_blank))
     for e in entries:
         _fold(acc[e["day"][:7]][e["stream"]], e)
-    out = {}
+    out, year, ytd_net, ytd_reserved = {}, None, 0.0, 0.0
     for m in sorted(acc):
         tot = _blank()
         for s in acc[m].values():
             for k in tot:
                 tot[k] += s[k]
+        total = _finish(tot, tax_rate, hour_value)
+        # Year-to-date set-aside: reserve rate x positive YTD net; a loss month releases part of earlier reserve.
+        if m[:4] != year:
+            year, ytd_net, ytd_reserved = m[:4], 0.0, 0.0
+        ytd_net += total["net"]
+        target = tax_rate * max(ytd_net, 0.0)
+        total["tax_set_aside"] = round(target - ytd_reserved, 2)
+        total["after_tax"] = round(total["net"] - total["tax_set_aside"], 2)
+        ytd_reserved = target
         out[m] = {"streams": {s: _finish(v, tax_rate, hour_value) for s, v in sorted(acc[m].items())},
-                  "total": _finish(tot, tax_rate, hour_value)}
+                  "total": total}
     return out
 
 
@@ -131,14 +140,17 @@ def plasma_next(visit_days, min_gap_days=2, max_per_7_days=2):
 
 
 def plasma_violation(visit_days, new_day, min_gap_days=2, max_per_7_days=2):
-    """Return a reason string if adding new_day breaks the spacing rules, else None."""
+    """Return a reason string if adding new_day breaks the spacing rules, else None.
+
+    Only gaps and 7-day windows that include the new visit are checked, so an old mistaken or forced entry can't
+    block every later visit."""
     new = _d(new_day)
-    days = sorted([_d(x) for x in visit_days] + [new])
-    for a, b in zip(days, days[1:]):
-        if (b - a).days < min_gap_days:
-            return f"{a} and {b} are less than {min_gap_days} days apart"
-    for i, d in enumerate(days):
-        n = sum(1 for x in days[i:] if (x - d).days < 7)
+    days = sorted(_d(x) for x in visit_days)
+    for d in days:
+        if abs((new - d).days) < min_gap_days:
+            return f"{min(d, new)} and {max(d, new)} are less than {min_gap_days} days apart"
+    for start in (new - timedelta(days=k) for k in range(7)):
+        n = 1 + sum(1 for x in days if start <= x < start + timedelta(days=7))
         if n > max_per_7_days:
-            return f"more than {max_per_7_days} visits in the 7 days from {d}"
+            return f"more than {max_per_7_days} visits in the 7 days from {start}"
     return None

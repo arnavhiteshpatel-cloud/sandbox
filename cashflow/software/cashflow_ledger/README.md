@@ -10,12 +10,14 @@ A small local record of what each income stream really earns. It tracks:
 
 It has no network access, uses no accounts and needs no AI. It needs only Python 3.9 or newer; the macOS system `python3` is fine.
 
-Everything lives in `data/ledger.sqlite`. Each evening a dashboard is written to `data/reports/dashboard.html`, along with a dated backup in `data/backups/`; the newest 30 are kept.
+Everything lives in `data/ledger.sqlite`. Each evening a dashboard is written to `data/reports/dashboard.html`, along with a backup named with the real date and time in `data/backups/`; the newest 30 are kept.
+
+Keep the folder in your home folder. macOS blocks scheduled jobs from reading Documents, Desktop, Downloads and iCloud Drive, so the installer refuses those.
 
 ## Install on a Mac
 
 ```bash
-cd ~/cashflow_ledger
+cd ~/cashflow_ledger          # keep it in your home folder
 bash deploy/install_mac.sh
 ```
 
@@ -33,7 +35,7 @@ Then edit `config.json`:
 | Got paid for a user interview | `python3 -m ledger add income user_research 100` and `add hours user_research 1` |
 | Bought cards | `python3 -m ledger add expense mtg_buylist 148.37 --note "Mana Pool cart"` |
 | Card Kingdom paid out | `python3 -m ledger add income mtg_buylist 212.50` |
-| Counted converter visits this month | `python3 -m ledger count payroll_referrals sessions 37` |
+| Converter visits since you last logged them (log the increase, e.g. weekly) | `python3 -m ledger count payroll_referrals sessions 12` |
 | Got a qualified referral lead | `python3 -m ledger count payroll_referrals qualified_leads 1` |
 | Where do I stand? | `python3 -m ledger status` (exit code 1 if any stop rule fired) |
 | Fix a mistake | `python3 -m ledger list`, then `python3 -m ledger delete ID` |
@@ -41,16 +43,24 @@ Then edit `config.json`:
 
 Add `--date YYYY-MM-DD` to any entry to back-date it.
 
+**Counts are increments.** Each `count` entry adds to the total; never log a running total.
+- `count:` rules add up everything since the stream started.
+- `count_last_30:` rules add up the last 30 days.
+- Log counts at least weekly, so a 30-day window never falls between two entries.
+
 ## What the numbers mean
 
 - **Net** = income − costs. A refund is recorded as an expense.
-- **Tax set-aside** = net × your rate, counted on positive months only. Move that money to savings. Plasma, research pay and resale profit are all taxable income.
+- **Tax set-aside** is your rate × positive net for the year to date. Each month shows the change.
+  - If you buy cards in January and are paid in February, only the profit is taxed.
+  - A loss month releases part of the earlier set-aside, shown as a negative amount.
+  - Move the money to savings. Plasma, research pay and resale profit are all taxable income.
 - **Net per hour** = net ÷ hours you logged. Log travel and waiting time too, or the figure flatters the stream.
 - **Stop rules** come from each stream's red-team report and are in `config.json`.
   - A rule with a deadline (`net`, `count:`) is judged on what had happened by that date.
   - A `net_last_30` or `count_last_30:` rule is an ongoing test from its deadline onwards.
   - **STOP** means the evidence says to quit that stream; the ledger never stops anything itself.
-- **The plasma spacing check** refuses a visit that would break the federal limit: at least 2 days apart and no more than 2 in any 7 days (21 CFR 640.65). Your centre's own rules may be stricter and always win. `--force` records a visit that really happened anyway.
+- **The plasma spacing check** looks only at visits near the new one, so an old mistaken entry can't block later visits. It refuses a visit that would break the federal limit: at least 2 days apart and no more than 2 in any 7 days (21 CFR 640.65). Your centre's own rules may be stricter and always win. `--force` records a visit that really happened anyway.
 
 ## Maintenance
 

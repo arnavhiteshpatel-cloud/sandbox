@@ -68,6 +68,7 @@ def _chart(months, target):
 
 
 def write_html(path, today, cfg, months, last30, rules, plasma_next):
+    payload = json.dumps({"months": months, "rules": rules}).replace("<", "\\u003c")
     target = float(cfg["target_monthly_net"])
     t30 = last30["total"]
     srows = "".join(
@@ -89,7 +90,7 @@ def write_html(path, today, cfg, months, last30, rules, plasma_next):
     pl = f"<p>Next plasma visit allowed: <b>{plasma_next}</b> (federal spacing rule; your centre's rules may be stricter).</p>" if plasma_next else ""
     doc = f"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Cashflow ledger {today}</title><style>{STYLE}</style><body><div class=viz-root>
-<h1>Cashflow ledger</h1><p class=s>As of {today}. Net = income − costs. Tax set-aside {cfg['tax_set_aside_rate']:.0%} of positive net. Target {_money(target)} net a month.</p>
+<h1>Cashflow ledger</h1><p class=s>As of {today}. Net = income − costs. Tax set-aside {cfg['tax_set_aside_rate']:.0%} of positive year-to-date net (a loss month releases earlier set-aside). Target {_money(target)} net a month.</p>
 <div class=tiles>
 <div class=tile><b>{_money(t30['net'])}</b>net, last 30 days</div>
 <div class=tile><b>{_money(t30['after_tax'])}</b>after tax set-aside</div>
@@ -101,7 +102,7 @@ def write_html(path, today, cfg, months, last30, rules, plasma_next):
 <h2>Months</h2><table><tr><th>Month</th><th class=n>Income</th><th class=n>Costs</th><th class=n>Net</th><th class=n>Tax set-aside</th><th class=n>After tax</th><th class=n>Hours</th><th>Target</th></tr>{mrows}</table>
 <h2>Last 30 days by stream</h2><table><tr><th>Stream</th><th class=n>Income</th><th class=n>Costs</th><th class=n>Net</th><th class=n>Hours</th><th class=n>Net/hour</th></tr>{srows}</table>
 <h2>Stop rules</h2><table><tr><th>Stream</th><th>Rule</th><th class=n>Now</th><th>Status</th><th>Why</th></tr>{rrows}</table>
-<script type="application/json" id=data>{json.dumps({'months': months, 'rules': rules}).replace('<', '\\u003c')}</script>
+<script type="application/json" id=data>{payload}</script>
 </div></body></html>"""
     with open(path, "w", encoding="utf-8") as f:
         f.write(doc)

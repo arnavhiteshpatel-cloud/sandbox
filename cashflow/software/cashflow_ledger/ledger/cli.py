@@ -96,11 +96,12 @@ def cmd_visit(a, cfg, con):
         print(f"[refused] {why}. The federal limit is 2 donations in 7 days, at least 2 days apart "
               f"(21 CFR 640.65). Use --force only to record a visit that really happened.", file=sys.stderr)
         return 2
-    db.add(con, day, p["stream"], "visit", 1, note=a.note or "")
+    rows = [(day, p["stream"], "visit", 1, "", a.note or "")]
     if a.pay:
-        db.add(con, day, p["stream"], "income", a.pay, note=a.note or "visit pay")
+        rows.append((day, p["stream"], "income", a.pay, "", a.note or "visit pay"))
     if a.hours:
-        db.add(con, day, p["stream"], "hours", a.hours, note="visit door to door")
+        rows.append((day, p["stream"], "hours", a.hours, "", "visit door to door"))
+    db.add_many(con, rows)           # all three or none: a bad --pay no longer leaves an orphan visit
     print(f"visit logged {day}" + (f", ${a.pay:.2f}" if a.pay else "") +
           f". Next allowed: {calc.plasma_next(_visits(con, cfg), p['min_gap_days'], p['max_per_7_days'])}")
     return 0
@@ -162,7 +163,7 @@ def cmd_report(a, cfg, con):
     out = _db_path(cfg).parent / "reports"
     out.mkdir(parents=True, exist_ok=True)
     report.write_html(out / "dashboard.html", today, cfg, months, last30, rules, nxt)
-    db.backup(_db_path(cfg), cfg["keep_backups"], today)
+    db.backup(_db_path(cfg), cfg["keep_backups"])
     print(f"Dashboard: {out / 'dashboard.html'} (backup taken)")
     return 0
 

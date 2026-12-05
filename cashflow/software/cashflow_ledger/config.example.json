@@ -35,7 +35,7 @@
     "payroll_referrals": {
       "name": "Construction-payroll referral panel on the E02 converter (G-01)",
       "start": null,
-      "notes": "Start = the day the converter is published (needs your approval). Log monthly visits with: count payroll_referrals sessions N",
+      "notes": "Start = the day the converter is published (needs your approval). Log new visits as increments at least weekly: count payroll_referrals sessions N",
       "stop_rules": [
         {"metric": "count_last_30:sessions", "min": 50, "by_day": 60, "why": "RT4 kill: under 50 sessions a month by day 60"},
         {"metric": "count:qualified_leads", "min": 1, "by_day": 75, "why": "RT4 kill: no vendor-confirmed qualified lead by day 75"}

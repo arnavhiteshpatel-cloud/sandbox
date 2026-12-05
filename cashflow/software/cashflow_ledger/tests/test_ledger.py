@@ -26,6 +26,14 @@ def test_monthly_and_window():
     assert w["start"] == "2026-12-04" and w["total"]["net"] == 90       # 2026-12-01/03 fall outside
     neg = calc.monthly([E("2026-12-01", "m", "expense", 50)], 0.25)
     assert neg["2026-12"]["total"]["tax_set_aside"] == 0 and neg["2026-12"]["total"]["after_tax"] == -50
+    # year to date: buy in January, get paid in February -> tax only on the $50 profit (audit A-25)
+    ytd = calc.monthly([E("2027-01-10", "m", "expense", 350), E("2027-02-10", "m", "income", 400)], 0.25)
+    assert ytd["2027-01"]["total"]["tax_set_aside"] == 0 and ytd["2027-02"]["total"]["tax_set_aside"] == 12.5
+    # a loss month releases earlier set-aside; a new year starts fresh
+    rel = calc.monthly([E("2027-01-10", "p", "income", 400), E("2027-02-10", "m", "expense", 200),
+                        E("2028-01-10", "p", "income", 100)], 0.25)
+    assert rel["2027-01"]["total"]["tax_set_aside"] == 100 and rel["2027-02"]["total"]["tax_set_aside"] == -50
+    assert rel["2028-01"]["total"]["tax_set_aside"] == 25
 
 
 def test_stop_rules():
@@ -60,6 +68,10 @@ def test_plasma_spacing():
     assert calc.plasma_violation(["2026-12-07", "2026-12-10"], "2026-12-14") is None
     assert calc.plasma_violation(["2026-12-10", "2026-12-14"], "2026-12-07") is None  # 7th, 10th, 14th is legal
     assert calc.plasma_violation(["2026-12-10", "2026-12-14"], "2026-12-09")       # back-dated entry also checked
+    # an old mistaken or forced pair doesn't block every later visit (audit A-09)
+    assert calc.plasma_violation(["2027-01-04", "2027-01-05"], "2027-02-01") is None
+    assert calc.plasma_violation(["2027-01-04", "2027-01-06", "2027-01-08"], "2027-01-20") is None
+    assert calc.plasma_violation(["2027-01-04", "2027-01-07"], "2027-01-10")       # 3 in the 7 days from 01-04
 
 
 def test_db_and_backup(tmp_path):
@@ -70,10 +82,16 @@ def test_db_and_backup(tmp_path):
         db.add(con, "2026-13-01", "p", "income", 10)
     with pytest.raises(ValueError):
         db.add(con, "2026-12-01", "p", "expense", -5)
+    for bad in (float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            db.add(con, "2026-12-01", "p", "income", bad)
+    with pytest.raises(ValueError):                          # all or nothing
+        db.add_many(con, [("2026-12-03", "p", "visit", 1, "", ""), ("2026-12-03", "p", "income", -100, "", "")])
+    assert not [e for e in db.entries(con) if e["day"] == "2026-12-03"]
     assert len(db.entries(con)) == 1 and db.delete(con, i) and not db.delete(con, i)
     db.add(con, "2026-12-02", "p", "income", 5)
     for k in range(3):
-        b = db.backup(p, keep=2, today=f"2026-12-0{k + 1}")
+        b = db.backup(p, keep=2, stamp=f"2026-12-0{k + 1}_120000")
     assert b.exists() and len(list(b.parent.glob("*.sqlite"))) == 2
 
 
@@ -98,6 +116,8 @@ def test_cli_end_to_end(tmp_path, capsys):
     run = lambda *a: cli.main(["--config", str(c), *a])
     assert run("visit", "--pay", "100", "--hours", "2", "--date", "2026-12-07") == 0
     assert run("visit", "--pay", "100", "--date", "2026-12-08") == 2               # refused: 1 day later
+    assert run("visit", "--pay", "-100", "--date", "2026-12-09") == 2              # bad pay: nothing saved
+    assert run("add", "income", "plasma", "nan") == 2
     assert run("visit", "--pay", "100", "--date", "2026-12-09") == 0
     assert run("next-visit") == 0 and capsys.readouterr().out.strip().endswith("2026-12-14")
     assert run("add", "expense", "mtg_buylist", "20", "--date", "2026-12-10") == 0
