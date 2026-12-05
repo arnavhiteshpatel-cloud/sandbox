@@ -1,0 +1,328 @@
+{
+  "_doc": "Points are HYPOTHESES (label: estimated). Tune with real outcomes recorded via `signalengine mark`. First matching rule per signal wins, so put specific rules before general ones.",
+  "needs": {
+    "equipment_finance": {
+      "description": "Business likely to buy or finance commercial equipment in the next ~90 days (Atlas brokerage).",
+      "half_life_days": 45,
+      "lookback_days": 180,
+      "repeat_factor": 0.5,
+      "corroboration_bonus": 10,
+      "contactable_bonus": 3,
+      "flag_penalties": {
+        "startup": 12
+      },
+      "rules": [
+        {
+          "id": "fleet_growth",
+          "label": "Existing carrier added trucks",
+          "signal_type": "fleet_growth",
+          "base": 45,
+          "amount": {
+            "mode": "linear",
+            "per_unit": 6,
+            "cap": 30
+          }
+        },
+        {
+          "id": "new_private_fleet",
+          "label": "Established business newly registering its own truck fleet (private carrier, 3+ units)",
+          "signal_type": "new_motor_carrier",
+          "title_regex": "PRIVATE PROPERTY",
+          "min_amount": 3,
+          "base": 40,
+          "amount": {
+            "mode": "linear",
+            "per_unit": 2,
+            "cap": 20
+          }
+        },
+        {
+          "id": "new_carrier_fleet",
+          "label": "New carrier starting with 2+ trucks",
+          "signal_type": "new_motor_carrier",
+          "min_amount": 2,
+          "base": 35,
+          "amount": {
+            "mode": "linear",
+            "per_unit": 4,
+            "cap": 16
+          },
+          "flag": "startup"
+        },
+        {
+          "id": "new_carrier",
+          "label": "New single-truck carrier",
+          "signal_type": "new_motor_carrier",
+          "base": 24,
+          "flag": "startup"
+        },
+        {
+          "id": "fed_award_heavy",
+          "label": "New federal service/construction award, equipment-heavy NAICS",
+          "signal_type": "federal_contract_award",
+          "naics_prefixes": [
+            "23",
+            "21",
+            "11",
+            "31",
+            "32",
+            "33",
+            "48",
+            "49",
+            "562",
+            "5617",
+            "8113"
+          ],
+          "base": 30,
+          "amount": {
+            "mode": "log10",
+            "threshold": 50000,
+            "per_decade": 18,
+            "cap": 30
+          },
+          "psc_regex": "^[A-Z]"
+        },
+        {
+          "id": "fed_award_goods",
+          "label": "New federal goods-supply award (product sale; weak equipment signal)",
+          "signal_type": "federal_contract_award",
+          "psc_regex": "^[0-9]",
+          "base": 8,
+          "amount": {
+            "mode": "log10",
+            "threshold": 100000,
+            "per_decade": 6,
+            "cap": 10
+          }
+        },
+        {
+          "id": "fed_award_other",
+          "label": "New federal award, other NAICS",
+          "signal_type": "federal_contract_award",
+          "base": 12,
+          "amount": {
+            "mode": "log10",
+            "threshold": 100000,
+            "per_decade": 10,
+            "cap": 15
+          }
+        },
+        {
+          "id": "permit_food_owner",
+          "label": "Food-service build-out (owner/tenant)",
+          "signal_type": "building_permit",
+          "categories": [
+            "food_service"
+          ],
+          "role_regex": "owner|tenant|business",
+          "base": 40,
+          "amount": {
+            "mode": "log10",
+            "threshold": 50000,
+            "per_decade": 12,
+            "cap": 20
+          }
+        },
+        {
+          "id": "permit_medical_owner",
+          "label": "Medical/dental build-out (owner/tenant)",
+          "signal_type": "building_permit",
+          "categories": [
+            "medical"
+          ],
+          "role_regex": "owner|tenant|business",
+          "base": 38,
+          "amount": {
+            "mode": "log10",
+            "threshold": 50000,
+            "per_decade": 12,
+            "cap": 20
+          }
+        },
+        {
+          "id": "permit_industrial_owner",
+          "label": "Industrial/warehouse build-out (owner/tenant)",
+          "signal_type": "building_permit",
+          "categories": [
+            "industrial",
+            "auto_service",
+            "fitness"
+          ],
+          "role_regex": "owner|tenant|business",
+          "base": 34,
+          "amount": {
+            "mode": "log10",
+            "threshold": 100000,
+            "per_decade": 12,
+            "cap": 20
+          }
+        },
+        {
+          "id": "permit_contractor_big",
+          "label": "Contractor on a large permitted job",
+          "signal_type": "building_permit",
+          "role_regex": "contractor",
+          "min_amount": 250000,
+          "base": 22,
+          "amount": {
+            "mode": "log10",
+            "threshold": 250000,
+            "per_decade": 12,
+            "cap": 18
+          }
+        },
+        {
+          "id": "permit_other",
+          "label": "Other permit",
+          "signal_type": "building_permit",
+          "ignore": true
+        },
+        {
+          "id": "license_food",
+          "label": "New food-service business license",
+          "signal_type": "business_license",
+          "categories": [
+            "food_service"
+          ],
+          "base": 36,
+          "flag": "startup"
+        },
+        {
+          "id": "license_medical_auto",
+          "label": "New medical/auto/fitness license",
+          "signal_type": "business_license",
+          "categories": [
+            "medical",
+            "auto_service",
+            "fitness",
+            "industrial"
+          ],
+          "base": 30,
+          "flag": "startup"
+        },
+        {
+          "id": "license_other",
+          "label": "Other new license",
+          "signal_type": "business_license",
+          "ignore": true
+        }
+      ]
+    },
+    "commercial_insurance": {
+      "description": "Business with a new or changed insurable exposure (new authority, new contract, new premises).",
+      "half_life_days": 30,
+      "lookback_days": 120,
+      "repeat_factor": 0.4,
+      "corroboration_bonus": 8,
+      "contactable_bonus": 5,
+      "flag_penalties": {},
+      "rules": [
+        {
+          "id": "new_carrier",
+          "label": "New carrier needs auto liability + cargo before authority activates",
+          "signal_type": "new_motor_carrier",
+          "base": 55,
+          "amount": {
+            "mode": "linear",
+            "per_unit": 3,
+            "cap": 15
+          }
+        },
+        {
+          "id": "fleet_growth",
+          "label": "Fleet growth changes auto schedule",
+          "signal_type": "fleet_growth",
+          "base": 40,
+          "amount": {
+            "mode": "linear",
+            "per_unit": 4,
+            "cap": 20
+          }
+        },
+        {
+          "id": "fed_award",
+          "label": "New federal award (bonding/insurance certs)",
+          "signal_type": "federal_contract_award",
+          "base": 25,
+          "amount": {
+            "mode": "log10",
+            "threshold": 100000,
+            "per_decade": 15,
+            "cap": 25
+          }
+        },
+        {
+          "id": "license",
+          "label": "New business license",
+          "signal_type": "business_license",
+          "base": 35
+        },
+        {
+          "id": "permit_owner",
+          "label": "Premises build-out",
+          "signal_type": "building_permit",
+          "role_regex": "owner|tenant|business",
+          "base": 25,
+          "amount": {
+            "mode": "log10",
+            "threshold": 100000,
+            "per_decade": 10,
+            "cap": 15
+          }
+        },
+        {
+          "id": "permit_other",
+          "label": "Other permit",
+          "signal_type": "building_permit",
+          "ignore": true
+        }
+      ]
+    },
+    "working_capital": {
+      "description": "Business that must fund costs before it is paid (new government contract, rapid growth).",
+      "half_life_days": 30,
+      "lookback_days": 120,
+      "repeat_factor": 0.5,
+      "corroboration_bonus": 10,
+      "contactable_bonus": 0,
+      "flag_penalties": {},
+      "rules": [
+        {
+          "id": "fed_award",
+          "label": "New federal award (Prompt Payment net-30 gap)",
+          "signal_type": "federal_contract_award",
+          "base": 35,
+          "amount": {
+            "mode": "log10",
+            "threshold": 50000,
+            "per_decade": 20,
+            "cap": 35
+          }
+        },
+        {
+          "id": "fleet_growth",
+          "label": "Carrier expansion",
+          "signal_type": "fleet_growth",
+          "base": 30,
+          "amount": {
+            "mode": "linear",
+            "per_unit": 4,
+            "cap": 20
+          }
+        },
+        {
+          "id": "new_carrier",
+          "label": "New carrier (freight factoring)",
+          "signal_type": "new_motor_carrier",
+          "base": 30
+        },
+        {
+          "id": "other",
+          "label": "Other",
+          "signal_type": "*",
+          "ignore": true
+        }
+      ]
+    }
+  }
+}

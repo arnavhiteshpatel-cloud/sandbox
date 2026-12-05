@@ -1,0 +1,57 @@
+[
+ {
+  "dot_number": "8012183",
+  "legal_name": "FLAMES, INC.",
+  "add_date": "20261203",
+  "phy_city": "JOPLIN",
+  "phy_state": "MO",
+  "power_units": "2",
+  "truck_units": "1",
+  "carrier_operation": "A",
+  "phone": "REDACTED"
+ },
+ {
+  "dot_number": "8607558",
+  "legal_name": "PERRYS SEPTIC SERVICE LLC",
+  "add_date": "20261203",
+  "phy_city": "FRANKFORT",
+  "phy_state": "KY",
+  "power_units": "1",
+  "truck_units": "1",
+  "carrier_operation": "C",
+  "phone": "REDACTED"
+ },
+ {
+  "dot_number": "9941078",
+  "legal_name": "MEALS FROM THE HEARTLAND, INC",
+  "add_date": "20261202",
+  "phy_city": "WEST DES MOINES",
+  "phy_state": "IA",
+  "power_units": "2",
+  "truck_units": "2",
+  "carrier_operation": "A",
+  "phone": "REDACTED"
+ },
+ {
+  "dot_number": "9977065",
+  "legal_name": "ELITE TRANSPORT AND LOGISTICS LLC",
+  "add_date": "20261202",
+  "phy_city": "INDIANAPOLIS",
+  "phy_state": "IN",
+  "power_units": "2",
+  "truck_units": "0",
+  "carrier_operation": "A",
+  "phone": "REDACTED"
+ },
+ {
+  "dot_number": "8183376",
+  "legal_name": "ERICK'S CONCRETE LLC",
+  "add_date": "20261202",
+  "phy_city": "MOUNT PLEASANT",
+  "phy_state": "WI",
+  "power_units": "14",
+  "truck_units": "6",
+  "carrier_operation": "C",
+  "phone": "REDACTED"
+ }
+]

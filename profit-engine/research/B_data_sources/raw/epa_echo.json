@@ -1,0 +1,21 @@
+{
+"Results":{
+"Message":"Success",
+"Version":"ALL DATA v2017-06-16 0923",
+"QueryRows":"46834",
+"IndianCountryRows":"1560",
+"SVRows":"891",
+"CVRows":"3343",
+"V3Rows":"5437",
+"FEARows":"1368",
+"InfFEARows":"4366",
+"INSPRows":"5061",
+"TotalPenalties":"$268,946,450",
+"CAARows":"15981",
+"CWARows":"14043",
+"RCRRows":"20216",
+"TRIRows":"941",
+"BadSystemIDs":null,
+"QueryID":"908"
+}
+}

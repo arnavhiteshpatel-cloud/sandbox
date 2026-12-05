@@ -1,0 +1,182 @@
+{
+  "_doc": "Sources are enabled/disabled here. Socrata sources need only config. License notes are recorded per source; check them before commercial redistribution.",
+  "db_path": "data/signals.db",
+  "sources": [
+    {
+      "id": "fmcsa_census",
+      "kind": "fmcsa_census",
+      "enabled": true,
+      "states": [
+        "IL",
+        "WI",
+        "IN",
+        "IA",
+        "MO",
+        "KY"
+      ],
+      "min_power_units_for_growth": 2,
+      "min_growth_units": 1,
+      "min_interval": 1.0,
+      "license": "U.S. DOT open data (data.transportation.gov, dataset az4n-8mr2). U.S. Government work; DOT open data policy. Contains business contact data filed by carriers: outreach must follow CAN-SPAM (email) and TCPA (no autodialed/texted calls to cell numbers without consent)."
+    },
+    {
+      "id": "usaspending_awards",
+      "kind": "usaspending_awards",
+      "enabled": true,
+      "states": [
+        "IL",
+        "WI",
+        "IN",
+        "IA",
+        "MO",
+        "KY"
+      ],
+      "min_amount": 25000,
+      "small_business_only": true,
+      "max_pages": 10,
+      "min_interval": 1.0,
+      "license": "USAspending.gov API, U.S. Government work (public domain)."
+    },
+    {
+      "id": "chi_permits",
+      "kind": "socrata",
+      "enabled": true,
+      "domain": "data.cityofchicago.org",
+      "dataset": "ydr8-5enu",
+      "state": "IL",
+      "city": "CHICAGO",
+      "date_field": "issue_date",
+      "id_field": "id",
+      "signal_type": "building_permit",
+      "where": "reported_cost >= 50000 AND permit_type in ('PERMIT - NEW CONSTRUCTION','PERMIT - RENOVATION/ALTERATION')",
+      "amount_field": "reported_cost",
+      "title_fields": [
+        "permit_type",
+        "work_description"
+      ],
+      "detail_fields": [
+        "permit_",
+        "permit_type",
+        "street_number",
+        "street_direction",
+        "street_name",
+        "community_area",
+        "reported_cost"
+      ],
+      "entities": [
+        {
+          "name_field": "contact_{i}_name",
+          "type_field": "contact_{i}_type",
+          "index_range": [
+            1,
+            15
+          ],
+          "type_regex": "CONTRACTOR|OWNER|TENANT|BUSINESS|LESSEE|OCCUPANT",
+          "city_field": "contact_{i}_city",
+          "state_field": "contact_{i}_state",
+          "zip_field": "contact_{i}_zipcode",
+          "strict_person_filter": true
+        }
+      ],
+      "category_rules": [
+        {
+          "regex": "RESTAURANT|KITCHEN|COOKING|\\bHOOD\\b|BAKERY|CAFE|COFFEE|BREWERY|TAVERN|FOOD SERVICE|PIZZ",
+          "category": "food_service"
+        },
+        {
+          "regex": "MEDICAL|DENTAL|CLINIC|PHYSICIAN|VETERINAR|IMAGING|DIALYSIS|SURGERY|SURGICAL|OPTOMETR|URGENT CARE|LABORATORY",
+          "category": "medical"
+        },
+        {
+          "regex": "SINGLE FAMILY|DWELLING UNIT|RESIDENTIAL|APARTMENT|CONDO|TOWNHOUSE|COACH HOUSE",
+          "category": "residential"
+        },
+        {
+          "regex": "WAREHOUSE|MANUFACTUR|INDUSTRIAL|FACTORY|DISTRIBUTION|COLD STORAGE|LOADING DOCK|DATA CENTER",
+          "category": "industrial"
+        },
+        {
+          "regex": "AUTO REPAIR|CAR WASH|AUTO BODY|TIRE SHOP|COLLISION|AUTOMOTIVE",
+          "category": "auto_service"
+        },
+        {
+          "regex": "FITNESS|\\bGYM\\b|HEALTH CLUB|YOGA|PILATES",
+          "category": "fitness"
+        },
+        {
+          "regex": "RETAIL|STORE|SALON|SPA\\b",
+          "category": "retail_services"
+        },
+        {
+          "regex": "OFFICE",
+          "category": "office"
+        }
+      ],
+      "url_template": "https://data.cityofchicago.org/resource/ydr8-5enu.json?id={id}",
+      "license": "City of Chicago Data Portal Terms of Use (data provided 'as is'; reuse permitted, no endorsement implied): https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html"
+    },
+    {
+      "id": "chi_business_licenses",
+      "kind": "socrata",
+      "enabled": true,
+      "domain": "data.cityofchicago.org",
+      "dataset": "r5kz-chrr",
+      "state": "IL",
+      "city": "CHICAGO",
+      "date_field": "date_issued",
+      "id_field": "id",
+      "signal_type": "business_license",
+      "where": "application_type = 'ISSUE'",
+      "title_fields": [
+        "license_description",
+        "business_activity",
+        "doing_business_as_name"
+      ],
+      "detail_fields": [
+        "license_number",
+        "license_description",
+        "business_activity",
+        "address",
+        "doing_business_as_name",
+        "application_type"
+      ],
+      "entities": [
+        {
+          "name_field": "legal_name",
+          "role": "business",
+          "city_field": "city",
+          "state_field": "state",
+          "zip_field": "zip_code",
+          "skip_person_names": false
+        }
+      ],
+      "entity_id_fields": {
+        "chicago_account": "account_number"
+      },
+      "category_rules": [
+        {
+          "regex": "RETAIL FOOD|CONSUMPTION ON PREMISES|TAVERN|RESTAURANT|CATERER|FOOD|BAKERY|MOBILE FOOD",
+          "category": "food_service"
+        },
+        {
+          "regex": "MOTOR VEHICLE REPAIR|AUTO|TIRE|CAR WASH|VEHICLE",
+          "category": "auto_service"
+        },
+        {
+          "regex": "HEALTH|MEDICAL|MASSAGE|DENTAL|CLINIC|PHARMAC|TATTOO|BODY ART",
+          "category": "medical"
+        },
+        {
+          "regex": "MANUFACTUR|WAREHOUSE|INDUSTRIAL|WHOLESALE|PRINTING",
+          "category": "industrial"
+        },
+        {
+          "regex": "FITNESS|ATHLETIC|HEALTH CLUB|GYM",
+          "category": "fitness"
+        }
+      ],
+      "url_template": "https://data.cityofchicago.org/resource/r5kz-chrr.json?id={id}",
+      "license": "City of Chicago Data Portal Terms of Use (see chi_permits)."
+    }
+  ]
+}
