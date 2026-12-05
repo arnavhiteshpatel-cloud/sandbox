@@ -1,0 +1,75 @@
+TEAM M: SPECIALISED PHYSICAL-PRODUCT DISTRIBUTION (replacement/replenishment parts and consumables)
+Retrieved 2026-12-05. Budget used: about 19 web searches and 14 fetches. The shared web-search allowance for this session ran out partway through, and some supplier-terms questions stay UNKNOWN because of that (section 6). eBay item pages returned HTTP 403 to our fetcher, and eBay robots.txt disallows /sch/ search pages, so we did not scrape eBay. Every eBay "N sold" figure below comes from a search-engine summary of the listing page and is labelled THIRD-PARTY. Zoro product pages also returned 403.
+(findings.md could not be written in this environment, so this is findings.txt as the protocol allows.)
+
+1. BOTTOM LINE
+None of the 24 mechanisms we looked at passes the owner's gates as a BUILD. Consumables do fix one problem from the earlier rejection (C-01, MRO -> eBay dropship): used-up items have no surplus or used market, so the eBay price is not pushed below distributor cost. They do not fix the supply-side margin problem. Five things hold across every niche we tested:
+ 1) The places that sell by part number already sell direct online and get most of the search results. We ran 5 part-number queries and got 82 result links: about 68% were distributors or OEMs (Parts Town, WebstaurantStore, Airgas, Zoro, FreshWaterSystems, KaTom, McMaster) and only 18% were eBay or Walmart. Amazon never appeared, probably a limit of the search engine's index, so Amazon's share is UNKNOWN. [OBSERVED; serp_part_number_sample.csv; not Google, not click share]
+ 2) The dropship programs with real margins ban the marketplaces that bring buyers. Waterdrop gives "up to 50%" off with free shipping, but bans Amazon, eBay, Walmart, Wayfair, Newegg, Best Buy, Home Depot and Lowe's. Crystal Quest requires "your own e-commerce website". [OBSERVED] A margin you can only use on your own website means you must win your own traffic (SEO or ads), which earlier work already rejected.
+ 3) Brands control their sales channels. Hayward and Pentair run trade-only lines and MAP policies, pay for internet monitoring, and refuse warranties on products bought from unauthorised sellers. 3M requires a signed agreement and at least $20k/yr in purchases to be an authorised distributor. Goodman gives no warranty on products bought online (prior C-10). [THIRD-PARTY search excerpts of policy pages]
+ 4) Aftermarket makers sell direct and give resellers little. FridayParts' best "PRO" discount is 10%, and only at about 160k spend. Chinese plasma-consumable factories list on made-in-china.com. Vinyl-cutter blades are sold by Chinese eBay sellers at $8-22. [THIRD-PARTY]
+ 5) Each part number sells slowly, and eBay's fee takes most of a dropship discount. eBay charges 13.6% plus $0.40 per order [OBSERVED]. The best eBay ice-machine filter listings we found show 1-39 sales in total, not per month [THIRD-PARTY]. The WebstaurantStore equivalent gasket for True 810803 has 7 reviews at $53.99 [OBSERVED].
+How this differs from generic dropshipping, and how it doesn't: demand is better. It repeats (Hoshizaki: replace the cartridge "approximately every 21,000 gallons or 6-12 Months" [OBSERVED]), buyers search by an exact part number, and nobody resells used consumables. Supply is the same trap: a reseller with no volume gets a 10-25% discount, or a bigger discount that can't be used on marketplaces. The one structural exception we found is made-to-order parts: stock nobody holds, built by a fabricator, sold under thousands of OEM-equivalent part numbers. A listing script can cover that long tail, so software does real work there. It is the only lead we kept alive, and the supplier terms that would decide it are UNKNOWN.
+
+2. HOW BUYERS FIND A PART NUMBER TODAY [OBSERVED: we ran the queries on 2026-12-05; this counts links returned, not clicks; two queries were deliberately biased toward marketplaces]
+ Query                                         links  eBay/Walmart  Distributor/OEM  Aftermarket maker/factory
+ Everpure EV9612-56                              17        5              12                 0
+ True 810803 gasket (query named eBay/Amazon)    13        0              13                 0
+ Manitowoc K00337 / Hoshizaki 4HC-H ("amazon")   18        7              10                 0 (2 Zoro links are AFC compatibles)
+ Hypertherm 220941 / 220842                      17        3              11                 2
+ Tennant 1011456 / 1011232 squeegees             17        0              10                 7 (FridayParts)
+What it means: distributors already rank for part-number searches, and marketplace listings are a minority of results. A new eBay seller only reaches buyers who search on eBay itself. That is real but small for each SKU (THIRD-PARTY sold counters: Manitowoc K00338 11 sold at $70; Everpure i4000 1 sold at $126.86; 3M HF25-S 39 sold).
+
+3. FAST KILLS (one line each; full records in opportunities.jsonl)
+ M-05 Compatible filters via Waterdrop/Crystal Quest dropship: margin only on your own site; both ban Amazon/eBay/Walmart [OBSERVED]; acquisition falls back to SEO/ads, already rejected.
+ M-06 Plasma/welding/laser consumables (Hypertherm 220941/220842 compatibles): Chinese factories sell direct; OEM side goes through Airgas/McMaster ($9.30-10.20 for an OEM nozzle) [THIRD-PARTY]; no supplier margin for a reseller.
+ M-07 Vinyl-cutter blades (Roland/Graphtec CB09): $8-22 per pack, 54-236 cumulative sales per top listing [THIRD-PARTY]; about $3 net per order.
+ M-08 Floor-scrubber squeegees (Tennant 1011456/1011232): FridayParts sells direct worldwide; reseller discount at most 10% [THIRD-PARTY].
+ M-09 Pool chemical feeder parts (Hayward/Pentair): trade-only lines, MAP plus monitoring, warranty refused for unauthorised internet sellers [THIRD-PARTY].
+ M-10 HVAC equipment/parts: prior C-10, nothing new.
+ M-11 HVAC filters for specific units: bulky, shipping eats margin [ESTIMATED].
+ M-12 HVAC belts: commodity, no specific-unit lock-in [ESTIMATED].
+ M-13 Lab consumables: bought under contracts and punch-out catalogues; a newcomer can't get on vendor lists [ESTIMATED/THIRD-PARTY].
+ M-14 Dental/vet disposables: many are prescription devices (21 CFR 801.109, not re-verified today); commodity lines dominated by large dealers [ESTIMATED].
+ M-15 Scale calibration weights: durable, not consumable; recertification is a lab service [ESTIMATED].
+ M-16 Industrial sewing-machine parts: Chinese seller-dominated, low ticket [ESTIMATED].
+ M-17 Printer/plotter parts: OEM MAP, grey-market and counterfeit risk [ESTIMATED].
+ M-18 AED pads/batteries (Philips M5071A): Philips direct $89; Quill $80.09, Staples $124.29 [THIRD-PARTY]; prescription-device accessories; Philips "transition to Heartstream" notice.
+ M-19 Janitorial/office B2B via wholesaler dropship: Essendant left the independent dealer channel in Oct 2025 [THIRD-PARTY]; outside-sales model.
+ M-20 Parts Town Marketplace seller: requires "approved products" and sellers ship themselves [OBSERVED].
+ M-21 eBay heavy-equipment filter kits in the 3% fee category: $20 insertion fee per listing [OBSERVED] kills long-tail listing.
+ M-22 Distributor affiliate plus part-number reminder site: same as earlier pSEO/affiliate rejects.
+ M-23 Commercial kitchen hood baffle filters: bulky freight, distributor-dominated [ESTIMATED].
+ M-24 Restaurant filter auto-ship desk (B2B): see 4.3.
+
+4. DEEP DIVES
+4.1 M-01: OEM ice-machine/beverage filter cartridges via FreshWaterSystems blind dropship, sold on eBay
+ - Product and repeat cycle: Hoshizaki H9655-11 (4HC-H) cartridge for the H9320-51 system: "Replace approximately every 21,000 gallons or 6-12 Months" [OBSERVED]. Everpure i2000^2 (EV9612-22/-27), MC2 (EV9612-56), Manitowoc K-00337/K-00338.
+ - Prices vary widely between sellers [THIRD-PARTY search excerpts]: EV9612-56 is $99.29-104.26 at FreshWaterSystems, $136.55 at AllPoints and $195.22 list. i2000^2 is $109 at KaTom, $106.84 at Ckitchen, $129.99-177.99 at Zoro, $109 on eBay. 4HC-H is $120-150. Manitowoc K00337 is $53.
+ - Supply: FreshWaterSystems offers "a drop shipping service with a blind-label option for a nominal fee". Its neoSupply wholesale portal targets "Distributors and resellers ... approximately $1,000+ per month". Discount levels aren't published. Free shipping over $89. [OBSERVED]
+ - Unit economics [ESTIMATED]: sell at $109; cost $80 (assumes a 20% discount, UNKNOWN) plus a $5 blind fee; eBay fee $15.22; promoted listing 2% $2.18; returns 3% $3.27 -> net about $3.30 per unit (3%). With a 30% discount: about $13 (12%). $250/mo then needs 19-75 units a month, against 1-39 total sales on the best eBay listings.
+ - Verdict: REJECT.
+4.2 M-04: Made-to-order commercial refrigeration door gaskets by OEM part number, fabricator dropship, on eBay (top surviving lead)
+ - Why it's structurally different: nobody holds stock; the gasket is made to order; thousands of rarely-sold part numbers; an automated listing script maps the fabricator's cross-reference catalogue onto eBay part-number listings; the owner never touches the product.
+ - Demand: WebstaurantStore "True 810803 Equivalent Magnetic Door Gasket" $53.99 with 7 reviews [OBSERVED]. OEM $61.75 at Zoro; aftermarket $98.15 at AllPoints, $81.79 at PartsFE [THIRD-PARTY]. Parts Town notes the right part number depends on production date (True T-49 before 2005) [THIRD-PARTY], so fit questions are inherent.
+ - Supply terms: UNKNOWN (search budget ran out). This is the deciding unknown.
+ - Unit economics [ESTIMATED]: sell at $62; fabricator wholesale $28 (assumed); shipping $8; eBay fee $8.83; 8% remake/return allowance $5 -> net about $12 per order (19%). $250/mo needs about 21 orders a month.
+ - Monthly net [ESTIMATED]: d30 $0; d90 $0/$50/$150; d365 $0/$120/$350 (conservative/base/optimistic).
+ - Owner hours: 15-25 h setup; then 1.5-3 h/week. Capital: under $50 to start, about $200 order float, about $300 maximum loss.
+ - Legal: say "replacement for / fits" (nominative use), never "genuine"; no FDA/EPA/hazmat; Prop 65 status of the PVC compound UNKNOWN.
+ - Smallest experiment ($0, about 4 h): Terapeak (free in Seller Hub) 1-year sold data for the top 50 True/Traulsen/Beverage-Air gasket part numbers, plus wholesale/dropship price lists from 2-3 fabricators (the owner sends the emails; we did not contact anyone). PASS if at least 20 part numbers each sell 3+ a year at prices where landed cost is <=50% of the median sold price, AND a fabricator confirms blind dropship. Otherwise REJECT.
+ - Verdict: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE (confidence low).
+4.3 M-24: B2B filter auto-ship desk for small restaurants
+ - Per account [ESTIMATED]: about $220-330 a year revenue, about $45-80 gross profit; needs 40-65 accounts won by cold outreach. No response-rate evidence. Competitors: FreshWaterSystems "ReFresh" auto-delivery, ice-machine subscription firms, service techs. REJECT.
+4.4 M-02/M-03: compatible-filter brands (American Filter Co on Zoro; Waterdrop)
+ - AFC Everpure-I2000-compatible $64.99 against $109-178 for the OEM; AFC Hoshizaki 4HC-H compatible $91.39 [THIRD-PARTY]. AFC already sells through Zoro and its reseller terms are UNKNOWN. Waterdrop and Crystal Quest ban marketplaces [OBSERVED]. REJECT.
+
+5. RANKED RECOMMENDATIONS
+ 1) M-04 made-to-order gasket long-tail catalogue: PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. Run the $0 Terapeak plus price-list paper trade first. Expect it to fail on supplier terms or sales per SKU.
+ 2) Nothing else in this mandate is worth the owner's time now.
+
+6. OPEN UNKNOWNS (search budget exhausted)
+ - Gasket fabricator dropship and wholesale terms (decides M-04).
+ - FreshWaterSystems/neoSupply discount levels, blind-label fee, and whether reseller eBay listings are allowed.
+ - American Filter Co reseller terms.
+ - Amazon's share of part-number searches; Amazon Industrial referral fee (not re-verified today).

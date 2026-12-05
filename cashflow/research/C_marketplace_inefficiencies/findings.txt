@@ -1,0 +1,166 @@
+TEAM C: MARKETPLACE INEFFICIENCIES (findings, retrieved 2026-12-05)
+(Written as .txt because writing findings.md was refused by the environment, per protocol step 8.)
+
+Mandate: legitimate cross-marketplace price gaps, regional and liquidation channels, specialised used equipment, and quote-based buyers with binding prices. Can monitoring and listing be automated within platform rules? Settle textbook buyback (prior side-hustle #9).
+
+RESEARCH LIMITS
+- The shared web-search budget ran out mid-task; direct fetches of known URLs still worked.
+- Blocked or inaccessible: BookScouter blog (Cloudflare 403), BookScouter price tables (login needed), eBay search and sold pages (403), the eBay Browse overview page (403), eCampus (403), NICB and NCSL catalytic-converter pages (403). Card Kingdom policy URLs returned 404.
+- No buyback quote or eBay price for a real ISBN could be observed without creating accounts, which is forbidden. No numbers were invented.
+
+=====================================================================
+1. TEXTBOOK BUYBACK ARBITRAGE (eBay -> buyback vendors): HARD VERDICT = REJECT
+=====================================================================
+It is legal and mechanically sound, but at best a seasonal trickle (a few flips in Dec-Jan, near zero otherwise). It fails the sustainable $250/mo net gate by roughly 5-20x. Do not commit capital.
+
+1.1 Sell side (binding quotes)
+- [OBSERVED] api.bookscouter.com reads "BookScouter Lab Coming Soon": Cached Prices, Current Prices and Book Info APIs behind a TypeForm waitlist. No public API exists today.
+- [OBSERVED] bookscouter.com/pro: Pro costs $34.95/month and includes "Hot Flip Deals", which "analyzes [buy and sell vendor prices] and presents you with potential arbitrage deals". A testimonial on the page says it "doesn't have 100% accuracy rate". The same deals go to every subscriber.
+- [OBSERVED] BookScouter per-ISBN prices need a login ("Log in to view more data"). Checked: bookscouter.com/book/9780134093413 and /sell/9780135188743.
+- [OBSERVED, we called it] BooksRun sell-price API (https://booksrun.com/api/price/sell/{isbn}?key=) exists, but the key requires an affiliate sign-up. An unkeyed call returns "Wrong API access key". Docs: https://booksrun.com/page/api-reference
+- [OBSERVED] booksrun.com/robots.txt disallows /ajax/*, /user/* and /sell/cart/add*, and blocks ClaudeBot/GPTBot entirely. Scraping the web quote flow is therefore off-limits; only the keyed API is legitimate.
+- [OBSERVED] BooksRun help (updated 2026-02-13): a displayed quote "is not guaranteed until you submit the order... Once your order is submitted, the quote is guaranteed." Prices "may change from one day to the next — or even within hours."
+  https://booksrun.com/help/buyback/12166081-why-did-the-buyback-quote-for-my-book-decrease-on-the-same-day
+  Consequence: you can lock the quote by submitting the buyback order right after the eBay purchase, then ship within the 14-day window.
+- [OBSERVED] BooksRun ships on a free prepaid USPS/FedEx label; switching carrier deducts $5.49. https://booksrun.com/help/buyback/11648718-how-do-i-send-my-buyback-order-to-you
+- [OBSERVED] BooksRun pays after a 1-4 business-day inspection plus 1 business day, by PayPal, check or bank transfer; "During peak seasons, payment processing may be delayed." https://booksrun.com/help/buyback/11813776-when-can-i-expect-payment-for-my-buyback-order
+- [OBSERVED] BooksRun adjusts quotes for ISBN or condition mismatch. The seller has 72 h to accept or request a return, otherwise the adjustment is auto-accepted. https://booksrun.com/help/buyback/11794217-my-quote-was-adjusted-what-do-i-do
+- [OBSERVED] TextbookRush buyback terms (https://www.textbookrush.com/help/policies/buyback-terms.aspx):
+  - The quote is valid only if postmarked within 7 days.
+  - At most 6 pages may have writing.
+  - No water or spine damage, no custom editions, no used loose-leaf.
+  - Missing supplements mean "much lower value or no value at all".
+  - Items they are not buying are discarded; unacceptable items "will not be returned to you and will be recycled or donated".
+  - Suspected counterfeits are kept without payment.
+- [OBSERVED] sellbackyourbook.com now redirects to sell.worldofbooks.com/en-us.
+
+1.2 Buy side (eBay)
+- [OBSERVED] Browse API item_summary/search supports GTIN search with a 5,000 calls/day default. getItems is "Limited Release ... available only to select Partners".
+  https://developer.ebay.com/develop/api/buy/browse_api.md ; https://developer.ebay.com/develop/api/buy/api_call_limits
+- [OBSERVED text; ESTIMATED interpretation] The Buy API requirements page says: "The use of eBay's Buy APIs in production is intended for eBay partners only". Access goes through an EPN application with "no guarantee" of approval. A self-use sourcing scanner is a grey area.
+  https://developer.ebay.com/api-docs/buy/static/buy-requirements.html
+- [THIRD-PARTY, eBay docs search snippet] Sold data (Marketplace Insights) is still v1_beta and restricted to approved apps, so a scanner sees asking prices only.
+- [OBSERVED] Checkout and order APIs are limited release. Buying cannot be automated; a human clicks Buy.
+- [THIRD-PARTY] No US buyer protection fee was found. eBay has "no current plans to push U.S. seller fees onto buyers" (Aug 2026, shopifreaks.com). Australia's buyer fee started 12 May 2026 (ebay.com.au help id=5594).
+- [ESTIMATED] Buyer pays sales tax on eBay purchases; modelled at 7%.
+
+1.3 Market direction
+- [THIRD-PARTY] Simba via Freedonia: new course-material sales fall from $3.24B (2025) to $3.11B (2026) and $2.98B (2027). PIRG's 2026 report notes rapid growth in access codes and automatic billing.
+  https://www.freedoniagroup.com/State-College-Course-11206920/ ; https://studentpirgs.org/2026/02/10/fixing-the-broken-textbooks-market-fourth-edition/
+- [THIRD-PARTY, search snippet] Cornell Store ended in-store buyback in spring 2026. https://catalog.cornell.edu/general-information/textbooks/
+- [OBSERVED] Example of how cheap superseded editions are: BooksRun sells Campbell Biology 11th (9780134093413) used from $22.58 (Acceptable). Only current editions can carry a quote worth flipping. https://booksrun.com/9780134093413-campbell-biology-11th-edition
+
+1.4 Spreads observable today: UNKNOWN. No quote or eBay price could be read without accounts.
+
+1.5 Unit economics and volume [ESTIMATED]
+Assumptions:
+- Landed cost = 1.07 x (eBay item + $0-5 shipping) + $0.50 packing.
+- Vendor label is free.
+- Condition loss rate r = 10-20% (books rejected or downgraded; TextbookRush discards).
+- About 10 min of owner time per book.
+
+Results:
+- To net $10 on a $40 landed book at r = 15%, the quote must be about $59, roughly 48% above cost.
+- Such listings are seller mistakes: any eBay seller can check BookScouter for free. Paid tools (Pro Hot Flip Deals) already broadcast them to subscribers.
+- Flips available to a newcomer: 0-10/month in Dec-Jan and 0-3/month otherwise (low confidence).
+- At $8-12 net each, that is $0-100 in a peak month and about $10-40/month averaged over the year.
+- Hours fit the gate (<1 h/week); profit does not.
+
+1.6 Optional zero-capital falsification test (only if the owner wants closure)
+Setup: the owner creates a free eBay developer production keyset and a BooksRun affiliate API key.
+Run for 7 days in mid-December:
+- Watchlist: about 1,500 current-edition ISBNs taken from BooksRun's public sell-category pages.
+- Daily: BooksRun sell API per ISBN, plus eBay Browse GTIN search for BIN listings in Good+ condition.
+- Log every listing where quote >= 1.07 x (price + shipping) + $10.
+PASS: >= 15 qualifying listings that are still live 2 hours after detection, within 7 days. Otherwise close the idea permanently.
+Cost: $0, about 3 h of setup. Even a PASS only supports a seasonal side stream.
+
+=====================================================================
+2. SURVEY: 23 MECHANISMS
+=====================================================================
+C-01 Textbooks eBay -> buyback: REJECT (section 1).
+C-02 Vendor-to-vendor book arbitrage (BookScouter Hot Flip Deals): REJECT. The feed is sold to all Pro subscribers at $34.95/mo [OBSERVED], so there is no edge.
+C-03 MTG singles TCGplayer/Mana Pool -> Card Kingdom buylist: VALIDATE WITH A LOW-COST EXPERIMENT (section 3).
+C-04 Card Kingdom 30% store-credit loop: REJECT. Credit only becomes cash through extra reselling labour.
+C-05 Other TCG buylists (Pokemon etc.): PROMISING BUT REQUIRES ADDITIONAL EVIDENCE. No free public buylist feed found within budget.
+C-06 New sealed OEM toner (eBay) -> TonerBuyer: REJECT. New-cartridge quotes are given per list by form, text or email, not published; boxes are graded A-D; counterfeit risk. [OBSERVED] https://tonerbuyer.com/faq/
+C-07 Empty cartridges -> TonerBuyer list: REJECT. Pays $0.25-$1.00 each, minimum 8 laser or 25 inkjet, paid by check within 5 business days. [OBSERVED] https://tonerbuyer.com/empty-used-pricing-list/
+C-08 Bullion/scrap gold and silver -> dealer/refiner bids: REJECT. Dealer bids are below spot and eBay bullion trades at a premium [ESTIMATED, not fetched]; counterfeit risk.
+C-09 Catalytic converters: REJECT. State theft and licensing laws (specifics UNKNOWN; NICB/NCSL pages 403), physical handling, reputational risk.
+C-10 Phones/electronics buyback: REJECT (prior #10; no new evidence).
+C-11 Used test & measurement / lab equipment cross-channel: REJECT. No binding-price buyer, sold data restricted, testing and freight needed, fails the hours gate.
+C-12 Surplus PLC/automation modules -> eBay via consignor: prior status kept (profit-engine C-05); no new evidence.
+C-13 Medical-device parts: REJECT. FDA rules on prescription devices and servicing; liability.
+C-14 Liquidation pallets: REJECT (prior).
+C-15 Government surplus: REJECT (prior).
+C-16 Facebook Marketplace regional gaps: REJECT (prior C-09).
+C-17 Retail clearance regional stock gaps: REJECT. This is retail arbitrage with store visits; prior FBA failure.
+C-18 Sealed LEGO/collectibles held for retirement: REJECT. No binding buyer; capital and storage tied up for months.
+C-19 DVD/CD/game buyback: REJECT. Low per-item value [ESTIMATED].
+C-20 Diabetic test strip buyback: REJECT. Legal and ethical exposure.
+C-21 Gift cards: REJECT (prior #11).
+C-22 Calculator buyback: REJECT. Low ticket; not researched further.
+C-23 General eBay underpriced flipping: REJECT (prior #12).
+
+=====================================================================
+3. DEEP DIVE: MTG SINGLES -> CARD KINGDOM BUYLIST (C-03)
+=====================================================================
+Mechanism: Card Kingdom (CK) publishes binding near-mint (NM) buy prices and buy quantities for each card. Some cards sell on TCGplayer and Mana Pool below CK's buy price. Buy those cards, then sell them to CK. It is the textbook-buyback structure in a far more liquid market.
+
+What is new versus prior #14 (rejected because the TCGplayer API is closed and margins are thin): monitoring needs no TCGplayer API.
+- [OBSERVED] CK's full price list is public JSON with price_buy and qty_buying: https://api.cardkingdom.com/api/v2/pricelist. Its robots.txt is "Disallow:" with nothing listed. We downloaded 69 MB, created 2026-12-04 21:11.
+- [OBSERVED] MTGJSON AllPricesToday.json.gz (5.7 MB, 2026-12-04) carries free daily TCGplayer, Mana Pool, Cardmarket and CK prices.
+The thin-margin concern stands; see the numbers below.
+
+Measurements (snapshot 2026-12-04; reproducible with the CSVs in this folder):
+- [VERIFIED, two sources joined by us] 149,577 printings matched; CK is actively buying 90,137 of them.
+- Median ratio of CK buy price to TCGplayer retail: 0.60 ($1-5 cards), 0.68 ($5-20), 0.71 ($20-100).
+- [OBSERVED] 98 printings with CK buy price < $100 where CK pays >= 15% + $1 more than BOTH the TCGplayer and the Mana Pool price. Examples:
+  - Goblin Goon (Legions): CK $5.00 (qty 21) vs TCGplayer $3.07 / Mana Pool $2.70
+  - Living Death (Commander): CK $7.50 (qty 15) vs $4.24 / $5.21
+  - Consider (Special Guests): CK $6.90 (qty 31) vs $4.88 / $4.57
+- [ESTIMATED] Cost model: 7% tax, $0.30/card consolidated shipping, $0.20/card postage to CK, 20% of cards downgraded to EX at 85%. Result: median net $1.51/card, and about $580 one-time if 2 copies of each printing were bought (194 cards).
+- The largest raw "spreads" (Alpha/Beta cards, odd variants) look like condition-mix or mapping artefacts and were excluded.
+
+CK terms [THIRD-PARTY, search snippets of CK help pages; CK policy URLs 404'd to us]:
+- Every offer starts at NM; an EX card paid 85% in their example.
+- Ship within 7 days.
+- PayPal paid within 24 h of the order being finalised.
+- 30% bonus for store credit.
+- EX-or-lower cards can be returned on request within 3 days.
+Sources: https://cardkingdom.com/purchasing/how_to_sell ; https://cardkingdom.freshdesk.com/support/solutions/articles/3000093663-i-m-a-first-time-seller-how-do-i-sell-my-cards-
+
+Critical unknowns:
+(1) [UNKNOWN] Whether the MTGJSON TCGplayer "retail" figure is a market price or a lowest listing, and in which condition. If it mixes in LP/MP copies, the NM purchase price is higher and the gap closes.
+(2) [UNKNOWN] Whether gaps persist or refresh. CK reprices algorithmically and caps quantities.
+(3) [ESTIMATED] Competition: anyone can read the same free feeds.
+
+Economics [ESTIMATED]:
+- Base case $60-120/month net, optimistic about $150-250.
+- Owner time 1.5-2.5 h/week.
+- Working capital $300-800, turning over in 2-3 weeks.
+- Runs without Claude (Python cron job). Purchases are manual through normal checkout; selling to CK is manual.
+- Best case it is a portfolio component, not a standalone $250.
+
+Smallest experiment:
+- Stage A ($0, no sign-ups, 14 days): run the daily join. PASS if >= 40 new qualifying printings appear per week and >= 50% of gaps last >= 48 h.
+- Stage B (owner, about $150): buy 30-40 cards that qualify against the actual NM listing price on the day, then sell them to CK. PASS if realised net is >= $1.25/card after downgrades and owner time is <= 2 min/card.
+
+=====================================================================
+4. AUTOMATION WITHIN PLATFORM RULES
+=====================================================================
+- eBay: GTIN search via the Browse API (5,000/day). Production use is "intended for eBay partners only". No automated checkout.
+- BookScouter: API "coming soon"; prices need a login; Pro $34.95/mo.
+- BooksRun: keyed affiliate API; the web quote flow is robots-disallowed.
+- TextbookRush / eCampus: no public API found; eCampus blocks automated access.
+- Card Kingdom: public price list, robots allow; manual sell cart.
+- MTGJSON: free daily price files.
+- TonerBuyer: public HTML list for empties; new cartridges need a human quote.
+
+=====================================================================
+5. RANKING
+=====================================================================
+1. C-03 MTG -> Card Kingdom buylist: VALIDATE WITH A LOW-COST EXPERIMENT. Start with Stage A ($0).
+2. C-01 Textbook buyback: REJECT. Run the 1.6 test only for closure.
+3. 21 of 23 mechanisms rejected; C-05 and C-12 are parked pending evidence.
+Structural conclusion: binding-buyer arbitrage is visible to everyone through the same feeds, is bottlenecked by physical inspection of each unit, and buyers price in a 30-40% spread. As a category it does not reach $250/month net at <= 5 h/week alone.

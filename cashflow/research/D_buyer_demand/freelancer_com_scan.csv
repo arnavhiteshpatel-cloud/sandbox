@@ -1,0 +1,71 @@
+query,n_title_matched_projects_sampled(<=300 newest),posts_per_week_last30d,median_fixed_budget_mid_usd_last30d,median_bids_last30d,max_bids_last30d,awarded_or_wip_share_14_90d(proxy),newest_title
+301 redirect,16,0.0,,,,1/1,SMTP integration + M1 staging + Redirect module
+accessible pdf,3,0.2,19,6,6,1/2,Accessible PDF Remediation $15/Page Pdf
+address validation,1,0.0,,,,1/1,UK-Based Developer Needed – Royal Mail Address & Postcode Va
+amazon flat file,153,1.2,75,38,119,16/20,Amazon IN Non-Returnable Listings
+bank statement,51,1.2,20,41,78,14/22,Bank Statement Error Correction
+bigcommerce,46,0.9,322,183.0,263,6/10,BigCommerce Facebook Pixel & CAPI Integration
+closed caption,30,0.0,,,,1/1,Marathi Comedy SRT Captions
+color separation,9,0.0,,,,2/2,Vector Edits and Color Separation (PONY)
+data cleaning,37,7.7,158,53,554,7/24,Cleaning Website Polish Needed
+data migration,114,18.2,268,120.5,608,44/78,SmarrSuite Setup & Migration
+deduplication,8,0.5,500,130.0,176,3/3,Remove Duplicates from Product CSV
+dmarc,39,4.9,120,41,393,17/28,Email Marketing and B2B Sales Specialist
+dwg,43,10.0,75,25,245,8/20,"Architectural, Structural & MEP Construction Drawings for G+"
+dxf,17,2.6,75,44,97,7/13,2D AutoCAD / DXF Design - Modular CN Tower Metal Silhouette 
+edi,88,0.2,,8,8,1/2,Healthcare EDI Payer Connectivity Specialist
+embroidery digitizing,78,1.4,20,30.5,132,7/14,Digitize a Dog Portrait in Wilcom | 2-Inch DST File | Ongoin
+epub,17,1.2,20,32,96,13/16,Maquetación profesional de novela impresa y EPUB
+etsy to shopify,46,0.0,,,,6/6,Shopify & Etsy Launch Setup
+excel,13,3.0,209,42,117,,Microsoft Planner Premium & Excel Automated Bidirectional Sy
+fillable pdf,65,1.2,100,123,243,23/25,Edit PDF Form Fields
+gcode,62,0.2,20,19,19,,CNC Pocket Test G-Code
+gedcom,59,0.0,,,,,Extensive Ancestral Family Tree
+geocode,43,0.0,,,,1/1,Desktop Address Proximity Finder
+gis,52,2.6,146,43,244,19/24,Comprehensive GIS Layer Digitization
+gtfs,38,0.5,175,1.0,1,2/2,React website for GTFS MAP
+hl7,11,0.0,,,,,HL7 Healthcare Integration Software Engineer Needed
+hubspot migration,46,0.0,,,,1/1,Expert HubSpot Consultant Required
+iif,22,0.0,,,,,QuickBooks IIF Import Specialist
+invoice extraction,46,2.1,204,93,258,5/8,PDF Invoices to Excel Conversion
+json-ld,6,0.0,,,,,Video Schema & SEO Validation Fix
+kdp formatting,69,3.7,176,58.0,165,43/51,English Business Book KDP Formatting
+klaviyo,15,1.6,140,86,163,7/11,Klaviyo Welcome Email Creation
+kml,11,0.0,,,,1/1,KML Polygon Mapping Expert Needed
+latex,21,1.4,60,30.5,159,4/6,You will get a Quick Word to LaTeX conversion
+lidar,31,0.2,650,75,75,6/7,3D Laser Scan to Revit Model
+magento,59,0.9,270,232.0,339,15/18,Magento – Cursor / AI-Assisted Developer Required
+mail merge,14,0.5,14,39.0,50,4/4,Fix Word-Outlook Mail Merge
+mailchimp,19,0.7,140,102,210,16/17,Fix Namecheap Email & Mailchimp
+myob,51,0.2,268,33,33,5/8,MYOB Setup for Construction Business
+patent drawings,65,1.4,268,23.5,49,14/16,Rearward Mast Forklift Chassis US Patent #12473182
+pdf accessibility,5,0.2,19,6,6,3/4,Accessible PDF Remediation $15/Page Pdf
+pdf to csv,1,0.2,11,54,54,,PDF Survey Data to CSV
+pdf to dwg,69,14.2,140,43,245,22/41,CAD Conversion with Modifications
+pdf to excel,24,5.6,268,51.5,122,,100-Page PDF to Word Re-type
+podcast editing,81,6.1,90,35.0,123,52/72,Clean Podcast Video Editing
+point cloud,10,0.7,650,75,93,6/9,3D Model from Point Cloud
+power bi,95,8.6,140,53,197,51/72,Sales Performance Power BI Dashboard
+product feed,4,0.9,140,63.0,142,0/1,Dual-Arm Robotic Towel Feeding System
+quickbooks,37,7.7,268,43,123,9/21,QuickBooks Monthly Bookkeeping Services
+quickbooks desktop,22,0.5,575,59.5,68,2/2,QuickBooks 2021 Migration Guidance
+raster to vector,30,2.6,20,108,165,19/25,CorelDRAW Tea Packaging Vector Recreation
+sage,17,1.6,650,62,176,10/11,Sage 50 VirtualBox Migration Task
+salesforce migration,58,0.0,,,,2/2,Senior Salesforce CPQ Developer Needed -- 2
+scanned,58,11.7,268,42.0,245,3/32,Comprehensive GIS Layer Digitization
+schema markup,0,,,,,,
+shapefile,50,1.4,152,53.0,100,8/11,Comprehensive GIS Layer Digitization
+shopify import,45,0.5,246,125.5,208,11/11,Shopify Store Setup (150 Products Upload) + Instagram-to-Wha
+shopify migration,54,1.6,176,205,472,23/27,Shopify Theme Upgrade & Migration
+squarespace,41,2.6,140,184,418,31/39,Squarespace checkout customization
+stl,24,5.6,32,43.5,140,2/3,3D Printable RC Airplane Wing Design – Aerospace Engineering
+stl repair,81,0.7,20,31,65,4/6,Detailed 2025 Buick Envista ST stl
+subtitle,20,1.9,108,22.5,208,13/17,Optimize AI Video Subtitle Platform
+vectorize,87,2.1,92,103,200,48/53,Vectorize Six Heraldic Logos
+vpat,10,0.0,,,,,Diligencevault VPAT/ACR & Accessibility Audit
+wcag,11,0.9,288,157.5,266,9/10,Accessible PDF Remediation $15/Page Pdf
+wix to wordpress,56,8.4,148,154.5,443,29/44,Wix website optimization
+woocommerce,20,4.7,145,240.0,527,,WooCommerce Website – Bug Fixes & Improvements
+x12,32,0.2,,8,8,1/2,Healthcare EDI Payer Connectivity Specialist
+xbrl,90,0.0,,,,,MCA XBRL Filing Software Build
+xero,59,2.3,92,55.5,258,26/31,Xero Account Reconciliation Specialist

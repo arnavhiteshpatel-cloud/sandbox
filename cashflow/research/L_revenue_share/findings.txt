@@ -1,0 +1,251 @@
+TEAM L: REVENUE-SHARE AND CONTINGENCY RECOVERY: FINDINGS (2026-12-05)
+(findings.md could not be written in this environment; per protocol, this is findings.txt)
+
+MANDATE: the owner creates measurable value for an existing business and keeps a share of the recovered money or savings. The arrangement must be objectively measurable, contractually clear and must not need constant customer management.
+
+BOTTOM LINE
+Contingency recovery is a real market. Public bodies sign 50% contingency agreements, and incumbents charge 25-50% of recoveries. But NO vertical passes the owner's gates as a do-it-yourself service. Three things stop it:
+ 1. Carriers and platforms have shrunk or closed the easy pools. UPS's guarantee no longer covers Ground. UPS can refuse requests made by, or based on information from, third parties. Amazon now reimburses most claims automatically and has cut the windows to 60 days.
+ 2. The remaining pools need licensing or expertise and are guarded by funded incumbents: property tax (Ownwell, $50M raised) and Amazon recovery (Carbon6, Pattern, Threecolts, Helium 10).
+ 3. Inbound buyer demand pays hourly wages, not contingency. Upwork chargeback and shortage jobs pay $4-12/hr and draw 20-50 proposals.
+The one structure that fits the owner's constraints is a sub-agent (referral rep) for an established contingency auditor, selling utility and telecom audits to small public entities by email. We observed this model in a county board packet. It fails the 30-day gate, and the rep commission is UNKNOWN. Verdict: VALIDATE WITH A LOW-COST EXPERIMENT, low confidence. Everything else is rejected.
+
+SEARCH BUDGET: about 27 web searches and 6 fetches, plus 7 Upwork read-only searches (2 hit the rate limit). The shared web-search budget ran out mid-research. One planned search was not run: public board minutes showing actual utility-audit recovery amounts (see Open questions). FedEx's service-news page returned "access denied". Amazon's Seller Central help page returned only navigation. Neither is used as primary evidence.
+Primary excerpts: evidence_excerpts.txt. Upwork observations: upwork_observations.csv.
+
+======================================================================
+1. SURVEY: 21 MECHANISMS AND THE FAST KILLS
+======================================================================
+L-01 Parcel late-delivery and billing refund audit (own service). REJECT.
+     The UPS 2026 tariff limits the guarantee to air and international express services. UPS may refuse refunds "made by, or based on information obtained by, a party other than the payer". 15-day window; UPS charges for unfounded refund requests (OBSERVED). Incumbents charge 40-50%.
+L-02 Freight (LTL) invoice audit. REJECT.
+     Needs per-carrier contract and tariff knowledge. Fee data not found (UNKNOWN). The only Upwork signal was a startup paying $25 to learn how freight audits work.
+L-03 Utility bill audit and rate optimisation (own service). REJECT as an own service.
+     The 50% contingency market is real (OBSERVED). But one incumbent says "every utility bill is analyzed by an experienced auditor", and estimates take 4-8 weeks. That is tariff expertise, not deterministic code.
+L-04 Sub-agent/referral rep for an established utility and telecom contingency auditor, targeting small public entities. VALIDATE WITH A LOW-COST EXPERIMENT (deep dive 2.1).
+L-05 Telecom expense recovery (own service). REJECT.
+     Fees 20-50% of savings over 12-24 months (THIRD-PARTY). Small telecom bills, portal credentials, manual disputes. Folded into L-04.
+L-06 Sales and use tax reverse audit. REJECT.
+     Findings-based fees are restricted in some jurisdictions. Refund claims can trigger audits. Needs SALT expertise and powers of attorney. KPMG, Cherry Bekaert, LBMC and CLA compete.
+L-07 Recovering sales tax on utilities for exempt churches and nonprofits. REJECT.
+     The exemptions exist (Michigan MPSC, Mississippi DOR). But the fix is a free form filed with the utility. That is the same pattern the earlier red team rejected in M06: charging contingency for something the client can do free, with unsophisticated counterparties.
+L-08 Amazon FBA reimbursement recovery. REJECT (deep dive 2.3).
+L-09 Amazon 1P vendor shortage and chargeback recovery. REJECT.
+     Buyers on Upwork pay $8-12/hr (OBSERVED). Funded incumbents (Pattern, Carbon6, Threecolts, ChannelEngine, SPS). 2-year dispute cap. Manual proof-of-delivery work.
+L-10 E-commerce chargeback dispute service. REJECT.
+     Chargeflow takes 25% of wins (THIRD-PARTY). Upwork buyers pay $4-12/hr with 20-50 proposals (OBSERVED). Clientele mostly dropshippers.
+L-10b Chargeflow referral partner. REJECT standalone.
+     25% of Chargeflow's fee "starting for the first 6 months", or 30% for agencies (OBSERVED). Still needs an audience.
+L-11 Payment-processing fee audit. REJECT.
+     50/50 savings splits (THIRD-PARTY), but free analyses exist (Paychex, ISO agents). Savings need the client to switch or negotiate. Phone-heavy industry.
+L-12 SaaS and subscription waste audit. REJECT.
+     No contingency pricing found. Needs admin/SSO access (liability). Savings attribution disputable. Free tools exist.
+L-13 Residential property tax appeals. REJECT (deep dive 2.4).
+L-14 Small-commercial property tax appeals. REJECT.
+     Texas registration plus sponsor; Illinois PTAB attorneys only; Indiana certified representatives. Mail acquisition, seasonal, hearings.
+L-15 Unclaimed property for businesses. REJECT (prior M12; no new evidence).
+L-16 Business class-settlement claims. REJECT (prior M06; no new evidence).
+L-17 Marketplace fee audits (FBA dimensions, WFS). REJECT. Bundled into reimbursement suites.
+L-18 Accounts-payable duplicate-payment recovery. REJECT for SMBs.
+     Contingency 13.5-25% (THIRD-PARTY), but the model needs large AP volumes.
+L-19 Refund Retriever referral. REJECT. "For customers" only, no published terms (OBSERVED).
+L-20 Flat-fee self-serve audit report. REJECT. Prior pattern #37 plus the earlier SaaS acquisition failures.
+COUNT: 21 records, 20 rejected, 1 VALIDATE (L-04).
+
+======================================================================
+2. DEEP DIVES
+======================================================================
+2.1 L-04: REFERRAL REP FOR AN ESTABLISHED UTILITY/TELECOM CONTINGENCY AUDITOR, AIMED AT SMALL PUBLIC ENTITIES
+
+MECHANISM
+An established auditor does all the audit work, holds the client contract and collects its fee. Examples are TRI Utility Cost Reduction or National Utilities Refund (NUR). The owner sources clients by email and receives a share of the auditor's fee. The client pays nothing unless money is recovered.
+
+DEMAND EVIDENCE
+- OBSERVED: the Warren County NY Board of Supervisors Public Works packet of 2022-03-22 contains a presentation from "ST Network" for TRI Utility Cost Reduction Inc.:
+   * "we will not charge any fees, only receive 50% of the recovery and if there is no recovery there is nothing owed"
+   * needs only one bill, a signed LOA "to review past bills" and the agreement
+   * "up to 8 years of your billing history"; estimate in 4-8 weeks
+   * the presenter's contact is a personal gmail address, which shows the independent-rep model exists
+   We did NOT confirm that the county approved it or what was recovered (UNKNOWN).
+- OBSERVED: NUR's 2026 municipal flyer is hosted by the NY Association of Towns. It reads "NO RISK · NO OBLIGATION · PURELY CONTINGENT" and covers telecom, electric, gas, trash and water audits over 3-4 years.
+- THIRD-PARTY: "around 80% of our audits produce findings" (NUR); "87% success rate" (TRI).
+- THIRD-PARTY: Virginia state recovery-audit report, 20% contingency, bids from 13.5%.
+
+WHY THIS STRUCTURE
+- Data access is credential-free: a letter of authorization lets the auditor request billing history from the utility.
+- Finance officers' emails are public. A contingency contract needs no appropriation, so procurement friction is low.
+- The incumbent carries the expertise, the work and the collection. The model runs without Claude.
+
+UNIT ECONOMICS (ESTIMATED)
+- Recovery per small town or district: $5-20k, mid $8k (UNKNOWN).
+- Auditor fee: 50% = $4k (OBSERVED rate).
+- Rep share: 20-30% of the fee = $800-1,200 per client (UNKNOWN; the key unknown).
+- About 3 clients/yr gives $3,000/yr = $250/mo.
+- Funnel: 300 emails over 3 months; 1% become signed LOAs (ESTIMATED; no evidenced reply rate).
+- Payment timing: months 4-9 after signing.
+
+MONTHLY NET (ESTIMATED; conservative / base / optimistic)
+- d30:  0 / 0 / 0
+- d90:  0 / 0 / 200
+- d365: 0 / 200 / 700
+
+HOURS: setup about 10 h; steady state 2-3 h/week. Start-up cost about $0-30.
+
+GATES
+- Net >= $250/mo: borderline in base case.
+- <= 5 h/week: PASS.
+- <= $50 start: PASS.
+- First revenue <= 30 days: FAIL.
+- Email-only: RISK (boards may ask for a presentation).
+- No Claude needed: PASS.
+
+COLLECTION RISK
+Two layers: (1) the public entity must pay the auditor 50% of utility credits; (2) the auditor must report collections honestly to the rep. Mitigation: written reporting and audit rights, commission on fees collected, non-circumvention, and a lifetime-of-client clause.
+
+LEGAL
+Disclose the paid-rep relationship. No official-looking mail. Check state procurement and success-fee rules (UNKNOWN by state).
+
+CONTRACT TEMPLATES
+(a) Rep agreement with the auditor:
+    - commission and its base (fees collected), duration including forward savings
+    - monthly statements and audit rights
+    - non-circumvention, termination tail, independent-contractor/1099 terms
+    - no authority to bind; compliance with procurement and anti-kickback rules
+(b) The auditor's contingency agreement and LOA. Check that they include:
+    - fee only on amounts actually refunded or credited
+    - forward-savings baseline and period
+    - public-body appropriation or not-to-exceed clause
+(c) Data-handling note.
+
+SMALLEST EXPERIMENT (the owner does this; this team contacted no one)
+1. Week 1, $0, ~3 h: get written rep terms from TRI, NUR and 2-3 others, by email.
+   PASS: >= 20% of fee, the auditor does all work and collection, monthly reporting.
+   FAIL: no written terms or < 15%. Kill it.
+2. Weeks 2-8: 150 personalised emails to town and school-district finance officers in one state.
+   PASS: >= 3 signed LOAs in 60 days.
+   FAIL: < 1.
+CONFIDENCE: low.
+
+2.2 L-01: PARCEL REFUND AND BILLING AUDIT
+UPS 2026 Tariff/Terms, effective April 17, 2026 (OBSERVED; PDF downloaded and read):
+- s54 scope: the guarantee covers only Next Day Air Early, Next Day Air, Next Day Air Saver, 2nd Day Air A.M. and Worldwide Express services. Ground is not listed.
+- s54 third-party clause: "UPS reserves the right to refuse any request for a credit or refund when such request is either (a) made by, or (b) based on information obtained by, a party other than the payer of the Charges."
+- s54 window: notice within 15 calendar days.
+- s36: UPS may charge for refund requests on shipments that were delivered on time.
+- s53.1: 180-day invoice-adjustment window. Batch requests "without a substantial basis" mean "all requests of such requestor will be denied in their entirety".
+FedEx: the US page says the guarantee "for all other FedEx services will remain suspended until further notice" (THIRD-PARTY via search excerpt; FedEx's own page blocked us).
+Incumbents:
+- Refund Retriever: 50%/45%/40% by spend tier; no contract; "automatic payments" accepted (OBSERVED). It still advertises Ground refunds, which contradicts the UPS tariff.
+- 71lbs: 50% (THIRD-PARTY).
+VERDICT: REJECT.
+
+2.3 L-08: AMAZON FBA REIMBURSEMENT
+Policy changes (THIRD-PARTY: Leviathan Sellers citing Amazon forum posts):
+- 24 Jul 2024: nearly all warehouse lost/damaged and return claims are reimbursed proactively.
+- Effective 23 Oct 2024: fulfilment-centre claims within 60 days; returns 60-120 days; removal shipments 15-75 days.
+- 18 Dec 2024 announcement (effective ~Mar 2025): reimbursement at manufacturing cost; Amazon estimates it if no cost is entered.
+Competition is saturated. An Upwork title search for "FBA reimbursement" returned 0 jobs (OBSERVED). The owner's FBA attempt failed before.
+VERDICT: REJECT.
+
+2.4 L-13: PROPERTY TAX APPEALS
+- Ownwell represents "more than 50,000 properties" in Georgia at a 35% fee, about 25% of Fulton residential appeals (AJC, Jul 2025, THIRD-PARTY).
+- County officials publicly warned "Don't Be Fooled by Solicitors and Junk Mail!", citing mailers that "may appear to be official".
+- Ownwell raised $50M (Inman, Feb 2026, THIRD-PARTY). Texas traditional firms charge 40-50% (THIRD-PARTY).
+- Licensing: Texas requires 40 hours, an exam and sponsorship by a Senior Property Tax Consultant (TDLR). Illinois PTAB is attorneys only. Indiana requires certified representatives and contingency disclosure.
+- Acquisition is by mail; homeowners are a vulnerable-individual risk.
+VERDICT: REJECT.
+
+======================================================================
+3. CROSS-CUTTING ANSWERS
+======================================================================
+For each vertical: rate | typical recovery | data access | deterministic share | competition | email route.
+
+Parcel audit
+  rate 40-50% (OBSERVED/THIRD-PARTY) | 1-5% of parcel spend (vendor claim)
+  access: carrier credentials or exports | deterministic: high
+  competition: heavy; UPS hostile | email route: weak
+
+Freight audit
+  rate UNKNOWN | recovery UNKNOWN
+  access: invoices plus contracts | deterministic: medium
+  competition: established | email route: weak
+
+Utility audit
+  rate 50% (OBSERVED) | recovery: vendor claims
+  access: LOA, no credentials | deterministic: low-medium
+  competition: incumbents market to towns | email route: BEST, as a rep
+
+Telecom recovery
+  rate 20-50% (THIRD-PARTY) | 20-30% of spend (vendor claim)
+  access: bills/portal | deterministic: medium
+  competition: many | email route: bundle with utility
+
+Sales/use tax
+  rate %: not found | recovery UNKNOWN
+  access: ERP plus POA | deterministic: medium
+  competition: Big 4 and regional CPA firms | email route: weak
+
+Amazon FBA
+  rate: not verified | recovery: shrinking pool
+  access: Seller Central role | deterministic: high
+  competition: saturated | email route: weak
+
+Processing fees
+  rate: 50/50 (THIRD-PARTY) | recovery: vendor claims
+  access: statement PDFs | deterministic: high
+  competition: ISO agents, free analyses | email route: weak
+
+SaaS waste
+  rate: none found | recovery: vendor claims
+  access: admin/SSO | deterministic: medium
+  competition: platforms | email route: weak
+
+Property tax
+  rate 25-50% (THIRD-PARTY) | recovery varies
+  access: public data | deterministic: high
+  competition: Ownwell plus local firms | email route: mail-based; licensing
+
+Unclaimed property (business)
+  rate: caps 5-15% (prior M12) | recovery small
+  access: public lists | deterministic: high
+  competition: free state tools | email route: prior reject
+
+Chargebacks
+  rate 25% (THIRD-PARTY) | per dispute
+  access: app/processor access | deterministic: high
+  competition: saturated apps | email route: buyers pay $4-12/hr
+
+PAYMENT COLLECTION RISK
+Recovered money lands in the CLIENT's account: carrier credits, utility credits, Amazon reimbursements, tax refunds. The recoverer invoices afterwards and chases.
+Mitigations:
+- auto-debit or card authorisation at signing
+- fee calculated from the carrier's or utility's own credit report, only on amounts actually credited
+- net-15 terms with late interest
+- termination tail covering claims already filed
+Small claims for $500-2,000 costs more owner time than it recovers, so let an incumbent carry collection (L-04).
+
+CONTRACT TEMPLATES (if anything proceeds)
+1. Contingency agreement:
+   - scope and lookback; fee % on amounts actually received
+   - forward-savings definition, baseline and duration
+   - reporting; payment authorisation; termination tail
+   - confidentiality; no guarantee; limitation of liability
+   - public-body clauses (procurement, appropriation, not-to-exceed)
+2. LOA: read-only billing history, no authority to change service.
+3. Rep agreement (L-04).
+4. Data-handling addendum.
+5. ACH/card authorisation.
+
+======================================================================
+4. OPEN QUESTIONS (search budget exhausted)
+======================================================================
+- Board minutes showing approved municipal audits WITH recovered amounts. This is the key missing evidence for L-04.
+- Rep/agent commission terms at TRI, NUR and other auditors.
+- State limits on contingency contracts for public entities.
+- Current FedEx Service Guide wording on third-party requests (the page blocked us).
+
+======================================================================
+5. RANKED RECOMMENDATIONS
+======================================================================
+1. L-04: VALIDATE WITH A LOW-COST EXPERIMENT. Low confidence; fails the 30-day gate; base ~$200/mo at 12 months. Get written rep terms first. Kill it if < 20% of the fee or not in writing.
+2. Nothing else clears the gates. Every do-it-yourself contingency vertical is blocked by carrier/platform rules, licensing, expertise or funded incumbents.
