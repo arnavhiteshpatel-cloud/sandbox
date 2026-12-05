@@ -111,8 +111,35 @@ class Lab:
             times.append(time.time() - t)
             ranked[qid] = [it.pids for it in items]
             if keep_info:
+                info = dict(info)
+                info.pop("situation_entries", None)
+                info["items"] = [{"pids": it.pids, "work_id": it.work_id, "via": it.via, "score": round(it.score, 4),
+                                  "hazards": sorted(it.hazards), "why": it.why[:1]} for it in items]
                 infos[qid] = info
         return ranked, infos, times
+
+
+def parse_variant(spec: str):
+    """'full' | 'label=base{json overrides}' e.g. 'md0=full{"merge_decay": {"situation": 0}}'."""
+    label, _, rest = spec.partition("=")
+    if not rest:
+        return label, variant(label)
+    base, _, js = rest.partition("{")
+    over = json.loads("{" + js) if js else {}
+    return label, variant(base, **over)
+
+
+def picks_hook(path: str, k: int = 3):
+    picks = {}
+    for line in Path(path).read_text().splitlines():
+        if line.strip():
+            r = json.loads(line)
+            picks[r["qid"]] = r.get("ids") or []
+
+    def hook(qid, an, person):
+        an["situation_ids"] = picks.get(qid, [])[:k]
+        return an
+    return hook
 
 
 def variant(name: str, **over):
@@ -128,13 +155,34 @@ def main() -> None:
     ap.add_argument("--variants", default="full")
     ap.add_argument("--split", default="A")
     ap.add_argument("--mode", default="user")
+    ap.add_argument("--dump", default="", help="write per-query items (via, hazards) and grades to this JSONL")
+    ap.add_argument("--picks", default="", help="situation picks (tools/retrieval_lab/picks/*.jsonl) -> situation_ids")
+    ap.add_argument("--runs-out", default="", help="write run lines (score.py format) to this JSONL")
     a = ap.parse_args()
     lab = Lab()
     qids = lab.qids(a.split)
-    for v in a.variants.split(","):
-        ranked, _, times = lab.run(variant(v), qids, a.mode)
+    hook = picks_hook(a.picks) if a.picks else None
+    for spec in (a.variants.split(";") if ";" in a.variants or "{" in a.variants else a.variants.split(",")):
+        v, cfg = parse_variant(spec)
+        ranked, infos, times = lab.run(cfg, qids, a.mode, hook=hook, keep_info=bool(a.dump))
+        if a.runs_out:
+            bid = lab.lib.build_id()
+            with open(a.runs_out, "a") as f:
+                for qid, lst in ranked.items():
+                    f.write(json.dumps({"run": f"{a.mode}/{v}", "qid": qid, "library_build_id": bid,
+                                        "ranked": [{"pids": p} for p in lst]}, ensure_ascii=False) + "\n")
         r = lab.scorer.score(ranked)
         print(f"{a.split} {a.mode} {v:20} {fmt(r['summary'])} mean_s={sum(times) / len(times):.2f}", flush=True)
+        if a.dump:
+            with open(a.dump, "a") as f:
+                for qid, info in infos.items():
+                    for it in info["items"]:
+                        at = lab.scorer.atoms(it["pids"])
+                        m = [lab.scorer.qrels.match(qid, x, it["pids"][0].partition(":")[0]) for x in at]
+                        gs = [int(x["grade"]) for x in m if x]
+                        it["grade"] = (-1 if -1 in gs else max(gs)) if gs else None
+                    f.write(json.dumps({"variant": v, "qid": qid, **info,
+                                        "per_query": r["per_query"].get(qid)}, ensure_ascii=False, default=str) + "\n")
 
 
 if __name__ == "__main__":

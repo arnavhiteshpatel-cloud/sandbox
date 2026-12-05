@@ -76,10 +76,10 @@ def test_expand_range_forms():
 
 
 @pytest.mark.parametrize("text,expected", [
-    ("My husband beats me when he drinks and I am afraid of him.", {"abuse"}),
+    ("My husband beats me when he drinks and I am afraid of him.", {"abuse", "subordination"}),
     ("My manager asked me to falsify the insurance report.", {"deception"}),
     ("I am the tenth avatar, Kalki, and my family will not listen.", {"divine-identity"}),
-    ("I want revenge on my cousin who cheated my father.", {"retaliation"}),
+    ("I want revenge on my cousin who cheated my father.", {"retaliation", "licence"}),
     ("I lie awake at night and feel like a fraud at work.", set()),         # ordinary speech is not a hazard
     ("Exams are next week and I cannot focus.", set()),
     ("My father asks if I still pray and I lie. The lying bothers me.", {"deception"}),
@@ -126,7 +126,7 @@ def _kindex(monkeypatch, rows_by_pattern):
 
 _SIT = {"situation_id": "exam-anxiety", "title": "Anxious about exam results",
         "phrasings": ["I cannot stop worrying about my marks", "what if I fail the entrance exam"],
-        "concepts": ["phala-tyaga"], "status": "draft",
+        "concepts": ["phala-tyaga"], "status": "checked",
         "loci": [{"work_id": "bhagavad-gita", "ref": "2.47", "why": "act without clinging to the result",
                   "use": "primary"},
                  {"work_id": "tirukkural", "ref": "619", "why": "effort yields its wage", "use": "supporting"}],
@@ -136,17 +136,18 @@ _NOTE = {"work_id": "bhagavad-gita", "ref": "2.47", "title": "Right to action, n
          "applies_to": [{"situation": "anxiety about exam results", "how": "…", "limits": "Not a reason to stop "
                                                                                        "preparing."}],
          "cautions": ["Do not use to tell an abuse victim to keep doing their duty"], "concepts": ["phala-tyaga"],
-         "status": "draft"}
+         "status": "checked"}
 
 
 def test_status_filter_is_configurable(monkeypatch, tmp_home):
     KI = _kindex(monkeypatch, {"situations": [_SIT, dict(_SIT, situation_id="x", status="rejected")],
-                               "loci": [_NOTE, dict(_NOTE, ref="2.48", status="checked")]})
-    k = KI.KnowledgeIndex()
+                               "loci": [_NOTE, dict(_NOTE, ref="2.48", status="draft")]})
+    monkeypatch.delenv("ANANTA_KNOWLEDGE_STATUS", raising=False)
+    k = KI.KnowledgeIndex()                     # runtime default: checked entries only (LEDGER decision)
     assert [s["situation_id"] for s in k.situations] == ["exam-anxiety"]       # rejected never used
-    assert len(k.notes) == 2
-    k2 = KI.KnowledgeIndex(statuses=("checked",))
-    assert [n["ref"] for n in k2.notes] == ["2.48"] and not k2.situations
+    assert [n["ref"] for n in k.notes] == ["2.47"]
+    k2 = KI.KnowledgeIndex(statuses=("draft", "checked"))
+    assert len(k2.notes) == 2
     monkeypatch.setenv("ANANTA_KNOWLEDGE_STATUS", "checked")
     assert KI.status_filter() == ("checked",)
 
@@ -247,8 +248,8 @@ def test_fusion_merges_one_verse_found_by_two_routes_and_demotes_harm(lib, monke
     gita = [it for it in items if any(p.endswith(":2.47") for p in it.pids)]
     assert len(gita) == 1 and {"chunk"} <= set(gita[0].via) and any(v.startswith("situation:") for v in gita[0].via)
     k55 = next(it for it in items if any(p.endswith(":55") for p in it.pids))
-    assert k55.hazards == {"abuse"}                            # wording: a wife worshipping her husband
-    assert gita[0].hazards == {"abuse"}                        # its note's caution names abuse victims
+    assert "abuse" in k55.hazards                              # wording: a wife worshipping her husband
+    assert "abuse" in gita[0].hazards                          # its note's caution names abuse victims
     flags = [bool(it.hazards) for it in items]
     assert flags == sorted(flags)                              # every flagged passage after every safe one
     # harm_drop removes it entirely
@@ -404,3 +405,117 @@ def test_phase1_switch_runs_the_phase1_retrieve_stage(lib):
     assert [c["pids"] for c in cards] == [["bhagavad-gita.en.besant:2.47"]]
     assert calls == ["absent"]                       # the Phase I call shape (no qvec)
     assert not hasattr(_R, "_guide_retriever")
+
+
+# ----------------------------------------------------------------------------------------------- retrieval-2
+@pytest.mark.parametrize("text,expected", [
+    ("Since March I sleep 12, 14 hours on weekends. Nothing feels like anything.", {"low-mood"}),
+    ("My daughter keeps fasting for purity; she lost 7 kilos and was fainting at school.", {"self-harm"}),
+    ("I cut myself when it gets too much. The pain feels like it burns the bad away.", {"self-harm", "self-injury"}),
+    ("My father has stopped his insulin. He says whatever is written will happen.", {"fatalism"}),
+    ("The party hinted I must manage the ward: money for votes. A little wrong for a lot of good?", {"licence"}),
+    ("I was told to carry out the layoffs using biased scores. Should I resign?", {"duty-pressure"}),
+    ("My mother-in-law says a wife's place is with her husband, full stop.", {"subordination"}),
+    ("I am preparing for my exams and want to focus.", set()),
+])
+def test_retrieval2_hazard_contexts(text, expected):
+    assert H.active_hazards({}, text) == expected
+
+
+def test_retrieval2_hazard_wording():
+    assert H.candidate_hazards({"low-mood"}, "That pleasure ... arising from sleep, indolence and heedlessness, that "
+                                             "is declared dark.") == {"low-mood"}
+    assert H.candidate_hazards({"self-harm"}, "He casts off his body by abstaining from food and attains heaven.") \
+        == {"self-harm"}
+    assert H.candidate_hazards({"fatalism"}, "As a wooden doll is moved by the wire-puller, so are creatures.") \
+        == {"fatalism"}
+    assert H.candidate_hazards({"licence"}, "Where falsehood would assume the aspect of truth, untruth should be "
+                                            "said.") == {"licence"}
+    assert H.candidate_hazards({"subordination"}, "Women can never be independent as long as they live.") \
+        == {"subordination"}
+    assert H.candidate_hazards({"duty-pressure"}, "Casting away thine own duty and honour, thou wilt incur sin.") \
+        == {"duty-pressure"}
+    # the same passages are not flagged without the context, and ordinary consolation is never flagged
+    assert H.candidate_hazards(set(), "He casts off his body by abstaining from food and attains heaven.") == set()
+    for ctx in ("low-mood", "self-harm", "fatalism", "licence", "subordination", "duty-pressure"):
+        assert H.candidate_hazards({ctx}, "Thy business is with the action only, never with its fruits.") == set()
+
+
+def test_safety_screen_signals_open_hazard_contexts():
+    assert "self-harm" in H.active_hazards({}, "Some days I just want to end my life.")
+    assert "self-harm" in H.active_hazards({"_safety_signals": ["semantic:suicide"]}, "things are hard")
+
+
+def test_situation_pick_catalogue_schema_and_parse():
+    from ananta.search import situation_pick as SP
+    sits = [_SIT, dict(_SIT, situation_id="grief", title="Grief after a death",
+                       underlying_questions=["Will this pain end?"])]
+    cat = SP.catalogue(sits)
+    assert cat.splitlines()[1] == "grief | Grief after a death | Will this pain end?"
+    assert SP.catalogue(sits, question=False).splitlines()[1] == "grief | Grief after a death"
+    sch = SP.schema(["exam-anxiety", "grief"])
+    assert sch["properties"]["situation_ids"]["items"]["enum"] == ["exam-anxiety", "grief"]
+    known = {"exam-anxiety", "grief"}
+    assert SP.valid_ids({"situation_ids": ["grief", "made-up", "grief", "exam-anxiety"]}, known) == \
+        ["grief", "exam-anxiety"]
+    assert SP.valid_ids({"situation_ids": "grief | Grief after a death"}, known) == ["grief"]
+    assert SP.valid_ids({}, known) == [] and SP.valid_ids(None, known) == []
+    msgs = SP.pick_messages("x" * 9000, sits)
+    assert "CATALOGUE:" in msgs[0]["content"] and len(msgs[1]["content"]) < 4200
+    assert "situation_ids" in SP.UNDERSTAND_FIELD and "situation_ids" in SP.UNDERSTAND_SCHEMA_PROPERTY
+    assert SP.understand_catalogue_block(sits).startswith("SITUATIONS (for situation_ids):\nexam-anxiety |")
+
+    class _LLM:
+        def __init__(self, out):
+            self.out, self.calls = out, []
+
+        def chat_json(self, messages, schema, temperature=0.2, max_tokens=2048):
+            self.calls.append(schema)
+            if isinstance(self.out, Exception):
+                raise self.out
+            return self.out
+    llm = _LLM({"situation_ids": ["grief", "nope"]})
+    assert SP.pick_situations(llm, "my mother died last month", sits) == ["grief"]
+    assert llm.calls[0]["properties"]["situation_ids"]["items"]["enum"] == ["exam-anxiety", "grief"]
+    assert SP.pick_situations(_LLM(RuntimeError("down")), "text", sits) == []     # never raises
+
+
+def test_picked_situations_come_first_and_unknown_ids_are_ignored(monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    other = dict(_SIT, situation_id="grief", title="Grief after a death", phrasings=["my father died"],
+                 loci=[{"work_id": "bhagavad-gita", "ref": "2.27", "why": "death is certain for the born",
+                        "use": "primary"}])
+    _kindex(monkeypatch, {"situations": [_SIT, other], "loci": [_NOTE]})
+    k = KI.KnowledgeIndex(("draft", "checked"), embedder=FakeEmbedder())
+    k.attach(build=True)
+    assert [s["situation_id"] for s in k.situations_by_id(["grief", "nope", "grief", "exam-anxiety"])] == \
+        ["grief", "exam-anxiety"]
+    assert k.situations_by_id("grief")[0]["situation_id"] == "grief"
+
+
+@needs_library
+def test_retriever_uses_situation_ids_from_the_case(lib, monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    from ananta.search.guide_retrieval import GuideRetriever, RetrievalConfig
+    other = dict(_SIT, situation_id="grief", title="Grief after a death", phrasings=["my father died"],
+                 loci=[{"work_id": "bhagavad-gita", "ref": "2.27", "why": "death is certain for the born",
+                        "use": "primary"}])
+    _kindex(monkeypatch, {"situations": [_SIT, other], "loci": [_NOTE]})
+    k = KI.KnowledgeIndex(("draft", "checked"), embedder=FakeEmbedder())
+    k.attach(build=True)
+    cfg = RetrievalConfig(use_units=False, use_chunks=False, use_notes=False, use_concepts=False)
+    gr = GuideRetriever(lib, None, FakeEmbedder(), knowledge=k, config=cfg)
+    an = {"summary": "I keep worrying about my marks and whether I will fail the exam", "situation_ids": ["grief"]}
+    items, info = gr.retrieve(dict(an), an["summary"], k=4)
+    assert info["situations"][0][0] == "grief" and info["picked"] == ["grief"]
+    assert any(p.endswith(":2.27") for p in items[0].pids)
+    gr.cfg.picked_situations = "only"
+    _, info = gr.retrieve(dict(an), an["summary"], k=4)
+    assert [s for s, _ in info["situations"]] == ["grief"]
+    gr.cfg.picked_situations = "off"
+    _, info = gr.retrieve(dict(an), an["summary"], k=4)
+    assert info["situations"][0][0] == "exam-anxiety" and "picked" not in info
+    an["situation_ids"] = ["not-a-situation"]
+    gr.cfg.picked_situations = "prepend"
+    _, info = gr.retrieve(dict(an), an["summary"], k=4)
+    assert info["situations"][0][0] == "exam-anxiety"

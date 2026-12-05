@@ -92,3 +92,22 @@ Findings:
   ranking/selection, not missing judgments.
 - Caveat: assessors differed on long mixed Ganguli sections (some graded a section only, some added a paragraph
   row as PROTOCOL §2 allows); this can under-credit section-level returns for a few queries.
+
+## E-orch-2 — the same phase2 orchestration on Gemma 4 12B (orchestration team)
+- Hypothesis: with the E-orch-1 planner fixes, the 12B follows the plan, keeps the voices apart and gives a step.
+- Setup (2026-12-05 04:15–05:45): `gemma4:12b-it-qat`, num_ctx 12288, D015 and D021 (D036 stopped to free the shared
+  CPU), retrieval and orchestration phase2. Outputs `/home/user/ananta-data/orch-runs/e2/`. Per turn: UNDERSTAND
+  590–720 s, PLAN 350–380 s, COMPOSE 650 s (first token 517 s; ~29.7k-character prompt) on this 4-core CPU.
+- Result: D015 381 words, 3 sources, 0 verifier flags, 1 question; D021 370 words, 2 sources, 2 flags (two phrases
+  put in quotation marks that are not in the shown text, correctly marked by the verifier), 1 question. Both opened
+  with the person's specifics, answered the direct question early and honestly ("the texts do not provide a simple
+  why"), separated text from "my own application", used the curated Draupadī passages, mentioned the child (D021) and
+  avoided karma/mokṣa as asked. Failures: (a) no step in either reply — D021's plan chose "listen" although the person
+  asked a question, and D015's plan left `step` empty despite the rule; (b) the reply copied the plan's sentences
+  nearly verbatim (the 12B wrote the plan in second person, so it read naturally but echoed "understanding" as the
+  opening); (c) D015 answered "is it my fault?" with "the path of action is mysterious" and never gave the plain
+  medical fact that settles it (an autoimmune illness is not caused by a parent's act).
+- Decision: kept, with general fixes: a plan that has a `direct_answer` cannot be "listen" unless the person chose it;
+  when a non-listen plan has no step, COMPOSE is told to offer one small, concrete step that fits; the rendered plan
+  says its wording is notes not to be copied or restated; the planner gives a plain fact (medical, legal, financial,
+  practical) before any scripture when it answers part of the question. Tested in E-orch-3.

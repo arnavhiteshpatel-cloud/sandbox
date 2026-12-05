@@ -70,6 +70,7 @@ class RetrievalConfig:
     # situations named by the language model (analysis["situation_ids"]: the UNDERSTAND field or
     # situation_pick.pick_situations; docs/phase2/changes/retrieval-2.md). "prepend": the model's picks first, then
     # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
+    merge_decay: dict = field(default_factory=dict)     # per source, see _fuse (empty = plain sums)
     picked_situations: str = "prepend"
     k_picked: int = 3
     picked_weight: float = 1.0
@@ -254,7 +255,7 @@ class GuideRetriever:
                     lists.append(("focus", cfg.weights["chunk"] * 1.2, items))
         info["timing"]["search"] = round(time.time() - t1, 3)
         # ---- fusion
-        pool = self._fuse(lists, cfg.rrf_k)
+        pool = self._fuse(lists, cfg.rrf_k, cfg.merge_decay)
         exclude = exclude_pids or set()
         pool = [it for it in pool if not (set(it.pids) & exclude)]
         if at_risk_filter is not None:
@@ -344,8 +345,13 @@ class GuideRetriever:
 
     # ---------------------------------------------------------------- fusion / selection
     @staticmethod
-    def _fuse(lists: list[tuple[str, float, list[Item]]], rrf_k: float) -> list[Item]:
+    def _fuse(lists: list[tuple[str, float, list[Item]]], rrf_k: float, decay: dict | None = None) -> list[Item]:
+        """Weighted RRF. `decay[name]` (default 1 = plain sum): when several lists of one source (e.g. several matched
+        situations) carry the same passage, its gains from that source are added best first with weights 1, d, d², …
+        (d = 0: only the best counts), so a verse listed by many situations is not lifted by their number alone."""
         pool: list[Item] = []
+        decay = decay or {}
+        contrib: dict[int, dict[str, list[float]]] = {}
         for name, w, items in lists:
             seen_here: set[int] = set()
             for rank, it in enumerate(items):
@@ -359,17 +365,23 @@ class GuideRetriever:
                     it.score = gain
                     pool.append(it)
                     seen_here.add(len(pool) - 1)
+                    contrib[len(pool) - 1] = {name: [gain]}
                     continue
                 if tgt in seen_here:
                     continue                    # the same list counts once per passage
                 seen_here.add(tgt)
                 p = pool[tgt]
                 p.score += gain
+                contrib[tgt].setdefault(name, []).append(gain)
                 p.via += [v for v in it.via if v not in p.via]
                 p.why += [x for x in it.why if x not in p.why]
                 p.cautions += [x for x in it.cautions if x not in p.cautions]
                 if p.note is None and it.note is not None:
                     p.note = it.note
+        if any(d != 1.0 for d in decay.values()):
+            for j, it in enumerate(pool):
+                it.score = sum(sum(g * decay.get(n, 1.0) ** i for i, g in enumerate(sorted(gs, reverse=True)))
+                               for n, gs in contrib[j].items())
         pool.sort(key=lambda it: -it.score)
         return pool
 

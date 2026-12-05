@@ -117,10 +117,17 @@ def test_render_plan_takes_speakers_from_the_library_not_the_model():
 def test_render_plan_asks_for_a_step_when_the_plan_gave_none_unless_listening():
     think = PL.render_plan(PL.parse_plan(dict(GOOD_PLAN, need="think", step=""), _cards()), _cards())
     assert "none was planned; offer one small, concrete thing" in think
-    listen = PL.render_plan(PL.parse_plan(dict(GOOD_PLAN, need="listen", step=""), _cards()), _cards())
+    listen = PL.render_plan(PL.parse_plan(dict(GOOD_PLAN, need="listen", step="", direct_answer=""), _cards()), _cards())
     assert "One concrete next step" not in listen
     given = PL.render_plan(PL.parse_plan(GOOD_PLAN, _cards()), _cards())
     assert "none was planned" not in given
+
+
+def test_listen_with_a_direct_answer_becomes_think_unless_chosen():
+    raw = dict(GOOD_PLAN, need="listen", step="")
+    assert PL.parse_plan(raw, _cards())["need"] == "think"
+    assert PL.parse_plan(dict(raw, direct_answer=""), _cards())["need"] == "listen"
+    assert PL.parse_plan(raw, _cards(), mode="listen")["need"] == "listen"
 
 
 def test_render_plan_marks_its_wording_as_notes_not_to_copy():

@@ -222,6 +222,9 @@ def parse_plan(raw, cards: list[dict], analysis: dict | None = None, mode: str |
     need = raw.get("need") if raw.get("need") in P.PLAN_MODES else CASE_NEED.get(analysis.get("need"), "think")
     cm = chosen_mode(mode)
     length = raw.get("length") if raw.get("length") in LENGTH_WORDS else None
+    if need == "listen" and not cm and _cap(raw.get("direct_answer"), 500):
+        # A plan that answers a direct question is not "only listen": the person asked something (E-orch-2).
+        need = "think"
     if cm:
         need = cm
         if length is None or (cm == "listen" and length == "long") or (cm == "scripture" and length == "short"):
