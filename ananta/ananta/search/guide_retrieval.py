@@ -67,6 +67,12 @@ class RetrievalConfig:
     chunk_k: int = 8
     unit_k: int = 15
     max_queries: int = 8
+    # situations named by the language model (analysis["situation_ids"]: the UNDERSTAND field or
+    # situation_pick.pick_situations; docs/phase2/changes/retrieval-2.md). "prepend": the model's picks first, then
+    # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
+    picked_situations: str = "prepend"
+    k_picked: int = 3
+    picked_weight: float = 1.0
 
 
 @dataclass
@@ -184,13 +190,24 @@ class GuideRetriever:
                 info["timing"]["rerank_situations"] = round(time.time() - t_r, 3)
         elif texts:
             matched = self.kindex.match_lexical(texts)
+        picked = self.kindex.situations_by_id(analysis.get("situation_ids") or [])[:cfg.k_picked] \
+            if cfg.picked_situations != "off" else []
+        if picked:
+            ids = {s["situation_id"] for s in picked}
+            rest = [] if cfg.picked_situations == "only" else \
+                [m for m in matched["situations"] if m[0]["situation_id"] not in ids]
+            matched["situations"] = [(s, 1.0, 0.0) for s in picked] + rest
+            info["picked"] = sorted(ids)
         info["situations"] = [(s["situation_id"], round(sim, 3)) for s, sim, _ in matched["situations"]]
         info["situation_entries"] = [s for s, _, _ in matched["situations"]]
         resolve = lambda c: self._resolve(c, case_vec, query_text)        # noqa: E731
         if cfg.use_situations:
             for rank, lst in enumerate(self.kindex.situation_candidates(matched["situations"])):
                 items = [it for it in (resolve(c) for c in lst) if it]
-                lists.append(("situation", cfg.weights["situation"] * (1.0 / (1.0 + 0.3 * rank)), items))
+                w = cfg.weights["situation"] * (1.0 / (1.0 + 0.3 * rank))
+                if rank < len(picked):
+                    w *= cfg.picked_weight
+                lists.append(("situation", w, items))
         if cfg.use_notes and matched["notes"]:
             items = [it for it in (resolve(c) for c in self.kindex.note_candidates(matched["notes"])) if it]
             lists.append(("note", cfg.weights["note"], items))

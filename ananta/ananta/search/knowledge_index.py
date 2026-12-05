@@ -232,6 +232,18 @@ class KnowledgeIndex:
                         if float(best[i]) >= top - margin]
         return out
 
+    def situations_by_id(self, ids) -> list[dict]:
+        """The (status-filtered) situations with these ids, in the given order; unknown ids are skipped."""
+        if not hasattr(self, "_sit_by_id"):
+            self._sit_by_id = {s["situation_id"]: s for s in self.situations}
+        out, seen = [], set()
+        for i in ids if isinstance(ids, (list, tuple)) else [ids]:
+            s = self._sit_by_id.get(str(i).strip())
+            if s is not None and s["situation_id"] not in seen:
+                seen.add(s["situation_id"])
+                out.append(s)
+        return out
+
     @staticmethod
     def situation_doc(s: dict) -> str:
         """What the cross-encoder reads for a situation: title, underlying questions, a few phrasings."""
