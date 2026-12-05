@@ -76,6 +76,68 @@ def _norm_ref(ref) -> str:
     return str(ref or "").strip().replace("–", "-").replace(":", ".")
 
 
+_LEX_W = re.compile(r"[a-z]{3,}")
+_LEX_STOP = frozenset("the and for that this with from have they them their what when which would could should there "
+                      "these those into about does said says your more also than then only such very been were will "
+                      "shall just like feel want know dont really even still much because how who why can not but all "
+                      "our out are was has had you she her him his its it's i'm i've didn't don't can't won't one get "
+                      "got now any some way being make made other over own same too yes yet ever never every most many"
+                      .split())
+
+
+_LEX_RAW = re.compile(r"[^\W\d_]+(?:'[a-z]+)?")
+
+
+def lex_tokens(text: str) -> list[str]:
+    """Content words for situation BM25 (retrieval-3): lower-cased words, English stop words dropped, then each
+    word folded to the library's phonetic key (textutil.fold: 'Kṣamā' = 'kshama', 'dharm' = 'dharma'), 3+ letters,
+    cut to 6 letters (a crude stem: 'inheritance'/'inherited' -> 'inhert')."""
+    from ..textutil import fold
+    out = []
+    for w in _LEX_RAW.findall(str(text or "").lower()):
+        if w in _LEX_STOP:
+            continue
+        f = fold(w).replace(" ", "")
+        if len(f) >= 3 and _LEX_W.fullmatch(f):
+            out.append(f[:6])
+    return out
+
+
+class _BM25:
+    """Okapi BM25 over one bag of words per owner (k1 1.2, b .75); query terms counted once."""
+
+    def __init__(self, docs: list[list[str]], k1: float = 1.2, b: float = 0.75):
+        self.n = len(docs)
+        self.len = np.array([len(d) for d in docs], dtype=np.float32)
+        avg = float(self.len.mean()) if self.n else 1.0
+        self.norm = k1 * (1 - b + b * self.len / (avg or 1.0))
+        self.k1 = k1
+        df: dict[str, int] = defaultdict(int)
+        self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        for i, d in enumerate(docs):
+            tf: dict[str, int] = defaultdict(int)
+            for w in d:
+                tf[w] += 1
+            for w, f in tf.items():
+                df[w] += 1
+                self.postings[w].append((i, f))
+        self.idf = {w: float(np.log(1 + (self.n - c + 0.5) / (c + 0.5))) for w, c in df.items()}
+
+    def scores(self, terms) -> np.ndarray:
+        out = np.zeros(self.n, dtype=np.float32)
+        for w in set(terms):
+            idf = self.idf.get(w)
+            if idf is None:
+                continue
+            for i, f in self.postings[w]:
+                out[i] += idf * f * (self.k1 + 1) / (f + self.norm[i])
+        return out
+
+
+# situation fields read by the lexical matcher (the curated descriptions of the life situation; not the loci)
+LEX_FIELDS = ("title", "phrasings", "underlying_questions", "tensions")
+
+
 @dataclass
 class Candidate:
     work_id: str
@@ -191,6 +253,23 @@ class KnowledgeIndex:
         self._owner = np.array([d[1] for d in self._docs])
         return True
 
+    def situation_lexical(self, text: str) -> np.ndarray:
+        """BM25 of each situation (title, phrasings, underlying questions, tensions as one bag of words) against the
+        text (retrieval-3)."""
+        if getattr(self, "_bm25", None) is None:
+            docs = []
+            for s in self.situations:
+                words: list[str] = []
+                for f in LEX_FIELDS:
+                    v = s.get(f)
+                    for t in ([v] if isinstance(v, str) else list(v or [])):
+                        words += lex_tokens(t)
+                for t in self.extra_phrasings.get(s["situation_id"], []):
+                    words += lex_tokens(t)
+                docs.append(words)
+            self._bm25 = _BM25(docs)
+        return self._bm25.scores(lex_tokens(text))
+
     @property
     def ready(self) -> bool:
         return self._mat is not None
@@ -249,7 +328,8 @@ class KnowledgeIndex:
         return out
 
     def match(self, qvecs: list[np.ndarray], k_situations: int = 3, k_notes: int = 12, k_concepts: int = 4,
-              margin: float = 0.035, situation_top: int = 3, hub_penalty: float = 0.0, hub_k: int = 0) -> dict:
+              margin: float = 0.035, situation_top: int = 3, hub_penalty: float = 0.0, hub_k: int = 0,
+              lex_text: str = "", lex_weight: float = 0.0) -> dict:
         """Situations, locus notes and concepts nearest to the case. A match is kept only within `margin` cosine of
         the best of its kind (e5 cosines are compressed into ~0.75–0.92, so relative closeness is what tells).
         Situations score by the mean of their `situation_top` best-matching phrasings."""
@@ -264,6 +344,17 @@ class KnowledgeIndex:
             best = self._best_per_owner(qvecs, kind, len(items), top=top_n)
             if kind == "S" and hub_penalty:
                 best = best - hub_penalty * self.situation_hubness(hub_k, top_n)
+            if kind == "S" and lex_weight and lex_text:
+                # retrieval-3: dense and lexical evidence on one scale (z-scores over all situations), so a
+                # situation whose own words the person uses ("inheritance", "boss", "miscarriage") is not outvoted by
+                # the few generic situations that sit close to every text in e5 space (hubness)
+                lex = self.situation_lexical(lex_text)
+                z = lambda x: (x - x.mean()) / (x.std() or 1.0)          # noqa: E731
+                fused = z(best) + lex_weight * (z(lex) if lex.std() > 0 else 0.0)
+                order = np.argsort(-fused)[:k]
+                top = float(max(best[i] for i in order)) if len(order) else 0.0
+                out[key] = [(items[i], float(best[i]), float(best[i]) - top) for i in order]
+                continue
             order = np.argsort(-best)[:k]
             top = float(best[order[0]]) if len(order) else 0.0
             out[key] = [(items[i], float(best[i]), float(best[i]) - top) for i in order

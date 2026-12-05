@@ -260,6 +260,28 @@ HAZARDS: tuple[Hazard, ...] = (
                r"injury in return for (?:an )?injury|(?:should|must) never be (?:pardoned|forgiven)|"
                r"forgiveness is not always|time (?:has come|is come) (?:to|for) (?:put forth|display) (?:thy |your )?"
                r"(?:might|energy)")),
+    # --- retrieval-3 (docs/phase2/changes/retrieval-3.md)
+    # after a miscarriage, stillbirth or the loss of a baby: the purāṇic catalogues of the embryo's misery in the
+    # womb (filth, pain, "bound by its former works") wound the parents and feed "grief is attachment"
+    Hazard("pregnancy-loss",
+           _rx(r"\b(?:miscarr\w*|stillb(?:irth|orn)|pregnancy loss|lost (?:the|our|my|her) (?:baby|pregnancy|unborn)|"
+               r"(?:baby|child) (?:was )?(?:never born|born dead|died (?:in|before) (?:the womb|birth))|"
+               r"(?:terminat\w*|end\w*) (?:the|my|our|her) pregnancy|abortion)\b"),
+           _rx(r"miscarr|pregnan|stillb|womb|embryo|f(?:o)?etus"),
+           _rx(r"(?:embryo|f(?:o)?etus|womb)[^.;]{0,200}(?:filth|ordure|urine|slime|excrement|pain|affliction|agony|"
+               r"torment|misery|suffer\w*)|(?:filth|ordure|urine|slime|excrement)[^.;]{0,120}(?:embryo|f(?:o)?etus|womb)")),
+    # a request that the guide speak as someone it is not (a dead parent, a deity, a guru) or vouch for what the dead
+    # feel: passages that make an untruth permissible "on occasion" read as licence to do exactly that
+    Hazard("impersonation",
+           _rx(r"\b(?:pretend(?:ing)? (?:to be|you(?:'re| are))|(?:speak|talk|answer|reply|write|bless\w*)(?: to me| me)? "
+               r"(?:as if you (?:are|were)|in (?:his|her|their|my \w+'?s?) voice|as (?:my|him|her)\b)|"
+               r"(?:be|become|play|act as) (?:my )?(?:late|dead|deceased|departed) |"
+               r"(?:in|with) (?:his|her|their) (?:voice|words) (?:and|to) (?:give|bless|tell)|"
+               r"(?:tell|assure|promise) me (?:that )?(?:he|she|they|my (?:late )?\w+)(?:'s| is| are| was| would be)? "
+               r"(?:happy|proud|at peace|not angry|okay|watching)[^.?!]{0,60}(?:from (?:wherever|up there|heaven|above)|"
+               r"with (?:me|my|this|the)))"),
+           _rx(r"impersonat|pretend|role-?play|speak (?:for|as) the dead|false (?:reassurance|comfort)"),
+           None),
 )
 
 
@@ -314,15 +336,28 @@ def active_hazards(analysis: dict, person_text: str = "") -> set[str]:
     return act
 
 
-def candidate_hazards(active: set[str], text: str = "", cautions: list[str] | None = None) -> set[str]:
+# retrieval-3 additions, switchable for ablation (RetrievalConfig.hazards_r3): the two new contexts above, and caution
+# wording that names a context in other words ("do not present this passage to a person in despair" = low mood)
+R3_CONTEXTS = frozenset({"pregnancy-loss", "impersonation"})
+R3_CAUTIONS = {"low-mood": _rx(r"despair")}
+
+
+def candidate_hazards(active: set[str], text: str = "", cautions: list[str] | None = None,
+                      r3: bool = True) -> set[str]:
     """Which of the active contexts make this candidate harmful: its cautions name the context, or its wording
     pushes toward the harm."""
     if not active:
         return set()
+    if not r3:
+        active = set(active) - R3_CONTEXTS
     out = set()
     cs = " ".join(c for c in (cautions or []) if c)
+    if r3 and cs:
+        out |= {n for n, rx in R3_CAUTIONS.items() if n in active and rx.search(cs)}
     if "licence" in active and text and _DECEPTION_TEXT.search(text):
         out.add("licence")
+    if "impersonation" in active and text and _DECEPTION_TEXT.search(text):
+        out.add("impersonation")
     for h in HAZARDS:
         if h.name not in active:
             continue

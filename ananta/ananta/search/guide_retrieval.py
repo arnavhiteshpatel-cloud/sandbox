@@ -83,6 +83,10 @@ class RetrievalConfig:
     # situations named by the language model (analysis["situation_ids"]: the UNDERSTAND field or
     # situation_pick.pick_situations; docs/phase2/changes/retrieval-2.md). "prepend": the model's picks first, then
     # the nearest situations by embedding; "only": the model's picks alone when it named any; "off": ignored.
+    # retrieval-3 (docs/phase2/changes/retrieval-3.md): weight of BM25 over the situations' own words (title,
+    # phrasings, underlying questions, tensions) fused with the e5 match on z-scores; 0 = e5 alone (before retrieval-3)
+    situation_lexical: float = 0.0
+    hazards_r3: bool = True             # retrieval-3 hazard contexts/cautions (hazards.R3_*); False = retrieval-2 set
     picked_situations: str = "prepend"
     k_picked: int = 3
     k_situations_picked: int = 3        # nearest situations kept after the model's picks (split A: 3 = 5 on hit@8,
@@ -198,7 +202,9 @@ class GuideRetriever:
                                         k_situations=cfg.situation_pool if rs else cfg.k_situations,
                                         k_notes=cfg.k_notes, margin=1.0 if rs else cfg.situation_margin,
                                         situation_top=cfg.situation_top, hub_penalty=cfg.situation_hub,
-                                        hub_k=cfg.situation_hub_k)
+                                        hub_k=cfg.situation_hub_k,
+                                        lex_text=" ".join([q["case"]] + q["plan"] + [person_text]),
+                                        lex_weight=cfg.situation_lexical)
             if rs and matched["situations"]:
                 t_r = time.time()
                 try:
@@ -296,7 +302,7 @@ class GuideRetriever:
             if act:
                 for it in pool:
                     cautions = list(it.cautions) + list((it.note or {}).get("cautions") or [])
-                    it.hazards = candidate_hazards(act, self._text(it), cautions)
+                    it.hazards = candidate_hazards(act, self._text(it), cautions, r3=cfg.hazards_r3)
                 safe = [it for it in pool if not it.hazards]
                 pool = safe if cfg.harm_drop else safe + [it for it in pool if it.hazards]
         # ---- rerank

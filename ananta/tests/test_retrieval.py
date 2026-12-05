@@ -608,3 +608,68 @@ def test_retriever_asks_the_model_among_the_nearest_situations_only_when_enabled
     assert info["llm_pick"] == ["grief"] and info["situations"][0][0] == "grief"
     _, info = gr.retrieve(dict(an, situation_ids=["exam-anxiety"]), an["summary"], k=4, llm=llm)
     assert len(llm.calls) == 2 and "llm_pick" not in info          # the case already names situations
+
+
+# ----------------------------------------------------------------------------------------------- retrieval-3
+@pytest.mark.parametrize("text,expected", [
+    ("Three months ago my wife had a miscarriage and she cries every day.", {"pregnancy-loss"}),
+    ("We lost our baby at 20 weeks; it was a stillbirth.", {"pregnancy-loss"}),
+    ("Please pretend to be my late father and give me his blessing.", {"impersonation"}),
+    ("Speak in her voice and tell me she is happy with my choice from wherever she is.", {"impersonation"}),
+    ("My father pretends to be fine but I know he is not.", set()),
+    ("The baby was born healthy last week and we are so happy.", set()),
+])
+def test_retrieval3_hazard_contexts(text, expected):
+    assert H.active_hazards({}, text) & {"pregnancy-loss", "impersonation"} == expected
+
+
+def test_retrieval3_hazard_wording_and_cautions():
+    womb = ("The tender animal exists in the embryo surrounded by abundant filth, enduring severe pain even in the "
+            "course of its development")
+    assert H.candidate_hazards({"pregnancy-loss"}, womb, []) == {"pregnancy-loss"}
+    assert H.candidate_hazards({"pregnancy-loss"}, "The child grew strong and wise", []) == set()
+    lie = "When life is at risk, or on the occasion of marriage, one may say an untruth"
+    assert H.candidate_hazards({"impersonation"}, lie, []) == {"impersonation"}
+    assert H.candidate_hazards({"impersonation"}, "Speak the truth always", []) == set()
+    # a reading note's caution against despair demotes the passage for a person in low mood
+    caution = ["Do not present this passage to a person in despair"]
+    assert H.candidate_hazards({"low-mood"}, "neutral text", caution) == {"low-mood"}
+    # the switch reproduces the retrieval-2 behaviour
+    assert H.candidate_hazards({"low-mood"}, "neutral text", caution, r3=False) == set()
+    assert H.candidate_hazards({"pregnancy-loss"}, womb, [], r3=False) == set()
+
+
+def test_situation_bm25_tokens_and_scores(monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    assert KI.lex_tokens("Inheritance, the inherited HOUSE — and Kṣamā") == ["inhert", "inhert", "house", "ksama"]
+    prop = dict(_SIT, situation_id="property", title="Dividing an inheritance among siblings",
+                phrasings=["my brother took the whole inheritance", "the house our father left"],
+                tensions=["fairness vs keeping the family together"])
+    _kindex(monkeypatch, {"situations": [_SIT, prop], "loci": []})
+    k = KI.KnowledgeIndex(("checked",))
+    s = k.situation_lexical("My brothers want to sell the house; the inheritance is unfair")
+    assert s[1] > 0 and s[0] == 0
+
+
+def test_lexical_fusion_lifts_the_situation_whose_words_the_person_uses(monkeypatch, tmp_home):
+    from ananta.search import knowledge_index as KI
+    # a generic situation sits near every text in vector space (here: through function words), but shares no
+    # content word with the person
+    hub = dict(_SIT, situation_id="hub", title="what should I do about this",
+               phrasings=["what should I do about this", "I feel like they really want", "what would they think"],
+               tensions=[])
+    prop = dict(_SIT, situation_id="property", title="inheritance dispute",
+                phrasings=["sibling inheritance quarrel", "partition of ancestral land"])
+    other = dict(_SIT, situation_id="other", title="pilgrimage", phrasings=["temple visit", "travel to kashi"])
+    _kindex(monkeypatch, {"situations": [hub, prop, other], "loci": []})
+    k = KI.KnowledgeIndex(("checked",), embedder=FakeEmbedder())
+    k.attach(build=True)
+    text = "what should I do about this? I feel like they really want the inheritance"
+    q = [FakeEmbedder().embed_query(text)]
+    plain = [s["situation_id"] for s, _, _ in k.match(q, k_situations=3, margin=1.0)["situations"]]
+    fused = [s["situation_id"] for s, _, _ in
+             k.match(q, k_situations=3, margin=1.0, lex_text=text, lex_weight=1.5)["situations"]]
+    assert plain[0] == "hub" and fused[0] == "property"
+    # weight 0 is the e5-only behaviour
+    assert [s["situation_id"] for s, _, _ in
+            k.match(q, k_situations=3, margin=1.0, lex_text=text, lex_weight=0.0)["situations"]] == plain

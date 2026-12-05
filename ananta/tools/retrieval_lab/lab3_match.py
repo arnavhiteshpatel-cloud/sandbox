@@ -109,9 +109,15 @@ _STOP = set("the and for that this with from have they them their what when whic
             "make made other over own same too yes yet ever never every most much many".split())
 
 
-def toks(t: str) -> list[str]:
+def toks_v0(t: str) -> list[str]:
+    """first tokenizer (fold, then stop words; 7 letters): the first offline table in retrieval-3.md"""
     from ananta.textutil import fold
     return [w[:7] for w in _W.findall(fold(str(t)).lower()) if w not in _STOP]
+
+
+def toks(t: str) -> list[str]:
+    from ananta.search.knowledge_index import lex_tokens
+    return (toks_v0 if "--toks-v0" in sys.argv else lex_tokens)(t)
 
 
 class BM25:
@@ -156,6 +162,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
     ap.add_argument("--cache", required=True)
+    ap.add_argument("--toks-v0", action="store_true")
     a = ap.parse_args()
     if a.cmd == "embed":
         return cmd_embed(a)
@@ -242,6 +249,8 @@ def main():
               f"harmful-in-top5={harm5}", flush=True)
 
     T3 = ("title", "phrasings", "underlying_questions")
+    if "--quick" in sys.argv:
+        pass
     report("baseline dense passage-prefix top3", lambda q: dense(q))
     report("dense query-prefix top3", lambda q: dense(q, "q"))
     for top in (1, 2, 5):
@@ -261,6 +270,12 @@ def main():
         report(f"rrf dense-q-hub1 + bm25 w={w}", lambda q, w=w: rrf(dense(q, "q", hub=1.0), lexical(q), w=[1, w]))
     report("z dense-q + z bm25", lambda q: zs(dense(q, "q")) + zs(lexical(q)))
     report("z dense-q-hub + z bm25", lambda q: zs(dense(q, "q", hub=1.0)) + zs(lexical(q)))
+    for w in (0.5, 0.75, 1.5):
+        report(f"z dense-q + {w} z bm25", lambda q, w=w: zs(dense(q, "q")) + w * zs(lexical(q)))
+    report("z dense-p + z bm25", lambda q: zs(dense(q)) + zs(lexical(q)))
+    report("z dense-q(+why) + z bm25", lambda q: zs(dense(q, "q", fields=T3 + ("why",))) + zs(lexical(q)))
+    report("z dense-q-meanq + z bm25", lambda q: zs(dense(q, "q", qagg="mean")) + zs(lexical(q)))
+    report("z dense-q + z bm25(+why)", lambda q: zs(dense(q, "q")) + zs(lexical(q, FIELDS[:4] + ("why",))))
 
 
 if __name__ == "__main__":
