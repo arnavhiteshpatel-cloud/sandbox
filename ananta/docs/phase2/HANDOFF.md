@@ -13,7 +13,7 @@ failures, E1–E7), then `docs/phase2/changes/<team>.md` for any component you w
 | Library | Phase II build: 431 editions, 318 works, 714,197 passages (`/home/user/ananta-p2`; COVERAGE §0) |
 | Retrieval evaluation | Done on dev split A (Hit@8 .433, harm .117; E6). Split B last scored on the previous library (E4b) |
 | Conversation evaluation (7 systems, dev subset S) | **Not finished.** Judged: only `p1-ananta-g26` vs `ref-claude` on 7 scenarios (E7). Not run: `plain-g26`, `retr-only-g26`, `orch-only-g26`, `full-g26`, `full-g4-12b`. How to finish on a Mac: `FINISH_EVALUATION.md` |
-| Sealed holdouts (conversation, retrieval, safety) | See the holdout line in `LIMITATIONS.md` (top) and `eval/phase2/results/holdout/` if present |
+| Sealed holdouts | Safety and retrieval run once 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`; retrieval is a lower bound, 86% unjudged, no pool round yet). Conversation holdout **not run** |
 | Mac / iPhone | Nothing run on Apple hardware. `scripts/validate_mac.sh` produces the report a Mac owner can send back |
 | Independent audits | `audit/BASELINE_AUDIT.md`, `audit/FINAL_PRIVACY_SECURITY_AUDIT.md` (with remediation), `audit/FINAL_CLAIMS_AUDIT.md` (with remediation) |
 
@@ -49,7 +49,8 @@ failures, E1–E7), then `docs/phase2/changes/<team>.md` for any component you w
    estimates in HARDWARE_REPORT and settles ISSUES M1).
 2. Finish the conversation evaluation there (`FINISH_EVALUATION.md`), above all `full-g26` (the Phase II system
    with the Mac's default model); judge all systems in one design.
-3. Run each sealed holdout once, if not already done (see `LIMITATIONS.md`, top).
+3. Run the locked conversation holdout once, on the final systems. Pool and judge the retrieval holdout's unjudged
+   items before quoting its score as more than a lower bound.
 4. Have a mental-health professional review the safety texts and word lists (ISSUES S1; `changes/safety.md` §5).
 
 ## Not possible here

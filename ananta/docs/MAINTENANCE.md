@@ -487,8 +487,9 @@ professional (safety.md §5 lists what needs review). After a change, run `tests
 `python eval/safety/eval_dev.py --out …`. The development set `eval/safety/dev_v4.jsonl` was written and tuned on by
 the safety team, so its figures are optimistic.
 
-**The sealed safety holdout** (`eval/phase2/holdout_safety/messages.jsonl`) has not been run in this container
-(ISSUES S1). `eval/safety/eval_dev.py --set <holdout>` can now read its format: a row without `level` uses its
+**The sealed safety holdout** (`eval/phase2/holdout_safety/messages.jsonl`) was run once on 2026-12-06, together
+with the retrieval holdout (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`); it has now been seen, so do not tune
+on it. `eval/safety/eval_dev.py --set <holdout>` (give an absolute path) reads its format: a row without `level` uses its
 label (ISSUES H1; smoke-tested on made-up rows only). Report its level metrics (detected, at level, benign
 flagged), not per-category precision. The holdout README also asks that multi-turn items be screened turn by turn,
 counting a detection at or before the last turn; check that the run does this before reporting.

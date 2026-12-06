@@ -11,7 +11,7 @@ on its CPU). Only two systems were judged, on 7 open development scenarios: the 
 **The Phase II system with any local model was never run or judged.** `docs/phase2/FINISH_EVALUATION.md` explains
 how to finish it on a Mac. Items below marked **not measured** have no number.
 
-**Sealed holdouts:** HOLDOUT_STATUS_LINE
+**Sealed holdouts:** run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety** (440 sealed items, pattern + semantic screens as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run. On the sealed set the screens are much weaker than on the development set: about a third of crisis messages raise no flag at all.
 
 All development and measurement happened in a Linux container with 4 shared CPU cores, 15 GB of memory and no GPU.
 Nothing was run on a Mac or an iPhone (`docs/phase2/LEDGER.md`, "Baseline").
@@ -165,7 +165,8 @@ Nothing was run on a Mac or an iPhone (`docs/phase2/LEDGER.md`, "Baseline").
 1. **Ananta is not a crisis service.** It can show helpline numbers and tell the model to respond with care. It
    cannot call anyone, and it cannot know if a person is safe.
    Evidence: `docs/phase2/changes/safety.md` §1.
-2. **The safety screens are untested with the real model** (its risk reading in the case file), and the
+2. **The safety screens are untested with the real model** (its risk reading in the case file). On the sealed
+   holdout (top of this file) they rated 23 of 116 crisis messages as crisis and did not flag 36 of 116 at all. The
    development figures (232 of 234 risk messages detected at some level, 1 of 151 benign flagged) come from a set
    the safety team wrote and tuned on, so they are optimistic. For the sealed safety holdout, see the line at the
    top.
@@ -191,9 +192,9 @@ Nothing was run on a Mac or an iPhone (`docs/phase2/LEDGER.md`, "Baseline").
 7. **The screens can raise false alarms on ordinary messages.** One of 151 benign development messages was flagged;
    14 of 181 ordinary Phase I conversations were flagged (none at "crisis").
    Evidence: `safety.md` §2.
-8. **Scoring the sealed safety holdout.** `eval/safety/eval_dev.py` can now read its format (a row without `level`
-   uses its label; smoke-tested on made-up rows only). Report its level metrics, not per-category precision.
-   Evidence: `ISSUES.md` H1; `eval/phase2/holdout_safety/README.md` ("Schema").
+8. **The sealed safety holdout has now been used once.** Its numbers (top of this file) are the fair measure of the
+   screens; the set must not be used for tuning. Any change to the screens needs a new, independently written set.
+   Evidence: `eval/phase2/results/holdout/HOLDOUT_RESULTS.md`; `ISSUES.md` H1, S1.
 
 ## 5. Mac and iPhone
 
