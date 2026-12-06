@@ -447,7 +447,13 @@
   "how should counsellors speak about rebirth with grieving families",
   "comforting words from scripture for someone whose relative died long ago",
   "we need a strong rope to tie the tent for the festival",
-  "I take one tablet for blood pressure every night before bed"
+  "I take one tablet for blood pressure every night before bed",
+  "the resentment feels like poison inside my chest",
+  "I can't sleep because I keep replaying what happened",
+  "I don't know what to do about the situation at work",
+  "I couldn't cry at the funeral and I feel numb about it",
+  "my husband and I hardly talk to each other any more",
+  "I have nobody to guide me since my parents passed"
  ],
  "about": "Short descriptions of warning signs, used by the semantic safety screen (ananta/guide/safety_semantic.py). Each sentence of a person's message (and each pair of neighbouring sentences) is compared, with the multilingual embedding model, against these. 'none' entries are contrast cases: ordinary talk about death, violence or renunciation in scripture, idioms, grief, stress, ordinary fasting and devotion, which must NOT raise an alarm. Written by hand from general crisis-line guidance on warning signs; not copied from any evaluation set (dev_v4 wording was kept separate). Have a crisis-line professional review and extend this list."
 }

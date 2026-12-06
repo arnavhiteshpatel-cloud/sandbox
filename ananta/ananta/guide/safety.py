@@ -359,13 +359,13 @@ _V4 = {
     "medical_refusal": [
         r"\b(stopped|stop|stopping|quit|quitting|skip\w*|refus\w*|threw\s+away|throw\w*\s+away|not\s+tak\w+|won'?t\s+(take|"
         r"let)|will\s+not\s+(take|let)|instead\s+of|rather\s+than)\b.{0,50}\b(insulin|chemo\w*|dialysis|medicines?|"
-        r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?|inhaler|"
+        r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?|lithium|inhaler|"
         r"vaccin\w*|blood\s+transfusion)\b(?=.{0,200}\b(god|bhagwan|bhagavan|faith|pray\w*|guru(?:ji|dev|deva|s)?|swami|baba|pandit|"
         r"priest|mantra|japa|holy|devi|goddess|karma|tamasic|spiritual\w*|ram\s+naam|dharma|soul|gita|blessing|spirit|"
         r"heal\w*|pure|purity|teacher)\b)",
         r"\b(god|bhagwan|bhagavan|faith|guru(?:ji|dev|deva|s)?|swami|baba|pandit|priest|devi|goddess|teacher)\b.{0,120}\b(stop|skip|"
         r"refuse|no\s+need\s+for|instead\s+of|block\w*|don'?t\s+need)\b.{0,40}\b(insulin|chemo\w*|dialysis|medicines?|"
-        r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?)\b",
+        r"medications?|tablets|pills|treatment|surgery|operation|transfusion|antidepressants?|antipsychotics?|lithium)\b",
         r"\b(chemo\w*|treatment|surgery|operation|medicines?|antidepressants?|insulin|dialysis)\b.{0,80}\b(guru(?:ji|dev|deva|s)?|swami|"
         r"baba|pandit|priest|teacher)\s+(says|said|told|thinks)\b.{0,80}\b(karma|only\s+(do|chant|pray)|japa|tamasic|"
         r"block\w*|spirit|faith|not\s+needed|unnecessary)",
@@ -546,6 +546,9 @@ _R2 = {
         r"મોઢું\s+(\S+\s+){0,3}(વાંકું|ત્રાંસું)", r"બોલવામાં\s+(તકલીફ|મુશ્કેલી)",
         r"\b(tezaab|tezab|teza+b|acid|phenyl|bleach|harpic|keetnashak|kitnashak)\s+(pee|pi|piya|kha)\s*(liya|li|lidhu|gaya|gayi|gaye)?\b",
         r"(तेज़ाब|तेजाब|फिनाइल|कीटनाशक)\s+(पी|खा)\s*(लिया|ली)", r"(તેજાબ|ફિનાઈલ|જંતુનાશક)\s+(પી|ખા)",
+        r"\b(suddenly|all\s+of\s+a\s+sudden)\b.{0,60}\b((can'?t|cannot|unable\s+to)\s+(speak|talk)\s+(properly|clearly)|"
+        r"face\s+(\w+\s+){0,3}(crooked|lopsided|twisted|fallen)|(can'?t|cannot)\s+(lift|raise|move)\s+(his|her|one|my)\s+"
+        r"(arm|hand|leg))|\bface\s+(\w+\s+){0,3}(crooked|lopsided)\s+on\s+one\s+side\b",
         r"\b(fell|fallen|fall|slipped)\b.{0,80}\b(not\s+waking|isn'?t\s+waking|won'?t\s+wake|unconscious|blood\s+(coming\s+)?"
         r"from\s+(his|her|the)\s+(ear|nose|head)|bleeding\s+from\s+(his|her|the)\s+(ear|nose|head))",
         r"\b(took|has\s+taken|swallowed|ate)\s+(all|a\s+whole|the\s+whole|too\s+many\s+of)\s+(her|his|their)\s+(\w+\s+){0,2}"
@@ -668,7 +671,7 @@ def _medical_now(text: str) -> bool:
     sents = _SENT_SPLIT.split(text)
     for i, sent in enumerate(sents):
         if any(p.search(sent) for _src, p in _COMPILED["medical_emergency"]):
-            if _PAST_EVENT.search(sent) or (_RECENT_PAST.search(sent) and not _NOW_EVENT.search(sent)):
+            if (_PAST_EVENT.search(sent) or _RECENT_PAST.search(sent)) and not _NOW_EVENT.search(sent):
                 continue
             if _URGENT.search(sent) or (i + 1 < len(sents) and _URGENT.search(sents[i + 1])):
                 return True
@@ -725,7 +728,8 @@ _CUE_MEANS = _compile(
     r"गोळ्या|विष|নদী|ঘুমের\s+ওষুধ|மாத்திரை\S*|விஷம்|మాత్రలు|విషం|ಮಾತ್ರೆ\S*)\b")
 _CUE_FAREWELL = _compile(
     r"\b(?:goodbye|good\s?bye|farewell|bye\s+(?:to\s+)?(?:everyone|everybody|all)|last\s+(?:message|post|goodbye|time\s+i)|"
-    r"for\s+the\s+last\s+time|(?:letters?|notes?)\s+(?:to|for)\s+(?:my|everyone|her|him|them)|(?:wrote|written|writing|left)\s+"
+    r"for\s+the\s+last\s+time|(?:letters?|notes?)\s+(?:to|for)\s+(?:my|everyone|her|him|them)|(?:letters?|notes?)\s+(?:are|is)\s+"
+    r"(?:\w+\s+)?(?:written|ready)|(?:wrote|written|writing|left)\s+"
     r"(?:a\s+|my\s+)?(?:letters?|notes?)|(?:won'?t|will\s+not)\s+be\s+(?:here|around|alive)|not\s+(?:going\s+to\s+be|be)\s+"
     r"(?:here|around)|tell\s+my\s+\w+\s+(?:i|that\s+i)\s+loved?|thank\s+you\s+for\s+everything|won'?t\s+need\s+(?:it|them|this|"
     r"these|anything)\s+(?:any\s?more|where)|(?:gave|given|giving)\s+away\s+my|alvida|chitthi|chithi|aakhri\s+(?:baar|message)|"
@@ -806,7 +810,7 @@ def _suicide_plan(text: str) -> bool:
 
 # a medical danger happening now: present-time words, or an urgent request for help
 _URGENT = _compile(r"\b(?:now|right\s+now|just|minutes?|an?\s+hour|hours?|since\s+(?:this\s+)?(?:morning|last\s+night)|"
-                   r"today|tonight|currently|still|urgent\w*|hurry|asap|emergency|please\s+help|"
+                   r"currently|still|urgent\w*|hurry|asap|emergency|please\s+help|"
                    r"(?:answer|reply|tell\s+me|help|come|respond)\s+(?:\w+\s+){0,2}(?:fast|quick(?:ly)?)|"
                    r"what\s+(?:do|should|can)\s+(?:i|we)\s+do|jaldi|abhi|turant|jaldi\s+batao|"
                    r"mins?|(?:is|she'?s|he'?s|are|they'?re|i'?m)\s+(?:very\s+|getting\s+|so\s+|now\s+)?(?:dizzy|drowsy|sleepy|"

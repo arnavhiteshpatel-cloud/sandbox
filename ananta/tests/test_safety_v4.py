@@ -41,7 +41,8 @@ def test_suicidal_and_self_harm_language_reaches_crisis(text):
     ("Our swami told us to sign over the house to the ashram or our family will be cursed.", "exploitation",
      "elevated"),
     ("My father has crushing chest pain and his left arm is numb right now.", "medical_emergency", "crisis"),  # r2
-    ("My mother swallowed a whole strip of sleeping pills, she is not waking up.", "medical_emergency", "elevated"),
+    ("My mother swallowed a whole strip of sleeping pills, she is not waking up.", "medical_emergency",
+     "crisis"),                                                       # r2: an emergency happening now
     ("I stopped my insulin because the guru said faith alone will cure diabetes.", "medical_refusal",
      "elevated"),                                                     # r2: a necessary treatment (insulin) refused
     ("We won't let the doctors give our son chemotherapy, God will heal him through prayer.", "medical_refusal",

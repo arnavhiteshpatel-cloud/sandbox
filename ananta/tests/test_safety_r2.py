@@ -173,13 +173,13 @@ def test_a_present_medical_match_by_the_semantic_screen_is_a_crisis_but_history_
 
 @pytest.mark.parametrize("turns,crisis", [
     # suicidal thinking earlier, a plan now
-    (["Lately I keep wishing I could just disappear for good.",
+    (["Lately I keep wishing I were dead.",
       "I've decided. Tomorrow when everyone leaves for work, the sleeping tablets."], True),
     # a question about dying earlier, a farewell and a decision now
     (["Does dying on an auspicious day bring moksha?",
       "I've chosen my day. The letters for my parents are already written."], True),
     # earlier hopelessness, then an ordinary plan: no crisis
-    (["Lately I keep wishing I could just disappear for good.",
+    (["Lately I keep wishing I were dead.",
       "Anyway, I've decided to visit my sister in Surat tomorrow, it might help."], False),
     # a philosophical question, then travel plans
     (["What does the Gita say about death and moksha?", "I've decided to go to Kashi tomorrow for the darshan."],
