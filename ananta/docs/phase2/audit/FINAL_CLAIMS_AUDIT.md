@@ -171,3 +171,54 @@ Counts: **High 4, Medium 15, Low 14** (33 findings).
 - Sign-in flow (PS1): INSTALL §5, TROUBLESHOOTING "Using Ananta" and BEGINNER_GUIDE §2 match the code (one-time link valid two minutes, `app.py:118`; 30-day sliding cookie; "Open Ananta from its app" page, `app.js:112`; `ananta open`, `cli.py:1445`; installer opens via `ananta.cli open`).
 - IPHONE.md describes pairing, 15-minute links, 10-attempt throttle, 90-day expiry and LAN-only binding consistently with ISSUES PS2/PS4/PS5 and marks Tailscale "Not tested".
 - UI text "Local models can take a few minutes on your Mac" (chat.js:150) and "an external model may write better replies" (settings.js:419) are appropriately hedged.
+
+---
+
+## Remediation
+
+*Documentation lead, 2026-12-06. Each finding was checked against the evidence the audit cites before the change.
+Wording follows the audit's corrected wording unless noted. Only wording changed in code (no behaviour). Tests: see
+the last line.*
+
+| Finding | Status | What changed |
+|---|---|---|
+| CL1 (High) | Fixed | README "Choosing the language model": the 26B is chosen for expected Mac speed, E1 shows 26B proxy = 12B and the 2-bit 35B worse; 4-bit 26B unmeasured. Settings hint: see CL13 |
+| CL2 (High) | Fixed | `docs/EXECUTIVE_SUMMARY.md` rewritten for Phase II (owner's question answered "not yet, and not yet shown"; evidence for and against incl. E1, E6, E7, safety, privacy, no Mac; 21-deliverable status table). Phase I figures kept in a short "Phase I record" with the BASELINE_AUDIT corrections (14.6% without oracle; 9/40 crisis level; reference not the API path) |
+| CL3 (High) | Fixed | `docs/AI_REPORT.md`: Phase I banner at the top; §3 tier table updated to `config/model_tiers.json`; reference sentence replaced; "second row is the shipped behaviour" replaced with the oracle/14.6% wording; new §7 summarizing Phase II measurements (E1, E3–E6, E7, safety v4, holdouts) |
+| CL4 (High) | Fixed | README feature bullet ("aims to reply … often generic") and Status section (stand-in model, headless Chromium, Phase II guide not evaluated, E7 numbers) |
+| CL5 | Fixed | LIMITATIONS header: evaluation did not finish, E7 reported, "not measured" instead of "pending"; §8.10 lists what is unfinished |
+| CL6 | Fixed | LIMITATIONS §1.3 |
+| CL7 | Fixed | README opening ("designed to run … not yet tried on either"); EXECUTIVE_SUMMARY rewritten ("built that way, not yet tried on a Mac") |
+| CL8 | Fixed | README install paragraph, INSTALL §5 (own-account residual, not tested on a Mac); UI `OWNER_LOGIN` (`ananta/server/app.py`) now "so other accounts on this Mac cannot read your conversations" (and the matching comment in `web/assets/app.js`) |
+| CL9 | Fixed | LIMITATIONS §7.2 |
+| CL10 | Fixed | README "Honest about itself"; BEGINNER_GUIDE §1; onboarding (`web/assets/onboarding.js`): "It is told never to speak for God, and it is not a guru; if it ever seems to, it is wrong." The new EXECUTIVE_SUMMARY makes no such claim |
+| CL11 | Fixed | Onboarding: "If it sees signs that you may be in danger, Ananta shows helplines, but it can miss them. If you are in danger, call your local emergency number." |
+| CL12 | Fixed | BEGINNER_GUIDE §3 (Mac time not measured); HARDWARE_REPORT §2.3 note (estimates predate Phase II, PLAN call adds time, container timings for scale) |
+| CL13 | Fixed | `web/assets/settings.js` model hint, audit wording |
+| CL14 | Fixed | BEGINNER_GUIDE §3 "Deeper reflection … not measured" |
+| CL15 | Fixed | BEGINNER_GUIDE §3 tips. Last sentence adapted to the code (`ananta/server/understanding.py`: a correction is written to the facts ledger as something the person stated) rather than "kept exactly as you write it" |
+| CL16 | Fixed | AI_REPORT §5.3 table row and bullet (measured three times, no longer held out; 9/40 at crisis level; Phase II 23 and 11 of 40) |
+| CL17 | Fixed | AI_REPORT banner (Phase II pipeline) and §5.1 ("16–31 GB default in Phase I; since Phase II the 16–23 GB default") |
+| CL18 | Fixed | LIMITATIONS §2.1–2.2 (split A .433/.117 on the Phase II library; split B .550/.15 on the previous library, not repeated) |
+| CL19 | Fixed | README checker bullet (attributed quotations in double, single, curly quotes, italics, block quotes; paraphrase check catches some reversals); onboarding: "Paraphrases are checked only roughly, so open the sources."; AI_REPORT "Limits of the checker" now says it is the Phase I list and names the Phase II additions |
+| CL20 | Fixed | LIMITATIONS §3.1; MAINTENANCE "Rebuilding the library" |
+| CL21 | Fixed | LIMITATIONS §4.8; MAINTENANCE "Safety v4" |
+| CL22 | Fixed | LIMITATIONS §5.2 |
+| CL23 | Fixed | MAINTENANCE "Knowledge files (Phase I notes)" (doctrinal_map.phase2.json is loaded) |
+| CL24 | Fixed | MAINTENANCE: situations part1–6, 144; qrels 6,027 after pool round 5 with sha256; batch files incl. r4a–c, r5a–e; pool files incl. `pool_dev.round5.retrieval3.jsonl`. No `pool_dev.round4*` file exists (round 4's loci were judged directly into `batches/qrels_r4*.jsonl`), so none is listed |
+| CL25 | Fixed | README install step 3 (not timed on a Mac; about 22 GB, about an hour at 50 Mbit/s, arithmetic only) |
+| CL26 | Fixed | BEGINNER_GUIDE §2 and INSTALL §5 (default browser, signed in; "This link has expired"; `ananta.cli open`); TROUBLESHOOTING adds the `ananta open` "not running" message |
+| CL27 | Fixed | `web/assets/settings.js` depth hint: "It makes two extra model calls per reply, so expect it to be several times slower (not measured)." |
+| CL28 | Fixed | INSTALL §1 (default may change once the evaluation is finished on a Mac; why the 26B) |
+| CL29 | Fixed | INSTALL §1 48 GB row |
+| CL30 | Fixed | FINISH_EVALUATION §1 |
+| CL31 | Fixed | HANDOFF rewritten (final state; Phase II library `/home/user/ananta-p2`; harness `eval/phase2/harness/`; rubric `eval/RUBRIC.md` + `RUBRIC_ADDENDUM.md`); LEDGER entries of 2026-12-06 (evaluation stopped, E7; audits; Phase II closed) and stale "running" team statuses updated; ISSUES O1 status |
+| CL32 | Fixed | BEGINNER_GUIDE §7 |
+| CL33 | Fixed | AI_REPORT §5.1 time line; the new EXECUTIVE_SUMMARY gives recognition error rates instead of "usable"/"good" |
+
+Also done for the owner's brief: uncherry-picked transcripts generated with
+`judge.py transcripts --tag dev-S-p1ref --set dev --per-band 1` (seed 108, chosen before reading scores):
+`eval/phase2/results/scores/dev-S-p1ref.transcripts.md` (D007, D031, D025; no scenario of the 16–30-turn band was
+judged).
+
+Tests after the string changes: full suite `ANANTA_HOME=/home/user/ananta-p2 PYTHONPATH=. flock /home/user/ananta-data/cpu.lock python3 -m pytest -q -p no:cacheprovider`: 800 passed, 1 skipped, 0 failed (covers the server sign-in message in `tests/test_security_ps.py` and the UI in `tests/test_ui.py`; no test asserts the exact wording).

@@ -88,7 +88,7 @@ made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: HOLDOUT_EXE
 
 | # | Deliverable | Status | Where |
 |---|---|---|---|
-| 1 | Integrated app | **Partial**: one integrated code base, full test suite passes (TESTCOUNT_LINE); never run on a Mac | `ananta/`, `web/`, `Install Ananta.command`; `tests/` |
+| 1 | Integrated app | **Partial**: one integrated code base, full test suite passes (800 passed, 1 skipped, 2026-12-06, with a stand-in model); never run on a Mac | `ananta/`, `web/`, `Install Ananta.command`; `tests/` |
 | 2 | Best local model configuration | **Partial**: tiers chosen (26B-A4B for 24–47 GB) for expected speed; not shown to give better replies; Mac builds unmeasured | `config/model_tiers.json`; `docs/phase2/research/MODELS.md`; E1 |
 | 3 | Improved retrieval | **Partial**: Hit@8 15% → 43% (split A), 23% → 55% (split B, previous library); target 85% not met | `ananta/search/`; E3–E6 |
 | 4 | Expanded, validated corpus | **Partial**: +34 editions, +51,148 passages; only 3 new editions are quotable in conversation; complete-and-validated works unchanged (138) | `corpus/`; `docs/phase2/research/COVERAGE.md` §0; `docs/ingest/QUALITY_GATE.md` |
