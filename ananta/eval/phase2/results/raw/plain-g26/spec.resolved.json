@@ -1,0 +1,64 @@
+{
+ "spec": {
+  "name": "plain-g26",
+  "description": "(2) Plain local model: the same model with the Phase I 'scripture chatbot' system prompt, no pipeline.",
+  "code_root": "/home/user/ananta-p2code/ananta",
+  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+  "num_ctx": 12288,
+  "plain": true,
+  "unload_after_scenario": true,
+  "llm": {
+   "runner_options": {
+    "use_mmap": true
+   }
+  },
+  "code_commit": "fed1fa66296460894939ebce12c7d544e659602d"
+ },
+ "ananta_file": "/home/user/ananta-p2code/ananta/ananta/__init__.py",
+ "info": {
+  "guide_option_fields": [
+   "depth",
+   "max_sources",
+   "region",
+   "tradition",
+   "memory",
+   "past_conversations",
+   "state",
+   "concept_verses",
+   "commentary_cards",
+   "reading_notes",
+   "notes_budget_chars",
+   "retrieval",
+   "orchestration",
+   "stance",
+   "plan",
+   "kb_budget_words",
+   "situation_cards"
+  ],
+  "options": {
+   "depth": "standard",
+   "region": "IN"
+  },
+  "memory_state_supported": true,
+  "llm_config": {
+   "provider": "ollama",
+   "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+   "host": "http://127.0.0.1:11434",
+   "num_ctx": 12288,
+   "keep_alive": "30m",
+   "think": false,
+   "timeout": 3600.0,
+   "external_consented": false,
+   "runner_options": {
+    "use_mmap": true
+   }
+  }
+ },
+ "scenarios": "/home/user/sandbox/ananta/eval/phase2/dev/scenarios.jsonl",
+ "scenario_sha256": {
+  "sha256": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "declared": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "ok": true
+ },
+ "last_run_id": "20261206T080755Z-15902"
+}

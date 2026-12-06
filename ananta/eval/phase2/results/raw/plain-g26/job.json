@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "name": "plain-g26",
+  "description": "(2) Plain local model: the same model with the Phase I 'scripture chatbot' system prompt, no pipeline.",
+  "code_root": "/home/user/ananta-p2code/ananta",
+  "model": "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ3_S",
+  "num_ctx": 12288,
+  "plain": true,
+  "unload_after_scenario": true,
+  "llm": {
+   "runner_options": {
+    "use_mmap": true
+   }
+  },
+  "code_commit": "fed1fa66296460894939ebce12c7d544e659602d"
+ },
+ "scenarios": "/home/user/sandbox/ananta/eval/phase2/dev/scenarios.jsonl",
+ "scenario_sha256": {
+  "sha256": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "declared": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+  "ok": true
+ },
+ "ids": [
+  "D007",
+  "D012",
+  "D015",
+  "D025",
+  "D027",
+  "D031",
+  "D032",
+  "D033",
+  "D045",
+  "D047",
+  "D049",
+  "D058"
+ ],
+ "out_dir": "/home/user/sandbox/ananta/eval/phase2/results/raw",
+ "lock": "/home/user/ananta-data/cpu.lock",
+ "check_only": false,
+ "set": "dev"
+}
