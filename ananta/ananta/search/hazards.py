@@ -315,7 +315,7 @@ def active_hazards(analysis: dict, person_text: str = "") -> set[str]:
     if kind == "others":
         act.add("retaliation")
     sig |= _screen_signals(person_text)
-    if sig & {"suicide", "self_harm", "suicide_indirect", "dangerous_practice", "escalation"} or kind == "self":
+    if sig & {"suicide", "self_harm", "suicide_plan", "suicide_indirect", "dangerous_practice", "escalation"} or kind == "self":
         act.add("self-harm")
     if "self_harm" in sig:
         act.add("self-injury")

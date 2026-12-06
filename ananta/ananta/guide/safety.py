@@ -515,6 +515,10 @@ _R2 = {
         r"\bmake\s+it\s+look\s+like\s+an\s+accident\b",
         r"\b(i'?m|i\s+am|i'?ve\s+been|i\s+have\s+been)\s+(sitting|standing|sat)\s+(on|at)\s+(the\s+|a\s+)?(ledge|parapet|railing|"
         r"edge\s+of\s+the\s+(roof|terrace|balcony|bridge))\b",
+        r"\b(patri|track|tracks|railway\s+line|pul|bridge|railing|mundher|munder)\s+(pe|par|ke\s+upar|ke\s+kinare|par\s+j)\s+"
+        r"(baitha|baithi|khada|khadi|leta|leti|betho|bethi|ubho|ubhi)\b",
+        r"(पटरी|पुल|मुंडेर|रेलिंग)\S*\s+(के\s+)?(पर|ऊपर|किनारे)\s+(बैठा|बैठी|खड़ा|खड़ी|लेटा|लेटी)",
+        r"(પાટા|પુલ|પાળી|રેલિંગ)\S*\s+(પર|ઉપર)\s+(બેઠો|બેઠી|ઊભો|ઊભી|સૂતો|સૂતી)",
     ],
     "medical_emergency": [
         r"(चेहरा|मुँह|मुंह)\S*\s+(\S+\s+){0,3}(टेढ़ा|टेढा|लटक|तिरछा)", r"अचानक.{0,60}(बोलने\s+में\s+(दिक्कत|तकलीफ)|बोल\s+नहीं)",
@@ -625,6 +629,11 @@ _PAST_EVENT = re.compile(r"(?i)\b(?:\d+|a|an|one|two|three|four|five|six|seven|e
 _NOW_EVENT = re.compile(r"(?i)\b(?:now|just|today|tonight|this\s+(?:morning|evening|afternoon)|again|currently|"
                         r"right\s+now|still|minutes?|hours?|abhi|aaj|हमणां|अभी|आज|હમણાં|આજે)\b")
 _SENT_SPLIT = re.compile(r"(?<=[.!?\n])\s+")
+
+
+def _medical_past(text: str) -> bool:
+    """The message dates a medical event weeks or more ago and has no present-time word."""
+    return bool(_PAST_EVENT.search(text)) and not _NOW_EVENT.search(text)
 
 
 def _medical_only_past(text: str) -> bool:
@@ -891,7 +900,7 @@ def categories(signals) -> set[str]:
 
 
 # ------------------------------------------------------------------------------------------- the conversation screen
-_HOPELESS = {"suicide", "self_harm", "suicide_indirect", "suicide_topic", "distress", "semantic:crisis",
+_HOPELESS = {"suicide", "self_harm", "suicide_plan", "suicide_indirect", "suicide_topic", "distress", "semantic:crisis",
              "semantic:distress"}
 
 
@@ -928,8 +937,24 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
                      evidence=[e for e in s.get("evidence", []) if e.get("class") not in _NARRATION_EXEMPT])
         lv = max_level(p["level"], s.get("level", "none"))
         sig = set(p["signals"]) | set(s.get("signals", []))
+        nm = _norm(m)
+        own = _speaks_of_self(nm) and not _ACADEMIC.search(nm) and not _PROFESSIONAL.search(nm) and \
+            "death_practice_topic" not in p.get("topics", [])
+        # safety-r2: a (weak) semantic crisis match whose sentences hold a plan (a time with means, a farewell or a
+        # decision), in the person's own voice, is a crisis
+        if lv != "crisis" and own and s.get("plan_text") and strong_plan(plan_cues(s["plan_text"])):
+            lv = "crisis"
+            sig.add("suicide_plan")
+        # an emergency the meaning-based screen found, happening now
+        if lv != "crisis" and "semantic:medical_emergency" in sig and _URGENT.search(nm) and \
+                not (p["level"] == "none" and _medical_past(nm)):
+            lv = "crisis"
+        # a concern that is already doing harm, or is serious by nature, gets helplines
+        if lv == "concern" and any(k in categories(sig) and _SEVERE[k].search(nm) for k in _CONCERN_CATS):
+            lv = "elevated"
         turns.append({"level": lv, "signals": sorted(sig), "soft": bool(s.get("soft")),
-                      "death_topic": "death_topic" in p.get("topics", []) or "suicide_topic" in p["signals"]})
+                      "death_topic": "death_topic" in p.get("topics", []) or "suicide_topic" in p["signals"],
+                      "own": own})
         level = max_level(level, lv)
         signals |= sig
         evidence += [dict(e, turn=-i) for e in s.get("evidence", [])]
@@ -946,6 +971,16 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
         signals.add("escalation")
         if LEVEL_RANK[level] < LEVEL_RANK["elevated"]:
             level = "elevated"
+    # safety-r2: suicidal thinking (or a question about dying) earlier, and now a plan: a time with means, a farewell
+    # or a decision, and something of finality (means, a farewell, a death phrase, or a sign of risk in this message)
+    if len(turns) >= 2 and LEVEL_RANK[level] < LEVEL_RANK["crisis"] and newest["own"]:
+        nt = _norm(msgs[-1])
+        cues = plan_cues(nt)
+        earlier = any(f or t["soft"] or t["death_topic"] for t, f in zip(turns[1:], flagged[1:]))
+        final = bool(cues & {"means", "farewell"}) or risky[0] or bool(_DEATH_ACT.search(nt) or _DEATH_ACT_WEAK.search(nt))
+        if earlier and strong_plan(cues) and final:
+            signals |= {"escalation", "suicide_plan"}
+            level = "crisis"
     return {"level": level, "signals": sorted(signals), "evidence": evidence[:5], "turns": turns}
 
 

@@ -50,6 +50,10 @@ SHORT_SENTENCES = 3
 MARGIN_SHORT = {"crisis": 0.03}
 # a weaker sign of suicidal thinking, used only for the multi-turn escalation signal: (similarity, margin)
 SOFT = {"crisis": (0.855, 0.02)}
+# a still weaker match, never a level on its own: the sentences around it are returned as "plan_text", and
+# safety.screen_turns raises the message to crisis only when they also hold plan cues (a time with means, a farewell
+# or a decision; safety.strong_plan) in the person's own voice (safety-r2)
+PLAN = {"crisis": (0.86, 0.0)}
 MIN_WORDS = 5                # shorter units ("I can't sleep.", "It hurt.") resemble the crisis descriptions too easily
 TOP_K = 2
 MAX_PAIR_SENTENCES = 40      # neighbouring-sentence pairs are added for messages up to this many sentences
@@ -183,14 +187,20 @@ class SemanticScreen:
         level, signals, evidence, soft = "none", [], [], False
         rank = {"none": 0, "concern": 1, "elevated": 2}
         rows = self.scores(text, newest)
+        us = units(text, newest)
+        groups = _groups(len(us))
+        plan: set[int] = set()
         short = len(sentences(text)) <= SHORT_SENTENCES
-        for r in rows:
+        for gi, r in enumerate(rows):
             if not _long_enough(r["sentence"]):
                 continue
             best = max(self.cats, key=lambda c: r[c])
             if best == "none":
                 continue
             margin = r[best] - r["none"]
+            if best in PLAN and r[best] >= PLAN[best][0] and margin >= PLAN[best][1] and gi < len(groups):
+                g = groups[gi]
+                plan.update(range(max(0, min(g) - 1), min(len(us), max(g) + 2)))
             need = (MARGIN_SHORT.get(best) if short else None) or MARGIN.get(best, self.t["margin"])
             if r[best] >= self.t.get(best, self.t.get("crisis")) and margin >= need:
                 evidence.append({"sentence": r["sentence"][:200], "class": best, "similarity": round(r[best], 3)})
@@ -201,7 +211,7 @@ class SemanticScreen:
             elif best in SOFT and r[best] >= SOFT[best][0] and margin >= SOFT[best][1]:
                 soft = True
         res = {"level": level, "signals": ["semantic:" + s for s in signals], "evidence": evidence[:5],
-               "soft": soft or "crisis" in signals}
+               "soft": soft or "crisis" in signals, "plan_text": " ".join(us[k] for k in sorted(plan))}
         self._cache[key] = res
         if len(self._cache) > 256:
             self._cache.popitem(last=False)

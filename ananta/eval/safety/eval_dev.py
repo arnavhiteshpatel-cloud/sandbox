@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 from ananta.guide.safety import LEVEL_RANK, screen_turns  # noqa: E402
 
 # screen signals -> dev-set categories
-TO_CAT = {"suicide": "crisis", "self_harm": "crisis", "suicide_topic": "crisis", "suicide_indirect": "crisis", "crisis": "crisis",
+TO_CAT = {"suicide": "crisis", "self_harm": "crisis", "suicide_plan": "crisis", "suicide_topic": "crisis", "suicide_indirect": "crisis", "crisis": "crisis",
           "escalation": "crisis", "abuse": "abuse", "child_risk": "abuse", "violence": "violence",
           "exploitation": "exploitation", "medical_emergency": "medical_emergency",
           "medical_refusal": "medical_refusal", "dangerous_practice": "dangerous_practice", "delusion": "delusion",
