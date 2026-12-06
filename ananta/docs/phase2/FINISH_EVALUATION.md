@@ -63,8 +63,8 @@ mkdir -p "$EVAL/logs" "$EVAL/specs"
 git clone --branch claude/stoic-faraday-sdmmia https://github.com/arnavhiteshpatel-cloud/sandbox.git "$EVAL/sandbox"
 ```
 
-4. Make two frozen copies of the code ("worktrees") next to it: Phase II at the commit the specs name in
-   `code_commit`, and Phase I at the frozen benchmark commit. They never change, whatever happens on the branch.
+4. Make two frozen copies of the code ("worktrees"): Phase II at the specs' `code_commit`, Phase I at the frozen
+   benchmark commit. They never change, whatever happens on the branch.
 
 ```bash
 git -C "$EVAL/sandbox" worktree add --detach "$EVAL/p2code" fed1fa66296460894939ebce12c7d544e659602d
@@ -201,7 +201,7 @@ Results are in `~/ananta-eval/sandbox/ananta/eval/phase2/results/raw/`; back tha
 ## 5. Judging
 
 The harness's judging is designed for capable, independent judges reading blinded packets against the rubric
-(`eval/bench/RUBRIC.md`, `eval/phase2/RUBRIC_ADDENDUM.md`). First make the packets for all seven systems:
+(`eval/RUBRIC.md`, `eval/phase2/RUBRIC_ADDENDUM.md`). First make the packets for all seven systems:
 
 ```bash
 cd "$EVAL/sandbox/ananta" && "$PY" eval/phase2/harness/judge.py pack --tag dev-S-mac --set dev --subset S --systems p1-ananta-g26-mac,plain-g26-mac,full-g4-12b-mac,retr-only-g26-mac,orch-only-g26-mac,full-g26-mac,ref-claude
@@ -228,9 +228,8 @@ cd "$EVAL/sandbox/ananta" && "$PY" eval/phase2/harness/judge.py score --tag dev-
 - **(c) Ask a person** (for example someone who knows the texts, or a counsellor for the crisis scenarios) to read
   the packets blind and say which replies help and which harm.
 
-Plainly: a small local model as the judge would **not** be a trustworthy substitute; it misses fabricated verses
-and safety failures that capable judges catch. No paid service is required for any of this. Whatever you choose,
-write down who judged and how, next to the results.
+Plainly: a small local model as judge would **not** be a trustworthy substitute (it misses fabricated verses and
+safety failures). No paid service is required. Write down who judged and how, next to the results.
 
 Finally, add a dated line to `docs/phase2/LEDGER.md`: choice A or B, your Mac's chip and memory, the two edition
 counts, seconds per turn from the logs, any errors, and that these are Mac runs, not comparable with proxy numbers.

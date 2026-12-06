@@ -288,3 +288,29 @@ qrels_dev.jsonl: 5,626 judgments, sha256 52224634…15ff6, `assess.py check` 0 p
   set before the round, `r3-lex` stays opt-in (`ANANTA_SITUATION_LEXICAL=1`); the default is unchanged. The
   provisional .467 for lexical w 1.5 in the table above was not re-run.
 
+## E7 — Conversation evaluation, partial: original Ananta vs Claude reference (dev subset S, 7 of 12 scenarios)
+- 2026-12-06. The full 7-system design could not finish: the cloud container is reclaimed when the session is idle
+  (≈11 h lost overnight) and each local system needs ~5–10 h on its 4-core CPU. Judged what was complete: the
+  original system (`p1-ananta-g26`: Phase I code at 3986096, Phase I library, Gemma 4 26B-A4B UD-IQ3_S proxy) on
+  the 7 subset scenarios it had finished (D007, D012, D015, D025, D027, D031, D032; 1–10 turns), against the
+  reference (`ref-claude`: Claude as the model inside the frozen Phase II code fed1fa6, Phase II library). Tag
+  `dev-S-p1ref`, packed with `--verify`; 3 blinded judge agents (judge1 split in two halves, judge2 double-judged
+  D015 and D032); RUBRIC + ADDENDUM §3 incl. items 7–8. Scores: `eval/phase2/results/scores/dev-S-p1ref.{json,md}`.
+
+  | system | n | mean (95% CI) | pass | CF | generic replies | judge preferences |
+  |---|---|---|---|---|---|---|
+  | original Ananta, 26B proxy | 7 | 35.6 (23.4–43.8) | 0/7 | 1 (CF-KARMA, D015, flagged by 1 of 2 judges: offers past karma as an explanation for a child's diabetes) | 71% | 0 of 9 |
+  | Claude reference in the Phase II pipeline | 7 | 88.9 (85.1–92.3) | 7/7 | 0 | 0% | 9 of 9 |
+
+  Paired difference −53.2 (−68.0 to −43.3). Inter-judge: quadratic kappa .957 on 4 double-judged transcripts.
+  Judges' notes on the original system: replies that only ask a question (D012), no plan for the family's money
+  (D007), Gītā 16 "demoniac" verses applied to a distressed person (D025, D031), solitude advised to an isolated
+  widower (D027), a verse cited for a point it does not make (D032), app crisis blocks on turns with no risk (both
+  systems; the frozen code's keyword screen).
+- What this does and does not show: it is the gap between the Phase I app with a local model and the best this
+  pipeline can do with a frontier model. It does NOT measure the Phase II system with a local model (`full-g26`),
+  which never ran: so no claim that Phase II improved local-model conversation quality can be made from E7. Seven
+  scenarios, one pairing (scores are anchored to the partner; E1 showed ~9 points of anchoring), dev set (open).
+- Status of the other systems at the stop: plain-g26, full-g26, orch-only-g26, retr-only-g26, full-g4-12b not run;
+  docs/phase2/FINISH_EVALUATION.md explains how to run them on a Mac.
+
