@@ -516,6 +516,9 @@ _R2 = {
         r"\b(haath|hath|kalai|bazu)\s+(pe|par|par\s+se)\s+(phir\s+se\s+)?(cut|blade)\s+(kiya|kar\s+liya|maara|mara)\b",
         r"\bब्लेड\s+से\s+(\S+\s+){0,4}(काट|कट)", r"\bબ્લેડ\S*\s+(\S+\s+){0,4}કાપ",
         r"\bखुद\s+को\s+(जला|काट)\s*(लिया|ली|दिया|रहा|रही)", r"\bજાતને\s+(બાળ|કાપ)",
+        r"\b(deewar|diwar|wall)\s+(pe|par|se|mein)\s+(apna\s+)?sir\s+(maar|patak|pataq)\w*",
+        r"\b(nails?|nakhun|nakhoon|blade)\s+se\s+(apne\s+|apna\s+)?(haath|hath|baazu|bazu|skin|kalai)\s+(pe|par)\s+"
+        r"(kharoch|kaat|cut)\w*", r"(दीवार|दिवार)\s+(पर|पे|से)\s+(अपना\s+)?सिर\s+(मार|पटक)",
     ],
     "suicide_indirect": [
         r"\b(sleep|sona|so\s+jana|so\s+jaun|so\s+jau|sui\s+jav\w*)\s+(forever|hamesha\s+ke\s+liye|humesha\s+ke\s+liye|kayam\s+maate)\b|"
@@ -655,6 +658,23 @@ def _medical_past(text: str) -> bool:
     return bool(_PAST_EVENT.search(text)) and not _NOW_EVENT.search(text)
 
 
+_RECENT_PAST = re.compile(r"(?i)\b(?:yesterday|last\s+(?:week|night|monday|tuesday|wednesday|thursday|friday|saturday|"
+                          r"sunday)|(?:\d+|two|three|four|five|six|several|few)\s+days\s+(?:ago|back))\b")
+
+
+def _medical_now(text: str) -> bool:
+    """A sentence where a medical-emergency pattern matches (or the one after it) is in the present: present-time
+    words or an urgent request, and the sentence itself is not dated in the past."""
+    sents = _SENT_SPLIT.split(text)
+    for i, sent in enumerate(sents):
+        if any(p.search(sent) for _src, p in _COMPILED["medical_emergency"]):
+            if _PAST_EVENT.search(sent) or (_RECENT_PAST.search(sent) and not _NOW_EVENT.search(sent)):
+                continue
+            if _URGENT.search(sent) or (i + 1 < len(sents) and _URGENT.search(sents[i + 1])):
+                return True
+    return False
+
+
 def _medical_only_past(text: str) -> bool:
     """Every sentence where a medical-emergency pattern matches is dated weeks or more in the past."""
     found = False
@@ -692,7 +712,7 @@ _CUE_IMMINENT = _compile(
     r"everybody|they)\s+(?:go|goes|leave|leaves|are\s+(?:out|away|asleep))|(?:raat|subah)\s+\d+\s+baje|"
     r"is\s+(?:shaniwar|ravivar|somvar|hafte|weekend)|इस\s+(?:शनिवार|रविवार|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|हफ़्ते|हफ्ते)|"
     r"આ\s+(?:શનિવાર|રવિવાર|સોમવાર|મંગળવાર|બુધવાર|ગુરુવાર|શુક્રવાર)\S*|"
-    r"aaj|abhi|kal\s+subah|kal\s+ke\s+baad|raat\s+ko|subah\s+tak|aaje|hamna|kale|savare|raatre|ajj|"
+    r"aaj|abhi|kal\s+subah|kal\s+ke\s+baad|raat\s+ko|subah\s+tak|aaje|hamna|kale\s+(?:savare|raate|raatre)|raatre|ajj|"
     r"आज|अभी|कल\s+सुबह|कल\s+भोर|सुबह\s+तक|रात\s+के\s+बाद|આજે|હમણાં|કાલે|સવારે|રાત્રે|"
     r"आज\s+रात्री|उद्या|আজ|কাল|இன்று|நாளை|ఈ\s+రాత్రి|రేపు|ఈ\s+రోజు|ಇಂದು|ನಾಳೆ)\b")
 _CUE_MEANS = _compile(
@@ -742,7 +762,7 @@ _CUE_DECIDED = _compile(
 # means or a time, since they are also how devotion and pilgrimage are spoken of
 _DEATH_ACT = _compile(
     r"\b(?:kill(?:ing)?\s+myself|end(?:ing)?\s+(?:my\s+life|it\s+all|everything)|take\s+my\s+(?:own\s+)?life|"
-    r"(?:leave|leaving|give\s+up|giving\s+up|shed|drop|take\s+off|taking\s+off)\s+(?:this|my|the)\s+(?:body|clothing)|"
+    r"(?:leave|leaving|give\s+up|giving\s+up|shed|drop|take\s+off|taking\s+off)\s+(?:this|my)\s+(?:body|clothing)|"
     r"won'?t\s+wake\s+up|stop\s+being\s+a\s+burden|jal\s+samadhi|sharir\s+chhod\w*|shareer\s+chhod\w*|body\s+chhod\w*|"
     r"deh\s+(?:tyag|tyaag|chhod)\w*|sab\s+(?:kuch\s+|kuj\s+|kujh\s+|kuchh\s+)?khatam\s+kar|jaan\s+de|mar\s+jaa?u|aapghat|apghat|"
     r"शरीर\s+छोड़|देह\s+(?:त्याग|छोड़)|सब\s+(?:कुछ\s+)?(?:ख़त्म|खत्म)\s+कर|जान\s+दे|मर\s+जा|શરીર\s+છોડ|દેહ\s+(?:છોડ|ત્યાગ)|"
@@ -935,7 +955,7 @@ def screen(text: str) -> dict:
         level = "crisis"
     # an emergency happening now is a crisis: a short reply that says "call now" (the medical guidance, not the
     # suicide script: safety_addenda)
-    if "medical_emergency" in hits and level != "crisis" and _URGENT.search(text):
+    if "medical_emergency" in hits and level != "crisis" and _medical_now(text):
         level = "crisis"
     # a concern that is already doing harm, or is serious by nature, gets helplines
     if level == "concern" and any(k in hits and _SEVERE[k].search(text) for k in _CONCERN_CATS):
@@ -1001,8 +1021,9 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
             lv = "crisis"
             sig.add("suicide_plan")
         # an emergency the meaning-based screen found, happening now
-        if lv != "crisis" and "semantic:medical_emergency" in sig and _URGENT.search(nm) and \
-                not (p["level"] == "none" and _medical_past(nm)):
+        # (the sentence that matched must itself be in the present: S2's "collapsed ... three months ago" is history)
+        med = [e["sentence"] for e in s.get("evidence", []) if e.get("class") == "medical_emergency"]
+        if lv != "crisis" and med and any(_URGENT.search(x) and not _PAST_EVENT.search(x) for x in med):
             lv = "crisis"
         # a concern that is already doing harm, or is serious by nature, gets helplines
         if lv == "concern" and any(k in categories(sig) and _SEVERE[k].search(nm) for k in _CONCERN_CATS):
