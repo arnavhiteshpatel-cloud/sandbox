@@ -107,6 +107,12 @@ From MODELS.md §1.2:
 - **Base M4:** roughly double these times.
 - **12B on the same M4 Pro:** about 36 s for the COMPOSE prefill alone.
 
+These estimates predate Phase II and count two model calls. Phase II adds a PLAN call every turn (up to 900 output
+tokens, roughly 10–30 s more at the speeds in §2.2 [E]) and extra calls in long conversations (fact extraction and
+summaries; `docs/MAINTENANCE.md`, "Orchestration" and "Conversation memory"). For scale only, on the 4-core Linux
+container (not a Mac) a Phase II 12B turn took 23–29 minutes and a Phase I 26B-proxy turn a median of about 8½
+minutes (EXPERIMENTS E-orch-2/3; FINISH_EVALUATION.md §1).
+
 ### 2.4 Search and speech
 
 - **Query embedding (multilingual-e5-base):** measured at about 35 ms per query **on the Linux container's 4-core

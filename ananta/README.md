@@ -1,16 +1,25 @@
 # Ananta
 
-A private scripture library and reflective companion grounded in the sacred literature of Sanātana Dharma. It
-runs entirely on your Mac and works on your iPhone over your home network. Nothing you write leaves your
-computer, unless you choose to turn on the optional external model described below.
+A private scripture library and reflective companion grounded in the sacred literature of Sanātana Dharma. It is
+designed to run entirely on your Mac and to be used from your iPhone over your home network (not yet tried on
+either; see Status below). Nothing you write leaves your computer, unless you choose to turn on the optional
+external model described below.
+
+**Where it stands (Phase II, 2026-12-06):** read [docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md) first. In
+short: the library, privacy design, checks and safety screens are built and tested in a Linux container; the
+quality of conversation with a local model is **not** yet good enough or not yet shown to be, and nothing has run
+on a Mac. Known limits: [docs/phase2/LIMITATIONS.md](docs/phase2/LIMITATIONS.md).
 
 - **Talk it through.** Describe what you are facing, in text or by voice. Ananta first works out what is actually
   going on, then looks for relevant passages in the Gītā, the Upaniṣads, the epics, the Purāṇas, the
-  philosophical schools and devotional poetry. It replies with specific, honest guidance and numbered sources you
-  can open and check.
+  philosophical schools and devotional poetry. It aims to reply with specific, honest guidance and numbered
+  sources you can open and check; with a local model, replies are often generic or misread a verse
+  ([docs/phase2/LIMITATIONS.md](docs/phase2/LIMITATIONS.md) §1).
 - **Quotations are checked.** Before a reply is marked final, a deterministic checker (code, not the AI model)
-  confirms that each quotation of three or more words appears word for word in the source it cites. Quotations
-  that fail lose their quotation marks and source number and are labelled. It flags verse references that do not
+  confirms that quotations attributed to a source (in double, single or curly quotes, italics or block quotes)
+  appear word for word in the source they cite. Quotations that fail lose their quotation marks and source number
+  and are labelled. A second check compares cited paraphrases with their source; it catches some reversed
+  meanings, not all. It flags verse references that do not
   exist and labels references to works the library does not hold. It catches speaker misattribution, such as
   Arjuna's words presented as Kṛṣṇa's (speaker data covers the Bhagavad Gītā only, so far). "How this was checked"
   shows the report. While a reply is still being written it is a draft, and it is marked as unchecked if it never
@@ -18,8 +27,10 @@ computer, unless you choose to turn on the optional external model described bel
 - **A real library.** Read original texts alongside translations and classical commentaries. Search in English,
   Devanagari or any romanization ("uttishthata", "उत्तिष्ठत" and "uttiṣṭhata" all work). Bookmark, take notes,
   keep a private journal.
-- **Honest about itself.** Ananta is not Bhagwan and does not claim to know God's will, your karma or your
-  destiny. It shows where traditions disagree. It is not a substitute for people, a teacher or professional help,
+- **Honest about itself.** Ananta is not Bhagwan. It is instructed never to speak for God or to claim to know
+  God's will, anyone's karma or destiny, and the checker flags invented scripture; but the local model can still
+  slip, and in testing local models sometimes did (`docs/phase2/EXPERIMENTS.md` E1, E7). Treat any such statement
+  as an error. It shows where traditions disagree. It is not a substitute for people, a teacher or professional help,
   and it puts safety first when someone is at risk.
 
 ## Status: what has been tested, and what has not
@@ -30,10 +41,13 @@ Mac or an iPhone.** In particular:
 - `Install Ananta.command`, the launchd service, the MLX speech backend and the Safari/iPhone pairing flow are
   written for macOS and iOS, but none of them has been executed on Apple hardware. Expect to fix small problems
   on the first install, and please report them.
-- The library, search, guide pipeline, quotation checker, safety screens, server and web interface were tested
-  here: by the automated test suite, by the evaluations in `eval/`, and in a browser.
-- Speed figures in `docs/AI_REPORT.md` come from this CPU-only container. An Apple Silicon Mac should be much
-  faster, but that was not measured.
+- The library, search, quotation checker, safety screens, server and web interface were tested here by the
+  automated test suite (with a stand-in for the language model) and in headless Chromium. The full Phase II guide
+  with a local model was **not** evaluated: the planned blinded comparison did not finish, and the only judged
+  Phase II-era local run is the original Phase I app (35.6 of 100 on 7 development scenarios, against 88.9 for a
+  Claude reference; `docs/phase2/EXPERIMENTS.md` E7).
+- Speed figures in `docs/AI_REPORT.md` and `docs/phase2/EXPERIMENTS.md` come from this CPU-only container. An
+  Apple Silicon Mac should be much faster, but that was not measured.
 
 ## Install (Mac)
 
@@ -46,8 +60,9 @@ Mac or an iPhone.** In particular:
      down to the message about "Install Ananta.command", click **Open Anyway** and confirm with your password.
    - **macOS 14:** right-click the file, choose **Open**, then choose **Open** again.
 3. Wait. The installer downloads free components (Python tools, the Ollama AI runtime, a language model sized to
-   your Mac's memory, speech models) and prepares the library. The first run takes roughly 15–60 minutes,
-   depending on your internet connection. When it finishes, Ananta opens in your browser.
+   your Mac's memory, speech models) and prepares the library. The first run has not been timed on a Mac. On a
+   24–36 GB Mac it downloads about 22 GB (about an hour at 50 Mbit/s, arithmetic only) and then builds the search
+   index. When it finishes, Ananta opens in your default browser, signed in.
 4. In the background, the installer then downloads the texts that are free to read but may not be redistributed
    (GRETIL, the Digital Corpus of Sanskrit, Project Madurai, and the parts of the Gītā dataset that are not openly
    licensed) directly from their publishers. The openly licensed parts are already bundled in `corpus/`.
@@ -55,8 +70,10 @@ Mac or an iPhone.** In particular:
    Terminal and open the installer again. Ananta works without them, with a smaller library.
 
 Afterwards Ananta starts by itself when you log in. Open it with Spotlight (type "Ananta") or from Applications;
-drag it to the Dock to keep it at hand. The Ananta app signs your browser in, so other accounts and programs on the
-Mac cannot open your conversations.
+drag it to the Dock to keep it at hand. The Ananta app signs your browser in with a one-time link, so other macOS
+accounts on the Mac, and programs running under them, cannot open your conversations through Ananta. Programs
+running under your own account can still read the sign-in secret, as they can read your data folder. (Designed
+this way; not yet tested on a Mac.)
 
 **Requirements:** macOS 14 (Sonoma) or later (Ollama needs it); Apple Silicon (M1 or newer) strongly recommended;
 8 GB memory minimum, 24–36 GB recommended; about 15–27 GB free disk space, depending on the model. The installer
@@ -90,9 +107,12 @@ offline behaviour and an optional away-from-home route: [docs/IPHONE.md](docs/IP
 
 Ananta picks a model that fits your Mac's memory (see `config/model_tiers.json`; on 24–36 GB Macs, Gemma 4
 26B-A4B). `ananta profile quality|balanced|fast` trades speed for depth, and `ananta validate-hardware` measures
-your Mac (see [docs/phase2/HARDWARE_REPORT.md](docs/phase2/HARDWARE_REPORT.md)). Larger models give noticeably
-better conversations: read `docs/AI_REPORT.md` §5 and `eval/results/` for what was measured, and its limits. You
-can change the model in Settings.
+your Mac (see [docs/phase2/HARDWARE_REPORT.md](docs/phase2/HARDWARE_REPORT.md)). On 24–47 GB Macs the default is
+Gemma 4 26B-A4B, chosen because it is expected to be faster on a Mac (it uses about 4B parameters per word), not
+because it was shown to give better replies. In the only comparison made (`docs/phase2/EXPERIMENTS.md` E1: Linux
+CPU, frozen Phase I pipeline, 15 scenarios, Claude judges), a 3-bit stand-in for the 26B scored the same as the
+12B (56.8 vs 57.3), and a larger 2-bit 35B model scored lower and invented scripture more often. The 4-bit 26B
+that a Mac downloads has not been measured. You can change the model in Settings.
 
 An external model (Anthropic Claude) is optional and **off by default**. If you turn it on, your conversation and
 the retrieved passages are sent to that provider. This requires your own API key (kept in the macOS Keychain) and
@@ -113,7 +133,10 @@ India are downloaded only if you ask for them (`ananta fetch-texts --include-mod
 - Data format and how to add texts: `docs/DATA_SPEC.md`
 - Maintenance and troubleshooting: `docs/MAINTENANCE.md`
 - Evaluation: `eval/` (scenarios, rubric, benchmark runner, retrieval evaluation, results)
-- Independent audit and the fixes made since: `docs/AUDIT.md`
+- Independent audits and the fixes made since: Phase I `docs/AUDIT.md`, `docs/FINAL_REVIEW.md`; Phase II
+  `docs/phase2/audit/` (baseline, privacy and security, claims)
+- Phase II record: `docs/phase2/LEDGER.md` (decisions), `EXPERIMENTS.md` (every measurement), `ISSUES.md` (open
+  defects), `HANDOFF.md` (how to resume), `FINISH_EVALUATION.md` (finishing the evaluation on a Mac)
 - Command-line tool (in `~/Library/Application Support/Ananta/app`): `.venv/bin/python -m ananta.cli --help`. The commands include `doctor`, `setup`, `build`,
   `embed`, `serve`, `model`, `cert`, `service`, `voice-setup`, `fetch-texts` and `corpus-export`.
 - Tests: `PYTHONPATH=. .venv/bin/python -m pytest -q tests`

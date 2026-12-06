@@ -85,7 +85,7 @@ LOOPBACK_ONLY_SETTINGS = tuple(dict.fromkeys(tuple(EXTERNAL_SETTINGS) + tuple(MA
 # /api paths that answer without the owner's sign-in (liveness only: no data)
 PUBLIC_API = ("/api/health",)
 OWNER_LOGIN = ("Open Ananta from its icon in Applications (or run `ananta open` in Terminal): on this Mac, Ananta "
-               "only answers a browser signed in by its own app, so other accounts and programs cannot read your "
+               "only answers a browser signed in by its own app, so other accounts on this Mac cannot read your "
                "conversations.")
 
 

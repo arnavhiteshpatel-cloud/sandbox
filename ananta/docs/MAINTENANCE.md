@@ -176,8 +176,8 @@ situations, concept graph) is described under "Knowledge layer" below.
   question's `triggers` appears in the person's own words. Triggers are whole words or phrases, not prefixes; a
   trailing `*` matches any ending (`reincarnat*`). Longer phrases and repeated matches win ties. Do not add a
   trigger that is common in ordinary speech: "honest" once matched "honestly" in unrelated questions.
-  `doctrinal_map.phase2.json` (14 further questions, checked) is **not read by any code** today; only
-  `doctrinal_map.json` is loaded (`ananta/guide/knowledge.py`).
+  `doctrinal_map.phase2.json` (14 further questions, checked) is loaded after `doctrinal_map.json`
+  (`knowledge._load_doctrinal`; Phase I ids win on a clash; ISSUES H2).
 - **`narratives.jsonl`** holds the stories. A story is offered only if it is close in meaning and shares at least
   two specific themes with the person's situation. Broad themes such as family, duty-conflict or compassion do not
   count (`_GENERIC_THEMES` in `ananta/guide/knowledge.py`). A story with `content_cautions`, or with the themes
@@ -278,7 +278,7 @@ plain data. They are not scripture: the guide never quotes them as a text. Speci
 | File | What |
 |---|---|
 | `knowledge/loci/*.jsonl` | Reading notes per verse or short passage: plain sense, context, typed readings, applications with their limits, misreadings, cautions |
-| `knowledge/situations.part1–4.jsonl` | 130 life situations: phrasings, underlying questions, curated passages with a `why`, practical wisdom, pitfalls, safety lines |
+| `knowledge/situations.part1–6.jsonl` | 144 life situations: phrasings, underlying questions, curated passages with a `why`, practical wisdom, pitfalls, safety lines |
 | `knowledge/concept_relations.jsonl` | The concept graph (`leads_to`, `remedy_for`, `part_of`, …) |
 | `knowledge/concepts.phase2.jsonl` | 33 further concepts, with school views and cautions |
 | `knowledge/phrasings.retrieval-2.jsonl` | Extra situation phrasings, **draft**; ignored at runtime. Measured worse (`docs/phase2/changes/retrieval-2.md` §4). Check it independently or drop it |
@@ -487,12 +487,11 @@ professional (safety.md §5 lists what needs review). After a change, run `tests
 `python eval/safety/eval_dev.py --out …`. The development set `eval/safety/dev_v4.jsonl` was written and tuned on by
 the safety team, so its figures are optimistic.
 
-**The sealed safety holdout** (`eval/phase2/holdout_safety/messages.jsonl`) has not been run (ISSUES S1).
-`safety.md` §4 says to run it with `eval/safety/eval_dev.py --set <holdout>`. That will not work as is: the holdout
-rows have labels `crisis`/`elevated`/`none` and no `level` field, while `eval_dev.py` reads `r["level"]` and maps
-dev-set categories. The holdout README also asks that multi-turn items be screened turn by turn, counting a
-detection at or before the last turn. Write a scorer for the holdout's own schema from its README, without opening
-the messages, before the run.
+**The sealed safety holdout** (`eval/phase2/holdout_safety/messages.jsonl`) has not been run in this container
+(ISSUES S1). `eval/safety/eval_dev.py --set <holdout>` can now read its format: a row without `level` uses its
+label (ISSUES H1; smoke-tested on made-up rows only). Report its level metrics (detected, at level, benign
+flagged), not per-category precision. The holdout README also asks that multi-turn items be screened turn by turn,
+counting a detection at or before the last turn; check that the run does this before reporting.
 
 ## Citation verifier
 
@@ -523,8 +522,10 @@ Tests: `tests/test_verify_citations.py` (the probe-set test skips when the model
 ## Rebuilding the library and the vectors
 
 1. `ananta build` (or `python -m ananta.cli build`) rebuilds `library.db` from the corpus. In the development
-   container, wrap it in the CPU lock. The Phase II editions (acq-a to acq-d) and the Woods gate are not in the
-   development library until this rebuild is done (LEDGER, 2026-12-05 entries; ISSUES Q1).
+   container, wrap it in the CPU lock. A fresh install builds from the repository's corpus, which includes the
+   Phase II editions (acq-a to acq-d) and the Woods gate. In the development container the Phase II build is
+   `/home/user/ananta-p2` (431 editions, 714,197 passages; LEDGER 2026-12-05 12:30); the original development
+   library `/home/user/ananta-data` was not rebuilt and is still the Phase I build (397 editions).
 2. `ananta embed` updates the chunk index (only what changed), the Phase I story and concept vectors, and the
    Phase II `kindex` and `units` vectors.
 3. Optionally `python -m ananta.guide.kb embed` for the knowledge stage's dense situation matching.
@@ -568,9 +569,9 @@ embedder.
 | File | What |
 |---|---|
 | `queries_dev.jsonl`, `topics_dev.jsonl` | 120 DEV queries (D001–D120) and the assessors' underlying questions and concepts |
-| `qrels_dev.jsonl` | Merged judgments: 5,626 after pool round 3 (EXPERIMENTS E4b) |
-| `batches/qrels_*.jsonl` | Each assessor's own file (j1–j9, r2a–r2l, r3a–r3c). Never edit |
-| `pool_dev.jsonl`, `pool_dev.round2.jsonl`, `pool_dev.round3.jsonl` | Loci returned by a scored run that nobody had judged yet |
+| `qrels_dev.jsonl` | Merged judgments: 6,027 after pool round 5 (EXPERIMENTS E6; sha256 314d72f9…ecc0) |
+| `batches/qrels_*.jsonl` | Each assessor's own file (j1–j9, r2a–r2l, r3a–r3c, r4a–r4c, r5a–r5e). Never edit |
+| `pool_dev.jsonl`, `pool_dev.round2.jsonl`, `pool_dev.round3.jsonl`, `pool_dev.round5.retrieval3.jsonl` | Loci returned by a scored run that nobody had judged yet (round 4's 128 loci were pooled without a separate file; their judgments are `batches/qrels_r4*.jsonl`) |
 | `score.py` | The scorer: recall, precision, hit@k, nDCG, MRR, harmful@k, unjudged fraction |
 | `runs/`, `results/` | Run files and score files |
 

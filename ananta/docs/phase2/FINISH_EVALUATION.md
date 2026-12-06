@@ -22,8 +22,9 @@ Counted from `eval/phase2/results/raw/*/turns/` (one line = one finished turn) o
 | 6 | `full-g26`: the full improved system | 0/59 | all |
 
 Ignore `systems/full-q36.json` (the 2-bit 35B was rejected, EXPERIMENTS.md E1). Runs are checkpointed after every
-turn: the same command again resumes exactly where it stopped. Here a turn took about 8½ minutes on a 4-core Linux
-CPU. **On your Mac the time is UNKNOWN (never measured):** the log prints each turn's seconds; multiply by turns left.
+turn: the same command again resumes exactly where it stopped. Here a Phase I-system turn took about 8½ minutes on a 4-core Linux
+CPU; Phase II systems make an extra PLAN call and took about 25 minutes per turn with the 12B (EXPERIMENTS
+E-orch-2/3). **On your Mac the time is UNKNOWN (never measured):** the log prints each turn's seconds; multiply by turns left.
 
 ### A choice before you start: which 26B model
 

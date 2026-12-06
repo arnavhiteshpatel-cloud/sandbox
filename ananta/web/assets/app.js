@@ -104,8 +104,8 @@ document.addEventListener('keydown', (e) => {
 let pairShown = false;
 onApiProblem((kind, msg) => {
   if (kind === 'signin' && !pairShown) {
-    // On the Mac, Ananta answers only a browser signed in by its own app (so other accounts and programs on this
-    // Mac cannot read your conversations): open it from the Ananta icon, which signs this browser in.
+    // On the Mac, Ananta answers only a browser signed in by its own app (so other accounts on this Mac cannot read
+    // your conversations): open it from the Ananta icon, which signs this browser in.
     pairShown = true;
     viewRoot.replaceChildren(h('div.page.narrow', h('div.empty',
       mark({ size: 40 }),

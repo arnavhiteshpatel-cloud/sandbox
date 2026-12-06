@@ -5,7 +5,7 @@
 > but expect small surprises on the first install. If something goes wrong, the full log is in
 > `~/Library/Logs/Ananta-install.log`; [TROUBLESHOOTING.md](TROUBLESHOOTING.md) explains the common cases.
 
-Ananta runs entirely on your Mac. After it is installed it needs no internet connection (see
+Ananta is designed to run entirely on your Mac. After it is installed it needs no internet connection (see
 [Working offline](#working-offline)). It costs nothing: every component is free.
 
 ## 1. Check your Mac
@@ -30,9 +30,12 @@ the model sizes; see `docs/phase2/HARDWARE_REPORT.md`), not measurements on your
 | 16–23 GB | Gemma 4 12B (`gemma4:12b-nvfp4`) | 7.7 GB | 16k | The larger 26B model does not fit in this much memory. |
 | **24–31 GB** | **Gemma 4 26B-A4B** (`gemma4:26b-a4b-it-qat`) | 16 GB | 16k (quality: 32k) | Estimated peak about 16.2 GB, against a GPU limit of about 17 GB: it fits, with about 1 GB to spare. Keep other large apps closed. Falls back to the 12B if it cannot be used. |
 | **32–47 GB** | **Gemma 4 26B-A4B** (`gemma4:26b-a4b-it-qat`) | 16 GB | 32k | Comfortable, with the speech models loaded too. |
-| 48 GB and more | See `config/model_tiers.json` | 23–81 GB | 32k | Carried over from the earlier research; not re-checked in Phase II. |
+| 48 GB and more | See `config/model_tiers.json` | 23–81 GB | 32k | Chosen from published results, not our tests. A 2-bit build of the same 35B model, tested here, invented scripture more often than the 26B (`docs/phase2/EXPERIMENTS.md` E1); the 4-bit build a Mac downloads was not tested. |
 
-The default model may still change after benchmark runs that are in progress. The installer always reads the
+The default model may change once the evaluation is finished on a Mac (`docs/phase2/FINISH_EVALUATION.md`). The
+26B is the default on 24–47 GB because it is expected to be faster on a Mac, not because it was shown to reply
+better: on the one comparison made (Linux CPU, Phase I pipeline, a 3-bit stand-in), it scored the same as the 12B
+(56.8 vs 57.3 of 100; EXPERIMENTS E1). The installer always reads the
 current table, and it never downloads a model that would not fit your Mac.
 
 ## 2. Download Ananta
@@ -107,13 +110,16 @@ safe: it only does what is still missing.
 
 ## 5. Check that it works
 
-- Ananta opens in Safari. Spotlight ("Ananta") or `~/Applications/Ananta.app` open it again later. To keep it at
+- Ananta opens in your default browser, already signed in. Spotlight ("Ananta") or `~/Applications/Ananta.app`
+  open it again later. To keep it at
   hand, drag **Ananta** from `~/Applications` to the Dock.
 - **Opening Ananta.** Always open it with the Ananta app (or, in Terminal, `.venv/bin/python -m ananta.cli open`).
   The app signs your browser in with a one-time link, using a secret kept in your data folder that only your macOS
   account can read (`owner-secret`, permissions 0600). The browser then keeps a private session cookie for 30 days
-  after its last use. This is what stops **other accounts on the same Mac, and other programs**, from reading or
-  erasing your conversations through Ananta's address `127.0.0.1:8765`: without the sign-in they get nothing. A
+  after its last use. This is what stops **other macOS accounts on the same Mac, and programs running under them**,
+  from reading or erasing your conversations through Ananta's address `127.0.0.1:8765`: without the sign-in they
+  get nothing. Programs running under **your own** account can still read the secret, as they can read your data
+  folder (audit PS1, residual). Designed this way; not yet tested on a Mac. A
   bookmark of `http://127.0.0.1:8765` works in the same browser while it is signed in; otherwise the page says
   "Open Ananta from its app". Safari's **File › Add to Dock** web apps keep their own cookies, so they are not
   signed in: use the Ananta app instead. To sign every browser out, delete the `owner-secret` file in the data

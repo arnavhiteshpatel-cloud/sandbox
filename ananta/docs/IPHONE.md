@@ -171,6 +171,11 @@ The method above keeps pairing and the certificate check in place.
   one, which the iPhone must then install again).
 - **Failed attempts** are counted and throttled; unused devices are unpaired after 90 days.
 - **On the Mac itself**, Ananta answers only a browser signed in by its own app (or a command-line tool that can
-  read the owner's secret file), so other accounts on a shared Mac cannot use it.
+  read the owner's secret file), so other accounts on a shared Mac cannot use it. The Ananta app (or
+  `ananta open` in Terminal) opens a one-time link, valid for two minutes, that signs the browser in for 30 days
+  after its last use. Programs running under your own macOS account can read that secret file, as they can read
+  your data (audit PS1, residual).
+- **Not done:** Ananta does not remember which Wi-Fi is your home network, so it cannot refuse a café or office
+  network by itself (audit PS2); turn iPhone access off there. Nothing on this page has run on an iPhone yet.
 
 Details: `docs/phase2/changes/security.md`.

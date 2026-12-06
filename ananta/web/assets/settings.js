@@ -56,7 +56,7 @@ function conversationSection(s) {
   });
   other.addEventListener('change', () => save({ tradition: other.value.trim() }));
   return section('conversation', 'Conversation', null,
-    field('Depth', depth, 'Deeper reflection drafts a reply, critiques it against your situation, and revises it. It is usually two to three times slower on a local model.'),
+    field('Depth', depth, 'Deeper reflection drafts a reply, critiques it against your situation, and revises it. It makes two extra model calls per reply, so expect it to be several times slower (not measured).'),
     field('Region for support resources', region, 'If a conversation suggests you may be in danger, Ananta shows helplines for this region first.'),
     field('Tradition (optional)', h('div.form-stack', trad, other), 'When readings differ between traditions, Ananta will lean towards yours while staying fair to others.'));
 }
@@ -206,7 +206,7 @@ function modelSection(s) {
         installed.length ? h('div', h('dt', 'Installed'), h('dd', installed.join(', '))) : null,
         st.library ? h('div', h('dt', 'Library'), h('dd', `${(st.library.works || 0).toLocaleString()} works · ${(st.library.passages || 0).toLocaleString()} passages${st.embeddings ? (st.embeddings.dense ? ' · meaning index ready' : ' · meaning index not built') : ''}`)) : null),
       !ON_MAC ? h('p.small.muted', 'The model can be changed on the Mac itself.') : field('Use a different local model', h('div.row.nowrap.model-override', input, dl, button('Save', () => save({ llm_model: input.value.trim() }, 'Model saved — used from the next reply'), { cls: 'btn' })),
-        'Leave empty to use the recommendation for your Mac. Larger models reply more thoughtfully but more slowly. Ollama “cloud” models are refused: they run on ollama.com, not on your Mac.'),
+        'Leave empty to use the recommendation for your Mac. A larger model is not guaranteed to give better replies here, and it is slower and needs more memory. Ollama “cloud” models are refused: they run on ollama.com, not on your Mac.'),
       s.llm_model && ON_MAC ? button('Use the recommended model', async () => { input.value = ''; await save({ llm_model: '' }); }, { cls: 'btn btn-quiet btn-small' }) : null);
   }).catch((e) => box.replaceChildren(h('p.muted', e.message)));
   const external = !!(s.external_destination && s.external_consent);

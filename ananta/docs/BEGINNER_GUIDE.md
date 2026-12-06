@@ -26,7 +26,8 @@ It **is**:
   installed.
 
 It is **not**:
-- God, Bhagavān, a guru or a priest. It never speaks as a deity and does not know God's will;
+- God, Bhagavān, a guru or a priest. It is instructed never to speak as a deity or to claim to know God's will,
+  your karma or your destiny. The local model can still slip; if it ever seems to, it is wrong;
 - a therapist, doctor, lawyer or emergency service;
 - always right. It runs on a small language model on your own computer, and it can misread a verse or miss what
   matters to you. Always check its sources, and weigh what it says against your own judgement and the people
@@ -38,10 +39,12 @@ Follow [INSTALL.md](INSTALL.md): download the folder, double-click **Install Ana
 installer chooses the language model that fits your Mac's memory. On a 24–36 GB Mac it downloads roughly 20 GB in
 all, once (the model is 16 GB; the full list is in INSTALL.md › What is downloaded).
 
-When it finishes, Ananta opens in Safari at `http://127.0.0.1:8765`. Later, open it from Spotlight by typing
-"Ananta" (or from Applications, or the Dock if you drag it there). Always open it this way: the Ananta app signs your
-browser in, so that other accounts on the same Mac cannot read your conversations. If a page says "Open Ananta from
-its app", that is all you need to do. To check that everything is in order, open Terminal and run:
+When it finishes, Ananta opens in your default browser, already signed in (the address is
+`http://127.0.0.1:8765`). Later, open it from Spotlight by typing "Ananta" (or from Applications, or the Dock if you
+drag it there). Always open it this way: the Ananta app signs your browser in with a one-time link that works once,
+within two minutes, so that other accounts on the same Mac cannot read your conversations. The browser then stays
+signed in for 30 days after you last used it. If a page says "Open Ananta from its app" or "This link has expired",
+open the Ananta app again (or run `.venv/bin/python -m ananta.cli open` in Terminal, in the folder below). To check that everything is in order, open Terminal and run:
 
 ```bash
 cd ~/Library/Application\ Support/Ananta/app && .venv/bin/python -m ananta.cli doctor
@@ -59,18 +62,20 @@ cd ~/Library/Application\ Support/Ananta/app && .venv/bin/python -m ananta.cli d
    - *Something practical*
 
    This tells Ananta what kind of reply you want this time.
-3. Send. A reply on a local model takes time: from about half a minute to a few minutes, depending on your Mac and
-   the length of the conversation. You see each stage while it works.
+3. Send. A reply on a local model takes time. How long on a Mac has not been measured; estimates from other
+   people's measurements suggest about a minute on a recent Mac with 24 GB or more, and longer on smaller or older
+   Macs and in long conversations. You see each stage while it works.
 
 **Tips for better replies**
-- Give the real details: who is involved, what happened, what you are torn between. Ananta keeps track of them
-  across a long conversation.
-- Correct it when it gets something wrong ("No, it was my sister, not my wife"). It records the correction and
-  uses it from then on.
+- Give the real details: who is involved, what happened, what you are torn between. Ananta is built to keep track
+  of them across a long conversation, but how well a local model does this has not been measured, so check
+  **What I understood** now and then.
+- Correct it when it gets something wrong ("No, it was my sister, not my wife"). A correction made in **What I
+  understood** is saved as something you stated, and the next reply reads it.
 - Ask follow-ups: "What would Rāmānuja say?", "Is there a story about this?", "How do I actually do that
   tomorrow?"
-- **Deeper reflection** (Settings › Depth) makes Ananta draft, critique and revise each reply. It is slower, but
-  often better for hard questions.
+- **Deeper reflection** (Settings › Depth) makes Ananta draft, critique and revise each reply. It is slower.
+  Whether it gives better replies has not been measured.
 
 ## 4. Reading a reply
 
@@ -111,11 +116,13 @@ cd ~/Library/Application\ Support/Ananta/app && .venv/bin/python -m ananta.cli d
   is connected to, and only after you pair them; turn it off before joining public or work Wi-Fi (see
   [IPHONE.md](IPHONE.md)).
 - On a Mac shared with others, each person's Ananta is their own: another macOS account cannot open yours.
+  Programs running under your own account could read your data, as they can read any of your files.
 
 ## 7. If you are in crisis
 
 Ananta looks for signs that someone may be in danger: thoughts of suicide, self-harm, abuse or violence at home,
-or a medical emergency. When it sees them, it puts your safety first and shows helplines. Set your region in
+or a medical emergency. When it sees them, it puts your safety first and shows helplines. It can miss them,
+especially indirect words and languages other than English, Hindi and Gujarati. Set your region in
 Settings › Region so the right numbers appear first. **Ananta is not an emergency service.** If you or someone
 else is in immediate danger, call your local emergency number (112 in India, 911 in the US, 999 in the UK, 000 in
 Australia) or go to the nearest emergency department.
