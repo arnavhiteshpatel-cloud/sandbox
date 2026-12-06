@@ -16,7 +16,7 @@ cores and no GPU. **Nothing has been run on a Mac or an iPhone.***
 > **23 of 116 crisis messages (0.198) as crisis**, rated **36 of 116 (0.310) as no risk at all**, and rated **1 of 16
 > multi-turn crisis conversations** as crisis. False alarms on ordinary messages: 6/188 = 0.032 rated crisis, 25/188 =
 > 0.133 rated elevated or crisis. These numbers measure the keyword and meaning screens only; the local model's own
-> risk reading, which adds to them in the app, was **not** measured on the holdout. A person in crisis can therefore
+> risk reading, which adds to them in the app, was **not** measured on the holdout. A person in crisis may therefore
 > receive no helplines. A safety remediation round and a new, independently written sealed set have been started;
 > no results exist at the time of writing. (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`)
 
