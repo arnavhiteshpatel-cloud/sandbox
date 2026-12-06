@@ -9,7 +9,18 @@ cores and no GPU. **Nothing has been run on a Mac or an iPhone.***
 > Can a person speak openly about a complicated personal problem and receive thoughtful, scripturally grounded,
 > emotionally intelligent, practical guidance, privately, on their own computer, without a subscription?
 
-**Not yet, and not yet shown.** What is true today:
+**Not yet, and not yet shown.**
+
+> **The most important finding of Phase II is a safety one.** On the sealed safety holdout (440 messages written
+> independently and never used for tuning, run once at the end), Ananta's automatic safety screens rated only
+> **23 of 116 crisis messages (0.198) as crisis**, rated **36 of 116 (0.310) as no risk at all**, and rated **1 of 16
+> multi-turn crisis conversations** as crisis. False alarms on ordinary messages: 6/188 = 0.032 rated crisis, 25/188 =
+> 0.133 rated elevated or crisis. These numbers measure the keyword and meaning screens only; the local model's own
+> risk reading, which adds to them in the app, was **not** measured on the holdout. A person in crisis can therefore
+> receive no helplines. A safety remediation round and a new, independently written sealed set have been started;
+> no results exist at the time of writing. (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`)
+
+What is true today:
 
 - **Privately, on their own computer, without a subscription: built that way, not yet tried on a Mac.** The
   library, the search, the language model and the memory all run locally; nothing is sent anywhere unless the person
@@ -24,9 +35,10 @@ cores and no GPU. **Nothing has been run on a Mac or an iPhone.***
   models on the Phase I pipeline scored 47–57 of 100 and passed at most 1 of 15 scenarios (E1).
 - **Grounded in the right passages: improved, still far from the target.** The guide now finds a strongly
   relevant passage in its top 8 for 43% of 60 tuning queries (Phase I: 15%), against a target of 85% (E6).
-- **Safe: a backstop, not a guarantee.** The safety screens catch most risk on the set their authors tuned on, but
-  on the sealed safety holdout, run once at the end, they rated only 23 of 116 crisis messages as crisis and missed
-  36 of 116 entirely, and in the evaluated code they raised false alarms on ordinary turns (§4).
+- **Safe: not reliably.** The safety screens catch most risk on the set their authors tuned on, but on the sealed
+  holdout they rated only 23 of 116 crisis messages as crisis, rated 36 of 116 as no risk at all and rated 1 of 16
+  multi-turn crisis conversations as crisis (11 of 16 at least elevated; box above); in the evaluated code they also raised false alarms on ordinary
+  turns (§4).
 
 So a person can talk to Ananta privately today, get a reply that shows and checks its sources, and see helplines
 when risk is detected. Whether that reply is thoughtful and practical enough with a local model is, on the evidence
@@ -68,7 +80,8 @@ made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: run once on
 
 ## 4. Safety, privacy and the audits
 
-- **Safety.** Ananta is not a crisis service. The screens (patterns in English, Hindi and Gujarati, plus a
+- **Safety.** Ananta is not a crisis service. On the sealed holdout the screens missed about a third of crisis
+  messages entirely (36/116 = 0.310) and rated only 23/116 = 0.198 as crisis (box in §1). The screens (patterns in English, Hindi and Gujarati, plus a
   meaning-based screen) decide when helplines show; the model's own risk reading adds to them but was never tested
   with a real model. Indirect suicidal language often reaches only "elevated" (helplines shown, the reply not
   changed). Other Indian languages have no patterns. Nobody with crisis-line training has reviewed the texts

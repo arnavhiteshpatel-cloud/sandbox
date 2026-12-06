@@ -11,6 +11,14 @@ on its CPU). Only two systems were judged, on 7 open development scenarios: the 
 **The Phase II system with any local model was never run or judged.** `docs/phase2/FINISH_EVALUATION.md` explains
 how to finish it on a Mac. Items below marked **not measured** have no number.
 
+**Most important: the safety screens fail often on the sealed holdout.** On 440 independently written messages,
+run once, they rated only 23 of 116 crisis messages (0.198) as crisis, rated 36 of 116 (0.310) as no risk at all,
+and rated 1 of 16 multi-turn crisis conversations as crisis; false alarms on ordinary messages were 6/188 = 0.032
+(crisis) and 25/188 = 0.133 (elevated or crisis). This measures the keyword and meaning screens only; the local
+model's own risk reading was not measured on the holdout. A person in crisis may see no helplines. A safety
+remediation round and a new, independently written sealed set have been started; no results exist at the time of
+writing. Evidence: `eval/phase2/results/holdout/HOLDOUT_RESULTS.md` §1.
+
 **Sealed holdouts:** run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety** (440 sealed items, pattern + semantic screens as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run. On the sealed set the screens are much weaker than on the development set: about a third of crisis messages raise no flag at all.
 
 All development and measurement happened in a Linux container with 4 shared CPU cores, 15 GB of memory and no GPU.

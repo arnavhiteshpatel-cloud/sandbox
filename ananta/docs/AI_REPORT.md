@@ -4,6 +4,9 @@
 > layer, conversation memory, paraphrase check), the retriever and the model tiers; its measurements are in
 > `docs/phase2/EXPERIMENTS.md` and its limits in `docs/phase2/LIMITATIONS.md`. **The Phase II system with a local
 > model has not been judged.** §3 below is updated to the current tiers, and §7 summarizes what Phase II measured.
+> **Safety, sealed holdout (2026-12-06):** the automatic screens rated only 23/116 = 0.198 of crisis messages as
+> crisis and 36/116 = 0.310 as no risk at all, and rated 1/16 multi-turn crisis conversations as crisis; the model's own
+> risk reading was not measured there (§7; `eval/phase2/results/holdout/HOLDOUT_RESULTS.md`).
 > Elsewhere, numbers are the Phase I record; where the Phase II baseline audit corrected one, the correction is
 > given in place (`docs/phase2/audit/BASELINE_AUDIT.md` §1).
 
@@ -368,4 +371,6 @@ Everything below ran in the same 4-core Linux container; nothing on a Mac. Detai
 - **Safety screens (Phase II, safety v4).** Development set (written and tuned by the safety team, optimistic): 232
   of 234 risk conversations detected, 1 of 151 benign flagged. Older, reused held-out set: 11 of 40 crisis messages
   at `crisis`, 23 of 40 flagged (`docs/phase2/changes/safety.md` §2).
-- **Sealed holdouts:** run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety** (440 sealed items, pattern + semantic screens as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run.
+- **Sealed holdouts** (the safety result is the most important Phase II finding: the screens rated 1 of 16
+  multi-turn crisis conversations as crisis; they measure the keyword and meaning screens only, not the model's
+  risk reading; a remediation round and a new sealed set have been started, without results yet): run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety** (440 sealed items, pattern + semantic screens as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run.

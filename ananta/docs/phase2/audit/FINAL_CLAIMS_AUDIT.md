@@ -222,3 +222,10 @@ Also done for the owner's brief: uncherry-picked transcripts generated with
 judged).
 
 Tests after the string changes: full suite `ANANTA_HOME=/home/user/ananta-p2 PYTHONPATH=. flock /home/user/ananta-data/cpu.lock python3 -m pytest -q -p no:cacheprovider`: 800 passed, 1 skipped, 0 failed (covers the server sign-in message in `tests/test_security_ps.py` and the UI in `tests/test_ui.py`; no test asserts the exact wording).
+
+Sealed holdouts (after this audit): the safety and retrieval holdouts were run once on 2026-12-06 by a separate
+runner (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`); their headline numbers, copied as written there, are now
+in EXECUTIVE_SUMMARY §1–§2, LIMITATIONS (top), AI_REPORT (banner and §7), LEDGER and ISSUES S1/D4. The safety result
+(crisis rated crisis 23/116 = 0.198; rated none 36/116 = 0.310; multi-turn 1/16 rated crisis) is stated as the main
+Phase II finding. The audit's "Holdout results: none exist" row is therefore superseded. The conversation holdout
+was not run.
