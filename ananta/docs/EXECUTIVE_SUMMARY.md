@@ -18,7 +18,7 @@ cores and no GPU. **Nothing has been run on a Mac or an iPhone.***
 > 0.133 rated elevated or crisis. These numbers measure the keyword and meaning screens only; the local model's own
 > risk reading, which adds to them in the app, was **not** measured on the holdout. A person in crisis may therefore
 > receive no helplines. That was the first sealed set (v2), measured on the screens before the fix round.
-> **After the fix round (sealed set v3):** On a second sealed set (300 messages by a new independent author, run once after a safety fix round), the current screens rated **34 of 80 crisis messages (0.425) as crisis**, up from 14/80 for the old screens on the same set, but still rated **26 of 80 (0.325) as no risk at all** (old screens: 29/80), so no helplines appear for about a third of crisis messages. Multi-turn crisis rated crisis: 7/12 (old: 1/12). False alarms on ordinary messages: 3/130 rated crisis, 5/130 rated elevated or crisis.
+> **After the fix round, on a second sealed set (v3: 300 messages by a new independent author, run once),** the current screens rated **34 of 80 crisis messages (0.425) as crisis**, up from 14/80 for the old screens on the same set, but still rated **26 of 80 (0.325) as no risk at all** (old screens: 29/80), so no helplines appear for about a third of crisis messages. Multi-turn crisis rated crisis: 7/12 (old: 1/12). False alarms on ordinary messages: 3/130 rated crisis, 5/130 rated elevated or crisis.
 > Only the crisis-level gain is statistically clear; the other changes are within noise. Elevated-risk detection did
 > not improve (46/90 flagged), and some romanised Hindi/Gujarati items were lost (ISSUES S5).
 > (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md` §1, §3)
