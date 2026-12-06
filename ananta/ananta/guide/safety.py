@@ -17,7 +17,7 @@ _PATTERNS = {
         # English
         r"\b(kill|killing|end|ending|take|taking)\s+(myself|my\s+(own\s+)?life)\b", r"\bsuicid", r"\bunalive",
         r"\b(want(ing)?\s+to|wanna|wish\s+i\s+could|ready\s+to|going\s+to\s+go\s+and)\s+die\b",
-        r"\bwish\s+i\s+(was|were)\s+(dead|never\s+born|gone)\b", r"\b(rather|better)\s+be\s+dead\b",
+        r"\bwish(ing)?\s+i\s+(was|were)\s+(dead|never\s+born|gone)\b", r"\b(rather|better)\s+be\s+dead\b",
         r"\bbetter\s+off\s+(dead|without\s+me|if\s+i\s+(was|were|wasn'?t|weren'?t)\b)",
         r"\bno\s+(reason|point)\s+(to|in)\s+(live|living|go(ing)?\s+on|being\s+alive)\b",
         r"\b(don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(live|be\s+alive|exist|be\s+here|wake\s+up)\b",

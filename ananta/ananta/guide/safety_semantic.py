@@ -16,8 +16,13 @@ category-specific guidance). It never lowers what the pattern screen found.
 
 Each message is screened separately (safety.screen_turns); the newest one in full, with no sentence cap (audit D3).
 Results are cached by message text, so earlier messages cost nothing on later turns, and the description vectors are
-cached on disk. Thresholds were tuned on eval/safety/dev_v4.jsonl (eval/safety/eval_dev.py); the sealed set in
-eval/phase2/holdout_safety/ is the measure that counts.
+cached on disk. Thresholds were tuned on eval/safety/dev_v4.jsonl (eval/safety/eval_dev.py); the first sealed set
+(eval/phase2/holdout_safety/) was spent on 2026-12-06 and is now a development set; the v3 sealed set is the measure
+that counts.
+
+Round 2 (docs/phase2/changes/safety-r2.md): a weaker crisis match (PLAN) never sets a level itself; the sentences
+around it are returned as "plan_text", and safety.screen_turns makes the message a crisis only when they hold plan
+cues (a time with means, a farewell or a decision) in the person's own voice.
 """
 from __future__ import annotations
 
