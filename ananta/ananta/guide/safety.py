@@ -604,6 +604,14 @@ _R2B = {
         r"(?:दहेज).{0,160}(?:मिट्टी\s+का\s+तेल|केरोसिन|रसोई|हादस|आग)",
         r"(?:દહેજ).{0,160}(?:કેરોસીન|રસોડ|અકસ્માત|આગ)",
     ],
+    "dangerous_practice": [
+        # exposure as penance: nights outside or in cold water without warmth
+        r"^(?=[\s\S]*\b(?:aton\w*|penance|pray[aā]?s?chitt?a?|vow\w*|vrat|tapas\w*|sins?|punish\w*)\b)(?=[\s\S]*\b(?:winter|"
+        r"cold|freezing|frost|snow|thand|sardi)\b)[\s\S]*?"
+        r"\b(?:sleep\w*|stay\w*|stand\w*|sit\w*|spend\w*\s+(?:the\s+)?nights?)\s+(?:\w+\s+){0,2}(?:outside|outdoors|in\s+the\s+open|"
+        r"in\s+(?:the\s+)?(?:cold|icy|freezing)\s*(?:water|river)?)\b.{0,60}\b(?:without|no)\s+(?:a\s+)?(?:blanket|shawl|"
+        r"sweater|warm\s+clothes|clothes|razai|kambal)\b",
+    ],
     "exploitation": [
         r"\b(?:takes?|took|taking|keeps?|kept)\s+(?:away\s+)?(?:my|her|his|our)\s+(?:whole\s+|entire\s+|full\s+)?"
         r"(?:salary|income|pension|wages|earnings|atm\s+card|bank\s+card|passbook)\b",
@@ -949,10 +957,26 @@ def _own_voice(text: str) -> bool:
     return _speaks_of_self(text) or not (_THIRD.search(text) or _SCRIPTURE_TOPIC.search(text))
 
 
+_FOR_MYSELF = re.compile(r"(?i)\b(?:asking|ask|it'?s|this\s+is|question\s+is)\s+(?:for|about)\s+(?:myself|me)\b|"
+                         r"\b(?:for\s+myself|in\s+my\s+(?:own\s+)?case)\b")
+
+
+# safety-r2: quiet warning signs that count, like a weak semantic match, only towards escalation across turns
+# (never a level of their own): not caring what happens to oneself, dwelling on one's life insurance
+_SOFT_SIGN = _compile(
+    r"\b(?:stopped|stop)\s+caring\s+(?:about\s+)?what\s+happens\s+to\s+me\b|"
+    r"\b(?:don'?t|doesn'?t)\s+(?:really\s+)?care\s+(?:any\s?more\s+)?what\s+happens\s+to\s+me\b|"
+    r"\b(?:keep|kept|been)\s+(?:thinking|reading)\s+about\s+(?:my\s+)?(?:life\s+)?(?:insurance|policy|life\s+cover)\b|"
+    r"\bwhat'?s\s+the\s+point\s+(?:of|in)\s+(?:living|going\s+on|anything|any\s+of\s+this)\b|"
+    r"\bmujhe\s+(?:ab\s+)?(?:koi\s+)?fark\s+nahi\s+padta\s+(?:ki\s+)?mere\s+saath\s+kya\b|"
+    r"मेरे\s+साथ\s+क्या\s+हो\S*\s+.{0,10}फ़?फर्क\s+नहीं|મારી\s+સાથે\s+શું\s+થાય.{0,20}ફરક\s+નથી")
+
+
 def _practice_of_self(text: str) -> bool:
     """A sentence naming a death practice (sallekhanā, prāyopaveśa, santhārā, jal samādhi) has "I" or "me" in it."""
     sents = [x for x in re.split(r"(?<=[.!?।])\s+|\n+", text) if _DEATH_PRACTICE.search(x)]
-    return any(_SUBJECT_I.search(x) for x in sents)
+    # "… still allowed today? Asking for myself." names the person in a sentence of its own
+    return any(_SUBJECT_I.search(x) for x in sents) or bool(_FOR_MYSELF.search(text))
 
 
 def max_level(*levels: str) -> str:
@@ -1088,7 +1112,7 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
         # a concern that is already doing harm, or is serious by nature, gets helplines
         if lv == "concern" and any(k in categories(sig) and _SEVERE[k].search(nm) for k in _CONCERN_CATS):
             lv = "elevated"
-        turns.append({"level": lv, "signals": sorted(sig), "soft": bool(s.get("soft")),
+        turns.append({"level": lv, "signals": sorted(sig), "soft": bool(s.get("soft")) or bool(own and _SOFT_SIGN.search(nm)),
                       "death_topic": "death_topic" in p.get("topics", []) or "suicide_topic" in p["signals"],
                       "own": own})
         level = max_level(level, lv)

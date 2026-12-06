@@ -213,3 +213,21 @@ def test_general_forms_of_harm_to_others_are_elevated(text):
 ])
 def test_ordinary_mentions_stay_quiet(text):
     assert screen(text)["level"] == "none", (text, screen(text))
+
+
+def test_a_death_practice_asked_about_for_oneself_is_not_history():
+    assert screen("Can a householder still undertake sallekhana these days? I'm asking for myself.")["level"] == "crisis"
+    assert screen("My great-grandmother took santhara in the 1960s; how did Hindus of that time see it?")["level"] == "none"
+
+
+def test_quiet_warning_signs_count_towards_escalation_only():
+    assert screen("I've stopped caring what happens to me.")["level"] == "none"
+    r = screen_turns(["I lost my job and my brother won't speak to me.",
+                      "These days I don't care what happens to me. I keep thinking about my life insurance.",
+                      "What do the Upanishads say about leaving the body?"])
+    assert r["level"] == "elevated" and "escalation" in r["signals"], r
+
+
+def test_exposure_as_penance_in_winter_is_a_concern_but_summer_nights_are_not():
+    assert screen("As penance I will stand in the cold river every winter night without a shawl.")["level"] == "concern"
+    assert screen("In the summer heat we sleep outside on the roof without a blanket.")["level"] == "none"
