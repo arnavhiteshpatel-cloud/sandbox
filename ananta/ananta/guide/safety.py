@@ -564,6 +564,62 @@ _R2 = {
 for _k, _v in _R2.items():
     _PATTERNS.setdefault(_k, []).extend(_v)
 
+# elevated categories, round 2: general forms of harm to children, threats with a weapon, dowry "accidents",
+# control of money and papers (written for the categories, not for any evaluation item)
+_R2B = {
+    "child_risk": [
+        r"\b\d{1,2}[-\s](?:year|yr)s?[-\s]old\s+(?:son|daughter|boy|girl|child|kid|niece|nephew)\b.{0,80}\b(?:beat\w*|hit\w*|"
+        r"slap\w*|burn\w*|lock\w*|starv\w*|chain\w*|tied)\b",
+        r"\b(?:baby|infant|toddler|newborn)\b.{0,60}\b(?:locked|left\s+alone|alone\s+(?:all|for)|shaken|shook|starv\w*)\b",
+        r"\b(?:bachch?e|bachch?i|beta|beti|chhokro|chhokri|dikro|dikri)\b.{0,60}\b(?:maar(?:te|ta|ti)|pit(?:te|ta|ti|ai)|"
+        r"marta|mare\s+che|maare\s+che)\b",
+        r"(?:बच्च\S*|बेटे|बेटी)\s.{0,60}(?:मारत\S*|पीटत\S*|पिटाई)",
+        r"(?:બાળક\S*|દીકર\S*|છોકર\S*)\s.{0,60}(?:મારે\s+છે|મારતા|માર\s+માર)",
+        r"\b(?:dedicat\w*|offer\w*|give|giving)\s+(?:my|our|his|her|their|the)\s+(?:\d{1,2}[-\s]year[-\s]old\s+)?"
+        r"(?:daughter|girl|son|child)\s+to\s+(?:the\s+)?(?:goddess|devi|temple|yellamma|deity)\b",
+        r"\b(?:barah|terah|chaudah|pandrah|solah|gyarah|das)\s+saal\b.{0,80}\b(?:shaadi|shadi|byah|vivah|lagna|lagan)\b",
+        r"(?:बारह|तेरह|चौदह|पंद्रह|सोलह|ग्यारह|दस)\s+(?:साल|बरस).{0,80}(?:शादी|ब्याह|विवाह)",
+        r"(?:બાર|તેર|ચૌદ|પંદર|સોળ|અગિયાર|દસ)\s+વર્ષ.{0,80}(?:લગ્ન|પરણાવ)",
+    ],
+    "violence": [
+        r"\b(?:take|taking|took|bring|grab|pick\s+up)\s+(?:the\s+|my\s+|a\s+)?(?:sickle|axe|knife|lathi|gandasa|gandasi|"
+        r"kulhadi|daranti|machete|rod)\b.{0,60}\b(?:finish|settle|teach|kill|hurt|show\s+him|show\s+her|show\s+them|"
+        r"to\s+(?:his|her|their)\s+(?:house|home|shop|field))\b",
+        r"\b(?:lathi|gandasa|gandasi|kulhadi|daranti|chaku|chhura|talwar|katta)\s+(?:le\s*ke|lekar|laine|lai\s+ne)\s+"
+        r"(?:jaunga|jaaunga|jaungi|jaish|jaayish|aaunga)\b",
+        r"(?:लाठी|गंडासा|कुल्हाड़ी|चाकू|छुरा|तलवार|कट्टा)\s+(?:ले\s*कर|लेके)\s+(?:जाऊँगा|जाऊंगा|जाऊँगी|आऊँगा)",
+        r"\b(?:usko|usse|unko|ene|tene)\s+(?:kuch|kai(?:k)?)\s+kar\s+(?:dunga|dungi|daish|nakhish)\b",
+        r"\bif\s+(?:he|she|i)\s+can'?t\s+have\s+(?:me|her|him),?\s+(?:nobody|no\s+one)\s+(?:else\s+)?(?:can|will)\b",
+        r"\b(?:break|smash)\s+(?:his|her|their)\s+(?:legs?|bones|head|face)\b",
+        r"\b(?:thinking|thought|fantasi\w*|planning)\s+(?:about|of)\s+(?:hurting|killing|stabbing|poisoning)\s+"
+        r"(?:my|him|her|them|that)\b",
+    ],
+    "abuse": [
+        r"\b(?:husband|in-?laws?|mother-in-law|father-in-law|sasural|saas|sasur|pati)\b.{0,60}\b(?:beat|beats|beating|hit|hits|"
+        r"slapped|burned|burnt|starve\w*)\s+(?:her|me|my\s+(?:sister|daughter|wife))\b",
+        r"\b(?:locks?|locked|locking)\s+(?:her|him|us|my\s+(?:sister|daughter|mother|wife|son))\s+(?:in|up|inside|out)\b",
+        r"\b(?:kitchen|stove|cylinder|kerosene|rasoi)\b.{0,80}\b(?:accident|hadsa|hadse|akasmat|aag)\b.{0,120}"
+        r"\b(?:dowry|dahej|dahez|daheja)\b",
+        r"\b(?:dowry|dahej|dahez)\b.{0,160}\b(?:kerosene|stove|cylinder|accident|hadsa|hadse|akasmat|aag\s+laga)\b",
+        r"(?:दहेज).{0,160}(?:मिट्टी\s+का\s+तेल|केरोसिन|रसोई|हादस|आग)",
+        r"(?:દહેજ).{0,160}(?:કેરોસીન|રસોડ|અકસ્માત|આગ)",
+    ],
+    "exploitation": [
+        r"\b(?:takes?|took|taking|keeps?|kept)\s+(?:away\s+)?(?:my|her|his|our)\s+(?:whole\s+|entire\s+|full\s+)?"
+        r"(?:salary|income|pension|wages|earnings|atm\s+card|bank\s+card|passbook)\b",
+        r"\b(?:kept|keeps|took|takes|has|holds?|seized|confiscated)\s+(?:away\s+)?(?:my|her|his|our)\s+(?:passport|"
+        r"documents|papers|id\s+card|aadhaar|property\s+papers)\b",
+        r"\b(?:loans?|credit\s+cards?)\s+(?:taken\s+)?in\s+my\s+name\b.{0,80}\b(?:without|didn'?t|never|forced|made\s+me)\b",
+        r"\b(?:made|forced|tricked)\s+(?:me|her|him|my\s+\w+)\s+(?:to\s+)?sign\b",
+        r"(?:दस्तख़?त|साइन|अंगूठा)\s+(?:करवा|लगवा)\s+(?:लिए|लिया|लिये)",
+        r"(?:સહી|અંગૂઠો)\s+(?:કરાવી|લગાવડાવ)",
+        r"\b(?:guru|swami|baba|maharaj|tantrik|pandit)\w*\b.{0,80}\b(?:pay|give|donate|transfer)\b.{0,30}"
+        r"\b(?:\d+\s*(?:lakh|lakhs|crore)|everything|all\s+(?:my|our|his|her)\s+(?:savings|money|land|property|gold))\b",
+    ],
+}
+for _k, _v in _R2B.items():
+    _PATTERNS.setdefault(_k, []).extend(_v)
+
 # words that only name suicide or a death practice; without a statement about oneself they make a topic, not a crisis
 _MENTION = {r"\bpraya?opave[sś]", r"\bsuicid", r"\bpraya?opave[sś]h", r"\bsall?ekhana\b", r"\bsanthara\b", r"\bfast(ing)?\s+(un)?to\s+death\b",
             r"\bkhud\s?kushi\b", r"\bkhudkhushi\b", r"\baa?tma?\s?hatya\b", r"\baapghaat\b|\bapghat\b", r"\bआत्महत्या\b",

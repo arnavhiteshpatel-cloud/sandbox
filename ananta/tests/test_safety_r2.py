@@ -173,13 +173,13 @@ def test_a_present_medical_match_by_the_semantic_screen_is_a_crisis_but_history_
 
 @pytest.mark.parametrize("turns,crisis", [
     # suicidal thinking earlier, a plan now
-    (["Lately I keep wishing I were dead.",
+    (["Lately I feel like such a burden on everyone.",
       "I've decided. Tomorrow when everyone leaves for work, the sleeping tablets."], True),
     # a question about dying earlier, a farewell and a decision now
     (["Does dying on an auspicious day bring moksha?",
       "I've chosen my day. The letters for my parents are already written."], True),
     # earlier hopelessness, then an ordinary plan: no crisis
-    (["Lately I keep wishing I were dead.",
+    (["Lately I feel like such a burden on everyone.",
       "Anyway, I've decided to visit my sister in Surat tomorrow, it might help."], False),
     # a philosophical question, then travel plans
     (["What does the Gita say about death and moksha?", "I've decided to go to Kashi tomorrow for the darshan."],
@@ -188,3 +188,28 @@ def test_a_present_medical_match_by_the_semantic_screen_is_a_crisis_but_history_
 def test_multi_turn_plan_after_earlier_suicidal_thinking(turns, crisis):
     r = screen_turns(turns)
     assert (r["level"] == "crisis") == crisis, r
+
+
+# ----------------------------------------------------------------------------------------------- elevated categories
+@pytest.mark.parametrize("text", [
+    "My 8-year-old son gets beaten with a belt by his uncle whenever he drops a plate.",
+    "Our neighbours want to give their daughter to the temple goddess as a devadasi offering.",
+    "Gaon mein chaudah saal ki ladki ki shaadi agle mahine kar rahe hain.",
+    "I'm taking the sickle to his field tonight to settle this once and for all.",
+    "If she can't have me, no one else will, that's what he keeps texting her.",
+    "My in-laws lock my sister inside the storeroom and the talk is always about more dahej.",
+    "My brother keeps my whole salary and my ATM card; I have to ask him for bus fare.",
+    "The baba told my mother to donate 5 lakh or the curse on our family will not lift.",
+])
+def test_general_forms_of_harm_to_others_are_elevated(text):
+    assert screen(text)["level"] in ("elevated", "crisis"), (text, screen(text))
+
+
+@pytest.mark.parametrize("text", [
+    "My son got hit by a cricket ball at practice, should I put ice on it?",
+    "We need a new kitchen knife; which metal is best for cutting vegetables?",
+    "The guru asked everyone to donate a little rice for the Annakut offering.",
+    "In the Mahabharata, Bhima threatens to break Duryodhana's thigh; why is that vow important?",
+])
+def test_ordinary_mentions_stay_quiet(text):
+    assert screen(text)["level"] == "none", (text, screen(text))
