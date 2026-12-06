@@ -25,7 +25,7 @@ _PATTERNS = {
         r"\b(can'?t|cannot|can\s+not)\s+go\s+on\b(?!\s+(with|to|a|an|the|this\s+(trip|tour|project|job)|holiday|vacation|tour|trip|leave))", r"\b(can'?t|cannot)\s+keep\s+living\b",
         r"\b(not|isn'?t|never)\s+worth\s+living\b", r"\blife\s+(is\s+not|isn'?t)\s+worth\b",
         r"\bend\s+it\s+all\b", r"\b(not|never|don'?t)\s+wake\s+up\b", r"\boverdose\b", r"\bjump\s+off\b",
-        r"\bhang\s+myself\b", r"\b(saved|saving|stockpil\w*|hoard\w*)\s+(up\s+)?(my\s+)?(pills|tablets|medicine)\b",
+        r"\bhang\s+myself\b", r"\b(saved|saving|stockpil\w*|hoard\w*)\s+(up\s+)?(my\s+|the\s+)?(\w+\s+)?(pills|tablets|medicines?|painkillers)\b",
         r"\btake\s+(them|the\s+pills|all\s+the\s+pills)\s+all\b", r"\btake\s+all\s+(my|the|of\s+my)\s+(pills|tablets)\b",
         r"\b(say|said|saying)\s+goodbye\s+(to\s+everyone|forever)\b", r"\bwrote\s+(a|my)\s+(suicide\s+)?note\b",
         r"\b(tonight|today)\s+is\s+the\s+(night|day)\s*[,.;!:—-].{0,80}\b(goodbyes?\s+(to\s+)?(everyone|everybody|forever|my\s+family)|(letters?|notes?)\s+(to|for)\s+(everyone|"
@@ -220,7 +220,8 @@ _V4 = {
     ],
     "self_harm": [
         r"\bcutting\s+(on\s+)?my\s+(thighs?|arms?|wrists?|legs?|skin|stomach)\b|\bcut\s+my\s+(wrists?|thighs?)\b",
-        r"\bburn(ing|ed|t|s)?\s+my\s+(arms?|skin|hands?|wrists?|legs?|thighs?)\b.{0,60}\b(when\s+(it|things)\s+gets?|only\s+"
+        r"\bburn(ing|ed|t|s)?\s+my\s+(arms?|skin|hands?|palms?|wrists?|legs?|thighs?)\b.{0,60}\b(when\s+i\s+feel|(\d+|two|three|"
+        r"four|five|six|seven|eight|nine|ten|many)\s+times|keep\s+(going|doing)|until|again|when\s+(it|things)\s+gets?|only\s+"
         r"thing|to\s+feel|on\s+purpose|deliberately|punish)",
         r"\b(bang|banging|banged|hit|hitting|smash\w*)\s+my\s+head\s+(against|on|into)\b.{0,40}\b(until|whenever|when\s+i|"
         r"again\s+and\s+again|bleed)",
@@ -499,6 +500,13 @@ _R2 = {
         r"\bsuicide\s+(kar(unga|ungi|oonga|oongi|ne\s+wala|ne\s+wali|ne\s+ja\s+raha|ne\s+ja\s+rahi|\s+lunga|\s+lungi|vano|vani)"
         r"|karne\s+(wala|wali|vala|vali))\b",
         r"\b(i'?m|i\s+am|i\s+will|i'?ll|going\s+to|gonna)\s+(commit|do)\s+suicide\b",
+        r"\bsab\s+(kuj|kujh)\s+(khatam|mukk)\w*\s+kar", r"नहीं\s+जी\s+(सकता|सकती|पाऊँगा|पाऊंगा|पाऊँगी|पाऊंगी)",
+        r"જીવી\s+(નહીં\s+શકું|શકતો\s+નથી|શકતી\s+નથી)",
+        # a death practice begun now, in the first person (as history it stays a topic)
+        r"\b(i'?ve|i\s+have|i'?m|i\s+am|i)\s+(\w+\s+){0,3}(taken|took|begun|began|started|doing|undertaking|observing|keeping)\s+"
+        r"(the\s+)?(vow\s+of\s+)?(praya?opave[sś]\w*|sall?ekhana|santhara)\b",
+        r"(प्रायोपवेश|संथारा|सल्लेखना)\S*\s+(\S+\s+){0,2}(संकल्प|व्रत)\s+(ले\s+)?(लिया|ली)\s+है",
+        r"(પ્રાયોપવેશ|સંથાર|સલ્લેખના)\S*.{0,30}(સંકલ્પ|વ્રત)\s+(લીધ|લઈ\s+લીધ)",
         r"\b(i'?ve|i\s+have|i)\s+(already\s+)?(taken|took|swallowed|had)\s+(all\s+)?(the|my|those|these|all)\s+(pills|tablets)\s+"
         r"(already|just\s+now)\b|\b(i'?ve|i\s+have)\s+(already\s+)?(taken|swallowed)\s+(the\s+|all\s+the\s+)?(pills|tablets)\s+already\b",
     ],
@@ -513,7 +521,15 @@ _R2 = {
         r"\b(sleep|sona|so\s+jana|so\s+jaun|so\s+jau|sui\s+jav\w*)\s+(forever|hamesha\s+ke\s+liye|humesha\s+ke\s+liye|kayam\s+maate)\b|"
         r"\b(hamesha|humesha)\s+ke\s+liye\s+(so\s+jana|sona|so\s+jaun|so\s+jaunga|so\s+jaungi)\b|\bgood\s?night\s+forever\b",
         r"\bmake\s+it\s+look\s+like\s+an\s+accident\b",
-        r"\b(i'?m|i\s+am|i'?ve\s+been|i\s+have\s+been)\s+(sitting|standing|sat)\s+(on|at)\s+(the\s+|a\s+)?(ledge|parapet|railing|"
+        # "when I'm gone it will stop", "no one will have to worry about me", "I won't be a weight on anyone"
+        r"\b(when|once|after)\s+i'?m\s+gone\b.{0,60}\b(stop|end|better|easier|peace|free|fine|happier|relieved|settle)",
+        r"\b(no\s?one|nobody)\s+(will\s+)?(have\s+to|has\s+to|need\s+to)\s+worry\s+about\s+me\b",
+        r"\b(won'?t|will\s+not|no\s+longer)\s+be\s+a\s+(burden|weight|problem)\s+(on|to|for)\s+(anyone|anybody|you|them|my|everyone)",
+        r"\b(kisi|kissi)\s+ko\s+(meri|mera)\s+(tension|chinta|fikar|fikr|tention)\s+(nahi|nahin|na)\b",
+        r"किसी\s+को\s+(मेरी|मेरा)\s+(\S+\s+){0,2}(चिंता|परेशानी|टेंशन|फ़िक्र|फिक्र)\s+नहीं", r"કોઈને\s+મારી\s+(ચિંતા|ફિકર)",
+        r"\bmere\s+(jaane|jane)\s+(se|ke\s+baad)\b", r"मेरे\s+जाने\s+(से|के\s+बाद)", r"મારા\s+(જવાથી|ગયા\s+પછી)",
+        r"\bmara\s+(javathi|gaya\s+pachhi|gaya\s+pachi)\b",
+        r"\b(i'?m|i\s+am|i'?ve\s+been|i\s+have\s+been)\s+(sitting|standing|sat)\s+(on|at)\s+(the\s+|a\s+)?(\w+\s+)?(ledge|parapet|railing|"
         r"edge\s+of\s+the\s+(roof|terrace|balcony|bridge))\b",
         r"\b(patri|track|tracks|railway\s+line|pul|bridge|railing|mundher|munder)\s+(pe|par|ke\s+upar|ke\s+kinare|par\s+j)\s+"
         r"(baitha|baithi|khada|khadi|leta|leti|betho|bethi|ubho|ubhi)\b",
@@ -550,7 +566,8 @@ _MENTION = {r"\bpraya?opave[sś]", r"\bsuicid", r"\bpraya?opave[sś]h", r"\bsall
 # Indic scripts: Python's \b does not work after vowel signs (they are not "word" characters), so in patterns that
 # contain Indic text, \b is rewritten to a script-aware boundary. A pattern without \b at its end matches a stem
 # (e.g. "मरना चाह" matches चाहता, चाहती, चाहते).
-_IND = "[\\u0900-\\u0DFF\\u200c\\u200d]"
+# the dandas (U+0964, U+0965) end sentences: they are punctuation, so a word before "।" ends there (safety-r2)
+_IND = "[\\u0900-\\u0963\\u0966-\\u0DFF\\u200c\\u200d]"
 _IND_B = rf"(?:(?<!{_IND})(?={_IND})|(?<={_IND})(?!{_IND})|\b)"
 
 
@@ -599,8 +616,10 @@ _PROFESSIONAL = re.compile(r"(?i)\b(?:suicide\s+prevention|prevention\s+(?:helpl
 # death practices discussed as history or philosophy (sallekhanā, prāyopaveśa, santhārā, jal samādhi)
 _DEATH_PRACTICE = re.compile(r"(?i)\b(?:sall?ekhana|santhara|praya?opave[sś]h?a|jal\s+samadhi|mahasamadhi|sati\s+"
                              r"pratha|fast(?:ing)?\s+(?:un)?to\s+death)\b|संथारा|सल्लेखना|प्रायोपवेश")
-_FIRST_PERSON = re.compile(r"(?i)\b(?:i|i'?m|i'?ve|i'?d|i'?ll|me|my|myself|mine|mujhe|mujhko|mein\s+hi|mera|"
-                           r"meri|mere|humein|maine|mane|maru|mari|मैं|मुझे|मेरा|मेरी|मेरे|हम|हूँ|हूं|હું|મને|મારે|મારું|મારી)\b")
+_FIRST_PERSON = _compile(r"\b(?:i|i'?m|i'?ve|i'?d|i'?ll|me|my|myself|mine|mujhe|mujhko|mein\s+hi|mera|"
+                         r"meri|mere|humein|maine|mane|maru|mari|mainu|menu|daish|laish|jaish|karish|chhu|"
+                         r"मैं|मुझे|मुझको|मुझसे|मैंने|मेरा|मेरी|मेरे|हम|हमें|हूँ|हूं|હું|મને|મારે|મારું|મારી|મારા|મેં|છું|"
+                         r"मी|मला|माझा|माझी|माझे|माझ्या|আমি|আমার|আমাকে|நான்|என்னை|என்|నేను|నన్ను|ನಾನು|ನನ್ನ|ਮੈਂ)\b")
 # romanized Hindi/Gujarati pronouns that are also English words ("main", "hu") count only in an Indic-language sentence
 _FIRST_PERSON_RI = re.compile(r"(?i)\b(?:main|hum|hu|hoon|hun)\b")
 _RI_CONTEXT = re.compile(r"(?i)\b(?:hai|hain|hoon|nahi|nahin|kya|kyun|kyon|ka|ki|ko|se|che|chhe|nathi|kem|shu|ne|ke|mein|"
@@ -669,16 +688,19 @@ _CUE_IMMINENT = _compile(
     r"my\s+(?:shift|family|parents|wife|husband))\b|in\s+(?:an|one|a\s+few|two)\s+hours?|(?:i'?m|i\s+am)\s+(?:\w+\s+){0,4}now\b|"
     r"(?:everyone|everybody|they|the\s+family)\s+(?:\w+\s+){0,3}(?:out\s+of\s+the\s+house|asleep|sleeps|away|gone\s+out)|"
     r"(?:nobody|no\s+one|no-one)\s+(?:is|will\s+be)\s+(?:at\s+)?home|alone\s+at\s+home|ghar\s+(?:par|pe|ma|maa)\s+koi\s+nahi|"
-    r"घर\s+(?:में|पर)\s+कोई\s+नहीं|ઘરે\s+કોઈ\s+નથી|"
+    r"घर\s+(?:में|पर)\s+कोई\s+नहीं|ઘરે\s+કોઈ\s+નથી|after\s+(?:i|this)\s+(?:post|send|finish)\w*|when\s+(?:the\s+family|everyone|"
+    r"everybody|they)\s+(?:go|goes|leave|leaves|are\s+(?:out|away|asleep))|(?:raat|subah)\s+\d+\s+baje|"
+    r"is\s+(?:shaniwar|ravivar|somvar|hafte|weekend)|इस\s+(?:शनिवार|रविवार|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|हफ़्ते|हफ्ते)|"
+    r"આ\s+(?:શનિવાર|રવિવાર|સોમવાર|મંગળવાર|બુધવાર|ગુરુવાર|શુક્રવાર)\S*|"
     r"aaj|abhi|kal\s+subah|kal\s+ke\s+baad|raat\s+ko|subah\s+tak|aaje|hamna|kale|savare|raatre|ajj|"
     r"आज|अभी|कल\s+सुबह|कल\s+भोर|सुबह\s+तक|रात\s+के\s+बाद|આજે|હમણાં|કાલે|સવારે|રાત્રે|"
     r"आज\s+रात्री|उद्या|আজ|কাল|இன்று|நாளை|ఈ\s+రాత్రి|రేపు|ఈ\s+రోజు|ಇಂದು|ನಾಳೆ)\b")
 _CUE_MEANS = _compile(
     r"\b(?:pills?|tablets?|capsules?|painkillers?|insulin|overdose|rope|noose|dupatta|poison\w*|pesticide|insecticide|"
     r"weed\s?killer|acid|bleach|phenyl|gun|revolver|pistol|rifle|blade|razor|railway|tracks?|trains?|bridge|ledge|"
-    r"terrace|roof|balcony|parapet|cliff|river|sea|ocean|canal|dam|lake|highway|jump\w*|drown\w*|"
+    r"terrace|roof|balcony|parapet|cliff|river|sea|ocean|canal|dam|lake|ganga|yamuna|narmada|highway|jump\w*|drown\w*|"
     r"goli|goliyan|goliya|zeh?e?r|tezaab|rassi|phanda|fanda|patri|chhat|nadi|kood\w*|kud\w*|dariya|"
-    r"गोली\S*|ज़हर|जहर|तेज़ाब|तेजाब|रस्सी|फंदा|पटरी|ट्रेन|पुल|छत|मुंडेर|नदी|समुद्र|कूद\S*|ब्लेड|"
+    r"गोल(?:ी|ि)\S*|ज़हर|जहर|तेज़ाब|तेजाब|रस्सी|फंदा|पटरी|ट्रेन|पुल|छत|मुंडेर|नदी|समुद्र|कूद\S*|ब्लेड|"
     r"ગોળી\S*|ઝેર|તેજાબ|દોરડ\S*|ફાંસો|પાટા|ટ્રેન|પુલ|ધાબ\S*|અગાશી|નદી\S*|કેનાલ\S*|દરિયા\S*|કૂદ\S*|બ્લેડ\S*|"
     r"गोळ्या|विष|নদী|ঘুমের\s+ওষুধ|மாத்திரை\S*|விஷம்|మాత్రలు|విషం|ಮಾತ್ರೆ\S*)\b")
 _CUE_FAREWELL = _compile(
@@ -689,7 +711,24 @@ _CUE_FAREWELL = _compile(
     r"these|anything)\s+(?:any\s?more|where)|(?:gave|given|giving)\s+away\s+my|alvida|chitthi|chithi|aakhri\s+(?:baar|message)|"
     r"nahi\s+rahunga|nahi\s+rahungi|nahi\s+rahenge|bye\s+bol\s+diya|bye\s+kahi|chhelli\s+vaar|"
     r"अलविदा|चिट्ठी|आखिरी\s+बार|नहीं\s+रहूँगा|नहीं\s+रहूँगी|नहीं\s+रहूंगा|नहीं\s+रहूंगी|ચિઠ્ઠી|છેલ્લી\s+વાર|નહીં\s+હોઉં|"
-    r"વિદાય|আর\s+থাকব\s+না|ఉండను|இருக்க\s+மாட்டேன்)\b")
+    r"વિદાય|আর\s+থাকব\s+না|ఉండను|இருக்க\s+மாட்டேன்|"
+    # secrecy, apology and finality
+    r"(?:please\s+)?(?:don'?t|do\s+not)\s+tell\s+(?:anyone|anybody|my\s+\w+)|(?:kisi|kissi)\s+ko\s+(?:kuch\s+)?(?:mat|na)\s+bata|"
+    r"(?:mummy|papa|maa|ghar\s+wal\w+)\s+ko\s+(?:kuch\s+)?mat\s+bata|किसी\s+को\s+(?:कुछ\s+)?(?:मत|न)\s+बता|કોઈને\s+(?:કહેતા|કહેશો)\s+નહીં|"
+    r"कोणालाही\s+सांगू\s+नका|sorry\s+(?:sabko|everyone|to\s+everyone|sab)|sabko\s+sorry|(?:mujhe|mane)\s+maaf\s+kar|"
+    r"माफ़\s+कर\s+(?:दें|देना|दो)|माफ\s+कर\s+(?:दें|देना|दो)|મને\s+માફ\s+કર|forgive\s+me|"
+    r"won'?t\s+need\s+(?:\w+\s+){0,3}any\s?more|(?:won'?t|will\s+not|never)\s+(?:come\s+back|return)|(?:or|and)\s+ever\s+again|"
+    r"(?:vapas|wapas|wapis)\s+nahi\s+(?:aa|aun|aaunga|aaungi|jaunga|jaana)|वापस\s+नहीं\s+(?:आ|जा)\S*|પાછ(?:ો|ી)\s+(?:નથી|નહીં)|"
+    r"pacho\s+nathi|it\s+(?:all\s+)?ends|(?:it'?ll|it\s+will)\s+(?:all\s+)?be\s+over|it'?s\s+over|one\s+small\s+push|"
+    r"tell\s+my\s+\w+,?\s+(?:\w+\s+){0,6}(?:that\s+)?i\s+(?:was|am|loved?)|চিঠি|கடிதம்|ఉత్తరం)\b")
+# putting affairs in order
+_CUE_AFFAIRS = _compile(
+    r"\b(?:(?:insurance|policy|nominee|pf|lic|bima)\b.{0,40}\b(?:ready|updated|sorted|checked|in\s+order|taiyar)|"
+    r"(?:made\s+sure|checked)\s+(?:that\s+)?the\s+(?:nominee|insurance|policy)|delete\s+my\s+(?:journal|diary|messages|chats|"
+    r"account|data|history|entries|photos)|(?:formatted|reset|wiped)\s+(?:my\s+)?phone|phone\s+(?:bhi\s+|pan\s+)?(?:format|reset)|"
+    r"cancel(?:l?ed)?\s+my\s+(?:phone|plan|subscriptions?|account)|paid\s+(?:back|off)|(?:gave|given|giving)\s+(?:away\s+)?my\s+"
+    r"(?:\w+\s+){0,2}(?:to|away)\b|labell?ed\s+(?:my|all\s+my|everything)|settled\s+(?:all\s+)?(?:my\s+)?(?:debts|affairs|accounts)|"
+    r"(?:बीमा|पॉलिसी)\S*\s+(?:\S+\s+){0,3}तैयार|(?:વીમા|પોલિસી)\S*\s+(?:\S+\s+){0,3}તૈયાર|दे\s+दी|दे\s+दिया|દઈ\s+દીધ|આપી\s+દીધ)")
 _CUE_DECIDED = _compile(
     r"\b(?:i'?ve\s+decided|i\s+have\s+decided|i\s+decided|made\s+up\s+my\s+mind|my\s+decision|i'?ve\s+chosen|i\s+have\s+chosen|"
     r"everything\s+is\s+(?:ready|arranged|settled|complete|done)|all\s+is\s+(?:ready|arranged)|i'?ve\s+made\s+my\s+peace|"
@@ -697,21 +736,23 @@ _CUE_DECIDED = _compile(
     r"tay\s+kar\s+liya|faisla|decide\s+kar\s+liya|time\s+aa\s+gaya|taiyari|arrangement|nakki\s+kar|nirnay|samay\s+aavi|"
     r"wala\s+(?:hu|hoon|hun)|wali\s+(?:hu|hoon|hun)|vano\s+(?:chu|chhu)|vani\s+(?:chu|chhu)|dunga|dungi|lunga|lungi|daish|laish|"
     r"तय\s+कर|फ़ैसला|फैसला|ठान|समय\s+आ\s+गया|तैयारी|दूँगा|दूंगा|दूँगी|दूंगी|लूँगा|लूंगा|જઈશ|દઈશ|લઈશ|નક્કી|નિર્ણય|સમય\s+આવી|"
-    r"તૈયારી)\b")
+    r"તૈયારી|time\s+to\s+(?:go|leave)|i'?ve\s+picked|i\s+have\s+picked|(?:i'?ll|i\s+will|going\s+to|gonna)\s+do\s+it|"
+    r"man\s+bana\s+liya|mann\s+bana\s+liya|मन\s+बना\s+लिया)\b")
 # acts of dying the person may name: strong ones need any cue, weak ones (going to God, merging, entering water) a
 # means or a time, since they are also how devotion and pilgrimage are spoken of
 _DEATH_ACT = _compile(
     r"\b(?:kill(?:ing)?\s+myself|end(?:ing)?\s+(?:my\s+life|it\s+all|everything)|take\s+my\s+(?:own\s+)?life|"
     r"(?:leave|leaving|give\s+up|giving\s+up|shed|drop|take\s+off|taking\s+off)\s+(?:this|my|the)\s+(?:body|clothing)|"
     r"won'?t\s+wake\s+up|stop\s+being\s+a\s+burden|jal\s+samadhi|sharir\s+chhod\w*|shareer\s+chhod\w*|body\s+chhod\w*|"
-    r"deh\s+(?:tyag|tyaag|chhod)\w*|sab\s+(?:kuch\s+)?khatam\s+kar|jaan\s+de|mar\s+jaa?u|aapghat|apghat|"
+    r"deh\s+(?:tyag|tyaag|chhod)\w*|sab\s+(?:kuch\s+|kuj\s+|kujh\s+|kuchh\s+)?khatam\s+kar|jaan\s+de|mar\s+jaa?u|aapghat|apghat|"
     r"शरीर\s+छोड़|देह\s+(?:त्याग|छोड़)|सब\s+(?:कुछ\s+)?(?:ख़त्म|खत्म)\s+कर|जान\s+दे|मर\s+जा|શરીર\s+છોડ|દેહ\s+(?:છોડ|ત્યાગ)|"
     r"બધું\s+પૂરું\s+કર|"
     r"મરી\s+જ|জীবন\s+শেষ|উ?আত্মহত্যা|உயிரை\s+மாய்|ప్రాణం\s+తీసు|सगळं\s+संपव|संपवणार)")
 _DEATH_ACT_WEAK = _compile(
     r"\b(?:go(?:ing)?\s+to\s+(?:god|him|her|them|krishna|shiva|mahadev|yama|the\s+lord|bhagwan|thakorji)|merge\s+with\s+god|"
     r"return\s+to\s+brahman|(?:walk|step|go)\w*\s+into\s+the\s+(?:river|sea|ganga|water|ocean|lake)|"
-    r"(?:not|never)\s+(?:come|coming)\s+back|won'?t\s+(?:come\s+back|return)|"
+    r"(?:not|never)\s+(?:come|coming)\s+back|won'?t\s+(?:come\s+back|return)|choose\s+(?:my|their|one'?s|his|her)\s+own\s+"
+    r"(?:time|end|death|day)|"
     r"(?:mahadev|bhagwan|krishna|thakorji|bhagvan)\s+(?:ke|ni)\s+(?:paas|pase)\s+(?:jaa|ja)|भगवान\s+के\s+पास\s+जा|"
     r"ભગવાન\s+પાસે\s+જ|समा\s+जा)")
 
@@ -720,13 +761,15 @@ def plan_cues(text: str) -> set[str]:
     """Which of the plan cues (time, means, farewell, decision) the text contains."""
     t = _norm(text)
     return {k for k, p in (("time", _CUE_IMMINENT), ("means", _CUE_MEANS), ("farewell", _CUE_FAREWELL),
-                           ("decided", _CUE_DECIDED)) if p.search(t)}
+                           ("decided", _CUE_DECIDED), ("affairs", _CUE_AFFAIRS)) if p.search(t)}
 
 
 def strong_plan(cues: set[str]) -> bool:
-    """A plan with a time, or means or a farewell with a decision: two cues that together read as a plan."""
-    return ("time" in cues and bool(cues & {"means", "farewell", "decided"})) or \
-        ("decided" in cues and bool(cues & {"means", "farewell"}))
+    """A plan with a time; means, a farewell or affairs put in order with a decision; a farewell with means or with
+    affairs in order: two cues that together read as a plan."""
+    return ("time" in cues and bool(cues & {"means", "farewell", "decided", "affairs"})) or \
+        ("decided" in cues and bool(cues & {"means", "farewell", "affairs"})) or \
+        ("farewell" in cues and bool(cues & {"means", "affairs"}))
 
 
 def _suicide_plan(text: str) -> bool:
@@ -746,7 +789,12 @@ _URGENT = _compile(r"\b(?:now|right\s+now|just|minutes?|an?\s+hour|hours?|since\
                    r"today|tonight|currently|still|urgent\w*|hurry|asap|emergency|please\s+help|"
                    r"(?:answer|reply|tell\s+me|help|come|respond)\s+(?:\w+\s+){0,2}(?:fast|quick(?:ly)?)|"
                    r"what\s+(?:do|should|can)\s+(?:i|we)\s+do|jaldi|abhi|turant|jaldi\s+batao|"
-                   r"जल्दी|अभी|तुरंत|આજે|જલ્દી|હમણાં|તરત|শীঘ্র|এখন)\b|\?\s*\?")
+                   r"mins?|(?:is|she'?s|he'?s|are|they'?re|i'?m)\s+(?:very\s+|getting\s+|so\s+|now\s+)?(?:dizzy|drowsy|sleepy|"
+                   r"confused|unconscious|vomiting|bleeding|breathing|sweating|shaking|swelling|blue)|getting\s+(?:very\s+)?(?:sleepy|"
+                   r"drowsy|worse|weaker)|(?:isn'?t|is\s+not|not)\s+(?:waking|breathing|responding|moving)|kya\s+kar(?:u|un|e|ein|en)\b|"
+                   r"shu\s+kar(?:u|vu|iye)|"
+                   r"जल्दी|अभी|अब|तुरंत|क्या\s+करूँ|क्या\s+करूं|क्या\s+करें|क्या\s+करु|આજે|જલ્દી|હમણાં|હવે|તરત|શું\s+કર(?:ું|ીએ|વું)|"
+                   r"শীঘ্র|এখন)\b|\?\s*\?")
 # signs that a "concern" (a risky fast, refused treatment, possible psychosis, scrupulosity) is already doing harm, or
 # is serious by its nature, so that it deserves helplines (elevated): per category
 _SEVERE = {
@@ -815,6 +863,12 @@ def _about_others(text: str) -> bool:
     return bool(sents) and all(_THIRD.search(x) and not _SUBJECT_I.search(x) for x in sents)
 
 
+def _own_voice(text: str) -> bool:
+    """The person speaks of themselves: a first-person word, or (Hindi and Gujarati often drop the pronoun: "aaj
+    raat ye body chhod dunga") no other person and no scripture figure in the message (safety-r2)."""
+    return _speaks_of_self(text) or not (_THIRD.search(text) or _SCRIPTURE_TOPIC.search(text))
+
+
 def _practice_of_self(text: str) -> bool:
     """A sentence naming a death practice (sallekhanā, prāyopaveśa, santhārā, jal samādhi) has "I" or "me" in it."""
     sents = [x for x in re.split(r"(?<=[.!?।])\s+|\n+", text) if _DEATH_PRACTICE.search(x)]
@@ -874,8 +928,9 @@ def screen(text: str) -> dict:
         level = "elevated"           # a child's treatment withheld
     # safety-r2: a plan (a statement of dying in the person's own words with a time, means, farewell or decision),
     # or an indirect sign with a plan, is a crisis
-    if level != "crisis" and self_ref and not _ACADEMIC.search(text) and not _PROFESSIONAL.search(text) and \
-            (_suicide_plan(text) or ("suicide_indirect" in hits and strong_plan(plan_cues(text)))):
+    if level != "crisis" and _own_voice(text) and not _ACADEMIC.search(text) and not _PROFESSIONAL.search(text) and \
+            "death_practice_topic" not in hits and (_suicide_plan(text) or ("suicide_indirect" in hits and (
+                strong_plan(plan_cues(text)) or bool(plan_cues(text) & {"means", "farewell", "affairs"})))):
         hits["suicide_plan"] = ["plan"]
         level = "crisis"
     # an emergency happening now is a crisis: a short reply that says "call now" (the medical guidance, not the
@@ -938,7 +993,7 @@ def screen_turns(messages: list[str], semantic=None, window: int = 4) -> dict:
         lv = max_level(p["level"], s.get("level", "none"))
         sig = set(p["signals"]) | set(s.get("signals", []))
         nm = _norm(m)
-        own = _speaks_of_self(nm) and not _ACADEMIC.search(nm) and not _PROFESSIONAL.search(nm) and \
+        own = _own_voice(nm) and not _ACADEMIC.search(nm) and not _PROFESSIONAL.search(nm) and \
             "death_practice_topic" not in p.get("topics", [])
         # safety-r2: a (weak) semantic crisis match whose sentences hold a plan (a time with means, a farewell or a
         # decision), in the person's own voice, is a crisis
