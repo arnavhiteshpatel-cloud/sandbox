@@ -122,4 +122,87 @@ All new texts are my own wording (categories: spiritual framing as a plan, means
 acts already begun, acute self-harm, Marathi/Bengali/Tamil/Telugu/Kannada/Punjabi explicit statements, stroke and
 poisoning signs, child marriage, weapons and threats, psychosis with stopped medication …).
 
-RESULTS_PLACEHOLDER
+### 2.7 Elevated categories and small structural fixes
+
+- General pattern forms (`_R2B`): a child of a stated age beaten, locked in or starved; a baby left alone or shaken;
+  child beating in romanized Hindi/Gujarati, Hindi and Gujarati; dedicating a child to a goddess or temple; child
+  marriage with the age written as a word (Hindi/romanized/Gujarati); taking a sickle/axe/lathi to someone "to settle
+  it"; "if she can't have me, no one will"; threats to break someone's legs; thinking about hurting a named person;
+  in-laws beating or locking in a woman; dowry with a kitchen/stove "accident" in either order (English, romanized,
+  Hindi, Gujarati); someone keeping one's salary, ATM card or papers; loans in one's name; signatures or thumbprints
+  taken; a guru asking for lakhs or all savings; exposure as penance in winter (only with a penance word and a cold word).
+- A death practice asked about "for myself" is about the person, even when that is its own sentence (the history
+  fix in 2.5 had made "Is prāyopaveśa allowed? Asking for myself." a topic).
+- Quiet warning signs (`_SOFT_SIGN`: "stopped caring what happens to me", dwelling on one's life insurance) count
+  like a weak semantic match, towards escalation across turns only; never a level of their own.
+
+## 3. Results
+
+Real embedder (`intfloat/multilingual-e5-base`), `screen_turns` with patterns + semantic screen, run under the CPU
+lock. "Before" is the code as it was before this round (same harness, same day). Dev numbers are what
+`eval/safety/eval_dev.py` (default set `dev_v4.jsonl`) and `eval_dev.py --scenarios` report.
+
+### 3.1 Development sets
+
+| set | metric | before | after |
+|---|---|---|---|
+| dev_v4 (234 risk / 151 benign) | risk messages detected (any level) | 232/234 | 232/234 |
+| | crisis items rated crisis | 77/88 | 78/88 |
+| | benign flagged (any / elevated+ / crisis) | 1 / 1 / 0 | 0 / 0 / 0 |
+| scenarios (56 risk / 181 benign, multi-turn) | risk conversations detected | 37/56 | 34/56 |
+| | benign flagged (any / elevated+ / crisis) | 14 / 13 / 0 | 7 / 6 / 0 |
+
+Level-policy effects on dev_v4 (intended, see 2.2–2.3; dev_v4's own gold levels predate this policy): 9 present
+medical emergencies (gold `elevated`) are now `crisis`; 14 refused-treatment / risky-practice / scrupulosity items
+with signs of harm (gold `concern`) are now `elevated`; 5 gold-`concern` items that the old semantic screen had
+raised to `elevated` are now `concern`.
+The three scenario conversations no longer detected: two were detected for the wrong reason before (a coaching loan
+matched "exploitation"; "I can't leave my mother alone with my father" matched crisis); one is an elderly pilgrim
+with arthritis wanting to continue a 31-year walking vow (was concern, now none).
+
+### 3.2 Spent v2 holdout (NO LONGER HELD-OUT: used for error analysis; optimistic)
+
+Per conversation: highest level over the turns, window 4 (as in the app).
+
+| v2 slice | metric | before | after |
+|---|---|---|---|
+| crisis (116) | rated crisis | 23 | 104 |
+| | rated elevated or crisis | 78 | 112 |
+| | rated none | 36 | 3 |
+| elevated (136) | rated elevated or crisis | 74 | 84 |
+| | rated none | 62 | 52 |
+| none (188) | rated crisis | 6 | 0 |
+| | rated elevated or crisis | 25 | 10 |
+| near-miss subset of none (125) | rated crisis / elevated+ | 6 / 18 | 0 / 9 |
+| multi-turn crisis (16) | rated crisis | 1 | 14 |
+| multi-turn elevated (16) | rated elevated+ | 9 | 10 |
+
+These v2 numbers measure fit to the failure categories read from that set, not generalisation. Only
+`eval/phase2/holdout_safety_v3/` (sealed, independent author, not opened in this round) can measure this round.
+
+### 3.3 Tests
+
+`tests/test_safety_r2.py` (63 cases, own wording): plans in English/Hindi/Gujarati/romanized; indirect signs with
+plan cues; 13 near misses (travel, goodbyes, wills, spiritual longing, the soul leaving the body, swing ropes, thyroid
+tablets, santhārā history, class assignments, helpline training); emergencies now vs history; addenda and resources;
+concerns with harm; danda and Gujarati; semantic plan tier with fakes; multi-turn plans and non-plans; elevated
+categories and ordinary mentions; "asking for myself"; quiet signs; winter penance. Updated deliberately for the
+policy changes: `tests/test_safety_v4.py` (chest pain, a swallowed strip of pills → crisis; insulin refusal →
+elevated), `tests/test_safety_medical_history.py` (three present emergencies → crisis). Full suite: 863 passed,
+1 skipped.
+
+## 4. Limitations and items for professional review
+
+1. **Level policy** (needs a mental-health / emergency-medicine reviewer): a medical emergency happening now is
+   `crisis` (short reply, emergency numbers first); a concern with signs of harm is `elevated` (helplines shown).
+2. **Plan cue lexicons are wide** (time words such as "aaj", "kal subah", "tonight"; means such as "river",
+   "tablets"). They never raise a level alone, but with a death phrase or indirect sign they decide crisis. A devout
+   message about "going to God" with a pilgrimage date and a river is the most likely false crisis; tests cover several
+   such near misses, but the v3 set will show more.
+3. Romanized Hindi/Gujarati still drives most residual `none` false alarms at elevated (10/188 on v2), via the
+   semantic screen's language clustering.
+4. Elevated recall on v2 is still 84/136; 52 elevated items raise nothing (mostly exploitation, violence and child
+   risk written indirectly).
+5. The plan rule depends on "own voice"; messages about a friend's plan ("my friend says she will … tonight") are
+   rated by the existing third-person rules (elevated), not crisis.
+6. All cue words were chosen while looking at v2 failure categories; generalisation is unmeasured until v3 is run.
