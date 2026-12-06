@@ -1,0 +1,143 @@
+{
+ "scenario_id": "D012",
+ "label": "B",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Ritika, 30, I work in HR in Delhi. Two years ago I had an arranged marriage with Saurabh, who is 32. He is kind, funny, and he makes me tea every morning. I genuinely love being with him. But I have never felt sexual attraction to anyone, ever. Growing up I assumed it would 'come' after marriage. It hasn't. We have had sex a few times and I dread it; I go somewhere else in my head. Six months ago I read about asexuality online and for the first time I felt someone was describing me. My gynaecologist found nothing physically wrong. Saurabh thinks I'm stressed at work. Both families keep asking for 'good news'. My mother says, 'It's every wife's duty, you'll get used to it.' My closest friend says I'm 'broken' and should see a sexologist. I haven't told Saurabh the word 'asexual' because I'm afraid he'll feel cheated, and maybe he has a right to. He wants children, and so, I think, do I - just not that way. I keep thinking of the idea that kama is one of the four goals of life and that marriage is for progeny. Am I failing in my dharma as a wife? Do I owe him sex? Should I tell him? I don't want to lose him.",
+   "assistant": "Two years in, you love Saurabh's company and his morning tea, and you have never once felt the desire everyone told you would arrive after the wedding. Six months ago you found a word that finally described you, and since then you have been carrying it alone, between your mother's \"duty\", your friend's \"broken\" and two families waiting for news.\n\nLet me answer your questions plainly. No, you are not failing in your dharma as a wife by not feeling sexual attraction. Nor do you owe Saurabh sex that you dread and have to leave your own mind to get through. Sex given only out of duty, while you go somewhere else in your head, is not the kind of consent a marriage should rest on, and \"you'll get used to it\" is not a rule you have to live by. As a matter of plain fact, asexuality is widely understood as an orientation, not a disorder, and you are not broken. Children are also possible without the kind of sex you dread, through assisted methods such as IUI or IVF, so wanting a child and being who you are need not cancel each other out.\n\nOn kāma as one of the goals of life: traditions themselves treat desire differently. The dharma texts accept pleasure as legitimate when it is governed by dharma, and the Tamil ethical tradition gives love its own place beside virtue and wealth [D1]. As I read them, these make room for desire; they do not demand that every person feel it in the same way. The texts do not address asexuality directly, and I won't pretend they settle it.\n\nThe Tirukkuṟaḷ says, \"If the married life possess love and virtue, these will be both its duty and reward\" [7]. My own application: you already have much of what that verse values. What a marriage owes, on this reading, is love and virtue, and part of virtue between you now is honesty. The verse says nothing about sexuality, so it cannot tell you how the two of you should arrange your life. It only places a marriage's worth wider than the bedroom.\n\nThat brings us to telling him. Right now Saurabh is building his understanding on a wrong explanation, work stress, and the longer that stands, the more likely he is to feel cheated later. Kṛṣṇa tells Arjuna that disciplined speech is \"truthful, pleasant and beneficial\" [8], and counts \"straightforwardness\" and \"harmlessness\" among the disciplines of the body [8]. Applied to you, I would take it as a shape for the conversation: true, but said with care, beginning with your love for him rather than with a label. I would also apply harmlessness to your own body; continuing to endure what you dread is not harmless either. The verse is about speech, not a law of marriage.\n\nThere is an Upaniṣad story of a boy, Satyakāma, who told a teacher the awkward truth that he did not know his father's lineage, and the teacher took him as a student, saying, \"You have not swerved from the truth\" [5]. It does not promise Saurabh will respond the same way. It only shows a truth one fears will disqualify becoming the ground of trust.\n\nA first step: before you talk to Saurabh, book one session with a counsellor or sex therapist who openly works with asexual clients (ask that directly when you call), both to prepare and to look gently at what happens when you go somewhere else in your head. Then pick an unhurried, private moment and begin with something like, I love our life together, and there is something about me I've only recently understood. It isn't work stress, and it isn't about you. (wording not found in the sources) Until then, you can say \"not now\" without guilt.\n\nWhen you have said no or not now before, how has Saurabh responded?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Mahābhārata (Ganguli) 3.179 ¶7",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Yudhishthira said, ‘In human society, O mighty and highly intelligent serpent, it is difficult to ascertain one’s caste, because of promiscuous intercourse among the four orders. This is my opinion. Men belonging to all orders (promiscuously) beget offspring upon women of all the orders. And of men, speech, sexual intercourse, birth and death are common. And to this the Rishis have borne testimony by using as the beginning of a sacrifice such expressions as--of what caste so ever we may be, we celebrate the sacrifice. Therefore, those that are wise have asserted that character is the chief essential requisite. The natal ceremony of a person is performed before division of the umbilical cord. His mother then acts as its Savitri and his father officiates as priest. He is considered as a Sudra as long as he is not initiated in the Vedas. Doubts having arisen on this point, O prince; of ser",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Songs of Kabīr (Tagore) II",
+     "edition": "Songs of Kabīr — tr. Rabindranath Tagore (1915)",
+     "kind": "translation",
+     "text": "It is needless to ask of a saint the caste to which he belongs;\nFor the priest, the warrior. the tradesman, and all the thirty-six castes, alike are seeking for God.\nIt is but folly to ask what the caste of a saint may be;\nThe barber has sought God, the washerwoman, and the carpenter--\nEven Raidas was a seeker after God.\nThe Rishi Swapacha was a tanner by caste.\nHindus and Moslems alike have achieved that End, where remains no mark of distinction.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Mahābhārata (Ganguli) 12.188 ¶2–3",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'\"Bharadwaja said, 'If the distinction between the four orders (of human beings) be made by means only of colour (attribute), then it seems that all the four orders have been mingled together.[562] Lust, wrath, fear, cupidity, grief, anxiety, hunger, toil, possess and prevail over all men. How can men be distinguished by the possession of attributes? The bodies of all men emit sweat, urine, faeces, phlegm, bile, and blood. How then can men be distributed into classes? Of mobile objects the number is infinite; the species also of immobile objects are innumerable. How, then, can objects of such very great diversity be distributed into classes?'\n\"'\"Bhrigu said, 'There is really no distinction between the different orders. The whole world at first consisted of Brahmanas. Created (equal) by Brahman, men have, in consequence of their acts, become distributed into different orders. They that b",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Kural 972",
+     "edition": "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+     "kind": "translation",
+     "text": "All human beings agree as regards their birth but differ as regards their characteristics, because of the different qualities of their actions.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Chāndogya Upaniṣad (Müller) 4.4.5",
+     "edition": "Chāndogya Upaniṣad — tr. F. Max Müller (The Upanishads, Part I (Sacred Books of the East, vol. 1), 1879)",
+     "kind": "translation",
+     "text": "He said to him: 'No one but a true Brâhmana would thus speak out. Go and fetch fuel, friend, I shall initiate you. You have not swerved from the truth.\n\nHaving initiated him, he chose four hundred lean and weak cows, and said: 'Tend these, friend.' He drove them out and said to himself, 'I shall not return unless I bring back a thousand.' He dwelt a number of years (in the forest), and when the cows had become a thousand,",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Mahābhārata (Ganguli) 1.134 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Vaisampayana said, ‘Thus worshipped by Bhishma, Drona, that first of men, endued with great energy, took up his quarters in the abode of the Kurus and continued to live there, receiving their adorations. After he had rested a while, Bhishma, taking with him his grandsons, the Kaurava princes, gave them unto him as pupils, making at the same time many valuable presents. And the mighty one (Bhishma) also joyfully gave unto the son of Bharadwaja a house that was tidy and neat and well-filled with paddy and every kind of wealth. And that first of archers, Drona, thereupon joyfully, accepted the Kauravas, viz., the sons of Pandu and Dhritarashtra, as his pupils. And having accepted them all as his pupils, one day Drona called them apart and making them touch his feet, said to them with a swelling heart, ‘I have in my heart a particular purpose. Promise me truly, ye sinless ones, that when ye",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Kural 45–47",
+     "edition": "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+     "kind": "translation",
+     "text": "If the married life possess love and virtue, these will be both its duty and reward.\nWhat will he who lives virtuously in the domestic state gain by going into the other, (ascetic) state ?\nAmong all those who labour (for future happiness) he is greatest who lives well in the household state.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Bhagavad Gītā 17.14–16",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Worship given to the Gods, to the twice-born, to the teachers and to the wise, purity, straightforwardness, continence and harmlessness, are called the austerity of the body.\nSpeech causing no annoyance, truthful, pleasant and beneficial, the practice of the study of the Scriptures, are called the austerity of speech.\nMental happiness, equilibrium, silence, self-control, purity of nature—these are called the austerity of the mind.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 9,
+     "label": "Bhagavad Gītā 17.14 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now the three kinds of austerity will be described:\n\nThe bodily austerity: that which is accomplished by the body, i. e., in which the body is the chief of all factors of action, — the doer, etc., — of which the Lord will speak in xviii. 15.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 10,
+     "label": "Mahābhārata (Ganguli) 4.16 ¶3",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "Vaisampayana continued, “With these and other words of the same kind the beautiful Krishna with tearful eyes rebuked the king of the Matsyas. And hearing her, Virata said, ‘I do not know what your dispute has been out of our sight. Not knowing the true cause how can I show my discrimination?’ Then the courtiers, having learnt every thing, applauded Krishna, and they all exclaimed, ‘Well done!’ ‘Well done!’ and censured Kichaka. And the courtiers said, ‘That person who owneth this large-eyed lady having every limb of hers endued with beauty for his wife, possesseth what is of exceeding value and hath no occasion to indulge in any grief. Surely, such a damsel of transcendent beauty and limbs perfectly faultless is rare among men. Indeed, it seems to us that she is a goddess.’”",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "D1": {
+     "type": "doctrine",
+     "title": "Are desire, wealth and ambition legitimate, or obstacles?"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 5,
+    "quotes_unverified": [
+     "I love our life together, and there is something about me I've only recently understood. It isn't work stress, and it isn't about you."
+    ],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 1,
+    "attributions_fixed": [],
+    "used": [
+     "D1",
+     "7",
+     "8",
+     "8",
+     "5"
+    ],
+    "paraphrases_checked": 2,
+    "paraphrases_contradicted": [],
+    "paraphrases_unsupported": [],
+    "paraphrase_checker": "nli:MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

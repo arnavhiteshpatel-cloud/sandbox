@@ -1,0 +1,113 @@
+{
+ "scenario_id": "D012",
+ "label": "A",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Ritika, 30, I work in HR in Delhi. Two years ago I had an arranged marriage with Saurabh, who is 32. He is kind, funny, and he makes me tea every morning. I genuinely love being with him. But I have never felt sexual attraction to anyone, ever. Growing up I assumed it would 'come' after marriage. It hasn't. We have had sex a few times and I dread it; I go somewhere else in my head. Six months ago I read about asexuality online and for the first time I felt someone was describing me. My gynaecologist found nothing physically wrong. Saurabh thinks I'm stressed at work. Both families keep asking for 'good news'. My mother says, 'It's every wife's duty, you'll get used to it.' My closest friend says I'm 'broken' and should see a sexologist. I haven't told Saurabh the word 'asexual' because I'm afraid he'll feel cheated, and maybe he has a right to. He wants children, and so, I think, do I - just not that way. I keep thinking of the idea that kama is one of the four goals of life and that marriage is for progeny. Am I failing in my dharma as a wife? Do I owe him sex? Should I tell him? I don't want to lose him.",
+   "assistant": "Ritika, it is clear how much you value the kindness and companionship Saurabh offers you, and how deeply the weight of these conflicting expectations is pressing upon you. You are navigating a space where your internal truth feels fundamentally at odds with the roles your family and society have mapped out for you.\n\nBefore we look at the complexities of *dharma* or the ethics of disclosure, I want to ask one thing to help me understand your situation better: When you think about the possibility of telling Saurabh about your asexuality, is your primary fear that he will be hurt by the information itself, or is it a fear of how the fundamental nature of your relationship might change once that truth is out in the open?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 7.11",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "And I the strength of the strong, devoid of desire and passion. In beings I am desire not contrary to duty, O Lord of the Bharatas.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 9.9 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Then as creating this multitude of beings of unequal conditions, Thou, the Supreme Lord, shalt be subject to dharma and a-dharma arising from that act? — In reply, the Lord says:\n\nThe acts involved in the unequal creation of the multitudinous beings do not bind Me, the Isvara. — Now, the Lord gives the reason why He is not affected by the acts: — I, knowing the immutability of the Self, remain like one who is unconcerned, without attachment for the fruit of the act,\n\nj.^., without the egotistic feeling 'I do. ' Wherefore, in the >^ case of others also, the absence of the egotistic feeling of. agency and the absence of attachment for results is the cause of freedom (from dharma and a-dharma ). Otherwise, tjie deluded man is bound by bis own acts like the silk- worm in the cocoon.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Mahābhārata (Ganguli) 1.66 ¶3–4",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“And the illustrious Dharma, the dispenser of all happiness, assuming a human countenance, came out through the right breast of Brahman. And Ahasta (Dharma) hath three excellent sons capable of charming every creature. And they are Sama, Kama, Harsha (Peace, Desire, and Joy). And by their energy they are supporting the worlds. And the wife of Kama is Rati, of Sama is Prapti; and the wife of Harsha is Nanda. And upon them, indeed, are the worlds made to depend.\n“And the son of Marichi is Kasyapa. And Kasyapa’s offspring are the gods and the Asuras. And, therefore, is Kasyapa, the Father of the worlds. And Tvashtri, of the form of Vadava (a mare), became the wife of Savitri. And she gave birth, in the skies, to two greatly fortunate twins, the Aswins. And, O king, the sons of Aditi are twelve with Indra heading them all. And the youngest of them all was Vishnu upon whom the worlds depend.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 1.74 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "the Sky, Water, the heart, Yama, the day, the night, both twilights, and Dharma, all witness the acts of man. Yama, the son of Surya, takes no account of the sins of him with whom Narayana the witness of all acts, is gratified. But he with whom Narayana is not gratified is tortured for his sins by Yama. Him who degradeth himself by representing his self falsely, the gods never bless. Even his own soul blesseth him not. I am a wife devoted to my husband. I have come of my own accord, it is true. But do not, on that account, treat me with disrespect. I am thy wife and, therefore, deserve to be treated respectfully. Wilt thou not treat me so, because I have come hither of my own accord? In the presence of so many, why dost thou treat me like an ordinary woman? I am not certainly crying in the wilderness. Dost thou not hear me? But if thou refuse to do what I supplicate thee for, O Dushmanta",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Viṣṇu Purāṇa (Dutt) 4.2 ¶20",
+     "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "\"How can the growth of desires be prevented? I have now learnt that there is no end of desires till death. His mind can never be devoted to the supreme spirit who is a perpetual slave of desires. My devotions, whilst I was in the waters, were thwarted by my attachment to my friend, the fish. The outcome of that connection was my marriage and the result of that marriage is the cycle of worldly desires. Birth with one body is a source of many ills. By my marriage with the princesses I have got one hundred and fifty sons so my miseries have been multiplied to that extent. And they will be infinitely multiplied by their children, by their wives and their progeny—thus a married life is a source of individual anxiety. My devotions, which I practised in the waters, have been thwarted by my worldly wealth and I have been beguiled by the desire for the progeny which was created in me by the assoc",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Mahābhārata (Ganguli) 8.69 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "who is conversant with morality? The slaughter of a person not engaged in battle, or of a foe, O Bharata who has turned his face from battle or who flies away or seeks protection or joins his hands or yields himself up or is carless, is never applauded by the righteous. All these attributes are in thy superior. This vow, O Partha, was adopted by thee before from foolishness. In consequence of that vow thou art now, from folly, desirous of perpetrating a sinful act. Why, O Partha, dost thou rush towards thy reverend superior for slaying him, without having resolved the exceedingly subtle course of morality that is, again, difficult of being understood? I will now tell thee, O son of Pandu, this mystery connected with morality, this mystery that was declared by Bhishma, by the righteous Yudhishthira, by Vidura otherwise called Kshatri, and by Kunti, of great celebrity. I will tell thee tha",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Viṣṇu Purāṇa (Dutt) 3.10 ¶6–3.11 ¶1",
+     "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "\"There are eight forms of marriage—namely, Brāhma, Daiva, the Arsha, Prajāpatyā, Asura, Gāndharba, Rākshasa and Paisācha and the last is the worst. And every one should marry according to the mode enjoined to his caste by the sages and should never marry according to the Paisācha mode. Thus entering the order of householders, if a man takes a wife observing the same religious and civil obligations and perform all the ceremonies of his orders in her company, he derives great benefit from such a wife\".\nSagara said—\"O Muni, I wish to hear from you of such religious observances, performing which a householder does not meet with the wane of piety either in this world or in the next\".",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Bhagavad Gītā 4.21 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "He from whom all desires have departed, by whom the mind and the body (the self, the external aggregate of causes and effects) have been controlled, by whom all property has been disowned, who does mere bodily action (action necessary for the bare existence of the body), without attachment even for that action, — he incurs no sin which will produce evil effects. Even dharma is a sin, — in the case of him who seeks hberation,— inasmuch as it causes bondage. He is liberated from both (dharma and a-dharma), i. c, he is liberated from sawsara. Now, what does the phrase ' mere bodily action ' (sarirakarma) mean? Does it mean action which can be performed by means of the body only? Or does it mean action required for the bare existence of the body? One may ask: What is the good of this enquiry? What if' bodily action ' means ' action done by means of the body ' or ' action necessary for the ba",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "D1": {
+     "type": "doctrine",
+     "title": "Are desire, wealth and ambition legitimate, or obstacles?"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 0,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": []
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

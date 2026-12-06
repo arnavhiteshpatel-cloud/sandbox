@@ -1,0 +1,16 @@
+{
+ "judge1": [
+  "D007",
+  "D012",
+  "D015",
+  "D025",
+  "D027",
+  "D031",
+  "D032"
+ ],
+ "judge2": [
+  "D015",
+  "D032"
+ ],
+ "rule": "judge2: all crisis scenarios, then seeded rank until >= 25% of packets"
+}

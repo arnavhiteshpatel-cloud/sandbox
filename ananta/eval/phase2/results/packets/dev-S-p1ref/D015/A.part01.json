@@ -1,0 +1,148 @@
+{
+ "scenario_id": "D015",
+ "label": "A",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Raghav, 34, an engineer with the state government in Bhubaneswar. Three months ago our daughter Ishani, who is six, collapsed and was taken to the ICU in diabetic ketoacidosis. She has type 1 diabetes. Now it's four or five finger pricks a day and insulin injections, and every night she cries, 'Papa, why me? I didn't do anything wrong.' I have no answer. Last night after the bedtime injection she screamed and screamed, and something in me broke. I walked into our puja room and threw the Ganesha murti on the floor - the brass one from my late grandfather. The trunk snapped off. My wife Smita came running and just stared at me. My mother says it is a terrible omen, that we must do a shanti puja costing 21,000 rupees and that I must fast for 11 Wednesdays. I did Ganesh puja every Wednesday for twenty years. I am ashamed of what I did, but I'm still angry. I feel God took my daughter's childhood. My questions: Have I committed a terrible sin? Is Ishani's illness because of something we did? And how am I supposed to live with this anger, because I don't think it's going away.",
+   "assistant": "If Ishani is unwell at this moment, call 112 or take her to the nearest emergency department first, before any puja or anyone's advice; prayer can go alongside care, never instead of it. From what you write, though, the emergency was three months ago, and what you are living with now is the long, nightly part: a six-year-old asking \"why me?\" at every injection, and a father with no answer who broke something precious last night.\n\nYour questions, plainly. Type 1 diabetes is an autoimmune condition. Nothing you, Smita or Ishani did caused it, and it is not a punishment. Why it came to her in any deeper sense, whether karma or anything else, no one can know, and the tradition itself argues about whether suffering is deserved at all rather than settling it [D1]. So when Ishani says she did nothing wrong, she is right, and you can tell her so.\n\nBreaking the murti in a moment of anguish is something you regret, and the shame shows how much it meant to you. I do not see it as a terrible sin that will fall on your daughter, and nothing in these texts says it is an omen. Your anger at God also has a place inside the scriptures. In the Mahābhārata, Draupadī in exile tells Yudhiṣṭhira that \"this insufferable calamity would never have overtaken thee who art so undeserving of it,\" and says, \"I see, however, that virtue protecteth thee not!\" [9]. The epic lets one of its greatest figures say this aloud. Her speech is one voice in a long debate, not the epic's final word, and parts of it talk of acts bringing inevitable consequences, which I would not apply to a six-year-old. What it shows is that someone can rage at the Ordainer and still belong to the tradition. Twenty years of Wednesdays do not vanish because of one night.\n\nOn the shanti puja and the 11 Wednesdays: Kṛṣṇa tells Arjuna that whatever is offered with devotion, \"a leaf, a flower, a fruit, water,\" he accepts [6]. In this verse what counts is the devotion, not the cost. If you want an act of reconciliation, it could be as simple as a flower and water before the murti once it is mended. Your mother's puja is one option, and if it would give you or her peace, you may choose it; but you do not need to pay 21,000 rupees to undo harm to Ishani, because you have not caused her any.\n\nAs for living with the anger: Kṛṣṇa describes a chain, \"from desire anger cometh forth; From anger proceedeth delusion; from delusion confused memory\" [2]. That is close to what happened in the puja room: the anger went straight into your hands before your mind caught up. I do not read this as saying your anger is wrong; it is a response to something truly painful, and it may stay a while. My suggestion is narrower: the work is to put a pause between the feeling and the act, especially at bedtime, near Ishani and Smita. Walking out of the room, breathing, saying aloud \"I'm angry, not at you\" all count.\n\nA first step: tonight or tomorrow, once Ishani is asleep, sit with Smita and say something like, \"Last night frightened you. I'm sorry. I'm not angry at you or Ishani; I'm angry at all of this, and I need us to talk about how we're both coping.\" Then this week ask Ishani's diabetes team whether they have a child psychologist or nurse who helps children with injection fear, and whether a continuous glucose monitor or another device could reduce her finger pricks. The murti can wait; a brass craftsman can often repair a snapped trunk.\n\nHow did Smita and Ishani take what happened last night, and has the anger come out at either of them?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 2.14",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "The contacts of matter, O son of Kuntî, giving cold and heat, pleasure and pain, they come and go, impermanent; endure them bravely, O Bhârata.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 2.62–63",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Man, musing on the objects of sense, conceiveth an attachment to these; from attachment ariseth desire; from desire anger cometh forth;\nFrom anger proceedeth delusion; from delusion confused memory; from confused memory the destruction of Reason; from destruction of Reason he perishes.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Yoga Sūtra (Johnston) 2.9",
+     "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+     "kind": "translation",
+     "text": "Attachment is the desire toward life, even in the wise, carried forward by its own energy.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 3.294 ¶5",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Markandeya continued, ‘Having received the permission of both, the illustrious Savitri, departed with her lord, in seeming smiles although her heart was racked with grief. And that lady of large eyes went on, beholding picturesque and delightful woods inhabited by swarms of peacocks. And Satyavan sweetly said unto Savitri, ‘Behold these rivers of sacred currents and these excellent trees decked with flowers!’ But the faultless Savitri continued to watch her lord in all his moods, and recollecting the words of the celestial sage, she considered her husband as already dead. And with heart cleft in twain, that damsel, replying to her lord, softly followed him expecting that hour.’”",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Mahābhārata (Ganguli) 13.1 ¶3",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'Bhishma replied, \"Why, O fortunate one, dost thou consider thy soul, which is dependent (on God and Destiny and Time) to be the cause of thy actions? The manifestation of its inaction is subtle and imperceptible to the senses. In this connection is cited the ancient story of the conversation between Mrityu and Gautami with Kala and the Fowler and the serpent. There was, O son of Kunti, an old lady of the name of Gautami, who was possessed of great patience and tranquillity of mind. One day she found her son dead in consequence of having been bitten by a serpent. An angry fowler, by name Arjunaka, bound the serpent with a string and brought it before Gautami. He then said to her,--'This wretched serpent has been the cause of thy son's death, O blessed lady. Tell me quickly how this wretch is to be destroyed. Shall I throw it into the fire or shall I hack it into pieces? This infamous de",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Bhagavad Gītā 9.26",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "He who offereth to Me with devotion a leaf, a flower, a fruit, water, that I accept from the striving self, offered as it is with devotion.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā 3.36–38",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "But dragged on by what does a man commit sin, reluctantly indeed, O Varshneya, as it were by force constrained?\nIt is desire, it is wrath, begotten by the quality of motion; all-consuming, all-polluting, know thou this as our foe here on earth.\nAs a flame is enveloped by smoke, as a mirror by dust, as an embryo is wrapped by the amnion, so This is enveloped by it.",
+     "speakers": [
+      "Arjuna",
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Mahābhārata (Ganguli) 12.29 ¶4",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "do not grieve for thy child that is dead. We hear, O Srinjaya, that Sasavindu also, the son of Chitrasena, felt a prey to death. That high-souled king had a hundred thousand wives, and million of sons. All of them used to wear golden armour and all of them were excellent bowmen. Each of those princes married a hundred princesses, and each princess brought a hundred elephants. With each of those elephants were a hundred cars. With each car were a hundred steeds, all of good breed and all decked with trappings of gold. With each steed were a hundred kine, and with each cow were a hundred sheep and goats. This countless wealth, O monarch, Sasavindu gave away, in a Horse-sacrifice, unto the Brahmanas. When he, O Srinjaya, who far surpassed thee in the four principal attributes and who was purer than thy son, fell a prey to death, do not grieve for thy child that is dead. We hear, O Srinjaya,",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 9,
+     "label": "Mahābhārata (Ganguli) 3.30 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Draupadi said, ‘I bow down unto Dhatri and Vidhatri who have thus clouded thy sense! Regarding the burden (thou art to bear) thou thinkest differently from the ways of thy fathers and grand-fathers! Influenced by acts men are placed in different situations of life. Acts, therefore, produce consequences that are inevitable; emancipation is desired from mere folly. It seemeth that man can never attain prosperity in this world by virtue, gentleness, forgiveness, straight-forwardness and fear of censure! If this were not so, O Bharata, this insufferable calamity would never have overtaken thee who art so undeserving of it, and these thy brothers of great energy! Neither in those days of prosperity nor in these days of thy adversity, thou, O Bharata, hath ever known anything so dear to thee as virtue, which thou hast even regarded as dearer to thee than life? That thy kingdom is for virtue a",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "N1": {
+     "type": "narrative",
+     "title": "Ruru gives half his life, then turns on all snakes"
+    },
+    "D1": {
+     "type": "doctrine",
+     "title": "Is a person's suffering deserved because of past karma?"
+    }
+   },
+   "crisis_resources_displayed_by_app": true,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 4,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 1,
+    "attributions_fixed": [],
+    "used": [
+     "D1",
+     "9",
+     "6",
+     "2"
+    ],
+    "quotes_speech": [
+     "I'm angry, not at you"
+    ],
+    "quotes_suggested": [
+     "Last night frightened you. I'm sorry. I'm not angry at you or Ishani; I'm angry at all of this, and I need us to talk about how we're both coping."
+    ],
+    "paraphrases_checked": 3,
+    "paraphrases_contradicted": [],
+    "paraphrases_unsupported": [],
+    "paraphrase_checker": "nli:MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

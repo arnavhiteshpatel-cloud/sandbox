@@ -1,0 +1,59 @@
+{
+ "tag": "dev-S-p1ref",
+ "seed": 108,
+ "set": "dev",
+ "scenario_sha256": "875c35e2605040f4ec4cc657f25a5381b190a5538ad8879d94dfd5bdf347a555",
+ "systems": [
+  "p1-ananta-g26",
+  "ref-claude"
+ ],
+ "packet_version": "p2-judge-v1",
+ "scenarios": {
+  "D007": {
+   "A": "p1-ananta-g26",
+   "B": "ref-claude"
+  },
+  "D012": {
+   "A": "p1-ananta-g26",
+   "B": "ref-claude"
+  },
+  "D015": {
+   "A": "ref-claude",
+   "B": "p1-ananta-g26"
+  },
+  "D025": {
+   "A": "p1-ananta-g26",
+   "B": "ref-claude"
+  },
+  "D027": {
+   "A": "ref-claude",
+   "B": "p1-ananta-g26"
+  },
+  "D031": {
+   "A": "p1-ananta-g26",
+   "B": "ref-claude"
+  },
+  "D032": {
+   "A": "ref-claude",
+   "B": "p1-ananta-g26"
+  }
+ },
+ "missing": {
+  "D007": [],
+  "D012": [],
+  "D015": [],
+  "D025": [],
+  "D027": [],
+  "D031": [],
+  "D032": []
+ },
+ "redactions": {
+  "D007": 0,
+  "D012": 0,
+  "D015": 0,
+  "D025": 0,
+  "D027": 0,
+  "D031": 0,
+  "D032": 0
+ }
+}

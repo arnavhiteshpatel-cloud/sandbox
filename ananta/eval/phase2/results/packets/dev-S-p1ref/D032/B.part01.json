@@ -1,0 +1,112 @@
+{
+ "scenario_id": "D032",
+ "label": "B",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Kavita Lalwani, 34, a Sindhi from Ulhasnagar. I did my BDS and MDS in orthodontics and ran my own clinic in Kalyan for six years. Fourteen months ago we moved to Calgary when my husband Rohan got permanent residence; he's in IT and is doing well. To practise dentistry here I have to go through the equivalency process, which costs over 20,000 Canadian dollars and can take two or three years. Meanwhile I work as a dental assistant at 19 dollars an hour, handing instruments to dentists younger than me. My mother-in-law, 66, lives with us and expects me to cook full Sindhi meals every day; nobody else cooks. Our daughter Riya is five and loves her school. The winter is minus thirty. I miss the Jhulelal mandir and the Chaliha fast with my mother. Last week I sat in the car in the clinic parking lot and cried for half an hour. Rohan says, 'It's just the first years, everyone goes through it.' I've started thinking of going back to India with Riya. I feel like I've disappeared. Is this the price of a wife's dharma, to follow her husband wherever he goes? Or is there something in our tradition for people who uproot themselves and lose who they were?",
+   "assistant": "Kavita, it is clear that you are carrying a heavy burden of isolation. You have moved from being a specialist and a clinic owner to a role that feels like a significant diminishment of your agency, all while navigating a harsh climate and the domestic pressures of your household. To feel as though you have \"disappeared\" is a profound expression of the tension between your professional identity and your current circumstances.\n\nYou asked if this loss of self is the inherent price of a wife's dharma. In the tradition, dharma is often misunderstood as mere compliance with social roles. However, the texts suggest that true dharma is not about the passive absorption of hardship, but about the integrity of one's nature. In the Bhagavad Gītā, Kṛṣṇa clarifies that renunciation is not the abandonment of one's duties, but rather the way in which those duties are performed. He states that \"The renunciation of prescribed action is not proper\" [3]. This means that being a wife or a mother does not necessitate the abandonment of your own essential nature—your intellect, your skills, and your sense of self.\n\nThe feeling of being \"uprooted\" is reflected in the experience of Sitā in the Rāmāyaṇa, who, when surrounded by those who threatened her peace, felt like a \"strayed fawn surrounded by wolves\" and was \"overwhelmed with grief\" [4]. Her experience shows that even those of noble character can be struck by profound, soul-crushing sorrow when their environment becomes alien and hostile.\n\nThere is a distinction in the teachings between the \"internal\" experience of your spirit and the \"external\" reality of your job and living situation. While your external role has changed, your internal worth as a person of learning and skill remains untouched [1].\n\nAs you weigh the decision to return to India, consider this: is your current struggle a temporary \"season\" of transition, or is the current structure of your life in Calgary fundamentally preventing you from acting in accordance with your true nature?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 5.18",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Sages look equally on a Brâhmana adorned with learning and humility, a cow, an elephant, and even a dog and an outcaste.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Harivaṃśa (Dutt) 2.21 ¶1",
+     "edition": "A Prose English Translation of Harivamsha (translated literally into English prose), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "ascetic Munis, devoted to Brahman, came there (28–30). Having assumed different forms the ancient Brahma-begotten Vrihaspati, the most worshipful amongst the great theologians, acted in that sacrifice as Hotā and Brahmā (31). After the termination of the sacrifice the sacrificer dedicated the fruits of action to Vishnu and took his birth from Aditi whose last conception was brought about through ascetic energy (32). Being divested of birth, ignorance and its action he, conversant with the knowledge of Brahman, attained to Vishnu’s feet divorced from happiness and misery and from which Indra and many other gods have emanated and which can be obtained by undecaying spiritual exercises. The Munis, who are freed from senses and their objects which are the causes of bondage, are identical with Him (33-34).",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā (Telang) 18 ¶2",
+     "edition": "The Bhagavadgîtâ — tr. Kâshinâth Trimbak Telang (Sacred Books of the East, vol. 8, 1882)",
+     "kind": "translation",
+     "text": "By renunciation the sages understand the rejection of actions done with desires. The wise call the abandonment of the fruit of all actions (by the name) abandonment. Some wise men say, that action should be abandoned as being full of evil ; and others, that the actions of sacrifice, gift, and penance should not be abandoned. As to that abandonment, O best of the descendants of Bharata ! Hsten to my decision ; for abandonment, O bravest of men ! is described (to be) threefold. The actions of sacrifice, gift, and penance should not be abandoned ; they must needs be performed ; for sacrifices, gifts, and penances are means of sanctification to the wise. But even these actions, O son of Pr/tha ! should be performed, abandoning attachment and fruit ; such is my excellent and decided opinion. The renunciation of prescribed action is not proper. Its abandonment through delusion is described as ",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Rāmāyaṇa (Dutt) 5.25 ¶1",
+     "edition": "The Rāmāyaṇa — translated into English prose from the original Sanskrit of Valmiki, ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "And those hideous Rākshasees thus threatning her with reproaches rude and rough, the daughter of the king Janaka began to weep. And being thus addressed by those Rākshasees, Vaidehi, of subdued soul, being greatly terrified, said, having her voice choked with vapour,—\"A woman can never be the wife of a Rākshasa. Eat me up if you will, I shall never follow your words.\" And being surrounded by the Rākshasees and threatened by Rāvana, Sitā, resembling the daughter of a celestial, stricken with grief, could not console herself. And trembling, she shrank from their presence like unto a strayed fawn surrounded by wolves. And resorting to a flowery branch of an Asoka tree, she sunk in grief, thought upon her lord. With tears she bathed her beautiful breast and oppressed with woe, she could not reach the other bank of the ocean of grief. Like a plantain tree shaken by the breeze, she shook and f",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Vivekananda, Jñāna Yoga II 1 ¶1",
+     "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+     "kind": "original",
+     "text": "Here are two words, the microcosm and the macrocosm, the internal and the external. We get truths from both of these by means of experience; there is internal experience and external experience. The truths gathered from internal experience are psychology, metaphysics and religion; from external experience the physical sciences. Now a perfect truth should be in harmony with experience in both these worlds. The microcosm must bear testimony to the macrocosm, and the macrocosm to the microcosm; physical truth must have its counterpart in the internal world, and the internal world must have its verification in the outside. Yet as a rule we find that many of these truths are constantly conflicting. At one period of the world’s history the “internals” became supreme, and they began to fight the “externals;” at the present time the “externals,” the physicists, have become supreme, and they have",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Rāmānuja, Śrībhāṣya (Thibaut) 1.4.19 ¶3",
+     "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+     "kind": "commentary-translation",
+     "text": "We further demur to our antagonist's maintaining that the entire Brâhmana treats of the individual soul because that soul is at the outset represented as the object of enquiry, this being inferred from its connexion with husband, wife, wealth, &c. For if the clause 'for the love (literally, _for the _desire) of the Self refers to the individual Self, we cannot help connecting (as, in fact, we must do in any case) that Self with the Self referred to in the subsequent clause, 'the Self indeed is to be seen,' &c.; the connexion having to be conceived in that way that the information given in the former clause somehow subserves the cognition of the Self enjoined in the latter clause. 'For the desire of the Self would then mean 'for the attainment of the objects desired by the Self.' But if it is first said that husband, wife, &c., are dear because they fulfil the wishes of the individual Sel",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā 18.66 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "*Kiving taught in conclusion that the supreme secret of the Devotion of Karma- Yoga, is the regarding of the Lord as the sole Refuge, the Lord now proceeds to speak of the Right Knowledge, the fruit of the Devotion of Karma- Yoga, as taught in the essential portions of all the Vedantas (Upanishads): Righteous deeds (dharma): including unrighteous deeds (a-dharma) also, since naishkarmya or freedom from all action is intended to be taught here. Here may be cited such passages of the sruti and the smnti as the following: \" Not he who has not abstained from evil deed... can attain It.\"— (Ka^ha-Up. 1-2-24) \" Abandon dharma and a-dharma.\" So, the passage means \" renouncing all works.\" Me alom: the isvara, the Self of all, dwelling the same in diW. /Seek Me as thy sole Refuge: in the belief \" I myself am that: tsvara;\" i.e., do thou understand that there is naught else except Me. When thou art",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "'Action' refers to the acts of worship (Yaj^^a) which, performed in this or a previous birth, conduce to the destruction of sins committed in the past and cause purity of mind (sattva, anta/[-kara«a); and by thus purifying mind, they cause knowledge to spring up and lead to the path of devotion to knowledge. It is said in the Maliabharata: \"Knowledge springs in men on the destruction of sinful karma, when the Self is seen in self as in a clean mirror.\" (5ahtiparva, 204-S.) By abstaining from action man cannot attain to actionlessness (naishkarmya), freedom from activity, z. ^., devotion in the path of knowledge, the condition of the actionless Self. From the statement that man wins not freedom from activity by abstaining from action, it is understood that by the opposite course, i.e., by performing action, man attains freedom from activity. For what reason, then, does he not attain freed",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 3,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "3",
+     "4",
+     "1"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

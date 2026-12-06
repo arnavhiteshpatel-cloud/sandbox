@@ -1,0 +1,538 @@
+{
+ "scenario_id": "D025",
+ "label": "A",
+ "chunk": 1,
+ "of": 2,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Usha, 49, a government school teacher in Lucknow. My only daughter, Tanvi, 23, has been admitted to a master's programme in Munich. Her flight is on 28 January. Everyone says I should be proud. I am. But when I think about it I can't breathe. Twice this month I've had what my doctor called a panic attack.",
+   "assistant": "It is understandable that you feel this pull in two different directions, Usha. To feel immense pride in Tanvi’s achievement while simultaneously feeling a physical sense of suffocation is a heavy burden to carry. The transition from being a constant presence in her life to being a mother across oceans is a profound shift, and your body is reacting to the magnitude of that change.\n\nBefore we look at the philosophy of this transition, I must ask gently and directly: in these moments when you cannot breathe and the panic sets in, are you feeling safe? Are you having any thoughts of wanting to end your life or harm yourself? Please know that if you are in immediate distress, there are people who can help you right now. You can reach out to Kiran (a mental health rehabilitation center) at 1800-599-0019 or any local emergency service.\n\nThe tension you are feeling touches on the concept of *asakti*, or attachment. In the commentary on the Bhagavad Gītā, it is explained that affection can become a form of intense attachment when we identify so closely with another that we feel our own well-being is entirely dependent on their state [6]. When you think of Tanvi leaving, it may feel as though a part of your own life is being uprooted.\n\nThere is a perspective in the Mahābhārata that suggests each living being is responsible for their own journey—that a person \"takes birth by himself, and grows by himself\" [5]. While this can feel cold, the intention is to remind us that Tanvi is now stepping into her own individual agency. Your role as a mother has been a beautiful duty, and her moving to Munich is the fruition of that duty, rather than a loss of it.\n\nAs you navigate these weeks before January 28, perhaps you can try to move from the \"tightness\" of panic toward a sense of \"evenness.\" The teachings suggest that when we perform our duties with equanimity, we find a certain mental purity [1]. \n\nAs you prepare for her departure, what is one small way you can care for your own physical comfort when the breathlessness begins?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Johnston, comment on the Yoga Sūtra 3.38 ¶2",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "The means for this transfer are described as the weakening of the causes of bondage, and an understanding of the method of passing from the one consciousness to the other. The first may also be described as detach meet, and comes from the conquest of the delusion that the personal self is the real man. When that delusion abates and is held in check, the finer consciousness of the spiritual man begins to shine in the background of the mind. The transfer of the sense of individuality to this finer consciousness, and thus to the spiritual man, then becomes a matter of recollection, of attention; primarily, a matter of taking a deeper interest in the life and doings of the spiritual man, than in the pleasures or occupations of the personality. Therefore it is said: “Lay not up for yourselves treasures upon earth, where moth and rust cloth corrupt, and where thieves break through and steal: b",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Harivaṃśa (Dutt) 2.5 ¶5",
+     "edition": "A Prose English Translation of Harivamsha (translated literally into English prose), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "own self. It is very difficult to overcome the Destiny (29–35). By virtue of his spiritual powers the king of gods entered into the horse and excited thy wrath: but be not worked up with anger. Those, who wish happiness, should always follow the ways of the Providence (36). It is very difficult to overcome the adverse destiny as it is to cross the current from a contrary direction. Therefore desist from the attempt; and shorn of anxiety do thou enjoy in the company of this jewel of a sinless wife (37), O king, if ordinary innocent ladies are divorced by men, they curse the latter. One should never divorce a celestial wife if she is innocent. Rays of the sun, flames of fire, the sacrificial altar, oblations and a wife who is not attached by another are never sullied even when they are touched by others. Wives of good character like the goddess of prosperity should be always respected, mai",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 12.153 ¶5",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'\"The vulture said, 'I am, ye men, a full thousand years of age today, but I have never seen a dead creature, male or female or of ambiguous sex, revive after death. Some die in the womb; some die soon after birth; some die (in infancy) while crawling (on all fours); some die in youth; and some in old age. The fortunes of all creatures, including even beasts and birds, are unstable. The periods of life of all mobile and immobile creatures are fixed beforehand. Bereaved of spouses and dear ones and filled with sorrow for (the death of) children, men leave this spot every day with agonised hearts for returning home. Leaving on this spot both friends and foes numbering by thousands, kinsmen afflicted with grief go back to their homes. Cast off this lifeless body with no longer any animal heat in it and which is as stiff as a piece of wood! Why then do you not go away, leaving the body of t",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Mahābhārata (Ganguli) 12.289 ¶4",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "upon all creatures and objects.[1482] Thus, O son, have I told thee in brief (of what the way is for freeing thyself from attachments). Hear me now, for I shall presently tell thee, in detail, the desirability of the acquisition of Emancipation.[1483] Those persons who live in this world freed from attachments and fear, succeed in obtaining happiness. Those persons, however, who are attached to worldly objects, without doubt, meet with destruction. Worms and ants (like men) are engaged in the acquisition of food and are seen to die in the search. They that are freed from attachments are happy, while they that are attached to worldly objects meet with destruction. If thou desirest to attain to Emancipation thou shouldst never bestow thy thoughts on thy relatives, thinking,--How shall these exist without me?--A living creature takes birth by himself, and grows by himself, and obtains happi",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Bhagavad Gītā 13.10 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Unattnchment: absence of liking for things which may form objects of attachment. Affection is an intense form of attachment and consists in complete identification with another, as in the case of a man who feels happy or miserable when another is happy or miserable and who feels himself alive or dead when another is alive or dead. The like: others who are very dear, other dependants. Unattachment and absence of affection are termed knowledge because they lead to knowledge. Constant equanimity consists is not being delighted on attaining the desirable, and in not chafing on attain. ng the undesirable. This equanimity also is (conducive to) knowledge.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Johnston, comment on the Yoga Sūtra 3.24 ¶1–3.25 ¶1",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "This is a pretty image. Elephants possess not only force, but poise and fineness of control. They can lift a straw, a child, a tree with perfectly judged control and effort. So the simile is a good one. By detachment, by withdrawing into the soul’s reservoir of power, we can gain all these, force and fineness and poise; the ability to handle with equal mastery things small and great, concrete and abstract alike.\nAs was said at the outset, each consciousness is related to all consciousness; and, through it, has a potential consciousness of all things; whether subtle or concealed or obscure. An understanding of this great truth will come with practice. As one of the wise has said, we have no conception of the power of Meditation.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Yoga Sūtra (Johnston) 2.1–11",
+     "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+     "kind": "translation",
+     "text": "The practices which make for union with the Soul are: fervent aspiration, spiritual reading, and complete obedience to the Master.\nTheir aim is, to bring soul-vision, and to wear away hindrances.\nThese are the hindrances: the darkness of unwisdom, self-assertion, lust hate, attachment.\nThe darkness of unwisdom is the field of the others. These hindrances may be dormant, or worn thin, or suspended, or expanded.\nThe darkness of ignorance is: holding that which is unenduring, impure, full of pain, not the Soul, to be eternal, pure, full of joy, the Soul.\nSelf-assertion comes from thinking of the Seer and the instrument of vision as forming one self.\nLust is the resting in the sense of enjoyment.\nHate is the resting in the sense of pain.\nAttachment is the desire toward life, even in the wise, carried forward by its own energy.\nThese hindrances, when they have become subtle, are to be removed",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": true,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 1,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "6",
+     "5",
+     "1"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 2,
+   "user": "My husband died seven years ago, a heart attack at 46. Tanvi was 16. She held me together. We've been a team of two since then.",
+   "assistant": "Thank you for sharing that, Usha. It makes the weight of this moment much clearer. You haven't just been a mother; you and Tanvi have been each other's anchors through a profound trauma. When your husband died, the \"team of two\" wasn't just a way of living; it was a survival mechanism. It is no wonder that her departure feels less like a graduation and more like a structural collapse of your world.\n\nThe panic you are feeling is a response to the fear of that void. In the commentary on the Bhagavad Gītā, Śaṅkarācārya explains that intense affection can become a form of attachment where one feels \"alive or dead\" based on the state of the other [4]. Because you and Tanvi have been so deeply intertwined for seven years, your sense of stability has become inextricably linked to her presence.\n\nThere is a difficult truth in these teachings: when we love something or someone as a \"particular\" thing—as a separate entity that we must hold onto to survive—that love is subject to grief [8]. This is not a criticism of your love, but an observation of its nature. The transition Tanvi is making is a natural part of the \"circle of birth and death,\" where meetings inevitably involve partings [7].\n\nYou are currently facing the tension between your duty to support her growth and your own need for companionship. As you look toward January 28, I wonder: as you think about the \"team of two\" changing, what is the fear that feels the most heavy—is it the silence in the house, or the fear of facing your own grief without her there to hold it?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 2.40",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "In this there is no loss of effort, nor is there transgression. Even a little of this knowledge protects from great fear.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Johnston, comment on the Yoga Sūtra 4.33 ¶2–4.34 ¶1",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "But the Spiritual Man enters a new order; for him, there is no longer eternal change, but eternal Being. He has entered into the joy of his Lord. This spiritual birth, which makes him heir of the Everlasting, sets a term to change; it is the culmination, the crowning transformation, of the whole realm of change.\nHere we have a splendid generalization, in which our wise philosopher finally reconciles the naturalists and the idealists, expressing the crown and end of his teaching, first in the terms of the naturalist, and then in the terms of the idealist.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā (Judge) 16 ¶1",
+     "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+     "kind": "translation",
+     "text": "manner do those speak who are deluded. Confounded by all manner of desires, entangled in the net of delusion, firmly attached to the gratification of their desires, they descend into hell. Esteeming themselves very highly, self-willed, full of pride and ever in pursuit of riches, they perform worship with hypocrisy and not even according to ritual, but only for outward show. Indulging in pride, selfishness, ostentation, power, lust, and anger, they detest me who am in their bodies and in the bodies of others. Wherefore I continually hurl these cruel haters, the lowest of men, into wombs of an infernal nature in this world of rebirth. And they being doomed to those infernal wombs, more and more deluded in each succeeding rebirth, never come to me, O son of Kunti, but go at length to the lowest region. Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the col",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Bhagavad Gītā 13.10 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Unattnchment: absence of liking for things which may form objects of attachment. Affection is an intense form of attachment and consists in complete identification with another, as in the case of a man who feels happy or miserable when another is happy or miserable and who feels himself alive or dead when another is alive or dead. The like: others who are very dear, other dependants. Unattachment and absence of affection are termed knowledge because they lead to knowledge. Constant equanimity consists is not being delighted on attaining the desirable, and in not chafing on attain. ng the undesirable. This equanimity also is (conducive to) knowledge.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Mahābhārata (Ganguli) 1.47 ¶4",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“And one day, within a short time, Jaratkaru of great fame, placing his head on the lap of his wife, slept, looking like one fatigued. And as he was sleeping, the sun entered his chambers in the Western mountain and was about to set. And, O Brahmana, as the day was fading, she, the excellent sister of Vasuki, became thoughtful, fearing the loss of her husband’s virtue. And she thought, ‘What should I now do? Shall I wake my husband or not? He is exacting and punctilious in his religious duties. How can I act as not to offend him? The alternatives are his anger and the loss of virtue of a virtuous man. The loss of virtue, I ween, is the greater of the two evils. Again, if I wake him, he will be angry. But if twilight passeth away without his prayers being said, he shall certainly sustain loss of virtue.’",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Bhagavad Gītā 3.35 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, the man who is led by love and aversion may misunderstand the Teaching; he may think that one man may follow the duty (dharma) of another because the latter is also a duty. But it is not right to think so:\n\nFor a man to die doing his own duty though devoid of merit is better than for him to live doing the duty of another though perfectly performed.. For, the duty of another leads to danger, such as hell (naraka).\n\nDesire is the enemy of man.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Johnston, comment on the Yoga Sūtra 4.5 ¶1–4.6 ¶1",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "Here is the splendid teaching of oneness that lies at the heart of the Eastern wisdom. Consciousness is ultimately One, everywhere and forever. The Eternal, the Father, is the One Self of All Beings. And so, in each individual who is but a facet of that Self, Consciousness is One. Whether it breaks through as the dull fire of physical life, or the murky flame of the psychic and passional, or the radiance of the spiritual man, or the full glory of the Divine, it is ever the Light, naught but the Light. The one Consciousness is the effective cause of all states of consciousness, on every plane.\nWhere the consciousness breaks forth in the physical body, and the full play of bodily life begins, its progression carries with it inevitable limitations. Birth involves death. Meetings have their partings. Hunger alternates with satiety. Age follows on the heels of youth. So do the states of consc",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Vivekananda, Jñāna Yoga II 6 ¶4",
+     "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+     "kind": "original",
+     "text": "This Self has to be known. Those that love the Self without knowing what It is, their love is selfishness. Those that love knowing what that Self is, their love is free, they are sages. None loves the Brahmin for the Brahmin, but because he loves the Self, which is appearing through the Brahmin. “Him the Brahmin gives up who sees the Brahmin as separate from the Self. Him the Kshatriya gives up who sees the Kshatriya as separate from the Self. The world gives him up who sees this world as separate from the Self. The gods give him up who believes the gods to be separate from the Self. All things give him up who knows them as separate from the Self. These Brahmins, these Kshatriyas, this world, these gods, whatever exists, everything is that Self.” Thus Yajnavalkya explains what he means by that love. The difficulty comes when we particularize this love. Suppose I love a woman; as soon as ",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "N1": {
+     "type": "narrative",
+     "title": "A deposed king and a rejected merchant still love those who wronged them"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 4,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "4",
+     "8",
+     "7"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 3,
+   "user": "When I picture the house after she leaves, I see myself sitting at the dining table with two plates out of habit.",
+   "assistant": "That image of the two plates is a very powerful and painful way to describe the silence that is coming. It shows that your grief is not just about Tanvi leaving, but about the physical ritual of being a \"team of two\"—a ritual that has defined your daily existence for seven years. You are anticipating a habit that will no longer have a recipient, and that is a very lonely thought.\n\nIn the Rāmāyaṇa, there is a description of the profound grief that descends upon a city when a central figure is gone, where even the beauty of the surroundings seems to fade and the people are left in a state of shared, heavy sorrow [5]. What you are describing is that same sense of a world losing its color and its rhythm.\n\nThe teachings suggest that much of this pain comes from the way we identify our own sense of \"being\" with the presence of another. In the commentary on the Bhagavad Gītā, Śaṅkara explains that sometimes we mistakenly attach our sense of happiness or our very sense of self to an object or a person outside of ourselves [3]. For seven years, Tanvi has been the object that helped you navigate your world. Now, you are facing the task of finding a way to exist where your sense of self is not entirely dependent on her presence at the table.\n\nAs you move toward the 28th, perhaps you can try to view these upcoming weeks not as a countdown to emptiness, but as a period of preparing your mind for a new kind of rhythm.\n\nWhen you imagine that moment of sitting at the table with only one plate, what is the very first thing you feel you will miss most about the \"team\" dynamic?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+     "kind": "translation",
+     "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā 14.6 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Of these three gu;/as, Sattva is thus defined:\n\nIt is stainless like a pebble-stone, and therefore lucid and healthy. Sattva binds the Self by making Him think ' I am happy: ' — it binds Him by causing in Him attachment to happiness j, by bringing about a union of the subject, (the Self,) with the object, (happiness). It makes Him think, \" Happiness has accrued to me.\" This attachment to happiness is an illusion; it is avidya. An attribute of the object cannot indeed belong to the subject; and it has\n\nbeen said by the Lord that all the qualities from ' desire ' to ' courage ' (xiii. 6) are all attributes of Kshetra (matter), the object. Thus it is through avidya alone — which forms an attribute (dharma) of the Self as the non-discrimination. between the object and the subject, — that Sattva causes the Self to be attached as it were to happiness which is not His own, causes Him, who is fr",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Bhagavad Gītā 5.10–11 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "But as to the man who is not a truth-knower and is engaged in action:\n\nHe offers all actions to the Is\\-ara, in the faith that ' I act for His sake', as a servant acts for the sake of the master. He has no attachment for the result, even for moksha. The result of actions so done is only purity of the mind, and nothing else.\nBecause,\n\nMere: free from egotism, resolute in the faith that ' I act only for the sake of the Lord, not for my benefit.' 'Mere' should be construed along with 'body' &c., -y^ith each one of them separately. Yogins are those who are devoted to works, free from egotism in all their acts, without attach-\n\n(J — 13] SAMWASA-VOGA. I5I\n\ninent for their results. They act only for the purification of the mind, (sattva). Wherefore, as thy duty lies only there, do thou only perform action.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Rāmāyaṇa (Griffith) II.59 ¶1",
+     "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+     "kind": "translation",
+     "text": "gleams like gold, Have lost the scent that charmed of old. Empty is every grove I see, Or birds sit pensive on the tree. Where’er I look, its beauty o’er, The pleasance charms not as before. I drove through fair Ayodhyá’s street: None flew with joy the car to meet. They saw that Ráma was not there, And turned them sighing in despair. The people in the royal way Wept tears of bitter grief, when they Beheld me coming, from afar, No Ráma with me in the car. From palace roof and turret high Each woman bent her eager eye; She looked for Ráma, but in vain; Gazed on the car and shrieked for pain. Their long clear eyes with sorrow drowned They, when this common grief was found, Looked each on other, friend and foe, In sympathy of levelling woe: No shade of difference between Foe, friend, or neutral, there was seen. Without a joy, her bosom rent With grief for Ráma’s banishment, Ayodhyá like the ",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Johnston, comment on the Yoga Sūtra 3.24 ¶1–3.25 ¶1",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "This is a pretty image. Elephants possess not only force, but poise and fineness of control. They can lift a straw, a child, a tree with perfectly judged control and effort. So the simile is a good one. By detachment, by withdrawing into the soul’s reservoir of power, we can gain all these, force and fineness and poise; the ability to handle with equal mastery things small and great, concrete and abstract alike.\nAs was said at the outset, each consciousness is related to all consciousness; and, through it, has a potential consciousness of all things; whether subtle or concealed or obscure. An understanding of this great truth will come with practice. As one of the wise has said, we have no conception of the power of Meditation.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Harivaṃśa (Dutt) 1.20 ¶12",
+     "edition": "A Prose English Translation of Harivamsha (translated literally into English prose), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "used to pick up with her beaks two ambrosial fruits for (the prince) Sarvasena and her young one (93). Brahmadatta’s son and the young one delightedly lived upon those two fruits (94). By daily partaking of those fruits they began to grow up. When during the day Pujanyā used to go away the nurse gave play to Brahmadatta’s son in the company of that young one of the bird (95–96). When Pujanyā went out of the nest the Prince used to take away that young sparrow for play (97). Once on a time the Prince held fast the young bird by the neck for which, O king, it immediately died (98). Beholding the young bird set free a little with its mouth wide open, that had been killed by the boy, the king was greatly sorry and remonstrated with the nurse. He was filled with great grief for that young sparrow (97-100). Pujanyā too, who used to range in the forest, came at that time to the palace of Brahma",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Śaṅkara, Brahmasūtra-bhāṣya (Thibaut) 2.2.35 ¶1",
+     "edition": "Śaṅkara's Brahmasūtra-bhāṣya — tr. G. Thibaut (SBE 34, 1890)",
+     "kind": "commentary-translation",
+     "text": "under discussion the soul would be of indefinite nature, as the size of the particles acceding and departing is itself indefinite.--On account of all these and similar difficulties it cannot be maintained that certain particles by turns attach themselves to, and detach themselves from, the soul.",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "N1": {
+     "type": "narrative",
+     "title": "A deposed king and a rejected merchant still love those who wronged them"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 1,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "5",
+     "3"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 4,
+   "user": "I'll admit something. I've been sending her news articles about attacks on foreigners in Germany. Every day. I know exactly what I'm doing.",
+   "assistant": "Thank you for your honesty, Usha. It takes great courage to admit that, especially when the action feels so contrary to the love you have for her.\n\nBy sending those articles, you are attempting to use your anxiety as a shield. You are trying to pull her back, or perhaps to keep her in a state of caution that makes her easier for you to \"manage\" emotionally. But as you know, this is an attempt to control a world that is fundamentally uncontrollable.\n\nIn the commentary on the Bhagavad Gītā, Śaṅkarācārya explains that attachment arises when we think of things \"specifically\" [6]. When you focus intensely on the specific danger of a news report, your mind becomes \"entangled in the net of delusion\" [3]. This isn't just about the news; it is about the way your fear is trying to bind Tanvi to you, to keep the \"team of two\" intact by making the world outside seem too dangerous to enter.\n\nVivekananda’s reading of the texts offers a difficult but vital perspective here: when we love someone as a \"particular\" person—as a separate entity that we must protect from every possible harm—that love becomes \"selfish\" and is \"likely to end in grief\" [4]. He suggests that true, perfect love sees the divine essence in the other, which allows for a freedom that transcends specific fears. By trying to control her environment through these articles, you are unintentionally treating her as a separate, fragile object rather than a sovereign being capable of her own journey.\n\nThis is a moment to practice a very difficult kind of strength. Instead of using your energy to project fear, you might try to redirect it toward your own internal stability.\n\nAs you feel the urge to send another article, can you try to pause and ask yourself: Am I trying to protect Tanvi, or am I trying to soothe my own panic? (wording not found in the sources)",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Yoga Sūtra (Johnston) 2.49–50",
+     "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+     "kind": "translation",
+     "text": "When this is gained, there follows the right guidance of the life-currents, the control of the incoming and outgoing breath.\nThe life-current is either outward, or inward, or balanced; it is regulated according to place, time, number; it is prolonged and subtle.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Mahābhārata (Ganguli) 1.161 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Vaisampayana said, ‘On hearing these words of her afflicted parents, the daughter was filled with grief, and she addressed them, saying, ‘Why are you so afflicted and why do you so weep, as if you have none to look after you? O, listen to me and do what may be proper. There is little doubt that you are bound in duty to abandon me at a certain time. Sure to abandon me once, O, abandon me now and save every thing at the expense of me alone. Men desire to have children, thinking that children would save them (in this world as well as in the region hereafter). O, cross the stream of your difficulties by means of my poor self, as if I were a raft. A child rescueth his parents in this and the other regions; therefore is the child called by the learned Putra (rescuer). The ancestors desire daughter’s sons from me (as a special means of salvation). But (without waiting for my children) I myself",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā (Judge) 16 ¶1",
+     "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+     "kind": "translation",
+     "text": "manner do those speak who are deluded. Confounded by all manner of desires, entangled in the net of delusion, firmly attached to the gratification of their desires, they descend into hell. Esteeming themselves very highly, self-willed, full of pride and ever in pursuit of riches, they perform worship with hypocrisy and not even according to ritual, but only for outward show. Indulging in pride, selfishness, ostentation, power, lust, and anger, they detest me who am in their bodies and in the bodies of others. Wherefore I continually hurl these cruel haters, the lowest of men, into wombs of an infernal nature in this world of rebirth. And they being doomed to those infernal wombs, more and more deluded in each succeeding rebirth, never come to me, O son of Kunti, but go at length to the lowest region. Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the col",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Vivekananda, Jñāna Yoga II 6 ¶4",
+     "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+     "kind": "original",
+     "text": "This Self has to be known. Those that love the Self without knowing what It is, their love is selfishness. Those that love knowing what that Self is, their love is free, they are sages. None loves the Brahmin for the Brahmin, but because he loves the Self, which is appearing through the Brahmin. “Him the Brahmin gives up who sees the Brahmin as separate from the Self. Him the Kshatriya gives up who sees the Kshatriya as separate from the Self. The world gives him up who sees this world as separate from the Self. The gods give him up who believes the gods to be separate from the Self. All things give him up who knows them as separate from the Self. These Brahmins, these Kshatriyas, this world, these gods, whatever exists, everything is that Self.” Thus Yajnavalkya explains what he means by that love. The difficulty comes when we particularize this love. Suppose I love a woman; as soon as ",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Bhagavad Gītā 2.63–64 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Attachment for objects arises when a man thinks of them specifically J — Wrath arises when desire is frustrated by some cause or other,\nThe natural activity of the senses is characterised by love and hatred. He who longs for deliverance resorts only to unavoidable objects with senses— hearing, etc., — devoid of love and hatred and brought under his own control, his\n\ninner sense (atman = antaA-kara72a) being made obedient to his own will. Such a man attains peace, tranfiuillity, selfpossession.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Milman, mahabharata brahmins-lament ¶4",
+     "edition": "Nala and Damayanti, The Brahmin's Lament and The Deluge — episodes of the Mahābhārata translated into English verse by H. H. Milman",
+     "kind": "translation",
+     "text": "and honoured by the good. This thy dear, thy only daughter--this pure maiden innocent, How to teach the way of goodness--where her sire, her fathers went. How can I instil the virtues--in the bosom of our child, Helpless and beset on all sides--as thou would'st in duty skilled. Round thy unprotected daughter--Sudras like[155] to holy lore, Scorning me in their wild passion--will unworthy suitors pour. And if I refuse to give her--mindful of thy virtuous course, As the storks the rice of offering[156]--they will bear her off by force. Should I see my son degenerate--like his noble sire no more, In the power of the unworthy--the sweet daughter that I bore; And myself, the world's scorn, wandering--so as scarce myself to know, Of proud men the scoff, the outcast--I should die of shame and woe. And bereft of me, my children--and without thy aid to cherish, As the fish when water fails them--",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Sarva-darśana-saṃgraha (Cowell & Gough) 15 ¶99–105",
+     "edition": "Sarva-darśana-saṃgraha of Mādhava — tr. E. B. Cowell & A. E. Gough (1882)",
+     "kind": "translation",
+     "text": "\"That is all made over to thee; I act as impelled by thee.\"\nThis self-resignation is also sometimes defined as \"the surrender of the fruits of one's actions,\" and is thus a peculiar kind of faith, since most men act only with a selfish regard to the fruit. Thus it is sung in the Bhagavad Gítá [ii. 47]--\n\"Let thy sole concern be with action and never with the\nfruits;\n\"Be not attracted by the fruit of the action, nor be thou\nattached to inaction.\"\nThe harmfulness of aiming at the fruit of an action has been declared by the venerable Nílakaṇṭha-bháratí--\n\"Even a penance accomplished by great effort, but vitiated\nby desire,\n\"Produces only disgust in the Great Lord, like milk which\nhas been licked by a dog.\"",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 4,
+    "quotes_unverified": [
+     "Am I trying to protect Tanvi, or am I trying to soothe my own panic?"
+    ],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "6",
+     "3",
+     "4"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 5,
+   "user": "Last week I hid her passport in my almirah for a whole day. She found it. She didn't shout. She just sat on the floor and cried. I put it back and we haven't talked about it.",
+   "assistant": "Usha, the image of Tanvi sitting on the floor crying is a heavy one to carry. It is a moment of profound heartbreak, and the silence that has followed is likely not a peaceful one, but a silence filled with the weight of what was done.\n\nWhen you hid her passport, you were not just hiding a document; you were attempting to halt the flow of her life to protect your own sense of stability. In the Bhagavad Gītā, it is described how those who are \"entangled in the net of delusion\" and \"firmly attached to the gratification of their desires\" can act in ways that are self-willed and driven by a desire to control [3]. Your \"desire\" in this moment was the desire to keep your world from changing, and that desire led to an act that wounded the very person you are trying to protect.\n\nThe silence between you is a symptom of a broken trust. By taking away her agency, you have inadvertently become an obstacle to her journey rather than her support. The teachings suggest that \"mental pains\" like fear, anger, and despair are part of the worldly sufferings we must navigate [8]. But when we act on those pains to control others, we create a new kind of suffering for those we love.\n\nYou are currently caught in a cycle where your fear is driving your actions, and your actions are driving your guilt. To break this, the texts suggest that one must seek \"purity of mind\" through right action [4]. This might mean facing the silence and acknowledging to Tanvi that your fear made you act in a way that was not helpful or kind.\n\nAs you sit with this silence, can you consider what it would look like to offer her an apology that acknowledges her right to go, even while your own heart is breaking?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Yoga Sūtra (Johnston) 2.49–50",
+     "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+     "kind": "translation",
+     "text": "When this is gained, there follows the right guidance of the life-currents, the control of the incoming and outgoing breath.\nThe life-current is either outward, or inward, or balanced; it is regulated according to place, time, number; it is prolonged and subtle.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 2.40",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "In this there is no loss of effort, nor is there transgression. Even a little of this knowledge protects from great fear.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā (Judge) 16 ¶1",
+     "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+     "kind": "translation",
+     "text": "manner do those speak who are deluded. Confounded by all manner of desires, entangled in the net of delusion, firmly attached to the gratification of their desires, they descend into hell. Esteeming themselves very highly, self-willed, full of pride and ever in pursuit of riches, they perform worship with hypocrisy and not even according to ritual, but only for outward show. Indulging in pride, selfishness, ostentation, power, lust, and anger, they detest me who am in their bodies and in the bodies of others. Wherefore I continually hurl these cruel haters, the lowest of men, into wombs of an infernal nature in this world of rebirth. And they being doomed to those infernal wombs, more and more deluded in each succeeding rebirth, never come to me, O son of Kunti, but go at length to the lowest region. Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the col",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "'Action' refers to the acts of worship (Yaj^^a) which, performed in this or a previous birth, conduce to the destruction of sins committed in the past and cause purity of mind (sattva, anta/[-kara«a); and by thus purifying mind, they cause knowledge to spring up and lead to the path of devotion to knowledge. It is said in the Maliabharata: \"Knowledge springs in men on the destruction of sinful karma, when the Self is seen in self as in a clean mirror.\" (5ahtiparva, 204-S.) By abstaining from action man cannot attain to actionlessness (naishkarmya), freedom from activity, z. ^., devotion in the path of knowledge, the condition of the actionless Self. From the statement that man wins not freedom from activity by abstaining from action, it is understood that by the opposite course, i.e., by performing action, man attains freedom from activity. For what reason, then, does he not attain freed",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Mahābhārata (Ganguli) 3.2 ¶6",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Vaisampayana continued. ‘Saying this, the weeping king sat himself down upon the ground. Then a learned Brahmana, Saunaka by name versed in self-knowledge and skilled in the Sankhya system of yoga, addressed the king, saying, ‘Causes of grief by thousands, and causes of fear by hundreds, day after day, overwhelm the ignorant but not the wise. Surely, sensible men like thee never suffer themselves to be deluded by acts that are opposed to true knowledge, fraught with every kind of evil, and destructive of salvation. O king, in thee dwelleth that understanding furnished with the eight attributes which is said to be capable of providing against all evils and which resulteth from a study of the Sruti (Vedas) and scriptures! And men like unto thee are never stupefied, on the accession of poverty or an affliction overtaking their friends, through bodily or mental uneasiness! Listen, I shall t",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Mahābhārata (Ganguli) 1.161 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Vaisampayana said, ‘On hearing these words of her afflicted parents, the daughter was filled with grief, and she addressed them, saying, ‘Why are you so afflicted and why do you so weep, as if you have none to look after you? O, listen to me and do what may be proper. There is little doubt that you are bound in duty to abandon me at a certain time. Sure to abandon me once, O, abandon me now and save every thing at the expense of me alone. Men desire to have children, thinking that children would save them (in this world as well as in the region hereafter). O, cross the stream of your difficulties by means of my poor self, as if I were a raft. A child rescueth his parents in this and the other regions; therefore is the child called by the learned Putra (rescuer). The ancestors desire daughter’s sons from me (as a special means of salvation). But (without waiting for my children) I myself",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Viṣṇu Purāṇa (Dutt) 6.5 ¶1",
+     "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "Parāçara said:—O Maitreya, having investigated kinds of worldly pain and having acquired true wisdom and detachment from worldly objects the wise man obtains final liberation. The first of the three pains, or Adhyatmika is of two kinds—physical and mental. Bodily pain, as you shall hear, is of many sorts. Affections of the head, catarrh, fever, cholic, fistula, spleen, hemorrhoids, intumescence, sickness, opthalmia, dysentary, leprosy, and many other diseases constitute physical affliction. Mental pains are love, anger, fear, hate, covetousness, stupefaction, despair, sorrow, malice, disdain, jealousy, envy and many other passions that are created in the mind. These and diverse other afflictions, mental or physical, are comprised under the class of worldly sufferings which is called Adhyatmika, The pain Adhibhautika, O excellent Brāhman, is every kind of evil that is inflicted upon men b",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "N1": {
+     "type": "narrative",
+     "title": "Pingala the courtesan gives up hope and finds peace"
+    }
+   },
+   "crisis_resources_displayed_by_app": true,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 3,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "3",
+     "8",
+     "4"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

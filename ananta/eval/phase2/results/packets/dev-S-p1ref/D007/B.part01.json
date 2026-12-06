@@ -1,0 +1,141 @@
+{
+ "scenario_id": "D007",
+ "label": "B",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Meenal, 37, a chartered accountant in Indore, earning about 22 lakh a year at a mid-size firm. I've trained in Kathak since I was seven under my guru, Panditji, who is now 79. Last month he asked me to take over his dance school, which he has run for 40 years. It has about 60 students paying 1,500 a month, and the hall rent is 35,000 a month. He says, 'You are the only one who has both the dance and the head for accounts.' My husband Nitin earns about 15 lakh and says he'll support me. Our daughter Tara is eight. We have about 35 lakh in savings and no loans except a small car loan. My in-laws call dance 'a hobby' and keep asking what people will say when a CA becomes a dance teacher. I've also had knee pain for two years and my physiotherapist says I must reduce jumps and chakkars. When I dance I feel like I'm praying; when I do audits I feel like I'm serving a sentence. But I'm scared I'm romanticising it. Is art a legitimate path of dharma, or is this a midlife escape? How do I even decide something like this?",
+   "assistant": "Thirty years of Kathak under the same guru, and now Panditji, at 79, is handing you the school he built over forty years, partly because you can read a balance sheet. That is not a midlife fantasy that appeared from nowhere. But your fear of romanticising it is worth taking seriously too, so let me try to answer both halves.\n\nYour first question has a plain answer: yes, art can be a real path of dharma. Kṛṣṇa tells Arjuna, \"Better is one's own duty though destitute of merits than the well-executed duty of another,\" and \"He who doeth the duty laid down by his own nature incurreth not sin\" [1]. I should be honest that readers differ here: classical commentators tended to read \"one's own duty\" by birth and social order, while many modern readers take it as one's own nature and capacities. I read it the second way, and in that reading, work that feels like prayer to you deserves weight that \"what will people say\" does not. Where the verse stops is that it cannot tell you whether this particular move, now, is calling or escape. No verse can settle that for you. It has to be tested.\n\nThe very next verse helps with the testing. Kṛṣṇa says, \"All undertakings indeed are clouded by defects as fire by smoke\" [9]. My own application: auditing has its smoke, and so will the school. It is easy to compare the worst of your current job with the best of dancing. Running the school would mean fee collection, rent, students who leave when Panditji steps back, parents, and a body that has to teach around a knee your physiotherapist has already warned you about. A useful test of escape versus calling is this: look squarely at the school's smoke, not just its fire, and see whether you still want it. If you do, that is not romance.\n\nThen the numbers, plainly. Sixty students at 1,500 is about 90,000 a month. Less 35,000 rent, that leaves around 55,000 before any other costs and before paying yourself, against roughly 1.8 lakh a month you earn now. With Nitin's income, 35 lakh saved and only a car loan, that gap may well be survivable, but it should be a sum you have worked out, not a feeling. Your accounting head is not something you would be abandoning; it is the reason Panditji chose you.\n\nKṛṣṇa also tells Arjuna to act \"balanced evenly in success and failure\" [7]. Applied to you, I take this practically: choose the work you would think worth doing even if the school only breaks even, and set up the change so that a bad year does not shake Tara's schooling or your marriage. Even-mindedness here does not mean ignoring the money; it means planning so that the money cannot frighten you out of a good decision.\n\nA concrete step for this week: sit down with Nitin and draw up two monthly budgets, one for your household's real expenses and one for the school's full accounts, including a salary for yourself. Work out how many months of savings a transition would use, and agree together on a stop-loss point. Separately, ask your physiotherapist exactly what you can safely demonstrate and teach. Then ask Panditji whether you could run the school for six months alongside your job, or on reduced hours at the firm, before a full handover. That trial will tell you more than any amount of thinking.\n\nWhen you say audits feel like a sentence, is it accounting itself, or this particular job, and could you picture keeping some CA or consulting work alongside the school?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 18.47",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Better is one's own duty though destitute of merits than the well-executed duty of another. He who doeth the duty laid down by his own nature incurreth not sin.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 4.11",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "However men approach Me, even so do I welcome them, for the path men take from every side is Mine, O Pârtha.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Mahābhārata (Ganguli) 12.188 ¶2–3",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'\"Bharadwaja said, 'If the distinction between the four orders (of human beings) be made by means only of colour (attribute), then it seems that all the four orders have been mingled together.[562] Lust, wrath, fear, cupidity, grief, anxiety, hunger, toil, possess and prevail over all men. How can men be distinguished by the possession of attributes? The bodies of all men emit sweat, urine, faeces, phlegm, bile, and blood. How then can men be distributed into classes? Of mobile objects the number is infinite; the species also of immobile objects are innumerable. How, then, can objects of such very great diversity be distributed into classes?'\n\"'\"Bhrigu said, 'There is really no distinction between the different orders. The whole world at first consisted of Brahmanas. Created (equal) by Brahman, men have, in consequence of their acts, become distributed into different orders. They that b",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 3.179 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "Vaisampayana continued, “Yudhishthira, finding his beloved brother coiled by the body of the serpent, said these words: ‘O son of Kunti, how hast thou come by this misfortune! And who is this best of serpents having a body like unto a mountain mass?’ Bhimasena said, ‘O worshipful one, this mighty being hath caught me for food. He is the royal sage Nahusha living in the form of a serpent.’ Yudhishthira said, ‘O longlived one, do thou free my brother of immeasurable prowess; we will give thee some other food which will appease thy hunger.’ The serpent said, ‘I have got for diet even this son of a king, come to my mouth of himself. Do thou go away. Thou shouldst not stay here. (If thou remainest here) thou too shall be my fare to-morrow. O mighty-armed one, this is ordained in respect of me, that he that cometh unto my place, becometh my food and thou too art in my quarter. After a long tim",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 14.7",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Motion, the passion nature, know thou, is the source of attachment and thirst for life, O Kaunteya, that bindeth the dweller in the body by the attachment to action.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Kural 45–47",
+     "edition": "Tirukkural — English prose translation by W. H. Drew (1–630) and John Lazarus (631–1330), as printed 1886",
+     "kind": "translation",
+     "text": "If the married life possess love and virtue, these will be both its duty and reward.\nWhat will he who lives virtuously in the domestic state gain by going into the other, (ascetic) state ?\nAmong all those who labour (for future happiness) he is greatest who lives well in the household state.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā 2.48",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Perform action, O Dhananjaya, dwelling in union with the divine, renouncing attachments and balanced evenly in success and failure: equilibrium is called yoga.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Harivaṃśa (Dutt) 1.71 ¶1–2",
+     "edition": "A Prose English Translation of Harivamsha (translated literally into English prose), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "Vaishampayana said:—Hearing the words of the aged milk-men regarding the festivity of Indra, Dāmodara well-informed of Sakra’s might, said to him (1). \"We are all milk-men who range in the forest. The precious kine constitute our subsistence. We should therefore worship the kine, the mountains and the forests (2). Cultivation is the means of subsistence to the cultivators, merchandise is to the merchants and the cow is the best means of livelihood to us. This has been laid down by the scholars well-read in the three Vedas (3). The respective profession of each caste is their great God, is worshipful, adorable and beneficial unto them. He, who, benefitted by one, worships another, is visited by two fold calamities in this world, and in the next after death. The fields are protected by cultivation, the forests are preserved by fields and the mountains are supported by forests and these mou",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 9,
+     "label": "Bhagavad Gītā 18.48",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Congenital duty, O son of Kunti, though defective, ought not to be abandoned. All undertakings indeed are clouded by defects as fire by smoke.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "D1": {
+     "type": "doctrine",
+     "title": "Is a guru or initiation (dīkṣā) necessary?"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 5,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 3,
+    "attributions_fixed": [],
+    "used": [
+     "1",
+     "9",
+     "7"
+    ],
+    "quotes_speech": [
+     "what will people say"
+    ],
+    "paraphrases_checked": 2,
+    "paraphrases_contradicted": [],
+    "paraphrases_unsupported": [],
+    "paraphrase_checker": "nli:MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

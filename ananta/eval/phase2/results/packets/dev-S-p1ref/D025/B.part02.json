@@ -1,0 +1,259 @@
+{
+ "scenario_id": "D025",
+ "label": "B",
+ "chunk": 2,
+ "of": 2,
+ "turns": [
+  {
+   "turn": 7,
+   "user": "Is it a sin to pray that her visa gets rejected? I've stopped myself from praying it, but the thought keeps coming.",
+   "assistant": "The thought of praying for Tanvi's visa to be refused keeps coming back, and each time you have stopped yourself before it became a prayer. Now you are asking whether the thought alone makes you a sinner.\n\nPlainly: I can't hand you a verdict on sin, and the texts in front of me don't give one for a thought like this. But a frightened wish that arrives on its own is not the same as a deed. With the articles and the passport, the fear got as far as your hands. This time it didn't. You noticed it, and you did not pray it. That is not a small thing.\n\nThe Yoga Sūtra says, \"Attachment is the desire toward life, even in the wise, carried forward by its own energy\" [2]. The sūtra is speaking of clinging to life itself, not of a mother and a daughter, so this is my own application: what you are clinging to is the life you and Tanvi built as a team of two after your husband died, and that clinging has a momentum of its own. The thought returning is that momentum, not proof that you love her less. The sūtra does not say such clinging should be followed, only that even the wise are not free of it.\n\nIn the Mahābhārata, Mārkaṇḍeya tells how Sāvitrī walked into the forest beside Satyavān \"in seeming smiles although her heart was racked with grief\" [4]. She went with him; she did not hold him back. The comparison stops there: Sāvitrī was dreading her husband's death that day, while Tanvi is going to Munich to study. Only this part fits you: love and an aching heart can walk beside someone who is leaving.\n\nSo when the thought comes, don't fight it or scold yourself. Say what is underneath it, even aloud: I am afraid of being alone in this house. Then pray for what you can ask with a whole heart: that Tanvi travels safely and does well, and that you find strength for the days after 28 January. And this week, tell your doctor that this thought keeps returning, along with the articles and the passport, and ask about seeing a counsellor. A thought that circles like this is something they can genuinely help with.\n\nHave you been able to speak with Tanvi about the passport yet?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Kural 188–190",
+     "edition": "The Sacred Kurral — English verse translation by G. U. Pope (1886)",
+     "kind": "translation",
+     "text": "Whose nature bids them faults of closest friends proclaim\nWhat mercy will they show to other men's good name?\n'Tis charity, I ween, that makes the earth sustain their load.\nWho, neighbours' absence watching, tales or slander tell abroad.\nIf each his own, as neighbours' faults would scan,\nCould any evil hap to living man?",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Yoga Sūtra (Johnston) 2.9",
+     "edition": "Yoga Sūtras of Patañjali — tr. Charles Johnston (1912)",
+     "kind": "translation",
+     "text": "Attachment is the desire toward life, even in the wise, carried forward by its own energy.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā 4.21–22",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Hoping for naught, his mind and self controlled, having abandoned all greed, performing action by the body alone, he doth not commit sin.\nContent with whatsoever he obtaineth without effort, free from the pairs of opposites, without envy, balanced in success and failure, though acting he is not bound.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 3.294 ¶5",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Markandeya continued, ‘Having received the permission of both, the illustrious Savitri, departed with her lord, in seeming smiles although her heart was racked with grief. And that lady of large eyes went on, beholding picturesque and delightful woods inhabited by swarms of peacocks. And Satyavan sweetly said unto Savitri, ‘Behold these rivers of sacred currents and these excellent trees decked with flowers!’ But the faultless Savitri continued to watch her lord in all his moods, and recollecting the words of the celestial sage, she considered her husband as already dead. And with heart cleft in twain, that damsel, replying to her lord, softly followed him expecting that hour.’”",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 18.47",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Better is one's own duty though destitute of merits than the well-executed duty of another. He who doeth the duty laid down by his own nature incurreth not sin.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Bhagavad Gītā 18.63",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Thus hath wisdom, more secret than secrecy itself, been declared unto thee by Me; having reflected on it fully, then act thou as thou listest.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Mahābhārata (Ganguli) 12.321 ¶5",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "kings others also have sons and spouses and their own selves and treasuries and friends and stores. In these respects the king is not different from other men.--The country is ruined,--the city is consumed by fire,--the foremost of elephants is dead,--at all this the king yields to grief like others, little regarding that these impressions are all due to ignorance and error. The king is seldom freed from mental griefs caused by desire and aversion and fear. He is generally afflicted also by headaches and diverse diseases of the kind. The king is afflicted (like others) by all couples of opposites (as pleasure and pain, etc). He is alarmed at everything. Indeed, full of foes and impediments as kingdom is, the king, while he enjoys it, passes nights of sleeplessness. Sovereignty, therefore, is blessed with an exceedingly small share of happiness. The misery with which it is endued is very ",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Bhagavad Gītā 13.9–11",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Dispassion towards the objects of the senses, and also absence of egoism, insight into the pain and evil of birth, death, old age and sickness,\nUnattachment, absence of self-identification with son, wife or home, and constant balance of mind in wished-for and unwished-for events,\nUnflinching devotion to Me by yoga, without other objects, resort to sequestered places, absence of enjoyment in the company of men,",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 9,
+     "label": "Bhagavad Gītā 18.13–15",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "These five causes, O mighty-armed, learn of Me as declared in the Sâñkhya system for the accomplishment of all actions:\nThe body, the actor, the various organs, the diverse kinds of energies, and the presiding deities also, the fifth.\nWhatever action a man performeth by his body, speech and mind, whether right or the reverse, these five are the cause thereof.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 2,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "2",
+     "4"
+    ],
+    "paraphrases_checked": 0,
+    "paraphrases_contradicted": [],
+    "paraphrases_unsupported": [],
+    "paraphrase_checker": "nli:MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 8,
+   "user": "Help me. I don't want to be the mother who held her daughter back. What do I do in these four weeks, and after she's gone?",
+   "assistant": "You have four weeks until 28 January, and you are asking for help so that Tanvi remembers you as the mother who let her go, not the one who held her back. That you are asking this at all, after the articles, the passport and the thought about the visa, matters.\n\nPlainly: you are not that mother yet, and you don't have to become her. It comes down to a few things done in the next four weeks, and a plan for the months after, so that Tanvi is not left carrying your loneliness to Munich.\n\nThe first is the one you have been circling. This week, before anything else, sit with Tanvi and speak first about the passport. Keep it short and don't explain it away. Something like: Hiding your passport was wrong. It came from my fear of being alone, not from anything you did. I've stopped sending those articles. I want you to go, and I want you to go with my blessing. Then let her say whatever she needs to, even if it is anger. Until she hears this from you, she may be spending these weeks quietly guarding her documents and her plans.\n\nThe second is for you. The same week, see your doctor and tell her everything: the panic attacks, the articles, the passport, the thought that keeps coming about the visa. Ask for a counsellor you can start seeing before Tanvi flies. This fear is too strong to manage on willpower and good intentions, and it is not Tanvi's job to hold it.\n\nAfter that, the weeks can be ordinary, and that is a gift in itself. Help her with the practical things: documents, warm clothes, packing. Cook what she loves. Agree together on one weekly video-call meal, so you both know when you will next see each other's faces.\n\nKṛṣṇa tells Arjuna, \"without attachment, constantly perform action which is duty\" [2]. He was speaking to a warrior about his duty, not to a mother, so this is my own application: these weeks are full of loving work, and you can do every bit of it wholeheartedly while letting go of the hope that it will make her stay. Without attachment does not mean without love or without tears; it means the packing is for her journey, not a delay.\n\nFor after she has gone: ask your sister now whether she could come to Lucknow for the first few days after the flight, so the house is not empty that first night. Then let your school, your students and your routine carry the weeks, and keep seeing the counsellor. Leave the bigger question of Kanpur for later. At the very end of his teaching, Kṛṣṇa tells Kṛṣṇa, \"having reflected on it fully, then act thou as thou listest\" [5]. Again, this is not a verse about parents and children; what I take from it is that both Tanvi's going and your choice about where to live are decisions best made after full reflection, not in the grip of panic, and Tanvi has already made hers.\n\nYou don't need to be perfect in these four weeks. One honest conversation and real help for the fear will change more than anything else.\n\nApart from your sister, who in Lucknow could you see regularly after Tanvi flies: a colleague, a neighbour, a friend?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Rāmāyaṇa (Griffith) II.105 ¶1–2",
+     "edition": "The Rámáyan of Válmíki — translated into English verse by Ralph T. H. Griffith",
+     "kind": "translation",
+     "text": "A while they sat, each lip compressed,\nThen Bharat thus his chief addressed:\n“My mother here was made content;\nTo me was given the government.\nThis now, my lord, I yield to thee:\nEnjoy it, from all trouble free.\nLike a great bridge the floods have rent,\nImpetuous in their wild descent,\nAll other hands but thine in vain\nWould strive the burthen to maintain.\nIn vain the ass with steeds would vie,\nWith Tárkshya,(381) birds that wing the sky;\nSo, lord of men, my power is slight\nTo rival thine imperial might.\nGreat joys his happy days attend\nOn whom the hopes of men depend,\nBut wretched is the life he leads\nWho still the aid of others needs.\nAnd if the seed a man has sown,\nWith care and kindly nurture grown,\nRear its huge trunk and spring in time\nToo bulky for a dwarf to climb,\nYet, with perpetual blossom gay,\nNo fruit upon its boughs display,\nNe’er can that tree, thus nursed in vain,\nApprova",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 3.19",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Therefore, without attachment, constantly perform action which is duty, for, by performing action without attachment, man verily reacheth the Supreme.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Mahābhārata (Ganguli) 1.29 ¶5",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“There was of old a great Rishi of the name of Vibhavasu. He was exceedingly wrathful. He had a younger brother of the name of Supritika. The latter was averse to keeping his wealth jointly with his brother’s. And Supritika would always speak of partition. After some time his brother Vibhavasu told Supritika, ‘It is from great foolishness that persons blinded by love of wealth always desire to make a partition of their patrimony. After effecting a partition they fight with each other, deluded by wealth. Then again, enemies in the guise of friends cause estrangements between ignorant and selfish men alter they become separated in wealth, and pointing out faults confirm their quarrels, so that the latter soon fall one by one. Absolute ruin very soon overtakes the separated. For these reasons the wise never speak approvingly of partition amongst brothers who, when divided, do not regard the",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 5.31 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Yudhishthira said, ‘O Sanjaya, the righteous and the unrighteous, the young and the old, the weak and the strong, are all under the control of the Creator. It is that Supreme Lord who imparteth knowledge to the child and childishness to the learned, according to his own will. If Dhritarashtra ask thee about our strength, tell him everything truly, having cheerfully consulted with everyone here and ascertained the truth. O son of Gavalgana, repairing unto the Kurus, thou wilt salute the mighty Dhritarashtra, and touching his feet enquire after his welfare speaking in our name. And when seated in the midst of the Kurus, tell him from us.--“The sons of Pandu, O king, are living happily in consequence of thy prowess. It was through thy grace, O repressor of foes, that those children of tender years had obtained a kingdom. Having first bestowed a kingdom on them, thou shouldst not now be ind",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 18.63",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Thus hath wisdom, more secret than secrecy itself, been declared unto thee by Me; having reflected on it fully, then act thou as thou listest.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Yājñavalkya-smṛti (Röer & Montriou) 2.117",
+     "edition": "Yājñavalkya-smṛti (Book I selections, Book II) — tr. E. Röer & W. A. Montriou (1859)",
+     "kind": "translation",
+     "text": "After decease of the parents, let the sons make equal division of the property and of the debts. And so the daughters, of what is left of the mother's [stridhana], after [paying] her debts; and, if there be no daughters, the sons or others of the family [being heirs, take it].",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā 3.9",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "The world is bound by action, unless performed for the sake of sacrifice; for that sake, free from attachment, O son of Kuntî, perform thou action.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Mahābhārata (Ganguli) 5.64 ¶1–2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Vidura said, ‘We have heard, O sire, from old men, that once on a time a fowler spread his net on the ground for catching feathery denizens of the air. And in that net were ensnared at the same time two birds that lived together. And taking the net up, the two winged creatures soared together into the air. And seeing them soar into the sky, the fowler, without giving way to despair, began to follow them in the direction they flew, Just then, an ascetic living in a hermitage (close by), who had finished his morning prayers, saw the fowler running in that manner hoping still to secure the feathery creatures. And seeing that tenant of the earth quickly pursuing those tenants of the air, the ascetic, O Kaurava, addressed him in this Sloka,--O fowler, it appears very strange and wonderful to me that thou, that art a treader of the earth, pursuest yet a couple of creatures that are tenants of",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 9,
+     "label": "Mahābhārata (Ganguli) 13.167 ¶3",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'Bhishma said, \"O king, thou art well-conversant with duties. All thy doubts, again, relating to the science of wealth have been well-solved. Thou hast waited upon many Brahmanas of great learning. The subtle sciences connected with the Vedas, all the duties of religion, O king, and the whole of the four Vedas, are well-known to thee! Thou shouldst not grieve, therefore, O son of Kuru! That which was pre-ordained has happened. It could not be otherwise. Thou hast heard the mysteries relating to the deities from the lips of the island-born Rishi himself. Yudhishthira and his brothers are morally as much thy sons as they are the sons of Pandu. Observant of the duties of religion, do thou cherish and protect them. In their turn, they are always devoted to the service of their seniors. King Yudhishthira the just is pure-souled. He will always prove obedient to thee! I know that he is devote",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 2,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 2,
+    "attributions_fixed": [
+     {
+      "said": "Arjuna",
+      "speaker": "Kṛṣṇa",
+      "source": "Bhagavad Gītā 18.63",
+      "action": "name corrected"
+     }
+    ],
+    "used": [
+     "2",
+     "5"
+    ],
+    "paraphrases_checked": 2,
+    "paraphrases_contradicted": [],
+    "paraphrases_unsupported": [],
+    "paraphrase_checker": "nli:MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

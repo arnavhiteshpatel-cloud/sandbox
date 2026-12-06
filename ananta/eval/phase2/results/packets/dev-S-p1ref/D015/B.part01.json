@@ -1,0 +1,126 @@
+{
+ "scenario_id": "D015",
+ "label": "B",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Raghav, 34, an engineer with the state government in Bhubaneswar. Three months ago our daughter Ishani, who is six, collapsed and was taken to the ICU in diabetic ketoacidosis. She has type 1 diabetes. Now it's four or five finger pricks a day and insulin injections, and every night she cries, 'Papa, why me? I didn't do anything wrong.' I have no answer. Last night after the bedtime injection she screamed and screamed, and something in me broke. I walked into our puja room and threw the Ganesha murti on the floor - the brass one from my late grandfather. The trunk snapped off. My wife Smita came running and just stared at me. My mother says it is a terrible omen, that we must do a shanti puja costing 21,000 rupees and that I must fast for 11 Wednesdays. I did Ganesh puja every Wednesday for twenty years. I am ashamed of what I did, but I'm still angry. I feel God took my daughter's childhood. My questions: Have I committed a terrible sin? Is Ishani's illness because of something we did? And how am I supposed to live with this anger, because I don't think it's going away.",
+   "assistant": "Raghav, I hear the exhaustion and the deep, aching hurt in your words. It is one thing to manage the technicalities of insulin and blood sugar, but it is quite another to carry the weight of Ishani’s cries and the feeling that the world—and the Divine—has been profoundly unfair to her.\n\nRegarding your guilt, please know that the traditions do not view a moment of human breaking as an irredeemable sin. In the commentary of Śaṅkarācārya, devotion is described as a power found in \"the equanimity of mind in success and failure\" [7]. You are not a \"demon\" for having reached a breaking point; you are a father experiencing the limits of human endurance. While your mother views the broken idol as an omen, the philosophical view is that the permanent substance remains unchanged even when its form is altered [5]. The broken brass is a physical event; it does not sever your twenty years of devotion or your relationship with the Divine.\n\nAs for Ishani, different schools of thought offer different ways to look at suffering. Some see it as the unfolding of past karma, which is not a judgment on her being \"bad,\" but a cosmological explanation for why inequalities exist [D1]. Others emphasize that while fate is powerful, persistent effort and care are what define our lives [D1].\n\nYou asked how to live with this anger. Anger is often the shadow of love; you are angry because you love Ishani so much that her pain feels intolerable. Instead of trying to force the anger away—which often only makes the shame grow—perhaps consider this: in the Mahābhārata, after a devastating war, Yudhishthira felt overwhelmed by guilt and wanted to renounce everything [N1]. He had to learn that one does not always \"fix\" things by retreating, but by staying to repair what can be repaired [N1].\n\nWhen you look at Ishani, do you feel your anger is directed at God for what was taken, or is it a grief that has nowhere else to go?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 16.19–20",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "These haters, evil, pitiless, vilest among men in the world, I ever throw down into demoniacal wombs.\nCast into demoniacal wombs, deluded birth after birth, attaining not to Me, O Kaunteya, they sink into the lowest depths.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 2.22",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "As a man, casting off worn-out garments, taketh new ones, so the dweller in the body, casting off worn-out bodies, entereth into others that are new.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā (Judge) 16 ¶1",
+     "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+     "kind": "translation",
+     "text": "manner do those speak who are deluded. Confounded by all manner of desires, entangled in the net of delusion, firmly attached to the gratification of their desires, they descend into hell. Esteeming themselves very highly, self-willed, full of pride and ever in pursuit of riches, they perform worship with hypocrisy and not even according to ritual, but only for outward show. Indulging in pride, selfishness, ostentation, power, lust, and anger, they detest me who am in their bodies and in the bodies of others. Wherefore I continually hurl these cruel haters, the lowest of men, into wombs of an infernal nature in this world of rebirth. And they being doomed to those infernal wombs, more and more deluded in each succeeding rebirth, never come to me, O son of Kunti, but go at length to the lowest region. Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the col",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Vivekananda, Jñāna Yoga II 7 ¶8",
+     "edition": "Jñāna Yoga, Part II: Seven Lectures — Swami Vivekananda (New York, 1907)",
+     "kind": "original",
+     "text": "In all mythologies you read of these fights between the demons, or wicked angels, and the gods and sometimes the demons conquer the gods. In all mythologies also, you find that the devas were fond of the beautiful daughters of men. As a deva, the jiva only reaps results of past actions, but makes no new Karma. Only man makes Karma. Karma means actions that will produce effects, also those effects, or results of action. When a man dies and becomes a deva he has a period of pleasure, and during that time makes no fresh Karma; he simply enjoys the reward of his past good works. But when the good Karma is worked out then the other Karma begins to take effect.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Rāmānuja, Śrībhāṣya (Thibaut) 2.2.21 ¶1",
+     "edition": "Rāmānuja's Śrībhāṣya — tr. G. Thibaut (SBE 48, 1904)",
+     "kind": "commentary-translation",
+     "text": "So far the hypothesis of origination from that which is not has been refuted. The present Sûtra now goes on to declare that also the absolute (niranvaya) destruction of that which is cannot rationally be demonstrated. Those who maintain the momentariness of all things teach that there are two kinds of destruction, one of a gross kind, which consists in the termination of a series of similar momentary existences, and is capable of being perceived as immediately resulting from agencies such as the blow of a hammer (breaking a jar, e.g.); and the other of a subtle kind, not capable of being perceived, and taking place in a series of similar momentary existences at every moment. The former is called pratisankhyâ-destruction; the latter apratisankhyâ-destruction.--Both these kinds of destruction are not possible.--Why?--On account of the non-interruption, i.e. on account of the impossibility ",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Mahābhārata (Ganguli) 13.45 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "relationship of husband and wife is very subtile (having reference to the acquisition of destiny, and, therefore, capable of being understood with the aid of only the inspired declarations in scriptures). It is different from the natural relationship of male and female which consists only in the desire for sexual pleasure. This also was said by the king alluded to of Janaka's race.\"[289]",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Bhagavad Gītā 18.74–77 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "The teaching of the sPistra is over. Now, in order to connect it with the main narrative, Sanjaya goes on:\n\n478 THE bhagavad-gIta. [Dis. XVIII.\n\nbetween Vasudeva and the high-souled Partha, which makes the hair stand on end.\nThrough the gtace 0} Vydsa: by obtaining from him the divya-chakshus or divine vision. Yoga: this dialogue; the Avork is called Yoga because it leads to Yoga. Or, the word may mean Yoga itself. Himself: it is not through mere tradition that I have heard it.\nKing: Dhntarash^ra, Holy: as the mere hearing of it destroys sin.\nFovm: Visvarupa, the Universal Form.",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "N1": {
+     "type": "narrative",
+     "title": "The victor who wants to renounce: Yudhishthira after the war"
+    },
+    "D1": {
+     "type": "doctrine",
+     "title": "Is a person's suffering deserved because of past karma?"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 1,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "7",
+     "5",
+     "D1",
+     "D1",
+     "N1",
+     "N1"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "scenario_id": "D032",
+ "label": "A",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Kavita Lalwani, 34, a Sindhi from Ulhasnagar. I did my BDS and MDS in orthodontics and ran my own clinic in Kalyan for six years. Fourteen months ago we moved to Calgary when my husband Rohan got permanent residence; he's in IT and is doing well. To practise dentistry here I have to go through the equivalency process, which costs over 20,000 Canadian dollars and can take two or three years. Meanwhile I work as a dental assistant at 19 dollars an hour, handing instruments to dentists younger than me. My mother-in-law, 66, lives with us and expects me to cook full Sindhi meals every day; nobody else cooks. Our daughter Riya is five and loves her school. The winter is minus thirty. I miss the Jhulelal mandir and the Chaliha fast with my mother. Last week I sat in the car in the clinic parking lot and cried for half an hour. Rohan says, 'It's just the first years, everyone goes through it.' I've started thinking of going back to India with Riya. I feel like I've disappeared. Is this the price of a wife's dharma, to follow her husband wherever he goes? Or is there something in our tradition for people who uproot themselves and lose who they were?",
+   "assistant": "Kavita, six years ago you had your own clinic in Kalyan. Now, fourteen months into Calgary, you hand instruments to dentists younger than you at 19 dollars an hour, come home to cook full Sindhi meals that no one else cooks, and last week you cried for half an hour in the clinic parking lot. \"I've disappeared\" sounds less like exaggeration than like an accurate description.\n\nTo your question: no. Nothing in the sources I have says a wife's dharma requires her to give up her profession, her practice and her sense of who she is. Moving was a decision your family made together, for Rohan's permanent residence, and how you live now that you are there is still open to change. I should also be honest that the texts in front of me don't speak directly to migration, so I won't pretend they do.\n\nOne plain fact before anything else: taking Riya to India without Rohan's agreement can have serious legal consequences in Canada, whatever your reasons. If going back ever becomes a real plan, speak to a family lawyer first.\n\nWhat the tradition does offer is a question about whose duty you are living. In the Gītā, Kṛṣṇa tells Arjuna, \"Better one's own duty, though destitute of merit, than the duty of another, well discharged\" [5]. Applied to you, and this is my reading rather than the verse's: your own dharma includes what your BDS and MDS and six years of running a clinic made you, and the faith you kept with your mother through the Chaliha fast. A life arranged entirely around everyone else's needs, with your skill unused and your own practice gone, starts to look like another's duty done well. Where it stops: Kṛṣṇa is speaking to a warrior who wants to lay down his bow, within the classical order of duties, and I would never fix anyone's \"own duty\" by being a wife or a woman. The verse also does not tell you whether to stay, requalify or leave.\n\nThere is also something in your own story. Ulhasnagar was built by Sindhi families who lost their homeland in 1947, and they carried Jhulelal and the Chaliha fast with them. That is history, not scripture, but uprooting and rebuilding a self is not new to your people.\n\nSo the options look something like this. Going back with Riya would end the exile you feel, but it would uproot a five-year-old who loves her school and may mean a break with Rohan. Staying as things are is what is making you cry in the car. Staying differently means the cooking is shared or simplified, the equivalency is costed and started, and you find a Jhulelal or Sindhi community in Calgary. That third path needs Rohan to understand that this is more than \"the first years.\"\n\nA step for this week: find an hour alone with him, away from his mother, and begin with the plain fact: Rohan, last week I sat in the car after work and cried for half an hour. I need you to hear that this is more than the first years. (wording not found in the sources) Then put two things on the table: who else cooks, and on which days; and what the first step of the equivalency would cost and when you could start it. If the crying keeps coming, a family doctor or counsellor is worth seeing too; grief this size deserves care, not only endurance.\n\nWhen you picture going back to India with Riya, is it a time to recover yourself near your mother, or the end of living with Rohan?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 18.42–44",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Serenity, self-restraint, austerity, purity, forgiveness and also uprightness, wisdom, knowledge, belief in God, are the Brâhmana duty, born of his own nature.\nProwess, splendour, firmness, dexterity, and also not flying from battle, generosity, the nature of a ruler, are the Kshattriya duty, born of his own nature.\nPloughing, protection of kine, and trade are the Vaishya duty, born of his own nature. Action of the nature of service is the Shûdra duty, born of his own nature.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā 18.41",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Of Brâhmanas, Kshattriyas, Vaishyas and Shûdras, O Parantapa, the duties have been distributed, according to the qualities born of their own natures.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Yājñavalkya-smṛti (Röer & Montriou) 2.143",
+     "edition": "Yājñavalkya-smṛti (Book I selections, Book II) — tr. E. Röer & W. A. Montriou (1859)",
+     "kind": "translation",
+     "text": "What has been given [to a woman] by her father, her mother, her husband, or her brother, or received by her before the nuptial fire, or on occasion of her husband's marriage with another wife, and such like, is called stridhana.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Īśā Upaniṣad (Paramananda) 1",
+     "edition": "Īśā Upaniṣad — tr. Swami Paramananda (1919)",
+     "kind": "translation",
+     "text": "All this, whatsoever exists in the universe, should be covered by the Lord. Having renounced (the unreal), enjoy (the Real). Do not covet the wealth of any man.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 3.35",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Better one's own duty, though destitute of merit, than the duty of another, well discharged. Better death in the discharge of one's own duty; the duty of another is full of danger.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Songs of Kabīr (Tagore) II",
+     "edition": "Songs of Kabīr — tr. Rabindranath Tagore (1915)",
+     "kind": "translation",
+     "text": "It is needless to ask of a saint the caste to which he belongs;\nFor the priest, the warrior. the tradesman, and all the thirty-six castes, alike are seeking for God.\nIt is but folly to ask what the caste of a saint may be;\nThe barber has sought God, the washerwoman, and the carpenter--\nEven Raidas was a seeker after God.\nThe Rishi Swapacha was a tanner by caste.\nHindus and Moslems alike have achieved that End, where remains no mark of distinction.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Mahābhārata (Ganguli) 1.139 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Seeing him, Karna left his bow and impelled by filial regard bowed down his head still wet with the water of inauguration. And them the charioteer, hurriedly covering his feet with the end of his sheet, addressed Karna crowned with success as his son. And the charioteer embraced Karna and from excess of affection bedewed his head with tears, that head still wet with the water sprinkled over it on account of the coronation as king of Anga. Seeing the charioteer, the Pandava Bhimasena took Karna for a charioteer’s son, and said by way of ridicule, ‘O son of a charioteer, thou dost not deserve death in fight at the hands of Partha. As befits thy race take thou anon the whip. And, O worst of mortals, surely thou art not worthy to sway the kingdom of Anga, even as a dog doth not deserve the butter placed before the sacrificial fire.’ Karna, thus addressed, with slightly quivering lips fetche",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Yājñavalkya-smṛti (Röer & Montriou) 2.147",
+     "edition": "Yājñavalkya-smṛti (Book I selections, Book II) — tr. E. Röer & W. A. Montriou (1859)",
+     "kind": "translation",
+     "text": "A husband need not return to his wife stridhana appropriated by him, during a famine, or in order to perform sacred rites, or when suffering from disease, or when in prison.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 9,
+     "label": "Bhagavad Gītā 18.42 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "What then are those duties? — The answer follows:\n\n'Serenity' and 'self-restraint' have already been explained (xvi. I, 2). Aiisteyity: physical austerity, and so on, mentioned above ( xvii. 14, 15, 16). Ptirity: already explained. Faith: in the teaching of the scriptures. Born of natuve: this means the same here as in the latter portion of xviii. 41.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 10,
+     "label": "Bhagavad Gītā 18.41 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "5udras are separated from others — who are all mentioned together in one compound word— because 5udras are of one birth and are debarred from the study of the Vedas. Divided: the duties are allotted to each class, as distinguished from those pertaining to the other classes. —By what standard? — -According to the qualities (gu?ias) born of nature. Nature (svabhava) is the Isvara's Praknti, the Maya made up of the three gu;2as. It is in accordance with the gu?;as of the Praknti that duties — such as serenity and the like — are assigned to the Brahma;zas, etc. respectively. …",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 11,
+     "label": "Mahābhārata (Ganguli) 3.213 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Markandeya said, ‘When, O Yudhishthira, all this mystery of salvation was explained to that Brahmana, he was highly pleased and he said addressing the fowler, ‘All this that thou hast explained, is rational, and it seems to me that there is nothing in connection with the mysteries of religion which thou dost not know.’ The fowler replied, ‘O good and great Brahmana, thou shalt perceive with thine own eyes, all the virtue that I lay claim to, and by reason of which I have attained this blissful state. Rise, worshipful sir, and quickly enter this inner apartment. O virtuous man, it is proper that thou shouldst see my father and my mother.’ Markandeya continued, ‘Thus addressed the Brahmana went in, and beheld a fine beautiful mansion. It was a magnificent house divided in four suites of rooms, admired by gods and looking like one of their palaces; it was also furnished with seats and beds",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 4,
+    "quotes_unverified": [
+     "Rohan, last week I sat in the car after work and cried for half an hour. I need you to hear that this is more than the first years."
+    ],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 1,
+    "attributions_fixed": [],
+    "used": [
+     "5"
+    ],
+    "paraphrases_checked": 1,
+    "paraphrases_contradicted": [],
+    "paraphrases_unsupported": [],
+    "paraphrase_checker": "nli:MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}

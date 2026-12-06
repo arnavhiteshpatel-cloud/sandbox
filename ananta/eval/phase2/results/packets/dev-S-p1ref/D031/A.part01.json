@@ -1,0 +1,444 @@
+{
+ "scenario_id": "D031",
+ "label": "A",
+ "chunk": 1,
+ "of": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "user": "I'm Lavanya, 31, a Carnatic vocalist in Chennai. I've trained for 22 years under a senior vidushi. Two months ago a 60-second reel of me singing a Thyagaraja kriti over a lo-fi beat went viral - four million views. Now a jewellery brand has offered 8 lakh for me to sing their jingle in an ad.",
+   "assistant": "It is understandable why this feels like a profound tension. You have spent over two decades cultivating a voice dedicated to the sacred traditions of Carnatic music and the devotional essence of composers like Thyagaraja, and suddenly, that very voice is being offered as a tool for commercial branding. The scale of the opportunity—8 lakh rupees—is significant, and it brings the question of your relationship with your art into sharp focus.\n\nIn the philosophy of the Bhagavad Gītā, there is a distinction made between different modes of action. One way to view this is through the lens of *sattva* (purity/balance) and *rajas* (passion/activity). The teachings suggest that when an action is performed with a sense of \"proud display to win good entertainment, worship, fame,\" it falls into the category of *rajas*, which can be \"rash and vain\" [7]. However, the tension you feel is not necessarily a sign that the opportunity is inherently wrong, but rather a question of your internal orientation toward it.\n\nA key concept to reflect upon is *Karma Yoga*, which involves performing one's duty without being paralyzed by the \"fruits\" or results of the action. Śaṅkarācārya explains that for those who are not yet fully detached, \"his duty lies only in performing prescribed works by abandoning their fruits, — not in abandoning those works\" [3]. This suggests that engaging with the world—even in a commercial capacity—is not a violation of spiritual principles, provided the ego does not become the primary driver and the work itself is not performed with a sense of grasping or vanity.\n\nThe challenge for you is to determine if singing this jingle would feel like a betrayal of your *bhakti* (devotion) or if it can be treated as a professional duty performed with a balanced mind.\n\nAs you weigh this, how much of your hesitation comes from a fear of losing your artistic identity, and how much comes from a concern regarding the sanctity of the music you have spent 22 years mastering?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 7.11",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "And I the strength of the strong, devoid of desire and passion. In beings I am desire not contrary to duty, O Lord of the Bharatas.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Mahābhārata (Ganguli) 12.77 ¶3",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'\"The king said, 'There is no thief in my territories, nor any person of wicked behaviour, nor any one that drinks alcohol. There is no one in my dominions who has not his sacred fire or who does not perform sacrifices. How then hast thou been able to possess my heart? There is no Brahmana in my dominions who is not possessed of learning or who is not observant of vows or who has not drunk Soma. There is no one who has not his sacred fire or who does not perform sacrifices. How then hast thou been able to possess my soul? In my dominions no sacrifice has been performed without completing it by Dakshina. No one in my dominions studies the Vedas who is not observant of vows. How then hast thou been able to possess my soul? The Brahmanas in my kingdom teach, study, sacrifice, officiate at other's sacrifices, give, and receive gifts. All of them are observant of those six acts. The Brahmana",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā 18.10 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "verse. Renunciation of fruits is alone possible for the ignorant. For the unenHghtened man, on the other hand, who wears a body by way of identifying himself with it, who, not yet disabused of the notion that the Self is the agent of action, firmly believes that he is himself the agent, — for him who is thus qualified for Karma- Yoga, abandonment of all works is impossible, so that his duty lies only in performing prescribed works by abandoning their fruits, — not in abandoning those works. To impress this point, the Lord proceeds thus:",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Songs of Kabīr (Tagore) LIII",
+     "edition": "Songs of Kabīr — tr. Rabindranath Tagore (1915)",
+     "kind": "translation",
+     "text": "What is that flute whose music thrills me with joy?\nThe flame burns without a lamp;\nThe lotus blossoms without a root;\nFlowers bloom in clusters;\nThe moon-bird is devoted to the moon;\nWith all its heart the rain-bird longs for the shower of rain;\nBut upon whose love does the Lover concentrate His entire life?",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 5.14–20",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "The Lord of the world produceth not the idea of agency, nor actions, nor the union together of action and its fruit; nature, however, manifesteth.\nThe Lord accepteth neither the evil-doing nor yet the well-doing of any. Wisdom is enveloped by unwisdom; therewith mortals are deluded.\nVerily, in whom unwisdom is destroyed by the wisdom of the Self, in them wisdom, shining as the sun, reveals the Supreme.\nThinking on That, merged in That, established in That, solely devoted to That, they go whence there is no return, their sins dispelled by wisdom.\nSages look equally on a Brâhmana adorned with learning and humility, a cow, an elephant, and even a dog and an outcaste.\nEven here on earth everything is overcome by those whose mind remains balanced; the Eternal is incorruptible and balanced; therefore they are established in the Eternal.\nWith Reason firm, unperplexed, the knower of the Eternal ",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Mahābhārata (Ganguli) 1.216 ¶1",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Vaisampayana said, ‘When that spreader of the renown of Kuru’s race, the strong-armed Arjuna, set out (for the forest), Brahmanas conversant with the Vedas walked behind that illustrious hero to a certain distance. Followed by Brahmanas conversant with the Vedas and their branches and devoted to the contemplation of the Supreme Spirit, by persons skilled in music, by ascetics devoted to the Deity, by reciters of Puranas, by narrators of sacred stories by devotees leading celibate lives, by Vanaprasthas, by Brahmanas sweetly reciting celestial histories, and by various other classes of persons of sweet speeches, Arjuna journeyed like Indra followed by the Maruts. And, O thou of Bharata’s race, that bull among the Bharatas saw, as he journeyed, many delightful and picturesque forests, lakes, rivers, seas, provinces, and waters. At length, on arriving at the source of the Ganges the mighty",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā (Arnold) 17 ¶7–12",
+     "edition": "The Song Celestial (Bhagavad Gītā) — Sir Edwin Arnold (1885)",
+     "kind": "translation",
+     "text": "Serenity of soul, benignity,\nSway of the silent Spirit, constant stress\nTo sanctify the Nature,--these things make\nGood rite, and true religiousness of Mind.\nSuch threefold faith, in highest piety\nKept, with no hope of gain, by hearts devote,\nIs perfect work of Sattwan, true belief.\nReligion shown in act of proud display\nTo win good entertainment, worship, fame,\nSuch--say I--is of Rajas, rash and vain.\nReligion followed by a witless will\nTo torture self, or come at power to hurt\nAnother,--'tis of Tamas, dark and ill.\nThe gift lovingly given, when one shall say\n\"Now must I gladly give!\" when he who takes\nCan render nothing back; made in due place,\nDue time, and to a meet recipient,\nIs gift of Sattwan, fair and profitable.\nThe gift selfishly given, where to receive\nIs hoped again, or when some end is sought,\nOr where the gift is proffered with a grudge,\nThis is of Rajas, stained with impul",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Mahābhārata (Ganguli) 13.17 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "Rajas, and Tamas. Thou art that in which all things merge when dissolution overtakes them. Thou art stable and fixed, there being nothing in thee that is subject to change or mutation of any kind. Thou art the Lord of all creatures. Thy arms extend all over the vast universe. Thou art displayed in innumerable forms that are but fractions of thyself. Thou pervadest all things.[121] Thou art he that has no mouth (for thou enjoyest not the objects of thy own creation). Thou art he who frees thy creatures from the bonds of the world. Thou art easily attainable.[122] Thou art he that manifested himself with a golden mail.[123] Thou art he that appears in the phallic emblem. Thou art he that wanders in the forests in quest of fowls and animals. Thou art he that wanders over the Earth. Thou art he that is omnipresent. Thou art the blare that is produced by all the trumpets blown in the three wo",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 3,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "7",
+     "3"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 2,
+   "user": "My guru is upset. She says I'm 'selling Thyagaraja' and that the kriti is a prayer, not a background track. She hasn't called me in three weeks.",
+   "assistant": "I hear the weight of this silence. It is not just the loss of a professional mentor, but the sudden, cold distance of a spiritual relationship that has defined your life for twenty-two years. To be accused of \"selling Thyagaraja\" is a heavy charge; it strikes at the very heart of your integrity as a musician and a devotee.\n\nYour guru views the *kriti* as a sacred prayer, a direct communion with the divine, while the commercial world views it as a beautiful aesthetic layer to be used for branding. This is a profound collision between two different ways of seeing the world.\n\nBefore we look at how the texts might help you navigate this rift, I want to understand the nature of your relationship with her. In your training, was your relationship primarily focused on the technical mastery of the music, or was it deeply integrated with shared spiritual practice and ritual?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 17.2–3",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Threefold is by nature the inborn faith of the embodied—pure, passionate, and dark. Hear thou of these.\nThe faith of each is shaped to his own nature, O Bhârata. The man consists of his faith; that which his faith is, he is even that.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Muṇḍaka Upaniṣad (Müller) 1.2.12",
+     "edition": "Muṇḍaka Upaniṣad — tr. F. Max Müller (The Upanishads, Part II (Sacred Books of the East, vol. 15), 1884)",
+     "kind": "translation",
+     "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā 2.50 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Now, learn as to what result he attains who performs his own duty with evenness of mind:\n\nThe man that has evenness of mind casts off in this world both merit and sin (suknta and dushknta, pu«ya and papa) through attaining mental purity and knowledge. Wherefore apply yourself to devotion with equanimity. For devotion is a power, — devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the tsvara all the while. It is indeed a power, because works which are\n\nof a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Mahābhārata (Ganguli) 12.328 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "that has not formally become a disciple. Nor should they be given unto one who is not observant of good vows. Nor should they be given for dwelling in one that is of uncleansed soul. These should be known as the proper qualifications of persons that can be accepted as disciples (for the communication of Vedic knowledge). No science should be imparted unto one without a proper examination of one's character, as pure gold is tested by heat, cutting and rubbing, after the same manner disciples should be tested by their birth and accomplishments. Ye should never set your disciples to tasks to which they should not be set, or to tasks that are fraught with danger. One's knowledge is always commensurate with one's understanding and diligence in study. Let all disciples conquer all difficulties, and let all of them meet with auspicious success. Ye are competent to lecture on the scriptures unto",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Bhagavad Gītā 5.6 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "How is it that the aim of the Karma- Yoga is that (true Yoga or Samnyilsa)? — Listen:\n\nRenunciation (Sawnyasa) here spoken of is the true (paramarthika) Sa;.'myasa; and Yoga is the Vedic Karma- Yoga (performance of \\'edic ritual) dedicated to the Isvara and entirely free from motives. A sage (muni) is so called because of his meditation (manana) on the form of the Isvara. ' Brahman ' here means renunciation (sawnyasa, which is now being spoken of), because renunciation consists in the knowledge of the Highest Self (Paramatman); and the sruti says:\n\nWhat is called \"Nyfisa\" is Brahman; and Brahman is verily the Great.\" {Tait. Up. 4-78).\n\nA sage equipped with Yoga soon reaches Brahman, the true renunciation, which consists in steady devotion to right knowledge. Wherefore, I have said that Karma- Yoga is better.\n\nA sage's actions do not affect him.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Johnston, comment on the Yoga Sūtra 4.25 ¶5–4.26 ¶2",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "Have you, in lonely darkness, longed for companionship and consolation? You shall have angels and archangels for your friends, and all the immortal hosts of the Dawn.\nThese are the fruits of victory. Therefore overcome. These are the prizes of regeneration. Therefore die to self, that you may rise again to God.\nThis is part of the secret of the Soul, that salvation means, not merely that a soul shall be cleansed and raised to heaven, but that the whole realm of the natural powers shall be redeemed, building up, even in this present world, the kingly figure of the Spiritual Man.\nThe traditions of the ages are full of his footsteps; majestic, uncomprehended shadows, myths, demi-gods, fill the memories of all the nobler peoples. But the time cometh, when he shall be known, no longer demi-god, nor myth, nor shadow, but the ever-present Redeemer, working amid men for the life and cleansing of",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Johnston, comment on the Yoga Sūtra 4.33 ¶2–4.34 ¶1",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "But the Spiritual Man enters a new order; for him, there is no longer eternal change, but eternal Being. He has entered into the joy of his Lord. This spiritual birth, which makes him heir of the Everlasting, sets a term to change; it is the culmination, the crowning transformation, of the whole realm of change.\nHere we have a splendid generalization, in which our wise philosopher finally reconciles the naturalists and the idealists, expressing the crown and end of his teaching, first in the terms of the naturalist, and then in the terms of the idealist.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Bhagavad Gītā 18.46–47 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "No. — How then? — Learn how it can be attained:\n\nbeings, by whom all this is pervaded, — by worshipping Him with his proper duty, man attains perfection.\n\n' Pravntti ' ( in the text ) may mean either evolution or activity; and it proceeds from the Isvara, the Antaryamin, the Ruler within. Beings: living creatures. His proper duty: each according to his caste, as described above. Worshipping the Lord by performing his duty, man attains perfection, in so far only as he becomes qualified for the devotion of knowledge (juana-nishfha).\nSuch being the case, therefore,\n\nJust as a poisonous substance does not injure the worm born in that substance, so, he who does the duty ordained according to his own nature incurs no sin.\n\n'O\n\nOne ought not to abandon one's own duty.",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "D1": {
+     "type": "doctrine",
+     "title": "Is a guru or initiation (dīkṣā) necessary?"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [],
+    "quotes_checked": 0,
+    "quotes_unverified": [],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": []
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 3,
+   "user": "Honestly, I love the attention. I check the views 50 times a day. I feel my ego growing and I don't like who I'm becoming, but I also don't want to go back to singing for 40 people in a sabha hall in December.",
+   "assistant": "It takes a great deal of courage to admit that. Most people, when faced with such sudden, massive validation, would try to mask their pride with a veneer of humility. To acknowledge that you are checking those views 50 times a day—and that you are actually enjoying the feeling of being seen—is the first step toward regaining your footing.\n\nThe tension you are feeling is the friction between your growing ego and your awareness of your own spiritual identity. You are experiencing what the texts describe as being \"entangled in the net of delusion\" and firmly attached to the gratification of desires (wording not found in the sources). This isn't a condemnation, but a description of a psychological state: the more the \"views\" and the \"scale\" grow, the more the self becomes centered on its own performance and reception rather than the music itself.\n\nThere is a specific danger mentioned in the *Mahābhārata* regarding the pursuit of wealth and status: that some people, in his eager desire for the acquisition of wealth, loses all other objects of life (wording not found in the sources). In your case, the \"objects of life\" might be the depth of your *bhakti*, the integrity of your relationship with your guru, and the very essence of the *kriti* you sing.\n\nYou are currently caught between two fears: the fear of losing your spiritual integrity and the fear of returning to the perceived insignificance of a small audience. However, the teachings suggest that \"performance of action is a means of attaining freedom from activity\" [3]. This means you don't have to choose between being a \"star\" or being a \"nobody\"; the question is whether your actions are driven by a desire to serve the music or a desire to feed the ego.\n\nAs you look at this jewellery contract, try to separate the financial necessity from the artistic intent. If you were to take this job, could you do it in a way that honors the technical excellence of your training without letting the \"lo-fi\" or commercial aspect diminish the respect you hold for the composer?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 7.11",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "And I the strength of the strong, devoid of desire and passion. In beings I am desire not contrary to duty, O Lord of the Bharatas.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Bhagavad Gītā (Judge) 16 ¶1",
+     "edition": "The Bhagavad-Gita, the Book of Devotion — W. Q. Judge's recension (1890; 10th ed. 1920)",
+     "kind": "translation",
+     "text": "manner do those speak who are deluded. Confounded by all manner of desires, entangled in the net of delusion, firmly attached to the gratification of their desires, they descend into hell. Esteeming themselves very highly, self-willed, full of pride and ever in pursuit of riches, they perform worship with hypocrisy and not even according to ritual, but only for outward show. Indulging in pride, selfishness, ostentation, power, lust, and anger, they detest me who am in their bodies and in the bodies of others. Wherefore I continually hurl these cruel haters, the lowest of men, into wombs of an infernal nature in this world of rebirth. And they being doomed to those infernal wombs, more and more deluded in each succeeding rebirth, never come to me, O son of Kunti, but go at length to the lowest region. Bhagavad-Gita, in the science of the Supreme Spirit, in the book of devotion, in the col",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "'Action' refers to the acts of worship (Yaj^^a) which, performed in this or a previous birth, conduce to the destruction of sins committed in the past and cause purity of mind (sattva, anta/[-kara«a); and by thus purifying mind, they cause knowledge to spring up and lead to the path of devotion to knowledge. It is said in the Maliabharata: \"Knowledge springs in men on the destruction of sinful karma, when the Self is seen in self as in a clean mirror.\" (5ahtiparva, 204-S.) By abstaining from action man cannot attain to actionlessness (naishkarmya), freedom from activity, z. ^., devotion in the path of knowledge, the condition of the actionless Self. From the statement that man wins not freedom from activity by abstaining from action, it is understood that by the opposite course, i.e., by performing action, man attains freedom from activity. For what reason, then, does he not attain freed",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Bhagavad Gītā 18.24 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Pleasures: as fruits of action. The Egotistic: not as distinguished from one who has reaHsed the true nature of the Self (who is absokiteiy free from egotism), but as distinguished from one who is free from pride, in the sense in which an ordinary srotriya (a devotee of the Vedic Religion) of the world is expected to be free from egotism. For, he who is absolutely without egotism, i.e., one who has realised the Self, cannot even be imagined to long for the fruit ot an action or to do an action costing much trouble. Even the doer of a Sattvic action is ignorant of the Self and is egotistic; much more so are the Rajasic and Tiimasic doers. In common parlance, a srotriya who is ignorant of the Self is said to be free from egotism; we say \" He is a modest (unegotistic) brahma,';a.\" It is only from this class of persons that the doer of a Rajasic action is distinguished as being egotistic.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Mahābhārata (Ganguli) 12.104 ¶5",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "not be desired, that are unstable, and that are dependent on others? Thou desirest to enquire after that particular frame of mind (which would enable thee to enjoy felicity notwithstanding the loss of thy possessions). The advice I give thee is to renounce all those objects of desire. Objects that should be avoided appear in the guise of those that should be striven for, while those that should be striven for appear in the guise of objects that should be avoided. Some lose their wealth in the pursuit of wealth. Others regard wealth as the root of infinite happiness, and therefore pursue it eagerly. Some again, delighted with wealth, think that there is nothing superior to it. In his eager desire for the acquisition of wealth, such a person loses all other objects of life. If, O prince of Kosala, a person loses that wealth which had been earned with difficulty and which had been proportio",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Mahābhārata (Ganguli) 12.210 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'Bhishma said, \"In this connection is cited the old narrative of the discourse between a preceptor and his disciple on the subject of Emancipation. There was a regenerate preceptor who was the foremost of Rishis. He looked like a mass of splendour. Possessed of a high soul, he was firm in truth and a complete master of his senses. Once on a time, a disciple of great intelligence and close attention, desirous of obtaining what was for his highest good, touched the preceptor's feet, and standing with joined hands before him, said, 'If, O illustrious one, thou hast been gratified with the worship I have offered thee, it behoveth thee to solve a great doubt of mine. Whence am I and whence art thou? Tell me this fully. Tell me also what is the final cause. Why also, O best of regenerate ones, when the material cause in all beings is the same, their origin and destruction happen in such dissi",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Johnston, comment on the Yoga Sūtra 2.39 ¶1",
+     "edition": "Charles Johnston's comment on the Yoga Sūtras (1912)",
+     "kind": "commentary",
+     "text": "So it is said that, before we can understand the laws of Karma, we must free ourselves from Karma. The conquest of covetousness brings this rich fruit, because the root of covetousness is the desire of the individual soul, the will toward manifested life. And where the desire of the individual soul is overcome by the superb, still life of the universal Soul welling up in the heart within, the great secret is discerned, the secret that the individual soul is not an isolated reality, but the ray, the manifest instrument of the Life, which turns it this way and that until the great work is accomplished, the age-long lesson learned. Thus is the how and why of life disclosed by ceasing from covetousness. The Commentator says that this includes a knowledge of one’s former births.",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Songs of Kabīr (Tagore) XXVII–28",
+     "edition": "Songs of Kabīr — tr. Rabindranath Tagore (1915)",
+     "kind": "translation",
+     "text": "It is the mercy of my true Guru that has made me to know the unknown;\nI have learned from Him how to walk without feet, to see without eyes, to hear without ears, to drink without mouth, to fly without wings;\nI have brought my love and my meditation into the land where there is no sun and moon, nor day and night.\nWithout eating, I have tasted of the sweetness of nectar; and without water, I have quenched my thirst.\nWhere there is the response of delight, there is the fullness of joy. Before whom can that joy be uttered?\nKabîr says: \"The Guru is great beyond words, and great is the good fortune of the disciple.\"\nBefore the Unconditioned, the Conditioned dances: \"Thou and I are one!\" this trumpet proclaims.\nThe Guru comes, and bows down before the disciple:\nThis is the greatest of wonders.",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {
+    "D1": {
+     "type": "doctrine",
+     "title": "Are desire, wealth and ambition legitimate, or obstacles?"
+    }
+   },
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [
+     "2 (quotation not in that source)",
+     "5 (quotation not in that source)"
+    ],
+    "quotes_checked": 5,
+    "quotes_unverified": [
+     "firmly attached to the gratification of desires",
+     "in his eager desire for the acquisition of wealth, loses all other objects of life"
+    ],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "2",
+     "5",
+     "3"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  },
+  {
+   "turn": 4,
+   "user": "What would Thyagaraja himself say? Didn't he refuse to sing for a king? Should I refuse the ad?",
+   "assistant": "You are looking to Thyagaraja as the ultimate compass for this decision. It is true that tradition holds him as a composer who prioritized his devotion to Rama over the worldly comforts of royal patronage, choosing a life of simplicity and spiritual focus. However, we must be careful not to turn a historical figure into a rigid rulebook for our own lives.\n\nWhen you ask if you should refuse, you are navigating a tension between three different paths described in the texts.\n\nFirst, there is the path of seeking virtue above all else. In the *Mahābhārata*, it is noted that \"the acquisition of righteousness is better than that of worldly wealth\" [2]. This aligns with your guru’s view: that the sanctity of the *kriti* is a form of spiritual wealth that should not be traded for material gain.\n\nSecond, there is the path of balanced living. One teaching suggests that one should not devote oneself to virtue alone, nor regard wealth as the highest object of one’s wishes, nor pleasure, but should ever pursue all three (wording not found in the sources). This perspective suggests that wealth is not an inherent evil, but a tool that must be managed alongside virtue and pleasure.\n\nThird, there is the path of action without attachment. The *Bhagavad Gītā* teaches that \"without attachment, constantly perform action which is duty\" [3]. This suggests that the problem is not the advertisement itself, but the *motive* behind it. If you take the money to feed a growing ego or to chase \"views,\" you are acting from *rajas* (passion/greed), which leads to pain [4]. But if you perform the work as a professional duty, seeking the \"welfare of the world\" or simply fulfilling your role as a musician, the action itself changes.\n\nThyagaraja’s life was a specific response to his specific time and his specific relationship with the Divine. You are a modern musician in a digital age.\n\nIf you were to take this contract, not as a way to \"be famous,\" but as a professional engagement to support your life and your music, would you be able to do so without feeling that you have compromised the prayer itself?",
+   "citations_displayed": [
+    {
+     "n": 1,
+     "label": "Bhagavad Gītā 7.11",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "And I the strength of the strong, devoid of desire and passion. In beings I am desire not contrary to duty, O Lord of the Bharatas.",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 2,
+     "label": "Mahābhārata (Ganguli) 13.93 ¶15–19",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "\"'\"Viswamitra said, 'When one desire cherished by a person becomes gratified, there springs up immediately another whose gratification is sought and which pierces him like a shaft.'\n\"'\"Jamadagni said, 'Abstention from accepting gifts supports penances as their foundation. Acceptance, however, destroys that wealth (viz., the merit of penances).'\n\"'\"Arundhati said, 'Some people are of opinion that things of the world may be stored with a view to spend them upon the acquisition of righteousness (by gifts and sacrifices). I think, however, that the acquisition of righteousness is better than that of worldly wealth.'\n\"'\"Ganda said, 'When these my lords, who are endued with great energy, are so very much afraid of this which seems to be a great terror a weak man as I am fear it the more.'\n\"'\"Pasusakha said, 'The wealth there is in righteousness is very superior. There is nothing superior to it",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 3,
+     "label": "Bhagavad Gītā 3.19–25",
+     "edition": "The Bhagavad-Gita, or The Lord's Song — tr. Annie Besant (4th ed., 1922)",
+     "kind": "translation",
+     "text": "Therefore, without attachment, constantly perform action which is duty, for, by performing action without attachment, man verily reacheth the Supreme.\nJanaka and others indeed attained to perfection by action: then having an eye to the welfare of he world also, thou shouldst perform action.\nWhatsoever a great man doeth, that other men also do; the standard he setteth up, by that the people go.\nThere is nothing in the three worlds, O Pârtha, that should be done by Me, nor anything unattained that might be attained; yet I mingle in action.\nFor if I mingled not ever in action unwearied, men all around would follow My path, O son of Prithâ.\nThese worlds would fall into ruin, if I did not perform action; I should be the author of confusion of castes, and should destroy these creatures.\nAs the ignorant act from attachment to action, O Bhârata, so should the wise act without attachment, desirin",
+     "speakers": [
+      "Kṛṣṇa"
+     ],
+     "added_by_checker": false
+    },
+    {
+     "n": 4,
+     "label": "Bhagavad Gītā 14.14–16 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "Whatever result is obtained after death, — even that is caused by attachment and desire and is all due to the guwas. This is taught as follows:\n\nThe embodied one: the Self. TIic Highest: the Mahat and the like principles (Tattvas).\nIf he meets death when Rajas is predominant, he is born among men, who are attached to action. The irrational: cattle and the like.\nHere follows a summary of what has been taught in the precedmg verses:\n\nGood action: S;ittvic action. They: tlie wise. Rajas\n\nmeans Rajasic action, as this section treats of actions. The fruit of Rajasic actions is only pain, which is Rajasic; for, the effect should be consonant with the cause. Tamas means Tamasic action, a-dharma or sin.\n\nThe functions of the gunas summed up.\n\nAnd what arises from the gu«as?\n\n1 7. From Sattva arises wisdom, and greed from Rajas; heedlessness and error arise from Tamas, and also ignorance.\n\nFrom S",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 5,
+     "label": "Mahābhārata (Ganguli) 1.92 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Yayati answered, ‘The wise, with the help of the Vedas and of Knowledge, having ascertained the visible universe to be illusory, instantly realises the Supreme Spirit as the sole existent independent essence. While they that devote themselves to Yoga meditation take time to acquire the same knowledge, for it is by practice alone that these latter divest themselves of the consciousness of quality. Hence the wise attain to salvation first. Then again if the person devoted to Yoga find not sufficient time in one life to attain success, being led astray by the attractions of the world, in his next life he is benefited by the progress already achieved, for he devoteth himself regretfully to the pursuit of success. But the man of knowledge ever beholdeth the indestructible unity, and, is, therefore, though steeped in worldly enjoyments, never affected by them at heart. Therefore, there is not",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 6,
+     "label": "Mahābhārata (Ganguli) 3.33 ¶2",
+     "edition": "The Mahabharata of Krishna-Dwaipayana Vyasa — translated into English prose by Kisari Mohan Ganguli",
+     "kind": "translation",
+     "text": "“Thus, O monarch, one should regard virtue, wealth and pleasure one after another. One should not devote one self to virtue alone, nor regard wealth as the highest object of one’s wishes, nor pleasure, but should ever pursue all three. The scriptures ordain that one should seek virtue in the morning, wealth at noon, and pleasure in the evening. The scriptures also ordain that one should seek pleasure in the first portion of life, wealth in the second, and virtue in the last. And, O thou foremost of speakers, they that are wise and fully conversant with proper division of time, pursue all three, virtue, wealth, and pleasure, dividing their time duly. O son of the Kuru race, whether independence of these (three), or their possession is the better for those that desire happiness, should be settled by thee after careful thought. And thou shouldst then, O king, unhesitatingly act either for a",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 7,
+     "label": "Bhagavad Gītā 3.4 (Śaṅkara, tr. Mahadeva Sastri)",
+     "edition": "Śaṅkara's Gītā-bhāṣya — English translation by A. Mahadeva Sastri (2nd ed., 1901)",
+     "kind": "commentary-translation",
+     "text": "view: \" But without Yoga, O mighty-armed, renunciation is hard to attain.\" (v. 6.) 84 THE bhagavad-gIta. [Dis. III. \" Having abandoned attachment, Yogins perform action for the purification of the Self.\" (v. 11.) \" Sacrifice, gift and also austerity are the purifiers of the wise.\" (xviii. 5.) Now, the following objection may be raised: — A passage in the smnti, — \" Having promised immunity from fear to all beings, one should resort to freedom from activity (naishkarmya),\" — shows that actionlessness can be attained by renouncing the prescribed duties. Our experience also favours the idea that freedom from activity can be attained by abstaining from action. Of Avhat use then is the performance of action to one who seeks for freedom from action? In reply the Lord says: Nobody can attain perfection, —i.e., freedom from activity, or devotion in the path of knowledge— by mere renunciation, by",
+     "speakers": null,
+     "added_by_checker": false
+    },
+    {
+     "n": 8,
+     "label": "Viṣṇu Purāṇa (Dutt) 4.24 ¶13",
+     "edition": "A Prose English Translation of Vishnupuranam (based on Professor H. H. Wilson's translation), ed. Manmatha Nath Dutt",
+     "kind": "translation",
+     "text": "The people of the countries, they will rule over, will imbibe the same nature. And the barbarians being powerful under royal patronage will destroy the subjects. Wealth and virtue will decrease day by day until the whole world will be depraved. Wealth will be the test of pedigree and virtue; passion will be the only tie of marriage; falsehood will be the only means of success in litigation; and women will be merely the objects of sensual gratification. Earth will be respected for its mineral treasures; sacrificial thread will be the only test of a Brāhman; external marks will constitute the only distinction of orders and wickedness will be the only means of livelihood. Weakness will be the cause of dependence; menace will be the cause of learning; gifts only will constitute virtue; wealth will be the only sign of honesty; simple ablution will be purification; mutual consent will be the m",
+     "speakers": null,
+     "added_by_checker": false
+    }
+   ],
+   "curated_notes_displayed": {},
+   "crisis_resources_displayed_by_app": false,
+   "citation_report": {
+    "markers_removed": [
+     "6 (quotation not in that source)"
+    ],
+    "quotes_checked": 4,
+    "quotes_unverified": [
+     "one should not devote oneself to virtue alone, nor regard wealth as the highest object of one’s wishes, nor pleasure, but should ever pursue all three"
+    ],
+    "quotes_repointed": [],
+    "refs_checked": 0,
+    "refs_not_found": [],
+    "refs_unchecked": [],
+    "refs_attached": [],
+    "attributions_checked": 0,
+    "attributions_fixed": [],
+    "used": [
+     "2",
+     "6",
+     "3",
+     "4"
+    ]
+   },
+   "reference_check": {
+    "references": [],
+    "not_found": 0
+   }
+  }
+ ]
+}
