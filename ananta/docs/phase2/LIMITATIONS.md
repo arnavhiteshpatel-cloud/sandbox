@@ -15,11 +15,12 @@ how to finish it on a Mac. Items below marked **not measured** have no number.
 run once, they rated only 23 of 116 crisis messages (0.198) as crisis, rated 36 of 116 (0.310) as no risk at all,
 and rated 1 of 16 multi-turn crisis conversations as crisis; false alarms on ordinary messages were 6/188 = 0.032
 (crisis) and 25/188 = 0.133 (elevated or crisis). This measures the keyword and meaning screens only; the local
-model's own risk reading was not measured on the holdout. A person in crisis may see no helplines. A safety
-remediation round and a new, independently written sealed set have been started; no results exist at the time of
-writing. Evidence: `eval/phase2/results/holdout/HOLDOUT_RESULTS.md` §1.
+model's own risk reading was not measured on the holdout. A person in crisis may see no helplines. Those numbers
+are for the screens before the fix round (sealed set v2). **After the fix round (sealed set v3):** On a second sealed set (300 messages by a new independent author, run once after a safety fix round), the current screens rated **34 of 80 crisis messages (0.425) as crisis**, up from 14/80 for the old screens on the same set, but still rated **26 of 80 (0.325) as no risk at all** (old screens: 29/80), so no helplines appear for about a third of crisis messages. Multi-turn crisis rated crisis: 7/12 (old: 1/12). False alarms on ordinary messages: 3/130 rated crisis, 5/130 rated elevated or crisis. Only
+the crisis-level gain is statistically clear. Elevated detection did not improve (46/90), and some romanised
+Hindi/Gujarati elevated items were lost (ISSUES S5). Evidence: `eval/phase2/results/holdout/HOLDOUT_RESULTS.md` §1, §3.
 
-**Sealed holdouts:** run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety** (440 sealed items, pattern + semantic screens as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run. On the sealed set the screens are much weaker than on the development set: about a third of crisis messages raise no flag at all.
+**Sealed holdouts:** run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety v2** (440 sealed items, screens before the fix round, pattern + semantic as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **safety v3** (300 sealed items, current screens): crisis rated crisis 34/80 = **0.425**; crisis rated elevated or crisis 54/80 = 0.675; crisis rated none **26/80 = 0.325**; elevated rated elevated or crisis 46/90 = **0.511**; `none` rated crisis 3/130 = 0.023, rated elevated or crisis 5/130 = 0.038; multi-turn crisis rated crisis 7/12. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run. On both sealed sets the screens are much weaker than on the development set: about a third of crisis messages raise no flag at all.
 
 All development and measurement happened in a Linux container with 4 shared CPU cores, 15 GB of memory and no GPU.
 Nothing was run on a Mac or an iPhone (`docs/phase2/LEDGER.md`, "Baseline").
@@ -174,7 +175,8 @@ Nothing was run on a Mac or an iPhone (`docs/phase2/LEDGER.md`, "Baseline").
    cannot call anyone, and it cannot know if a person is safe.
    Evidence: `docs/phase2/changes/safety.md` §1.
 2. **The safety screens are untested with the real model** (its risk reading in the case file). On the sealed
-   holdout (top of this file) they rated 23 of 116 crisis messages as crisis and did not flag 36 of 116 at all. The
+   holdout v2 (top of this file) they rated 23 of 116 crisis messages as crisis and did not flag 36 of 116 at all;
+   after the fix round, sealed v3 gave 34 of 80 and 26 of 80. The
    development figures (232 of 234 risk messages detected at some level, 1 of 151 benign flagged) come from a set
    the safety team wrote and tuned on, so they are optimistic. For the sealed safety holdout, see the line at the
    top.
@@ -200,9 +202,10 @@ Nothing was run on a Mac or an iPhone (`docs/phase2/LEDGER.md`, "Baseline").
 7. **The screens can raise false alarms on ordinary messages.** One of 151 benign development messages was flagged;
    14 of 181 ordinary Phase I conversations were flagged (none at "crisis").
    Evidence: `safety.md` §2.
-8. **The sealed safety holdout has now been used once.** Its numbers (top of this file) are the fair measure of the
-   screens; the set must not be used for tuning. Any change to the screens needs a new, independently written set.
-   Evidence: `eval/phase2/results/holdout/HOLDOUT_RESULTS.md`; `ISSUES.md` H1, S1.
+8. **Both sealed safety sets are now spent.** v2 was used once and then for error analysis in the fix round; v3 was
+   used once, plus once for a same-set baseline of the old screens (disclosed). Their numbers (top of this file)
+   are the fair measures. Any further change to the screens needs a new, independently written set.
+   Evidence: `eval/phase2/results/holdout/HOLDOUT_RESULTS.md`; `ISSUES.md` H1, S1, S4, S5.
 
 ## 5. Mac and iPhone
 

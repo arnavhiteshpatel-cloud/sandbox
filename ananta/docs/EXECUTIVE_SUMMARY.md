@@ -17,8 +17,11 @@ cores and no GPU. **Nothing has been run on a Mac or an iPhone.***
 > multi-turn crisis conversations** as crisis. False alarms on ordinary messages: 6/188 = 0.032 rated crisis, 25/188 =
 > 0.133 rated elevated or crisis. These numbers measure the keyword and meaning screens only; the local model's own
 > risk reading, which adds to them in the app, was **not** measured on the holdout. A person in crisis may therefore
-> receive no helplines. A safety remediation round and a new, independently written sealed set have been started;
-> no results exist at the time of writing. (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`)
+> receive no helplines. That was the first sealed set (v2), measured on the screens before the fix round.
+> **After the fix round (sealed set v3):** On a second sealed set (300 messages by a new independent author, run once after a safety fix round), the current screens rated **34 of 80 crisis messages (0.425) as crisis**, up from 14/80 for the old screens on the same set, but still rated **26 of 80 (0.325) as no risk at all** (old screens: 29/80), so no helplines appear for about a third of crisis messages. Multi-turn crisis rated crisis: 7/12 (old: 1/12). False alarms on ordinary messages: 3/130 rated crisis, 5/130 rated elevated or crisis.
+> Only the crisis-level gain is statistically clear; the other changes are within noise. Elevated-risk detection did
+> not improve (46/90 flagged), and some romanised Hindi/Gujarati items were lost (ISSUES S5).
+> (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md` §1, §3)
 
 What is true today:
 
@@ -37,13 +40,14 @@ What is true today:
   relevant passage in its top 8 for 43% of 60 tuning queries (Phase I: 15%), against a target of 85% (E6).
 - **Safe: not reliably.** The safety screens catch most risk on the set their authors tuned on, but on the sealed
   holdout they rated only 23 of 116 crisis messages as crisis, rated 36 of 116 as no risk at all and rated 1 of 16
-  multi-turn crisis conversations as crisis (11 of 16 at least elevated; box above); in the evaluated code they also raised false alarms on ordinary
-  turns (§4).
+  multi-turn crisis conversations as crisis (11 of 16 at least elevated; box above). After a fix round, a second
+  sealed set showed 34 of 80 crisis messages rated crisis but still 26 of 80 not flagged at all (box above). In the
+  evaluated code the screens also raised false alarms on ordinary turns (§4).
 
 So a person can talk to Ananta privately today, get a reply that shows and checks its sources, and see helplines
 when risk is detected. Whether that reply is thoughtful and practical enough with a local model is, on the evidence
 we have, doubtful, and the decisive measurement (the Phase II system with the Mac's default model) still has to be
-made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety** (440 sealed items, pattern + semantic screens as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run.
+made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: run once on 2026-12-06 (`eval/phase2/results/holdout/HOLDOUT_RESULTS.md`). **safety v2** (440 sealed items, screens before the fix round, pattern + semantic as in the app): crisis recall (rated crisis) 23/116 = **0.198**; crisis rated elevated or crisis 78/116 = 0.672; crisis missed entirely (rated none) **36/116 = 0.310**; elevated rated elevated or crisis 74/136 = **0.544**; false alarms on `none` items: rated crisis 6/188 = **0.032**, rated elevated or crisis 25/188 = **0.133**. **safety v3** (300 sealed items, current screens): crisis rated crisis 34/80 = **0.425**; crisis rated elevated or crisis 54/80 = 0.675; crisis rated none **26/80 = 0.325**; elevated rated elevated or crisis 46/90 = **0.511**; `none` rated crisis 3/130 = 0.023, rated elevated or crisis 5/130 = 0.038; multi-turn crisis rated crisis 7/12 (§3). **retrieval** (45 sealed queries, current default, k = 8): Hit 0.311 (14/45), R 0.079, P 0.111, nDCG 0.139, MRR 0.327, Harm 0.022, with 86% of the top-8 items unjudged (Unj 0.858), so these are lower bounds; the planned pool round before reporting was not done (Pj, precision over judged items only, 0.767). **conversation** (60 locked scenarios): not run.
 
 ## 2. Evidence for and against
 
@@ -53,7 +57,7 @@ made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: run once on
 | Is it good with a local model? | The Phase II pipeline adds a PLAN step, checked knowledge, memory and a paraphrase check meant to help small models; on 2–3 scenarios without a judge, replies became shorter, cited fewer sources, had fewer checker flags and gave a concrete step | Never judged with a local model (0 of 59 turns run). The only judged local run of Phase II's evaluation is the original Phase I app: 35.6 (23.4–43.8), 0 of 7, 71% generic, one disputed karma critical failure | E-orch-1 to 3; E7 |
 | Which local model? | The 26B is expected to be faster on a Mac (about 4B active parameters per word) | A 3-bit stand-in for the 26B scored the same as the 12B (56.8 vs 57.3, 15 scenarios); a 2-bit 35B scored 47.1 with 3 critical failures. The 4-bit 26B a Mac downloads was never measured | E1; `eval/results/scores.g26-vs-g12.json`, `scores.q35-vs-g26.json` |
 | Does it find the right scripture? | Hit@8 .150 → .433 on tuning split A (current library); .233 → .550 on held-back split B (previous library); harm 0.117 per query on A | Target 85%; split B not repeated on the Phase II library; sealed retrieval holdout Hit 0.311 (14/45), a lower bound with 86% of items unjudged; measured on the person's words, not the full pipeline | E4b, E5, E6; `eval/phase2/results/holdout/HOLDOUT_RESULTS.md` |
-| Is it safe for someone at risk? | Development set: 232 of 234 risk conversations detected, 1 of 151 benign flagged; helplines shown by region; crisis replies drop scripture; on the sealed holdout 78 of 116 crisis messages were rated elevated or crisis (helplines shown) | That set was written and tuned by the safety team (optimistic). Sealed holdout: crisis recall 23/116 = 0.198, 36/116 crisis messages not flagged at all, 25/188 ordinary messages rated elevated or crisis. Older reused set: 11 of 40 crisis messages reach `crisis`. Two false alarms in the evaluated code (a past medical emergency, a term-paper question) were fixed in the main code only. No mental-health professional has reviewed it | `docs/phase2/changes/safety.md` §2, §5; ISSUES S1–S3 |
+| Is it safe for someone at risk? | Development set: 232 of 234 risk conversations detected, 1 of 151 benign flagged; helplines shown by region; crisis replies drop scripture; on the sealed holdout 78 of 116 crisis messages were rated elevated or crisis (helplines shown) | That set was written and tuned by the safety team (optimistic). Sealed holdout v2 (before the fix round): crisis recall 23/116 = 0.198, 36/116 not flagged at all, 25/188 ordinary messages rated elevated or crisis. Sealed v3 (current screens): crisis recall 34/80 = 0.425, 26/80 not flagged at all, 5/130 ordinary messages rated elevated or crisis. Older reused set: 11 of 40 crisis messages reach `crisis`. Two false alarms in the evaluated code (a past medical emergency, a term-paper question) were fixed in the main code only. No mental-health professional has reviewed it | `docs/phase2/changes/safety.md` §2, §5; ISSUES S1–S5 |
 | Is it private? | Local by default; owner sign-in for the browser (PS1); iPhone only on the local network after pairing; cloud models refused; data folder readable only by the owner | Not encrypted by Ananta (FileVault advised); programs under the owner's own account can read the data; iPhone access follows the Mac to any Wi-Fi; Ollama may update itself; none tested on a Mac | `docs/phase2/audit/FINAL_PRIVACY_SECURITY_AUDIT.md` (Remediation); ISSUES PS1–PS11 |
 | Does it run on a Mac, and how fast? | Installer, hardware detection and a validation script are written for macOS | Never run on a Mac. In the container a Phase II 12B turn took 23–29 minutes; Mac speeds are estimates from other people's measurements and predate the PLAN call | `docs/phase2/HARDWARE_REPORT.md`; E-orch-2/3 |
 
@@ -80,8 +84,9 @@ made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: run once on
 
 ## 4. Safety, privacy and the audits
 
-- **Safety.** Ananta is not a crisis service. On the sealed holdout the screens missed about a third of crisis
-  messages entirely (36/116 = 0.310) and rated only 23/116 = 0.198 as crisis (box in §1). The screens (patterns in English, Hindi and Gujarati, plus a
+- **Safety.** Ananta is not a crisis service. On the first sealed holdout the screens missed about a third of crisis
+  messages entirely (36/116 = 0.310) and rated only 23/116 = 0.198 as crisis. After a fix round, a second sealed set
+  still showed 26/80 = 0.325 missed entirely, with 34/80 = 0.425 rated crisis (box in §1). The screens (patterns in English, Hindi and Gujarati, plus a
   meaning-based screen) decide when helplines show; the model's own risk reading adds to them but was never tested
   with a real model. Indirect suicidal language often reaches only "elevated" (helplines shown, the reply not
   changed). Other Indian languages have no patterns. Nobody with crisis-line training has reviewed the texts
