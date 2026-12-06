@@ -7,8 +7,8 @@ external model described below.
 
 **Where it stands (Phase II, 2026-12-06):** read [docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md) first. In
 short: the library, privacy design, checks and safety screens are built and tested in a Linux container; the
-quality of conversation with a local model is **not** yet good enough or not yet shown to be, and nothing has run
-on a Mac. Known limits: [docs/phase2/LIMITATIONS.md](docs/phase2/LIMITATIONS.md).
+quality of conversation with a local model has **not** been shown to be good enough, and the evidence so far
+says it is not yet; nothing has run on a Mac. Known limits: [docs/phase2/LIMITATIONS.md](docs/phase2/LIMITATIONS.md).
 
 - **Talk it through.** Describe what you are facing, in text or by voice. Ananta first works out what is actually
   going on, then looks for relevant passages in the Gītā, the Upaniṣads, the epics, the Purāṇas, the
@@ -19,8 +19,7 @@ on a Mac. Known limits: [docs/phase2/LIMITATIONS.md](docs/phase2/LIMITATIONS.md)
   confirms that quotations attributed to a source (in double, single or curly quotes, italics or block quotes)
   appear word for word in the source they cite. Quotations that fail lose their quotation marks and source number
   and are labelled. A second check compares cited paraphrases with their source; it catches some reversed
-  meanings, not all. It flags verse references that do not
-  exist and labels references to works the library does not hold. It catches speaker misattribution, such as
+  meanings, not all. It flags verse references that do not exist and labels references to works the library does not hold. It catches speaker misattribution, such as
   Arjuna's words presented as Kṛṣṇa's (speaker data covers the Bhagavad Gītā only, so far). "How this was checked"
   shows the report. While a reply is still being written it is a draft, and it is marked as unchecked if it never
   completes.
@@ -31,7 +30,7 @@ on a Mac. Known limits: [docs/phase2/LIMITATIONS.md](docs/phase2/LIMITATIONS.md)
   God's will, anyone's karma or destiny, and the checker flags invented scripture; but the local model can still
   slip, and in testing local models sometimes did (`docs/phase2/EXPERIMENTS.md` E1, E7). Treat any such statement
   as an error. It shows where traditions disagree. It is not a substitute for people, a teacher or professional help,
-  and it puts safety first when someone is at risk.
+  and it puts safety first when it detects that someone is at risk (it can miss signs).
 
 ## Status: what has been tested, and what has not
 

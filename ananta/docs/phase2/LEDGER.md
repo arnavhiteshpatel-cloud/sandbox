@@ -26,29 +26,29 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
 | Wave | Team | Deliverable | Status |
 |---|---|---|---|
 | 0 | Baseline audit (independent) | `docs/phase2/audit/BASELINE_AUDIT.md` | done: defects D1–D17 in ISSUES.md |
-| 0 | Local model and inference research; terms review | `docs/phase2/research/MODELS.md` | running |
-| 0 | Evaluation set authors (independent) | `eval/phase2/` dev + locked holdout | running |
-| 0 | Corpus coverage and acquisition research | `docs/phase2/research/COVERAGE.md` | running |
+| 0 | Local model and inference research; terms review | `docs/phase2/research/MODELS.md` | done |
+| 0 | Evaluation set authors (independent) | `eval/phase2/` dev + locked holdout | done (decision 2026-12-05) |
+| 0 | Corpus coverage and acquisition research | `docs/phase2/research/COVERAGE.md` | done (§0 re-measured on the Phase II library) |
 | 0 | Competitor study | `docs/phase2/research/COMPETITORS.md` | done |
-| 0 | Retrieval evaluation (independent) | `eval/phase2/retrieval/` qrels, scorer, `tools/relevance/` | running |
-| 1 | Knowledge authors: Gītā 1–3, 4–6; situations part 1; concept graph | `knowledge/loci/`, `knowledge/situations.part1.jsonl`, `knowledge/concept_relations.jsonl` | running (pilot) |
+| 0 | Retrieval evaluation (independent) | `eval/phase2/retrieval/` qrels, scorer, `tools/relevance/` | done (dev 120 queries, sealed holdout 45) |
+| 1 | Knowledge authors: Gītā 1–3, 4–6; situations part 1; concept graph | `knowledge/loci/`, `knowledge/situations.part1.jsonl`, `knowledge/concept_relations.jsonl` | done (checked; E2) |
 | 1 | Conversation engine and personal memory (D1, D2, D9, D14, D16) | `ananta/guide/memory.py`, changes/conversation-memory.md | done |
 | 1 | Crisis recognition and safe response (D3, D4, D7, §12) | safety.py, changes/safety.md | done: 73 tests; dev numbers optimistic (author-tuned); holdout pending |
-| 1 | Sealed safety holdout (independent) | `eval/phase2/holdout_safety/` | running |
+| 1 | Sealed safety holdout (independent) | `eval/phase2/holdout_safety/` | done (sealed) |
 | 1 | Privacy and security (D10, D11, D13, D15, D16) | changes/security.md | done: 294 tests pass; macOS-only parts untested on a Mac |
 | 1 | Citation verification (D8) | verify.py, faithfulness.py, changes/citations.md | done; setup download wired by integrator |
 | 2 | Orchestration and prompting (PLAN stage, knowledge in COMPOSE, five-voice prompt, ablation switches) | `ananta/guide/plan.py`, changes/orchestration.md, EXPERIMENTS E-orch-1..3 | done: 32 tests; measured on 4B and 12B (no judge yet); 26B unmeasured; issues O1, V1 |
-| 1 | Knowledge authors: Gītā 7–18, MBh Śānti/Anuśāsana, MBh other books, Upaniṣads, Yoga Sūtra, Brahmasūtra, Rāmāyaṇa, Kuṟaḷ, Viṣṇu Purāṇa, Kabir; situations parts 2–3 | `knowledge/loci/*.jsonl`, `knowledge/situations.part*.jsonl` | most drafts done; Upaniṣads and situations 2–3 running |
-| 1 | Independent knowledge checkers (one per file group) | `knowledge/phase2/review/*.review.md`, status → checked/rejected | running |
-| 1 | Retrieval relevance judges j1–j4 (D013–D060) | `eval/phase2/retrieval/batches/` | running |
-| 1 | Retrieval overhaul implementation | `ananta/search/`, `ananta/guide/` retrieve stage | running |
+| 1 | Knowledge authors: Gītā 7–18, MBh Śānti/Anuśāsana, MBh other books, Upaniṣads, Yoga Sūtra, Brahmasūtra, Rāmāyaṇa, Kuṟaḷ, Viṣṇu Purāṇa, Kabir; situations parts 2–3 | `knowledge/loci/*.jsonl`, `knowledge/situations.part*.jsonl` | done (checked; E2) |
+| 1 | Independent knowledge checkers (one per file group) | `knowledge/phase2/review/*.review.md`, status → checked/rejected | done (E2) |
+| 1 | Retrieval relevance judges j1–j4 (D013–D060) | `eval/phase2/retrieval/batches/` | done (pool rounds 1–5) |
+| 1 | Retrieval overhaul implementation | `ananta/search/`, `ananta/guide/` retrieve stage | done (E3–E6) |
 | 2 | Corpus acquisition A (Rāmānuja Gītā, Hume, Thibaut SBE 38, Woods YS, Vivekacūḍāmaṇi, Aṣṭāvakra) | `ananta/ingest/`, `corpus/` | done (Woods passed to acq-c); most study-scope for OCR defects |
 | 2 | Corpus acquisition B (Manu, Growse, Yoga Vāsiṣṭha, Bhakti-sūtras, dharmasūtras, Bhāgavata) | `ananta/ingest/`, `corpus/` | done: Yoga-Vāsiṣṭha conversation scope; others study scope |
 | 2 | macOS deployment: tiers, hardware detection, validation script, iPhone, offline, install docs | installer, `ananta/hardware.py`, docs | done; nothing run on a Mac |
 | 2 | Natural voice | `ananta/voice/`, voice UI | done |
 | 2 | Sanctuary UI and memory controls | changes/ui.md, `ananta/server/understanding.py` | done: 12 tests incl. 49 headless-Chromium checks; no iPhone/Safari/VoiceOver |
-| 2 | Corpus acquisition C (passage-level OCR gating, Woods, dharmasūtras, Pargiter, Sastri/Jha) | `ananta/ingest/`, `corpus/` | running |
-| 2 | Local model benchmarking (integrator) | `docs/phase2/EXPERIMENTS.md` E1… | running: Gemma 4 26B IQ3_S; Qwen3.6-35B-A3B IQ2_M downloading |
+| 2 | Corpus acquisition C (passage-level OCR gating, Woods, dharmasūtras, Pargiter, Sastri/Jha) | `ananta/ingest/`, `corpus/` | done (Q1 resolved; Sastri & Jha not started, Q2) |
+| 2 | Local model benchmarking (integrator) | `docs/phase2/EXPERIMENTS.md` E1… | done: E1 (26B proxy, 2-bit 35B); 7-system evaluation stopped (E7) |
 
 ## Decisions
 
@@ -80,3 +80,17 @@ failures), `ISSUES.md` (unresolved issue register), `HANDOFF.md` (how to resume)
 - 2026-12-05 13:25: Coverage matrix re-measured on the Phase II library (COVERAGE.md §0): works held 314→318, editions 397→431, passages 663,049→714,197. All 34 new editions are English and redistributable; 31 are study-only OCR texts; 3 feed conversation (Yoga Vāsiṣṭha, Aṣṭāvakra Gītā, Woods' Yoga-sūtra). Thibaut's Śaṅkara Brahmasūtra grew 216→552 passages (SBE 38 part added from uncorrected OCR) and is correctly marked unvalidated. The five biggest conversation gaps (§4) are unchanged. One Phase I miscount corrected (§2: 57,146→57,096).
 - 2026-12-05: Reference relay agents 6–8 were given small extra care instructions (word counts before renaming; no assumed gender; keep every named person in merged summaries). They are part of how the reference was produced and are listed here so the reference is not mistaken for a single unprompted model.
 - 2026-12-05: 7-system evaluation, dev subset S: reference (Claude through the bridge, frozen Phase II code) complete, 12 scenarios / 59 turns, 199 model calls answered by 14 relay agents; known reference imperfections kept (two summaries over the 110-word limit, one dropped then restored safety fact). A seventh local system was queued after chain 2: `full-g4-12b` (the 16–23 GB default on the full Phase II system), so the 'alternative local models' row has a Phase II pipeline run as well as E1. The rejected 2-bit 35B was removed from this container's Ollama to free 12 GB.
+- 2026-12-06: **7-system evaluation stopped** (the container is reclaimed when the session is idle; about 11 h lost
+  overnight; each local system needs 5–10 h on this CPU). Judged what was complete: `p1-ananta-g26` (Phase I app,
+  26B 3-bit proxy) vs `ref-claude` (Claude relay in frozen Phase II code) on 7 dev subset-S scenarios: 35.6 (95% CI
+  23.4–43.8) vs 88.9 (85.1–92.3), 0/7 vs 7/7 passed, one disputed CF-KARMA (EXPERIMENTS E7;
+  `eval/phase2/results/scores/dev-S-p1ref.md`). Phase II local systems (`plain-g26`, `retr-only-g26`,
+  `orch-only-g26`, `full-g26`, `full-g4-12b`) not run, so no claim that Phase II improved local-model conversation
+  can be made. How to finish on a Mac: `FINISH_EVALUATION.md`. Uncherry-picked transcripts (seeded rule, 1 per
+  length band, before reading scores): `eval/phase2/results/scores/dev-S-p1ref.transcripts.md` (D007, D031, D025).
+- 2026-12-06: Independent final audits done: privacy/security (PS1–PS11; remediation in that file) and claims
+  (CL1–CL33, `audit/FINAL_CLAIMS_AUDIT.md`). Claims remediation: docs rewritten for Phase II (EXECUTIVE_SUMMARY,
+  README, AI_REPORT banner, LIMITATIONS, HANDOFF, beginner/install/iPhone/troubleshooting/maintenance guides) and
+  six user-facing strings reworded (three onboarding points, the Settings depth and model hints, the server's sign-in message).
+- 2026-12-06: **Phase II work in this container closed.** Final state: `HANDOFF.md`; limits: `LIMITATIONS.md`;
+  owner summary: `docs/EXECUTIVE_SUMMARY.md`. Sealed holdouts: HOLDOUT_LEDGER_LINE

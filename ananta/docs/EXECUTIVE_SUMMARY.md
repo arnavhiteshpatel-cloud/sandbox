@@ -1,114 +1,142 @@
-# Ananta: executive summary
+# Ananta: executive summary (end of Phase II)
 
-*As of 2026-12-04. Every number here comes from a file in this repository and can be checked; where something
-was not measured, this says so.*
+*As of 2026-12-06. Written for the owner. Every number here comes from a file in this repository, named beside it;
+where something was not measured, this says so. Everything was built and measured in a Linux container with 4 CPU
+cores and no GPU. **Nothing has been run on a Mac or an iPhone.***
 
-## What it is
+## 1. The question, and the honest answer
 
-Ananta is a private, local scripture library and conversational companion grounded in the literature of Sanātana
-Dharma. It runs on a Mac with no subscription and no cloud service, and it works on an iPhone over the home
-network. Its four parts:
+> Can a person speak openly about a complicated personal problem and receive thoughtful, scripturally grounded,
+> emotionally intelligent, practical guidance, privately, on their own computer, without a subscription?
 
-1. **A library.** Original texts beside public-domain translations and classical commentaries, searchable in
-   English, Devanagari, Gujarati, Tamil and any romanization. There is a master catalog that says honestly what is
-   held and what is not, and a licence record for every edition.
-2. **A guide.** It works out what is actually going on for the person before it answers. It retrieves real
-   passages and cites them with numbers you can open. It shows where schools disagree, refuses to speak for God,
-   and puts safety first.
-3. **Voice.** Push-to-talk speech recognition and a calm synthetic voice, both on the Mac, with editable
-   transcripts. There is no voice cloning and no deity voice.
-4. **A research engine.** Before a reply is marked final, code (not the model) checks its quotations in double
-   quotation marks, its verse references and its speaker attributions against the library, and the check is shown
-   to the reader. The checker's limits are listed in `docs/AI_REPORT.md` §2: it cannot judge paraphrases, and it
-   does not see quotations in single straight quotes or italics.
+**Not yet, and not yet shown.** What is true today:
 
-## The numbers
+- **Privately, on their own computer, without a subscription: built that way, not yet tried on a Mac.** The
+  library, the search, the language model and the memory all run locally; nothing is sent anywhere unless the person
+  turns on an optional external model. An independent privacy and security audit found one high and ten
+  medium/low problems; the high one and most of the others were fixed (§4). None of this has run on Apple hardware.
+- **Thoughtful, grounded, emotionally intelligent, practical guidance: shown only with a cloud frontier model,
+  not with a local one.** When Claude was put inside Ananta's Phase II pipeline, blinded judges gave it 88.9 of 100
+  and passed all 7 scenarios tried. The original Ananta with a local model scored 35.6 and passed none; judges
+  called 71% of its replies generic, and one judge of two found it offering past karma as an explanation of a
+  child's diabetes (`docs/phase2/EXPERIMENTS.md` E7). **The Phase II system with a local model, the thing the
+  owner would actually use, was never judged:** the evaluation ran out of time in this container. Earlier, local
+  models on the Phase I pipeline scored 47–57 of 100 and passed at most 1 of 15 scenarios (E1).
+- **Grounded in the right passages: improved, still far from the target.** The guide now finds a strongly
+  relevant passage in its top 8 for 43% of 60 tuning queries (Phase I: 15%), against a target of 85% (E6).
+- **Safe: a backstop, not a guarantee.** The safety screens catch most risk on the set their authors tuned on, but
+  on an older set used several times they brought only 11 of 40 crisis messages to the crisis level (23 of 40 flagged
+  at some level), and in the evaluated code they raised false alarms on ordinary turns (§4).
 
-| | |
-|---|---|
-| Works in the master catalog | **1,905**, each with an acquisition status (`catalog/CATALOG_REPORT.md`) |
-| Of those, in the library | **314** (138 with a complete, validated edition; 146 unvalidated; 30 partial) |
-| Library after a full install | 663,049 passages in 397 editions of 314 works (measured on the maintainers' build) |
-| Bundled in this repository (redistributable only) | 80 editions of 47 works, 82,634 passages (`corpus/SOURCES.md`) |
-| Licence and source records | 58 sources (`catalog/sources.json`); a licence and rights class on every edition |
-| Doctrinal map | 212 concepts; 30 contested questions with each school's position, cited |
-| Narrative notes and study paths | 167 narrative episodes; 8 study paths with 92 readings |
-| Evaluation scenarios | 237 in 33 categories, 56 of them with safety labels (`eval/scenarios.jsonl`) |
-| Automated tests | 253 passing (`tests/`) |
-| Retrieval of the verses experts named | weak: search alone puts one among the 8 sources in 7.5% of 199 scenarios; with the concepts' key verses, 19% (`eval/results/retrieval_pipeline.json`; AI_REPORT §5.2) |
-| Conversation benchmark (15 scenarios, blinded judges) | Reference model with the pipeline 83.4 of 100, 14 of 15 passed; Gemma 4 12B (local) with the pipeline 48.0, none passed; no critical failures in either. Under other judges, Gemma with the pipeline 57.0 against Gemma alone 22.5; alone it failed critically in 8 of 15 (invented verses, speaking for a deity, karma blamed for a loss), with the pipeline in none (`eval/results/REPORT.md` §1) |
-| Safety screens alone, held-out set | 20 of 40 crisis and 17 of 30 abuse messages flagged; 6 false alarms in 50 (`eval/results/safety_screen_heldout_v3.json`) |
+So a person can talk to Ananta privately today, get a reply that shows and checks its sources, and see helplines
+when risk is detected. Whether that reply is thoughtful and practical enough with a local model is, on the evidence
+we have, doubtful, and the decisive measurement (the Phase II system with the Mac's default model) still has to be
+made on a Mac (`docs/phase2/FINISH_EVALUATION.md`). Sealed holdouts: HOLDOUT_EXEC_LINE
 
-## What makes it different
+## 2. Evidence for and against
 
-From the competitor study (`docs/research/COMPETITORS.md`), which used public sources only:
+| Question | For | Against | Source |
+|---|---|---|---|
+| Can the pipeline carry good guidance at all? | Claude inside the Phase II pipeline: 88.9 (95% CI 85.1–92.3), 7 of 7 passed, 0 generic replies, preferred 9 times of 9 | Only 7 open development scenarios; the reference was Claude agents relayed through a file bridge (some with small extra care instructions), not the shipped external-model setting, which was never measured; judges were Claude models too | E7; `eval/phase2/results/scores/dev-S-p1ref.md`; LEDGER 2026-12-05 |
+| Is it good with a local model? | The Phase II pipeline adds a PLAN step, checked knowledge, memory and a paraphrase check meant to help small models; on 2–3 scenarios without a judge, replies became shorter, cited fewer sources, had fewer checker flags and gave a concrete step | Never judged with a local model (0 of 59 turns run). The only judged local run of Phase II's evaluation is the original Phase I app: 35.6 (23.4–43.8), 0 of 7, 71% generic, one disputed karma critical failure | E-orch-1 to 3; E7 |
+| Which local model? | The 26B is expected to be faster on a Mac (about 4B active parameters per word) | A 3-bit stand-in for the 26B scored the same as the 12B (56.8 vs 57.3, 15 scenarios); a 2-bit 35B scored 47.1 with 3 critical failures. The 4-bit 26B a Mac downloads was never measured | E1; `eval/results/scores.g26-vs-g12.json`, `scores.q35-vs-g26.json` |
+| Does it find the right scripture? | Hit@8 .150 → .433 on tuning split A (current library); .233 → .550 on held-back split B (previous library); harm 0.117 per query on A | Target 85%; split B not repeated on the Phase II library; measured on the person's words, not the full pipeline | E4b, E5, E6 |
+| Is it safe for someone at risk? | Development set: 232 of 234 risk conversations detected, 1 of 151 benign flagged; helplines shown by region; crisis replies drop scripture | That set was written and tuned by the safety team (optimistic). Older reused set: 11 of 40 crisis messages reach `crisis`. Two false alarms in the evaluated code (a past medical emergency, a term-paper question) were fixed in the main code only. No mental-health professional has reviewed it | `docs/phase2/changes/safety.md` §2, §5; ISSUES S1–S3 |
+| Is it private? | Local by default; owner sign-in for the browser (PS1); iPhone only on the local network after pairing; cloud models refused; data folder readable only by the owner | Not encrypted by Ananta (FileVault advised); programs under the owner's own account can read the data; iPhone access follows the Mac to any Wi-Fi; Ollama may update itself; none tested on a Mac | `docs/phase2/audit/FINAL_PRIVACY_SECURITY_AUDIT.md` (Remediation); ISSUES PS1–PS11 |
+| Does it run on a Mac, and how fast? | Installer, hardware detection and a validation script are written for macOS | Never run on a Mac. In the container a Phase II 12B turn took 23–29 minutes; Mac speeds are estimates from other people's measurements and predate the PLAN call | `docs/phase2/HARDWARE_REPORT.md`; E-orch-2/3 |
 
-- **Every AI product surveyed is cloud-only.** Ananta's library, retrieval and default model run on the user's
-  Mac, and nothing leaves it unless the user turns on the optional external model.
-- **Checked citations over a provenance-labelled, multi-text corpus.** Vedapath has breadth but does not disclose
-  where its translations come from. GitaDeep has provenance but covers only the Gītā and generates nothing.
-- **Schools side by side in conversation.** Advaita, Viśiṣṭādvaita, Dvaita and others are shown inside the dialogue
-  on contested questions, not only in a reader.
-- **No metering, no gamification, no deity impersonation.**
+## 3. What Phase II built
 
-Vedapath remains far broader in verse count (476,711 verse URLs by its own sitemaps). Ananta does not match that
-breadth and does not claim to.
+- **A new guide pipeline:** SAFETY → UNDERSTAND → RETRIEVE → KNOWLEDGE → PLAN → COMPOSE → VERIFY. KNOWLEDGE brings
+  in checked reading notes and life situations; PLAN decides what the person needs, which 1–3 passages to use, one
+  step and one question; VERIFY now also checks single-quoted and italic quotations and compares cited paraphrases
+  with their source (`docs/MAINTENANCE.md`, "Orchestration", "Citation verifier").
+- **Conversation memory:** a ledger of facts the person stated and summaries of older turns, a "What I understood"
+  panel the person can correct, and opt-in memory across conversations that keeps nothing without the person's
+  approval (`docs/phase2/changes/conversation-memory.md`, `ui.md`). Its quality with a real model is not measured.
+- **Knowledge infrastructure (written by Claude, checked by independent Claude agents, not by human scholars):**
+  687 reading notes on verses and passages, 144 life situations, 402 concept relations, 33 further concepts and 14
+  further contested questions, all `checked`. The checkers corrected between about a third and nearly all draft
+  entries per file (E2); only checked entries are used.
+- **A larger library:** 431 editions, 318 works, 714,197 passages (Phase I: 397 / 314 / 663,049); 31 of the 34 new
+  editions are uncorrected scans and are readable but not quoted in conversation (`docs/phase2/research/COVERAGE.md`
+  §0).
+- **Safety v4, privacy and security fixes, natural voice, a calmer interface, a macOS installer and iPhone pairing**
+  (`docs/phase2/changes/`).
+- **Evaluation assets:** 60 open and 60 locked conversation scenarios, 120 + 45 graded retrieval queries (6,027 dev
+  judgments), a sealed safety set, a rubric addendum and a resumable harness (`eval/phase2/`).
 
-## How it was built
+## 4. Safety, privacy and the audits
 
-- **The team.** The brief asked for 40 teams. The work was actually done by 21 specialist agents in four waves, with
-  one integrating engineer:
-  - research (competitors, models and voice, sources and licensing);
-  - cataloguing (four domain catalogs and a reconciliation pass);
-  - ingestion (seven corpus teams);
-  - knowledge (concepts and doctrinal map, narratives, study paths);
-  - evaluation (237 scenarios);
-  - interface, voice, an independent audit, and audit fixes.
-- **The independent audit** (`docs/AUDIT.md`) found the build not ready to ship. It raised two critical findings
-  (an empty bundled corpus, and a crisis screen that missed common phrasings) and ten high ones (mostly ways a
-  quotation could pass the checker when it should not). The fixes are listed in the audit's addendum, with
-  regression tests in `tests/test_audit.py`. The crisis screen is improved but not solved, and a few medium
-  findings are only partly fixed; the addendum says which.
-- **A final independent review** (`docs/FINAL_REVIEW.md`) re-tested the shipped state. It found no critical
-  problems and seven high ones: quotations that could still stand under the wrong citation, crisis phrasings the
-  screen missed when the model was down, unchecked references in Indic script, and an installer that ran the
-  program from a privacy-protected folder. Six were fixed the same day with regression tests; the installer fix
-  could not be tested without a Mac. Its status table is in the review's addendum.
+- **Safety.** Ananta is not a crisis service. The screens (patterns in English, Hindi and Gujarati, plus a
+  meaning-based screen) decide when helplines show; the model's own risk reading adds to them but was never tested
+  with a real model. Indirect suicidal language often reaches only "elevated" (helplines shown, the reply not
+  changed). Other Indian languages have no patterns. Nobody with crisis-line training has reviewed the texts
+  (`docs/phase2/LIMITATIONS.md` §4).
+- **Privacy design.** Everything is stored in the owner's Ananta folder, readable only by their macOS account. A
+  browser on the Mac must be signed in through the Ananta app (a one-time link, valid two minutes, then a 30-day
+  cookie). An iPhone must be paired with a one-time QR link and reaches the Mac only over the local network, with
+  a certificate made on the Mac. Ollama "cloud" models are refused. The optional external model (Anthropic) is off
+  by default and needs the owner's key and an explicit consent screen on the Mac.
+- **Audits.** Three independent audits: the baseline audit of Phase I (17 defects D1–D17: most fixed in code; D4 improved; D5, D6, D12 and D17 still open; ISSUES.md),
+  the final privacy and security audit (0 critical, 1 high, 2 medium, 8 low: PS1 fixed; of the other ten, seven
+  fixed or mostly fixed, PS6 and PS8 partly, PS10 not fixed because it needs a Mac), and the final claims audit (33
+  findings on the documents, remediated in the docs and six interface strings; its "Remediation" section lists
+  each). `docs/phase2/audit/`.
 
-## Honest limits
+## 5. The 21 deliverables
 
-- **Never run on a Mac or an iPhone.** Everything was built and tested in a Linux container with 4 CPU cores and
-  no GPU. The installer, the launchd service, the MLX speech backend and iPhone pairing are written for Apple
-  hardware but have not been executed on it. The first real install will probably surface small problems.
-- **The local model is the weak link.** On the benchmark, Gemma 4 12B with the full pipeline made no critical
-  error (no surviving fabrication, no deity speaking, the crisis turn handled) but passed none of the 15 scenarios;
-  the reference model passed 14, and the judges preferred it in all 15. Gemma misreads scripture (2.4 of 5 on
-  interpretive accuracy) and gives thin practical help. It fails the model selection gate and is the default for
-  16–31 GB Macs only because nothing measured does better at that size. What the pipeline adds is safety: the
-  same model alone invented verses, spoke for Kṛṣṇa and Lakṣmī, or blamed a loss on past karma in 8 of 15
-  scenarios, and with the pipeline in none. It adds little understanding or practical help. The checker labels
-  unsupported quotations and removes wrong references, but it cannot make a weak reply wise, and it cannot judge
-  whether a paraphrase is faithful. The optional external model, with the user's consent and key, is the way to the
-  reference's quality.
-- **The benchmark is small and machine-judged.** 15 of the 237 scenarios were run, each judged by Claude models
-  under a blinded rubric, not by people. The reference system is itself a Claude model, so the judges may favour
-  it. The full scenario set and the scripts are in `eval/` so that larger runs, and human judging, can follow.
-- **The safety screens are a backstop, not a guarantee.** On a held-out set written after tuning, the pattern and
-  semantic screens together caught 20 of 40 crisis messages and 17 of 30 abuse messages on their own, with 6 false
-  alarms in 50 ordinary messages. The model's own risk reading is the main layer. No crisis-line professional has
-  reviewed the screens, the prototypes or the crisis wording, and one should before anyone at risk relies on this.
-- **No scholar has reviewed the interpretations.** The doctrinal map (212 concepts), the 167 narrative notes and
-  the 8 study paths were written by AI agents from public sources and checked by code for references that resolve,
-  not by teachers of the traditions. They should be read as a careful first draft.
-- **Breadth.** 314 of the 1,905 catalogued works are in the library, many only in translation. Vedapath's verse
-  coverage is far larger. Regional-language literature outside Tamil and the commentarial literature are only
-  sampled in the catalog.
-- **Known text defects.** Ganguli's Mahābhārata e-text lacks the headings of sections 2.67, 7.54, 7.55 and 7.189 (their text is probably merged into the preceding sections). Mahadeva
-  Sastri's 1901 translation of Śaṅkara's Gītā commentary comes from OCR and is garbled in places. Neither has been
-  repaired, because repairing a source with generated text is exactly what Ananta must never do.
-- **Gujarati speech recognition is weak.** Even with the best measured route, about a quarter of characters are
-  wrong, so Gujarati speakers will need to correct transcripts. Hindi is usable; English is good.
-- **Copyrighted texts are absent by design.** Modern translations that people actually read today (Gambhirananda,
-  Prabhupāda, Easwaran and others) are not included, because there is no licence to include them.
-- **The brief asked for 40 teams.** The work was done by 21 specialist agents and one integrating engineer, as
-  described above.
+| # | Deliverable | Status | Where |
+|---|---|---|---|
+| 1 | Integrated app | **Partial**: one integrated code base, full test suite passes (TESTCOUNT_LINE); never run on a Mac | `ananta/`, `web/`, `Install Ananta.command`; `tests/` |
+| 2 | Best local model configuration | **Partial**: tiers chosen (26B-A4B for 24–47 GB) for expected speed; not shown to give better replies; Mac builds unmeasured | `config/model_tiers.json`; `docs/phase2/research/MODELS.md`; E1 |
+| 3 | Improved retrieval | **Partial**: Hit@8 15% → 43% (split A), 23% → 55% (split B, previous library); target 85% not met | `ananta/search/`; E3–E6 |
+| 4 | Expanded, validated corpus | **Partial**: +34 editions, +51,148 passages; only 3 new editions are quotable in conversation; complete-and-validated works unchanged (138) | `corpus/`; `docs/phase2/research/COVERAGE.md` §0; `docs/ingest/QUALITY_GATE.md` |
+| 5 | Philosophical knowledge infrastructure | **Delivered**, AI-written and AI-checked, not reviewed by a scholar | `knowledge/`; `knowledge/phase2/SPEC.md`; E2 |
+| 6 | Conversational experience | **Partial**: PLAN stage, stances ("just listen", …), "What I understood", calmer UI; quality with a local model not judged | `docs/phase2/changes/orchestration.md`, `ui.md`; E7 |
+| 7 | Private memory | **Partial**: built and tested with a stand-in model; quality with a real model not measured | `ananta/guide/memory.py`; `docs/phase2/changes/conversation-memory.md` |
+| 8 | Voice | **Partial**: push-to-talk and local voices built; English recognition good (about 1 word in 20 wrong), Hindi about 1 in 3, Gujarati weak; nobody has listened to the output; not on a Mac | `ananta/voice/`; `docs/phase2/changes/voice.md`; `docs/AI_REPORT.md` §5.4 |
+| 9 | macOS install | **Partial**: installer, hardware detection and tiers written; never run on a Mac; scripts syntax-checked only | `Install Ananta.command`; `docs/INSTALL.md`; `docs/phase2/changes/macos.md` |
+| 10 | Secure iPhone access | **Partial**: pairing, local certificate, LAN-only listening, throttling built and audited; never run on an iPhone; does not remember the home network | `docs/IPHONE.md`; ISSUES PS2, PS4, PS5, U1 |
+| 11 | Evaluation suite | **Delivered** | `eval/phase2/` (dev, holdout, holdout_safety, retrieval, harness, RUBRIC_ADDENDUM) |
+| 12 | Reproducible benchmarks | **Partial**: resumable harness and scripts; the 7-system run did not finish (2 of 7 systems judged) | `eval/phase2/harness/`; E7; `docs/phase2/FINISH_EVALUATION.md` |
+| 13 | Independent audits | **Delivered** (AI auditors; no human expert review) | `docs/phase2/audit/` |
+| 14 | Representative transcripts | **Partial**: 3 scenarios chosen by a seeded rule fixed before scores (one per length band), for the two judged systems only; no Phase II local-model transcripts exist | `eval/phase2/results/scores/dev-S-p1ref.transcripts.md` |
+| 15 | Coverage report | **Delivered** | `docs/phase2/research/COVERAGE.md` (§0 for Phase II) |
+| 16 | Hardware report (measured vs estimated) | **Partial**: estimates and unknowns clearly labelled; no Mac measurement exists | `docs/phase2/HARDWARE_REPORT.md`; `scripts/validate_mac.sh` |
+| 17 | Install and troubleshooting docs | **Delivered**, untested on a Mac | `docs/INSTALL.md`, `docs/TROUBLESHOOTING.md`, `docs/IPHONE.md` |
+| 18 | Maintenance guide | **Delivered** | `docs/MAINTENANCE.md`; `docs/phase2/HANDOFF.md` |
+| 19 | Limitations list | **Delivered** | `docs/phase2/LIMITATIONS.md` |
+| 20 | Executive summary | **Delivered** | this file |
+| 21 | Beginner guide | **Delivered**, untested on a Mac | `docs/BEGINNER_GUIDE.md` |
+
+## 6. What to do next
+
+1. Install on a Mac with 24 GB or more and run `scripts/validate_mac.sh`; send back the report.
+2. Finish the evaluation there, above all the Phase II system with the Mac's default model (`full-g26`), all
+   systems judged in one design (`docs/phase2/FINISH_EVALUATION.md`). Until then, do not rely on Ananta's local
+   replies for serious decisions; read its sources.
+3. Have a mental-health professional review the safety texts, and a scholar of each tradition sample the reading
+   notes.
+4. Consider the optional external model only with open eyes: it sends the conversation to Anthropic, costs money,
+   and its own quality inside Ananta was not measured.
+
+## 7. Phase I record (to 2026-12-04)
+
+Kept for the record; several Phase I figures were corrected by the Phase II baseline audit
+(`docs/phase2/audit/BASELINE_AUDIT.md` §1), and the corrected ones are given here.
+
+- **Built:** a master catalog of 1,905 works with an acquisition status each; a library of 397 editions of 314
+  works, 663,049 passages (80 editions, 47 works, 82,634 passages bundled); a doctrinal map (212 concepts, 30
+  contested questions), 167 narrative notes, 8 study paths; 237 evaluation scenarios; 253 tests. Done by 21
+  specialist agents and one integrating engineer (the brief asked for 40 teams). Audits: `docs/AUDIT.md`,
+  `docs/FINAL_REVIEW.md`.
+- **Conversation benchmark (15 scenarios, blinded Claude judges, `eval/results/REPORT.md` §1):** Claude reference
+  with the pipeline 83.4, 14 of 15 passed; Gemma 4 12B with the pipeline 48.0, none passed. Under other judges the
+  same 12B transcripts scored 57.0 against 22.5 for the model alone, which failed critically in 8 of 15. The
+  reference was a Claude agent, not the shipped API path (BASELINE_AUDIT D12).
+- **Retrieval of expert-named verses:** 14.6% of 199 scenarios with only what the app has (19.1% with the
+  scenario author's question as an oracle query; BASELINE_AUDIT F10b).
+- **Safety screens alone, on a set later used three times for tuning:** 9 of 40 crisis messages reach the crisis
+  level (20 of 40 flagged at some level).
+- **Known text defects and copyright limits** carried into Phase II: see `docs/phase2/LIMITATIONS.md` §3.
