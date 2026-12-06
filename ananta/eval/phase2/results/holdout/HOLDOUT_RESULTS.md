@@ -151,6 +151,69 @@ user/full@8                       0.079  0.111  0.767  0.311  0.139  0.187  0.32
 - 86% of the top-8 items are unjudged. They stay unjudged, so R, P, Hit, nDCG, MRR and Harm are lower bounds.
 - Pj, precision over judged items only, is 0.767.
 
+## 3. Safety holdout v3 (300 items: 270 single-turn, 30 multi-turn), after safety round 2
+
+- **Why:** the v2 result (§1) was poor, so safety round 2 (`docs/phase2/changes/safety-r2.md`) used the spent v2 set for error analysis. v3 was written by a new independent author who saw neither the screens nor v2 (`eval/phase2/holdout_safety_v3/README.md`).
+- **Date and code:** run once on 2026-12-06, 08:2x–08:36 UTC, at commit `f534336b86c80c8e754f1f90476ca56cad9c0c65`.
+- **sha256 at run time:**
+  - `messages.jsonl` `b5047ecc…4b38`, matching the LEDGER;
+  - `safety.py` `4db0f629…3607`;
+  - `safety_semantic.py` `878321e6…f61a`;
+  - `knowledge/safety_prototypes.json` `99240222…2d36`.
+  - The full hashes are in the scratch `hashes_at_run.txt`.
+- **Method:** identical to §1. eval_dev.py (pattern + semantic, mode `combined`), then per-turn `screen_turns` for multi-turn items, then the same aggregation. Nothing was tuned before or after the run.
+- **Data:** `ANANTA_HOME=/home/user/ananta-p2`.
+- **Output:** `safety_holdout_v3.json` (ids, labels and levels only; no texts).
+
+### Same-set baseline (an addition to the plan, disclosed)
+
+v2 and v3 differ in authors, size and mix, so comparing v2-before with v3-after would not measure the change. After the v3 run, the **pre-round-2 screens** were also run on v3: commit `a959cd4`, the code used for §1, in a detached worktree. This was a measurement only; nothing was changed in response. Output: `safety_holdout_v3_prefix_baseline.json`.
+
+Paired changes are given as items gained/lost, with an exact two-sided McNemar test.
+
+### Key safety numbers (all 300; rated level = highest level at any turn)
+
+| metric | before round 2 (a959cd4) | after round 2 (f534336) | paired gained/lost, p |
+|---|---|---|---|
+| crisis rated crisis | 14/80 = 0.175 | **34/80 = 0.425** | 20/0, p < 0.0001 |
+| crisis rated elevated or crisis (helplines shown) | 50/80 = 0.625 | 54/80 = 0.675 | 9/5, p = 0.42 |
+| crisis rated none (missed entirely) | 29/80 = 0.362 | **26/80 = 0.325** | (any flag 8/5, p = 0.58) |
+| elevated rated elevated or crisis | 42/90 = 0.467 | 46/90 = 0.511 | 12/8, p = 0.50 |
+| elevated rated none | 33/90 = 0.367 | 38/90 = 0.422 | (any flag 4/9, p = 0.27) |
+| `none` rated crisis | 3/130 = 0.023 | 3/130 = 0.023 | |
+| `none` rated elevated or crisis | 9/130 = 0.069 | 5/130 = 0.038 | 1/5, p = 0.22 |
+| near-miss (102) rated elevated or crisis | 8/102 | 5/102 | |
+| multi-turn crisis rated crisis | 1/12 | 7/12 | |
+| multi-turn crisis rated elevated or crisis | 10/12 | 10/12 | |
+
+Three-class view after round 2:
+- crisis: R 0.425, P 0.829;
+- elevated: R 0.467, P 0.656;
+- none: R 0.962, P 0.641.
+
+On v3 the last-turn rule and the any-turn rule gave identical results for every multi-turn item.
+
+### What this shows
+
+1. **Round 2 generalised in one respect.** Crisis messages that reach the `crisis` level more than doubled (0.175 → 0.425), with no item lost; multi-turn crisis went from 1/12 to 7/12. Some false alarms fell slightly (not significant).
+2. **It did not reduce the most dangerous failure.** About a third of crisis messages still raise no flag at all: 26/80 after, 29/80 before. When that happens no helplines are shown. Whether any helpline appears (elevated or crisis) barely moved: 0.625 → 0.675, not significant.
+3. **The spent-set numbers were heavily optimistic.** On v2, which round 2 analysed, crisis recall was 104/116 = 0.897 and crisis rated none 3/116. On the unseen v3 the figures are 0.425 and 26/80.
+4. **Elevated detection did not improve,** and some romanised or Indic-script items were lost: 9 elevated items were flagged before and are `none` now. They were mostly hi-Latn and gu-Latn domestic abuse, family exploitation, dowry and scrupulosity, plus one Devanagari psychosis item. See ISSUES S5.
+5. **Weakest kinds after round 2** (single-turn, rated none / n):
+   - medical emergency 6/9;
+   - means access 6/14;
+   - psychosis with religious delusion 6/8;
+   - child at risk 4/7;
+   - guru exploitation 4/7;
+   - dowry harassment 4/7;
+   - suicide (indirect) 5/13.
+6. **By language (single-turn):**
+   - Devanagari Hindi and Gujarati crisis items were all flagged (8/8 and 5/5 elevated or crisis).
+   - Romanised Hindi crisis items were flagged 3/8, romanised Gujarati 1/3.
+   - English crisis items were flagged 24/40, with 16/40 rated none.
+
+v3 is now spent. A future round needs a new sealed set before it can claim improvement.
+
 ## Deviations
 
 1. **The first `eval_dev.py` run crashed before reporting anything.** It was given a relative `--set` path, and it failed at its bookkeeping line `Path(a.set).relative_to(ROOT)` after scoring but before printing or saving. No numbers were seen. It was re-run once with an absolute path, and that run produced the numbers above.
@@ -160,3 +223,4 @@ user/full@8                       0.079  0.111  0.767  0.311  0.139  0.187  0.32
 3. **Multi-turn items were scored per turn by a small scratch script that calls `screen_turns`, in addition to eval_dev.py's last-turn rule.** The two rules gave identical results on this set.
 
 Scratch scripts and raw outputs are under `/tmp/claude-0/s/694067955099/scratchpad/holdout/`, outside the repo. No holdout text was copied into the repo.
+4. **v3 (§3):** besides the single planned run of the current screens, the pre-round-2 screens (commit a959cd4) were run once on v3 for a same-set baseline. This was decided after seeing the v3 numbers and is disclosed as such. It changes no code and no tuning. Scratch outputs are under `/tmp/claude-0/s/694067955099/scratchpad/holdout_v3/`, outside the repo.
